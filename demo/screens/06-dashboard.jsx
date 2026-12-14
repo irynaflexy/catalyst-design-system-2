@@ -44,7 +44,7 @@ const dashboardCoverage = [
   { label: 'Condition score', value: 10, color: dashboardSlot(10) }, { label: 'Resource', value: 6, color: dashboardSlot(11) },
 ];
 const dashboardProjects = [
-  ['Alpine Meadows Transformers', '$192M', [297, 297, 116, 67, 67]],
+  ['Cedar Hollow Transformers', '$192M', [297, 297, 116, 67, 67]],
   ['Ridgeline Substation Rebuild', '$100M', [206, 206, 206, 67, 67]],
   ['Azure Peak Interconnect', '$80M', [256, 83, 256, 67, 67]],
   ['Whispering Pines Upgrade', '$56M', [128, 67, 415, 51, 48]],

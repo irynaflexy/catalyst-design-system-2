@@ -1,8 +1,8 @@
 // Screen 09 — Plan · one investment (an entity page). Breadcrumb (7 levels: the middle folds into "…"), EntityHeader with StageProgress
 // (128 per stage; the long stage names are cut with a tooltip), Tabs that overflow into "More", SideNav built on Tree (a group with a page,
 // a group without one, a section with a title action), ContextBar, and a modal of each size by task: s Delete / Submit, m Edit details, l Compare.
-// Data: Anubis Switchyard Transformer Update (CLTDEMO 2900, NG150017) with its two alternatives and their CAPEX by year.
-const invTrail = ['Whistler Group', 'z_Special Projects', 'Standard Model Investments', 'Electrical', 'Electrical Generation', 'Nuclear'];
+// Data: Eastgate Switchyard Transformer Update (invented) with its two alternatives and their CAPEX by year.
+const invTrail = ['Riverbend Group', 'Special projects', 'Standard investments', 'Electrical', 'Electrical Generation', 'Nuclear'];
 const invAlternatives = [
   { id: 'alt-replace', name: 'Replace Transformer', selected: true, spend: '$20.4M', value: '76,679', start: 'Jul 1, 2028', end: 'Dec 31, 2031',
     capex: { 2028: '$1.67M', 2029: '$3.60M', 2030: '$4.81M', 2031: '$10.06M', 2032: '—', 2033: '—' } },
@@ -11,7 +11,7 @@ const invAlternatives = [
 ];
 const invYears = [2028, 2029, 2030, 2031, 2033]; // 2032 has no spend in either alternative
 const invStages = ['Initial', 'Long term planning', 'Short term planning', 'Execution', 'Closed'];
-const invOwners = ['Helmut Epp', 'Behzad Aalipur', 'Michael Brown', 'Ken Ishiguro'];
+const invOwners = ['Lee Morgan', 'Dana Reyes', 'Michael Brown', 'Sam Okafor'];
 const invTabs = [
   { value: 'overview', label: 'Overview' }, { value: 'alternatives', label: 'Alternatives', count: 2 }, { value: 'spend', label: 'Spend forecast' },
   { value: 'value', label: 'Value' }, { value: 'risk', label: 'Risk', count: 4 }, { value: 'milestones', label: 'Milestones', count: 5 },
@@ -21,9 +21,9 @@ const invTabs = [
 ];
 const invNav = [
   { id: 'investments', label: 'Investments', href: '#investment', children: [
-    { id: 'anubis', label: 'Anubis Switchyard Transformer Update', href: '#investment' },
-    { id: 'athena', label: 'Athena Generator Upgrades' },
-    { id: 'bacchus', label: 'Bacchus Generator Upgrades' },
+    { id: 'eastgate', label: 'Eastgate Switchyard Transformer Update', href: '#investment' },
+    { id: 'athena', label: 'Harbor Generator Upgrades' },
+    { id: 'ridgeway', label: 'Ridgeway Generator Upgrades' },
   ] },
   { id: 'scenarios', label: 'Scenarios', children: [{ id: 's1684', label: '01_Requested' }, { id: 's6864', label: '02_Optimized' }, { id: 's7244', label: '05_Re-Optimized' }] },
   { type: 'section', label: 'Reports', action: { icon: 'system-plus', label: 'Create report' }, items: [
@@ -38,18 +38,18 @@ function ScreenInvestment({ bp, height }) {
   const [tab, setTab] = React.useState('overview');
   const [alts, setAlts] = React.useState(invAlternatives);
   const [modal, setModal] = React.useState(null); // { kind: 'delete' | 'submit' | 'edit' | 'compare', alt }
-  const [name, setName] = React.useState('Anubis Switchyard Transformer Update');
-  const [owner, setOwner] = React.useState('Helmut Epp');
+  const [name, setName] = React.useState('Eastgate Switchyard Transformer Update');
+  const [owner, setOwner] = React.useState('Lee Morgan');
   const close = () => setModal(null);
   const docs = useDocuments({ defaultDocuments: [
     { id: 'd1', name: 'Switchyard inspection report 2025.pdf', date: 'Oct 14, 2025' },
     { id: 'd2', name: 'Transformer replacement estimate.xlsx', date: 'Sep 30, 2025' },
     { id: 'd3', name: 'Outage plan Unit 1.docx', date: 'Aug 22, 2025' }] });
-  // Plan › Whistler Group › … › Nuclear › the investment: 8 levels, so the middle folds into "…" (each hidden level is a link)
+  // Plan › Riverbend Group › … › Nuclear › the investment: 8 levels, so the middle folds into "…" (each hidden level is a link)
   const crumbs = [{ label: 'Plan', href: '#investment-plan' }, ...invTrail.map((l, i) => ({ label: l, href: `#investment-p${i}` })), { label: name }];
 
   const header = (
-    <EntityHeader title={name} id="NG150017" onTitleMenu={() => toast('Investment activity')}
+    <EntityHeader title={name} id="INV-1042" onTitleMenu={() => toast('Investment activity')}
       status={<Indicator size="xs" type="gray">Draft</Indicator>}
       center={<StageProgress current={1} steps={invStages.map(label => ({ label }))} />}
       actions={<>
@@ -68,7 +68,7 @@ function ScreenInvestment({ bp, height }) {
       { title: 'In service', value: 'Dec 2031' },
     ]} />
     <p className="t-body-m-regular" style={{ margin: 0, color: 'var(--color-text-soft)', maxWidth: '72ch' }}>
-      Recent inspections raised several issues with the switchyard transformer in Anubis Nuclear Station Unit 1. It is not yet near end of life,
+      Recent inspections raised several issues with the switchyard transformer in Eastgate Nuclear Station Unit 1. It is not yet near end of life,
       but the reliability, safety and environmental risks need investment now. Both replacement and refurbishment were considered.</p>
     <Stack gap="200">
       <IFS.Inline gap="200" align="center" style={{ justifyContent: 'space-between' }}>
@@ -100,8 +100,8 @@ function ScreenInvestment({ bp, height }) {
       <AppShell height={height} title={name} module="Plan" /* tab title, rule 9.27 */
         navBar={<NavBar stages={DEMO_STAGES} defaultValue="plan" onChange={navStage} hasNotifications user={{ initials: 'JP', name: 'J. Parker' }}
           onSearch={() => toast('Search')} onSettings={() => toast('Settings')} onNotifications={() => toast('Notifications')} />}
-        sideNav={<SideNav title="Plan" items={invNav} defaultValue="anubis" defaultCollapsed /* collapsed so the header has room for StageProgress */
-          onSelect={id => id !== 'anubis' && id !== 'investments' && toast('This page isn’t part of this prototype')} />}
+        sideNav={<SideNav title="Plan" items={invNav} defaultValue="eastgate" defaultCollapsed /* collapsed so the header has room for StageProgress */
+          onSelect={id => id !== 'eastgate' && id !== 'investments' && toast('This page isn’t part of this prototype')} />}
         header={header}
         bottom={<ContextBar left={<DocumentsContext controller={docs} />}
           prompts={['Why replace, not refurbish?', 'What happens if we defer a year?']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
@@ -128,7 +128,7 @@ function ScreenInvestment({ bp, height }) {
         secondaryAction={{ label: 'Cancel', onClick: close }} primaryAction={{ label: 'Save', onClick: () => { toast('Details saved'); close(); } }}>
         <Stack gap="stack">
           <TextField label="Name" required value={name} onChange={v => setName(v)} />
-          <TextArea size="m" label="Description" defaultValue="Recent inspections raised several issues with the switchyard transformer in Anubis Nuclear Station Unit 1." />
+          <TextArea size="m" label="Description" defaultValue="Recent inspections raised several issues with the switchyard transformer in Eastgate Nuclear Station Unit 1." />
           <Select label="Owner" options={invOwners} value={owner} onChange={setOwner} />
           <Select label="Portfolio" options={['Nuclear', 'Renewables', 'Thermal']} defaultValue="Nuclear" />
         </Stack>

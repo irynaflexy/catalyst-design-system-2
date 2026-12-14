@@ -1,39 +1,39 @@
 // Screen 08 — Explore (map). EntityHeader variant="map" (search + filter dot), MapBar at the bottom, a Panel over the map (glass)
 // holding the asset hierarchy as a Tree with folder icons (short rows, ARIA tree), FloatingBar for the picked asset (Secondary + Primary,
 // arrow keys), a Drawer for its details (folded / small / large), a Popover with a Search inside, and a searchable MultiSelect in the drawer.
-// Data: the 12 Alpine Meadows pad-mount transformers (CLTDEMO assets 76500–76511, Pad-Mount Transformer Replacement Program V2).
+// Data: the 12 Cedar Hollow pad-mount transformers (invented assets, Pad-Mount Transformer Replacement Program).
 // The risk level per transformer is invented for the demo (the source has no score for these assets).
 const explorePins = [
   ['0002', 'danger', 120, 140], ['0003', 'warning', 260, 90], ['0004', 'neutral', 400, 150], ['0005', 'danger', 540, 110],
   ['0006', 'neutral', 680, 180], ['0007', 'warning', 820, 130], ['0008', 'neutral', 300, 320], ['0009', 'danger', 460, 360],
   ['0010', 'neutral', 620, 330], ['0011', 'warning', 780, 380], ['0018', 'neutral', 940, 300], ['0019', 'danger', 1080, 240],
-].map(([n, risk, x, y]) => ({ id: `pm-${n}`, name: `Alpine Meadows WD-LV-PM-${n}`, risk, x, y, inService: n === '0018' || n === '0019' ? 'Apr 8, 1945' : 'Jun 7, 1944' }));
+].map(([n, risk, x, y]) => ({ id: `pm-${n}`, name: `Cedar Hollow WD-LV-PM-${n}`, risk, x, y, inService: n === '0018' || n === '0019' ? 'Apr 8, 1945' : 'Jun 7, 1944' }));
 const exploreRiskLabel = { danger: 'High risk', warning: 'Medium risk', neutral: 'Low risk' };
 const exploreRiskIndicator = { danger: 'red', warning: 'orange', neutral: 'gray' };
 
 // Asset hierarchy (from the asset records' hierarchy paths), folders at every level, the transformers as leaves.
 const exploreTree = [
-  { id: 'wg', label: 'Whistler Group', children: [
+  { id: 'wg', label: 'Riverbend Group', children: [
     { id: 'el', label: 'Electrical', children: [
       { id: 'ed', label: 'Electrical distribution', children: [
         { id: 'pmt', label: 'Pad-mount transformer replacement program', children: [
-          { id: 'am', label: 'Alpine Meadows', children: explorePins.map(p => ({ id: p.id, label: p.name.replace('Alpine Meadows ', ''), folder: false })) },
+          { id: 'am', label: 'Cedar Hollow', children: explorePins.map(p => ({ id: p.id, label: p.name.replace('Cedar Hollow ', ''), folder: false })) },
         ] },
-        { id: 'poles', label: 'Whistler poles program', children: [{ id: 'p-1', label: 'Pole 235', folder: false }, { id: 'p-2', label: 'Pole 236', folder: false }] },
+        { id: 'poles', label: 'Riverbend poles program', children: [{ id: 'p-1', label: 'Pole 235', folder: false }, { id: 'p-2', label: 'Pole 236', folder: false }] },
       ] },
       { id: 'eg', label: 'Electrical generation', children: [
-        { id: 'anubis', label: 'Anubis Unit 2', children: [{ id: 'anubis-tx', label: 'Anubis Switchyard Transformer #1', folder: false }] },
-        { id: 'bacchus', label: 'Bacchus Station - Unit 01', children: [{ id: 'bacchus-g', label: 'Combustion turbine generator 011', folder: false }] },
+        { id: 'eastgate', label: 'Eastgate Unit 2', children: [{ id: 'eastgate-tx', label: 'Eastgate Switchyard Transformer #1', folder: false }] },
+        { id: 'ridgeway', label: 'Ridgeway Station - Unit 01', children: [{ id: 'ridgeway-g', label: 'Combustion turbine generator 011', folder: false }] },
       ] },
       { id: 'et', label: 'Electrical transmission', children: [{ id: 'row', label: 'Right of ways (corridors)', children: [{ id: 'pine', label: 'Corridor 919362849 Pine Ridge', folder: false }] }] },
     ] },
-    { id: 'gas', label: 'Gas', children: [{ id: 'eldo', label: 'Eldoradoville Station', children: [{ id: 'eldo-1', label: 'Regulator component 1', folder: false }, { id: 'eldo-2', label: 'Regulator component 2', folder: false }] }] },
+    { id: 'gas', label: 'Gas', children: [{ id: 'eldo', label: 'Brookfield Station', children: [{ id: 'eldo-1', label: 'Regulator component 1', folder: false }, { id: 'eldo-2', label: 'Regulator component 2', folder: false }] }] },
     { id: 'water', label: 'Water', children: [{ id: 'ww', label: 'Water & wastewater', children: [{ id: 'wm-100', label: 'Water main segment 0100', folder: false }] }] },
   ] },
 ];
 const exploreLayers = ['Assets', 'Feeders', 'Substations', 'Poles', 'Vegetation corridors', 'Flood zones', 'Wildfire risk', 'Customer density', 'Outages (last 30 days)', 'Work orders'];
-const exploreInvestments = ['Pad-Mount Transformer Replacement Program V2', 'Network Reliability Enhancement', 'Upgrade to Achilles Station Facilities', 'Whistler Poles Program',
-  'Anubis Switchyard Transformer Update', 'Athena Generator Upgrades', 'Bacchus Generator Upgrades', 'Franklin Grid Pipe Twinning', 'Middlebury Line - Increase Train Length']
+const exploreInvestments = ['Pad-Mount Transformer Replacement Program', 'Network Reliability Enhancement', 'Upgrade to Lakeside Station Facilities', 'Riverbend Poles Program',
+  'Eastgate Switchyard Transformer Update', 'Harbor Generator Upgrades', 'Ridgeway Generator Upgrades', 'Westfield Pipe Twinning', 'North Line - Increase Train Length']
   .map(v => ({ value: v, label: v }));
 
 function ScreenExplore({ bp, height }) {
@@ -47,7 +47,7 @@ function ScreenExplore({ bp, height }) {
   const [drawer, setDrawer] = React.useState(false);
   const [layerQ, setLayerQ] = React.useState('');
   const [layers, setLayers] = React.useState(['Assets', 'Feeders']);
-  const [linked, setLinked] = React.useState(['Pad-Mount Transformer Replacement Program V2']);
+  const [linked, setLinked] = React.useState(['Pad-Mount Transformer Replacement Program']);
   const [mapValues, setMapValues] = React.useState({ region: 'North', domain: 'Power', scale: '1:25k' });
   const [open, setOpen] = React.useState(['wg', 'el', 'ed', 'pmt', 'am']);
   const pin = explorePins.find(p => p.id === picked);
@@ -67,7 +67,7 @@ function ScreenExplore({ bp, height }) {
 
   return (
     <div style={{ width: '100%', height: '100%' }}>
-      <AppShell height={height} title="Alpine Meadows" module="Explore" /* tab title, rule 9.27 */
+      <AppShell height={height} title="Cedar Hollow" module="Explore" /* tab title, rule 9.27 */
         navBar={<NavBar stages={DEMO_STAGES} defaultValue="explore" onChange={navStage} hasNotifications user={{ initials: 'JP', name: 'J. Parker' }}
           onSearch={() => toast('Search')} onSettings={() => toast('Settings')} onNotifications={() => toast('Notifications')} />}
         sideNav={<SideNav title="Explore" defaultCollapsed defaultValue="map" items={[{ id: 'map', label: 'Map' }, { id: 'studies', label: 'Study areas' }]}
@@ -88,7 +88,7 @@ function ScreenExplore({ bp, height }) {
             { key: 'scale', label: 'Scale', options: ['1:5k', '1:25k', '1:100k'], zoom: true }]}
           tools={[{ icon: 'map-compass', label: 'Reset bearing', onClick: () => setView({ x: 40, y: 60, zoom: 1 }) }, { icon: 'map-location', label: 'My location', onClick: () => toast('My location') }]} />}>
         <div style={{ position: 'relative', height: '100%' }}>
-          <CanvasBackground view={view} onViewChange={setView} aria-label="Alpine Meadows map" style={{ position: 'absolute', inset: 0 }}>
+          <CanvasBackground view={view} onViewChange={setView} aria-label="Cedar Hollow map" style={{ position: 'absolute', inset: 0 }}>
             {/* two feeders: the first six transformers and the last six, each joined in order */}
             {shown.slice(1).map((p, i) => explorePins.indexOf(p) % 6 !== 0 && explorePins.indexOf(shown[i]) === explorePins.indexOf(p) - 1 &&
               <CanvasConnector key={'l' + p.id} from={{ x: shown[i].x, y: shown[i].y }} to={{ x: p.x, y: p.y }} />)}
@@ -103,7 +103,7 @@ function ScreenExplore({ bp, height }) {
             <FilterPanel inline kind="simple" title="Risk" options={['danger', 'warning', 'neutral'].map(v => ({ value: v, label: exploreRiskLabel[v] }))}
               value={risk} onChange={setRisk} onClearAll={() => setRisk([])} resultCount={shown.length} />
           </div>}
-          <FloatingBar open={!!pin && !drawer} category="Asset" categoryIcon="asset-type-transformer" item={pin ? pin.name.replace('Alpine Meadows ', '') : ''}
+          <FloatingBar open={!!pin && !drawer} category="Asset" categoryIcon="asset-type-transformer" item={pin ? pin.name.replace('Cedar Hollow ', '') : ''}
             badge={pin && <Indicator size="xs" type={exploreRiskIndicator[pin.risk]}>{exploreRiskLabel[pin.risk]}</Indicator>}
             secondaryAction={{ label: 'View details', onClick: () => setDrawer(true) }}
             primaryAction={{ label: 'Create idea', onClick: () => goScreen('filtering') }}

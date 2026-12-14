@@ -1,4 +1,4 @@
-import{I as n}from"./patterns-nav-bar-Dcols3KV.js";import{I as o}from"./theme-light-hOEnn7Da.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(s=>s.name==="Tree"),v={title:"Pattern helpers/Nav bar/Tree",component:o.Tree,tags:["autodocs","needs-review"],parameters:{docs:{description:{component:`> ⚠️ **Needs review** — check these against Figma:
+import{I as n}from"./patterns-nav-bar-BRMRXG0b.js";import{I as o}from"./theme-light-hOEnn7Da.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(s=>s.name==="Tree"),v={title:"Pattern helpers/Nav bar/Tree",component:o.Tree,tags:["autodocs","needs-review"],parameters:{docs:{description:{component:`> ⚠️ **Needs review** — check these against Figma:
 >
 > - Kit-only (A8, Dec 9): Figma builds the Plan tree from detached table cells; there is no tree component in the DS. The kit's Tree also draws the SideNav rows.
 

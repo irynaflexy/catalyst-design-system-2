@@ -1,35 +1,35 @@
 // Screen 07 — Home. A page with no entity: PageHeader, no bar (the orb and prompts float), HomeRowCard queue with
 // hover tools and reorder, clickable ContentCards with buttons (stretched title link), a long activity list in a ScrollArea,
-// and a long Menu for typeahead. Data: the Whistler decision queue (same names as the kit gallery and the Idea Pad).
+// and a long Menu for typeahead. Data: an invented decision queue (same names as the kit gallery and the Idea Pad).
 const homeQueue = [
   { id: 'q1', title: 'Northgate cluster · 7 aging feeders replacement', badge: 'Explore', description: '7 aging feeders serve Ridgeview Village and about 9,400 customers. Reliability risk is rising, flagged before failure, with an investment idea already drafted.', cpv: '$18.1M', vc: '1,345 V/$K', go: 'explore' },
   { id: 'q2', title: 'EastZone C · Transformer overload risk', badge: 'Explore', description: '3 zones over safe capacity ahead of peak', cpv: '$12.4M', vc: '1,986 V/$K', go: 'explore' },
   { id: 'q3', title: 'Ridgeline Substation · Protection relay fault', badge: 'Build', description: 'Relay protection upgrade serving West Corridor', cpv: '$8.6M', vc: '2,092 V/$K', go: 'filtering' },
-  { id: 'q4', title: 'Anubis switchyard transformer · Alternative ready', badge: 'Plan', description: 'Replace transformer is selected; spend starts in 2028', cpv: '$20.4M', vc: '3,760 V/$K', go: 'investment' },
+  { id: 'q4', title: 'Eastgate switchyard transformer · Alternative ready', badge: 'Plan', description: 'Replace transformer is selected; spend starts in 2028', cpv: '$20.4M', vc: '3,760 V/$K', go: 'investment' },
   { id: 'q5', title: 'Apollo SS · Tx bank 1 end-of-life replacement', badge: 'Explore', description: 'Lead transformer past expected life with a rising DGA trend', cpv: '$22.6M', vc: '4,876 V/$K', go: 'explore' },
   { id: 'q6', title: 'Harbor feeders · Underground cable refurbishment', badge: 'Explore', description: '4 salt-exposed cable sections flagged ahead of storm season', cpv: '$9.8M', vc: '1,583 V/$K', go: 'explore' },
 ];
 const homeMetrics = d => [{ value: d.cpv, label: 'CPV' }, { value: d.vc, label: 'V/C' }];
 
-// Recent items: real Whistler investments (CLTDEMO). The third title is long on purpose: it is cut with "…" and the full name shows in a tooltip.
+// Recent items: invented sample investments. The third title is long on purpose: it is cut with "…" and the full name shows in a tooltip.
 const homeRecent = [
-  { id: 'r1', title: 'Anubis Switchyard Transformer Update', description: 'NG150017 · Long term planning', meta: '$20.4M', href: '#investment' },
+  { id: 'r1', title: 'Eastgate Switchyard Transformer Update', description: 'INV-1042 · Long term planning', meta: '$20.4M', href: '#investment' },
   { id: 'r2', title: 'Q1 2026 Strategy Framework', description: 'Active framework · Value', meta: 'Active', href: '#dashboard' },
-  { id: 'r3', title: 'CCS: Carbon Capture and Storage - High Cost of Carbon Credits', description: '17A000399 · Initial', meta: '$2.03B', href: '#investment' },
-  { id: 'r4', title: 'Alpine Meadows pad-mount transformers', description: 'Study area · Explore', meta: '12 assets', href: '#explore' },
+  { id: 'r3', title: 'Carbon capture: high credit cost', description: '17A000399 · Initial', meta: '$2.03B', href: '#investment' },
+  { id: 'r4', title: 'Cedar Hollow pad-mount transformers', description: 'Study area · Explore', meta: '12 assets', href: '#explore' },
 ];
 
-// A long list (32 items) for the ScrollArea: who did what on which Whistler record.
-const homePeople = [['Helmut Epp', 'HE', 'blue'], ['Behzad Aalipur', 'BA', 'green'], ['Michael Brown', 'MB', 'orange'], ['Ken Ishiguro', 'KI', 'purple']];
+// A long list (32 items) for the ScrollArea: who did what on which record.
+const homePeople = [['Lee Morgan', 'HE', 'blue'], ['Dana Reyes', 'BA', 'green'], ['Michael Brown', 'MB', 'orange'], ['Sam Okafor', 'KI', 'purple']];
 const homeWhat = [
-  ['Updated the spend forecast', 'Anubis Switchyard Transformer Update', 'Plan'],
-  ['Asked for the asset condition', 'Alpine Meadows WD-LV-PM-0007', 'Explore'],
-  ['Submitted for approval', 'Whistler Poles Program', 'Plan'],
+  ['Updated the spend forecast', 'Eastgate Switchyard Transformer Update', 'Plan'],
+  ['Asked for the asset condition', 'Cedar Hollow PM-0007', 'Explore'],
+  ['Submitted for approval', 'Riverbend Poles Program', 'Plan'],
   ['Commented on an idea', 'Cedar Park Feeder Hardening Program', 'Build'],
   ['Published a framework', 'Q1 2026 Strategy Framework', 'Value'],
-  ['Changed the selected alternative', 'Athena Generator Upgrades', 'Plan'],
-  ['Added 3 documents', 'Upgrade to Achilles Station Facilities', 'Plan'],
-  ['Flagged a risk', 'Franklin Grid Pipe Twinning', 'Explore'],
+  ['Changed the selected alternative', 'Harbor Generator Upgrades', 'Plan'],
+  ['Added 3 documents', 'Upgrade to Lakeside Station Facilities', 'Plan'],
+  ['Flagged a risk', 'Westfield Pipe Twinning', 'Explore'],
 ];
 const homeActivity = Array.from({ length: 32 }, (_, i) => {
   const [name, initials, type] = homePeople[i % 4]; const [what, item, area] = homeWhat[i % 8];
@@ -37,16 +37,16 @@ const homeActivity = Array.from({ length: 32 }, (_, i) => {
 });
 const homeAreas = ['Plan', 'Explore', 'Build', 'Value'];
 
-// Every Whistler portfolio the user can jump to: long enough to try typeahead (type a letter in the open menu).
-const homePortfolios = ['Whistler Americas', 'Whistler Asia Pacific & Japan', 'Whistler Europe, Middle East & Africa', 'Capital Allocation',
+// Every portfolio the user can jump to: long enough to try typeahead (type a letter in the open menu).
+const homePortfolios = ['Riverbend Americas', 'Riverbend Asia Pacific & Japan', 'Riverbend Europe, Middle East & Africa', 'Capital Allocation',
   'Demo Portfolio', 'Drinking Water', 'Electrical Distribution', 'Electrical Generation', 'Electrical Transmission', 'Gas Distribution',
-  'Gas Transmission', 'Highways & Roads', 'Nuclear', 'Public Transit', 'Railway', 'Renewables', 'Standard Model Investments', 'Thermal', 'Wastewater'];
+  'Gas Transmission', 'Highways & Roads', 'Nuclear', 'Public Transit', 'Railway', 'Renewables', 'Standard investments', 'Thermal', 'Wastewater'];
 
 function ScreenHome({ bp, height }) {
   const { AppShell, NavBar, PageHeader, Button, Menu, HomeRowCard, ContentCard, ScrollArea, NotificationCard, Search, FilterPanel, Stack, Inline } = IFS;
   const toast = useToast();
   const [queue, setQueue] = React.useState(homeQueue.slice(1));
-  const [portfolio, setPortfolio] = React.useState('Whistler Americas');
+  const [portfolio, setPortfolio] = React.useState('Riverbend Americas');
   const [q, setQ] = React.useState('');
   const [areas, setAreas] = React.useState([]);
   const [filterOpen, setFilterOpen] = React.useState(false);

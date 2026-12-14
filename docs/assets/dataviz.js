@@ -13,7 +13,7 @@
   const k = T.kit || {};
   $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Charts are the kit’s own components; token values are generated from dist/tokens.json.`;
 
-  /* ---------- Sample data: Whistler-style capital planning figures ---------- */
+  /* ---------- Sample data: sample capital planning figures ---------- */
   const Q = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6'];
   const YEARS = ['FY25', 'FY26', 'FY27', 'FY28', 'FY29'];
   const NAMES = ['Substations', 'Transmission', 'Distribution', 'Meters', 'Fleet', 'Facilities'];

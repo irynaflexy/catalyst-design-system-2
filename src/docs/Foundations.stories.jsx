@@ -160,7 +160,7 @@ function TypePage() {
         <span>.{s}{retired(s) && <span className="t-body-s-regular" style={{ color: 'var(--color-text-softer)' }}> · retired, don't use (no uppercase text)</span>}</span>,
         ...DENSITIES.map(([d]) => (
           <div data-density={d} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-100)' }}>
-            <span ref={el => { refs.current[`${s}|${d}`] = el; }} className={s}>Whistler Group</span>
+            <span ref={el => { refs.current[`${s}|${d}`] = el; }} className={s}>Riverbend Group</span>
             <span className="t-body-s-regular" style={{ color: 'var(--color-text-softer)' }}>{m[`${s}|${d}`] || ''}</span>
           </div>
         )),

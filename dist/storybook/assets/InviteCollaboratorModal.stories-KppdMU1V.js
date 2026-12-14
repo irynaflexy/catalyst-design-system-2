@@ -1,4 +1,4 @@
-import{I as s}from"./patterns-collaboration-BWFBuQgn.js";import{I as n}from"./theme-light-hOEnn7Da.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=s.find(o=>o.name==="InviteCollaboratorModal"),f={title:"Pattern helpers/Collaboration/InviteCollaboratorModal",component:n.InviteCollaboratorModal,tags:["autodocs","needs-review"],parameters:{docs:{description:{component:`> ⚠️ **Needs review** — check these against Figma:
+import{I as s}from"./patterns-collaboration-CxAf9ws_.js";import{I as n}from"./theme-light-hOEnn7Da.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=s.find(o=>o.name==="InviteCollaboratorModal"),f={title:"Pattern helpers/Collaboration/InviteCollaboratorModal",component:n.InviteCollaboratorModal,tags:["autodocs","needs-review"],parameters:{docs:{description:{component:`> ⚠️ **Needs review** — check these against Figma:
 >
 > - What's the difference between the Edit brief "medium" and "high" frames?
 
