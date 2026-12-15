@@ -298,7 +298,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-table-card__bar > :last-child:not(:first-child){width:22.5rem;flex:none}
 /* Narrow content area (below 600): the search goes full width on its own row, like PageHeader */
 @container content (max-width:37.4375rem){
-  .ifs-table-card__bar > .ifs-smart-search:last-child:not(:first-child){width:100% !important} /* overrides SmartSearch's own width prop */
+  .ifs-table-card__bar > .ifs-smart-search:last-child:not(:first-child){width:100% !important} /* overrides Search cooper's own width prop */
 }
 /* Filter with counts: SegmentedControl from 600 up, a Select below (A11Y H8, decided Nov 26). display:contents keeps the bar's layout. */
 .ifs-table-card__filter{display:contents}

@@ -232,7 +232,7 @@ function NotificationButton({ label = 'Notifications', ...p }) { return <ExtrasD
 // Figma: icon-button-comment (2563:8153). Tertiary S; hasNew ("Has a new comment?") shows the danger dot.
 function CommentButton({ label = 'Comments', ...p }) { return <ExtrasDotButton kind="comment" icon="system-comment" type="tertiary" label={label} {...p} />; }
 // Figma: icon-button-filter (6955:768). Tertiary S; hasNew = filters applied.
-// shape round: 28px circle with the --color-border-input outside stroke (next to a SmartSearch, explore-header).
+// shape round: 28px circle with the --color-border-input outside stroke (next to a Search cooper, explore-header).
 function FilterButton({ label = 'Filters', ...p }) { return <ExtrasDotButton kind="filter" icon="system-filter" type="tertiary" label={label} {...p} />; }
 // Figma: icon-button-arrow (6349:61950). Tertiary S |→ (direction right, the library default) or ←| (direction left: the
 // expand button of a collapsed panel rail, which the pattern screens draw as type ghost). hasNew = danger dot; dot warning = orange.

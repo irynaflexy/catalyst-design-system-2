@@ -1,4 +1,4 @@
-# Catalyst Design System 2.0.17 — components and patterns
+# Catalyst Design System 2.1.0 — components and patterns
 
 The catalogue: which component to use for what, then how the patterns work. Rules live in [rules.md](rules.md) and are referenced by number, not repeated. Full props: [`dist/api.md`](../dist/api.md). Figma keys, node ids, variant axes and review items: [figma.json](figma.json).
 
@@ -486,7 +486,7 @@ Presets (CN-4, owner Dec 14): Version history and Approval chain are presets of 
 
 Legacy cards (rule 14.8). Legacy sets with no kit component: question-card, portfolio-card, submodel-card, impact-usage-card, photo-item, photo-gallery, capex-card, create-card, duplicate-framework-card. Kit-built legacy cards follow.
 Recipes for the legacy sets (K13, owner Dec 8; CD-20, Dec 10): build them from kit parts, no new component.
-- portfolio-card (1440:5847): `Card` with the portfolio name as the title (link to the portfolio), one cut-off line of key figures as the description ("$2.14B · 87 investments · …"), and a `Badge` at the end for its mode ("Auto-action"); loading = the ContentCard skeleton.
+- portfolio-card (1440:5847): `Card` with the portfolio name as the title (link to the portfolio), one cut-off line of key figures as the description ("$2.14B · 87 investments · …"), and a `Badge` at the end for its mode ("Auto-action"); loading = the Card skeleton.
 - create-card (1557:2849): `Card` with `onClick`, the title saying what it does ("Upload a document") and a description of what happens next; the arrow shows on hover; disabled gives the reason (rule 9.10).
 - duplicate-framework-card (2479:26951): `Card` with a `Checkbox` in `control` (named by the title) for picking one or several frameworks; disabled gives the reason.
 - capex-card (2095:9245): a folding `Card` (caret + title + `Checkbox` in the head; open: description, a `Badge` for the goal it aligns with, then sections of `Card kind="stat"` S values and label / value rows).
@@ -502,7 +502,7 @@ Use: An uploaded document. Its look is still to compare side by side with `Colla
 
 With `onClick` (2.0.7, final audit M4) the open action is one button stretched over the card, the actions its siblings; the loading card is `role="img"` ("Loading {name}"). Pressing it shows the `--color-surface-raised-pressed` step (CD-14, Dec 10).
 
-### stat-capital-flow-card · `StatCard compare`
+### stat-capital-flow-card · `Card kind="stat" compare`
 Use: Capital-flow metric.
 
 ### collaborator · `CollaboratorRow`
@@ -749,7 +749,7 @@ Use: Bridge from a start value to an end value through increments. Totals neutra
 Use: Hierarchical part-to-whole by area. Squarified tiles, grouped by `group` (groups laid out first, then their items, so a group stays together), a 1 card-colour gap between tiles. Each group takes a family (`groups[].color`, as `StackedColumnChart levels`); its biggest item takes the family's dark colour (the legend swatch) and the next ones step up the ramp. The legend names the groups (hovering one dims the others). Name and value sit inside a tile when they fit, in `--color-text` or `--color-text-inverse` by contrast (rule 10.11); hover or focus a tile and the others dim; the tooltip gives the value (with `delta`) and its `details` breakdown; arrow keys move between tiles. The table view lists item, group, value and share.
 
 ### chart-gauge · `GaugeChart`
-Use: One KPI against one reference value; the arc in slot 1, as thick as the donut ring, `--radius-mark` ends; the centre metric is the StatCard S value (rule 10.11).
+Use: One KPI against one reference value; the arc in slot 1, as thick as the donut ring, `--radius-mark` ends; the centre metric is the stat card S value (rule 10.11).
 Marks (8-G1, owner Dec 14, option D): `target` and the peer median (`reference`) are the same length, centred on the band, 2 px `--color-text` with a `--color-border-chart-gap` halo; target solid, peer median dashed. The track shade is still open (owner, Dec 15).
 
 ### chart-funnel · `FunnelChart`
@@ -937,10 +937,10 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 | Pattern | Use when the screen involves… | Main parts |
 |---|---|---|
 | Nav bar | the app shell: stages, sidebars per stage, collapsed nav, the notification tray | NavBar, SideNav, Tree, EntityHeader variant="map", NotificationTray |
-| Table | any list of records: filters with counts, search, sort, ranking, rename, preview, columns | DataTable, ColumnFilter, TableToolbar, SmartSearch |
+| Table | any list of records: filters with counts, search, sort, ranking, rename, preview, columns | DataTable, ColumnFilter, TableToolbar, Search cooper |
 | Cooper | the AI assistant: chat sizes, answers, history and folders, recommendations | CooperChat, ChatCompactPanel, ChatFullPanel, CooperMessage, HistoryPanel, CooperRecommendations |
 | Documents | Cooper's document context in the ContextBar: upload, remove, read-only, errors | DocumentsContext, DocumentsPopover, DocumentRow, ContextBar |
-| Widget builder | dashboards and reports made of widgets: add, reorder, resize, undo | WidgetBoard, WidgetFrame, WidgetsDrawer, StatCard, WidgetCard |
+| Widget builder | dashboards and reports made of widgets: add, reorder, resize, undo | WidgetBoard, WidgetFrame, WidgetsDrawer, Card kind="stat", WidgetCard |
 | Collaboration | people on a record: invite, roles, reminders, remove | CollaboratorsMenu, CollaboratorsPanel, InviteCollaboratorModal |
 | Comments | comments on canvas nodes: pins, threads, mentions, resolve, the drawer | CommentPin, CommentDrawerCard, CommentsPanel, CommentCallout |
 | Approval chain | review and approval: approve, request revisions, push, publish | ApprovalChainTable, ApprovalChainPanel, ReadinessEvaluation, SplitButton |
