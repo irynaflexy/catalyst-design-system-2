@@ -157,6 +157,10 @@
 .ifs-chart__legend > .ifs-dv-legend{padding-block:var(--space-50);font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking)} /* legend labels Body/S (rule 10.11) */
 .ifs-chart__legend--beside{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start}
 .ifs-chart__legend-more{color:var(--color-text-softer)}
+/* fx-title (Dec 14): "+N more" is a focusable trigger for the kit Tooltip (the Tooltip wraps it, so it sets its own legend type) */
+button.ifs-chart__legend-more{margin:0;border:0;background:none;padding-block:var(--space-50);padding-inline:0;border-radius:var(--radius-control);cursor:default;
+  font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking)}
+button.ifs-chart__legend-more:focus-visible,.ifs-dv-header__subtitle[tabindex]:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-control)}
 
 /* ================= data-viz-modal-organism (4440:32681) / chart-info-modal tooltip ================= */
 .ifs-dv-tooltip{display:flex;flex-direction:column;gap:var(--space-stack);box-sizing:border-box;width:16rem;padding:var(--space-inset);
@@ -212,7 +216,7 @@
 .ifs-chart__end-label{font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking);fill:var(--color-text-soft)} /* D4: line names at the line ends */
 .ifs-chart__point--on{stroke:var(--color-surface-page);stroke-width:2}
 .ifs-chart__cell--on{stroke:var(--color-data-viz-reference);stroke-width:1.5}
-/* BETA, not reviewed (owner Dec 10, DV-7 / DV-8): box plot and treemap marks. Whiskers and the outlier ring take the series colour (set in
+/* Not reviewed yet (owner Dec 10, DV-7 / DV-8; beta tag removed Dec 14): box plot and treemap marks. Whiskers and the outlier ring take the series colour (set in
    charts.jsx); the median is the reference colour across the box (the card-colour gap colour on the white peer box) */
 .ifs-chart__whisker{stroke-width:var(--border-width-default)}
 .ifs-chart__median{stroke-width:var(--border-width-selected)}
@@ -222,6 +226,8 @@
 /* One chart text scale (rule 10.11): axis, legend and end labels Body/S; in-chart data labels Label/S/medium; tooltip title Label/M/medium, values Label/M;
    the donut and gauge centre metric = the StatCard S value (H3), its label Body/S */
 .ifs-chart__axis{font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking);fill:var(--color-text-softer);font-variant-numeric:var(--font-numeric)}
+.ifs-chart__track{fill:var(--color-border)} /* DV-3/4 A: BarChart track to max, the bar and ring track colour (6-R1 E) */
+.ifs-chart__bubble{stroke-width:var(--border-width-default)} /* 8-U1 D: the solid edge in the series colour (stroke set per bubble) */
 .ifs-chart__value{font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking);fill:var(--color-text);font-variant-numeric:var(--font-numeric)}
 .ifs-chart__slice-label{font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking);fill:var(--color-text);pointer-events:none;font-variant-numeric:var(--font-numeric)}
 .ifs-chart__center{font:var(--font-heading-h3-medium);letter-spacing:var(--font-heading-h3-medium-tracking); /* the StatCard S value (rule 10.11) */fill:var(--color-text);font-variant-numeric:var(--font-numeric)}
@@ -269,15 +275,18 @@
 /* ================= evidence-strength-bar-molecule (67:6634) ================= */
 .ifs-evidence{display:flex;flex-direction:column;gap:var(--space-150);min-width:0;width:100%}
 .ifs-evidence__title{color:var(--color-text-soft);font:var(--font-heading-h3-medium);letter-spacing:var(--font-heading-h3-medium-tracking)} /* Heading/H3 */
-.ifs-evidence__bar{position:relative;display:flex;height:24px} /* px: chart geometry */
-.ifs-evidence__seg{--seg:var(--color-background-danger-strong);flex:1;position:relative}
-.ifs-evidence__seg--review{--seg:var(--color-background-warning-strong)}
-.ifs-evidence__seg--approve{--seg:var(--color-background-success-strong)}
+.ifs-evidence__bar{--evidence-band-top:14px /* px: chart geometry, the active band's top edge (the pointer's tip touches it) */;position:relative;display:flex;height:24px /* px: chart geometry */;
+  margin-block-start:var(--space-400) /* 8-E1: room for the raised value label, so it clears the title */}
+/* 8-E1 B (owner Dec 14): the bands take the status icon roles, both themes (was --color-background-danger / -warning / -success-strong) */
+.ifs-evidence__seg{--seg:var(--color-icon-danger);flex:1;position:relative}
+.ifs-evidence__seg--review{--seg:var(--color-icon-warning)}
+.ifs-evidence__seg--approve{--seg:var(--color-icon-success)}
 /* inactive bands: thin dotted line in the band's system colour (Figma: 2px frame of dots) */
 .ifs-evidence__seg::before{content:"";position:absolute;left:0;right:0;top:17px;height:2px; /* ltr: evidence scale reads left to right */
   background:repeating-linear-gradient(90deg,var(--seg) 0 2px,transparent 2px 4px) /* dot spacing */} /* ltr: dash pattern */
-.ifs-evidence__seg--on::before{top:14px;height:8px;border-radius:var(--radius-pill);background:var(--seg)}
-.ifs-evidence__marker{position:absolute;top:-9px;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%)}
+.ifs-evidence__seg--on::before{top:var(--evidence-band-top);height:8px;border-radius:var(--radius-pill);background:var(--seg)}
+/* 8-E1: the pointer sits right above the band, its tip touching the band's top edge (0 px), never on it; position from the band geometry */
+.ifs-evidence__marker{position:absolute;bottom:calc(100% - var(--evidence-band-top));display:flex;flex-direction:column;align-items:center;transform:translateX(-50%)}
 .ifs-evidence__value{color:var(--color-text);font:var(--font-label-l-medium);letter-spacing:var(--font-label-l-medium-tracking);font-variant-numeric:var(--font-numeric)} /* Label/L/medium */
 .ifs-evidence__pointer{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:8px solid var(--color-text)} /* ltr: evidence scale reads left to right */
 .ifs-evidence__caption{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-stack);color:var(--color-text-softer);
@@ -299,12 +308,14 @@
   .ifs-chart svg :is(path.ifs-chart__mark,rect.ifs-chart__mark,.ifs-chart__slice,.ifs-chart__mark > path:not(.ifs-chart__line),.ifs-chart__gauge-track){
     fill:Canvas;stroke:CanvasText;stroke-width:var(--border-width-selected);fill-opacity:1}
   .ifs-chart svg .ifs-chart__line{stroke:CanvasText}
-  .ifs-chart svg :is(.ifs-chart__whisker,.ifs-chart__median,.ifs-chart__outlier){stroke:CanvasText} /* box plot (beta) */
+  .ifs-chart svg :is(.ifs-chart__whisker,.ifs-chart__median,.ifs-chart__outlier){stroke:CanvasText} /* box plot */
   .ifs-chart svg g.ifs-chart__mark > rect{fill:Canvas;stroke:CanvasText;stroke-width:var(--border-width-selected)}
   /* rule 10.13: the actual zone may disappear; the Today line and its label, the "Actual" label (ref-label above) and the plan line stay CanvasText */
   .ifs-chart svg .ifs-chart__actual-zone{fill:none}
   .ifs-chart svg .ifs-chart__plan{stroke:CanvasText}
   .ifs-chart svg .ifs-chart__plan-edge{stroke:Canvas} /* the plan line's card-colour edge (final check A11Y M3) */
+  .ifs-chart svg .ifs-chart__gauge-mark{stroke:CanvasText}
+  .ifs-chart svg .ifs-chart__gauge-mark-gap{stroke:Canvas} /* 8-G1: gauge target / peer median, as the plan line */
   .ifs-chart svg .ifs-chart__fc-point{fill:CanvasText;stroke:none}
   .ifs-chart svg .ifs-chart__fc-point--stroke{fill:none;stroke:CanvasText;stroke-width:var(--border-width-selected)}
   .ifs-chart svg .ifs-chart__gauge-arc{fill:CanvasText;stroke:CanvasText}

@@ -290,6 +290,25 @@ function Legend({ items = [], layout = 'inline', showValues = true, align = 'cen
 // slot = always-visible end node (Figma "Slot"; the chart card's Evidence button).
 // The controls sit in one row (.ifs-dv-header__controls); on the chart card that row is the title row (item 11: titles line up in every card,
 // with or without a subtitle).
+// fx-title (Dec 14, G8 fixes): a cut-off subtitle shows its full text in the kit Tooltip (hover, and keyboard focus: the cut subtitle becomes
+// a tab stop), never a native title.
+function DvSubtitle({ text }) {
+  const ref = React.useRef(null);
+  const [cut, setCut] = React.useState(false);
+  const plain = typeof text === 'string' || typeof text === 'number' ? String(text) : null;
+  React.useLayoutEffect(() => {
+    const el = ref.current; if (!el || plain == null) { setCut(false); return undefined; }
+    const check = () => setCut(IFS.isTruncated(el));
+    check();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(check) : null;
+    ro && ro.observe(el);
+    return () => ro && ro.disconnect();
+  }, [plain]);
+  return <>
+    <span ref={ref} className="ifs-dv-header__subtitle" tabIndex={cut && plain != null ? 0 : undefined}>{text}</span>
+    {cut && plain != null && IFS.Tooltip && <IFS.Tooltip anchor={ref} content={plain} when={IFS.isTruncated} />}
+  </>;
+}
 function DataVizHeader({ title, subtitle, state, segments, segmentValue, defaultSegmentValue, onSegmentChange, button, onEdit, onDelete, onMore,
   draggable = true, hoverActions, viewSwitch, slot, className, ...rest }) {
   const icons = (onEdit || onDelete || onMore) && <>
@@ -302,7 +321,7 @@ function DataVizHeader({ title, subtitle, state, segments, segmentValue, default
       <div className="ifs-dv-header__left">
         {draggable && <span className="ifs-dv-header__drag" aria-hidden="true"><IFS.Icon name="system-drag-and-drop" size={16} /></span>}
         <span className="ifs-dv-header__title">{title}</span>
-        {subtitle != null && subtitle !== '' && <span className="ifs-dv-header__subtitle" title={typeof subtitle === 'string' ? subtitle : undefined}>{subtitle}</span>}
+        {subtitle != null && subtitle !== '' && <DvSubtitle text={subtitle} />}
       </div>
       <div className="ifs-dv-header__controls">
         {segments && <IFS.SegmentedControl size="m" options={segments} value={segmentValue} defaultValue={defaultSegmentValue ?? (segments[0] && (segments[0].value ?? segments[0]))} onChange={onSegmentChange} />}
@@ -373,7 +392,8 @@ function useCardMove(ref, { enabled, title, onMove, onMoveEnd, onDragEnd, fallba
   return { picked, pick, onKeyDown, style };
 }
 
-// Item 9: below 26rem (416 px) of outer card width (a quarter of a 1440 dashboard), Edit with Cooper moves from its own button into ⋯.
+// Item 9: below 26rem (416 px) of outer card width (a quarter of a 1440 dashboard), Edit with Cooper moves from its own button into ⋯
+// (and the Chart / Table switch too, 8-A B, Dec 14).
 const NARROW_CARD_REM = 26;
 function useNarrow(ref, enabled) {
   const [narrow, setNarrow] = React.useState(false);
@@ -398,7 +418,8 @@ const VIEW_OPTIONS = [{ value: 'chart', icon: 'chart', label: 'Chart' }, { value
 // Header (items 9 and 11, Nov 25): title (H4, --color-text) with an optional one-line subtitle (Body/M, --color-text-soft) under it; the
 // 6-dot drag handle sits in the start inset on hover / keyboard focus (the title never moves). At the end: [hover / focus: Edit with Cooper
 // (onEditWithCooper; false hides it; inside ⋯ on cards under 416 px), ⋯ (Move, then menuItems), actions] · Chart / Table switch (icon-only
-// SegmentedControl M, when onViewChange is set; `view` = 'chart' | 'table') · Evidence button (onCooper; always visible). A chart's own
+// SegmentedControl M, when onViewChange is set; `view` = 'chart' | 'table'; 8-A B, owner Dec 14: on cards under 416 px it moves into ⋯ as
+// "Show as table" / "Show as chart", so the title keeps its room) · Evidence button (onCooper; always visible). A chart's own
 // control (header.segments, e.g. Year / Quarter) stays first. description = screen-reader text for the chart (aria-describedby; also at the
 // top of the table view); never shown on the card (WCAG 1.1.1 is met by it and the table view; the visible "show descriptions" setting was
 // removed Nov 30).
@@ -421,8 +442,10 @@ function DataVizCard({ variant = 'organism', state, title, subtitle, description
   const mv = useCardMove(ref, { enabled: canMove, title, onMove, onMoveEnd, onDragEnd });
   if (variant === 'chart') {
     const cooper = onEditWithCooper !== false;
+    const switchable = onViewChange && !hideControls, asTable = (view || 'chart') === 'table';
     const items = [
       cooper && narrow && { label: 'Edit with Cooper', icon: 'cooper-system-icon', onClick: onEditWithCooper || undefined },
+      switchable && narrow && { label: asTable ? 'Show as chart' : 'Show as table', icon: asTable ? 'chart' : 'system-table', onClick: () => onViewChange(asTable ? 'chart' : 'table') }, // 8-A B
       canMove && { label: 'Move', icon: 'system-drag-and-drop', onClick: mv.pick },
       ...(menuItems || []),
     ].filter(Boolean);
@@ -440,7 +463,7 @@ function DataVizCard({ variant = 'organism', state, title, subtitle, description
             {items.length > 0 && <IFS.Menu more="More actions" items={items} />}
             {actions}
           </> : undefined}
-          viewSwitch={onViewChange && !hideControls ? <IFS.SegmentedControl iconOnly size="m" className="ifs-dv-header__view" aria-label="View as"
+          viewSwitch={switchable && !narrow ? <IFS.SegmentedControl iconOnly size="m" className="ifs-dv-header__view" aria-label="View as"
             options={VIEW_OPTIONS} value={view || 'chart'} onChange={onViewChange} /> : undefined}
           slot={hideControls ? undefined : <IFS.EvidenceButton onClick={onCooper} /* the kit's one name, "Evidence chain" (button.jsx) */ />} />}
         {description && <p id={descId} className="ifs-sr-only">{description}</p>}
@@ -623,7 +646,7 @@ function ChartSkeleton({ kind = 'bars', height, title }) {
         <svg className="ifs-chart__svg" width={W} height={H} aria-hidden="true">
           {kind === 'ring' ? (
             <circle cx={W / 2} cy={H / 2} r={Math.max(8, Math.min(H, W) / 2 - 24)} fill="none" className="ifs-chart__skel-stroke ifs-sk" strokeWidth={Math.max(8, Math.min(H, W) / 6)} />
-          ) : kind === 'tiles' ? squarify([48, 22, 15, 31, 12, 8, 6], { x: 0, y: 0, w: W, h: H }).map((t, i) => /* TreemapChart (beta): the tile layout */
+          ) : kind === 'tiles' ? squarify([48, 22, 15, 31, 12, 8, 6], { x: 0, y: 0, w: W, h: H }).map((t, i) => /* TreemapChart: the tile layout */
             <rect key={i} x={t.x} y={t.y} width={Math.max(0, t.w - GAP_MARK)} height={Math.max(0, t.h - GAP_MARK)} rx={R_MARK} className="ifs-chart__skel ifs-sk" />
           ) : <>
             {[0, 1, 2, 3, 4].map(i => { const y = yB - (i * (yB - yT)) / 4; return <g key={i}>
@@ -631,7 +654,7 @@ function ChartSkeleton({ kind = 'bars', height, title }) {
               <rect x={4} y={y - 4} width={[16, 24, 28, 28, 30][i]} height={8} rx={2} className="ifs-chart__skel ifs-sk" />
             </g>; })}
             {hs.map((h, i) => <g key={i}>
-              {kind === 'boxes' /* BoxPlotChart (beta): a box per category */
+              {kind === 'boxes' /* BoxPlotChart: a box per category */
                 ? <rect x={x0 + band * i + band * 0.32} y={yB - h * (yB - yT) * 0.7} width={band * 0.36} height={(yB - yT) * 0.3} rx={2} className="ifs-chart__skel ifs-sk" />
                 : <path d={barPath(x0 + band * i + band * 0.22, yB - h * (yB - yT) * 0.84, band * 0.56, h * (yB - yT) * 0.84)} className="ifs-chart__skel ifs-sk" />}
               <rect x={x0 + band * i + band * 0.2} y={yB + 10} width={band * 0.6} height={8} rx={2} className="ifs-chart__skel ifs-sk" />
@@ -655,7 +678,7 @@ function useDelayed(on, ms = 300) {
 }
 
 // Legend row (below the plot, centred, D4): max 2 lines; entries that would start a third line are replaced by "+N more"
-// (their names in its tooltip; every value is in the table view).
+// (their names in the kit Tooltip on a focusable "+N more", fx-title Dec 14, no native title; every value is in the table view).
 function LegendRow({ children, beside }) {
   const ref = React.useRef(null);
   const kids = React.Children.toArray(children).filter(Boolean);
@@ -683,7 +706,9 @@ function LegendRow({ children, beside }) {
   return (
     <div ref={ref} className={IFS.cx('ifs-chart__legend', beside && 'ifs-chart__legend--beside')}>
       {shown}
-      {hidden.length > 0 && <span className="ifs-dv-legend ifs-chart__legend-more" title={hidden.map(k => k.props.label).join(', ')}>+{hidden.length} more</span>}
+      {hidden.length > 0 && (IFS.Tooltip
+        ? <IFS.Tooltip content={hidden.map(k => k.props.label).join(', ')}><button type="button" className="ifs-dv-legend ifs-chart__legend-more">+{hidden.length} more</button></IFS.Tooltip>
+        : <span className="ifs-dv-legend ifs-chart__legend-more">+{hidden.length} more</span>)}
     </div>
   );
 }
@@ -931,11 +956,11 @@ function RefLines({ refs, L, x0 = L.x0, x1 = L.x1 }) {
 // forecast is the default and unmarked: bars and lines are always solid in the series colour. Over time, when actuals are shown, a "Today"
 // line (1 px solid --color-border-strong, "Today" at its top) splits the chart and a faint zone behind the past periods is labelled "Actual"
 // (Body/S, --color-text-soft, at the zone's top start); both only when the chart has past and future periods. Plan = a short line across
-// each bar (a bullet-chart target, 3 px, a little wider than the bar) in the strong neutral text colour, never a data-viz colour; on a line
+// each bar (a bullet-chart target, 2 px with a 1 px card-colour edge each side, a little wider than the bar) in the strong neutral text colour, never a data-viz colour; on a line
 // chart a thin 1 px line in the same neutral. Forced colours: the zone may disappear; the Today line, its label, "Actual" and the plan line
 // stay CanvasText (charts.css).
 const PLAN_INK = 'var(--color-text)'; // the strong neutral text colour (white in Dark)
-const PLAN_W = 3, PLAN_OVER = 4; // px: chart geometry, the plan line's thickness and how far it reaches past each side of the bar
+const PLAN_W = 2, PLAN_OVER = 4; // px: chart geometry, the plan line's thickness (8-B, owner Dec 14: 2 px ink + 1 px card-colour edge each side on every bar chart; was 3) and how far it reaches past each side of the bar
 // The plan line carries a 1 px card-colour edge on each side (the chart gap, rule 10.9), so it stays visible over the light slots
 // (final check A11Y M3, Nov 30: white on slot 4 alone is 1.31:1)
 const PLAN_EDGE = 'var(--color-border-chart-gap)';
@@ -943,6 +968,13 @@ function PlanLine({ x1, x2, y, className }) {
   return <>
     <line x1={x1} x2={x2} y1={y} y2={y} stroke={PLAN_EDGE} strokeWidth={PLAN_W + 2} className={IFS.cx(className, 'ifs-chart__plan-edge')} />
     <line x1={x1} x2={x2} y1={y} y2={y} stroke={PLAN_INK} strokeWidth={PLAN_W} className={IFS.cx(className, 'ifs-chart__plan')} />
+  </>;
+}
+// DV-3/4 (owner Dec 14): BarChart's target = the plan line turned 90°: 2 px ink with the 1 px card-colour edge each side, across the bar.
+function TargetLine({ x, y1, y2, className }) {
+  return <>
+    <line x1={x} x2={x} y1={y1} y2={y2} stroke={PLAN_EDGE} strokeWidth={PLAN_W + 2} className={IFS.cx(className, 'ifs-chart__plan-edge')} />
+    <line x1={x} x2={x} y1={y1} y2={y2} stroke={PLAN_INK} strokeWidth={PLAN_W} className={IFS.cx(className, 'ifs-chart__plan')} />
   </>;
 }
 // "Today" = the last actual point: forecastFrom (an index or a label); without it, the datum before the first `forecast: true` one (deprecated).
@@ -1071,14 +1103,21 @@ function HistogramChart({ values, bins = 10, binWidth, binFormat, data, valueLab
 // Props: as ColumnChart + sort (true = biggest first), labelWidth (category column, default 96; 'auto' = the widest label). Values are labelled at the bar end.
 // color on a datum (a data-viz colour, as `color`) colours that bar only (2.0.8, Q7: the impact-distribution bars keep loss / no change / gain).
 // references = [{ value, label }] (rule 10.13): vertical dashed lines, labelled at their top end.
+// DV-3/4 A (owner Dec 14; Figma "meter bar with track" + bullet): track = the most each bar could reach (a number, e.g. 40 for a 40 % cap; true =
+// the axis max): a --color-border track behind every bar, and the value sits at the end of the track. target: <number> on a datum = a 2 px
+// --color-text line across that bar with the card-colour edge (as the plan line); "Target" (targetLabel) in the legend, tooltip and table.
 function BarChart(props) {
-  const { valueLabel = 'Value', referenceLabel = 'Peer median', rangeLabel = 'Peer range', color = 1, format = defaultFormat, tooltip, sort = false, labelWidth = 96 } = props;
+  const { valueLabel = 'Value', referenceLabel = 'Peer median', rangeLabel = 'Peer range', targetLabel = 'Target', color = 1, format = defaultFormat, tooltip, sort = false, labelWidth = 96, track } = props;
   const refs = refList(props.references);
   const data = sort ? [...(props.data || [])].sort((a, b) => b.value - a.value) : (props.data || []);
   const p = usePlot(props);
   const hasRef = data.some(d => d.reference != null);
   const hasRange = data.some(d => rangeOf(d));
-  const max = Math.max(0, ...finite([...data.flatMap(d => [d.value, d.reference, rangeOf(d) && rangeOf(d)[1]]), ...refs.map(r => Number(r.value))]));
+  const tgtOf = d => (d && typeof d.target === 'number' && Number.isFinite(d.target) ? d.target : null);
+  const hasTarget = data.some(d => tgtOf(d) != null);
+  const dataMax = Math.max(0, ...finite([...data.flatMap(d => [d.value, d.reference, tgtOf(d), rangeOf(d) && rangeOf(d)[1]]), ...refs.map(r => Number(r.value))]));
+  const trackMax = typeof track === 'number' && Number.isFinite(track) ? track : track ? dataMax : null;
+  const max = Math.max(dataMax, trackMax || 0);
   const valW = Math.max(0, ...data.map(d => p.measure(format(d.value)))) + 12;
   const lw = labelWidth === 'auto' ? Math.ceil(Math.max(0, ...data.map(d => p.measure(d.label)))) : labelWidth;
   const x0 = lw + 8, x1 = p.W - valW, yT = refs.some(r => r.label) ? Math.round(p.px * 1.34 + 8) : 4, yB = p.H - 4;
@@ -1086,20 +1125,22 @@ function BarChart(props) {
   const X = v => x0 + (max ? (Math.max(0, v) / max) * (x1 - x0) : 0);
   const cy = i => yT + row * (i + 0.5);
   const fill = dvColor(color, 0);
-  const legend = { items: [{ label: valueLabel, color }, hasRef && { label: referenceLabel, color: WHITE, shape: 'line' }, hasRange && { label: rangeLabel, color: 'band' }, ...refLegend(refs)] };
-  const table = { columns: [{ key: 'label', title: 'Category' }, { key: 'v', title: valueLabel }, hasRef && { key: 'r', title: referenceLabel },
+  const legend = { items: [{ label: valueLabel, color }, hasTarget && { label: targetLabel, color: PLAN_INK, shape: 'line' }, hasRef && { label: referenceLabel, color: WHITE, shape: 'line' }, hasRange && { label: rangeLabel, color: 'band' }, ...refLegend(refs)] };
+  const table = { columns: [{ key: 'label', title: 'Category' }, { key: 'v', title: valueLabel }, hasTarget && { key: 't', title: targetLabel }, hasRef && { key: 'r', title: referenceLabel },
     ...rangeCols(hasRange, rangeLabel), ...refs.map((r, i) => ({ key: `r${i}`, title: r.label || 'Reference' }))].filter(Boolean),
-    rows: data.map((d, i) => Object.assign({ id: i, label: d.label, v: format(d.value), r: d.reference != null ? format(d.reference) : IFS.format.empty() }, rangeRow(d, format), ...refRows(refs, format))) };
+    rows: data.map((d, i) => Object.assign({ id: i, label: d.label, v: format(d.value), t: tgtOf(d) != null ? format(tgtOf(d)) : IFS.format.empty(), r: d.reference != null ? format(d.reference) : IFS.format.empty() }, rangeRow(d, format), ...refRows(refs, format))) };
   const a = p.active != null ? data[p.active] : null;
   const tf = tipFormat(props, format);
-  const tip = a && { anchor: { x0, x1: X(Math.max(a.value, a.reference ?? 0)) + valW - 12, y: cy(p.active) - bh / 2 },
-    content: tipFrom(a, { title: a.label, items: [{ label: valueLabel, value: tf(a.value), color: a.color != null ? a.color : color, shape: 'square' }, ...(a.reference != null ? [{ label: referenceLabel, value: tf(a.reference), color: WHITE, shape: 'line' }] : []),
+  const valX = d => (trackMax != null ? X(trackMax) : X(d.value)) + 8; // DV-3/4: with a track the value sits at the track's end
+  const tip = a && { anchor: { x0, x1: Math.max(X(Math.max(a.value, a.reference ?? 0, tgtOf(a) ?? 0)), valX(a) - 8) + valW - 12, y: cy(p.active) - bh / 2 },
+    content: tipFrom(a, { title: a.label, items: [{ label: valueLabel, value: tf(a.value), color: a.color != null ? a.color : color, shape: 'square' }, ...(tgtOf(a) != null ? [{ label: targetLabel, value: tf(tgtOf(a)), color: PLAN_INK, shape: 'line' }] : []), ...(a.reference != null ? [{ label: referenceLabel, value: tf(a.reference), color: WHITE, shape: 'line' }] : []),
       ...(rangeOf(a) ? [{ label: rangeLabel, value: `${tf(rangeOf(a)[0])} – ${tf(rangeOf(a)[1])}`, color: 'band', shape: 'square' }] : [])] }, tooltip, p.active) };
   const pick = (x, y) => (!data.length ? null : Math.max(0, Math.min(data.length - 1, Math.floor((y - yT) / row))));
   const every = row < p.px * 1.3 ? Math.ceil((p.px * 1.3) / Math.max(1, row)) : 1;
   return (
     <ChartShell {...shellProps(props)} legend={legend} table={table} isEmpty={!data.length}>
-      <Plot p={p} label={props.title} tip={tip} n={data.length} pick={pick} describe={i => `${data[i].label}: ${format(data[i].value)}`}>
+      <Plot p={p} label={props.title} tip={tip} n={data.length} pick={pick} describe={i => `${data[i].label}: ${format(data[i].value)}${tgtOf(data[i]) != null ? `, ${targetLabel} ${format(tgtOf(data[i]))}` : ''}`}>
+        {trackMax != null && data.map((d, i) => <path key={`t${i}`} d={barPath(x0, cy(i) - bh / 2, Math.max(0, X(trackMax) - x0), bh, 'right')} className="ifs-chart__track" aria-hidden="true" />)}
         <line x1={x0} x2={x0} y1={yT} y2={yB} className="ifs-chart__baseline" />
         {data.map((d, i) => {
           const on = p.active === i, show = every === 1 || i % every === 0;
@@ -1107,7 +1148,8 @@ function BarChart(props) {
             <g key={i}>
               {show && <text x={0} y={cy(i)} dy="0.35em" className="ifs-chart__axis">{d.label}</text>}
               <path d={barPath(x0, cy(i) - bh / 2, Math.max(0, X(d.value) - x0), bh, 'right')} fill={d.color != null ? dvColor(d.color, i) : fill} className={markCls(p, on)} />
-              {show && <text x={X(d.value) + 8} y={cy(i)} dy="0.35em" className="ifs-chart__value">{format(d.value)}</text>}
+              {show && <text x={valX(d)} y={cy(i)} dy="0.35em" className="ifs-chart__value">{format(d.value)}</text>}
+              {tgtOf(d) != null && <TargetLine x={X(tgtOf(d))} y1={cy(i) - bh / 2 - PLAN_OVER} y2={cy(i) + bh / 2 + PLAN_OVER} className={markCls(p, on)} />}
               {rangeOf(d) && <rect x={X(rangeOf(d)[0])} y={cy(i) - bh / 2 - 4} width={Math.max(1, X(rangeOf(d)[1]) - X(rangeOf(d)[0]))} height={bh + 8} fill={DV_SPECIAL.band} className={IFS.cx('ifs-chart__range', markCls(p, on))} />}
               {d.reference != null && <rect x={X(d.reference) - 1} y={cy(i) - bh / 2 - 4} width={2} height={bh + 8} fill={WHITE} className={markCls(p, on)} />}
             </g>
@@ -1222,6 +1264,11 @@ function GroupedColumnChart(props) {
 // sequential ramp from step 2 (= the slot) upwards: up to 4 levels every other step (2 · 4 · 6 · 8), 5–8 every step (2 … 9), past 8 the
 // rest fold into "Other". Up to 6 groups. The legend names the levels in the ramp of the hovered column (the first column at rest); the
 // tooltip and table name each level.
+// 8-B B (owner Dec 14): plan: <number> on a datum = the plan for that column's total: the plan line across the column (2 px ink + 1 px
+// card-colour edge, as every bar chart), "Plan" (planLabel) in the legend (line swatch), in the tooltip head next to Total, and in the table.
+// DV-5 A (owner Dec 14; still the one stacked component, D8): percent = 100 % columns (each segment its share of the column; axis 0–100 %);
+// horizontal = 100 % bars (categories down the start side, labelWidth as BarChart, the share printed in each segment when it fits, ink by
+// colour). With percent or horizontal the tooltip and table give each value with its share; plan is not drawn (it is a total, not a share).
 const LEVEL_FAMILIES = DV_FAMILIES; // one family list (T2-17)
 const groupFamily = (c, i) => {
   if (typeof c === 'string' && LEVEL_FAMILIES.includes(c)) return c;
@@ -1229,7 +1276,9 @@ const groupFamily = (c, i) => {
   return Number.isFinite(n) && n >= 1 ? LEVEL_FAMILIES[Math.floor(((n - 1) % SLOTS) / 2)] : LEVEL_FAMILIES[i % LEVEL_FAMILIES.length];
 };
 function StackedColumnChart(props) {
-  const { data = [], format = defaultFormat, tooltip, valueTicks, levels = false, forecastFrom, actualLabel = 'Actual', todayLabel = 'Today', actualSuffix = '(actual)' } = props;
+  const { data = [], format = defaultFormat, tooltip, valueTicks, levels = false, forecastFrom, actualLabel = 'Actual', todayLabel = 'Today', actualSuffix = '(actual)',
+    planLabel = 'Plan', horizontal = false, labelWidth = 96 } = props;
+  const percent = !!props.percent || horizontal;
   const all = props.series || [];
   const refs = refList(props.references);
   // up to 8 segments + "Other"; with levels the 9th level and later fold (the ramp has 8 steps from step 2)
@@ -1242,37 +1291,85 @@ function StackedColumnChart(props) {
   const fillOf = (s, j, i) => (s.members ? OTHER : levels ? `var(--color-data-viz-sequential-${groupFamily(data[i] && data[i].color, i)}-${stepOf(j)})` : colorOf(s, j));
   const keyColor = (s, j, i) => (s.members ? 'other' : levels ? fillOf(s, j, i) : s.color ?? j + 1);
   const totals = data.map(d => series.reduce((t, s) => t + Math.max(0, valOf(d, s) || 0), 0));
-  const ticks = scaleTicks(0, Math.max(0, ...totals, ...finite(refs.map(r => Number(r.value)))), valueTicks);
+  const planAt = i => (percent ? null : planOf(data[i]));
+  const hasPlan = data.some((d, i) => planAt(i) != null);
+  const share = (i, v) => (totals[i] ? (Math.max(0, v || 0) / totals[i]) * 100 : 0);
+  const pctText = v => `${Math.round(v)}%`;
+  const shown100 = (i, v) => (percent ? share(i, v) : Math.max(0, v || 0)); // the drawn length of a segment
+  const axisFormat = percent ? pctText : format;
+  const ticks = percent ? [0, 25, 50, 75, 100] : scaleTicks(0, Math.max(0, ...totals, ...finite([...refs.map(r => Number(r.value)), ...data.map((d, i) => planAt(i))])), valueTicks);
   const fi = forecastFrom != null ? todayOf(data, forecastFrom) : null;
   const split = fi != null && fi < data.length - 1; // the Today line and the zone need past and future columns
   const isAct = i => fi != null && i <= fi;
   const suffix = i => (isAct(i) ? ` ${actualSuffix}` : '');
   const padT = split ? Math.round(p.px * 1.34) : 0; // room for "Today" and "Actual" above the plot
-  const L = catLayout(p, data.length, ticks, format, 0, padT);
+  const L = catLayout(p, data.length, ticks, axisFormat, 0, padT);
   const bw = Math.max(4, Math.min(L.band * 0.55, 64));
   const todayX = split ? L.x0 + L.band * (fi + 1) : null; // between the last actual column and the first future one
   const legendCol = p.active != null ? p.active : 0;
   const legend = { active: levels ? undefined : p.series, onActive: levels ? undefined : p.setSeries,
-    items: [...series.map((s, i) => ({ key: s.key, label: s.label, color: keyColor(s, i, legendCol) })), ...refLegend(refs)] };
-  const table = seriesTable(data.map((d, i) => (isAct(i) ? { ...d, label: `${d.label}${suffix(i)}` } : d)), all, format, [{ key: 'total', label: 'Total', value: d => format(all.reduce((t, s) => t + (d[s.key] || 0), 0)) }, ...refColumns(refs, format)]);
+    items: [...series.map((s, i) => ({ key: s.key, label: s.label, color: keyColor(s, i, legendCol) })), hasPlan && { label: planLabel, color: PLAN_INK, shape: 'line' }, ...refLegend(refs)].filter(Boolean) };
+  const cellFormat = percent ? (v, i) => `${format(v)} (${pctText(share(i, v))})` : v => format(v);
+  const table = seriesTable(data.map((d, i) => (isAct(i) ? { ...d, label: `${d.label}${suffix(i)}` } : d)), all, format, [{ key: 'total', label: 'Total', value: d => format(all.reduce((t, s) => t + (d[s.key] || 0), 0)) },
+    ...(hasPlan ? [{ key: 'plan', label: planLabel, value: d => (planOf(d) != null ? format(planOf(d)) : IFS.format.empty()) }] : []), ...refColumns(refs, format)]);
+  if (percent) table.rows.forEach((r, i) => all.forEach(s => { r[`s_${s.key}`] = cellFormat(data[i][s.key], i); }));
   const shown = catShown(data.map(d => d.label), L.band, p.measure);
   const a = p.active != null ? data[p.active] : null;
   const tf = tipFormat(props, format);
-  const tip = a && { anchor: { x0: L.cx(p.active) - bw / 2, x1: L.cx(p.active) + bw / 2, y: L.y(totals[p.active]) },
+  const tip = a && { anchor: horizontal ? null : { x0: L.cx(p.active) - bw / 2 - (planAt(p.active) != null ? PLAN_OVER : 0), x1: L.cx(p.active) + bw / 2 + (planAt(p.active) != null ? PLAN_OVER : 0),
+      y: L.y(percent ? 100 : Math.max(totals[p.active], planAt(p.active) ?? 0)) },
     // named segments top to bottom, then "Other" with its total and each folded series under it (no swatch)
-    content: tipFrom(a, { title: a.label, value: isAct(p.active) ? `${actualLabel} · Total ${tf(totals[p.active])}` : `Total ${tf(totals[p.active])}`, items: [
-      ...series.map((s, j) => ({ s, j })).filter(({ s }) => !s.members).map(({ s, j }) => ({ label: s.label, value: tf(valOf(a, s)), color: keyColor(s, j, p.active), shape: 'square' })).reverse(),
+    content: tipFrom(a, { title: a.label, value: `${isAct(p.active) ? `${actualLabel} · ` : ''}Total ${tf(totals[p.active])}${planAt(p.active) != null ? ` · ${planLabel} ${tf(planAt(p.active))}` : ''}`, items: [
+      ...series.map((s, j) => ({ s, j })).filter(({ s }) => !s.members).map(({ s, j }) => ({ label: s.label, value: percent ? `${tf(valOf(a, s))} · ${pctText(share(p.active, valOf(a, s)))}` : tf(valOf(a, s)), color: keyColor(s, j, p.active), shape: 'square' })).reverse(),
       ...series.filter(s => s.members).flatMap(s => [{ label: 'Other', value: tf(valOf(a, s)), color: 'other', shape: 'square' },
         ...s.members.map(k => ({ label: (all.find(x => x.key === k) || {}).label, value: tf(a[k]), sub: true }))])] }, tooltip, p.active) };
   const pick = x => (x < L.x0 || !data.length ? null : Math.max(0, Math.min(data.length - 1, Math.floor((x - L.x0) / L.band))));
+  const sayVal = (i, v) => (percent ? `${tf(v)} (${pctText(share(i, v))})` : tf(v));
+  const describe = i => `${data[i].label}${suffix(i)}: total ${tf(totals[i])}${planAt(i) != null ? `, ${planLabel} ${tf(planAt(i))}` : ''}; ${series.map(s => (s.members ? `Other ${sayVal(i, valOf(data[i], s))}: ${s.members.map(k => `${(all.find(x => x.key === k) || {}).label} ${tf(data[i][k])}`).join(', ')}` : `${s.label} ${sayVal(i, valOf(data[i], s))}`)).join('; ')}`;
+  if (horizontal) {
+    // DV-5 A: 100 % bars, as BarChart's rows; each segment its share, the share printed inside when it fits
+    const lw = labelWidth === 'auto' ? Math.ceil(Math.max(0, ...data.map(d => p.measure(d.label)))) : labelWidth;
+    const hx0 = lw + 8, hx1 = p.W - 4, hyT = 4, hyB = p.H - 4;
+    const row = (hyB - hyT) / Math.max(1, data.length), bh = Math.max(4, Math.min(26, row * 0.57));
+    const HX = v => hx0 + (Math.max(0, Math.min(100, v)) / 100) * (hx1 - hx0);
+    const hcy = i => hyT + row * (i + 0.5);
+    const every = row < p.px * 1.3 ? Math.ceil((p.px * 1.3) / Math.max(1, row)) : 1;
+    const hTip = tip && { ...tip, anchor: { x0: hx0, x1: hx1, y: hcy(p.active) - bh / 2 } };
+    const hPick = (x, y) => (!data.length ? null : Math.max(0, Math.min(data.length - 1, Math.floor((y - hyT) / row))));
+    return (
+      <ChartShell {...shellProps(props)} legend={legend} table={table} isEmpty={!data.length || !series.length}>
+        <Plot p={p} label={props.title} tip={hTip} n={data.length} pick={hPick} describe={describe}>
+          {data.map((d, i) => {
+            const on = p.active === i, show = every === 1 || i % every === 0;
+            const segs = series.map((s, j) => ({ s, j, v: share(i, valOf(d, s)) })).filter(x => x.v > 0);
+            let acc = 0;
+            return (
+              <g key={i}>
+                {show && <text x={0} y={hcy(i)} dy="0.35em" className="ifs-chart__axis">{d.label}</text>}
+                {segs.map(({ s, j, v }, k) => {
+                  const xs = HX(acc) + (k ? GAP_MARK / 2 : 0), xe = HX(acc + v) - (k < segs.length - 1 ? GAP_MARK / 2 : 0);
+                  acc += v;
+                  const f = fillOf(s, j, i), w = Math.max(0, xe - xs), txt = pctText(v);
+                  return <g key={s.key} className={markCls(p, on, levels ? undefined : s.key)}>
+                    <path d={barPath(xs, hcy(i) - bh / 2, w, bh, k === segs.length - 1 ? 'right' : 'none')} fill={f} />
+                    {bh >= p.px * 1.1 && p.measure(txt) + 8 <= w && <text x={xs + w / 2} y={hcy(i)} dy="0.35em" textAnchor="middle" className="ifs-chart__value" style={{ fill: inkOn(f, p.ref.current) }}>{txt}</text>}
+                  </g>;
+                })}
+              </g>
+            );
+          })}
+        </Plot>
+      </ChartShell>
+    );
+  }
   return (
     <ChartShell {...shellProps(props)} legend={legend} table={table} isEmpty={!data.length || !series.length}>
-      <Plot p={p} label={props.title} tip={tip} n={data.length} pick={pick} describe={i => `${data[i].label}${suffix(i)}: total ${tf(totals[i])}; ${series.map(s => (s.members ? `Other ${tf(valOf(data[i], s))}: ${s.members.map(k => `${(all.find(x => x.key === k) || {}).label} ${tf(data[i][k])}`).join(', ')}` : `${s.label} ${tf(valOf(data[i], s))}`)).join('; ')}`}>
+      <Plot p={p} label={props.title} tip={tip} n={data.length} pick={pick} describe={describe}>
         {split && <ActualZone L={L} x={todayX} top={L.yT - padT} measure={p.measure} label={actualLabel} todayLabel={todayLabel} />}
-        <YAxis L={L} ticks={ticks} format={format} />
+        <YAxis L={L} ticks={ticks} format={axisFormat} />
         {data.map((d, i) => {
           const on = p.active === i;
-          const segs = series.map((s, j) => ({ s, j, v: Math.max(0, valOf(d, s) || 0) })).filter(x => x.v > 0);
+          const segs = series.map((s, j) => ({ s, j, v: shown100(i, valOf(d, s)) })).filter(x => x.v > 0);
           let acc = 0;
           return (
             <g key={i}>
@@ -1281,6 +1378,7 @@ function StackedColumnChart(props) {
                 acc += v;
                 return <path key={s.key} d={barPath(L.cx(i) - bw / 2, yt, bw, Math.max(0, yb - yt), k === segs.length - 1 ? 'top' : 'none')} fill={fillOf(s, j, i)} className={markCls(p, on, levels ? undefined : s.key)} />;
               })}
+              {planAt(i) != null && <PlanLine x1={L.cx(i) - bw / 2 - PLAN_OVER} x2={L.cx(i) + bw / 2 + PLAN_OVER} y={L.y(planAt(i))} className={markCls(p, on)} />}
               {shown(i) && <text x={L.cx(i)} y={L.labelY} textAnchor="middle" className="ifs-chart__axis">{d.label}</text>}
             </g>
           );
@@ -1604,6 +1702,7 @@ function DonutChart(props) { return <RoundChart {...props} donut />; }
 // then "Other"), xFormat, yFormat (default format), xUnit (suffix on the last x tick, e.g. "days"), xLabel/yLabel (table + tooltip names),
 // xReference / yReference (dashed white peer-median lines) + referenceLabel, bubble (size → radius, with a size key in the legend),
 // sizeLabel, tooltip, valueTicks. + shell props. Every point has at least a 24 px hit area (G8).
+// 8-U1 D (owner Dec 14): bubbles keep the 0.85 fill (overlaps show) with a --border-width-default edge in the series colour, which carries the 3:1.
 function ScatterChart(props) {
   const { data = [], format = defaultFormat, xFormat = defaultFormat, yFormat = format, xUnit, xLabel = 'X', yLabel = 'Y',
     xReference, yReference, referenceLabel = 'Peer median', bubble = false, sizeLabel = 'Size', tooltip, valueTicks } = props;
@@ -1657,7 +1756,8 @@ function ScatterChart(props) {
           const d = data[i], on = p.active === i;
           return (
             <g key={i} className={markCls(p, on, series.length ? sKey(d) : undefined)}>
-              <circle cx={X(d.x)} cy={L.y(d.y)} r={rad(d)} fill={dvColor(col(d))} fillOpacity={bubble ? 0.85 : 1} />
+              <circle cx={X(d.x)} cy={L.y(d.y)} r={rad(d)} fill={dvColor(col(d))} fillOpacity={bubble ? 0.85 : 1}
+                {...(bubble ? { stroke: dvColor(col(d)), className: 'ifs-chart__bubble' } : {})} />
               {on && <circle cx={X(d.x)} cy={L.y(d.y)} r={rad(d) + 4} fill="none" stroke={dvColor(col(d))} strokeWidth={1} />}
             </g>
           );
@@ -1673,8 +1773,11 @@ function BubbleChart(props) { return <ScatterChart {...props} bubble />; }
 /* ------------------------------------------------------------------ gauge */
 
 // Figma: chart-gauge (9867:618) — one KPI against one reference value on a 180° arc.
-// Props: value, max (default 100), min (0), target (solid white tick reaching outside the arc), reference (dashed white tick across the arc), format (default v → v%),
+// 8-G1 marks (owner Dec 14, option D): the target and the peer median are the same length, centred on the band, 2 px in --color-text with a
+// --color-border-chart-gap halo (so they read on the arc and on the track); target solid, peer median dashed. The track shade is still open (Tue).
+// Props: value, max (default 100), min (0), target (solid tick across the arc), reference (dashed tick across the arc), format (default v → v%),
 // label (caption under the number), valueLabel / targetLabel / referenceLabel (legend), color (slot, default 1), delta, details, tooltip. + shell props.
+const GAUGE_MARK_W = 2, GAUGE_MARK_GAP = 2, GAUGE_MARK_REACH = 0.7; // px: chart geometry, the mark's ink, its card-colour gap each side; reach = × band width from the band's centre
 function GaugeChart(props) {
   const { value = 0, min = 0, max = 100, target, reference, format = v => IFS.format.percent(v), label, valueLabel = 'Value', targetLabel = 'Target',
     referenceLabel = 'Peer median', color = 1, tooltip } = props;
@@ -1693,7 +1796,7 @@ function GaugeChart(props) {
     return `M${P(ro, a0 + R_MARK / ro)}A${ro},${ro} 0 0 1 ${P(ro, a1 - R_MARK / ro)}L${P(ri, a1 - R_MARK / ri)}A${ri},${ri} 0 0 0 ${P(ri, a0 + R_MARK / ri)}Z`;
   };
   const tick = (v, r0, r1) => { const [x0, y0] = pt(v, r0), [x1, y1] = pt(v, r1); return { x1: x0, y1: y0, x2: x1, y2: y1 }; };
-  const legend = { items: [{ label: valueLabel, color }, target != null && { label: targetLabel, target: true }, reference != null && { label: referenceLabel, color: WHITE, shape: 'dashed' }] };
+  const legend = { items: [{ label: valueLabel, color }, target != null && { label: targetLabel, color: PLAN_INK, shape: 'line' }, reference != null && { label: referenceLabel, color: PLAN_INK, shape: 'dashed' }] };
   const table = { columns: [{ key: 'label', title: 'Measure' }, { key: 'v', title: 'Value' }],
     rows: [{ id: 0, label: valueLabel, v: format(value) }, target != null && { id: 1, label: targetLabel, v: format(target) }, reference != null && { id: 2, label: referenceLabel, v: format(reference) }].filter(Boolean) };
   const [ex, ey] = pt(value, R);
@@ -1709,8 +1812,10 @@ function GaugeChart(props) {
         {/* the gauge track stays --color-border-soft: the progress bar and ring moved to --color-border (6-R1 E, Dec 10); the gauge may follow later (8-G1, group 8) */}
         <path d={value > min ? band(value, max, GAP_MARK) : band(min, max)} fill="var(--color-border-soft)" stroke="var(--color-border-soft)" strokeWidth={2 * R_MARK} strokeLinejoin="round" className="ifs-chart__gauge-track" />
         {value > min && <path d={band(min, value)} fill={dvColor(color)} stroke={dvColor(color)} strokeWidth={2 * R_MARK} strokeLinejoin="round" className="ifs-chart__gauge-arc" />}
-        {reference != null && <line {...tick(reference, R - sw * 0.6, R + sw * 0.6)} stroke={WHITE} strokeWidth={3} strokeDasharray="4 3" />}
-        {target != null && <line {...tick(target, R - sw / 2, R + sw)} stroke="var(--color-border-on-solid)" strokeWidth={2} strokeLinecap="round" opacity={0.9} />}
+        {[[reference, true], [target, false]].map(([v, dashed]) => v != null && <g key={dashed ? 'ref' : 'target'} aria-hidden="true">
+          <line {...tick(v, R - sw * GAUGE_MARK_REACH, R + sw * GAUGE_MARK_REACH)} stroke={PLAN_EDGE} strokeWidth={GAUGE_MARK_W + 2 * GAUGE_MARK_GAP} className="ifs-chart__gauge-mark-gap" />
+          <line {...tick(v, R - sw * GAUGE_MARK_REACH, R + sw * GAUGE_MARK_REACH)} stroke={PLAN_INK} strokeWidth={GAUGE_MARK_W} strokeDasharray={dashed ? '4 3' : undefined} className="ifs-chart__gauge-mark" />
+        </g>)}
         {/* the number at the optical centre of the arc (the centroid of the inner half-disc, 4r / 3π), its label under it */}
         <text x={cx} y={cy - ((R - sw / 2) * 4) / (3 * Math.PI) - (label ? p.px * 0.8 : 0)} dy="0.35em" textAnchor="middle" className="ifs-chart__gauge-value">{format(value)}</text>
         {label && <text x={cx} y={cy - ((R - sw / 2) * 4) / (3 * Math.PI) + p.px * 1.2} dy="0.35em" textAnchor="middle" className="ifs-chart__axis">{label}</text>}
@@ -1781,8 +1886,10 @@ function WaterfallChart(props) {
 /* ------------------------------------------------------------------ funnel */
 
 // Figma: chart-funnel (9867:1065) — drop-off across ordered stages.
-// Props: data = [{ label, value, reference? (peer value for that stage → white ticks), delta?, details? }], color (stages; categorical slot,
-// default 1, fading per stage), outcomeColor (last stage; default slot 3 — set null to keep one colour), stageLabel/outcomeLabel/
+// 8-F1 C (owner Dec 14): the stages are solid (no opacity), each a step of the colour's own sequential ramp, picked as StackedColumnChart levels
+// pick them (up to 4 stages 2 · 4 · 6 · 8, more every step from 2); the outcome keeps its own slot; labels take inkOn (white or dark by colour).
+// Props: data = [{ label, value, reference? (peer value for that stage → white ticks), delta?, details? }], color (stages; a dark slot or a
+// family name, default 1 = violet; the stages step up its ramp), outcomeColor (last stage; default slot 3 — set null to keep one colour), stageLabel/outcomeLabel/
 // referenceLabel (legend), format (default full number), tooltip. + shell props.
 function FunnelChart(props) {
   const { data = [], color = 1, outcomeColor = 3, stageLabel = 'In pipeline', outcomeLabel = 'Completed', referenceLabel = 'Peer median',
@@ -1794,7 +1901,9 @@ function FunnelChart(props) {
   const wOf = v => maxW * (0.25 + 0.75 * Math.max(0, v) / v0);
   const hasRef = data.some(d => d.reference != null);
   const last = outcomeColor != null && n > 1;
-  const legend = { items: [{ label: stageLabel, color }, last && { label: outcomeLabel, color: outcomeColor }, hasRef && { label: referenceLabel, color: WHITE, shape: 'line' }] };
+  const fam = groupFamily(color, 0), stages = n - (last ? 1 : 0);
+  const stageFill = i => `var(--color-data-viz-sequential-${fam}-${Math.min(9, stages <= 4 ? 2 + 2 * i : 2 + i)})`; // 8-F1 C: levels' steps
+  const legend = { items: [{ label: stageLabel, color: stageFill(0) }, last && { label: outcomeLabel, color: outcomeColor }, hasRef && { label: referenceLabel, color: WHITE, shape: 'line' }] };
   const drop = i => (i && data[i - 1].value ? Math.round(((data[i].value - data[i - 1].value) / data[i - 1].value) * 100) : null);
   const table = { columns: [{ key: 'label', title: 'Stage' }, { key: 'v', title: 'Count' }, { key: 'd', title: 'Change' }, hasRef && { key: 'r', title: referenceLabel }].filter(Boolean),
     rows: data.map((d, i) => ({ id: i, label: d.label, v: format(d.value), d: drop(i) == null ? IFS.format.empty() : `${drop(i) > 0 ? '+' : '−'}${Math.abs(drop(i))}%`, r: d.reference != null ? format(d.reference) : IFS.format.empty() })) };
@@ -1809,14 +1918,82 @@ function FunnelChart(props) {
       <Plot p={p} label={props.title} tip={tip} n={n} pick={pick} describe={i => `${data[i].label}: ${format(data[i].value)}`}>
         {data.map((d, i) => {
           const wt = wOf(d.value), wb = i < n - 1 ? wOf(data[i + 1].value) : wt * 0.75, on = p.active === i, isLast = last && i === n - 1;
-          const op = isLast ? 0.7 : Math.max(0.3, 0.85 - i * 0.17);
+          const fill = isLast ? dvColor(outcomeColor) : stageFill(i); // 8-F1 C: solid, never opacity
           const dp = drop(i);
           return (
             <g key={i} className={markCls(p, on)}>
-              <path d={`M${cx - wt / 2},${y(i)}H${cx + wt / 2}L${cx + wb / 2},${y(i) + h}H${cx - wb / 2}Z`} fill={dvColor(isLast ? outcomeColor : color)} fillOpacity={op} />
-              {h >= p.px * 1.3 && <text x={cx} y={y(i) + h / 2} dy="0.35em" textAnchor="middle" className="ifs-chart__value">{d.label}{' '}{format(d.value)}</text>}
+              <path d={`M${cx - wt / 2},${y(i)}H${cx + wt / 2}L${cx + wb / 2},${y(i) + h}H${cx - wb / 2}Z`} fill={fill} />
+              {h >= p.px * 1.3 && <text x={cx} y={y(i) + h / 2} dy="0.35em" textAnchor="middle" className="ifs-chart__value" style={{ fill: inkOn(fill, p.ref.current) }}>{d.label}{' '}{format(d.value)}</text>}
               {d.reference != null && [-1, 1].map(s => <rect key={s} x={cx + s * wOf(d.reference) / 2 - 1} y={y(i) + h / 2 - Math.min(11, h / 2)} width={2} height={Math.min(22, h)} fill={WHITE} />)}
               {dp != null && h >= p.px * 1.3 && <text x={cx + Math.max(wt, d.reference != null ? wOf(d.reference) : 0) / 2 + 20} y={y(i) + h / 2} dy="0.35em" className="ifs-chart__axis">{dp > 0 ? '+' : '−'}{Math.abs(dp)}%</text>}
+            </g>
+          );
+        })}
+      </Plot>
+    </ChartShell>
+  );
+}
+
+/* ------------------------------------------------------------------ radar */
+
+// DV-6 A (owner Dec 14; Figma radar template; used in screens, so not beta): compare a few options across the same criteria on one scale.
+// Props: data = [{ label (a criterion), [series.key]: number }] (5–8 criteria read best), series = [{ key, label, color? }] (the options,
+// 3–6 read best; categorical slots in order), max (the outer ring; default the nice max of the values), valueTicks (rings, default 4),
+// optionLabel (the table's first column, default "Option"), format, tooltip(datum, i). + shell props.
+// Each option is a closed 2 px outline in its colour with a 10 % fill of the same colour, so overlaps show; rings and spokes are the 1 px
+// gridlines (--color-border); criterion names sit outside the outer ring, the ring values up the first spoke. Legend below (hovering an
+// option dims the others). Hover or focus a criterion (the plot is one tab stop, arrow keys walk the spokes): the tooltip lists every
+// option's value there. Table: options × criteria. Forced colours: outlines in CanvasText, one dash style per option (as LineChart).
+const RADAR_FILL = 0.1, RADAR_LINE_W = 2, RADAR_LABEL_GAP = 8; // px: chart geometry (fill = the Figma template's 10 %)
+function RadarChart(props) {
+  const { data = [], format = defaultFormat, tooltip, valueTicks, optionLabel = 'Option' } = props;
+  const series = props.series || [];
+  const p = usePlot(props);
+  const fc = useForcedColors();
+  const n = data.length;
+  const ticks = scaleTicks(0, props.max ?? Math.max(0, ...finite(data.flatMap(d => series.map(s => d[s.key])))), valueTicks);
+  const top = ticks[ticks.length - 1] || 1;
+  const lineH = p.px * 1.34;
+  const labW = Math.max(0, ...data.map(d => p.measure(d.label)));
+  const cx = p.W / 2, cy = p.H / 2;
+  const R = Math.max(16, Math.min(p.H / 2 - lineH - 4, p.W / 2 - labW - RADAR_LABEL_GAP - 4));
+  const ang = k => -Math.PI / 2 + (k * 2 * Math.PI) / Math.max(1, n);
+  const pt = (k, v) => { const r = R * Math.max(0, Math.min(1, (Number(v) || 0) / top)); return [cx + Math.cos(ang(k)) * r, cy + Math.sin(ang(k)) * r]; };
+  const ring = v => data.map((_, k) => pt(k, v).join(',')).join(' ');
+  const colorOfS = (s, j) => s.color ?? j + 1;
+  const legend = { active: p.series, onActive: p.setSeries, items: series.map((s, j) => ({ key: s.key, label: s.label, color: colorOfS(s, j), shape: 'line' })) };
+  const table = { columns: [{ key: 'label', title: optionLabel }, ...data.map((d, k) => ({ key: `c${k}`, title: d.label }))],
+    rows: series.map((s, j) => Object.assign({ id: j, label: s.label }, ...data.map((d, k) => ({ [`c${k}`]: d[s.key] != null ? format(d[s.key]) : IFS.format.empty() })))) };
+  const a = p.active != null ? data[p.active] : null;
+  const tf = tipFormat(props, format);
+  const aPt = a ? pt(p.active, Math.max(0, ...finite(series.map(s => a[s.key])))) : null;
+  const tip = a && { anchor: { x0: aPt[0] - 4, x1: aPt[0] + 4, y: aPt[1] - 4 },
+    content: tipFrom(a, { title: a.label, items: series.map((s, j) => ({ label: s.label, value: tf(a[s.key]), color: colorOfS(s, j), shape: 'line' })) }, tooltip, p.active) };
+  // the spoke nearest the pointer's angle, within the outer ring plus the label row
+  const pick = (x, y) => {
+    if (!n || Math.hypot(x - cx, y - cy) > R + lineH + RADAR_LABEL_GAP) return null;
+    const t = Math.atan2(y - cy, x - cx) + Math.PI / 2;
+    return ((Math.round((t * n) / (2 * Math.PI)) % n) + n) % n;
+  };
+  const anchorOf = k => { const c = Math.cos(ang(k)); return c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle'; };
+  const dyOf = k => { const sn = Math.sin(ang(k)); return sn > 0.3 ? '0.9em' : sn < -0.3 ? '-0.2em' : '0.35em'; };
+  return (
+    <ChartShell {...shellProps(props)} skeleton="ring" legend={legend} table={table} isEmpty={!n || !series.length}>
+      <Plot p={p} label={props.title} tip={tip} n={n} pick={pick} describe={i => `${data[i].label}: ${series.map(s => `${s.label} ${format(data[i][s.key])}`).join(', ')}`}>
+        <g aria-hidden="true">
+          {ticks.filter(t => t > 0).map(t => <polygon key={t} points={ring(t)} fill="none" className="ifs-chart__grid" />)}
+          {data.map((d, k) => { const [x, y] = pt(k, top); return <line key={k} x1={cx} y1={cy} x2={x} y2={y} className={p.active === k ? 'ifs-chart__guide' : 'ifs-chart__grid'} />; })}
+          {ticks.filter(t => t > 0).map(t => <text key={t} x={cx + 4} y={pt(0, t)[1]} dy="1em" className="ifs-chart__axis">{format(t)}</text>)}
+          {data.map((d, k) => { const [x, y] = pt(k, top), c = Math.cos(ang(k)), sn = Math.sin(ang(k));
+            return <text key={k} x={x + c * RADAR_LABEL_GAP} y={y + sn * RADAR_LABEL_GAP} dy={dyOf(k)} textAnchor={anchorOf(k)} className="ifs-chart__axis">{d.label}</text>; })}
+        </g>
+        {series.map((s, j) => {
+          const col = dvColor(colorOfS(s, j), j);
+          return (
+            <g key={s.key} className={markCls(p, true, s.key)}>
+              <path d={`M${data.map((d, k) => pt(k, d[s.key]).join(',')).join('L')}Z`} fill={col} fillOpacity={RADAR_FILL} stroke={col} strokeWidth={RADAR_LINE_W}
+                strokeLinejoin="round" strokeDasharray={fc ? FC_DASH[j % FC_DASH.length] : undefined} className="ifs-chart__line" />
+              {p.active != null && (() => { const [x, y] = pt(p.active, data[p.active][s.key]); return <circle cx={x} cy={y} r={3.5} fill={col} />; })()}
             </g>
           );
         })}
@@ -1894,9 +2071,9 @@ function HeatmapChart(props) {
   );
 }
 
-/* ------------------------------------------------------------------ box plot / treemap (BETA) */
+/* ------------------------------------------------------------------ box plot / treemap */
 
-// BETA, not reviewed (owner Dec 10, DV-7): may change after the data-viz review.
+// Not reviewed yet (owner Dec 10, DV-7; beta tag removed Dec 14: beta = new and unsure, not "no screen uses it").
 // Figma: chart-box-plot (9866:14997) — compare distributions side by side: per category a box from Q1 to Q3 with the median line, whiskers
 // from min to max (outliers excluded) and outlier dots; an optional peer box beside it (Q1–Q3 + median, the white reference colour, as the
 // peer-median tick of ColumnChart). Zero-based value axis like the column family; hover or focus a category: the others dim (rule 10.6)
@@ -1991,7 +2168,7 @@ function squarify(values, rect) {
   return out;
 }
 
-// BETA, not reviewed (owner Dec 10, DV-8): may change after the data-viz review.
+// Not reviewed yet (owner Dec 10, DV-8; beta tag removed Dec 14: beta = new and unsure, not "no screen uses it").
 // Figma: chart-treemap (9867:132) — hierarchical part-to-whole by area: tiles grouped by `group` (the groups laid out first, then the
 // items inside each, both squarified, so a group stays together), 1 px card-colour gap between tiles (rule 10.9). Each group takes a
 // family (groups[].color: a family name or a dark slot 1 · 3 · 5 · 7 · 9 · 11, as StackedColumnChart levels; default the i-th family);
@@ -2087,6 +2264,7 @@ function ProgressRing({ value = 0, size = 24, label = 'Progress', showValue, ann
 // Figma: evidence-strength-bar-molecule (67:6634)
 // Props: value (%), thresholds = [review, approve] (default [70, 90]), min (left end of the Reject band, default 50), title,
 // labels = [reject, review, approve] captions. Type (Reject|Review|Approve) follows the value: the active band is drawn solid.
+// 8-E1 B (owner Dec 14): bands in --color-icon-danger / -warning / -success; the pointer's tip touches the active band's top edge (charts.css).
 function EvidenceStrength({ value = 0, thresholds = [70, 90], min = 50, title = 'Evidence strength', labels, className, ...rest }) {
   const [t1, t2] = thresholds;
   const type = value < t1 ? 'reject' : value <= t2 ? 'review' : 'approve'; // exactly t2 (90) is still Review
@@ -2112,10 +2290,10 @@ function EvidenceStrength({ value = 0, thresholds = [70, 90], min = 50, title = 
 Object.assign(IFS, {
   DataVizBar, DataVizGroupedBar, DataVizLine, DataVizIndicator, ValueLabel, LegendSwatch, Legend, DataVizHeader, DataVizCard, DataVizTooltip,
   ColumnChart, HistogramChart, BarChart, GroupedColumnChart, StackedColumnChart, LineChart, AreaChart, PieChart, DonutChart, ScatterChart, BubbleChart,
-  GaugeChart, WaterfallChart, FunnelChart, HeatmapChart, BoxPlotChart, TreemapChart, ProgressRing, EvidenceStrength, useCardMove,
+  GaugeChart, WaterfallChart, FunnelChart, RadarChart, HeatmapChart, BoxPlotChart, TreemapChart, ProgressRing, EvidenceStrength, useCardMove,
 });
 export {
   DataVizBar, DataVizGroupedBar, DataVizLine, DataVizIndicator, ValueLabel, LegendSwatch, Legend, DataVizHeader, DataVizCard, DataVizTooltip,
   ColumnChart, HistogramChart, BarChart, GroupedColumnChart, StackedColumnChart, LineChart, AreaChart, PieChart, DonutChart, ScatterChart, BubbleChart,
-  GaugeChart, WaterfallChart, FunnelChart, HeatmapChart, BoxPlotChart, TreemapChart, ProgressRing, EvidenceStrength,
+  GaugeChart, WaterfallChart, FunnelChart, RadarChart, HeatmapChart, BoxPlotChart, TreemapChart, ProgressRing, EvidenceStrength,
 };

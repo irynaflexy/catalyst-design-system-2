@@ -714,6 +714,8 @@ for onEdit / onDelete / onMore. hoverActions = custom hover-only node, viewSwitc
 slot = always-visible end node (Figma "Slot"; the chart card's Evidence button).
 The controls sit in one row (.ifs-dv-header__controls); on the chart card that row is the title row (item 11: titles line up in every card,
 with or without a subtitle).
+fx-title (Dec 14, G8 fixes): a cut-off subtitle shows its full text in the kit Tooltip (hover, and keyboard focus: the cut subtitle becomes
+a tab stop), never a native title.
 `function DataVizHeader({ title, subtitle, state, segments, segmentValue, defaultSegmentValue, onSegmentChange, button, onEdit, onDelete, onMore, draggable = true, hoverActions, viewSwitch, slot, className, ...rest })`
 
 ### DataVizCard
@@ -727,7 +729,8 @@ all four sides, stack gap between header, plot and legend) and a fixed height, s
 Header (items 9 and 11, Nov 25): title (H4, --color-text) with an optional one-line subtitle (Body/M, --color-text-soft) under it; the
 6-dot drag handle sits in the start inset on hover / keyboard focus (the title never moves). At the end: [hover / focus: Edit with Cooper
 (onEditWithCooper; false hides it; inside ⋯ on cards under 416 px), ⋯ (Move, then menuItems), actions] · Chart / Table switch (icon-only
-SegmentedControl M, when onViewChange is set; `view` = 'chart' | 'table') · Evidence button (onCooper; always visible). A chart's own
+SegmentedControl M, when onViewChange is set; `view` = 'chart' | 'table'; 8-A B, owner Dec 14: on cards under 416 px it moves into ⋯ as
+"Show as table" / "Show as chart", so the title keeps its room) · Evidence button (onCooper; always visible). A chart's own
 control (header.segments, e.g. Year / Quarter) stays first. description = screen-reader text for the chart (aria-describedby; also at the
 top of the table view); never shown on the card (WCAG 1.1.1 is met by it and the table view; the visible "show descriptions" setting was
 removed Nov 30).
@@ -784,6 +787,9 @@ Figma: chart-bar (9862:12961) — horizontal bars for many categories, long labe
 Props: as ColumnChart + sort (true = biggest first), labelWidth (category column, default 96; 'auto' = the widest label). Values are labelled at the bar end.
 color on a datum (a data-viz colour, as `color`) colours that bar only (2.0.8, Q7: the impact-distribution bars keep loss / no change / gain).
 references = [{ value, label }] (rule 10.13): vertical dashed lines, labelled at their top end.
+DV-3/4 A (owner Dec 14; Figma "meter bar with track" + bullet): track = the most each bar could reach (a number, e.g. 40 for a 40 % cap; true =
+the axis max): a --color-border track behind every bar, and the value sits at the end of the track. target: <number> on a datum = a 2 px
+--color-text line across that bar with the card-colour edge (as the plan line); "Target" (targetLabel) in the legend, tooltip and table.
 `function BarChart(props)`
 
 ### GroupedColumnChart
@@ -815,6 +821,11 @@ takes a dark slot (data[i].color: 1 · 3 · 5 · 7 · 9 · 11 or a family name; 
 sequential ramp from step 2 (= the slot) upwards: up to 4 levels every other step (2 · 4 · 6 · 8), 5–8 every step (2 … 9), past 8 the
 rest fold into "Other". Up to 6 groups. The legend names the levels in the ramp of the hovered column (the first column at rest); the
 tooltip and table name each level.
+8-B B (owner Dec 14): plan: <number> on a datum = the plan for that column's total: the plan line across the column (2 px ink + 1 px
+card-colour edge, as every bar chart), "Plan" (planLabel) in the legend (line swatch), in the tooltip head next to Total, and in the table.
+DV-5 A (owner Dec 14; still the one stacked component, D8): percent = 100 % columns (each segment its share of the column; axis 0–100 %);
+horizontal = 100 % bars (categories down the start side, labelWidth as BarChart, the share printed in each segment when it fits, ink by
+colour). With percent or horizontal the tooltip and table give each value with its share; plan is not drawn (it is a total, not a share).
 `function StackedColumnChart(props)`
 
 ### LineChart
@@ -877,6 +888,7 @@ Props: data = [{ label, x, y, series?, size?, delta?, details? }], series = [{ k
 then "Other"), xFormat, yFormat (default format), xUnit (suffix on the last x tick, e.g. "days"), xLabel/yLabel (table + tooltip names),
 xReference / yReference (dashed white peer-median lines) + referenceLabel, bubble (size → radius, with a size key in the legend),
 sizeLabel, tooltip, valueTicks. + shell props. Every point has at least a 24 px hit area (G8).
+8-U1 D (owner Dec 14): bubbles keep the 0.85 fill (overlaps show) with a --border-width-default edge in the series colour, which carries the 3:1.
 `function ScatterChart(props)`
 
 ### BubbleChart
@@ -889,7 +901,9 @@ Figma: chart-bubble (9866:13788) — scatter with a third measure as bubble area
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-gauge (9867:618) — one KPI against one reference value on a 180° arc.
-Props: value, max (default 100), min (0), target (solid white tick reaching outside the arc), reference (dashed white tick across the arc), format (default v → v%),
+8-G1 marks (owner Dec 14, option D): the target and the peer median are the same length, centred on the band, 2 px in --color-text with a
+--color-border-chart-gap halo (so they read on the arc and on the track); target solid, peer median dashed. The track shade is still open (Tue).
+Props: value, max (default 100), min (0), target (solid tick across the arc), reference (dashed tick across the arc), format (default v → v%),
 label (caption under the number), valueLabel / targetLabel / referenceLabel (legend), color (slot, default 1), delta, details, tooltip. + shell props.
 `function GaugeChart(props)`
 
@@ -908,10 +922,24 @@ colour alone — every step is signed + / −. labels = { total, increase, decre
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-funnel (9867:1065) — drop-off across ordered stages.
-Props: data = [{ label, value, reference? (peer value for that stage → white ticks), delta?, details? }], color (stages; categorical slot,
-default 1, fading per stage), outcomeColor (last stage; default slot 3 — set null to keep one colour), stageLabel/outcomeLabel/
+8-F1 C (owner Dec 14): the stages are solid (no opacity), each a step of the colour's own sequential ramp, picked as StackedColumnChart levels
+pick them (up to 4 stages 2 · 4 · 6 · 8, more every step from 2); the outcome keeps its own slot; labels take inkOn (white or dark by colour).
+Props: data = [{ label, value, reference? (peer value for that stage → white ticks), delta?, details? }], color (stages; a dark slot or a
+family name, default 1 = violet; the stages step up its ramp), outcomeColor (last stage; default slot 3 — set null to keep one colour), stageLabel/outcomeLabel/
 referenceLabel (legend), format (default full number), tooltip. + shell props.
 `function FunnelChart(props)`
+
+### RadarChart
+**Tier:** Component
+DV-6 A (owner Dec 14; Figma radar template; used in screens, so not beta): compare a few options across the same criteria on one scale.
+Props: data = [{ label (a criterion), [series.key]: number }] (5–8 criteria read best), series = [{ key, label, color? }] (the options,
+3–6 read best; categorical slots in order), max (the outer ring; default the nice max of the values), valueTicks (rings, default 4),
+optionLabel (the table's first column, default "Option"), format, tooltip(datum, i). + shell props.
+Each option is a closed 2 px outline in its colour with a 10 % fill of the same colour, so overlaps show; rings and spokes are the 1 px
+gridlines (--color-border); criterion names sit outside the outer ring, the ring values up the first spoke. Legend below (hovering an
+option dims the others). Hover or focus a criterion (the plot is one tab stop, arrow keys walk the spokes): the tooltip lists every
+option's value there. Table: options × criteria. Forced colours: outlines in CanvasText, one dash style per option (as LineChart).
+`function RadarChart(props)`
 
 ### HeatmapChart
 **Tier:** Component
@@ -925,7 +953,7 @@ lowLabel / highLabel (scale ends), valueLabel, format, tooltip(cell = { row, col
 
 ### BoxPlotChart
 **Tier:** Component
-BETA, not reviewed (owner Dec 10, DV-7): may change after the data-viz review.
+Not reviewed yet (owner Dec 10, DV-7; beta tag removed Dec 14: beta = new and unsure, not "no screen uses it").
 Figma: chart-box-plot (9866:14997) — compare distributions side by side: per category a box from Q1 to Q3 with the median line, whiskers
 from min to max (outliers excluded) and outlier dots; an optional peer box beside it (Q1–Q3 + median, the white reference colour, as the
 peer-median tick of ColumnChart). Zero-based value axis like the column family; hover or focus a category: the others dim (rule 10.6)
@@ -937,7 +965,7 @@ valueLabel (legend + table, default "Value"; the legend reads "{valueLabel} · Q
 
 ### TreemapChart
 **Tier:** Component
-BETA, not reviewed (owner Dec 10, DV-8): may change after the data-viz review.
+Not reviewed yet (owner Dec 10, DV-8; beta tag removed Dec 14: beta = new and unsure, not "no screen uses it").
 Figma: chart-treemap (9867:132) — hierarchical part-to-whole by area: tiles grouped by `group` (the groups laid out first, then the
 items inside each, both squarified, so a group stays together), 1 px card-colour gap between tiles (rule 10.9). Each group takes a
 family (groups[].color: a family name or a dark slot 1 · 3 · 5 · 7 · 9 · 11, as StackedColumnChart levels; default the i-th family);
@@ -966,6 +994,7 @@ The track is --color-border, shared with ProgressBar (owner Dec 10, 6-R1 E).
 Figma: evidence-strength-bar-molecule (67:6634)
 Props: value (%), thresholds = [review, approve] (default [70, 90]), min (left end of the Reject band, default 50), title,
 labels = [reject, review, approve] captions. Type (Reject|Review|Approve) follows the value: the active band is drawn solid.
+8-E1 B (owner Dec 14): bands in --color-icon-danger / -warning / -success; the pointer's tip touches the active band's top edge (charts.css).
 `function EvidenceStrength({ value = 0, thresholds = [70, 90], min = 50, title = 'Evidence strength', labels, className, ...rest })`
 
 ## data

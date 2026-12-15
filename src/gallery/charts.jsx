@@ -7,7 +7,7 @@ export default IFS_GALLERY;
 {
   const { DataVizBar, DataVizGroupedBar, DataVizLine, DataVizIndicator, ValueLabel, LegendSwatch, DataVizHeader, DataVizCard, DataVizTooltip,
     ColumnChart, BarChart, GroupedColumnChart, StackedColumnChart, LineChart, AreaChart, PieChart, DonutChart, ScatterChart, BubbleChart,
-    GaugeChart, WaterfallChart, FunnelChart, HeatmapChart, HistogramChart, BoxPlotChart, TreemapChart, ProgressRing, EvidenceStrength } = IFS;
+    GaugeChart, WaterfallChart, FunnelChart, RadarChart, HeatmapChart, HistogramChart, BoxPlotChart, TreemapChart, ProgressRing, EvidenceStrength } = IFS;
   const Row = ({ label, children, style }) => <div className="g-row" style={style}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Grid = ({ children, w = 558 }) => <div style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, ${w}px)`, gap: 'var(--space-600)', alignItems: 'start' }}>{children}</div>;
   const STATES = ['default', 'hover', 'cooper', 'loading', 'empty', 'no-results', 'error']; // D9 (2.0.6): every state keeps the card height
@@ -115,7 +115,12 @@ export default IFS_GALLERY;
 
   const outage = [{ label: 'North', value: 142, reference: 140 }, { label: 'Coastal', value: 118, reference: 124, delta: { text: '−6% vs last year', direction: 'down' }, details: [{ label: 'Last year', value: '126 min' }, { label: 'Feeders affected', value: '14' }, { label: 'Peer median', value: '124 min' }] },
     { label: 'Central', value: 96, reference: 93 }, { label: 'Mountain', value: 88, reference: 92 }, { label: 'Urban', value: 71, reference: 68 }, { label: 'Delta', value: 54, reference: 57 }];
-  IFS_GALLERY.push({ name: 'BarChart', figma: 'chart-bar (9862:12961)', render: states(BarChart, { title: 'Outage minutes by region', data: outage, valueLabel: 'Outage minutes', sort: true }, 1) });
+  // DV-3/4 A (Dec 14): track to max + a target per bar
+  const weights = [{ label: 'Safety', value: 32, target: 30 }, { label: 'Reliability', value: 24, target: 28 }, { label: 'Cost', value: 18, target: 20 }, { label: 'Environment', value: 10, target: 12 }];
+  IFS_GALLERY.push({ name: 'BarChart', figma: 'chart-bar (9862:12961)', render: () => <>
+    {states(BarChart, { title: 'Outage minutes by region', data: outage, valueLabel: 'Outage minutes', sort: true }, 1)()}
+    <Grid><BarChart title="Objective weighting" subtitle="Weight against target, max 40%" data={weights} valueLabel="Weight" track={40} format={v => `${v}%`} labelWidth={110} /></Grid>
+  </> });
 
   const bva = [{ label: 'FY23', budget: 11e6, actual: 10.2e6, reference: 11.8e6 }, { label: 'FY24', budget: 12.5e6, actual: 13.4e6, reference: 11.8e6 },
     { label: 'FY25', budget: 14e6, actual: 15.2e6, reference: 15e6 }, { label: 'FY26', budget: 15.4e6, actual: 14.1e6, reference: 14.7e6 }];
@@ -125,8 +130,17 @@ export default IFS_GALLERY;
   const cat = [{ label: 'Q1', capital: 8e6, maintenance: 5e6, emergency: 2e6 }, { label: 'Q2', capital: 9e6, maintenance: 5.5e6, emergency: 2.4e6 },
     { label: 'Q3', capital: 10e6, maintenance: 6e6, emergency: 2e6 }, { label: 'Q4', capital: 11.2e6, maintenance: 7.1e6, emergency: 3.1e6, delta: { text: '+7% vs Q3', direction: 'down' } },
     { label: 'Q1 next', capital: 10.4e6, maintenance: 6.6e6, emergency: 2.2e6 }];
-  IFS_GALLERY.push({ name: 'StackedColumnChart', figma: 'chart-stacked-column (9863:11139)', render: states(StackedColumnChart, { title: 'Spend by category', data: cat, format: usdAxis,
-    series: [{ key: 'capital', label: 'Capital' }, { key: 'maintenance', label: 'Maintenance' }, { key: 'emergency', label: 'Emergency' }] }, 3) });
+  const stackedStates = states(StackedColumnChart, { title: 'Spend by category', data: cat, format: usdAxis,
+    series: [{ key: 'capital', label: 'Capital' }, { key: 'maintenance', label: 'Maintenance' }, { key: 'emergency', label: 'Emergency' }] }, 3);
+  const catSeries = [{ key: 'capital', label: 'Capital' }, { key: 'maintenance', label: 'Maintenance' }, { key: 'emergency', label: 'Emergency' }];
+  IFS_GALLERY.push({ name: 'StackedColumnChart', figma: 'chart-stacked-column (9863:11139)', render: () => <>
+    {stackedStates()}
+    <Grid>{/* 8-B B: plan per column · DV-5 A: percent (100 % columns) and horizontal (100 % bars) */}
+      <StackedColumnChart title="Spend by category vs plan" data={cat.map((d, i) => ({ ...d, plan: [16e6, 17e6, 18e6, 19e6][i] }))} series={catSeries} format={usdAxis} tooltipFormat={usdFull} />
+      <StackedColumnChart title="Share of spend by category" data={cat} series={catSeries} percent format={usdAxis} tooltipFormat={usdFull} />
+      <StackedColumnChart title="Share of spend by category" subtitle="Horizontal 100 % bars" data={cat} series={catSeries} horizontal format={usdAxis} tooltipFormat={usdFull} />
+    </Grid>
+  </> });
 
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const ty = [128, 121, 134, 118, 112, 125, 108, 104, 117, 99, 96, 102], ly = [135, 130, 127, 131, 126, 129, 122, 125, 119, 121, 114, 118], pa = [124, 122, 123, 119, 116, 118, 114, 112, 113, 108, 106, 107];
@@ -169,6 +183,11 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'FunnelChart', figma: 'chart-funnel (9867:1065)', render: states(FunnelChart, { title: 'Project pipeline by stage',
     data: [{ label: 'Identified', value: 1240 }, { label: 'Scoped', value: 880, reference: 900 }, { label: 'Approved', value: 540, reference: 585 }, { label: 'In delivery', value: 310, reference: 360 }, { label: 'Completed', value: 190, reference: 230 }] }, 2) });
 
+  // DV-6 A (owner Dec 14): RadarChart, options × criteria on one scale (3–6 options, 5–8 criteria)
+  const radar = [{ label: 'Risk reduced', a: 9, b: 7, c: 4 }, { label: 'Cost', a: 3, b: 6, c: 9 }, { label: 'Value', a: 8, b: 7, c: 5 }, { label: 'Readiness', a: 5, b: 8, c: 9 }, { label: 'Customer impact', a: 9, b: 6, c: 3 }];
+  IFS_GALLERY.push({ name: 'RadarChart', figma: 'chart-radar template (DV-6, Dec 14)', render: states(RadarChart, { title: 'Alternatives by criterion', data: radar, max: 10,
+    series: [{ key: 'a', label: 'Aggressive' }, { key: 'b', label: 'Median' }, { key: 'c', label: 'Minimal' }], optionLabel: 'Alternative' }, 1) });
+
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const hours = Array.from({ length: 12 }, (_, i) => `${i * 2}h`);
   const heat = days.map((d, r) => hours.map((h, c) => Math.round(2 + 7 * Math.exp(-((c - 8.5) ** 2) / 6) + ((r * 7 + c * 3) % 3) - (r > 4 ? 1 : 0))));
@@ -183,7 +202,7 @@ export default IFS_GALLERY;
     <BubbleChart title="Cost vs duration, sized by customers" data={pts.filter(d => d.series === 'wip')} format={usdAxis} xUnit="days" xLabel="Duration" yLabel="Cost" sizeLabel="Customers (k)" />
   </Grid> });
 
-  // BETA, not reviewed (owner Dec 10, DV-7 / DV-8): built from the Figma shots; may change after the data-viz review.
+  // Not reviewed yet (owner Dec 10, DV-7 / DV-8; beta tag removed Dec 14): built from the Figma shots; may change after the data-viz review.
   const usdK = v => IFS.format.money(v, { unit: 'K' }); // $10K
   const box = [
     { label: 'North', min: 8.1e3, q1: 10.6e3, median: 12.1e3, q3: 14.2e3, max: 17.2e3, peer: { q1: 10.9e3, median: 11.8e3, q3: 13.1e3 } },
@@ -192,7 +211,7 @@ export default IFS_GALLERY;
     { label: 'Mountain', min: 11.1e3, q1: 13.5e3, median: 15.8e3, q3: 18.4e3, max: 21.6e3, outliers: [25.4e3], peer: { q1: 15.2e3, median: 16.6e3, q3: 17.9e3 }, delta: { text: '+$2.2K vs all regions', direction: 'up', tone: 'negative' } },
     { label: 'Urban', min: 10.2e3, q1: 12.4e3, median: 14.1e3, q3: 16.8e3, max: 19.5e3, peer: { q1: 12.1e3, median: 13.6e3, q3: 14.9e3 } },
   ];
-  IFS_GALLERY.push({ name: 'BoxPlotChart', figma: 'chart-box-plot (9866:14997) · Beta · not reviewed', render: states(BoxPlotChart, { title: 'Cost per km by region', data: box, format: usdK,
+  IFS_GALLERY.push({ name: 'BoxPlotChart', figma: 'chart-box-plot (9866:14997) · Not reviewed yet', render: states(BoxPlotChart, { title: 'Cost per km by region', data: box, format: usdK,
     tooltipFormat: v => IFS.format.money(v, { unit: 'K' }), valueLabel: 'Cost per km', emptyTitle: 'Insufficient data', emptyText: 'Not enough data to display this chart yet.' }, 3) });
 
   const programSpend = [
@@ -201,7 +220,7 @@ export default IFS_GALLERY;
       details: [{ label: 'Cable replacement', value: 12.1e6 }, { label: 'New connections', value: 6.8e6 }, { label: 'Fault repair', value: 3.5e6 }] },
     { label: 'Metering', value: 11.6e6, group: 'corp' }, { label: 'Vehicles', value: 7.9e6, group: 'corp' }, { label: 'IT', value: 4.2e6, group: 'corp' },
   ];
-  IFS_GALLERY.push({ name: 'TreemapChart', figma: 'chart-treemap (9867:132) · Beta · not reviewed', render: states(TreemapChart, { title: 'Spend by program', data: programSpend, format: usd, valueLabel: 'Spend',
+  IFS_GALLERY.push({ name: 'TreemapChart', figma: 'chart-treemap (9867:132) · Not reviewed yet', render: states(TreemapChart, { title: 'Spend by program', data: programSpend, format: usd, valueLabel: 'Spend',
     groups: [{ key: 'net', label: 'Network assets' }, { key: 'field', label: 'Field operations', color: 'rose' }, { key: 'corp', label: 'Corporate', color: 'indigo' }],
     emptyTitle: 'Insufficient data', emptyText: 'Not enough data to display this chart yet.' }, 3) });
 
