@@ -113,7 +113,7 @@
 .ifs-cooper-chip__label{background:linear-gradient(to left,var(--color-cooper-text),var(--color-text)) /* gradient direction approx. */; /* ltr: brand gradient art, fixed in both directions */
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .ifs-cooper-chip:hover,.ifs-cooper-chip[data-state=hover]{--fill:var(--color-cooper-background)}
-.ifs-cooper-chip.is-selected{--ring:0 0 0 var(--border-width-default) var(--color-ring-gap),0 0 0 var(--border-width-selected) var(--color-cooper-border)} /* not focus: selected ring on the page-coloured ring gap */
+.ifs-cooper-chip.is-selected{--ring:inset 0 0 0 var(--border-width-default) var(--color-cooper-border)} /* open (owner Dec 15, 10-B H): a thin copper line inside the edge, no gap, so it never reads as focus; fills, hover and pressed stay as when closed. A Cooper exception to the fill-only open look (rule 7.1) */
 .ifs-cooper-chip:focus-visible,.ifs-cooper-chip[data-state=focus]{outline:none;--ring:var(--focus-ring)}
 .ifs-cooper-chip:disabled{cursor:not-allowed;--fill:var(--color-background-neutral-soft);
   box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft);backdrop-filter:blur(var(--blur-10));-webkit-backdrop-filter:blur(var(--blur-10))}
