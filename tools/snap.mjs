@@ -5,7 +5,7 @@
 //   node tools/snap.mjs after [n]                  latest change without an after, or change n
 //   node tools/snap.mjs pr <number|url> [n ...]    the PR for finished changes without one, or for changes n
 //
-// Saves .context/changes/<n>/{before,after}.png and .context/changes/index.html (all changes, newest first).
+// Saves .context/changes/<n>/{before,after}.png and .context/changes/index.html (all changes; Sort by Newest or Oldest).
 // No selector = whole page. Serves the repo locally so pages load like on GitHub Pages; headless Chrome, 1440 wide.
 
 import { createServer } from 'node:http';
@@ -114,7 +114,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 async function viewer() {
   const v = Date.now();
   const rows = (await changes()).map(c => `
-<section>
+<section data-n="${c.n}">
   <h2>${c.pr ? `<a href="${esc(c.pr.url)}" target="_blank">PR #${c.pr.number}</a>` : '<span>No PR yet</span>'} · #${c.n} <code>${esc(c.page)}</code> <code>${esc(c.selector || 'whole page')}</code>${c.theme === 'light' ? ' Light' : ''} <span>${new Date(c.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</span></h2>
   <div class="pair">
     <figure><figcaption>Before</figcaption><a href="${c.n}/before.png" target="_blank"><img src="${c.n}/before.png?v=${v}" alt="Before"></a></figure>
@@ -131,7 +131,26 @@ async function viewer() {
   figure { margin: 0; } figcaption { color: var(--muted); margin-bottom: 4px; }
   img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
   .wait { border: 1px dashed var(--line); border-radius: 4px; padding: 40px; text-align: center; color: var(--muted); font-family: monospace; }
-</style></head><body><h1>Docs changes</h1>${rows || '<p>No changes yet.</p>'}</body></html>`);
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .sort { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+  .seg button { font: inherit; border: 0; border-radius: 4px; padding: 2px 12px; background: none; color: inherit; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: #8883; font-weight: 600; }
+</style></head><body>
+<header><h1>Docs changes</h1>${rows ? `<div class="sort" role="group" aria-label="Sort by">Sort by <span class="seg"><button type="button" data-sort="newest">Newest</button><button type="button" data-sort="oldest">Oldest</button></span></div>` : ''}</header>
+<div id="list">${rows || '<p>No changes yet.</p>'}</div>
+<script>
+  const list = document.getElementById('list'), btns = document.querySelectorAll('[data-sort]');
+  function sort(by) {
+    const secs = [...list.querySelectorAll('section')].sort((a, b) => (b.dataset.n - a.dataset.n) * (by === 'oldest' ? -1 : 1));
+    secs.forEach(s => list.append(s));
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.sort === by));
+    try { localStorage.setItem('snap-sort', by); } catch (e) {}
+  }
+  btns.forEach(b => b.addEventListener('click', () => sort(b.dataset.sort)));
+  let saved = 'newest'; try { saved = localStorage.getItem('snap-sort') || 'newest'; } catch (e) {}
+  if (btns.length) sort(saved);
+</script></body></html>`);
 }
 
 async function main() {
