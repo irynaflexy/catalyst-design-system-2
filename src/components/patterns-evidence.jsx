@@ -40,7 +40,7 @@ function SourceCard({ type = 'file', title, icon = 'system-file', onOpen, user, 
     <div className={cx('ifs-source-card', `ifs-source-card--${type}`, className)} {...rest}>
       <div className="ifs-source-card__head">
         {type === 'user' && user ? <>
-          <IFS.Avatar size="s" type="auto" {...user} />
+          <IFS.Avatar size="s" type="auto" tooltip={false} {...user} />
           <span className="ifs-source-card__name">{user.name}</span>
         </> : <IFS.Button type="tertiary" size="s" iconLeft={icon || undefined} onClick={onOpen} title={typeof title === 'string' ? title : undefined}>{title}</IFS.Button>}
         {date != null && <span className="ifs-source-card__date">{date instanceof Date && IFS.format ? IFS.format.date(date) : date}</span>}

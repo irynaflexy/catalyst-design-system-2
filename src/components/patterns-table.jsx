@@ -404,7 +404,7 @@ function CollaborationBadge({ label, avatar, request, count, onOpen, className }
     <IFS.Tooltip type="top" arrow="left" content={
       <span className="ifs-collab-tip">
         <span className="ifs-collab-tip__head">
-          <IFS.Avatar size="m" {...(request.avatar || avatar)} />
+          <IFS.Avatar size="m" tooltip={false} {...(request.avatar || avatar)} /> {/* inside a tooltip, name beside */}
           <span className="ifs-collab-tip__who"><span className="ifs-collab-tip__name">{request.name}</span><span className="ifs-collab-tip__role">{request.role}</span></span>
           <span className="ifs-collab-tip__time">{request.time}</span>
         </span>

@@ -218,8 +218,9 @@ const PA_APPROVAL_SUGGESTIONS = ['Who hasn’t responded yet?', 'Who requested c
 // Version entries are kit VersionEntry (M marker = expand toggle; card = the version card): click the card or name to
 // open that version read-only, ⋮ for Compare / Duplicate / Rename / Restore, the caret to expand the version's full activity log.
 // Props:
-//   versions / defaultVersions / onVersionsChange — [{ id, title, current, description, author: Avatar props + name, time,
-//     activity: [{ id, name, avatar (Avatar props), type: 'comment'|'action'|'auto-action', role, text, time }] }] (newest first)
+//   versions / defaultVersions / onVersionsChange — [{ id, title, current, description, author: Avatar props + name, time, dateTime?,
+//     activity: [{ id, name, avatar (Avatar props), type: 'comment'|'action'|'auto-action', role, text, time, dateTime? }] }] (newest first;
+//     dateTime = ISO or Date: <time> with the exact time in the kit Tooltip, DD-15)
 //   approvals — ApprovalChain steps; undefined = record has no approval chain (no segmented control); [] = empty state.
 //   view / defaultView ('versions'|'approvals') / onViewChange, query / defaultQuery / onQueryChange (the smart search),
 //   open / defaultOpen / onOpenChange (✕, outside click, Esc), layout overlay (fixed, an over panel: no scrim, one --layout-float-inset in,
@@ -291,10 +292,10 @@ function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, appro
           const isExp = expand ? expand.has(v.id) || expanded.has(v.id) : expanded.has(v.id);
           const isRen = !!ren && ren.id === v.id;
           return { key: v.id, title: v.title, badge: v.current ? 'Current' : undefined, description: v.description,
-            author: v.author ? { name: v.author.name, avatar: v.author } : undefined, time: v.time,
+            author: v.author ? { name: v.author.name, avatar: v.author } : undefined, time: v.time, dateTime: v.dateTime,
             expanded: isExp, onExpandedChange: () => toggle(v.id), onOpen: () => onOpenVersion && onOpenVersion(v),
             activity: (v.activity || []).map(a => ({ key: a.id, avatar: { name: a.name, ...a.avatar }, title: a.name, badge: PA_TYPE_LABEL[a.type] || a.type,
-              subtitle: a.role, time: a.time, children: a.text })),
+              subtitle: a.role, time: a.time, dateTime: a.dateTime, children: a.text })),
             renaming: isRen, onRenamingChange: on => (on ? startRename(v) : setRen(null)),
             renameValue: isRen ? ren.value : undefined,
             onRenameChange: val => setRen(r => ({ ...r, value: val, error: r.error && nameTaken(r.id, val) ? dupMsg : null })),

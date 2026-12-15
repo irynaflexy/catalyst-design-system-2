@@ -285,7 +285,7 @@ function NodeCard({ type = 'strategic-objective', state, title = '{card-title}',
       <div className="ifs-node-card__top">{badge !== null && <IFS.Badge color="white" size="s">{badge || 'Manager'}</IFS.Badge>}
         {counter != null && <span className="ifs-node-card__counter">{counter}</span>}</div>
       <div className="ifs-node-card__person">
-        <IFS.Avatar size="s" type="blue" initials={user && user.initials} name={user && user.name} />
+        <IFS.Avatar size="s" type="blue" initials={user && user.initials} name={user && user.name} tooltip={false} />
         <div className="ifs-node-card__lines">
           {isEdit ? <NodeTitleInput focus={!!editing} value={draft} onChange={setDraft} onCommit={() => onRename && onRename(draft)} onCancel={onCancelEdit} />
             : <span className="ifs-node-card__title">{(user && user.name) || title}</span>}

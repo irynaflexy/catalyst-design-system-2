@@ -151,9 +151,9 @@ Figma: activity-organism (3713:13396) — "The timeline base". One entry = marke
 Props: marker = node for the marker slot (overrides avatar/icon), avatar = Avatar props (S 24 in the marker),
 icon = icon name in the marker, markerSize s|m, connector solid|dash|none (none = last entry),
 title (name, Heading/H3), badge = label text or Badge props (badge-atom White M), subtitle (role line),
-time (right column), children = body text (Body/M regular, secondary), content = node that replaces the whole default
+time (right column; dateTime makes it a <time> with the exact time in a Tooltip, DD-15), children = body text (Body/M regular, secondary), content = node that replaces the whole default
 content (the Figma "Content slot"), aside = node replacing the right column.
-`function TimelineItem({ marker, avatar, icon, markerSize = 's', connector = 'solid', title, badge, subtitle, time, children, content, aside, className, ...rest })`
+`function TimelineItem({ marker, avatar, icon, markerSize = 's', connector = 'solid', title, badge, subtitle, time, dateTime, children, content, aside, className, ...rest })`
 
 ### Timeline
 **Tier:** Component
@@ -173,14 +173,16 @@ onApprove(step, index) / onReject(step, index) also fire.
 ### VersionEntry
 **Tier:** Component
 One version entry. Props: title (e.g. "Version 3"), badge (show-badge; label or Badge props, e.g. "Current"), description,
-author = { name, avatar }, time, activity = TimelineItem props[] (shown when expanded), expanded / defaultExpanded / onExpandedChange,
-onOpen (click the card or the name: open that version), menu (node in the top-right slot, e.g. a Menu with more; default ⋯ =
+author = { name, avatar }, time (+ dateTime, DD-15), activity = TimelineItem props[] (shown when expanded), expanded / defaultExpanded / onExpandedChange,
+onOpen (click the card or the name: open that version; DD-17, owner Dec 14: the whole card is then the target, its title button stretched over
+the card, and the focus ring goes round the card; the ⋯ menu, the toggle and rename keep their own tab stops. Without onOpen only the
+toggle is interactive and only it gets the ring), menu (node in the top-right slot, e.g. a Menu with more; default ⋯ =
 onMenu, or Rename when absent).
 Rename: renaming / defaultRenaming / onRenamingChange (controlled or not; double-click on the title also starts it),
 renameValue / onRenameChange(value) (the draft; resets to the title when renaming starts), onRenameSubmit(value) (Enter / ✓;
 return false to stay in rename, e.g. a duplicate name), renameError (message: red field, ✓ disabled with the message as tooltip),
 onRenameCancel (Esc / ✕), onRename(value) (fires after a successful submit). state hover|rename (gallery).
-`function VersionEntry({ title, badge, description, author, time, activity, expanded, defaultExpanded = false, onExpandedChange, onOpen, menu, onMenu, renaming, defaultRenaming = false, onRenamingChange, renameValue, onRenameChange, onRenameSubmit, renameError, onRenameCancel, onRename, state, last, className, ...rest })`
+`function VersionEntry({ title, badge, description, author, time, dateTime, activity, expanded, defaultExpanded = false, onExpandedChange, onOpen, menu, onMenu, renaming, defaultRenaming = false, onRenamingChange, renameValue, onRenameChange, onRenameSubmit, renameError, onRenameCancel, onRename, state, last, className, ...rest })`
 
 ### VersionHistory
 **Tier:** Component
@@ -195,10 +197,10 @@ their own rename (no onRenameSubmit) update locally on rename, keyed by `key` so
 **Tier:** Component
 **In handovers:** placed 33× (Value, Build) · usual: taggedUser no 100%
 Figma: comment-content-card (260:86722) — one reply. Variants State=Default|Hover, Tagged user=False|True.
-Props: name, time (time ago), avatar = Avatar props, you (adds "(you)"), children = text (string: @mentions render as
+Props: name, time (time ago; + dateTime for <time> and the exact time in a Tooltip, DD-15), avatar = Avatar props, you (adds "(you)"), children = text (string: @mentions render as
 tagged-user badges), mentions = names to match exactly, menuItems (⋯ menu shown on hover/focus — e.g. Edit / Delete on your
 own reply; Menu items), onMenu (plain ⋯ button instead of a menu), state hover (gallery).
-`function Comment({ name, time, avatar, you, children, mentions, onMenu, menuItems, state, className, ...rest })`
+`function Comment({ name, time, dateTime, avatar, you, children, mentions, onMenu, menuItems, state, className, ...rest })`
 
 ### CommentComposer
 **Tier:** Component
@@ -1087,7 +1089,12 @@ Props: initials (Figma Label, e.g. "UN") or name (initials derived), size xxs (1
 type black|red|dark-orange|orange|yellow|brown|dark-blue|blue|light-blue|green|lime|dark-purple|purple|light-purple|dark-pink|light-pink|image|awaiting|cooper|inactive|loading
   or "auto" (picks a collaboration colour from the name), src (Type=Image), status = risk-atom type check|online|offline|warning|error (Figma show-status; absent = hidden),
 onClick makes it a button with Figma Hover/Pressed/Focus states. Several people in a row: IFS.AvatarGroup (below; owner Dec 10, DD-U1 + DD-A2).
-`function Avatar({ initials, name, type = 'black', src, size = 'm', status, state, onClick, label, className, ...rest })`
+DD-2 B (owner Dec 14): an avatar with a name shows the kit Tooltip "Name · Job role" on hover (and keyboard focus when clickable), from the same
+person data the collaborator row uses: name and title (the job role; no longer passed on as a native title). tooltip={false} where the name
+is already written beside the avatar. No native title on clickable avatars.
+DD-3 B (owner Dec 14): the status goes into the accessible name ("Aubrey Larkin, online"); statusLabel renames the word (rule 11.8). Nothing
+changes on screen. 7-V2 B (owner Dec 14): a clickable avatar darkens on hover (--color-overlay-avatar-hover, data.css).
+`function Avatar({ initials, name, title: role, tooltip = true, type = 'black', src, size = 'm', status, statusLabel, state, onClick, label, className, ...rest })`
 
 ### AvatarGroup
 **Tier:** Component
@@ -1845,8 +1852,9 @@ both), the Cooper smart search that filters the current view, then the version-h
 Version entries are kit VersionEntry (M marker = expand toggle; card = the version card): click the card or name to
 open that version read-only, ⋮ for Compare / Duplicate / Rename / Restore, the caret to expand the version's full activity log.
 Props:
-  versions / defaultVersions / onVersionsChange — [{ id, title, current, description, author: Avatar props + name, time,
-    activity: [{ id, name, avatar (Avatar props), type: 'comment'|'action'|'auto-action', role, text, time }] }] (newest first)
+  versions / defaultVersions / onVersionsChange — [{ id, title, current, description, author: Avatar props + name, time, dateTime?,
+    activity: [{ id, name, avatar (Avatar props), type: 'comment'|'action'|'auto-action', role, text, time, dateTime? }] }] (newest first;
+    dateTime = ISO or Date: <time> with the exact time in the kit Tooltip, DD-15)
   approvals — ApprovalChain steps; undefined = record has no approval chain (no segmented control); [] = empty state.
   view / defaultView ('versions'|'approvals') / onViewChange, query / defaultQuery / onQueryChange (the smart search),
   open / defaultOpen / onOpenChange (✕, outside click, Esc), layout overlay (fixed, an over panel: no scrim, one --layout-float-inset in,

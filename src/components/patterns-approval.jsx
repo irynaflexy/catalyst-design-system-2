@@ -440,7 +440,7 @@ function ApprovalChainTable({ approvers, defaultApprovers = [], onChange, stages
           <IFS.Avatar size="s" name={r.replaced.name} type="auto" status="online" {...r.replaced.avatar} />
           <IFS.Icon name="arrow-chevron-right" size={16} />
         </span>}
-        <IFS.Avatar size="s" name={r.name} type="auto" {...r.avatar} />
+        <IFS.Avatar size="s" name={r.name} type="auto" tooltip={false} {...r.avatar} />
         <div className="ifs-table__stack ifs-table__stack--user">
           <span className="ifs-table__username">{r.name}{r.id === currentUserId ? ' (You)' : ''}</span>
           {r.role && <span className="ifs-table__desc">{r.role}</span>}

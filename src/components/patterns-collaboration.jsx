@@ -216,7 +216,7 @@ function CollaboratorRow({ person, control, onOpen, onAdd, onRoleChange, onRemov
           and invite buttons are its siblings, so no control sits inside another */}
       {React.createElement(click ? 'button' : 'div', { className: ccx('ifs-collab-row__who', click && 'ifs-collab-row__main'),
         ...(click ? { type: 'button', onClick: () => click(p) } : {}) },
-        <IFS.Avatar size="m" name={p.name} initials={p.initials} status={p.online && p.status !== 'awaiting' ? 'online' : undefined} {...avatar} />,
+        <IFS.Avatar size="m" name={p.name} initials={p.initials} status={p.online && p.status !== 'awaiting' ? 'online' : undefined} tooltip={false} {...avatar} />,
         <span className="ifs-collab-row__text">
           <span className="ifs-collab-row__name">{p.name}{p.you ? ' (you)' : ''}</span>
           <span className="ifs-collab-row__title">{p.title}</span>
@@ -308,7 +308,7 @@ function InviteCollaboratorModal({ open, person, mode = 'invite', title, default
       </>}>
       <div className="ifs-collab-invite">
         <div className="ifs-collab-invite__person">
-          <IFS.Avatar size="l" name={person.name} initials={person.initials} {...person.avatar} />
+          <IFS.Avatar size="l" name={person.name} initials={person.initials} tooltip={false} {...person.avatar} />
           <div className="ifs-collab-invite__text">
             <span className="ifs-collab-invite__name">{person.name}</span>
             <span className="ifs-collab-invite__title">{person.title}</span>
@@ -334,7 +334,7 @@ function RemoveCollaboratorModal({ open, person, title = "Remove this collaborat
       secondaryAction={{ label: 'Cancel', onClick: onCancel }} primaryAction={{ label: 'Remove', onClick: onConfirm }}>
       <div className="ifs-collab-remove">
         <div className="ifs-collab-remove__card">
-          <IFS.Avatar size="l" name={person.name} initials={person.initials} {...person.avatar} type={person.status === 'awaiting' ? 'awaiting' : (person.avatar || {}).type} />
+          <IFS.Avatar size="l" name={person.name} initials={person.initials} tooltip={false} {...person.avatar} type={person.status === 'awaiting' ? 'awaiting' : (person.avatar || {}).type} />
           <div className="ifs-collab-invite__text">
             <span className="ifs-collab-invite__name">{person.name}</span>
             <span className="ifs-collab-invite__title">{person.title}</span>

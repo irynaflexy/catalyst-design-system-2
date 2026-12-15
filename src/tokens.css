@@ -231,6 +231,7 @@
 --color-background-comment-pin:var(--palette-info-600);
 /* Scrims and overlays */
 --color-overlay-element:var(--palette-white-alpha-20);
+--color-overlay-avatar-hover:var(--palette-black-alpha-20); /* 7-V2 B (owner Dec 14): a clickable avatar darkens on hover, theme-fixed (Light does not override it); pressed stays --color-overlay-screen */
 --color-overlay-screen:var(--palette-black-alpha-60); /* SF-7 (owner Dec 9): the one overlay behind every modal / modal drawer, no blur */
 --color-overlay-screen-strong:var(--palette-black-alpha-60);
 /* Shadow colours (Figma shadow/*; the shadows themselves are the --elevation-* tokens) */

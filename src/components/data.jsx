@@ -78,7 +78,7 @@ function Badge({ color = 'white', size = 's', borderless, iconLeft, iconRight, i
   return (
     <span className={IFS.cx('ifs-badge', `ifs-badge--${color}`, `ifs-badge--${sz}`, borderless && 'ifs-badge--borderless', className)} title={cut && text != null ? text : undefined} {...rest}>
       {indicator && <StatusDot type={indicator} /> /* deprecated (6-H) */}
-      {avatar && <Avatar size={sz === 'l' ? 'xs' : 'xxs'} {...avatar} />}
+      {avatar && <Avatar size={sz === 'l' ? 'xs' : 'xxs'} tooltip={false} {...avatar} />}
       {flag}
       {iconLeft && <IFS.Icon name={iconLeft} size={iconSize} />}
       {children != null && <span ref={labelRef} className="ifs-badge__label">{children}</span>}
@@ -103,25 +103,38 @@ function RiskAtom({ type = 'check', className }) {
 // type black|red|dark-orange|orange|yellow|brown|dark-blue|blue|light-blue|green|lime|dark-purple|purple|light-purple|dark-pink|light-pink|image|awaiting|cooper|inactive|loading
 //   or "auto" (picks a collaboration colour from the name), src (Type=Image), status = risk-atom type check|online|offline|warning|error (Figma show-status; absent = hidden),
 // onClick makes it a button with Figma Hover/Pressed/Focus states. Several people in a row: IFS.AvatarGroup (below; owner Dec 10, DD-U1 + DD-A2).
+// DD-2 B (owner Dec 14): an avatar with a name shows the kit Tooltip "Name · Job role" on hover (and keyboard focus when clickable), from the same
+// person data the collaborator row uses: name and title (the job role; no longer passed on as a native title). tooltip={false} where the name
+// is already written beside the avatar. No native title on clickable avatars.
+// DD-3 B (owner Dec 14): the status goes into the accessible name ("Aubrey Larkin, online"); statusLabel renames the word (rule 11.8). Nothing
+// changes on screen. 7-V2 B (owner Dec 14): a clickable avatar darkens on hover (--color-overlay-avatar-hover, data.css).
+const AVATAR_STATUS_WORD = { online: 'online', offline: 'offline', check: 'done', warning: 'warning', error: 'at risk', reload: 'syncing' };
 const AVATAR_COLOURS = ['black', 'red', 'dark-orange', 'orange', 'yellow', 'brown', 'dark-blue', 'blue', 'light-blue', 'green', 'lime', 'dark-purple', 'purple', 'light-purple', 'dark-pink', 'light-pink'];
 const initialsOf = name => String(name || '').trim().split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
-function Avatar({ initials, name, type = 'black', src, size = 'm', status, state, onClick, label, className, ...rest }) {
+function Avatar({ initials, name, title: role, tooltip = true, type = 'black', src, size = 'm', status, statusLabel, state, onClick, label, className, ...rest }) {
+  const baseRef = React.useRef(null);
   let t = src && type === 'black' ? 'image' : type;
   if (t === 'auto') { let h = 0; for (const ch of String(name || initials || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; t = AVATAR_COLOURS[1 + (h % 15)]; }
   const full = initials || initialsOf(name);
   const text = size === 'xxs' || size === 'xs' ? String(full).slice(0, 1) : full; // 16/20 px avatars show one initial (Body/S fits one letter)
   const Base = onClick ? 'button' : 'span';
   const showText = !['image', 'cooper', 'loading'].includes(t);
+  const who = label || name || full || undefined;
+  const statusWord = status ? (statusLabel ?? AVATAR_STATUS_WORD[status]) : null;
+  const a11yName = who && statusWord ? `${who}, ${statusWord}` : who;
+  const tipName = label || name;
+  const tip = tooltip && tipName && t !== 'loading' && rest['aria-hidden'] == null ? (role ? `${tipName} · ${role}` : tipName) : null;
   return (
     <span className={IFS.cx('ifs-avatar', `ifs-avatar--${size}`, `ifs-avatar--${t}`, className)} {...rest}>
-      <Base className={IFS.cx('ifs-avatar__base', t === 'loading' && 'ifs-sk')} data-state={state} onClick={onClick} type={onClick ? 'button' : undefined}
+      <Base ref={baseRef} className={IFS.cx('ifs-avatar__base', t === 'loading' && 'ifs-sk')} data-state={state} onClick={onClick} type={onClick ? 'button' : undefined}
         role={onClick || t === 'loading' || !(label || name || full) ? undefined : 'img'} aria-hidden={!onClick && (t === 'loading' || !(label || name || full)) ? true : undefined} /* A11Y L10: the skeleton is hidden, Skeleton loading announces; an avatar with no name at all is decoration */
-        aria-label={t === 'loading' && !onClick ? undefined : label || name || full || undefined} title={onClick ? (label || name) : undefined}>
+        aria-label={t === 'loading' && !onClick ? undefined : a11yName}>
         {t === 'image' && src && <img className="ifs-avatar__img" src={src} alt="" />}
         <span className="ifs-avatar__overlay" />
         {showText && <span className="ifs-avatar__name" aria-hidden="true">{text}</span>}
       </Base>
       {status && <span className="ifs-avatar__status"><RiskAtom type={status} /></span>}
+      {tip && IFS.Tooltip && <IFS.Tooltip anchor={baseRef} content={tip} describe={!!role} />}
     </span>
   );
 }
@@ -147,7 +160,7 @@ function AvatarGroup({ people = [], size = 'm', max = 4, onPersonClick, label = 
           trigger={<button type="button" className={IFS.cx('ifs-avatar-group__more', `ifs-avatar--${size}`)} aria-label={`and ${hidden.length} more`}>+{hidden.length}</button>}>
           <ul className="ifs-avatar-group__list">
             {hidden.map((p, k) => {
-              const i = shown.length + k, row = <><Avatar size="s" {...p} onClick={undefined} aria-hidden="true" /><span className="ifs-avatar-group__name">{nameOf(p)}</span></>;
+              const i = shown.length + k, row = <><Avatar size="s" {...p} tooltip={false} onClick={undefined} aria-hidden="true" /><span className="ifs-avatar-group__name">{nameOf(p)}</span></>;
               return <li key={p.id || nameOf(p) || i}>{onPersonClick
                 ? <button type="button" className="ifs-avatar-group__person ifs-avatar-group__person--button" onClick={click(p, i)}>{row}</button>
                 : <span className="ifs-avatar-group__person">{row}</span>}</li>;
@@ -514,8 +527,8 @@ function renderCell(col, row) {
     case 'badge': return v ? <Badge {...(typeof v === 'object' ? v : { children: v })} /> : null;
     case 'status': return v ? <><Indicator type={v.type}>{v.label}</Indicator>{v.description && <span className="ifs-table__status-desc">{v.description}</span>}</> : null;
     case 'check': return v ? <><IFS.Icon name="status-success-filled" size={16} /><span>{v}</span></> : null;
-    case 'user': return v ? <><Avatar size="s" {...v} /><span className="ifs-table__ellipsis">{v.name}</span></> : null;
-    case 'user-description': return v ? <><Avatar size="s" {...v} /><div className="ifs-table__stack ifs-table__stack--user"><span className="ifs-table__username">{v.name}</span><span className="ifs-table__desc">{v.description}</span></div></> : null;
+    case 'user': return v ? <><Avatar size="s" tooltip={false} {...v} /><span className="ifs-table__ellipsis">{v.name}</span></> : null;
+    case 'user-description': return v ? <><Avatar size="s" tooltip={false} {...v} /><div className="ifs-table__stack ifs-table__stack--user"><span className="ifs-table__username">{v.name}</span><span className="ifs-table__desc">{v.description}</span></div></> : null;
     default: return v;
   }
 }

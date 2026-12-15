@@ -101,7 +101,7 @@ button.ifs-avatar__base{cursor:pointer}
 .ifs-avatar--loading .ifs-avatar__base{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft),0 0 0 var(--border-width-default) var(--color-border-soft)}
 /* states */
 button.ifs-avatar__base:hover,.ifs-avatar__base[data-state=hover]{--edge:0 0 0 var(--border-width-default) var(--color-border)}
-button.ifs-avatar__base:hover .ifs-avatar__overlay,.ifs-avatar__base[data-state=hover] .ifs-avatar__overlay{background:var(--color-overlay-element)}
+button.ifs-avatar__base:hover .ifs-avatar__overlay,.ifs-avatar__base[data-state=hover] .ifs-avatar__overlay{background:var(--color-overlay-avatar-hover)} /* 7-V2 B (owner Dec 14): hover darkens, both themes (was --color-overlay-element, white 20) */
 button.ifs-avatar__base:active,.ifs-avatar__base[data-state=pressed]{--edge:0 0 0 var(--border-width-default) var(--color-border)} /* A11Y M2: initials stay white when pressed (G2), the overlay darkens */
 button.ifs-avatar__base:active .ifs-avatar__overlay,.ifs-avatar__base[data-state=pressed] .ifs-avatar__overlay{background:var(--color-overlay-screen)}
 .ifs-avatar__base:focus-visible,.ifs-avatar__base[data-state=focus]{outline:none;--ring:var(--focus-ring)}

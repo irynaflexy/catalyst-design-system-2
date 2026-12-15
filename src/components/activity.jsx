@@ -32,17 +32,34 @@ function TimelineConnector({ type = 'solid', className, ...rest }) {
   return <span aria-hidden="true" className={actCx('ifs-tl-connector', `ifs-tl-connector--${type}`, className)} {...rest} />;
 }
 
+// DD-15 B (owner Dec 14): a time is <time dateTime> when the screen passes dateTime (ISO string or Date) with it. The shown text stays `time`
+// (e.g. a relative "2 hours ago"); when it is not already the exact date and time, the exact one shows in the kit Tooltip on hover and on
+// keyboard focus (the time is then a tab stop; rule 8.30). No time text = the exact date and time. Without dateTime: plain text, as before.
+// Used by TimelineItem, VersionEntry and Comment (activity rows, versions, approval steps, comments).
+function TimeText({ time, dateTime, className }) {
+  const ref = React.useRef(null);
+  const d = dateTime == null || dateTime === '' ? null : dateTime instanceof Date ? dateTime : new Date(dateTime);
+  if (!d || Number.isNaN(d.getTime())) return time != null ? <span className={className}>{time}</span> : null;
+  const exact = IFS.format.dateTime(d);
+  const shown = time != null ? time : exact;
+  const tip = shown !== exact;
+  return <>
+    <time ref={ref} dateTime={d.toISOString()} className={actCx(className, tip && 'ifs-time--tip')} tabIndex={tip ? 0 : undefined}>{shown}</time>
+    {tip && IFS.Tooltip && <IFS.Tooltip anchor={ref} content={exact} />}
+  </>;
+}
+
 // Figma: activity-organism (3713:13396) — "The timeline base". One entry = marker + connector + Content slot.
 // Props: marker = node for the marker slot (overrides avatar/icon), avatar = Avatar props (S 24 in the marker),
 // icon = icon name in the marker, markerSize s|m, connector solid|dash|none (none = last entry),
 // title (name, Heading/H3), badge = label text or Badge props (badge-atom White M), subtitle (role line),
-// time (right column), children = body text (Body/M regular, secondary), content = node that replaces the whole default
+// time (right column; dateTime makes it a <time> with the exact time in a Tooltip, DD-15), children = body text (Body/M regular, secondary), content = node that replaces the whole default
 // content (the Figma "Content slot"), aside = node replacing the right column.
-function TimelineItem({ marker, avatar, icon, markerSize = 's', connector = 'solid', title, badge, subtitle, time, children, content, aside,
+function TimelineItem({ marker, avatar, icon, markerSize = 's', connector = 'solid', title, badge, subtitle, time, dateTime, children, content, aside,
   className, ...rest }) {
   const iconSize = markerSize === 'm' ? 16 : 12;
   const slot = marker != null ? marker
-    : avatar ? <IFS.Avatar size={markerSize} {...avatar} />
+    : avatar ? <IFS.Avatar size={markerSize} tooltip={!(typeof title === 'string' && avatar.name && title.includes(avatar.name)) /* DD-2: no tooltip when the title already names them */} {...avatar} />
       : icon ? <IFS.Icon name={icon} size={iconSize} /> : undefined;
   const badgeProps = badge == null ? null : (typeof badge === 'object' && !React.isValidElement(badge) ? badge : { children: badge });
   return (
@@ -64,7 +81,7 @@ function TimelineItem({ marker, avatar, icon, markerSize = 's', connector = 'sol
                 )}
                 {subtitle != null && <span className="ifs-tl-item__subtitle">{subtitle}</span>}
               </div>
-              {aside != null ? aside : time != null && <span className="ifs-tl-item__time">{time}</span>}
+              {aside != null ? aside : (time != null || dateTime != null) && <TimeText time={time} dateTime={dateTime} className="ifs-tl-item__time" />}
             </div>
             {children != null && <div className="ifs-tl-item__body">{children}</div>}
           </div>
@@ -113,7 +130,7 @@ function ApprovalCard({ state = 'awaiting', name, position, avatar, date, commen
       <div className={actCx('ifs-approval__card', 'ifs-approval__card--setting', className)} {...rest}>
         <div className="ifs-approval__user">
           <IFS.Icon name="system-drag-and-drop" size={16} className="ifs-approval__drag" />
-          <IFS.Avatar size="m" name={name} {...avatar} />
+          <IFS.Avatar size="m" name={name} tooltip={false} {...avatar} />
           <div className="ifs-approval__text">
             <span className="ifs-approval__name ifs-approval__name--h4">{name}</span>
             {position != null && <span className="ifs-approval__position">{position}</span>}
@@ -140,7 +157,7 @@ function ApprovalCard({ state = 'awaiting', name, position, avatar, date, commen
   return (
     <div className={actCx('ifs-approval__card', disabled && 'ifs-approval__card--disabled', className)} aria-disabled={disabled || undefined} {...rest}>
       <div className="ifs-approval__user">
-        <IFS.Avatar size="m" name={name} {...avatar} />
+        <IFS.Avatar size="m" name={name} tooltip={false} {...avatar} />
         <div className="ifs-approval__text">
           <div className="ifs-approval__title">
             <span className="ifs-approval__name">{name}</span>
@@ -189,14 +206,16 @@ function ApprovalChain({ steps, defaultSteps = [], onChange, onApprove, onReject
 // expand toggle; the Content slot holds the version card and, when expanded, a nested Timeline of activity.
 
 // One version entry. Props: title (e.g. "Version 3"), badge (show-badge; label or Badge props, e.g. "Current"), description,
-// author = { name, avatar }, time, activity = TimelineItem props[] (shown when expanded), expanded / defaultExpanded / onExpandedChange,
-// onOpen (click the card or the name: open that version), menu (node in the top-right slot, e.g. a Menu with more; default ⋯ =
+// author = { name, avatar }, time (+ dateTime, DD-15), activity = TimelineItem props[] (shown when expanded), expanded / defaultExpanded / onExpandedChange,
+// onOpen (click the card or the name: open that version; DD-17, owner Dec 14: the whole card is then the target, its title button stretched over
+// the card, and the focus ring goes round the card; the ⋯ menu, the toggle and rename keep their own tab stops. Without onOpen only the
+// toggle is interactive and only it gets the ring), menu (node in the top-right slot, e.g. a Menu with more; default ⋯ =
 // onMenu, or Rename when absent).
 // Rename: renaming / defaultRenaming / onRenamingChange (controlled or not; double-click on the title also starts it),
 // renameValue / onRenameChange(value) (the draft; resets to the title when renaming starts), onRenameSubmit(value) (Enter / ✓;
 // return false to stay in rename, e.g. a duplicate name), renameError (message: red field, ✓ disabled with the message as tooltip),
 // onRenameCancel (Esc / ✕), onRename(value) (fires after a successful submit). state hover|rename (gallery).
-function VersionEntry({ title, badge, description, author, time, activity, expanded, defaultExpanded = false, onExpandedChange,
+function VersionEntry({ title, badge, description, author, time, dateTime, activity, expanded, defaultExpanded = false, onExpandedChange,
   onOpen, menu, onMenu, renaming, defaultRenaming = false, onRenamingChange, renameValue, onRenameChange, onRenameSubmit, renameError,
   onRenameCancel, onRename, state, last, className, ...rest }) {
   const [open, setOpen] = useActValue(expanded, defaultExpanded, onExpandedChange);
@@ -237,10 +256,10 @@ function VersionEntry({ title, badge, description, author, time, activity, expan
         </div>
       )}
       {description != null && <div className="ifs-version__desc">{description}</div>}
-      {!open && (author || time) && (
+      {!open && (author || time != null || dateTime != null) && (
         <div className="ifs-version__meta">
-          {author ? <span className="ifs-version__author"><IFS.Avatar size="xs" name={author.name} {...author.avatar} />{author.name}</span> : <span />}
-          {time != null && <span className="ifs-version__time">{time}</span>}
+          {author ? <span className="ifs-version__author"><IFS.Avatar size="xs" name={author.name} tooltip={false} {...author.avatar} />{author.name}</span> : <span />}
+          {(time != null || dateTime != null) && <TimeText time={time} dateTime={dateTime} className="ifs-version__time" />}
         </div>
       )}
       {!isRen && <div className="ifs-version__menu">
@@ -299,18 +318,18 @@ function renderMentions(text, mentions) {
 }
 
 // Figma: comment-content-card (260:86722) — one reply. Variants State=Default|Hover, Tagged user=False|True.
-// Props: name, time (time ago), avatar = Avatar props, you (adds "(you)"), children = text (string: @mentions render as
+// Props: name, time (time ago; + dateTime for <time> and the exact time in a Tooltip, DD-15), avatar = Avatar props, you (adds "(you)"), children = text (string: @mentions render as
 // tagged-user badges), mentions = names to match exactly, menuItems (⋯ menu shown on hover/focus — e.g. Edit / Delete on your
 // own reply; Menu items), onMenu (plain ⋯ button instead of a menu), state hover (gallery).
-function Comment({ name, time, avatar, you, children, mentions, onMenu, menuItems, state, className, ...rest }) {
+function Comment({ name, time, dateTime, avatar, you, children, mentions, onMenu, menuItems, state, className, ...rest }) {
   const [menuOpen, setMenuOpen] = React.useState(false);
   return (
     <div className={actCx('ifs-comment', menuOpen && 'ifs-comment--menu', className)} data-state={state} {...rest}>
-      <IFS.Avatar size="m" name={name} type="auto" {...avatar} />
+      <IFS.Avatar size="m" name={name} type="auto" tooltip={false} {...avatar} />
       <div className="ifs-comment__main">
         <div className="ifs-comment__title">
           <span className="ifs-comment__name">{name}{you && ' (you)'}</span>
-          {time != null && <span className="ifs-comment__time">{time}</span>}
+          {(time != null || dateTime != null) && <TimeText time={time} dateTime={dateTime} className="ifs-comment__time" />}
         </div>
         <div className="ifs-comment__text">{renderMentions(children, mentions)}</div>
       </div>
@@ -555,7 +574,7 @@ function CommentThread({ number = '#00', comments, defaultComments = [], onComme
               onCancel={() => setEditing(undefined)}
               onSave={t => { setList(list.map((x, j) => j === i ? { ...x, text: t, ...(names.length ? { mentions: names.filter(n => t.includes(`@${n}`)) } : {}) } : x)); setEditing(undefined); }} />;
             const avatar = isResolved ? { ...c.avatar, type: 'inactive', src: undefined } : c.avatar;
-            return <Comment key={id} role="listitem" name={c.name} time={c.time} avatar={avatar} you={c.you} mentions={c.mentions}
+            return <Comment key={id} role="listitem" name={c.name} time={c.time} dateTime={c.dateTime} avatar={avatar} you={c.you} mentions={c.mentions}
               menuItems={c.you ? [
                 { label: 'Edit', icon: 'system-edit-rename', onClick: () => setEditing(id) },
                 { label: 'Delete', icon: 'system-trash-delete', onClick: () => setConfirmId(id) },
@@ -605,7 +624,7 @@ function UserCard({ type = 'assigned', name, position, avatar, badge, date, chec
           ? <button ref={gripRef} type="button" className="ifs-user-card__drag ifs-user-card__grip" aria-label={`Move ${typeof name === 'string' ? name : 'person'}`}
               aria-pressed={mv.picked} onKeyDown={mv.onKeyDown}><IFS.Icon name="system-drag-and-drop" size={16} /></button>
           : <IFS.Icon name="system-drag-and-drop" size={16} className="ifs-user-card__drag" />)}
-        {loading ? <span className="ifs-user-card__sk-avatar ifs-sk" /> : <IFS.Avatar size="m" name={name} {...avatar} />}
+        {loading ? <span className="ifs-user-card__sk-avatar ifs-sk" /> : <IFS.Avatar size="m" name={name} tooltip={false} {...avatar} />}
         <div className="ifs-user-card__text">
           {loading ? <><span className="ifs-skeleton-bar ifs-sk" style={{ width: '8.5625rem', height: 'var(--size-14)' }} /><span className="ifs-skeleton-bar ifs-sk" style={{ width: 'var(--size-80)', height: 'var(--size-14)' }} /></> : <>
             <span className="ifs-user-card__name">{name}</span>
@@ -637,7 +656,7 @@ function Collaborator({ type = 'joined', name, position, avatar, role, defaultRo
     <div className={actCx('ifs-collab', `ifs-collab--${type}`, className)} data-state={state} aria-busy={loading || undefined}
       role="group" aria-label={typeof name === 'string' ? name : undefined} {...rest}>
       <div className="ifs-collab__inner">
-        {loading ? <span className="ifs-collab__sk-avatar ifs-sk" /> : <IFS.Avatar size="m" name={name} type={avType} state={state === 'hover' ? 'hover' : undefined} {...avatar} />}
+        {loading ? <span className="ifs-collab__sk-avatar ifs-sk" /> : <IFS.Avatar size="m" name={name} type={avType} state={state === 'hover' ? 'hover' : undefined} tooltip={false} {...avatar} />}
         <div className="ifs-collab__text">
           {loading ? <><span className="ifs-skeleton-bar ifs-sk" style={{ width: '9.8125rem', height: 'var(--size-14)' }} /><span className="ifs-skeleton-bar ifs-sk" style={{ width: 'var(--size-80)', height: 'var(--size-14)' }} /></> : <>
             <span className="ifs-collab__name">{name}</span>

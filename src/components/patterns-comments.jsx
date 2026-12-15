@@ -34,7 +34,7 @@ function CommentPin({ type = 'unread', avatars = [], count, preview, state, onCl
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}
       className={cmCx('ifs-cpin', `ifs-cpin--${type}`, open && 'ifs-cpin--open', className)} style={style} {...rest}>
       <span className="ifs-cpin__avatars">
-        {list.map((a, i) => <IFS.Avatar key={i} size="m" {...a} />)}
+        {list.map((a, i) => <IFS.Avatar key={i} size="m" tooltip={false} {...a} /> /* the pin opens its own preview on hover */)}
       </span>
       {open && (
         <span className="ifs-cpin__body">
