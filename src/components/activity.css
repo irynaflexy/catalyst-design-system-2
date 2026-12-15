@@ -136,7 +136,7 @@
 .ifs-composer-molecule__avatar{display:flex;align-items:flex-start;padding:var(--space-100) 0;flex:none}
 .ifs-composer-molecule .ifs-composer{backdrop-filter:blur(var(--blur-glass))}
 /* @-mention picker (Patterns › Mention 12:45593), portalled under the field */
-.ifs-composer__mention-pop{position:fixed;z-index:var(--z-index-popover)}
+.ifs-composer__mention-pop{position:fixed;z-index:var(--z-index-toast) /* owner Dec 15, K1: above a Modal */}
 /* @ picker (CommentMentionMenu) */
 .ifs-cmention .ifs-popover__content{padding:0 var(--space-100) var(--space-100)}
 .ifs-cmention__list{display:flex;flex-direction:column;padding-top:var(--space-100)}

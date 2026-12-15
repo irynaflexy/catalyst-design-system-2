@@ -382,8 +382,8 @@
 --z-index-base:0;--z-index-sticky:50;--z-index-panels:100;--z-index-floating:200;--z-index-popover:300;
 --z-index-selection-overlay:400;--z-index-modal-overlay:500;--z-index-modal:600;--z-index-toast:700;--z-index-tooltip:800;--z-index-max:999;
 /* Layers (C2, Nov 23): floating 200 Cooper chat and button, floating drawer, over panels, floating bar, other people's cursors · popover 300
-   popovers, menus, select lists, date pickers, notification tray · scrim 500 · modal 600 (and Cooper search) · toast 700 toast notifications and
-   Documents feedback · tooltip 800 · max 999 Cooper's cursor, drag ghost and every dragged or picked item (the lifted chart card, SP3), global loading. A host of its own layers (map slots, canvas)
+   popovers, notification tray · scrim 500 · modal 600 (and Cooper search) · toast 700 toast notifications, Documents feedback and the lists
+   portalled to the page end (menus, select lists, date pickers, @-mention list; owner Dec 15, K1) · tooltip 800 · max 999 Cooper's cursor, drag ghost and every dragged or picked item (the lifted chart card, SP3), global loading. A host of its own layers (map slots, canvas)
    is a stacking context (isolation:isolate) and uses local steps 1–9 inside; no raw z-index above 9 anywhere else. */
 
 /* 3 + 4. Typography */

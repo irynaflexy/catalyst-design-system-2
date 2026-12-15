@@ -265,10 +265,10 @@ const SURF_STATUS_ICON = { error: 'status-error-filled', warning: 'status-warnin
 // A message about this region that needs your attention while you view it (rule 14.12); it sits inline at the full width of its region.
 // Props: type info|warning|error (info added Dec 9; success = Figma variant only, screens never use it, rule 14.12), title, children = Body text,
 // the status icon (16) ALWAYS shows (owner Dec 10, 6-A: error and warning must not differ by colour alone, WCAG 1.4.1); showIcon is
-// deprecated until 3.0 (accepted and ignored), action = button label (Secondary S, owner Dec 10: never Primary, rule 14.2; absent = show-button off), onAction, onClose (shows the close
-// icon-button; Figma show-close-icon), closable=false to hide it. Look K (J's tint and faint line + a soft glow outside) and the aligned layout (owner Dec 10); the status icon is 16 (owner Dec 10: 12
+// deprecated until 3.0 (accepted and ignored), action = button label (Secondary S, owner Dec 10: never Primary, rule 14.2; absent = show-button off), onAction,
+// closable (default false: no ✕, owner Dec 15, K3; rule 14.12: it stays until resolved) shows the close icon-button (Figma show-close-icon), onClose. Look K (J's tint and faint line + a soft glow outside) and the aligned layout (owner Dec 10); the status icon is 16 (owner Dec 10: 12
 // looked too small). The classes stay .ifs-alert*.
-function InlineNotification({ type: t = 'error', title, children, showIcon /* deprecated (owner Dec 10, 6-A): ignored, the icon always shows */, action, onAction, onClose, closable = true, className, ...rest }) {
+function InlineNotification({ type: t = 'error', title, children, showIcon /* deprecated (owner Dec 10, 6-A): ignored, the icon always shows */, action, onAction, onClose, closable = false /* owner Dec 15, K3 */, className, ...rest }) {
   const type = t === 'danger' ? 'error' : t; // C1 status word
   return (
     <div role={type === 'error' ? 'alert' : 'status'} className={IFS.cx('ifs-alert', `ifs-alert--${type}`, className)} {...rest}>
@@ -516,6 +516,8 @@ function Overlay({ type = 'strong', inline, className, ...rest }) {
 // Figma: modal-organism (4169:208596)
 // Props: open / defaultOpen / onOpenChange, title (Header Slot), children (Content slot),
 // secondaryAction / primaryAction = { label, onClick, disabled, disabledReason (AC-U6, rule 9.10), iconLeft } (Secondary L + Primary L, 5-A owner Dec 9; split footer),
+// primaryAction.loading (owner Dec 15, K8): the Primary shows its loader; while it saves the Secondary and ✕ are disabled and Esc and an
+// outside click don't close (fields: wrap them in IFS.Form busy),
 // footer (custom footer node, replaces the two buttons), dismissible=false hides ✕ and blocks Esc/overlay close,
 // overlay strong|base (the one overlay; both draw the same) | none, size s|m|l (5-B, owner Dec 9, by task; rule 3.17): s 400 (default; a confirmation or one decision, at most 1–2 fields),
 // m 600 (a form with several fields), l 880 (wide content: a table, a compare view); every size caps at the viewport minus the page margin.
@@ -526,22 +528,23 @@ function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryActi
   const [isOpen, setOpen] = useSurfaceState(open, defaultOpen, onOpenChange);
   const ref = React.useRef();
   const titleId = useSurfaceId('ifs-modal-title');
-  const close = () => dismissible && setOpen(false);
+  const saving = !!(primaryAction && primaryAction.loading); // owner Dec 15, K8: nothing closes while it saves
+  const close = () => dismissible && !saving && setOpen(false);
   useSurfaceFocus(ref, !inline && isOpen, { onEscape: close, trap: true });
   const ex = IFS.useExit(isOpen, '--motion-duration-100'); // M3: the modal closes in 100
   if (!inline && !ex.mounted) return null;
   const card = (
-    <div ref={ref} role="dialog" aria-modal={inline ? undefined : 'true'} aria-labelledby={titleId} tabIndex={-1}
+    <div ref={ref} role="dialog" aria-modal={inline ? undefined : 'true'} aria-labelledby={titleId} aria-busy={saving || undefined} tabIndex={-1}
       className={IFS.cx('ifs-modal', `ifs-modal--${size}`, !inline && ex.leaving && 'is-leaving', className)} style={{ width: IFS.remOf(width), ...style }}>
       <div className="ifs-modal__header">
         <h2 id={titleId} className="ifs-surface__title">{title}</h2>
-        {dismissible && <IFS.IconButton icon="system-close" label="Close" type="ghost" size="s" onClick={close} />}
+        {dismissible && <IFS.IconButton icon="system-close" label="Close" type="ghost" size="s" disabled={saving} disabledReason={saving ? false : undefined} onClick={close} />}
       </div>
       <div className="ifs-modal__body ifs-scroll">{children}</div>
       {(footer || secondaryAction || primaryAction) && <div className="ifs-modal__footer">
         {footer || <>
-          {secondaryAction && <IFS.Button type="secondary" size="l" /* 5-A (owner Dec 9): Secondary + Primary, no Tertiary */ iconLeft={secondaryAction.iconLeft} disabled={secondaryAction.disabled} disabledReason={secondaryAction.disabledReason} onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button>}
-          {primaryAction && <IFS.Button type="primary" size="l" iconLeft={primaryAction.iconLeft} disabled={primaryAction.disabled} disabledReason={primaryAction.disabledReason} onClick={primaryAction.onClick}>{primaryAction.label}</IFS.Button>}
+          {secondaryAction && <IFS.Button type="secondary" size="l" /* 5-A (owner Dec 9): Secondary + Primary, no Tertiary */ iconLeft={secondaryAction.iconLeft} disabled={saving || secondaryAction.disabled} disabledReason={saving ? false : secondaryAction.disabledReason} onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button>}
+          {primaryAction && <IFS.Button type="primary" size="l" iconLeft={primaryAction.iconLeft} loading={primaryAction.loading} disabled={primaryAction.disabled} disabledReason={primaryAction.disabledReason} onClick={primaryAction.onClick}>{primaryAction.label}</IFS.Button>}
         </>}
       </div>}
     </div>

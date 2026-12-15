@@ -195,7 +195,7 @@ Docked panels sit flush against the content-area edge; the page beside them keep
 3.19 **Side nav folds to its rail** below md (1024) and whenever a pushed panel would leave the page area under 800 (`--layout-content-min`); with a 380 panel that is below 1440. The rail expands over the content; outside click or Esc (rule 9.6) folds it back. Below md a `push` panel also becomes a rail that expands over the content.
 3.20 **App shell:** nav bar (48, sticky, full width) on top; side nav (240) below it on the start side; page header at the top of the content area; content on the grid or a canvas; the context bar (40, inside an entity, rule 14.18) or the map bar at the bottom of the content area; Cooper button at the end-bottom corner (floating there on a page with no entity). The compact Cooper chat opens from the orb's spot, above the context bar: the orb turns into the chat, and the orb and prompt chips hide (`display:none`) while it's open. Bars, side nav, header and panels stay put; only content scrolls. The log-in screen has no product chrome.
 3.21 **Map and canvas views** fill the space between the header and the bottom bar with a pannable, zoomable `CanvasBackground`; floating panels go in map slots (section 13).
-3.22 **Tables keep their columns:** a column with no `width` takes its width from its type (DD-10, Dec 10; the `--layout-table-col-*` tokens): number 96–160, user 160–240, date 136, badge / status / check 120–200; the primary (name) column fills the rest, at least 240; other text columns stay flexible. Flexible columns (an `fr` width, or a text column with no `width`) never go below 120 (`--layout-table-col-short-min`), 160 when the user's text size is larger than the default (`--layout-table-col-flex-min`). Fixed-width columns keep their width (a number is px × `--layout-density-scale`). When the columns don't fit, the table scrolls sideways inside its card.
+3.22 **Tables keep their columns:** a column with no `width` takes its width from its type (DD-10, Dec 10; the `--layout-table-col-*` tokens): number 96–160, user 160–240, date 136, badge / status / check 120–200; the primary (name) column fills the rest, at least 240 (`--layout-table-col-primary-min`) whatever its `width`, so the table scrolls sideways before the name gets narrower (owner Dec 15, K5); other text columns stay flexible. Other flexible columns (an `fr` width, or a text column with no `width`) never go below 120 (`--layout-table-col-short-min`), 160 when the user's text size is larger than the default (`--layout-table-col-flex-min`). Fixed-width columns keep their width (a number is px × `--layout-density-scale`). When the columns don't fit, the table scrolls sideways inside its card.
 3.23 **Reflow (400% zoom / 320 wide, WCAG 1.4.10) is in scope.** The page frame reflows; tables, maps and canvases may scroll sideways. Fold points follow the user's text size (they are read in 16px-equivalent widths). Below 720 the bottom sheet hides its prompts; the Cooper button stays.
 
 ---
@@ -241,11 +241,11 @@ Docked panels sit flush against the content-area edge; the page beside them keep
 | `sticky` | 50 | sticky headers and bars |
 | `panels` | 100 | panels |
 | `floating` | 200 | Cooper chat and button, the floating drawer, over panels, the floating bar, other people's cursors |
-| `popover` | 300 | popovers, menus, select lists, date pickers, the notification tray |
+| `popover` | 300 | popovers, the notification tray |
 | `selection-overlay` | 400 | selection overlays |
 | `modal-overlay` | 500 | the scrim |
 | `modal` | 600 | modals, Cooper search |
-| `toast` | 700 | toasts, Documents feedback |
+| `toast` | 700 | toasts, Documents feedback, the lists that open at the end of the page (menus, select lists, date pickers, the @-mention list), so a list opened in a modal shows above it (owner Dec 15, K1) |
 | `tooltip` | 800 | tooltips |
 | `max` | 999 | Cooper's cursor, the drag ghost and every dragged or keyboard-picked item (a lifted chart card: SP3, decided Nov 30), global loading |
 

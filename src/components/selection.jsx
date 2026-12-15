@@ -28,7 +28,7 @@ function useControlled(prop, def, onChange) {
 }
 // Open lists and the date popover render at the end of <body>, fixed to their field, so a scrolling parent
 // (a modal body, a drawer, a table card) can't clip them. `floatRef` must be passed to useOutside with the root.
-// z-index: the toast layer, because a list opened inside a modal (z-modal 600) must sit above it.
+// z-index: the toast band, so a list opened inside a modal (z-modal 600) shows above it (owner Dec 15, K1).
 function Floating({ anchorRef, floatRef, position = 'down', matchWidth = true, align = 'start', flip = false, leaving, children }) {
   const [pos, setPos] = useState(null);
   useLayoutEffect(() => {
@@ -50,7 +50,7 @@ function Floating({ anchorRef, floatRef, position = 'down', matchWidth = true, a
     return () => { window.removeEventListener('scroll', calc, true); window.removeEventListener('resize', calc); };
   }, [position, matchWidth, align, flip]);
   return createPortal(
-    <div ref={floatRef} className={IFS.cx('ifs-floating', leaving && 'is-leaving')} style={{ position: 'fixed', zIndex: 'var(--z-index-popover)' /* C2: select lists sit with popovers */, ...(pos || { visibility: 'hidden' }) }}>
+    <div ref={floatRef} className={IFS.cx('ifs-floating', leaving && 'is-leaving')} style={{ position: 'fixed', zIndex: 'var(--z-index-toast)' /* owner Dec 15, K1: above a Modal */, ...(pos || { visibility: 'hidden' }) }}>
       {children}
     </div>, document.body);
 }

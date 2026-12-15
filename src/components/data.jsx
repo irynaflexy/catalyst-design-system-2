@@ -573,7 +573,7 @@ function renderCell(col, row) {
 // Figma refresh Dec 9:
 //   DD-10 a column with no `width` takes its width from its type (rule 3.22, the --layout-table-col-* tokens): number 96–160, user /
 //     user-description 160–240, date (type or kind "date") 136, badge / status / check 120–200; the primary (name) column fills the rest,
-//     at least 240; other text columns stay flexible.
+//     at least 240 (also with a width: '1fr', a number or a length; owner Dec 15, K5); other text columns stay flexible.
 //   DD-13 loading (+ loadingRows, default 5): skeleton cells shaped by the column type, aria-busy (DataTable passes its loading here).
 //   DD-14 column `hint` (text): a 16 system-question-hint after the title, a button named "About {title}", the text in the kit Tooltip.
 // The filter button's name (audit round 4 H3): plain text only, never "[object Object]" from an element title.
@@ -636,8 +636,18 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
     if (t === 'badge' || t === 'status' || t === 'check') return 'minmax(var(--layout-table-col-short-min), var(--layout-table-col-short-max))';
     return flexCol('1fr');
   };
-  const cols = columns.map(c => c.width == null ? byType(c) : typeof c.width === 'number' ? `calc(${c.width / 16}rem * var(--layout-density-scale))`
-    : /^\d*\.?\d+fr$/.test(String(c.width).trim()) ? flexCol(String(c.width).trim()) : c.width).join(' ');
+  // The primary (name) column never goes below --layout-table-col-primary-min (240), whatever its width; the table scrolls sideways
+  // instead (owner Dec 15, K5; rule 3.22). Rows are separate grids, so the floor is in this shared template, not on a cell.
+  const PRIMARY_MIN = 'max(var(--layout-table-col-primary-min), var(--layout-table-col-flex-min))';
+  const colOf = c => {
+    const w = String(c.width).trim(), primary = c.key === primaryKey;
+    if (c.width == null) return byType(c);
+    if (typeof c.width === 'number') { const fixed = `calc(${c.width / 16}rem * var(--layout-density-scale))`; return primary ? `max(${fixed}, ${PRIMARY_MIN})` : fixed; }
+    if (/^\d*\.?\d+fr$/.test(w)) return primary ? `minmax(${PRIMARY_MIN}, ${w})` : flexCol(w);
+    if (primary && /^(auto|\d*\.?\d+(rem|em|px|%))$/.test(w)) return `minmax(${PRIMARY_MIN}, ${w})`; // a max below the floor is ignored
+    return c.width;
+  };
+  const cols = columns.map(colOf).join(' ');
   const groupOf = typeof groupBy === 'function' ? groupBy : groupBy ? r => r[groupBy] : null;
   const groups = [];
   if (groupOf) { const map = new Map(); (groupOrder || []).forEach(g => { map.set(g, []); groups.push([g, map.get(g)]); });
