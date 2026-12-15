@@ -9,7 +9,7 @@ export default {
   component: IFS["VersionHistory"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** version-history-timeline (2277:5299) (legacy) — built on activity-organism\n\n\nUse: A version-history entry." } },
+    docs: { description: { component: "**Figma:** version-history-timeline (2277:5299) (legacy) — built on activity-organism\n\n\nUse: A version-history entry.\n\nPart of Timeline: the Version history preset (CN-4, Dec 14). The entry card (`VersionEntry`) is a panel item (CARD-PANEL A, owner Dec 14): the notification card's fill and hover / pressed steps, no edge; in Light a slight shadow (`--elevation-1`; LIGHT-ITEMS D); rule 4 card edge. With `onOpen` the whole card is the target (DD-17): its title button is stretched over the card and the focus ring goes round the card; ⋯, the toggle and rename keep their own tab stops. `ActivityPanel` takes the notification tray's panel colour in both themes (`--color-surface-notification-tray`, ACT-PANEL)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=2277-5299"},
     
   },

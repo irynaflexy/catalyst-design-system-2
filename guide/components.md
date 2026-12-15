@@ -449,6 +449,7 @@ Use: The avatar face (initials colour, image, Cooper); building block.
 
 ### avatar-organism · `Avatar`
 Use: A person or Cooper anywhere in the UI (header user menu, cards, comments).
+Dec 14 (owner): an avatar with a name shows the kit Tooltip "Name · Job role" (`name`, `title` = the job role; DD-2 B) on hover, and on keyboard focus when clickable; never a native `title`. `tooltip={false}` where the name is already written beside it (rows, cards, comments, timeline titles that name the person). A status goes into the accessible name, "Aubrey Larkin, online" (`statusLabel` renames the word; DD-3 B; nothing changes on screen). A clickable avatar darkens on hover (`--color-overlay-avatar-hover`, 7-V2 B). The sheen behind the face uses its own theme-fixed roles (AV-SHEEN A). Rule 9.22.
 `AvatarGroup` (owner Dec 10, DD-U1 + DD-A2; part of Avatar, Figma's Usage text): several people in a fixed width. At most `max` avatars (default 4), overlapping slightly, each with a ring of the surface colour (`--avatar-group-ring`, default `--color-surface-primary`), then a "+N" chip the size of the avatars (Label medium, `--color-background-neutral-soft`) named "and N more". "+N" is a button that opens the compact `Popover` listing the hidden people (avatar + name). Props: `people` (Avatar props: `name`, `initials`, `type`, `src`), `size` (as Avatar), `max`, `onPersonClick(person, index)` (optional: the avatars and listed people become buttons), `label` (the group's name, default "People"; also the popover title). The group is `role="group"`; each visible avatar keeps its name for screen readers.
 
 ### cursor-atom · `CollaboratorCursor`, `LiveCursors`
@@ -480,6 +481,8 @@ Use: Line between timeline markers; building block.
 
 ### activity-organism · `TimelineItem`, `Timeline`
 Use: The timeline base: build any activity/timeline entry type from slots (rule 14.8).
+Time (DD-15 B, owner Dec 14; rule 8.30): `TimelineItem`, `VersionEntry` and `Comment` take `dateTime` (ISO string or Date) with `time`: the time becomes a `<time dateTime>`, and when the shown text is relative ("2 hours ago") the exact date and time shows in the kit Tooltip on hover and keyboard focus (the time is then a tab stop). No `time` text = the exact date and time. Without `dateTime`: plain text, as before.
+Presets (CN-4, owner Dec 14): Version history and Approval chain are presets of Timeline (one Timeline page, a section each); the code names `VersionHistory`, `VersionEntry` and `ApprovalChain` stay.
 
 Legacy cards (rule 14.8). Legacy sets with no kit component: question-card, portfolio-card, submodel-card, impact-usage-card, photo-item, photo-gallery, capex-card, create-card, duplicate-framework-card. Kit-built legacy cards follow.
 Recipes for the legacy sets (K13, owner Dec 8; CD-20, Dec 10): build them from kit parts, no new component.
@@ -526,9 +529,11 @@ Move (CD-7): with `draggable`, `onMove` or `onMoveEnd` the handle is a "Move {ti
 
 ### approval-chain-timeline · `ApprovalChain`
 Use: One step in the display-only approval history in `ActivityPanel` (rule 14.9).
+Part of Timeline: the Approval chain preset (CN-4, Dec 14).
 
 ### version-history-timeline · `VersionHistory`
 Use: A version-history entry.
+Part of Timeline: the Version history preset (CN-4, Dec 14). The entry card (`VersionEntry`) is a panel item (CARD-PANEL A, owner Dec 14): the notification card's fill and hover / pressed steps, no edge; in Light a slight shadow (`--elevation-1`; LIGHT-ITEMS D); rule 4 card edge. With `onOpen` the whole card is the target (DD-17): its title button is stretched over the card and the focus ring goes round the card; ⋯, the toggle and rename keep their own tab stops. `ActivityPanel` takes the notification tray's panel colour in both themes (`--color-surface-notification-tray`, ACT-PANEL).
 
 ### activity-timeline · `Timeline`
 Use: Activity feed entry.
@@ -592,6 +597,7 @@ Use: A table row (header or content) holding cells.
 
 ### table-card-organism · `Table`, `DataTable`
 Use: Every data table (`Table`; `DataTable` adds the Table pattern's behaviour). Rules 3.7, 3.22, 14.6–14.7. Selected rows: a 2 outline (rule 1.1; the row open in the preview, `selectedId`). Ticked rows (DataTable `selectable`, DD-A5, owner Dec 10): a checkbox column, the selected fill and a batch bar in the toolbar's place (Table pattern rule 18).
+Dec 14 (owner): `expandable` (7-B): one level of child rows in the same columns, only where the context needs it (flat is the default): `row.children` (`childrenKey`), a caret (ghost IconButton S, `aria-expanded`, `expandLabel(row, open)`) in the name cell, child names indented; `expanded` / `defaultExpanded` / `onExpandedChange` (row ids); sorting moves parents, children keep their order. `stickyHeader` (DD-9; rule 14.6): the header row stays put and the rows scroll below it (fills the container, or `maxHeight`); no header fill. `rowHeader` (DD-U4, default true): the name cell is the row header for screen readers. Cell types (DD-11 C): `comment` (one line in a soft box, "…" when cut), `action` (`{ label, icon, onClick(row) }`, a ghost Button S), `action-icons` (`[{ icon, label, onClick(row) }]`, ghost IconButtons S), `in-progress` (`ProgressBar` with its %); Figma's counter cell is the existing `counter` type; clicks in these cells never open the row. `DataTable error` + `onRetry` (V-DATATABLE B): the region error state (heading, body, Try again) in the table area, as the charts do, never an empty table; `errorTitle` / `errorText` rename it.
 Figma refresh (Dec 10): a column with no `width` takes its width from its type (rule 3.22; DD-10); `loading` (+ `loadingRows`, default 5) draws skeleton cells shaped by column type with `aria-busy` (DataTable passes its `loading`; DD-13); a column `hint` adds a 16 question-hint button ("About {title}") after the title with the text in the kit Tooltip (DD-14).
 
 ### notification-card · `Card kind="notification"` (was `NotificationCard`)
@@ -876,6 +882,7 @@ Use: Layer category card with active count ("1/5 layers on").
 
 ### map-pin-teardrop · `MapPin`
 Use: Default location marker for one asset on an exact spot. Other pins on the page (`map-pin-dot`, `-square`, `-pole`, `-defect`, `-flow`) cover counts, clusters, readings, defects and direction.
+One Map pin entry (CN-6, owner Dec 14): five kinds in one page, each its own section: teardrop (`MapPin`), dot (`MapPinDot`), pole (`MapPinPole`), defect (`MapPinDefect`) and flow (`MapPinFlow`); the code names stay. The zoom slider is a part of the Map bar, not its own entry.
 Status: `MapPin` takes the five C1 words, `neutral` · `danger` · `warning` · `success` · `info` (`error` = old name for danger). Fills (G2 option B, Nov 25): neutral `--color-icon-map-pin-neutral` (#737373) and danger `--color-icon-map-pin-danger` (#e5001e) with white glyphs and counts; warning keeps its fill with a black glyph and count. The dot pin `MapPinDot` keeps a 24 px hit area by itself (`--size-target-min`; `scale` = the transform scale of a scaled preview, so the target stays 24 on screen; rule 3.9) and takes `danger` · `warning` · `neutral` (old-name aliases: `error` draws danger, `success` and `info` draw neutral; rule 1.1).
 
 ### map-status-risk
