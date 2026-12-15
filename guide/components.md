@@ -261,7 +261,7 @@ Use: A row of chips that stays on one line (kit-only), by use (B5, owner Dec 9; 
 Don't: Filter a table that its column filters already cover: tables filter with their column filters by default; a chip row is only for a special table or a map that needs filters beyond its columns (rule 14.5).
 
 ### cooper-chip-atom · `CooperChip`
-Use: In-context marker where Cooper has a recommendation for something that already exists (node, asset, field, row); click opens the recommendation.
+Use: In-context marker where Cooper has a recommendation for something that already exists (node, asset, field, row); click opens the recommendation. It tells screen readers it opens a window (`aria-haspopup="dialog"`, `aria-expanded` while `selected`; owner Dec 15, 10-B; was `aria-pressed`).
 
 ### icon-picker-atom · `IconPicker`
 Use: One selectable icon cell; building block.

@@ -215,7 +215,7 @@ function PromptButton({ size = 'm', state, children, className, ...rest }) {
 function CooperChip({ children = '1 recommendation', selected, defaultSelected = false, onChange, state, className, onClick, ...rest }) {
   const [sel, setSel] = useStatesControlled(selected, defaultSelected, onChange);
   return (
-    <button type="button" aria-pressed={sel} data-state={state}
+    <button type="button" aria-haspopup="dialog" aria-expanded={sel} /* owner Dec 15 (10-B): it opens a window, so screen readers hear "expanded", not "pressed" (WCAG 4.1.2) */ data-state={state}
       className={IFS.cx('ifs-cooper-chip', sel && 'is-selected', className)}
       onClick={e => { onClick && onClick(e); if (!e.defaultPrevented) setSel(!sel); }} {...rest}>
       <IFS.Icon name="cooper-system-icon" variant="Insight" size={12} />

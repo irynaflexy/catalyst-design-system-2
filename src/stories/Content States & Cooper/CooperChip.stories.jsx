@@ -9,7 +9,7 @@ export default {
   component: IFS["CooperChip"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** cooper-chip-atom (3501:23480)\n\n\nUse: In-context marker where Cooper has a recommendation for something that already exists (node, asset, field, row); click opens the recommendation." } },
+    docs: { description: { component: "**Figma:** cooper-chip-atom (3501:23480)\n\n\nUse: In-context marker where Cooper has a recommendation for something that already exists (node, asset, field, row); click opens the recommendation. It tells screen readers it opens a window (`aria-haspopup=\"dialog\"`, `aria-expanded` while `selected`; owner Dec 15, 10-B; was `aria-pressed`)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=3501-23480"},
     
   },
