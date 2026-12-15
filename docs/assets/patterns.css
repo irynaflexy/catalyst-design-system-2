@@ -1,0 +1,4 @@
+/* Pattern pages (Dec 15): the Open full screen button (a kit secondary button), and a live example shown full screen. */
+.d-full-btn { margin-inline-start: auto; }
+.d-stage:fullscreen { inline-size: 100vw; block-size: 100vh; border-radius: 0; overflow: auto; background: var(--color-surface-page); }
+.d-head .d-eyebrow .d-anchor { color: inherit; }

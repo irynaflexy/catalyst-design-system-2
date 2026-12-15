@@ -93,17 +93,22 @@
       { id: 'tokens', label: 'Token explorer', href: 'tokens.html', built: true, indent: true }, // Dec 7: moved here from its own Tokens section
     ] },
   ];
+  // Dec 15: grouped as in the pattern scope sent to Flexy; patterns without a page yet show as coming.
   const PATTERNS = [
-    { id: 'patterns', label: 'Overview', href: 'patterns/index.html', built: true },
-    { id: 'explore', label: 'Explore map and panels', href: 'patterns/explore.html', built: true },
-    { id: 'cooper', label: 'Cooper', href: 'patterns/cooper.html', built: true },
-    { id: 'page-headers', label: 'Page headers', href: 'patterns/page-headers.html', built: true },
-    { id: 'tables', label: 'Tables', href: 'patterns/tables.html', built: true },
-    { id: 'forms', label: 'Forms', href: 'patterns/forms.html', built: true },
-    { id: 'app-shell', label: 'App shell', href: 'patterns/app-shell.html', built: true },
-    { id: 'p-nav', label: 'Nav bar and shell', later: true }, { id: 'p-approval', label: 'Approval chain', later: true },
-    { id: 'p-comments', label: 'Comments and collaboration', later: true }, { id: 'p-documents', label: 'Documents and evidence', later: true },
-    { id: 'p-widgets', label: 'Widget builder', later: true }, { id: 'p-activity', label: 'Activity and versions', later: true },
+    { sub: 'Screen frame', items: [
+      { id: 'app-shell', label: 'Nav bar and app shell', href: 'patterns/app-shell.html', built: true },
+      { id: 'page-headers', label: 'Page headers', href: 'patterns/page-headers.html', built: true, indent: true },
+      { id: 'notifications', label: 'Notifications' }, { id: 'global-search', label: 'Global search' } ] },
+    { sub: 'Records', items: [
+      { id: 'tables', label: 'Table', href: 'patterns/tables.html', built: true },
+      { id: 'forms', label: 'Forms', href: 'patterns/forms.html', built: true },
+      { id: 'documents', label: 'Documents' }, { id: 'activity', label: 'Activity, versions and Timeline' },
+      { id: 'workflow', label: 'Workflow' } ] },
+    { sub: 'Working together', items: [{ id: 'comments', label: 'Comments' }, { id: 'collaboration', label: 'Collaboration' }] },
+    { sub: 'Workspaces', items: [
+      { id: 'explore', label: 'Explore', href: 'patterns/explore.html', built: true },
+      { id: 'canvas', label: 'Canvas' }, { id: 'widget-builder', label: 'Widget builder' } ] },
+    { sub: 'Cooper', items: [{ id: 'cooper', label: 'Cooper', href: 'patterns/cooper.html', built: true }] },
   ];
   // The section list. NAV keeps the shape the foundation pages read (a "Foundations" group with subs).
   const NAV = [
@@ -116,9 +121,8 @@
     ] },
     { id: 'foundations', title: 'Foundations', href: 'foundations/index.html', overview: { id: 'foundations', label: 'Overview', href: 'foundations/index.html', built: true }, subs: FOUNDATIONS },
     { id: 'components', title: 'Components', href: 'components/index.html', items: [{ id: 'components', label: 'Overview', href: 'components/index.html', built: true }] },
-    // Owner Dec 11: the public copy (tools/make-public.mjs) keeps only the Patterns overview; every pattern page shows as a
-    // disabled row there until the pattern review.
-    { id: 'patterns', title: 'Patterns', href: 'patterns/index.html', items: PUBLIC_SITE ? PATTERNS.map(it => it.id === 'patterns' || !it.built ? it : { ...it, built: false }) : PATTERNS },
+    // Pattern pages are public since Dec 15 (owner), each marked Not reviewed yet.
+    { id: 'patterns', title: 'Patterns', href: 'patterns/index.html', overview: { id: 'patterns', label: 'Overview', href: 'patterns/index.html', built: true }, subs: PATTERNS },
     { id: 'resources', title: 'Resources', href: 'resources/index.html', items: [
       { id: 'resources', label: 'Overview', href: 'resources/index.html', built: true },
       { id: 'whats-new', label: 'What’s new', href: 'resources/whats-new.html', built: true },
