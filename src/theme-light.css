@@ -410,7 +410,7 @@
 --elevation-3:0 12px 16px -2px var(--color-shadow-elevation-3);
 --elevation-floating:0 0 0 var(--border-width-default) var(--color-border-floating),var(--elevation-floating-shadow);
 --elevation-modal:0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-modal-shadow);
---elevation-floating-filter:drop-shadow(0 8px 12px var(--color-shadow-elevation-2));
+--elevation-floating-filter:drop-shadow(0 4px 8px var(--color-shadow-elevation-1)); /* EL-1 Dec 15 */
 --shadow-map-highlight-resolved:inset 0 0 12px 7px var(--color-shadow-map-highlight-resolved);
 --shadow-map-highlight-critical:inset 0 0 12px 7px var(--color-shadow-map-highlight-critical);
 --shadow-map-highlight-moderate:inset 0 0 12px 7px var(--color-shadow-map-highlight-moderate);
@@ -429,7 +429,7 @@
 --shadow-risk:0 4px 24px var(--color-shadow-softer);
 --shadow-cooper-fab:0 0 3.55px 0 var(--color-cooper-fab-shadow);
 --shadow-cooper-fab-filter:drop-shadow(0 0 1.8px var(--color-cooper-fab-shadow));
---elevation-floating-shadow:var(--elevation-2);--elevation-modal-shadow:var(--elevation-3);
+--elevation-floating-shadow:var(--elevation-1);--elevation-modal-shadow:var(--elevation-2); /* EL-1 Dec 15: one step down */
 }
 /* Map glass in Light (mirror of layout.css): a light base map matches the theme (map glass, white 40); dark maps and imagery are mismatched (overlay, white 90). */
 [data-theme="light"][data-base-map="light"],[data-theme="light"] [data-base-map="light"]{--map-glass:var(--color-surface-map-glass)}

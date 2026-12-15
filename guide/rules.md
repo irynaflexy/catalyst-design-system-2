@@ -233,7 +233,7 @@ Docked panels sit flush against the content-area edge; the page beside them keep
 
 **Card edge (B1, owner Dec 9; replaces A13's "no edge"):** every card (the stat card, `Card`, TableCard, the chart card, WidgetCard, ReadinessCard, the Home priorities card and list box, SourceCard, the "Ready to publish" version card, NodeCard, the approval and timeline cards) draws one thin inside line at rest, `inset 0 0 0 var(--border-width-default) var(--color-border-soft)`, on its fill. Hover, selected, focus and drag keep their own edge or ring. Not cards: Cooper's chat and confirm bubbles, the legacy file card, comment threads, floating lists (level 2 has its own edge). **Panel items are the exception** (CARD-PANEL A, LIGHT-ITEMS D, owner Dec 14): the notification card and the version history entry card are items in a panel: no edge, the notification fill (`--color-surface-notification`, hover `-hover`, pressed `-pressed`), and in Light a slight shadow (`--elevation-1`) instead of the line; Dark unchanged. (`UserCard` is deprecated, Dec 14.)
 
-`--elevation-1|2|3` are the shadow primitives behind them. Z-index bands (`--z-index-*`), lowest to highest:
+`--elevation-1|2|3` are the shadow primitives behind them: level 2 uses `--elevation-1` and level 3 uses `--elevation-2` (owner Dec 15, EL-1: every level one step down, so floating parts sit closer to the page; `--elevation-3` is unused, kept). Figma's effect style names ("Elevation 1") are the primitives, not the levels. Z-index bands (`--z-index-*`), lowest to highest:
 
 | Band | Value | Holds |
 |---|---|---|

@@ -415,8 +415,8 @@
 --elevation-floating:0 0 0 var(--border-width-default) var(--color-border-floating),var(--elevation-floating-shadow); /* Q2 (Dec 1): the solid level 2 edge (was --color-border-soft, white 10) */
 --elevation-modal:0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-modal-shadow);
 /* the level's shadow without its hairline, for a surface that draws its own edge (chat bar, prompt button, map cluster, nav overlay, dragged items) */
---elevation-floating-shadow:var(--elevation-2);--elevation-modal-shadow:var(--elevation-3);
---elevation-floating-filter:drop-shadow(0 8px 12px var(--color-shadow-elevation-2)); /* level 2 (--elevation-2) as a filter, for shapes with an arrow (tooltip); a filter has no spread, so the -1 is dropped */
+--elevation-floating-shadow:var(--elevation-1);--elevation-modal-shadow:var(--elevation-2); /* owner Dec 15 (EL-1): every level one shadow step down (was elevation-2 / elevation-3); --elevation-3 is unused, kept */
+--elevation-floating-filter:drop-shadow(0 4px 8px var(--color-shadow-elevation-1)); /* level 2 (--elevation-1, EL-1 Dec 15) as a filter, for shapes with an arrow (tooltip) */
 --shadow-map-highlight-resolved:inset 0 0 12px 7px var(--color-shadow-map-highlight-resolved);
 /* Dec 10 (owner, look K): the inline notification's soft glow just outside, in its status colour at 40 % (both themes) */
 --shadow-notification-danger:0 2px 10px -2px var(--palette-danger-500-alpha-40);
