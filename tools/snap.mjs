@@ -3,6 +3,7 @@
 //
 //   node tools/snap.mjs before <page> [selector] [light]   e.g. before docs/index.html ".lp-hero" light
 //   node tools/snap.mjs after [n]                  latest change without an after, or change n
+//   node tools/snap.mjs pr <number|url> [n ...]    the PR for finished changes without one, or for changes n
 //
 // Saves .context/changes/<n>/{before,after}.png and .context/changes/index.html (all changes, newest first).
 // No selector = whole page. Serves the repo locally so pages load like on GitHub Pages; headless Chrome, 1440 wide.
@@ -12,13 +13,17 @@ import { readFile, writeFile, mkdir, readdir, rm, mkdtemp } from 'node:fs/promis
 import { existsSync } from 'node:fs';
 import { join, extname, dirname, normalize, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawn } from 'node:child_process';
+import { spawn, execSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, '.context/changes');
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const WIDTH = 1440, HEIGHT = 900;
+const prUrl = num => { // PRs live in the upstream repo (origin)
+  let repo = ''; try { repo = execSync('git remote get-url origin', { cwd: ROOT }).toString().trim().replace(/\.git$/, '').replace(/^git@github\.com:/, 'https://github.com/'); } catch (e) {}
+  return `${repo}/pull/${num}`;
+};
 
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.woff': 'font/woff', '.wasm': 'application/wasm' };
 const serve = () => new Promise(ok => {
@@ -110,7 +115,7 @@ async function viewer() {
   const v = Date.now();
   const rows = (await changes()).map(c => `
 <section>
-  <h2>#${c.n} <code>${esc(c.page)}</code> <code>${esc(c.selector || 'whole page')}</code>${c.theme === 'light' ? ' Light' : ''} <span>${new Date(c.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</span></h2>
+  <h2>${c.pr ? `<a href="${esc(c.pr.url)}" target="_blank">PR #${c.pr.number}</a>` : '<span>No PR yet</span>'} · #${c.n} <code>${esc(c.page)}</code> <code>${esc(c.selector || 'whole page')}</code>${c.theme === 'light' ? ' Light' : ''} <span>${new Date(c.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</span></h2>
   <div class="pair">
     <figure><figcaption>Before</figcaption><a href="${c.n}/before.png" target="_blank"><img src="${c.n}/before.png?v=${v}" alt="Before"></a></figure>
     <figure><figcaption>After</figcaption>${c.after ? `<a href="${c.n}/after.png" target="_blank"><img src="${c.n}/after.png?v=${v}" alt="After"></a>` : `<p class="wait">node tools/snap.mjs after ${c.n}</p>`}</figure>
@@ -145,8 +150,19 @@ async function main() {
     if (!c) throw new Error(a ? `No change #${a}` : 'Nothing waiting for an after. Start with: node tools/snap.mjs before <page> [selector]');
     await shoot(c, join(OUT, String(c.n), 'after.png'));
     c.after = true;
+  } else if (cmd === 'pr' && a) {
+    const number = Number(a.match(/(\d+)\/?$/)?.[1]);
+    if (!number) throw new Error(`Not a PR number or URL: ${a}`);
+    const pr = { number, url: /^https?:/.test(a) ? a : prUrl(number) };
+    const all = await changes(), ns = process.argv.slice(4).map(Number);
+    const tag = ns.length ? all.filter(x => ns.includes(x.n)) : all.filter(x => x.after && !x.pr);
+    if (!tag.length) throw new Error(ns.length ? `No change ${ns.join(', ')}` : 'No finished changes without a PR');
+    for (const x of tag) { x.pr = pr; await writeFile(join(OUT, String(x.n), 'meta.json'), JSON.stringify(x, null, 2)); }
+    await viewer();
+    console.log(`PR #${number} on ${tag.map(x => '#' + x.n).join(', ')} · open ${relative(process.cwd(), join(OUT, 'index.html'))}`);
+    return;
   } else {
-    console.log('node tools/snap.mjs before <page> [selector] [light]\nnode tools/snap.mjs after [n]'); process.exit(1);
+    console.log('node tools/snap.mjs before <page> [selector] [light]\nnode tools/snap.mjs after [n]\nnode tools/snap.mjs pr <number|url> [n ...]'); process.exit(1);
   }
   await writeFile(join(OUT, String(c.n), 'meta.json'), JSON.stringify(c, null, 2));
   await viewer();
