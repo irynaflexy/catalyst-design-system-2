@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Before/after screenshots of a section of a docs page.
 //
-//   node tools/snap.mjs before <page> [selector] [light]   e.g. before docs/index.html ".lp-hero" light
+//   node tools/snap.mjs before <page> [selector] [light] [click:<selector>]   e.g. before docs/index.html ".lp-hero" light
+//     click:<selector> clicks that first (to open a menu or dialog), e.g. click:"[aria-label='Display settings']"
 //   node tools/snap.mjs after [n]                  latest change without an after, or change n
 //   node tools/snap.mjs pr <number|url> [n ...]    the PR for finished changes without one, or for changes n
 //
@@ -63,7 +64,8 @@ async function connect(port) {
   return { send, once, close: () => ws.close() };
 }
 
-async function shoot({ page, selector, theme }, file) {
+async function shoot(c, file) {
+  const { page, selector, theme } = c;
   const srv = await serve();
   const chrome = await launchChrome();
   try {
@@ -79,6 +81,8 @@ async function shoot({ page, selector, theme }, file) {
       (async () => {
         await document.fonts.ready;
         await new Promise(r => setTimeout(r, 1200)); // let scripts render
+        const click = ${JSON.stringify(c.click || '')};
+        if (click) { const b = document.querySelector(click); if (!b) return { error: 'Nothing to click matches ' + click }; b.click(); await new Promise(r => setTimeout(r, 800)); }
         const sel = ${JSON.stringify(selector || '')};
         const el = sel ? document.querySelector(sel) : document.documentElement;
         if (!el) return { error: 'No element matches ' + sel };
@@ -157,10 +161,11 @@ async function main() {
   const [cmd, a, b] = process.argv.slice(2);
   await mkdir(OUT, { recursive: true });
   let c;
-  const [, , , light] = process.argv.slice(2);
+  const rest = process.argv.slice(4), click = rest.find(x => x.startsWith('click:'))?.slice(6) || '';
+  const light = rest.includes('light') || b === 'light';
   if (cmd === 'before' && a) {
     if (!existsSync(join(ROOT, a.replace(/[?#].*$/, '')))) throw new Error(`No such page: ${a}`);
-    c = { n: ((await changes())[0]?.n || 0) + 1, page: a, selector: b === 'light' ? '' : b || '', theme: b === 'light' || light === 'light' ? 'light' : 'dark', at: new Date().toISOString(), after: false };
+    c = { n: ((await changes())[0]?.n || 0) + 1, page: a, selector: b === 'light' || b?.startsWith('click:') ? '' : b || '', theme: light ? 'light' : 'dark', click: click || (b?.startsWith('click:') ? b.slice(6) : ''), at: new Date().toISOString(), after: false };
     await mkdir(join(OUT, String(c.n)));
     await shoot(c, join(OUT, String(c.n), 'before.png')).catch(async e => { await rm(join(OUT, String(c.n)), { recursive: true }); throw e; });
   } else if (cmd === 'after') {
