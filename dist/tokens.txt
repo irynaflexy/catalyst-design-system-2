@@ -206,6 +206,7 @@
 --color-shadow-map-highlight-evaluated: var(--palette-info-500-alpha-40)
 --color-shadow-map-highlight-grey: var(--palette-core-330-alpha-40)
 --color-cooper-text: var(--palette-cooper-450)
+--color-cooper-text-strong: var(--palette-cooper-300)
 --color-cooper-icon: var(--palette-cooper-500)
 --color-cooper-border: var(--palette-cooper-500)
 --color-cooper-background-strong: var(--palette-cooper-500)

@@ -357,7 +357,7 @@ function ChatPanel({ size, type = 'text', title = 'New chat', newChat, children,
         {speech ? <div className="ifs-chat-panel__speech">{speech}</div>
           : showEmpty ? <div className="ifs-chat-panel__empty">
             <span className="ifs-chat-panel__empty-title">What’s on the agenda today?</span>
-            {size === 'full' && prompts.length > 0 && <div role="group" aria-label="Suggested questions" className="ifs-chat-panel__chips">{prompts.map(p => <IFS.PromptButton key={p} size="l" onClick={() => onPrompt && onPrompt(p)}>{p}</IFS.PromptButton>)}</div>}
+            {size === 'full' && prompts.length > 0 && <div role="group" aria-label="Suggested questions" className="ifs-chat-panel__chips">{prompts.map(p => <IFS.PromptButton key={p} size="m" /* owner Dec 15 (AC-U1 B): M everywhere, as in the bar */ onClick={() => onPrompt && onPrompt(p)}>{p}</IFS.PromptButton>)}</div>}
           </div>
           : <div className="ifs-chat-panel__scroll" ref={scrollRef}>{children}</div>}
         {isDrop && <div className="ifs-chat-panel__drop"><IFS.Icon name="system-upload" size={24} />Drop files to add them to the chat</div>}

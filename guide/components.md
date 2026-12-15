@@ -109,10 +109,10 @@ Use: An arrow icon button with indicator dot.
 Use: Opening a filter surface; dot = filters applied.
 
 ### FTA button · `FtaButton`
-Use: The Cooper FAB. Stroke/no-stroke depends on the surface: on a non-black surface (Explore) vs. on a black footer (Value). Hides while the chat is open (Cooper rule 3). Its label is "Ask Cooper" (owner Dec 10, W-1; was "Cooper"): the accessible name, and the tooltip "Ask Cooper" with the shortcut (Ctrl+. / ⌘.); the assistant itself stays "Cooper". With `indicator` its name adds ", new insight" (AC-10); on a black bar its tooltip is grey (`tooltipColor`, FB-8).
+Use: The Cooper FAB. The orb alone, with no glass circle around it, on every surface (owner Dec 15, ORB-1; `stroke` now defaults to false; the 48 target and focus ring stay). Hides while the chat is open (Cooper rule 3). Its label is "Ask Cooper" (owner Dec 10, W-1; was "Cooper"): the accessible name, and the tooltip "Ask Cooper" with the shortcut (Ctrl+. / ⌘.); the assistant itself stays "Cooper". With `indicator` its name adds ", new insight" (AC-10); on a black bar its tooltip is grey (`tooltipColor`, FB-8).
 
 ### prompt-button · `PromptButton`
-Use: Quick prompt placed near the Cooper FAB for fast interaction. A row of prompts is a group named "Suggested questions" (AC-12: the context bar, the floating corner and the empty chat panel). The label behaves as Button's (AC-A1, owner Dec 10; 1-B4): it keeps `--color-text` on hover and turns `--color-text-soft` while pressed.
+Use: Quick prompt placed near the Cooper FAB for fast interaction. A row of prompts is a group named "Suggested questions" (AC-12: the context bar, the floating corner and the empty chat panel). The label behaves as Button's (AC-A1, owner Dec 10; 1-B4): it keeps `--color-text` on hover and turns `--color-text-soft` while pressed. Size M everywhere, including the empty full chat (owner Dec 15, AC-U1 B; was L there). Its level 2 shadow shows all round: the floating row clips 20 outside the prompts, not at their edge (K10, Dec 15).
 Don't: General actions — use `button`.
 
 ### value-map-button · `ValueMapButton`
@@ -261,7 +261,7 @@ Use: A row of chips that stays on one line (kit-only), by use (B5, owner Dec 9; 
 Don't: Filter a table that its column filters already cover: tables filter with their column filters by default; a chip row is only for a special table or a map that needs filters beyond its columns (rule 14.5).
 
 ### cooper-chip-atom · `CooperChip`
-Use: In-context marker where Cooper has a recommendation for something that already exists (node, asset, field, row); click opens the recommendation. It tells screen readers it opens a window (`aria-haspopup="dialog"`, `aria-expanded` while `selected`; owner Dec 15, 10-B; was `aria-pressed`). While open it shows a thin copper line inside its edge, the one Cooper exception to the fill-only open look (rule 7.1).
+Use: In-context marker where Cooper has a recommendation for something that already exists (node, asset, field, row); click opens the recommendation. Label gradient ends on `--color-cooper-text-strong` (10-X1 C, Dec 15); pressed drops back to the rest fill (10-A B). It tells screen readers it opens a window (`aria-haspopup="dialog"`, `aria-expanded` while `selected`; owner Dec 15, 10-B; was `aria-pressed`). While open it shows a thin copper line inside its edge, the one Cooper exception to the fill-only open look (rule 7.1).
 
 ### icon-picker-atom · `IconPicker`
 Use: One selectable icon cell; building block.

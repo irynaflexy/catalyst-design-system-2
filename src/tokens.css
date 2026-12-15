@@ -251,7 +251,7 @@
    show (text, surface, series). A --color-gradient-* role is added only where a gradient would otherwise read a primitive (none today).
    Light = Dark until the Light pass. */
 /* Cooper / AI (its own role group, like status) */
---color-cooper-text:var(--palette-cooper-450); /* C4: was #c87941 (4.28:1); cooper 450 is a code-only step (new for Figma) */
+--color-cooper-text:var(--palette-cooper-450);--color-cooper-text-strong:var(--palette-cooper-300) /* owner Dec 15 (10-X1 C): CooperChip label end, passes 4.5 on its hover and open fills on every surface */; /* C4: was #c87941 (4.28:1); cooper 450 is a code-only step (new for Figma) */
 --color-cooper-icon:var(--palette-cooper-500);
 --color-cooper-border:var(--palette-cooper-500);
 --color-cooper-background-strong:var(--palette-cooper-500);

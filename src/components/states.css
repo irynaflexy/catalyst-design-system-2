@@ -110,10 +110,11 @@
   display:inline-flex;align-items:center;gap:var(--space-100);flex:none;height:var(--size-control-s);box-sizing:border-box;margin:0;border:0;cursor:pointer;white-space:nowrap;
   padding:var(--space-50) var(--space-200);border-radius:var(--radius-pill);background:var(--fill);box-shadow:var(--ring);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}
-.ifs-cooper-chip__label{background:linear-gradient(to left,var(--color-cooper-text),var(--color-text)) /* gradient direction approx. */; /* ltr: brand gradient art, fixed in both directions */
+.ifs-cooper-chip__label{background:linear-gradient(to left,var(--color-cooper-text-strong),var(--color-text)) /* 10-X1 C, Dec 15 */ /* gradient direction approx. */; /* ltr: brand gradient art, fixed in both directions */
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .ifs-cooper-chip:hover,.ifs-cooper-chip[data-state=hover]{--fill:var(--color-cooper-background)}
 .ifs-cooper-chip.is-selected{--ring:inset 0 0 0 var(--border-width-default) var(--color-cooper-border)} /* open (owner Dec 15, 10-B H): a thin copper line inside the edge, no gap, so it never reads as focus; fills, hover and pressed stay as when closed. A Cooper exception to the fill-only open look (rule 7.1) */
+.ifs-cooper-chip:active,.ifs-cooper-chip[data-state=pressed]{--fill:var(--color-cooper-background-soft)} /* owner Dec 15 (10-A B, Figma): pressed drops back to the rest fill, below hover (rule 7.1) */
 .ifs-cooper-chip:focus-visible,.ifs-cooper-chip[data-state=focus]{outline:none;--ring:var(--focus-ring)}
 .ifs-cooper-chip:disabled{cursor:not-allowed;--fill:var(--color-background-neutral-soft);
   box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft);backdrop-filter:blur(var(--blur-10));-webkit-backdrop-filter:blur(var(--blur-10))}
@@ -159,7 +160,9 @@
 .ifs-cooper-corner{position:absolute;z-index:var(--z-index-sticky);inset-inline-end:var(--layout-float-inset);inset-block-end:var(--layout-float-inset);
   display:flex;align-items:center;gap:var(--space-150);max-width:calc(100% - 2 * var(--layout-float-inset));pointer-events:none}
 .ifs-cooper-corner > *{pointer-events:auto}
-.ifs-cooper-corner__prompts{display:flex;align-items:center;gap:var(--space-100);min-width:0;overflow:hidden}
+.ifs-cooper-corner__prompts{display:flex;align-items:center;gap:var(--space-100);min-width:0;
+  clip-path:inset(calc(-1 * var(--space-500)) calc(-1 * var(--space-150)) calc(-1 * var(--space-500)) calc(-1 * var(--space-500)))} /* owner Dec 15 (K10): was overflow hidden, which cut the prompts' level 2 shadow; the clip now sits 20 outside them (6 on the orb side, the gap), so long rows still clip and never run under the orb. ltr: clip-path inset is physical, RTL below */
+:where([dir="rtl"]) .ifs-cooper-corner__prompts{clip-path:inset(calc(-1 * var(--space-500)) calc(-1 * var(--space-500)) calc(-1 * var(--space-500)) calc(-1 * var(--space-150)))} /* ltr: mirror of the K10 clip */
 .ifs-cooper-corner__prompts > *{flex:none}
 @container content (max-width:719px){.ifs-cooper-corner__prompts{display:none}} /* narrow: the prompts hide, the orb stays (as in the bar) */
 

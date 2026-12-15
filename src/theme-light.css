@@ -232,7 +232,7 @@
 --color-shadow-cursor:var(--palette-black-alpha-16);
 --color-shadow-pin:var(--palette-slate-950-alpha-20);
 /* Cooper (copper darkens two steps for text, one for icons and edges) */
---color-cooper-text:var(--palette-cooper-700); /* cooper 600 is 3.9 on a hovered row in a modal (D4) */
+--color-cooper-text:var(--palette-cooper-700);--color-cooper-text-strong:var(--palette-cooper-700) /* 10-X1 C: Light already passes, same as --color-cooper-text */; /* cooper 600 is 3.9 on a hovered row in a modal (D4) */
 --color-cooper-icon:var(--palette-cooper-light-700); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 2.67 -> 4.01 (Dec 3 draft: cooper-600) */
 --color-cooper-border:var(--palette-cooper-light-700); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 2.67 -> 4.01 (Dec 3 draft: cooper-600) */
 --color-cooper-background-strong:var(--palette-cooper-500);

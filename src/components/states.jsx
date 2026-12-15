@@ -186,7 +186,7 @@ function LoadingRegion({ loading, ...props }) {
 // disabled, onClick. The FAB hides while Cooper chat is open (one entry point).
 // AC-10 (Figma refresh Dec 9): with `indicator` the accessible name adds ", new insight" (the dot alone is not read); the tooltip stays plain.
 // tooltipColor: "grey" on a black surface (FB-8; the bar's orb passes it).
-function FtaButton({ stroke = true, indicator = true, label = 'Ask Cooper' /* owner Dec 10 (W-1) */, hotkey = IFS.cooperHotkey, tooltip = true, tooltipColor, state, className, ...rest }) {
+function FtaButton({ stroke = false /* owner Dec 15 (ORB-1): the orb alone, no glass circle around it; stroke=true still draws it */, indicator = true, label = 'Ask Cooper' /* owner Dec 10 (W-1) */, hotkey = IFS.cooperHotkey, tooltip = true, tooltipColor, state, className, ...rest }) {
   const btn = (
     <button type="button" aria-label={indicator ? `${label}, new insight` : label} data-state={state} aria-keyshortcuts={hotkey === IFS.cooperHotkey ? (hotkey.startsWith('⌘') ? 'Meta+Period' : 'Control+Period') : undefined}
       className={IFS.cx('ifs-fta', stroke && 'ifs-fta--stroke', className)} {...rest}>
