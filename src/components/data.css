@@ -311,6 +311,21 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-table{display:flex;flex-direction:column;gap:var(--space-100);min-width:0;
   overflow-x:auto;padding:var(--space-100);margin:calc(-1 * var(--space-100))} /* scrolls sideways when the columns' minimum widths don't fit; the 4px padding keeps row focus rings (--focus-ring, 1 out) visible */
 .ifs-table > *{min-width:min-content}
+/* DD-9 stickyHeader (owner Dec 14, look A): the header row stays put, the rows scroll in their own area below it; no header fill (rows never
+   pass under it). The table takes its container's height (or maxHeight); sideways the header and rows still scroll together. */
+.ifs-table--sticky{flex:1 1 auto;min-height:0;max-height:var(--ifs-table-max-h,100%)}
+.ifs-table--sticky > .ifs-table__row--header{flex:none}
+.ifs-table__body{display:flex;flex-direction:column;gap:var(--space-100);flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;
+  padding:var(--space-100);margin:calc(-1 * var(--space-100)) /* keeps row focus rings visible, as .ifs-table */}
+/* 7-B expandable rows (owner Dec 14): the caret (ghost IconButton S) or its gap before the name; child rows indent their name */
+.ifs-table__xp{display:inline-flex;align-items:center;gap:var(--space-100);min-width:0}
+.ifs-table__xp-gap{display:inline-block;flex:none;width:var(--size-24)}
+.ifs-table__xp--child{padding-inline-start:var(--space-800);color:var(--color-text-soft)}
+/* DD-11 C (owner Dec 14): comment, action icons and in-progress cells (the Dec 11 recipes) */
+.ifs-table__comment{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:var(--space-50) var(--space-200);border-radius:var(--radius-control);
+  background:var(--color-background-neutral-soft);color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
+.ifs-table__actions{display:inline-flex;align-items:center;gap:var(--space-50)}
+.ifs-table__progress{flex:1 1 auto;min-width:0}
 /* content-row-molecule (4835:3501) */
 .ifs-table__row{display:grid;grid-template-columns:var(--cols);align-items:center;border-radius:var(--radius-control);min-width:min-content} /* rows widen to the column minimums, so fills and hover cover the whole row */
 .ifs-table__row--header{min-height:var(--size-table-header)}

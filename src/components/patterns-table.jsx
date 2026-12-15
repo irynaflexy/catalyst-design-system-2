@@ -581,7 +581,8 @@ const ptDayMs = 864e5;
 //   configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns drawer,
 //   title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),
 //   maxHeight (fixed-height card, default 600 when `fixedHeight`) + Show more / Show less, progressive { pageSize } (single-table pages),
-//   loading (skeleton rows), toolbarOutside (library pages: tabs + search sit above the card),
+//   loading (skeleton rows), error + onRetry (V-DATATABLE B, owner Dec 14: the region error state, size section, heading, body and Try again,
+//   in the table area, as the charts do; never an empty table; errorTitle / errorText rename it), toolbarOutside (library pages: tabs + search sit above the card),
 //   pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).
 //   Row selection + batch actions (DD-A5, owner Dec 10; the Carbon / Cloudscape / Polaris pattern), an optional variant, off by default:
 //     selectable adds a leading checkbox column: the header checkbox selects every row shown (indeterminate while only some are selected);
@@ -592,7 +593,7 @@ const ptDayMs = 864e5;
 //     Selected rows take the selected fill (--color-state-selected, rule 7.1). Ids not in the rows are ignored.
 function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort,
   filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false,
-  headerAction, fixedHeight, maxHeight = 600, progressive, loading, toolbarOutside, pageTop, emptyText,
+  headerAction, fixedHeight, maxHeight = 600, progressive, loading, error, onRetry, errorTitle, errorText, toolbarOutside, pageTop, emptyText,
   selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], className, style }) {
   const [data, setData] = usePtValue(rows, defaultRows, onRowsChange);
   const [selectedRaw, setSelected] = usePtValue(selectedProp, defaultSelected, onSelectionChange);
@@ -897,6 +898,8 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
 
   let body;
   if (loading) body = <IFS.Table columns={(selectCol ? [{ ...selectCol, title: '' }, ...tableCols] : tableCols).map(c => ({ ...c, filter: undefined }))} rows={[]} loading rowKey={rowKey} />; /* DD-13: Table draws the skeleton cells */
+  else if (error) body = <div className="ifs-data-table__empty"><IFS.RegionState size="section" cause="error" heading={errorTitle || 'Couldn’t load this table'}
+    body={errorText || 'The server didn’t respond. Try again in a minute.' /* rule 8.22, as the chart error */} primaryAction={onRetry ? { type: 'secondary', onClick: onRetry } : undefined} /></div>; /* V-DATATABLE B: never an empty table */
   else if (searching) body = <div className="ifs-data-table__searching" role="status">Searching…</div>;
   else if (noSearchMatch) body = <IFS.RegionState cause="no-results-similar" heading={`No results for “${applied}”`} body="You might be looking for" suggestions={search.noResults || []}
     onSuggestion={l => runSearch(l)} />;

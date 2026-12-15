@@ -529,6 +529,12 @@ function renderCell(col, row) {
     case 'check': return v ? <><IFS.Icon name="status-success-filled" size={16} /><span>{v}</span></> : null;
     case 'user': return v ? <><Avatar size="s" tooltip={false} {...v} /><span className="ifs-table__ellipsis">{v.name}</span></> : null;
     case 'user-description': return v ? <><Avatar size="s" tooltip={false} {...v} /><div className="ifs-table__stack ifs-table__stack--user"><span className="ifs-table__username">{v.name}</span><span className="ifs-table__desc">{v.description}</span></div></> : null;
+    // DD-11 C (owner Dec 14): Figma's extra cell types, drawn from the Dec 11 recipes; Figma's counter is the existing `counter` type
+    case 'comment': { const t = v && typeof v === 'object' ? v.text : v; return t != null && t !== '' ? <span className="ifs-table__comment">{t}</span> : <NoValue />; }
+    case 'action': return v ? <IFS.Button type="ghost" size="s" iconLeft={v.icon} onClick={e => { e.stopPropagation(); v.onClick && v.onClick(row, e); }}>{v.label}</IFS.Button> : null;
+    case 'action-icons': return Array.isArray(v) && v.length ? <span className="ifs-table__actions">{v.map((a, i) => <IFS.IconButton key={a.key || a.icon || i} type="ghost" size="s" icon={a.icon} label={a.label}
+      onClick={e => { e.stopPropagation(); a.onClick && a.onClick(row, e); }} />)}</span> : null;
+    case 'in-progress': { const o = v != null && typeof v === 'object' ? v : { value: v }; return o.value != null ? <ProgressBar value={o.value} label={o.label || (typeof col.title === 'string' ? col.title : 'Progress')} showValue className="ifs-table__progress" /> : <NoValue />; }
     default: return v;
   }
 }
@@ -543,6 +549,9 @@ function renderCell(col, row) {
 //               filterLabel (plain text for the filter button's name "Filter {filterLabel}" when title isn't a string; a console warning otherwise, audit round 4 H3) }]
 //     cell values by type: text → row[key]; number → row[key] (Figma Type=Number, right-aligned unless align is set); description → { text, description }; counter → { text, value, direction };
 //     badge → Badge props; status → { type, label, description }; check → label; user → { name, initials, type, description }.
+//     DD-11 C (owner Dec 14): comment → text or { text } (one line in a soft box, "…" when cut); action → { label, icon, onClick(row) } (a ghost
+//     Button S); action-icons → [{ icon, label, onClick(row) }] (ghost IconButtons S); in-progress → number or { value, label } (ProgressBar
+//     with its %). Figma's counter cell = the `counter` type above. Clicks in these cells never open the row.
 //   rows = [{ id, ...data }], groupBy = key or fn(row) → group title (group-row-molecule, expand/collapse), defaultCollapsed = [titles],
 //   groups (Nov 20): collapsed / onCollapsedChange(titles) to control which are folded; groupOrder = [titles] (fixed order, groups with no
 //   rows still show); groupInfo(title, rows) → { locked, note, end }: locked = a lock instead of the caret, can't open, rows hidden;
@@ -552,6 +561,13 @@ function renderCell(col, row) {
 //   title (show-table-name), tabs (show-segmanted-control), search (right side of the bar). Without title/tabs/search it renders the bare table.
 //   rowHeight = content-row min height in px (default 60, Figma content-row-molecule),
 //   rowProps(row) → { className, style, ...attributes } merged onto that content row (drag states, data-* hooks).
+// Dec 14 (owner):
+//   7-B expandable: one level of child rows in the same columns, only where the context needs it (flat stays the default). A row's children
+//     = row.children (childrenKey); the caret is a ghost IconButton S in the name cell (aria-expanded; expandLabel(row, open) names it); child
+//     rows indent their name. expanded / defaultExpanded (row ids) / onExpandedChange(ids). Sorting moves parents; children keep their order.
+//   DD-9 stickyHeader (off by default): the header row stays put and the rows scroll in their own area below it; the table fills its
+//     container's height, or maxHeight (px). No header fill (look A): rows never pass under the header row.
+//   DD-U4 rowHeader (default true): the primary (name) cell is the row header for screen readers (role rowheader); false turns it off.
 // Figma refresh Dec 9:
 //   DD-10 a column with no `width` takes its width from its type (rule 3.22, the --layout-table-col-* tokens): number 96–160, user /
 //     user-description 160–240, date (type or kind "date") 136, badge / status / check 120–200; the primary (name) column fills the rest,
@@ -567,7 +583,8 @@ const filterName = c => {
 };
 function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup,
   sort, defaultSort = null, onSortChange,
-  selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5, className, ...rest }) {
+  selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5,
+  expandable, childrenKey = 'children', expanded: expandedProp, defaultExpanded = [], onExpandedChange, expandLabel, stickyHeader, maxHeight, rowHeader = true, className, ...rest }) {
   // M3 (Nov 23): when the rows change (a tab change, a filter), the new rows show at once and only the table height glides
   // (200, standard), so nothing below jumps. Reduced motion snaps.
   const glideRef = React.useRef(null), lastH = React.useRef(null);
@@ -586,6 +603,9 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
   const collapsed = collapsedProp !== undefined ? new Set(collapsedProp) : collapsedInner;
   const setCollapsed = f => { const n = f(collapsed); if (collapsedProp === undefined) setCollapsedInner(n); onCollapsedChange && onCollapsedChange([...n]); };
   const setSort = s => { if (sort === undefined) setInner(s); onSortChange && onSortChange(s); };
+  const [expandedInner, setExpandedInner] = React.useState(() => new Set(defaultExpanded)); // 7-B
+  const expandedSet = expandedProp !== undefined ? new Set(expandedProp) : expandedInner;
+  const toggleRow = id => { const n = new Set(expandedSet); n.has(id) ? n.delete(id) : n.add(id); if (expandedProp === undefined) setExpandedInner(n); onExpandedChange && onExpandedChange([...n]); };
   const cycle = key => setSort(!cur || cur.key !== key ? { key, dir: 'asc' } : cur.dir === 'asc' ? { key, dir: 'desc' } : null);
 
   const sorted = React.useMemo(() => {
@@ -634,17 +654,32 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
     </div>)) : null;
   const hintOf = c => c.hint && IFS.Tooltip ? <IFS.Tooltip content={c.hint}><button type="button" className="ifs-table__hint"
     aria-label={`About ${typeof c.title === 'string' || typeof c.title === 'number' ? c.title : c.filterLabel || 'this column'}`}><IFS.Icon name="system-question-hint" size={16} /></button></IFS.Tooltip> : null;
-  const renderRow = row => {
+  const kidsOf = row => (expandable && Array.isArray(row[childrenKey]) ? row[childrenKey] : []);
+  const plainName = row => { const v = row[primaryKey]; return typeof v === 'string' || typeof v === 'number' ? String(v) : v && typeof v === 'object' ? (v.text ?? v.name ?? v.label ?? 'this row') : 'this row'; };
+  const cellOf = (c, row, level) => { // 7-B: the caret (or its gap) before the name; child rows indent the name
+    const content = renderCell(c, row);
+    if (!expandable || c.key !== primaryKey) return content;
+    if (level) return <span className="ifs-table__xp ifs-table__xp--child">{content}</span>;
+    const id = row[rowKey], open = expandedSet.has(id);
+    return <span className="ifs-table__xp">{kidsOf(row).length
+      ? <IFS.IconButton type="ghost" size="s" icon={open ? 'arrow-caret-down-filled' : 'arrow-caret-right-filled'} aria-expanded={open}
+          label={expandLabel ? expandLabel(row, open) : `${open ? 'Hide' : 'Show'} rows under ${plainName(row)}`} onClick={e => { e.stopPropagation(); toggleRow(id); }} />
+      : <span className="ifs-table__xp-gap" />}{content}</span>;
+  };
+  const renderRow = (row, level = 0) => {
     const id = row[rowKey];
     const sel = selectedId != null && id === selectedId;
     const { className: xCls, style: xStyle, ...xAttrs } = (rowProps && rowProps(row)) || {};
     return (
-      <div role="row" key={id} {...xAttrs} style={xStyle} aria-selected={onRowClick ? sel : undefined} {...(onRowClick ? { tabIndex: 0, onClick: () => onRowClick(row), onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRowClick(row); } } } : {})}
-        className={IFS.cx('ifs-table__row', 'ifs-table__row--content', onRowClick && 'ifs-table__row--clickable', sel && 'ifs-table__row--selected', xCls)}>
-        {columns.map(c => <div role="cell" key={c.key} className={IFS.cx('ifs-table__td', `ifs-table__td--${c.type || 'text'}`, alignOf(c) && `ifs-table__td--${alignOf(c)}`, c.key === primaryKey && 'ifs-table__td--primary')}>{renderCell(c, row)}</div>)}
+      <div role="row" key={id} {...xAttrs} style={xStyle} aria-selected={onRowClick ? sel : undefined} {...(onRowClick ? { tabIndex: 0, onClick: () => onRowClick(row), onKeyDown: e => { if (e.target !== e.currentTarget) return; /* a control inside the row keeps its own Enter / Space */ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRowClick(row); } } } : {})}
+        className={IFS.cx('ifs-table__row', 'ifs-table__row--content', onRowClick && 'ifs-table__row--clickable', sel && 'ifs-table__row--selected', level && 'ifs-table__row--child', xCls)}>
+        {columns.map(c => <div role={rowHeader && c.key === primaryKey ? 'rowheader' : 'cell'} key={c.key} className={IFS.cx('ifs-table__td', `ifs-table__td--${c.type || 'text'}`, alignOf(c) && `ifs-table__td--${alignOf(c)}`, c.key === primaryKey && 'ifs-table__td--primary')}>{cellOf(c, row, level)}</div>)}
       </div>
     );
   };
+  // a parent row, then (when open) its children: one level only (7-B)
+  const renderWithKids = row => { const kids = kidsOf(row); return kids.length && expandedSet.has(row[rowKey])
+    ? <React.Fragment key={row[rowKey]}>{renderRow(row)}{kids.map(k => renderRow(k, 1))}</React.Fragment> : renderRow(row); };
 
   const headerRow = (
       <div role="row" className="ifs-table__row ifs-table__row--header">
@@ -666,10 +701,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
         })}
       </div>
   );
-  const table = (
-    <div ref={glideRef} role="table" aria-busy={loading || undefined} className={IFS.cx('ifs-table', !(title || tabs || search) && className)} style={{ '--cols': cols, ...(rowHeight != null && { '--ifs-table-row-h': `${rowHeight / 16}rem` }) }} {...(title || tabs || search ? {} : rest)}>
-      {!(groupOf && headerPerGroup) && headerRow}
-      {loading ? skeletonRows : groupOf ? groups.map(([g, rs]) => {
+  const body = loading ? skeletonRows : groupOf ? groups.map(([g, rs]) => {
         const info = (groupInfo && groupInfo(g, rs)) || {};
         const open = !info.locked && !collapsed.has(g);
         return (
@@ -684,10 +716,15 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
             </button>
             </div></div>
             {open && headerPerGroup && headerRow}
-            {open && rs.map(renderRow)}
+            {open && rs.map(r => renderWithKids(r))}
           </React.Fragment>
         );
-      }) : sorted.map(renderRow)}
+      }) : sorted.map(r => renderWithKids(r));
+  const table = (
+    <div ref={glideRef} role="table" aria-busy={loading || undefined} className={IFS.cx('ifs-table', stickyHeader && 'ifs-table--sticky', !(title || tabs || search) && className)}
+      style={{ '--cols': cols, ...(rowHeight != null && { '--ifs-table-row-h': `${rowHeight / 16}rem` }), ...(stickyHeader && maxHeight != null && { '--ifs-table-max-h': `${maxHeight / 16}rem` }) }} {...(title || tabs || search ? {} : rest)}>
+      {!(groupOf && headerPerGroup) && headerRow}
+      {stickyHeader ? <div role="rowgroup" className="ifs-table__body">{body}</div> /* DD-9: the rows scroll in their own area */ : body}
     </div>
   );
   if (!(title || tabs || search)) return table;
