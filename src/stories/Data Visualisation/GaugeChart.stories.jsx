@@ -9,7 +9,7 @@ export default {
   component: IFS["GaugeChart"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** chart-gauge (9867:618)\n\n\nUse: One KPI against one reference value; the arc in slot 1, as thick as the donut ring, `--radius-mark` ends; the centre metric is the stat card S value (rule 10.11).\n\nMarks (8-G1, owner Dec 14, option D): `target` and the peer median (`reference`) are the same length, centred on the band, 2 px `--color-text` with a `--color-border-chart-gap` halo; target solid, peer median dashed. The track shade is still open (owner, Dec 15)." } },
+    docs: { description: { component: "**Figma:** chart-gauge (9867:618)\n\n\nUse: One KPI against one reference value; the arc in slot 1, as thick as the donut ring, `--radius-mark` ends; the centre metric is the stat card S value (rule 10.11).\n\nMarks (8-G1, owner Dec 14, option D): `target` and the peer median (`reference`) are the same length, centred on the band, 2 px `--color-text` with a `--color-border-chart-gap` halo; target solid, peer median dashed. The empty part stays `--color-border-soft` (owner Dec 15, option A): clearly visible without 3:1, since the value is printed and in the table view." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=9867-618"},
     
   },

@@ -3378,7 +3378,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <InlineNotification type="warning" closable={false} title="This plan is out of date" action="Re-run optimization">Unit costs changed after the last optimization. Re-run it before you review.</InlineNotification>
         <InlineNotification type="error" closable={false} title="Couldn’t load the spend forecast" action="Try again">The chart shows last week’s numbers. Check your connection and try again.</InlineNotification>
       </Region></Row>
-      <Live><Region>{shown ? <InlineNotification type="warning" title="Unsaved changes" onClose={() => setShown(false)}>Save the draft before you leave this page.</InlineNotification> : <Button onClick={() => setShown(true)}>Show it again</Button>}</Region></Live>
+      <Live><Region>{shown ? <InlineNotification type="warning" title="Unsaved changes" closable onClose={() => setShown(false)}>Save the draft before you leave this page.</InlineNotification> : <Button onClick={() => setShown(true)}>Show it again</Button>}</Region></Live>
     </>;
   }
 ```

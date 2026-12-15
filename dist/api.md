@@ -1207,7 +1207,7 @@ Dec 14 (owner):
 Figma refresh Dec 9:
   DD-10 a column with no `width` takes its width from its type (rule 3.22, the --layout-table-col-* tokens): number 96–160, user /
     user-description 160–240, date (type or kind "date") 136, badge / status / check 120–200; the primary (name) column fills the rest,
-    at least 240; other text columns stay flexible.
+    at least 240 (also with a width: '1fr', a number or a length; owner Dec 15, K5); other text columns stay flexible.
   DD-13 loading (+ loadingRows, default 5): skeleton cells shaped by the column type, aria-busy (DataTable passes its loading here).
   DD-14 column `hint` (text): a 16 system-question-hint after the title, a button named "About {title}", the text in the kit Tooltip.
 The filter button's name (audit round 4 H3): plain text only, never "[object Object]" from an element title.
@@ -3403,10 +3403,10 @@ Figma: alert-organism (1440:5440); renamed InlineNotification (A17, owner Dec 9:
 A message about this region that needs your attention while you view it (rule 14.12); it sits inline at the full width of its region.
 Props: type info|warning|error (info added Dec 9; success = Figma variant only, screens never use it, rule 14.12), title, children = Body text,
 the status icon (16) ALWAYS shows (owner Dec 10, 6-A: error and warning must not differ by colour alone, WCAG 1.4.1); showIcon is
-deprecated until 3.0 (accepted and ignored), action = button label (Secondary S, owner Dec 10: never Primary, rule 14.2; absent = show-button off), onAction, onClose (shows the close
-icon-button; Figma show-close-icon), closable=false to hide it. Look K (J's tint and faint line + a soft glow outside) and the aligned layout (owner Dec 10); the status icon is 16 (owner Dec 10: 12
+deprecated until 3.0 (accepted and ignored), action = button label (Secondary S, owner Dec 10: never Primary, rule 14.2; absent = show-button off), onAction,
+closable (default false: no ✕, owner Dec 15, K3; rule 14.12: it stays until resolved) shows the close icon-button (Figma show-close-icon), onClose. Look K (J's tint and faint line + a soft glow outside) and the aligned layout (owner Dec 10); the status icon is 16 (owner Dec 10: 12
 looked too small). The classes stay .ifs-alert*.
-`function InlineNotification({ type: t = 'error', title, children, showIcon /* deprecated (owner Dec 10, 6-A): ignored, the icon always shows */, action, onAction, onClose, closable = true, className, ...rest })`
+`function InlineNotification({ type: t = 'error', title, children, showIcon /* deprecated (owner Dec 10, 6-A): ignored, the icon always shows */, action, onAction, onClose, closable = false /* owner Dec 15, K3 */, className, ...rest })`
 
 ### Alert
 **Tier:** Component
@@ -3476,6 +3476,8 @@ One overlay (SF-7, owner Dec 9): --color-overlay-screen, no blur. Props: type st
 Figma: modal-organism (4169:208596)
 Props: open / defaultOpen / onOpenChange, title (Header Slot), children (Content slot),
 secondaryAction / primaryAction = { label, onClick, disabled, disabledReason (AC-U6, rule 9.10), iconLeft } (Secondary L + Primary L, 5-A owner Dec 9; split footer),
+primaryAction.loading (owner Dec 15, K8): the Primary shows its loader; while it saves the Secondary and ✕ are disabled and Esc and an
+outside click don't close (fields: wrap them in IFS.Form busy),
 footer (custom footer node, replaces the two buttons), dismissible=false hides ✕ and blocks Esc/overlay close,
 overlay strong|base (the one overlay; both draw the same) | none, size s|m|l (5-B, owner Dec 9, by task; rule 3.17): s 400 (default; a confirmation or one decision, at most 1–2 fields),
 m 600 (a form with several fields), l 880 (wide content: a table, a compare view); every size caps at the viewport minus the page margin.
