@@ -116,9 +116,8 @@
     ] },
     { id: 'foundations', title: 'Foundations', href: 'foundations/index.html', overview: { id: 'foundations', label: 'Overview', href: 'foundations/index.html', built: true }, subs: FOUNDATIONS },
     { id: 'components', title: 'Components', href: 'components/index.html', items: [{ id: 'components', label: 'Overview', href: 'components/index.html', built: true }] },
-    // Owner Dec 11: the public copy (tools/make-public.mjs) keeps only the Patterns overview; every pattern page shows as a
-    // disabled row there until the pattern review.
-    { id: 'patterns', title: 'Patterns', href: 'patterns/index.html', items: PUBLIC_SITE ? PATTERNS.map(it => it.id === 'patterns' || !it.built ? it : { ...it, built: false }) : PATTERNS },
+    // Pattern pages are public since Dec 15 (owner), each marked Not reviewed yet.
+    { id: 'patterns', title: 'Patterns', href: 'patterns/index.html', items: PATTERNS },
     { id: 'resources', title: 'Resources', href: 'resources/index.html', items: [
       { id: 'resources', label: 'Overview', href: 'resources/index.html', built: true },
       { id: 'whats-new', label: 'What’s new', href: 'resources/whats-new.html', built: true },
