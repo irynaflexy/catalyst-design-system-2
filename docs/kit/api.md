@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.0.17, generated 2026-12-11. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.1.0, generated 2026-12-15. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -151,9 +151,9 @@ Figma: activity-organism (3713:13396) — "The timeline base". One entry = marke
 Props: marker = node for the marker slot (overrides avatar/icon), avatar = Avatar props (S 24 in the marker),
 icon = icon name in the marker, markerSize s|m, connector solid|dash|none (none = last entry),
 title (name, Heading/H3), badge = label text or Badge props (badge-atom White M), subtitle (role line),
-time (right column), children = body text (Body/M regular, secondary), content = node that replaces the whole default
+time (right column; dateTime makes it a <time> with the exact time in a Tooltip, DD-15), children = body text (Body/M regular, secondary), content = node that replaces the whole default
 content (the Figma "Content slot"), aside = node replacing the right column.
-`function TimelineItem({ marker, avatar, icon, markerSize = 's', connector = 'solid', title, badge, subtitle, time, children, content, aside, className, ...rest })`
+`function TimelineItem({ marker, avatar, icon, markerSize = 's', connector = 'solid', title, badge, subtitle, time, dateTime, children, content, aside, className, ...rest })`
 
 ### Timeline
 **Tier:** Component
@@ -173,14 +173,16 @@ onApprove(step, index) / onReject(step, index) also fire.
 ### VersionEntry
 **Tier:** Component
 One version entry. Props: title (e.g. "Version 3"), badge (show-badge; label or Badge props, e.g. "Current"), description,
-author = { name, avatar }, time, activity = TimelineItem props[] (shown when expanded), expanded / defaultExpanded / onExpandedChange,
-onOpen (click the card or the name: open that version), menu (node in the top-right slot, e.g. a Menu with more; default ⋯ =
+author = { name, avatar }, time (+ dateTime, DD-15), activity = TimelineItem props[] (shown when expanded), expanded / defaultExpanded / onExpandedChange,
+onOpen (click the card or the name: open that version; DD-17, owner Dec 14: the whole card is then the target, its title button stretched over
+the card, and the focus ring goes round the card; the ⋯ menu, the toggle and rename keep their own tab stops. Without onOpen only the
+toggle is interactive and only it gets the ring), menu (node in the top-right slot, e.g. a Menu with more; default ⋯ =
 onMenu, or Rename when absent).
 Rename: renaming / defaultRenaming / onRenamingChange (controlled or not; double-click on the title also starts it),
 renameValue / onRenameChange(value) (the draft; resets to the title when renaming starts), onRenameSubmit(value) (Enter / ✓;
 return false to stay in rename, e.g. a duplicate name), renameError (message: red field, ✓ disabled with the message as tooltip),
 onRenameCancel (Esc / ✕), onRename(value) (fires after a successful submit). state hover|rename (gallery).
-`function VersionEntry({ title, badge, description, author, time, activity, expanded, defaultExpanded = false, onExpandedChange, onOpen, menu, onMenu, renaming, defaultRenaming = false, onRenamingChange, renameValue, onRenameChange, onRenameSubmit, renameError, onRenameCancel, onRename, state, last, className, ...rest })`
+`function VersionEntry({ title, badge, description, author, time, dateTime, activity, expanded, defaultExpanded = false, onExpandedChange, onOpen, menu, onMenu, renaming, defaultRenaming = false, onRenamingChange, renameValue, onRenameChange, onRenameSubmit, renameError, onRenameCancel, onRename, state, last, className, ...rest })`
 
 ### VersionHistory
 **Tier:** Component
@@ -195,10 +197,10 @@ their own rename (no onRenameSubmit) update locally on rename, keyed by `key` so
 **Tier:** Component
 **In handovers:** placed 33× (Value, Build) · usual: taggedUser no 100%
 Figma: comment-content-card (260:86722) — one reply. Variants State=Default|Hover, Tagged user=False|True.
-Props: name, time (time ago), avatar = Avatar props, you (adds "(you)"), children = text (string: @mentions render as
+Props: name, time (time ago; + dateTime for <time> and the exact time in a Tooltip, DD-15), avatar = Avatar props, you (adds "(you)"), children = text (string: @mentions render as
 tagged-user badges), mentions = names to match exactly, menuItems (⋯ menu shown on hover/focus — e.g. Edit / Delete on your
 own reply; Menu items), onMenu (plain ⋯ button instead of a menu), state hover (gallery).
-`function Comment({ name, time, avatar, you, children, mentions, onMenu, menuItems, state, className, ...rest })`
+`function Comment({ name, time, dateTime, avatar, you, children, mentions, onMenu, menuItems, state, className, ...rest })`
 
 ### CommentComposer
 **Tier:** Component
@@ -235,6 +237,8 @@ Your own reply's ⋯ = Edit / Delete (12:46616). Edit → inline editor with Can
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: user-card (1440:5059) — a specific card for a person on an item (assigned / owner).
+Deprecated (USER-CARD, owner Dec 14; until 3.0, warns once): no Figma file, handover or pattern uses it. A row about one person is
+IFS.CollaboratorRow.
 Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label; default follows type: "Assigned" /
 "Owner", CD-12; null hides it), date (owner: under the badge), checked (show-checkmark-icon), onEdit (assigned: edit icon-button),
 loading, state hover|drag|focus (gallery), onClick.
@@ -247,6 +251,9 @@ arrows move, Space drops, Esc cancels, announced (IFS.useCardMove; onMove({ col,
 **Tier:** Component
 **In handovers:** placed 9× (Value) · usual: type recommended 100%
 Figma: collaborator (1440:6097) — a specific row for a person on the collaborators list (CD-19, Dec 10).
+Deprecated (CN-10 B + USER-CARD note, owner Dec 14; until 3.0, warns once): the kit built this row twice; the one row is
+IFS.CollaboratorRow (person { name, title, avatar, status joined|awaiting|suggested … }, control, onRoleChange, onAdd, onRemove).
+Collaborator keeps its own drawing until 3.0, because its free `roles` list has no CollaboratorRow equivalent.
 CD-13 (Figma refresh Dec 9): the row is not a Tab stop and has no action of its own: it is a group named by the person; its role select
 and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus.
 Props: type joined|awaiting|recommended, name, position, avatar = Avatar props (default: Green joined, Awaiting, Black recommended),
@@ -257,6 +264,7 @@ onAdd (recommended: "+" shown on hover/focus), loading, state hover|focus (galle
 ### FileCard
 **Tier:** Component
 **In handovers:** placed 4× (Explore) · usual: state=Default (100%)
+Card kind="file" (CN-5, owner Dec 14). IFS.FileCard is a deprecated alias until 3.0 (same props; warns once per page load).
 Figma: file-card (1440:5465) — legacy ("Documents"; guide: "can be content-card-organism"). CD-14: the open button has a pressed step.
 Props: name (long names truncate in the middle, full name as tooltip), date, error (State=error: red tile + delete / retry),
 loading, onDownload (shown on hover/focus), onDelete, onRetry, onClick (open), actions (node replacing the right-hand buttons,
@@ -267,6 +275,8 @@ the actions visible, e.g. while its menu is open), state hover (gallery).
 ### VersionCard
 **Tier:** Component
 **In handovers:** placed 5× (Value) · usual: Property 1=Default (100%)
+Card kind="version" (CN-5, owner Dec 14; the "Ready to publish" card, not the version history entry). IFS.VersionCard is a deprecated
+alias until 3.0 (same props; warns once per page load).
 Figma: version-card (2104:4022) — legacy (guide: "can be content-card-organism").
 Props: label (caption, default "Ready to publish"), items = [{ name, type (indicator colour, default orange), meta }] (the List slot),
 secondaryAction / primaryAction = Button props incl. children (default "Schedule" / "Publish"), loading, state hover (gallery).
@@ -671,6 +681,7 @@ Props: dashed (3/5 dash — median, reference lines; a dash on a data line is th
 **Tier:** Component
 **In handovers:** placed 165× (Plan, Explore) · usual: Type point 99%
 Figma: indicator-atom (4440:32643)
+Deprecated (V-INDICATOR, owner Dec 14; until 3.0, warns once): no chart, legend or screen uses it. A coloured key dot is IFS.LegendSwatch.
 Props: type default (8px data point) | selected (point + white ring) | intended-target (2×16 target tick), color = categorical slot (default 1) or data-viz token.
 `function DataVizIndicator({ type = 'default', color = 1, className, style, ...rest })`
 
@@ -714,6 +725,8 @@ for onEdit / onDelete / onMore. hoverActions = custom hover-only node, viewSwitc
 slot = always-visible end node (Figma "Slot"; the chart card's Evidence button).
 The controls sit in one row (.ifs-dv-header__controls); on the chart card that row is the title row (item 11: titles line up in every card,
 with or without a subtitle).
+fx-title (Dec 14, G8 fixes): a cut-off subtitle shows its full text in the kit Tooltip (hover, and keyboard focus: the cut subtitle becomes
+a tab stop), never a native title.
 `function DataVizHeader({ title, subtitle, state, segments, segmentValue, defaultSegmentValue, onSegmentChange, button, onEdit, onDelete, onMore, draggable = true, hoverActions, viewSwitch, slot, className, ...rest })`
 
 ### DataVizCard
@@ -727,7 +740,8 @@ all four sides, stack gap between header, plot and legend) and a fixed height, s
 Header (items 9 and 11, Nov 25): title (H4, --color-text) with an optional one-line subtitle (Body/M, --color-text-soft) under it; the
 6-dot drag handle sits in the start inset on hover / keyboard focus (the title never moves). At the end: [hover / focus: Edit with Cooper
 (onEditWithCooper; false hides it; inside ⋯ on cards under 416 px), ⋯ (Move, then menuItems), actions] · Chart / Table switch (icon-only
-SegmentedControl M, when onViewChange is set; `view` = 'chart' | 'table') · Evidence button (onCooper; always visible). A chart's own
+SegmentedControl M, when onViewChange is set; `view` = 'chart' | 'table'; 8-A B, owner Dec 14: on cards under 416 px it moves into ⋯ as
+"Show as table" / "Show as chart", so the title keeps its room) · Evidence button (onCooper; always visible). A chart's own
 control (header.segments, e.g. Year / Quarter) stays first. description = screen-reader text for the chart (aria-describedby; also at the
 top of the table view); never shown on the card (WCAG 1.1.1 is met by it and the table view; the visible "show descriptions" setting was
 removed Nov 30).
@@ -767,15 +781,16 @@ Deprecated (2.0.8, until 3.0): forecast: true on a datum draws a normal solid ba
 one); plan: true draws a normal solid bar; forecastLabel is ignored.
 color (categorical slot or data-viz token; default 1), format(v) for values/axis, tooltip(datum, i) → DataVizTooltip props, valueTicks.
 Shell props (every chart): see ChartShell; among them legendPosition below | beside (2.0.7: where the legend sits; unset = the type's default, rule 10.5).
-`function ColumnChart(props)`
+bins (CN-2 B, owner Dec 14; was HistogramChart, Figma chart-histogram 9864:14012): the distribution of one measure across bins, drawn as
+contiguous zero-based columns 1 px apart. bins = the bin count (true = 10) with values = raw numbers, or binWidth; or data = pre-binned
+[{ label, value }] with bins set; binFormat(lo, hi) words the bin labels; valueLabel defaults to "Count".
+`function ColumnChart(propsIn)`
 
 ### HistogramChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: chart-histogram (9864:14012) — distribution of one measure across bins (contiguous zero-based columns, 1 px apart).
-Props: values = raw numbers + bins (count, default 10) or binWidth — or data = pre-binned [{ label, value }];
-binFormat(lo, hi) for bin labels, valueLabel (default 'Count'), + ColumnChart props.
-`function HistogramChart({ values, bins = 10, binWidth, binFormat, data, valueLabel = 'Count', ...props })`
+HistogramChart: deprecated alias of ColumnChart bins (CN-2 B, owner Dec 14; until 3.0, warns once). Its props are ColumnChart's; bins defaults to 10.
+`function HistogramChart({ bins = 10, ...props })`
 
 ### BarChart
 **Tier:** Component
@@ -784,6 +799,9 @@ Figma: chart-bar (9862:12961) — horizontal bars for many categories, long labe
 Props: as ColumnChart + sort (true = biggest first), labelWidth (category column, default 96; 'auto' = the widest label). Values are labelled at the bar end.
 color on a datum (a data-viz colour, as `color`) colours that bar only (2.0.8, Q7: the impact-distribution bars keep loss / no change / gain).
 references = [{ value, label }] (rule 10.13): vertical dashed lines, labelled at their top end.
+DV-3/4 A (owner Dec 14; Figma "meter bar with track" + bullet): track = the most each bar could reach (a number, e.g. 40 for a 40 % cap; true =
+the axis max): a --color-border track behind every bar, and the value sits at the end of the track. target: <number> on a datum = a 2 px
+--color-text line across that bar with the card-colour edge (as the plan line); "Target" (targetLabel) in the legend, tooltip and table.
 `function BarChart(props)`
 
 ### GroupedColumnChart
@@ -815,6 +833,11 @@ takes a dark slot (data[i].color: 1 · 3 · 5 · 7 · 9 · 11 or a family name; 
 sequential ramp from step 2 (= the slot) upwards: up to 4 levels every other step (2 · 4 · 6 · 8), 5–8 every step (2 … 9), past 8 the
 rest fold into "Other". Up to 6 groups. The legend names the levels in the ramp of the hovered column (the first column at rest); the
 tooltip and table name each level.
+8-B B (owner Dec 14): plan: <number> on a datum = the plan for that column's total: the plan line across the column (2 px ink + 1 px
+card-colour edge, as every bar chart), "Plan" (planLabel) in the legend (line swatch), in the tooltip head next to Total, and in the table.
+DV-5 A (owner Dec 14; still the one stacked component, D8): percent = 100 % columns (each segment its share of the column; axis 0–100 %);
+horizontal = 100 % bars (categories down the start side, labelWidth as BarChart, the share printed in each segment when it fits, ink by
+colour). With percent or horizontal the tooltip and table give each value with its share; plan is not drawn (it is a total, not a share).
 `function StackedColumnChart(props)`
 
 ### LineChart
@@ -838,36 +861,39 @@ both sides); every line stays solid; the tooltip says "Actual" and the table mar
 actualSuffix rename the words, rule 11.8).
 curve (DV-U3, owner Dec 10) 'straight' (default: period data, straight segments never invent values between points) | 'smooth' (monotone
 cubic along x, never overshooting a point: for continuous trends, not period totals). It shapes the lines, the area fill, the peer band and
-the reference line; a dotted connectGaps bridge stays straight. AreaChart takes it too.
+the reference line; a dotted connectGaps bridge stays straight. LineChart area takes it too.
+area (CN-2 B, owner Dec 14; was AreaChart, Figma chart-area 9863:12167): cumulative volume over time; zero-based; each series' fill fades
+from 45% to 0 of its colour.
 A KPI headline above the chart (Figma draws one, DV-U2) is screen content: the chart's subtitle or a StatCard, not a chart part.
 `function LineChart(props)`
 
 ### AreaChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: chart-area (9863:12167) — cumulative volume over time; zero-based; series fill fades from 45% to 0 of its colour.
-Props: as LineChart (zeroBased defaults to true; points hidden unless series.points, like every line: A34; curve straight|smooth, DV-U3).
+AreaChart: deprecated alias of LineChart area (CN-2 B, owner Dec 14; until 3.0, warns once). Figma chart-area (9863:12167) = LineChart area:
+cumulative volume over time, zero-based, each series' fill fades from 45% to 0 of its colour.
 `function AreaChart(props)`
 
 ### PieChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: chart-pie (9866:12309) — parts of one whole with few slices (prefer DonutChart). Slices largest → smallest clockwise from 12;
+Figma: chart-pie (9866:12309) — parts of one whole with few slices (prefer the ring, `donut`). Slices largest → smallest clockwise from 12;
 up to 7, then "Other"; colours follow the displayed order. The legend is a list beside the chart; share % labels sit on the bigger slices, so the
 list shows names only, plus the % of a slice too small for its label, or the amount when the value is an amount (DV-U4b, owner Dec 10; rule 10.5).
 The tooltip and the table view give every value.
 Props: data = [{ label, value, color?, opacity?, delta?, details? }], sort (default true), valueLabel, format, tooltip,
 legendValue auto (default, the rule above) | none (names only; small slices still show their %) | value (every row shows the formatted value). + shell props.
-`function PieChart(props) { return <RoundChart {...props} donut={false} />; }`
+donut (CN-2 B, owner Dec 14; was DonutChart, Figma chart-donut 9866:12774): the ring, the preferred share-of-a-whole chart; the hole carries
+the total: centerValue (big number) + centerLabel (caption under it). One layout for every donut, whatever the slice count: the list beside
+it, never names and values on the ring (DV-U4, owner Dec 10; rule 10.5). Hover: the others dim, the hovered slice stays in place (no
+pop-out; DV-U5, owner Dec 10; rule 10.6).
+`function PieChart({ donut = false, ...props }) { return <RoundChart {...props} donut={!!donut} />; }`
 
 ### DonutChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: chart-donut (9866:12774) — share of a whole; one legend beside it; the hole carries the total.
-One layout for every donut, whatever the slice count: the list beside it, never names and values on the ring (DV-U4, owner Dec 10; rule 10.5).
-Hover: the others dim, the hovered slice stays in place (no pop-out; DV-U5, owner Dec 10; rule 10.6).
-Props: as PieChart + centerValue (big number) + centerLabel (caption under it).
-`function DonutChart(props) { return <RoundChart {...props} donut />; }`
+DonutChart: deprecated alias of PieChart donut (CN-2 B, owner Dec 14; until 3.0, warns once).
+`function DonutChart(props)`
 
 ### ScatterChart
 **Tier:** Component
@@ -877,19 +903,23 @@ Props: data = [{ label, x, y, series?, size?, delta?, details? }], series = [{ k
 then "Other"), xFormat, yFormat (default format), xUnit (suffix on the last x tick, e.g. "days"), xLabel/yLabel (table + tooltip names),
 xReference / yReference (dashed white peer-median lines) + referenceLabel, bubble (size → radius, with a size key in the legend),
 sizeLabel, tooltip, valueTicks. + shell props. Every point has at least a 24 px hit area (G8).
+8-U1 D (owner Dec 14): bubbles keep the 0.85 fill (overlaps show) with a --border-width-default edge in the series colour, which carries the 3:1.
 `function ScatterChart(props)`
 
 ### BubbleChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: chart-bubble (9866:13788) — scatter with a third measure as bubble area. Props: as ScatterChart; data items carry `size`.
-`function BubbleChart(props) { return <ScatterChart {...props} bubble />; }`
+BubbleChart: deprecated alias of ScatterChart bubble (CN-2 B, owner Dec 14; until 3.0, warns once). Figma chart-bubble (9866:13788) =
+ScatterChart bubble: a third measure as bubble area; data items carry `size`.
+`function BubbleChart(props)`
 
 ### GaugeChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-gauge (9867:618) — one KPI against one reference value on a 180° arc.
-Props: value, max (default 100), min (0), target (solid white tick reaching outside the arc), reference (dashed white tick across the arc), format (default v → v%),
+8-G1 marks (owner Dec 14, option D): the target and the peer median are the same length, centred on the band, 2 px in --color-text with a
+--color-border-chart-gap halo (so they read on the arc and on the track); target solid, peer median dashed. The track shade is still open (Tue).
+Props: value, max (default 100), min (0), target (solid tick across the arc), reference (dashed tick across the arc), format (default v → v%),
 label (caption under the number), valueLabel / targetLabel / referenceLabel (legend), color (slot, default 1), delta, details, tooltip. + shell props.
 `function GaugeChart(props)`
 
@@ -908,15 +938,29 @@ colour alone — every step is signed + / −. labels = { total, increase, decre
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-funnel (9867:1065) — drop-off across ordered stages.
-Props: data = [{ label, value, reference? (peer value for that stage → white ticks), delta?, details? }], color (stages; categorical slot,
-default 1, fading per stage), outcomeColor (last stage; default slot 3 — set null to keep one colour), stageLabel/outcomeLabel/
+8-F1 C (owner Dec 14): the stages are solid (no opacity), each a step of the colour's own sequential ramp, picked as StackedColumnChart levels
+pick them (up to 4 stages 2 · 4 · 6 · 8, more every step from 2); the outcome keeps its own slot; labels take inkOn (white or dark by colour).
+Props: data = [{ label, value, reference? (peer value for that stage → white ticks), delta?, details? }], color (stages; a dark slot or a
+family name, default 1 = violet; the stages step up its ramp), outcomeColor (last stage; default slot 3 — set null to keep one colour), stageLabel/outcomeLabel/
 referenceLabel (legend), format (default full number), tooltip. + shell props.
 `function FunnelChart(props)`
+
+### RadarChart
+**Tier:** Component
+DV-6 A (owner Dec 14; Figma radar template; used in screens, so not beta): compare a few options across the same criteria on one scale.
+Props: data = [{ label (a criterion), [series.key]: number }] (5–8 criteria read best), series = [{ key, label, color? }] (the options,
+3–6 read best; categorical slots in order), max (the outer ring; default the nice max of the values), valueTicks (rings, default 4),
+optionLabel (the table's first column, default "Option"), format, tooltip(datum, i). + shell props.
+Each option is a closed 2 px outline in its colour with a 10 % fill of the same colour, so overlaps show; rings and spokes are the 1 px
+gridlines (--color-border); criterion names sit outside the outer ring, the ring values up the first spoke. Legend below (hovering an
+option dims the others). Hover or focus a criterion (the plot is one tab stop, arrow keys walk the spokes): the tooltip lists every
+option's value there. Table: options × criteria. Forced colours: outlines in CanvasText, one dash style per option (as LineChart).
+`function RadarChart(props)`
 
 ### HeatmapChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: chart-heatmap (9866:14280) — ordered magnitude across a matrix, one sequential ramp (D7): more = lighter, 5 classes
+Figma: chart-heatmap (9866:14280) — ordered magnitude across a matrix, one sequential ramp (D7): higher step = stronger in both themes (8-LV; lighter on the dark card, darker on the light card), 5 classes
 (ladder steps 1 · 3 · 5 · 7 · 9) or 9 when the heatmap is dense. The legend is a scale bar below (D4).
 Props: rows = [labels], columns = [labels], values = [[row][col] numbers], ramp (violet default | indigo | azure | teal | terracotta | rose; pick the ramp of the entity the chart shows, rule 10.8),
 classes 5 | 9, color (legacy: one colour with opacity by value, Figma parity), columnLabelEvery (auto),
@@ -925,7 +969,7 @@ lowLabel / highLabel (scale ends), valueLabel, format, tooltip(cell = { row, col
 
 ### BoxPlotChart
 **Tier:** Component
-BETA, not reviewed (owner Dec 10, DV-7): may change after the data-viz review.
+Not reviewed yet (owner Dec 10, DV-7; beta tag removed Dec 14: beta = new and unsure, not "no screen uses it").
 Figma: chart-box-plot (9866:14997) — compare distributions side by side: per category a box from Q1 to Q3 with the median line, whiskers
 from min to max (outliers excluded) and outlier dots; an optional peer box beside it (Q1–Q3 + median, the white reference colour, as the
 peer-median tick of ColumnChart). Zero-based value axis like the column family; hover or focus a category: the others dim (rule 10.6)
@@ -937,7 +981,7 @@ valueLabel (legend + table, default "Value"; the legend reads "{valueLabel} · Q
 
 ### TreemapChart
 **Tier:** Component
-BETA, not reviewed (owner Dec 10, DV-8): may change after the data-viz review.
+Not reviewed yet (owner Dec 10, DV-8; beta tag removed Dec 14: beta = new and unsure, not "no screen uses it").
 Figma: chart-treemap (9867:132) — hierarchical part-to-whole by area: tiles grouped by `group` (the groups laid out first, then the
 items inside each, both squarified, so a group stays together), 1 px card-colour gap between tiles (rule 10.9). Each group takes a
 family (groups[].color: a family name or a dark slot 1 · 3 · 5 · 7 · 9 · 11, as StackedColumnChart levels; default the i-th family);
@@ -966,6 +1010,7 @@ The track is --color-border, shared with ProgressBar (owner Dec 10, 6-R1 E).
 Figma: evidence-strength-bar-molecule (67:6634)
 Props: value (%), thresholds = [review, approve] (default [70, 90]), min (left end of the Reject band, default 50), title,
 labels = [reject, review, approve] captions. Type (Reject|Review|Approve) follows the value: the active band is drawn solid.
+8-E1 B (owner Dec 14): bands in --color-icon-danger / -warning / -success; the pointer's tip touches the active band's top edge (charts.css).
 `function EvidenceStrength({ value = 0, thresholds = [70, 90], min = 50, title = 'Evidence strength', labels, className, ...rest })`
 
 ## data
@@ -1058,7 +1103,12 @@ Props: initials (Figma Label, e.g. "UN") or name (initials derived), size xxs (1
 type black|red|dark-orange|orange|yellow|brown|dark-blue|blue|light-blue|green|lime|dark-purple|purple|light-purple|dark-pink|light-pink|image|awaiting|cooper|inactive|loading
   or "auto" (picks a collaboration colour from the name), src (Type=Image), status = risk-atom type check|online|offline|warning|error (Figma show-status; absent = hidden),
 onClick makes it a button with Figma Hover/Pressed/Focus states. Several people in a row: IFS.AvatarGroup (below; owner Dec 10, DD-U1 + DD-A2).
-`function Avatar({ initials, name, type = 'black', src, size = 'm', status, state, onClick, label, className, ...rest })`
+DD-2 B (owner Dec 14): an avatar with a name shows the kit Tooltip "Name · Job role" on hover (and keyboard focus when clickable), from the same
+person data the collaborator row uses: name and title (the job role; no longer passed on as a native title). tooltip={false} where the name
+is already written beside the avatar. No native title on clickable avatars.
+DD-3 B (owner Dec 14): the status goes into the accessible name ("Rowan Fischer, online"); statusLabel renames the word (rule 11.8). Nothing
+changes on screen. 7-V2 B (owner Dec 14): a clickable avatar darkens on hover (--color-overlay-avatar-hover, data.css).
+`function Avatar({ initials, name, title: role, tooltip = true, type = 'black', src, size = 'm', status, statusLabel, state, onClick, label, className, ...rest })`
 
 ### AvatarGroup
 **Tier:** Component
@@ -1071,10 +1121,20 @@ onPersonClick(person, index) optional (each avatar and each listed person become
 also the popover title). The group is role="group"; each visible avatar keeps its own name for screen readers.
 `function AvatarGroup({ people = [], size = 'm', max = 4, onPersonClick, label = 'People', className, ...rest })`
 
+### Card
+**Tier:** Component
+One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | version | notification. A thin wrapper: each kind renders
+the existing component with the same props, so the props are those of its old entry (ContentCard, StatCard, HomeRowList, FileCard,
+VersionCard, NotificationCard). kind="home-row" is the Home priorities list (HomeRowList: the top item large, the rest compact rows).
+There is no kind="user": UserCard is deprecated (people rows are CollaboratorRow). The old card names are deprecated aliases until 3.0
+(same props; each warns once per page load). Families register their kinds on load (file, version: activity; home-row: patterns-nav-bar).
+`function Card({ kind = 'content', ...props })`
+
 ### StatCard
 **Tier:** Component
 **In handovers:** placed 104× (Plan) · usual: Size m 100% · Loading false 100%
 Figma: stat-card-organism (3643:35055)
+Card kind="stat" (CN-5, owner Dec 14). IFS.StatCard is a deprecated alias until 3.0 (same props; warns once per page load).
 Props: size m|s (default m, rule 2.6, Nov 25: M everywhere and the only size on dashboards and in the widget builder, there with the description inline; s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case
 Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. "3 %"; show-trend), trendDirection up|down,
 badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading,
@@ -1109,6 +1169,7 @@ Move (CD-4): draggable makes the card a real drag source (HTML5 drag; onDragStar
 a keyboard move: the card is a tab stop, Space picks it up, the arrow keys move it one grid step (onMove({ col, row })), Space drops it
 (onMoveEnd({ col, row })), Esc cancels (onMoveEnd({ ..., cancelled: true })); every step is announced (rule 9.19; the chart card's move,
 rule 10.2). Where a card lands is the screen's job. A draggable card with onClick always uses the stretched target.
+Card kind="content" (CN-5, owner Dec 14). IFS.ContentCard is a deprecated alias until 3.0 (same props; warns once per page load).
 `function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, style, className, ...rest })`
 
 ### Table
@@ -1124,6 +1185,9 @@ Props:
               filterLabel (plain text for the filter button's name "Filter {filterLabel}" when title isn't a string; a console warning otherwise, audit round 4 H3) }]
     cell values by type: text → row[key]; number → row[key] (Figma Type=Number, right-aligned unless align is set); description → { text, description }; counter → { text, value, direction };
     badge → Badge props; status → { type, label, description }; check → label; user → { name, initials, type, description }.
+    DD-11 C (owner Dec 14): comment → text or { text } (one line in a soft box, "…" when cut); action → { label, icon, onClick(row) } (a ghost
+    Button S); action-icons → [{ icon, label, onClick(row) }] (ghost IconButtons S); in-progress → number or { value, label } (ProgressBar
+    with its %). Figma's counter cell = the `counter` type above. Clicks in these cells never open the row.
   rows = [{ id, ...data }], groupBy = key or fn(row) → group title (group-row-molecule, expand/collapse), defaultCollapsed = [titles],
   groups (Nov 20): collapsed / onCollapsedChange(titles) to control which are folded; groupOrder = [titles] (fixed order, groups with no
   rows still show); groupInfo(title, rows) → { locked, note, end }: locked = a lock instead of the caret, can't open, rows hidden;
@@ -1133,6 +1197,13 @@ Props:
   title (show-table-name), tabs (show-segmanted-control), search (right side of the bar). Without title/tabs/search it renders the bare table.
   rowHeight = content-row min height in px (default 60, Figma content-row-molecule),
   rowProps(row) → { className, style, ...attributes } merged onto that content row (drag states, data-* hooks).
+Dec 14 (owner):
+  7-B expandable: one level of child rows in the same columns, only where the context needs it (flat stays the default). A row's children
+    = row.children (childrenKey); the caret is a ghost IconButton S in the name cell (aria-expanded; expandLabel(row, open) names it); child
+    rows indent their name. expanded / defaultExpanded (row ids) / onExpandedChange(ids). Sorting moves parents; children keep their order.
+  DD-9 stickyHeader (off by default): the header row stays put and the rows scroll in their own area below it; the table fills its
+    container's height, or maxHeight (px). No header fill (look A): rows never pass under the header row.
+  DD-U4 rowHeader (default true): the primary (name) cell is the row header for screen readers (role rowheader); false turns it off.
 Figma refresh Dec 9:
   DD-10 a column with no `width` takes its width from its type (rule 3.22, the --layout-table-col-* tokens): number 96–160, user /
     user-description 160–240, date (type or kind "date") 136, badge / status / check 120–200; the primary (name) column fills the rest,
@@ -1140,7 +1211,7 @@ Figma refresh Dec 9:
   DD-13 loading (+ loadingRows, default 5): skeleton cells shaped by the column type, aria-busy (DataTable passes its loading here).
   DD-14 column `hint` (text): a 16 system-question-hint after the title, a button named "About {title}", the text in the kit Tooltip.
 The filter button's name (audit round 4 H3): plain text only, never "[object Object]" from an element title.
-`function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup, sort, defaultSort = null, onSortChange, selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5, className, ...rest })`
+`function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup, sort, defaultSort = null, onSortChange, selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5, expandable, childrenKey = 'children', expanded: expandedProp, defaultExpanded = [], onExpandedChange, expandLabel, stickyHeader, maxHeight, rowHeader = true, className, ...rest })`
 
 ### NotificationCard
 **Tier:** Component
@@ -1174,6 +1245,7 @@ Inside an expanded group the cards drop the item code from meta (the heading or 
 Collapsed, the dot shows while any update is unread; expanded, each card shows its own. Expanding a group reads it (owner Dec 10,
 replaces handover dev-note 1-4-5 "expanding never changes the dots"): onGroupRead(group) lets the screen mark every update read; without
 it the group clears its own dots. Expanding or reading never changes the count, the order or the headline.
+Card kind="notification" (CN-5, owner Dec 14; it keeps its own look). IFS.NotificationCard is a deprecated alias until 3.0 (same props; warns once).
 `function NotificationCard({ critical, status, actions, actionRequired, actionLabel, ...props })`
 
 ### ProgressBar
@@ -1272,7 +1344,7 @@ Figma: icon-button-comment (2563:8153). Tertiary S; hasNew ("Has a new comment?"
 **Tier:** Component
 **In handovers:** only inside other components (274×); don't place on its own
 Figma: icon-button-filter (6955:768). Tertiary S; hasNew = filters applied.
-shape round: 28px circle with the --color-border-input outside stroke (next to a SmartSearch, explore-header).
+shape round: 28px circle with the --color-border-input outside stroke (next to a Search cooper, explore-header).
 `function FilterButton({ label = 'Filters', ...p }) { return <ExtrasDotButton kind="filter" icon="system-filter" type="tertiary" label={label} {...p} />; }`
 
 ### ArrowButton
@@ -1461,7 +1533,14 @@ current text, and the field announces it politely once typing pauses ("12 result
 words it ("12 investments found").
 inputRef (5-P1, Dec 9): a ref to the input (a list search that keeps focus there); onKeyDown runs before the field's own keys (call
 e.preventDefault() to skip them); other input attributes (role, aria-*, autoFocus) pass to the input.
-`function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, filtersApplied, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, inputRef, onKeyDown, className, style, ...rest })`
+cooper (J-1, owner Dec 14): the Cooper search (Figma smart-search-organism 2145:3758; was IFS.SmartSearch, now a deprecated alias): keywords
+or natural language, the Cooper mark at the start, the voice / keyboard button, suggestions. It takes the Cooper search's props instead:
+type text|voice / defaultType / onTypeChange, value / defaultValue / onChange(value), onSubmit(value) on Enter or a suggestion pick,
+onClear, suggestions (strings or { label, type, query }; the list opens on a click, typing, ↓ or Alt+↓, never when focus arrives by Tab or by
+code, rule 14.26), suggestionsTitle, listening, recording, disabled, width (default 360; 248 in the map bar, "100%" in a panel, drawer or
+popover), size l (default) | s (the map-bar instance), keyshortcut, aria-label, state (gallery only). No in-field filter: the filter button
+sits beside it (NV-19). Without cooper it is the keyword search above, for a use case that needs no AI.
+`function Search({ cooper, ...props })`
 
 ### Checkbox
 **Tier:** Component
@@ -1702,7 +1781,7 @@ EntityHeader variant="map" — Figma: explore-header (key ae9026ad…; Patterns 
 height follows the tallest part + 4 top and bottom, so 36 / 32 / 32. Start (Figma "Content right slot"): smart-search-organism (248 wide, small
 control height --size-control-s, "Search") + icon-button-filter (round, same height; beside the search, owner Dec 10, NV-19: 5-P1's in-field filter is IFS.Search only). End ("container-left"): collaborators button (Button
 Tertiary S, users-group, "3/5") + icon-button-comment.
-Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,
+Props: search = IFS.Search cooper props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,
 default "3/5"; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).
 NV-18 (Figma refresh Dec 9): cooper = a CooperChip node, placed first on the end side (before collaborators and comments).
 `function EntityHeader({ variant, ...props })`
@@ -1719,7 +1798,7 @@ PageHeader meant the thin header, now EntityHeader). The page intro on a library
   tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
 Props: title, description (one line; omit for a title-only page-top), eyebrow (Figma "cooper": true → "Cooper", or a string)
 with the Cooper Insight mark, actions (node, e.g. <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>),
-tabs (IFS.Tabs props, or a node), search (IFS.SmartSearch props, or a node), headingLevel (default 1).
+tabs (IFS.Tabs props, or a node), search (IFS.Search cooper props, or a node), headingLevel (default 1).
 With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).
 `function PageHeader({ title, description, eyebrow, actions, tabs, search, headingLevel = 1, className, ...rest })`
 
@@ -1734,7 +1813,7 @@ PageHeader meant the thin header, now EntityHeader). The page intro on a library
   tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
 Props: title, description (one line; omit for a title-only page-top), eyebrow (Figma "cooper": true → "Cooper", or a string)
 with the Cooper Insight mark, actions (node, e.g. <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>),
-tabs (IFS.Tabs props, or a node), search (IFS.SmartSearch props, or a node), headingLevel (default 1).
+tabs (IFS.Tabs props, or a node), search (IFS.Search cooper props, or a node), headingLevel (default 1).
 With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).
 `function PageTop(props)`
 
@@ -1816,8 +1895,9 @@ both), the Cooper smart search that filters the current view, then the version-h
 Version entries are kit VersionEntry (M marker = expand toggle; card = the version card): click the card or name to
 open that version read-only, ⋮ for Compare / Duplicate / Rename / Restore, the caret to expand the version's full activity log.
 Props:
-  versions / defaultVersions / onVersionsChange — [{ id, title, current, description, author: Avatar props + name, time,
-    activity: [{ id, name, avatar (Avatar props), type: 'comment'|'action'|'auto-action', role, text, time }] }] (newest first)
+  versions / defaultVersions / onVersionsChange — [{ id, title, current, description, author: Avatar props + name, time, dateTime?,
+    activity: [{ id, name, avatar (Avatar props), type: 'comment'|'action'|'auto-action', role, text, time, dateTime? }] }] (newest first;
+    dateTime = ISO or Date: <time> with the exact time in the kit Tooltip, DD-15)
   approvals — ApprovalChain steps; undefined = record has no approval chain (no segmented control); [] = empty state.
   view / defaultView ('versions'|'approvals') / onViewChange, query / defaultQuery / onQueryChange (the smart search),
   open / defaultOpen / onOpenChange (✕, outside click, Esc), layout overlay (fixed, an over panel: no scrim, one --layout-float-inset in,
@@ -2079,9 +2159,9 @@ unresolved = ⋯ (Copy link) + ✓ + ✕; own reply ⋯ = Edit / Delete; the com
 
 ### CommentsPanel
 **Tier:** Pattern helper
-Pattern helper: Comments drawer list — built from Drawer + SegmentedControl + SmartSearch + CommentDrawerCard + RegionState.
+Pattern helper: Comments drawer list — built from Drawer + SegmentedControl + Search cooper + CommentDrawerCard + RegionState.
 The Comments panel (Figma "Map - Overview - Comments panel unresolved" 12:34047): kit Drawer titled "Comments" with an
-Unresolved | Resolved SegmentedControl, the SmartSearch "Search comments", and one CommentDrawerCard per thread,
+Unresolved | Resolved SegmentedControl, the Cooper search (Search cooper) "Search comments", and one CommentDrawerCard per thread,
 newest first. Rows never expand: a click opens the thread's callout on the canvas (onOpen).
 Props: threads [{ id, number, place, type: action|question|info, unread, resolved, comments }], filter / defaultFilter /
 onFilterChange ('unresolved' | 'resolved'), selectedId, onOpen(thread), onResolve(thread), onUnresolve(thread),
@@ -2276,23 +2356,24 @@ Props: heading, count (Show counter), icon (Figma shows chat-history; omit to hi
 **Tier:** Component
 **In handovers:** placed 47× (Value) · usual: type general 72%
 Figma: chat-history-card (a81629cbaf9e…) (Patterns 12:264367). One chat in history.
-Props: title, time ("3h ago", "Mar 26"), pinned (Type=pinned: pin icon), active (open chat), onClick, onMore (⋯ on hover — replaces the time),
+kind (CN-9 B, owner Dec 14): chat (default) | search (a search hit; Figma search-chat-history-card 67:120339: title with the query
+highlighted, time, currentChat = the "Current" badge, onClick) | reminder (a chat with a reminder in the Reminders smart folder; Figma
+chat-reminder-card 12:265339: title, badge "In 4 days", due "May 2", active, onClick, onMore on hover).
+Props (kind chat): title, time ("3h ago", "Mar 26"), pinned (Type=pinned: pin icon), active (open chat), onClick, onMore (⋯ on hover — replaces the time),
 selectable/selected/onSelectedChange (Select mode), renaming/onRename/onCancelRename, state hover (gallery).
-`function ChatHistoryCard({ title, time, pinned, active, onClick, onMore, selectable, selected, onSelectedChange, renaming, onRename, onCancelRename, state, className, ...rest })`
+`function ChatHistoryCard({ kind = 'chat', ...props })`
 
 ### SearchChatHistoryCard
 **Tier:** Component
 **In handovers:** placed 23× (Value) · usual: Property 1=default (96%)
-Figma: search-chat-history-card (94783d9b1419…) (Patterns 67:120339). A search hit: title with the query highlighted, time,
-currentChat (badge "Current" — Figma current chat?), onClick.
-`function SearchChatHistoryCard({ title, query = '', time, currentChat, onClick, state, className, ...rest })`
+SearchChatHistoryCard: deprecated alias of ChatHistoryCard kind="search" (CN-9 B, owner Dec 14; until 3.0, warns once).
+`function SearchChatHistoryCard(props) { historyDeprecated('SearchChatHistoryCard', 'search'); return <HistorySearchRow {...props} />; }`
 
 ### ChatReminderCard
 **Tier:** Component
 **In handovers:** only inside other components (3×); don't place on its own
-Figma: chat-reminder-card (0dd1e3f87389…) (Patterns 12:265339). A chat with a reminder in the Reminders smart folder.
-Props: title, badge ("In 4 days" — Badge Black M), due ("May 2"), active, onClick, onMore (hover).
-`function ChatReminderCard({ title, badge, due, active, onClick, onMore, state, className, ...rest })`
+ChatReminderCard: deprecated alias of ChatHistoryCard kind="reminder" (CN-9 B, owner Dec 14; until 3.0, warns once).
+`function ChatReminderCard(props) { historyDeprecated('ChatReminderCard', 'reminder'); return <HistoryReminderRow {...props} />; }`
 
 ### HistoryPanel
 **Tier:** Component
@@ -2310,7 +2391,7 @@ footer (node — e.g. the Move / Delete bar in Select mode). Empty chats → Fig
 **In handovers:** placed 24× (Value) · usual: type general 83%
 Figma: folder content (3194c4515e7f…) (Patterns 12:264418). Second 240px column listing one folder's chats.
 Props: type general|reminders|insight|trash (Smart folders reminders/insight(Recommendations)/trash are system-managed),
-title, children (rows: ChatHistoryCard / ChatReminderCard), count, onBack (general folders), onMore, onCollapse, empty (text).
+title, children (rows: ChatHistoryCard, kind chat or reminder), count, onBack (general folders), onMore, onCollapse, empty (text).
 `function FolderContent({ type = 'general', title, count, children, onBack, onMore, onCollapse, empty = 'This folder is empty', className, ...rest })`
 
 ### ConfirmDeleteCard
@@ -2586,10 +2667,36 @@ re-renders the list (key the rows by id). Drag the handle (a drop line marks the
 move it one place (onMove at every step), Space drops it, Esc puts it back (onMove to where it started); or Move up / Move down in ⋯.
 Every step is announced (IFS.announce, rule 9.19). index / count give the position and the list length; without them the card counts its
 sibling HomeRowCards in the page.
-`function HomeRowCard({ type = 'secondary', rank, title, badge, description, metrics = [], liveAlert, collaboration, media, onOpen, openLabel = 'Open', loading, state, onMove, menu, index, count, className, ...rest })`
+Layout 3 (HOME-ROW, owner Dec 14; the parts of HomeRowList, which places them): type lead = the top item as a large card (rank, stage badge,
+the title in Heading/H4, the full reason (description), the numbers (metrics), cooper = Cooper's line on why it is first (a slot: a string
+or node; screens write it), media = room for a map under it); type compact = items 2 onward as one-line rows in the list box (rank, title,
+stage badge, the first metric's value). In both the whole item is one link: href (an <a>, the usual case: it opens another page) or
+onOpen (a button), stretched over the item and named "{rank}. {title}"; the arrow is only a sign (an icon, hidden from screen readers),
+never a button. The drag handle (onMove) and ⋯ (menu) stay their own buttons beside the link.
+`function HomeRowCard({ type = 'secondary', rank, title, badge, description, metrics = [], liveAlert, collaboration, media, onOpen, openLabel = 'Open', loading, state, onMove, menu, index, count, href, cooper, className, ...rest })`
+
+### HomeRowList
+**Tier:** Component
+Figma: home-row-card-organism (244:117301), layout 3 (HOME-ROW, owner Dec 14; reference home-layouts-dec14.html). The Home priorities
+list = Card kind="home-row": the top item a large card (HomeRowCard type="lead"), items 2 onward compact one-line rows in one list box
+(HomeRowCard type="compact"). The whole item is one link; the arrow is only a sign; the drag handle and ⋯ stay their own buttons.
+Props: items = [{ id, title, badge (the stage), description (the reason; shown in full on the top item), metrics [{ value, label }] (the
+top item shows all; a row shows the first value, the cost), cooper (top item: Cooper's line on why it is first; a slot, placeholder copy
+until Cooper writes it), media (top item: room for a map), href or onOpen, menu (⋯ items), liveAlert, collaboration }],
+onMove(from, to) (0-based among items 2 onward: drag, the keyboard move or Move up / down in ⋯, as HomeRowCard HR-2), loading (the top
+item and three rows as skeletons), label (the list's name for screen readers, default "Priorities").
+`function HomeRowList({ items = [], onMove, loading, label = 'Priorities', className, ...rest })`
 
 ### SideNavTree
 **Tier:** Pattern helper
+Figma: home-row-card-organism (244:117301), layout 3 (HOME-ROW, owner Dec 14; reference home-layouts-dec14.html). The Home priorities
+list = Card kind="home-row": the top item a large card (HomeRowCard type="lead"), items 2 onward compact one-line rows in one list box
+(HomeRowCard type="compact"). The whole item is one link; the arrow is only a sign; the drag handle and ⋯ stay their own buttons.
+Props: items = [{ id, title, badge (the stage), description (the reason; shown in full on the top item), metrics [{ value, label }] (the
+top item shows all; a row shows the first value, the cost), cooper (top item: Cooper's line on why it is first; a slot, placeholder copy
+until Cooper writes it), media (top item: room for a map), href or onOpen, menu (⋯ items), liveAlert, collaboration }],
+onMove(from, to) (0-based among items 2 onward: drag, the keyboard move or Move up / down in ⋯, as HomeRowCard HR-2), loading (the top
+item and three rows as skeletons), label (the list's name for screen readers, default "Priorities").
 `function SideNavTree({ tree = [], sections = [], ...rest })`
 
 ### NotificationTray
@@ -2630,8 +2737,9 @@ disabled, width (default 360, Figma; SR-6, Dec 9: 360 in a page or table toolbar
 The focus ring shows on any focus, a click included (SR-5, Dec 9, rule 7.3). The voice / keyboard button is the kit Tertiary S, round, 16 icon (SR-9).
 state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input; PageHeader and EntityHeader variant="map" pass "/", rule 9.18).
 The default search (AI search: keywords or natural language). IFS.Search (search-regular-organism) is the simple keyword search, when the use case needs no AI.
-No in-field filter (owner Dec 10, NV-19): the filter button sits beside SmartSearch (the pill holds voice and clear); 5-P1's in-field FilterButton is IFS.Search only.
-`function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear, suggestions, suggestionsTitle = 'Suggested questions', listening, recording, disabled, width = 360, size = 'l', state, className, style, 'aria-label': ariaLabel, keyshortcut, ...rest })`
+No in-field filter (owner Dec 10, NV-19): the filter button sits beside the Cooper search (the pill holds voice and clear); 5-P1's in-field FilterButton is the keyword Search only.
+J-1 (owner Dec 14): this is IFS.Search cooper. SmartSearch is a deprecated alias until 3.0 (same props; warns once per page load).
+`function SmartSearch(props)`
 
 ### SearchModal
 **Tier:** Component
@@ -2713,7 +2821,7 @@ Props: children = full text (string), mode end|middle|start|wrap|segment (a tabl
 **Tier:** Pattern helper
 ───────────────────────────── Table toolbar ─────────────────────────────
 The bar above the table (Figma table-card "Frame" row, 40px): filter (SegmentedControl M with counts inside a table card,
-or Tabs with counts on library pages), search (SmartSearch), onConfigure → divider + Tertiary S icon-button system-filter-settings
+or Tabs with counts on library pages), search (IFS.Search cooper), onConfigure → divider + Tertiary S icon-button system-filter-settings
 (opens the column settings). Props: filter, search, onConfigure, configureLabel, actions (extra nodes before the divider).
 `function TableToolbar({ filter, search, onConfigure, configureLabel = 'Table configuration', actions, className })`
 
@@ -2755,7 +2863,8 @@ Props:
   configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns drawer,
   title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),
   maxHeight (fixed-height card, default 600 when `fixedHeight`) + Show more / Show less, progressive { pageSize } (single-table pages),
-  loading (skeleton rows), toolbarOutside (library pages: tabs + search sit above the card),
+  loading (skeleton rows), error + onRetry (V-DATATABLE B, owner Dec 14: the region error state, size section, heading, body and Try again,
+  in the table area, as the charts do; never an empty table; errorTitle / errorText rename it), toolbarOutside (library pages: tabs + search sit above the card),
   pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).
   Row selection + batch actions (DD-A5, owner Dec 10; the Carbon / Cloudscape / Polaris pattern), an optional variant, off by default:
     selectable adds a leading checkbox column: the header checkbox selects every row shown (indeterminate while only some are selected);
@@ -2764,7 +2873,7 @@ Props:
     changes), batchActions [{ label, icon, onClick(ids, { clear }), danger, primary }] as kit Buttons S (Secondary; at most one primary:
     true is Primary, rule 14.2; danger ones last, rule 14.9) and Cancel (clears the selection; so does Esc in the bar).
     Selected rows take the selected fill (--color-state-selected, rule 7.1). Ids not in the rows are ignored.
-`function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort, filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false, headerAction, fixedHeight, maxHeight = 600, progressive, loading, toolbarOutside, pageTop, emptyText, selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], className, style })`
+`function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort, filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false, headerAction, fixedHeight, maxHeight = 600, progressive, loading, error, onRetry, errorTitle, errorText, toolbarOutside, pageTop, emptyText, selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], className, style })`
 
 ## patterns-trace
 

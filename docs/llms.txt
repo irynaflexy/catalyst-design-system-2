@@ -2,7 +2,7 @@
 
 > The design system for IFS Copperleaf, enterprise investment planning software: a coded design reference (a React kit, window.IFS) with tokens, components, rules and patterns. It is not a production library: its code hasn't been reviewed by a developer, so never ship it in a product. Use it for prototypes and as the spec a build must match. In a prototype, use IFS.* components and var(--…) tokens only, never raw values. Dark is the default theme and Light is built in (IFS.setTheme('light')); three densities (spacious, comfortable, compact).
 
-Kit 2.0.17, synced into this site 2026-12-11. Links are relative to this file.
+Kit 2.1.0, synced into this site 2026-12-15. Links are relative to this file.
 
 ## Kit files (plain text; read these first)
 

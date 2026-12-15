@@ -79,7 +79,7 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Quiet Select and its open fill (3-D, owner Dec 8; rule 14.3) | Select size S | `variant="quiet"` (the old size S, a deprecated alias for one release); while open the field takes `--color-state-control-open` (Dark white 20, Light muted purple 500 at 40), as menu triggers | rename the S size to a Quiet variant and add the Open state fill |
 | Search scope filter (2-E, owner Dec 8) | "Show type badge" (a Badge) | the removable `Chip` (selected) after the search icon; ✕, Delete on the chip or Backspace in the empty field removes it | swap the badge for the removable chip |
 | Checkbox and radio groups (3-A, owner Dec 8; rule 14.25) | Error + hint on the single controls | a fieldset: group label (the control label) with *, hint in Body/M, an error that replaces the hint (icon + text), danger edges on the boxes; `CheckboxGroup` is new | add group frames with hint and error |
-| FormCard (2-F, owner Dec 8) | form-card-organism | retired: a form is a title and fields on a `ContentCard`, sign-in too | mark form-card-organism deprecated |
+| FormCard (2-F, owner Dec 8) | form-card-organism | retired: a form is a title and fields on a `Card`, sign-in too | mark form-card-organism deprecated |
 
 ## Button decisions Dec 7 (component review, built 2.0.9) where the kit and Figma differ
 
@@ -153,7 +153,7 @@ The Dec 9 Figma refresh (reports in `prototypes/phase1-prep/figma-spec-check-dec
 | Overlay (SF-7 and SF-9, owner Dec 9; `Overlay`) | two: Base black 30, no blur, and Strong black 60 with blur 40 (338:21418, 210:77071) | one: `--color-overlay-screen` (Dark black 60, Light black 40), no blur; `type` still takes `strong` / `base` and both draw the same | merge the two variants into one, no blur |
 | Modal sizes (5-B and SF-9, owner Dec 9; `Modal`) | 440 and 600 (15563:14163) | `size` s 400, m 600, l 880 | add the three sizes |
 | Modal footer (5-A and SF-9, owner Dec 9; `Modal`) | the drawing stretches two 194 buttons across the footer (4169:208948); its Usage text says end-aligned | Secondary + Primary L, end-aligned, hugging their labels, as the Usage text | redraw the footer hugging at the end |
-| Notification card Read / Unread (CD-U2; `NotificationCard`) | the Usage line says unread has "higher contrast"; the variants draw the same text colours | the same text colours in both; the unread dot and a hidden "Unread" carry the difference (not colour alone, WCAG 1.4.1) | reword the Usage line: the dot marks unread |
+| Notification card Read / Unread (CD-U2; `Card kind="notification"`) | the Usage line says unread has "higher contrast"; the variants draw the same text colours | the same text colours in both; the unread dot and a hidden "Unread" carry the difference (not colour alone, WCAG 1.4.1) | reword the Usage line: the dot marks unread |
 
 ## Group 6 decisions built in 2.0.13 (owner Dec 10)
 
@@ -189,15 +189,15 @@ The "Others" flags in `prototypes/phase1-prep/figma-spec-check-dec9/FLAGS.md`.
 | Filter tab with 0 items (NV-U3; `Tabs`, `SegmentedControl` counts) | a disabled "0" tab | enabled and clickable, shows "0" (rule 14.6) | drop the disabled "0" tab from the filter examples |
 | Table row selection (DD-A5; `DataTable selectable`) | none | an optional variant: a checkbox column, the selected fill, a batch bar ("{n} selected", batch actions, Cancel) in the toolbar's place | draw it from the kit when the table page is next updated |
 | Sort disabled (DD-U5; `Table` sort) | a Disabled variant of table-sort-atom | none: a column that can't sort has no sort control | drop the Disabled variant (clean-up list below) |
-| Line chart headline (DV-U2; `LineChart`) | a KPI headline above the plot | not a chart part: the screen says it in the chart subtitle or a `StatCard` | move the headline out of the chart example |
-| Line shape (DV-U3; `LineChart`, `AreaChart`) | smooth lines | straight by default (period data never invents values); `curve="smooth"` (monotone, never overshoots) for continuous trends | redraw the examples straight; a smooth variant may stay for trends |
-| Donut layout (DV-U4; `DonutChart`) | labels on the ring for 2–3 slices | one layout for every donut: the list beside it (rule 10.5) | drop the ring-label layout |
-| Donut hover (DV-U5; `DonutChart`) | the hovered slice pops out (hidden ring) | the others dim, the slice stays in place (rule 10.6) | drop the pop-out ring |
+| Line chart headline (DV-U2; `LineChart`) | a KPI headline above the plot | not a chart part: the screen says it in the chart subtitle or a `Card kind="stat"` | move the headline out of the chart example |
+| Line shape (DV-U3; `LineChart`, also `area`) | smooth lines | straight by default (period data never invents values); `curve="smooth"` (monotone, never overshoots) for continuous trends | redraw the examples straight; a smooth variant may stay for trends |
+| Donut layout (DV-U4; `PieChart donut`) | labels on the ring for 2–3 slices | one layout for every donut: the list beside it (rule 10.5) | drop the ring-label layout |
+| Donut hover (DV-U5; `PieChart donut`) | the hovered slice pops out (hidden ring) | the others dim, the slice stays in place (rule 10.6) | drop the pop-out ring |
 | Progress values (DV-U7; `ProgressBar`) | fixed steps 0 / 10 / 20 / 40 / 50 / 60 / 80 / 100 | any real value 0–100 | keep the steps as examples only; note that any value works |
 | Dark lines (`--color-border-soft`, `--color-border`, `--color-border-floating`, `--color-border-on-overlay`) | soft `core/200`, base `core/300`, floating edge `core/200` | the same steps (DD-U3 moved them one step lighter on Dec 10; owner Dec 11 took it back); no line at rest below `core/200`, so the compare dropdown edge is `core/200` (was `core/120`); soft hover `core/400` (F3, Dec 10; confirmed Dec 11) | point `color/border/soft-hover` at `core/400`; the rest unchanged |
 | Neutral badge (Badge-2; `Badge`) | White and Black variants; Black with a hidden stroke | one neutral badge, the white look with no edge; Dark fill `--color-background-neutral` (white 15), Light unchanged; `color="black"` is an alias of white until 3.0 | drop the Black variant; set the Dark White fill to background/neutral |
 | Cooper entry label (W-1; `FtaButton`) | tooltip "{label}" = "Cooper" | "Ask Cooper" with the shortcut (Ctrl+. / ⌘.); the assistant itself stays "Cooper" | rename the button label and tooltip |
-| Pie and donut legend (DV-U4b; `PieChart`, `DonutChart`) | the list beside the chart with each slice's value | names only (the % sits on the slice); a slice too small for its label shows its % in its row; an amount (not a share) shows in every row | drop the values from the legend rows of share donuts |
+| Pie and donut legend (DV-U4b; `PieChart`, also `donut`) | the list beside the chart with each slice's value | names only (the % sits on the slice); a slice too small for its label shows its % in its row; an amount (not a share) shows in every row | drop the values from the legend rows of share donuts |
 | Table tabs during a search (NV-U3b; `DataTable`) | tabs at 0 disabled when a search finds nothing; 0 tabs hidden | every tab visible and clickable with its count, 0 included; a 0 tab opens the "No results" state | show 0 tabs enabled in the search examples |
 
 ## Figma clean-up list (archive at the Figma clean-up)

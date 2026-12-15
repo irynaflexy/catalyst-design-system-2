@@ -7,14 +7,14 @@
 <title>Calendar – Components – Catalyst Design System</title>
 <meta name="description" content="Calendar: A month calendar for picking a date or a range.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112256">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112256">
-<link rel="stylesheet" href="../assets/components.css?v=202612112256">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
 </head>
 <body data-root="../" data-page="calendar" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Calendar</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.17)</span><span><code>IFS.Calendar</code></span><span>Figma: date-picker-molecule with date-atom cells</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.1.0)</span><span><code>IFS.Calendar</code></span><span>Figma: date-picker-molecule with date-atom cells</span></div>
     <p class="d-lead">A month calendar for picking a date or a range.</p>
     <div id="review-slot" data-component="Calendar"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <p class="d-softer">Shown inside the DatePicker example.</p><div data-cp-gallery-play data-gallery="selection.jsx" data-index="7" data-name="Calendar"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
     
   </section>
 
@@ -48,42 +48,23 @@
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Calendar the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      <div class="d-example__head"><h3>DatePicker</h3><span class="d-softer">Shown inside the DatePicker example</span></div>
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="selection.jsx" data-index="7" data-name="DatePicker" role="region" aria-label="DatePicker variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
-
-    <div class="d-example" data-rows-of="sizes">
-      <div class="d-example__head"><h3>DatePicker</h3><span class="d-softer">Shown inside the DatePicker example</span></div>
-      <div class="d-stage" data-sample data-rows="sizes" data-gallery="selection.jsx" data-index="7" data-name="DatePicker" role="region" aria-label="DatePicker sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="sizes" hidden>One size: Calendar has no <code>size</code> prop.</p>
-  </section>
-  <section class="d-section" aria-labelledby="states">
-    <h2 id="states">States</h2>
-    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
-    <div class="d-example" data-rows-of="states">
-      <div class="d-example__head"><h3>DatePicker</h3><span class="d-softer">Shown inside the DatePicker example</span></div>
-      <div class="d-stage" data-sample data-rows="states" data-gallery="selection.jsx" data-index="7" data-name="DatePicker" role="region" aria-label="DatePicker states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Calendar yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <p class="d-soft cp-na">One size: Calendar has no <code>size</code> prop.</p>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
     <p class="d-soft">Calendar is built from these parts. Each is part of it and is never placed on its own.</p>
     <h3 id="weekday">Weekday</h3>
     <p class="d-soft">One day in the weekday picker. In the kit as <code>IFS.Weekday</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="extras.jsx" data-index="8" data-name="Weekday" role="region" aria-label="Weekday example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    <div data-spec-part="Weekday"><p class="d-softer">The example loads with JavaScript.</p></div>
     
     <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>day text (Figma &quot;day&quot;, e.g. &quot;Wed&quot;).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
     <h3 id="weekdays">Weekdays</h3>
     <p class="d-soft">Picks days of the week, for repeating schedules. In the kit as <code>IFS.Weekdays</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="extras.jsx" data-index="8" data-name="Weekday" role="region" aria-label="Weekdays example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    <div data-spec-part="Weekdays"><p class="d-softer">The example loads with JavaScript.</p></div>
     
     <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>weekStartsOn</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
   </section>
@@ -106,31 +87,12 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>DatePicker</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'DatePicker', figma: 'date-picker-molecule (3406:9510) · date-atom (1440:5201)', render: () =&gt; &lt;&gt;
-  &lt;Row label=&quot;calendar&quot; style={{ alignItems: 'flex-start' }}&gt;
-    &lt;Calendar defaultMonth={feb} today={new Date(2026, 1, 12)} defaultValue={new Date(2026, 1, 18)} events={{ '2026-02-24': ['danger', 'warning', 'info'] }} /&gt;
-    &lt;Calendar range defaultMonth={feb} today={new Date(2026, 1, 12)} defaultValue={{ start: new Date(2026, 1, 9), end: new Date(2026, 1, 13) }} /&gt;
-  &lt;/Row&gt;
-  &lt;Row label=&quot;picker&quot; style={{ alignItems: 'flex-start', height: 340 }}&gt;
-    &lt;div style={{ width: 240 }}&gt;&lt;DatePicker label=&quot;Due date&quot; defaultValue={new Date(2026, 1, 18)} defaultOpen state=&quot;open&quot; /&gt;&lt;/div&gt;
-    &lt;div style={{ width: 240 }}&gt;&lt;DatePicker size=&quot;l&quot; label=&quot;Start date&quot; /&gt;&lt;/div&gt;
-    &lt;div style={{ width: 240 }}&gt;&lt;DatePicker size=&quot;xl&quot; label=&quot;Date&quot; range /&gt;&lt;/div&gt;
-    &lt;div style={{ width: 240 }}&gt;&lt;DatePicker size=&quot;xl&quot; label=&quot;Start date&quot; required /&gt;&lt;/div&gt;
-  &lt;/Row&gt;
-  &lt;Row label=&quot;showApply&quot; style={{ alignItems: 'flex-start', height: 380 }}&gt;
-    &lt;div style={{ width: 240 }}&gt;&lt;DatePicker label=&quot;Due date&quot; defaultValue={new Date(2026, 1, 18)} defaultOpen state=&quot;open&quot; showApply /&gt;&lt;/div&gt;
-  &lt;/Row&gt;
-  &lt;Row label=&quot;typed date that cannot be read (SO-8)&quot;&gt;&lt;div style={{ width: 240 }}&gt;&lt;DatePicker label=&quot;Due date&quot; error=&quot;Enter a date, for example Feb 18, 2026&quot; /&gt;&lt;/div&gt;&lt;/Row&gt;
-  &lt;Row label=&quot;month view: click the title (SO-9)&quot; style={{ alignItems: 'flex-start' }}&gt;&lt;Calendar defaultMonth={feb} today={new Date(2026, 1, 12)} defaultValue={new Date(2026, 1, 18)} /&gt;&lt;/Row&gt;
-  &lt;Row label=&quot;blocked days (SO-U1): dates the screen passes in&quot; style={{ alignItems: 'flex-start' }}&gt;&lt;Calendar defaultMonth={feb} today={new Date(2026, 1, 12)}
-    disabledDates={['2026-02-16', '2026-02-20']} /&gt;&lt;/Row&gt;
-&lt;/&gt; });</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>/defaultValue/onChange (Date, with range=true {start, end}), month/defaultMonth/onMonthChange (any Date in that month)</td></tr><tr><td><code>defaultValue</code></td><td><code>null</code></td><td>/onChange (Date, with range=true {start, end}), month/defaultMonth/onMonthChange (any Date in that month)</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(Date, with range=true {start, end}), month/defaultMonth/onMonthChange (any Date in that month)</td></tr><tr><td><code>range</code></td><td><code>false</code></td><td>true {start, end}</td></tr><tr><td><code>month</code></td><td><span class="d-softer">—</span></td><td>/defaultMonth/onMonthChange (any Date in that month)</td></tr><tr><td><code>defaultMonth</code></td><td><span class="d-softer">—</span></td><td>/onMonthChange (any Date in that month)</td></tr><tr><td><code>onMonthChange</code></td><td><span class="d-softer">—</span></td><td>(any Date in that month)</td></tr><tr><td><code>today</code></td><td><code>new Date()</code></td><td>(Date)</td></tr><tr><td><code>events</code></td><td><code>{}</code></td><td>({ 'YYYY-MM-DD': ['danger','warning','info'] })</td></tr><tr><td><code>weekStartsOn</code></td><td><span class="d-softer">—</span></td><td>(default: the user's locale, IFS.format.weekStart, 0 = Sunday, 1 = Monday)</td></tr><tr><td><code>min</code></td><td><span class="d-softer">—</span></td><td>/max (Dates).</td></tr><tr><td><code>max</code></td><td><span class="d-softer">—</span></td><td>(Dates).</td></tr><tr><td><code>disabledDates</code></td><td><span class="d-softer">—</span></td><td>(SO-U1): the days a screen blocks (none by default, the kit never fixes dates such as holidays): an array of Dates or 'YYYY-MM-DD' strings, or a function (date) → true.</td></tr><tr><td><code>autoFocus</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>fill</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>Date; with range=true {start, end}</td></tr><tr><td><code>defaultValue</code></td><td><code>null</code></td><td>Date; with range=true {start, end}</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>Date; with range=true {start, end}</td></tr><tr><td><code>range</code></td><td><code>false</code></td><td>true {start, end}</td></tr><tr><td><code>month</code></td><td><span class="d-softer">—</span></td><td>any Date in that month</td></tr><tr><td><code>defaultMonth</code></td><td><span class="d-softer">—</span></td><td>any Date in that month</td></tr><tr><td><code>onMonthChange</code></td><td><span class="d-softer">—</span></td><td>any Date in that month</td></tr><tr><td><code>today</code></td><td><code>new Date()</code></td><td>Date</td></tr><tr><td><code>events</code></td><td><code>{}</code></td><td>{ 'YYYY-MM-DD': ['danger','warning','info'] }</td></tr><tr><td><code>weekStartsOn</code></td><td><span class="d-softer">—</span></td><td>(default: the user's locale, IFS.format.weekStart, 0 = Sunday, 1 = Monday)</td></tr><tr><td><code>min</code></td><td><span class="d-softer">—</span></td><td>Dates</td></tr><tr><td><code>max</code></td><td><span class="d-softer">—</span></td><td>Dates</td></tr><tr><td><code>disabledDates</code></td><td><span class="d-softer">—</span></td><td>(SO-U1): the days a screen blocks (none by default, the kit never fixes dates such as holidays): an array of Dates or 'YYYY-MM-DD' strings, or a function (date) → true.</td></tr><tr><td><code>autoFocus</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>fill</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.Calendar</code></summary><div class="d-kitnotes"><p>Figma: date-picker-molecule (3406:9510) with date-atom (1440:5201) cells</p><p>Props: value/defaultValue/onChange (Date, with range=true {start, end}), month/defaultMonth/onMonthChange (any Date in that month),</p><p>today (Date), events ({ 'YYYY-MM-DD': ['danger','warning','info'] }), weekStartsOn (default: the user's locale, IFS.format.weekStart, 0 = Sunday, 1 = Monday), min/max (Dates).</p><p>Keyboard: arrows move a day/week, PageUp/PageDown change month (Shift: a year), Home/End week start/end, Enter/Space select.</p><p>Month and year view (Figma anatomy item 1): the month title is a button that opens a grid of the 12 months with the year</p><p>and previous / next year; picking a month goes back to its days; Esc goes back without a change; the change is announced.</p><p>Year grid: in the month view the year title opens a grid of 12 years in the same panel (no popover on a popover);</p><p>the arrows step 12 years; pick a year, then a month, then a day. Keys: arrows (3 columns), PageUp / PageDown 12 years, Home / End, Enter; Esc goes back a level.</p><p>disabledDates (SO-U1): the days a screen blocks (none by default, the kit never fixes dates such as holidays): an array of Dates or 'YYYY-MM-DD' strings, or a function (date) → true.</p><p>Blocked days (and days outside min / max) stay focusable for the arrow keys, look disabled, are named &quot;…, unavailable&quot; and cannot be picked.</p><pre class="d-code"><code>function Calendar({ value, defaultValue = null, onChange, range = false, month, defaultMonth, onMonthChange, today = new Date(), events = {}, weekStartsOn: weekStartProp, min, max, disabledDates, autoFocus, fill, className, ...rest })</code></pre></div></details>
   </section>
 
@@ -150,21 +112,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112256"></script>
-<script src="../data/components.js?v=202612112256"></script>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112256"></script>
-<script src="../assets/shell.js?v=202612112256"></script>
-<script src="../assets/gallery.js?v=202612112256"></script>
-<script src="../assets/curated.js?v=202612112256"></script>
-<script src="../assets/components.js?v=202612112256"></script>
-<script src="../assets/component-page.js?v=202612112256"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
+<script src="../assets/../data/pages/calendar.js"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
 </body>
 </html>

@@ -7,14 +7,14 @@
 <title>Pager – Components – Catalyst Design System</title>
 <meta name="description" content="Pager: A record pager for item-by-item content (Trace report).">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112256">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112256">
-<link rel="stylesheet" href="../assets/components.css?v=202612112256">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
 </head>
 <body data-root="../" data-page="pager" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">3 · Navigation</a></div>
     <h1>Pager</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 11, 2026 (kit 2.0.17)</span><span><code>IFS.Pager</code></span><span>Figma: pagination-organism — record pager for item-by-item content. Never for tables (Figma rule).</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.Pager</code></span><span>Figma: pagination-organism — record pager for item-by-item content. Never for tables (Figma rule).</span></div>
     <p class="d-lead">A record pager for item-by-item content (Trace report).</p>
     <div id="review-slot" data-component="Pager"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="navigation.jsx" data-index="5" data-name="Pager"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/navigation-pager--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -48,16 +48,15 @@
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Pager the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="navigation.jsx" data-index="5" data-name="Pager" role="region" aria-label="Pager variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
     <p class="d-soft cp-na">One size: Pager has no <code>size</code> prop.</p>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
@@ -82,20 +81,12 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Pager</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Pager', figma: 'pagination-organism (3497:9660)', render: () =&gt; {
-  const [p, setP] = React.useState(1);
-  return &lt;&gt;
-    &lt;Row label=&quot;default&quot;&gt;&lt;Box w={356}&gt;&lt;Pager page={p} onChange={setP} total={3} percent={Math.round((p - 1) / 3 * 100)} onShowAll={() =&gt; {}} /&gt;&lt;/Box&gt;&lt;/Row&gt;
-    &lt;Row label=&quot;complete&quot;&gt;&lt;Box w={356}&gt;&lt;Pager defaultPage={3} total={3} percent={100} complete /&gt;&lt;/Box&gt;&lt;/Row&gt;
-    &lt;Row label=&quot;progress word&quot;&gt;&lt;Box w={356}&gt;&lt;Pager total={4} percent={0} progress=&quot;resolved&quot; onShowAll={() =&gt; {}} /&gt;&lt;/Box&gt;&lt;/Row&gt;
-  &lt;/&gt;;
-} });</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>page</code></td><td><span class="d-softer">—</span></td><td>(1-based) / defaultPage / onChange(page), total</td></tr><tr><td><code>defaultPage</code></td><td><code>1</code></td><td>/ onChange(page), total</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(page), total</td></tr><tr><td><code>total</code></td><td><code>1</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>percent</code></td><td><span class="d-softer">—</span></td><td>(Figma show-%, omit to hide)</td></tr><tr><td><code>progress</code></td><td><span class="d-softer">—</span></td><td>(word after the percent, e.g. &quot;resolved&quot; → &quot;(0% resolved)&quot;, Figma's text override)</td></tr><tr><td><code>complete</code></td><td><span class="d-softer">—</span></td><td>(Figma &quot;show left icon&quot;: success icon before the count)</td></tr><tr><td><code>onShowAll</code></td><td><span class="d-softer">—</span></td><td>(Figma show-all-button, omit to hide), showAllLabel</td></tr><tr><td><code>showAllLabel</code></td><td><code>Show all</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>item</code></td><td><code>issue</code></td><td>(default &quot;issue&quot;: &quot;Previous issue&quot; / &quot;Next issue&quot;, and the count is read &quot;Issue 1 of 2&quot; while &quot;1 / 2&quot; shows, <a href="../kit/guide/rules.html#r-8-15">rules 8.15</a>, 8.35, 9.21).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>page</code></td><td><span class="d-softer">—</span></td><td>(1-based) / defaultPage / onChange(page)</td></tr><tr><td><code>defaultPage</code></td><td><code>1</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>page</td></tr><tr><td><code>total</code></td><td><code>1</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>percent</code></td><td><span class="d-softer">—</span></td><td>Figma show-%; omit to hide</td></tr><tr><td><code>progress</code></td><td><span class="d-softer">—</span></td><td>(word after the percent, e.g. &quot;resolved&quot; → &quot;(0% resolved)&quot;, Figma's text override)</td></tr><tr><td><code>complete</code></td><td><span class="d-softer">—</span></td><td>Figma &quot;show left icon&quot;: success icon before the count</td></tr><tr><td><code>onShowAll</code></td><td><span class="d-softer">—</span></td><td>Figma show-all-button; omit to hide</td></tr><tr><td><code>showAllLabel</code></td><td><code>Show all</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>item</code></td><td><code>issue</code></td><td>2.0.7: the noun paged through, default &quot;issue&quot;: &quot;Previous issue&quot; / &quot;Next issue&quot;, and the count is read &quot;Issue 1 of 2&quot; while &quot;1 / 2&quot; shows; <a href="../kit/guide/rules.html#r-8-15">rules 8.15</a>, 8.35, 9.21</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.Pager</code></summary><div class="d-kitnotes"><p>Figma: pagination-organism (3497:9660) — record pager for item-by-item content. Never for tables (Figma rule).</p><p>Props: page (1-based) / defaultPage / onChange(page), total, percent (Figma show-%, omit to hide),</p><p>progress (word after the percent, e.g. &quot;resolved&quot; → &quot;(0% resolved)&quot;, Figma's text override),</p><p>complete (Figma &quot;show left icon&quot;: success icon before the count), onShowAll (Figma show-all-button, omit to hide), showAllLabel,</p><p>item (2.0.7: the noun paged through, default &quot;issue&quot;: &quot;Previous issue&quot; / &quot;Next issue&quot;, and the count is read &quot;Issue 1 of 2&quot; while</p><p>&quot;1 / 2&quot; shows; <a href="../kit/guide/rules.html#r-8-15">rules 8.15</a>, 8.35, 9.21).</p><pre class="d-code"><code>function Pager({ page, defaultPage = 1, onChange, total = 1, percent, progress, complete, onShowAll, showAllLabel = 'Show all', item = 'issue', className, ...rest })</code></pre></div></details>
   </section>
 
@@ -115,21 +106,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112256"></script>
-<script src="../data/components.js?v=202612112256"></script>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112256"></script>
-<script src="../assets/shell.js?v=202612112256"></script>
-<script src="../assets/gallery.js?v=202612112256"></script>
-<script src="../assets/curated.js?v=202612112256"></script>
-<script src="../assets/components.js?v=202612112256"></script>
-<script src="../assets/component-page.js?v=202612112256"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
+<script src="../assets/../data/pages/pager.js"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
 </body>
 </html>

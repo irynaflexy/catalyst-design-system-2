@@ -1,0 +1,37 @@
+/* StatCard page spec (Dec 11). One number with its title, description and trend; a row of them with cards. */
+window.CATALYST_PAGE = (function () {
+  const h = React.createElement;
+  const I = IFS;
+  const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '18rem' } }, node);
+  const card = p => wrap(h(I.Card, Object.assign({ kind: 'stat', title: 'Total budget', value: '$48.2M', description: 'Across 36 investments', trend: '3%' }, p)));
+  return {
+    name: 'StatCard',
+    try: {
+      render: () => card({}),
+      code: '<IFS.Card kind="stat" title="Total budget" value="$48.2M" description="Across 36 investments" trend="3%" />',
+    },
+    rows: {
+      variants: [
+        { name: 'Description below', code: 'descriptionPosition="below"', text: 'The description under the value, for page layouts.', render: () => card({ trend: undefined }) },
+        { name: 'Description inline', code: 'descriptionPosition="inline"', text: 'The description beside the value; the one look on dashboards.', render: () => card({ descriptionPosition: 'inline' }) },
+        { name: 'Compare', code: 'compare={{ from, to }}', text: 'Two values joined by an arrow, such as current to proposed.', render: () => wrap(h(I.Card, { kind: 'stat', title: 'Portfolio value', trend: '4.8%', compare: { from: '$2.14B', to: '$2.24B', fromLabel: 'Current', toLabel: 'Proposed' } })) },
+        { name: 'Trend down', code: 'trendDirection="down"', text: 'The trend points down.', render: () => card({ title: 'Open risks', value: '18', description: 'Since last quarter', trend: '12%', trendDirection: 'down' }) },
+        { name: 'With badge', code: 'badge={…}', text: 'A badge when the value needs attention.', render: () => card({ title: 'Q3 forecast', value: '$5.6M', description: 'Of $5M budget', trend: undefined, badge: { children: 'Over' } }) },
+      ],
+      sizes: [
+        { name: 'M', code: 'size="m"', text: 'The default, and the only size on dashboards.', render: () => card({ size: 'm' }) },
+        { name: 'S', code: 'size="s"', text: 'For dense page layouts.', render: () => card({ size: 's' }) },
+      ],
+      states: [
+        { name: 'Loading', code: 'loading', text: 'A skeleton while the value loads.', render: () => wrap(h(I.Card, { kind: 'stat', loading: true })) },
+      ],
+    },
+    parts: {
+      StatCardsRow: {
+        code: '<IFS.Card kind="stat" rows={2} cards={[…]} />',
+        text: 'Several cards of equal width: all on one line, or two per line.',
+        render: () => h('div', { style: { inlineSize: '100%' } }, h(I.Card, { kind: 'stat', rows: 2, cards: [{ title: 'Budget', value: '$48.2M' }, { title: 'Approved', value: '22' }] })),
+      },
+    },
+  };
+})();

@@ -7,14 +7,14 @@
 <title>Split button – Components – Catalyst Design System</title>
 <meta name="description" content="Split button: A button with its main action and a caret that opens a menu of related actions.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112256">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112256">
-<link rel="stylesheet" href="../assets/components.css?v=202612112256">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
 </head>
 <body data-root="../" data-page="split-button" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#actions">1 · Actions</a></div>
     <h1>Split button</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.17)</span><span><code>IFS.SplitButton</code></span><span>Figma: button</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.SplitButton</code></span><span>Figma: button</span></div>
     <p class="d-lead">A button with its main action and a caret that opens a menu of related actions.</p>
     <div id="review-slot" data-component="SplitButton"></div>
   </header>
@@ -142,7 +142,7 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label</td></tr><tr><td><code>type</code></td><td><code>primary</code></td><td>(default primary)</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>(default s), iconLeft, disabled, onClick</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td>, disabled, onClick</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td>, onClick</td></tr><tr><td><code>disabledReason</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>items</code></td><td><span class="d-softer">—</span></td><td>[{ label, description, onClick, disabled }] (absent/empty = no dropdown)</td></tr><tr><td><code>menuLabel</code></td><td><code>More actions</code></td><td>(accessible name of the caret).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label</td></tr><tr><td><code>type</code></td><td><code>primary</code></td><td>default primary</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>default s</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>disabledReason</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>items</code></td><td><span class="d-softer">—</span></td><td>[{ label, description, onClick, disabled }] (absent/empty = no dropdown)</td></tr><tr><td><code>menuLabel</code></td><td><code>More actions</code></td><td>accessible name of the caret</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.SplitButton</code></summary><div class="d-kitnotes"><p>===================================================== SplitButton =====================================================</p><p>Pattern helper: header main action + dropdown menu — built from Button, IconButton, Menu. Figma draws it as (Figma: button + caret icon-button, the menu is a</p><p>single-select-list-molecule with a description line). Props: children = label, type (default primary), size (default s),</p><p>iconLeft, disabled, onClick, items = [{ label, description, onClick, disabled }] (absent/empty = no dropdown),</p><p>menuLabel (accessible name of the caret). Esc / outside click close the menu.</p><pre class="d-code"><code>function SplitButton({ children, type = 'primary', size = 's', iconLeft, disabled, disabledReason, onClick, items, menuLabel = 'More actions', className })</code></pre></div></details>
   </section>
 
@@ -162,23 +162,23 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112256"></script>
-<script src="../data/components.js?v=202612112256"></script>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112256"></script>
-<script src="../assets/shell.js?v=202612112256"></script>
-<script src="../assets/gallery.js?v=202612112256"></script>
-<script src="../assets/curated.js?v=202612112256"></script>
-<script src="../assets/components.js?v=202612112256"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
 <script src="../assets/../data/pages/split-button.js"></script>
-<script src="../assets/button-family.js?v=202612112256"></script>
-<script src="../assets/component-page.js?v=202612112256"></script>
+<script src="../assets/button-family.js?v=202612150110"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
 </body>
 </html>

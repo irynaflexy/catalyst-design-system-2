@@ -7,14 +7,14 @@
 <title>Column chart – Components – Catalyst Design System</title>
 <meta name="description" content="Column chart: One measure across few or time-ordered categories (&quot;which is biggest&quot;); zero-based, one colour (slot 1).">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112256">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112256">
-<link rel="stylesheet" href="../assets/components.css?v=202612112256">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
 </head>
 <body data-root="../" data-page="column-chart" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">7 · Data visualisation</a></div>
     <h1>Column chart</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 11, 2026 (kit 2.0.17)</span><span><code>IFS.ColumnChart</code></span><span>Figma: chart-column — one measure across few or time-ordered categories; zero-based</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.ColumnChart</code></span><span>Figma: chart-column — one measure across few or time-ordered categories; zero-based</span></div>
     <p class="d-lead">One measure across few or time-ordered categories (&quot;which is biggest&quot;); zero-based, one colour (slot 1).</p>
     <div id="review-slot" data-component="ColumnChart"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="charts.jsx" data-index="10" data-name="ColumnChart"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/data-visualisation-columnchart--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -44,16 +44,11 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>One measure across few or time-ordered categories (&quot;which is biggest&quot;); zero-based, one colour (slot 1). Legend only with a reference or plan (one series = no legend); the radius sits on the end away from the baseline. Bars are always solid: forecast is the default and unmarked (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>). <code>forecastFrom</code> (the last actual point, index or label, as <a href="line-chart.html">LineChart</a>) draws a &quot;Today&quot; line after that column and a faint &quot;Actual&quot; zone behind the past columns; the tooltip says &quot;Actual&quot; and the table marks those rows &quot;(actual)&quot; (the words are props, whole strings for translation: <code>actualLabel</code>, <code>todayLabel</code>, <code>actualSuffix</code>). <code>plan: &lt;number&gt;</code> on a datum draws the plan as a short line across that bar in the strong neutral (<code>--color-text</code>), named &quot;Plan&quot; in the legend (a flat line key), tooltip and table; the value axis includes it. Deprecated: <code>forecast: true</code> and <code>plan: true</code> (both draw a normal solid bar, without <code>forecastFrom</code>, Today stands before the first <code>forecast</code> datum) and <code>forecastLabel</code>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Peer range (also on <a href="bar-chart.html">BarChart</a>): <code>range = { low, high }</code> on a datum draws a <code>--color-data-viz-band</code> band behind the peer-median tick, named &quot;Peer range&quot; in the legend, tooltip and table (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>).</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>One measure across few or time-ordered categories (&quot;which is biggest&quot;); zero-based, one colour (slot 1). Legend only with a reference or plan (one series = no legend); the radius sits on the end away from the baseline. Bars are always solid: forecast is the default and unmarked (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>). <code>forecastFrom</code> (the last actual point, index or label, as <a href="line-chart.html">LineChart</a>) draws a &quot;Today&quot; line after that column and a faint &quot;Actual&quot; zone behind the past columns; the tooltip says &quot;Actual&quot; and the table marks those rows &quot;(actual)&quot; (the words are props, whole strings for translation: <code>actualLabel</code>, <code>todayLabel</code>, <code>actualSuffix</code>). <code>plan: &lt;number&gt;</code> on a datum draws the plan as a short line across that bar in the strong neutral (<code>--color-text</code>), named &quot;Plan&quot; in the legend (a flat line key), tooltip and table; the value axis includes it. Deprecated: <code>forecast: true</code> and <code>plan: true</code> (both draw a normal solid bar, without <code>forecastFrom</code>, Today stands before the first <code>forecast</code> datum) and <code>forecastLabel</code>.</li><li>Distribution of one measure across bins.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Peer range (also on <a href="bar-chart.html">BarChart</a>): <code>range = { low, high }</code> on a datum draws a <code>--color-data-viz-band</code> band behind the peer-median tick, named &quot;Peer range&quot; in the legend, tooltip and table (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>).</li><li>The plan line is 2 px <code>--color-text</code> with a 1 px <code>--color-border-chart-gap</code> edge on each side, on every bar chart (8-B B, <a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>).</li><li><code>bins</code> (CN-2 B, was <a href="histogram-chart.html">HistogramChart</a>): the distribution of one measure across bins, contiguous zero-based columns 1 apart. <code>bins</code> = the bin count (<code>true</code> = 10) with <code>values</code> = raw numbers, or <code>binWidth</code>; or pre-binned <code>data</code> with <code>bins</code> set; <code>binFormat(lo, hi)</code> words the bin labels; <code>valueLabel</code> defaults to &quot;Count&quot;.</li><li><code>bins</code> on <a href="column-chart.html">ColumnChart</a> (CN-2 B, props under chart-column). <a href="histogram-chart.html">HistogramChart</a> is a deprecated alias until 3.0 (warns once).</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Column chart the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="charts.jsx" data-index="10" data-name="ColumnChart" role="region" aria-label="ColumnChart variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -61,18 +56,13 @@
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-
-    <div class="d-example" data-rows-of="states">
-      
-      <div class="d-stage" data-sample data-rows="states" data-gallery="charts.jsx" data-index="10" data-name="ColumnChart" role="region" aria-label="ColumnChart states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Column chart yet. The parts inside it keep their own states.</p>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
 
     <div class="cp-anat cp-anat--kit">
-      <div class="cp-anat__pics" data-kit-anatomy="{&quot;root&quot;:&quot;.ifs-dv-card&quot;,&quot;parts&quot;:[{&quot;name&quot;:&quot;Title&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__title&quot;,&quot;text&quot;:&quot;The chart’s name in the card header. Its controls sit at the end of the header.&quot;},{&quot;name&quot;:&quot;Plot area&quot;,&quot;sel&quot;:&quot;.ifs-chart__plot&quot;,&quot;text&quot;:&quot;Where the data is drawn: the marks, gridlines and baseline.&quot;},{&quot;name&quot;:&quot;Axes&quot;,&quot;sel&quot;:&quot;.ifs-chart__axis&quot;,&quot;text&quot;:&quot;The category and value labels along the plot.&quot;},{&quot;name&quot;:&quot;Legend&quot;,&quot;sel&quot;:&quot;.ifs-dv-legend&quot;,&quot;text&quot;:&quot;Names each series with its data-viz colour.&quot;},{&quot;name&quot;:&quot;Tooltip&quot;,&quot;sel&quot;:&quot;.ifs-dv-tooltip&quot;,&quot;text&quot;:&quot;The values at the pointer or keyboard focus.&quot;},{&quot;name&quot;:&quot;Loading and empty state&quot;,&quot;sel&quot;:&quot;.ifs-chart--loading, .ifs-chart--empty&quot;,&quot;own&quot;:true,&quot;text&quot;:&quot;While the data loads, a skeleton in the plot’s place; with no data, an empty state.&quot;}]}" data-gallery="charts.jsx" data-index="10" aria-hidden="true"><p class="d-softer">The drawing loads with JavaScript.</p></div>
+      <div class="cp-anat__pics" data-kit-anatomy="{&quot;root&quot;:&quot;.ifs-dv-card&quot;,&quot;parts&quot;:[{&quot;name&quot;:&quot;Title&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__title&quot;,&quot;text&quot;:&quot;The chart’s name in the card header. Its controls sit at the end of the header.&quot;},{&quot;name&quot;:&quot;Plot area&quot;,&quot;sel&quot;:&quot;.ifs-chart__plot&quot;,&quot;text&quot;:&quot;Where the data is drawn: the marks, gridlines and baseline.&quot;},{&quot;name&quot;:&quot;Axes&quot;,&quot;sel&quot;:&quot;.ifs-chart__axis&quot;,&quot;text&quot;:&quot;The category and value labels along the plot.&quot;},{&quot;name&quot;:&quot;Legend&quot;,&quot;sel&quot;:&quot;.ifs-dv-legend&quot;,&quot;text&quot;:&quot;Names each series with its data-viz colour.&quot;},{&quot;name&quot;:&quot;Tooltip&quot;,&quot;sel&quot;:&quot;.ifs-dv-tooltip&quot;,&quot;text&quot;:&quot;The values at the pointer or keyboard focus.&quot;},{&quot;name&quot;:&quot;Loading and empty state&quot;,&quot;sel&quot;:&quot;.ifs-chart--loading, .ifs-chart--empty&quot;,&quot;own&quot;:true,&quot;text&quot;:&quot;While the data loads, a skeleton in the plot’s place; with no data, an empty state.&quot;}]}" data-gallery="charts.jsx" data-index="9" aria-hidden="true"><p class="d-softer">The drawing loads with JavaScript.</p></div>
       <ol class="cp-anat__list">
         <li data-part="0"><span><b>Title</b><br>The chart’s name in the card header. Its controls sit at the end of the header.</span></li>
         <li data-part="1"><span><b>Plot area</b><br>Where the data is drawn: the marks, gridlines and baseline.</span></li>
@@ -91,27 +81,20 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="line-chart.html">LineChart</a></li><li><a href="bar-chart.html">BarChart</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-10-13">10.13</a> Reference lines, actual, plan and forecast</li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="line-chart.html">LineChart</a></li><li><a href="bar-chart.html">BarChart</a></li><li><a href="histogram-chart.html">HistogramChart</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-10-13">10.13</a> Reference lines, actual, plan and forecast</li></ul></div></div>
   </section>
   </div>
 
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>ColumnChart</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'ColumnChart', figma: 'chart-column (9862:12468)', render: () =&gt; &lt;&gt;
-  {states(ColumnChart, { title: 'Spend by quarter', data: spend, valueLabel: 'Actual spend', format: usdAxis }, 3)()}
-  &lt;Grid&gt;
-    &lt;ColumnChart title=&quot;Spend by quarter&quot; data={spend.map(({ label, value }) =&gt; ({ label, value }))} forecastFrom=&quot;Q4 FY25&quot; valueLabel=&quot;Spend&quot; format={usdAxis} tooltipFormat={usdFull} /&gt;
-    &lt;ColumnChart title=&quot;Spend vs plan by quarter&quot; data={spendPlan} forecastFrom=&quot;Q4 FY25&quot; valueLabel=&quot;Spend&quot; format={usdAxis} tooltipFormat={usdFull} defaultActive={3} /&gt;
-  &lt;/Grid&gt;
-&lt;/&gt; });</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <p class="d-soft">No props: use it as it is.</p>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ColumnChart</code></summary><div class="d-kitnotes"><p>Figma: chart-column (9862:12468) — one measure across few or time-ordered categories; zero-based, one colour (slot 1).</p><p>Props: data = [{ label, value, reference?, plan?, range?: { low, high }, delta?, details? }], valueLabel (legend + table), referenceLabel (white peer-median tick), rangeLabel (default &quot;Peer range&quot;),</p><p>references = [{ value, label }] (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>: budget cap, target, threshold lines), forecastFrom (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>, as LineChart) = the last</p><p>actual point (a data index or label): a &quot;Today&quot; line after that column and a faint &quot;Actual&quot; zone behind the past columns (only when there</p><p>are columns on both sides); the tooltip says &quot;Actual&quot; and the table marks those rows &quot;(actual)&quot; (actualLabel, todayLabel, actualSuffix rename</p><p>the words, <a href="../kit/guide/rules.html#r-11-8">rule 11.8</a>). Bars stay solid in the series colour:</p><p>forecast is the default and unmarked. plan: &lt;number&gt; on a datum = the plan value, a short line across that bar in the strong neutral</p><p>(in the legend, tooltip and table as &quot;Plan&quot;, planLabel renames it, the value axis includes it).</p><p>Deprecated (until 3.0): forecast: true on a datum draws a normal solid bar (without forecastFrom, Today stands before the first</p><p>one); plan: true draws a normal solid bar; forecastLabel is ignored.</p><p>color (categorical slot or data-viz token, default 1), format(v) for values/axis, tooltip(datum, i) → DataVizTooltip props, valueTicks.</p><p>Shell props (every chart): see ChartShell; among them legendPosition below | beside (unset = the type's default, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>).</p><pre class="d-code"><code>function ColumnChart(props)</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ColumnChart</code></summary><div class="d-kitnotes"><p>Figma: chart-column (9862:12468) — one measure across few or time-ordered categories; zero-based, one colour (slot 1).</p><p>Props: data = [{ label, value, reference?, plan?, range?: { low, high }, delta?, details? }], valueLabel (legend + table), referenceLabel (white peer-median tick), rangeLabel (default &quot;Peer range&quot;),</p><p>references = [{ value, label }] (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>: budget cap, target, threshold lines), forecastFrom (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>, as LineChart) = the last</p><p>actual point (a data index or label): a &quot;Today&quot; line after that column and a faint &quot;Actual&quot; zone behind the past columns (only when there</p><p>are columns on both sides); the tooltip says &quot;Actual&quot; and the table marks those rows &quot;(actual)&quot; (actualLabel, todayLabel, actualSuffix rename</p><p>the words, <a href="../kit/guide/rules.html#r-11-8">rule 11.8</a>). Bars stay solid in the series colour:</p><p>forecast is the default and unmarked. plan: &lt;number&gt; on a datum = the plan value, a short line across that bar in the strong neutral</p><p>(in the legend, tooltip and table as &quot;Plan&quot;, planLabel renames it, the value axis includes it).</p><p>Deprecated (until 3.0): forecast: true on a datum draws a normal solid bar (without forecastFrom, Today stands before the first</p><p>one); plan: true draws a normal solid bar; forecastLabel is ignored.</p><p>color (categorical slot or data-viz token, default 1), format(v) for values/axis, tooltip(datum, i) → DataVizTooltip props, valueTicks.</p><p>Shell props (every chart): see ChartShell; among them legendPosition below | beside (unset = the type's default, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>).</p><p>bins (CN-2 B, was HistogramChart, Figma chart-histogram 9864:14012): the distribution of one measure across bins, drawn as</p><p>contiguous zero-based columns 1 px apart. bins = the bin count (true = 10) with values = raw numbers, or binWidth; or data = pre-binned</p><p>[{ label, value }] with bins set; binFormat(lo, hi) words the bin labels; valueLabel defaults to &quot;Count&quot;.</p><pre class="d-code"><code>function ColumnChart(propsIn)</code></pre></div></details>
   </section>
 
 
@@ -130,21 +113,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112256"></script>
-<script src="../data/components.js?v=202612112256"></script>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112256"></script>
-<script src="../assets/shell.js?v=202612112256"></script>
-<script src="../assets/gallery.js?v=202612112256"></script>
-<script src="../assets/curated.js?v=202612112256"></script>
-<script src="../assets/components.js?v=202612112256"></script>
-<script src="../assets/component-page.js?v=202612112256"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
+<script src="../assets/../data/pages/column-chart.js"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
 </body>
 </html>

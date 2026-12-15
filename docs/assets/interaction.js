@@ -50,11 +50,11 @@
     h(DD, { kind: 'dont', cap: 'Don’t disable Save to show that a form isn’t finished.', why: 'A grey button doesn’t say what is missing or where.' },
       h('div', { className: 'ix-stack ix-form', ref: inert }, h(IFS.TextField, { label: 'Scenario name', required: true, size: 'm' }),
         h(IFS.Button, { type: 'primary', size: 's', disabled: true, disabledReason: false }, 'Save')))));
-  const stat = () => h(IFS.StatCard, { title: 'Capex FY27', value: IFS.format.money(19400000), description: '6 investments' });
+  const stat = () => h(IFS.Card, { kind: 'stat', title: 'Capex FY27', value: IFS.format.money(19400000), description: '6 investments' });
   const panel = (title, body) => h('div', { className: 'ix-panel' }, h('b', null, title), body);
   mount($('#show-a-skeleton-in-the-part-that-loads'), h(React.Fragment, null,
     h(DD, { kind: 'do', cap: 'Show a skeleton only in the part that loads.', why: 'The shell, header and labels show at once. Hold the skeleton until the final state is known: never loading, then empty, then content.' },
-      h('div', { className: 'ix-dash', ref: inert }, stat(), panel('Spend forecast', h(IFS.StatCard, { loading: true, title: 'Capex FY28', value: '' })))),
+      h('div', { className: 'ix-dash', ref: inert }, stat(), panel('Spend forecast', h(IFS.Card, { kind: 'stat', loading: true, title: 'Capex FY28', value: '' })))),
     h(DD, { kind: 'dont', cap: 'Don’t hide the whole page behind one loader.', why: 'People lose the parts that are ready, and the page seems slower than it is.' },
       h('div', { className: 'ix-dash ix-dash--one', ref: inert }, h(IFS.RegionState, { cause: 'loading', size: 'section', heading: 'Loading the dashboard…', announce: false })))));
   const loadError = size => h(IFS.RegionState, { cause: 'error', size, heading: 'Couldn’t load spend forecast', body: 'The server didn’t respond. Try again in a minute.', primaryAction: { label: 'Try again' } });

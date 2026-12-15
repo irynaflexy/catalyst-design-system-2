@@ -107,7 +107,7 @@
     { name: 'Cooper art', tok: '--color-cooper-art-*', use: 'Cooper’s picture.', sample: () => h(IFS.Avatar, { type: 'cooper', size: 'l' }) },
     { name: 'Card sheen', tok: '--color-background-sheen*', use: 'The light rim on avatars and the shine on a canvas node on hover.', sample: () => h(IFS.Avatar, { type: 'purple', initials: 'JD', size: 'l' }) },
     { name: 'File-tile glow', tok: '--color-background-accent-purple-glow', use: 'The icon tile of a file card.',
-      sample: () => h('div', { style: { inlineSize: '100%', minInlineSize: 0 } }, h(IFS.FileCard, { name: 'Plan.pdf', date: 'Dec 9' })) },
+      sample: () => h('div', { style: { inlineSize: '100%', minInlineSize: 0 } }, h(IFS.Card, { kind: 'file', name: 'Plan.pdf', date: 'Dec 9' })) },
   ];
   [TEXT, BG, LINES, ICONS, STATUS].forEach(rows => rows.forEach(r => { r.id = slug(r.name); }));
 
@@ -116,7 +116,7 @@
   const ChartPair = () => h('div', { className: 'd-table-wrap' }, h('table', { className: 'd-table' },
     h('thead', null, h('tr', null, THEMES.map(([th, label]) => h('th', { key: th, scope: 'col', 'data-theme': th, className: 'fk-cell' }, label)))),
     h('tbody', null, h('tr', null, THEMES.map(([th]) => h('td', { key: th, 'data-theme': th, className: 'fk-cell fk-chart' },
-      h('div', { ref: inert }, h(IFS.DonutChart, { bare: true, legendValue: 'none', title: 'Spend by type', height: 104, legendPosition: 'below', valueLabel: 'Spend ($M)', data: CHART }))))))));
+      h('div', { ref: inert }, h(IFS.PieChart, { donut: true, bare: true, legendValue: 'none', title: 'Spend by type', height: 104, legendPosition: 'below', valueLabel: 'Spend ($M)', data: CHART }))))))));
 
   /* ---------- The worked example: a compact screen whose pins point at the menu rows ---------- */
   const PARTS = [
@@ -131,8 +131,8 @@
   const tokOf = name => [TEXT, BG, LINES].flat().find(r => r.name === name).tok;
   const Screen = () => h(IFS.Stack, { gap: 'stack' },
     h(IFS.Inline, { gap: 'stack', justify: 'between', align: 'center' }, h('span', { className: 't-heading-h3-medium' }, 'Alternatives'), h(IFS.Indicator, { type: 'success', size: 's' }, 'Approved')),
-    h(IFS.ContentCard, { size: 's', title: 'Alternative A', description: 'Lowest cost', meta: '$4.8M' }),
-    h(IFS.ContentCard, { size: 's', selected: true, title: 'Alternative B', description: 'Lowest risk at the same cost', meta: '$5.1M' }));
+    h(IFS.Card, { size: 's', title: 'Alternative A', description: 'Lowest cost', meta: '$4.8M' }),
+    h(IFS.Card, { size: 's', selected: true, title: 'Alternative B', description: 'Lowest risk at the same cost', meta: '$5.1M' }));
   const anat = $('#anat');
   const pics = THEMES.map(([th, name]) => {
     const col = document.createElement('div'); col.className = 'd-showcase__col';

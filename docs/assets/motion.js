@@ -59,7 +59,7 @@
       let raf, t0; const step = t => { t0 = t0 || t; const p = Math.min(1, (t - t0) / 1200); setV(to * p); if (p < 1) raf = requestAnimationFrame(step); };
       raf = requestAnimationFrame(step); return () => cancelAnimationFrame(raf);
     }, []);
-    return h(IFS.StatCard, { title: 'Capex FY27', value: IFS.format.money(Math.round(v)), description: '6 investments' });
+    return h(IFS.Card, { kind: 'stat', title: 'Capex FY27', value: IFS.format.money(Math.round(v)), description: '6 investments' });
   }
   function Replay({ render }) {
     const [n, setN] = React.useState(0);
@@ -82,7 +82,7 @@
       h(Times, { rows: [['Open a menu', '--motion-duration-100'], ['Close it', '--motion-duration-200']] }))));
   mount($('#pairs-numbers'), h(React.Fragment, null,
     h(DD, { kind: 'do', cap: 'Show numbers, chart data and new pages at once.', why: 'A decision must read right the moment it appears.' },
-      h(Replay, { render: () => h(IFS.StatCard, { title: 'Capex FY27', value: IFS.format.money(19400000), description: '6 investments' }) })),
+      h(Replay, { render: () => h(IFS.Card, { kind: 'stat', title: 'Capex FY27', value: IFS.format.money(19400000), description: '6 investments' }) })),
     h(DD, { kind: 'dont', cap: 'Don’t count a number up to its value.', why: 'People read the wrong figure while it runs.' },
       h(Replay, { render: () => h(CountUp, { to: 19400000 }) }))));
   mount($('#pairs-reduced'), h(React.Fragment, null,

@@ -34,7 +34,7 @@
       IconPicker: () => w('12rem', h(I.IconPicker, { bare: true })),
       RequiredNote: () => h(I.RequiredNote),
       Search: () => w('14rem', h(I.Search, { placeholder: 'Search investments' })),
-      SmartSearch: () => w('16rem', h(I.SmartSearch, { placeholder: 'Ask or search' })),
+      SmartSearch: () => w('16rem', h(I.Search, { cooper: true, placeholder: 'Ask or search' })),
     };
     const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const el = e.target;
       const slot = el.querySelector('.ov-pic__one'); ReactDOM.createRoot(slot).render(h(Boundary, null, h(PIC[el.dataset.name])));

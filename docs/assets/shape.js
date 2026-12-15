@@ -36,7 +36,7 @@
     h(IFS.Button, { type: 'secondary', size: 'l', className: cls ? cls[2] : undefined }, 'Compare')));
   const nested = bad => h('div', { className: 'sh-nest', 'aria-hidden': 'true' }, ['Edit', 'Duplicate', 'Move to portfolio'].map((t, i) =>
     h('div', { key: t, className: 'sh-nest__item' + (i === 0 ? ' is-on' : '') + (bad ? ' sh-nest__item--bad' : '') }, t)));
-  const card = extra => h(IFS.ContentCard, Object.assign({ size: 's', title: 'Alternative B', description: 'Lowest risk at the same cost' }, extra));
+  const card = extra => h(IFS.Card, Object.assign({ size: 's', title: 'Alternative B', description: 'Lowest risk at the same cost' }, extra));
   const fill = node => h('div', { className: 'sh-fill', ref: inert }, node);
   mount($('#pairs-a'), h(React.Fragment, null,
     h(DD, { kind: 'do', cap: 'Use the control radius, 4, on every control size.', why: 'The corner comes from what the thing is, not its size.' }, btns()),
@@ -71,8 +71,8 @@
   ];
   const Screen = () => h(IFS.Stack, { gap: 'stack' },
     h(IFS.Inline, { gap: 'stack', align: 'center' }, h(IFS.Button, { type: 'secondary', size: 'm' }, 'Compare'), h(IFS.Chip, { defaultSelected: true }, 'Capital')),
-    h(IFS.ContentCard, { size: 's', title: 'Alternative A', description: 'Lowest cost', meta: '$4.8M' }),
-    h(IFS.ContentCard, { size: 's', selected: true, title: 'Alternative B', description: 'Lowest risk at the same cost', meta: '$5.1M' }),
+    h(IFS.Card, { size: 's', title: 'Alternative A', description: 'Lowest cost', meta: '$4.8M' }),
+    h(IFS.Card, { size: 's', selected: true, title: 'Alternative B', description: 'Lowest risk at the same cost', meta: '$5.1M' }),
     h('div', { className: 'sh-menu' }, h(IFS.Menu, { inline: true, label: 'Actions', items: menuItems })));
   const anat = $('#anat');
   const pics = THEMES.map(([th, name]) => {
@@ -125,7 +125,7 @@
   ];
   const DEPTH = [
     row('Page', '--color-surface-page', 'Level 0: the page, behind everything.', { note: 'Level 0 · no shadow', cell: fillCell('--color-surface-page') }),
-    row('Raised', '--elevation-raised', 'Level 1: cards and docked panels. A lighter fill and an edge, no shadow.', { note: 'Level 1 · none', sample: () => h('div', { className: 'sh-cellfill' }, h(IFS.ContentCard, { size: 's', title: 'Alternative A' })) }),
+    row('Raised', '--elevation-raised', 'Level 1: cards and docked panels. A lighter fill and an edge, no shadow.', { note: 'Level 1 · none', sample: () => h('div', { className: 'sh-cellfill' }, h(IFS.Card, { size: 's', title: 'Alternative A' })) }),
     row('Floating', '--elevation-floating', 'Level 2: popovers, menus, lists, the date picker, toasts, floating bars and drawers, form cards, map panels. Carries the solid edge and the shadow together.', { note: 'Level 2 · edge + shadow',
       sample: () => h('span', { className: 'sh-level sh-level--2' }, 'Edit') }),
     row('Modal', '--elevation-modal', 'Level 3: the modal over the dim, and dragged items. Lighter than what it covers.', { note: 'Level 3 · edge + shadow', sample: () => h('span', { className: 'sh-level sh-level--3' }, 'Delete?') }),

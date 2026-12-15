@@ -26,14 +26,14 @@
         h(IFS.SegmentedControl, { value: tab, onChange: setTab, size: 's', 'aria-label': 'Filter', options: [{ value: 'all', label: 'All' }, { value: 'capital', label: 'Capital' }, { value: 'operating', label: 'Operating' }] }),
         h(IFS.Button, { type: 'secondary', size: 's', iconLeft: 'system-plus' }, 'Create')),
       compact ? null : h('div', { className: 'lp-sample__stats' },
-        h(IFS.StatCard, { title: 'Total value', value: '$31.1M', description: 'Across 3 investments', descriptionPosition: 'below' }),
-        h(IFS.StatCard, { title: 'Value per cost', value: '2.4', trend: '0.3', trendDirection: 'up', description: 'Up since last cycle', descriptionPosition: 'below' })),
+        h(IFS.Card, { kind: 'stat', title: 'Total value', value: '$31.1M', description: 'Across 3 investments', descriptionPosition: 'below' }),
+        h(IFS.Card, { kind: 'stat', title: 'Value per cost', value: '2.4', trend: '0.3', trendDirection: 'up', description: 'Up since last cycle', descriptionPosition: 'below' })),
       h(IFS.Table, { rows, rowHeight: 52, columns }));
   }
   const safe = (el, node) => { try { mount(el, node); } catch (e) { console.warn('landing mount', e); } };
   document.querySelectorAll('[data-lp="sample"]').forEach(el => safe(el, h(Sample, { compact: el.dataset.compact === 'true' })));
-  document.querySelectorAll('[data-lp="stat"]').forEach(el => safe(el, h(IFS.StatCard, { title: 'Risk reduced', value: '38%', trend: '6', trendDirection: 'up', description: 'This planning cycle', descriptionPosition: 'below' })));
-  document.querySelectorAll('[data-lp="donut"]').forEach(el => safe(el, h(IFS.DonutChart, { title: 'Spend by category', data: [{ label: 'Capital', value: 62 }, { label: 'Operating', value: 28 }, { label: 'Other', value: 10 }], centerValue: '$31M', centerLabel: 'Total', height: 180 })));
+  document.querySelectorAll('[data-lp="stat"]').forEach(el => safe(el, h(IFS.Card, { kind: 'stat', title: 'Risk reduced', value: '38%', trend: '6', trendDirection: 'up', description: 'This planning cycle', descriptionPosition: 'below' })));
+  document.querySelectorAll('[data-lp="donut"]').forEach(el => safe(el, h(IFS.PieChart, { donut: true, title: 'Spend by category', data: [{ label: 'Capital', value: 62 }, { label: 'Operating', value: 28 }, { label: 'Other', value: 10 }], centerValue: '$31M', centerLabel: 'Total', height: 180 })));
   document.querySelectorAll('[data-lp="chips"]').forEach(el => safe(el, h(React.Fragment, null,
     h(IFS.Chip, { selected: true }, 'Capital'), h(IFS.Chip, null, 'FY27'), h(IFS.Chip, null, 'Over $1M'), h(IFS.Chip, { selected: true }, 'Grid reliability'))));
   document.querySelectorAll('[data-lp="cooper"]').forEach(el => safe(el, h(React.Fragment, null,

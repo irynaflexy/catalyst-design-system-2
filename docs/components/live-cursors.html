@@ -7,14 +7,14 @@
 <title>Live cursors – Components – Catalyst Design System</title>
 <meta name="description" content="Live cursors: Shows where other people are working, live.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112256">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112256">
-<link rel="stylesheet" href="../assets/components.css?v=202612112256">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
 </head>
 <body data-root="../" data-page="live-cursors" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#pattern-parts">10 · Collaboration and comments</a></div>
     <h1>Live cursors</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 10, 2026 (kit 2.0.17)</span><span><code>IFS.LiveCursors</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.LiveCursors</code></span></div>
     <p class="d-lead">Shows where other people are working, live.</p>
     <div id="review-slot" data-component="LiveCursors"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="patterns-collaboration.jsx" data-index="1" data-name="LiveCursors"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/pattern-helpers-collaboration-livecursors--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -48,12 +48,7 @@
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Live cursors the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="patterns-collaboration.jsx" data-index="1" data-name="LiveCursors" role="region" aria-label="LiveCursors variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <p class="d-soft cp-na">One look: Live cursors has no variants.</p>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -68,9 +63,9 @@
     <p class="d-soft">Live cursors is built from these parts. Each is part of it and is never placed on its own.</p>
     <h3 id="collaborator-cursor">CollaboratorCursor</h3>
     <p class="d-soft">Live multiplayer cursor with name label; one stable colour per user (<a href="../kit/guide/rules.html#r-10-1">rule 10.1</a>). In the kit as <code>IFS.CollaboratorCursor</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="patterns-collaboration.jsx" data-index="0" data-name="CollaboratorCursor" role="region" aria-label="CollaboratorCursor example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    <div data-spec-part="CollaboratorCursor"><p class="d-softer">The example loads with JavaScript.</p></div>
     <h4>How it behaves</h4><ul class="d-list d-soft"><li>Figma refresh: cursors are hidden from screen readers (<code>label</code> makes one a named image); a person off the visible layer is parked at its edge with the pointer turned toward them; a cursor fades out when the person leaves or goes idle (<code>idle</code>, reduced motion: no fade); &quot;{name} joined&quot; / &quot;{name} left&quot; is announced politely, gathered over a second.</li></ul>
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>user</code></td><td><code>1</code></td><td>1…16 | &quot;cooper&quot; (Figma User, pill = collaboration/user-N, Cooper = user-9 + Cooper visual)</td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td>(Figma &quot;user name&quot;)</td></tr><tr><td><code>x</code></td><td><span class="d-softer">—</span></td><td>/ y (px, when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, reduced motion jumps)</td></tr><tr><td><code>y</code></td><td><span class="d-softer">—</span></td><td>(px, when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, reduced motion jumps)</td></tr><tr><td><code>wander</code></td><td><span class="d-softer">—</span></td><td>(LiveCursors simulate only: the demo's slow 1.4 s glide, <a href="../kit/guide/rules.html#r-5-1">rule 5.1</a>)</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>(opt-in accessible name).</td></tr><tr><td><code>turn</code></td><td><span class="d-softer">—</span></td><td>(deg) rotates the pointer (LiveCursors' edge parking).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>user</code></td><td><code>1</code></td><td>1…16 | &quot;cooper&quot; (Figma User, pill = collaboration/user-N, Cooper = user-9 + Cooper visual)</td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td>Figma &quot;user name&quot;</td></tr><tr><td><code>x</code></td><td><span class="d-softer">—</span></td><td>px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100; reduced motion jumps</td></tr><tr><td><code>y</code></td><td><span class="d-softer">—</span></td><td>px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100; reduced motion jumps</td></tr><tr><td><code>wander</code></td><td><span class="d-softer">—</span></td><td>LiveCursors simulate only: the demo's slow 1.4 s glide, <a href="../kit/guide/rules.html#r-5-1">rule 5.1</a></td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>opt-in accessible name</td></tr><tr><td><code>turn</code></td><td><span class="d-softer">—</span></td><td>(deg) rotates the pointer (LiveCursors' edge parking).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
@@ -86,16 +81,12 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>LiveCursors</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'LiveCursors', figma: 'cursor-atom (55:1645) over canvas-background [patterns] (12:9653)', render: () =&gt;
-  &lt;div style={{ ...canvasBg, height: 260, padding: 0, overflow: 'hidden' }}&gt;
-    &lt;IFS.LiveCursors users={[{ id: 'mc', ...MARIA }, { id: 'lg', ...LARA }, { id: 'ko', ...KATARINA }, { id: 'co', name: 'Cooper', cooper: true }]} /&gt;
-  &lt;/div&gt; });</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>users</code></td><td><code>[]</code></td><td>[{ id, name, avatar: { type } | user, idle }]</td></tr><tr><td><code>simulate</code></td><td><code>true</code></td><td>(default true: each cursor wanders between random points, like a remote user moving, gliding 1.4 s between them: a demo-only exception, <a href="../kit/guide/rules.html#r-5-1">rule 5.1</a>, pass positions instead to drive them from real presence data: each update is followed in --motion-duration-100), positions { [id]: { x, y, idle } }</td></tr><tr><td><code>positions</code></td><td><span class="d-softer">—</span></td><td>instead to drive them from real presence data: each update is followed in --motion-duration-100, Nov 30</td></tr><tr><td><code>interval</code></td><td><code>1400</code></td><td>(ms, simulate only).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>users</code></td><td><code>[]</code></td><td>[{ id, name, avatar: { type } | user, idle }]</td></tr><tr><td><code>simulate</code></td><td><code>true</code></td><td>default true: each cursor wanders between random points, like a remote user moving, gliding 1.4 s between them: a demo-only exception, <a href="../kit/guide/rules.html#r-5-1">rule 5.1</a>; pass positions instead to drive them from real presence data: each update is followed in --motion-duration-100, Nov 30</td></tr><tr><td><code>positions</code></td><td><span class="d-softer">—</span></td><td>instead to drive them from real presence data: each update is followed in --motion-duration-100, Nov 30</td></tr><tr><td><code>interval</code></td><td><code>1400</code></td><td>ms, simulate only</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.LiveCursors</code></summary><div class="d-kitnotes"><p>───────────────────────────── LiveCursors ─────────────────────────────</p><p>Pattern component: layer over a canvas that shows the cursors of the other people who are online.</p><p>Props: users [{ id, name, avatar: { type } | user, idle }], simulate (default true: each cursor wanders between random points,</p><p>like a remote user moving, gliding 1.4 s between them: a demo-only exception, <a href="../kit/guide/rules.html#r-5-1">rule 5.1</a>; pass positions instead to drive them from real</p><p>presence data: each update is followed in --motion-duration-100), positions { [id]: { x, y, idle } }, interval (ms, simulate only).</p><p>The current user never sees their own cursor (inferred).</p><p>Figma refresh DD-5 a person off the visible layer is parked at its edge, the pointer turned toward where they are, the name kept;</p><p>DD-6 a cursor fades out (--motion-duration-200) when the person leaves or goes idle (<code>idle</code> on the user or the position; reduced motion:</p><p>no fade); DD-7 &quot;{name} joined&quot; / &quot;{name} left&quot; is announced politely, gathered over a second, never on the first render.</p><pre class="d-code"><code>function LiveCursors({ users = [], simulate = true, positions, interval = 1400, className, style })</code></pre></div></details>
   </section>
 
@@ -115,21 +106,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112256"></script>
-<script src="../data/components.js?v=202612112256"></script>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112256"></script>
-<script src="../assets/shell.js?v=202612112256"></script>
-<script src="../assets/gallery.js?v=202612112256"></script>
-<script src="../assets/curated.js?v=202612112256"></script>
-<script src="../assets/components.js?v=202612112256"></script>
-<script src="../assets/component-page.js?v=202612112256"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
+<script src="../assets/../data/pages/live-cursors.js"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
 </body>
 </html>

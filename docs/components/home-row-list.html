@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home row list – Components – Catalyst Design System</title>
+<meta name="description" content="Home row list: Ready-made Home and Review screen sections.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
+</head>
+<body data-root="../" data-page="home-row-list" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="comfortable"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="comfortable"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="comfortable">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#icons-imagery">Icons and imagery</a></div>
+    <h1>Home row list</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.HomeRowList</code></span><span>Figma: home-row-card-organism</span></div>
+    <p class="d-lead">Ready-made Home and Review screen sections.</p>
+    <div id="review-slot" data-component="HomeRowList"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="patterns-nav-bar.jsx" data-index="4" data-name="HomeRowList"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/more-components-nav-bar-homerowlist--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>The Home priorities list; not a stack of HomeRowCards.</li><li>Ready-made Home and Review screen sections.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Home priorities, layout 3 (HOME-ROW): <a href="home-row-list.html">HomeRowList</a> (= <code>Card kind=&quot;home-row&quot;</code>) takes <code>items</code> and draws the top item as a large card (<code>HomeRowCard type=&quot;lead&quot;</code>: rank, stage badge, the title in H4, the full reason, the numbers, <code>cooper</code> = Cooper's line on why it is first (a slot, placeholder copy until Cooper writes it), <code>media</code> = room for a map) and items 2 onward as one-line rows in one list box (<code>type=&quot;compact&quot;</code>: rank, title, stage, cost, an ordered list). The whole item is one link (<code>href</code>, or <code>onOpen</code> for a button) named &quot;{rank}. {title}&quot;; the arrow is only a sign, hidden from screen readers; the drag handle and ⋯ stay their own buttons (HR-2 below, <code>onMove(from, to)</code> counts from item 2). <code>loading</code> draws the top item and three rows as skeletons. The Figma <code>primary</code> / <code>secondary</code> types stay for now.</li><li><a href="home-row-card.html">HomeRowCard</a> hover tools (Figma Hover variant): on hover and on keyboard focus inside the card, the 6-dot drag handle appears beside the rank (with <code>onMove</code>) and a ⋯ <a href="menu.html">Menu</a> (ghost IconButton S, &quot;More actions&quot;) before the open button (<code>menu</code> = Menu items, Move up / Move down come first with <code>onMove</code>). Both sit beside the stretched open button; hidden with opacity, so Tab reaches them.</li><li><a href="home-row-card.html">HomeRowCard</a> reorder (WCAG 2.1.1 / 2.5.7, the move model of <a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>): <code>onMove(from, to)</code> with 0-based positions; the queue owns the order and re-renders (key rows by id). Drag the handle (a <a href="drop-indicator.html">DropIndicator</a> marks the gap); or on the focused handle Space picks the row up, ↑ / ↓ move it one place (<code>onMove</code> at every step), Space drops it and Esc puts it back; or Move up / Move down in ⋯. Every step is announced (&quot;… moved to position 2 of 4&quot;). <code>index</code> / <code>count</code> give the position; without them the card counts its sibling cards.</li><li><a href="investment-value-impact.html">InvestmentValueImpact</a> below 320 px of card width shows its distribution as horizontal bars (<a href="bar-chart.html">BarChart</a>), label and value always showing, in the loss / no change / gain colours; at 320 and wider, the seven columns.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of Home row list the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="patterns-nav-bar.jsx" data-index="4" data-name="HomeRowList" role="region" aria-label="HomeRowList variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+  </section>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: Home row list has no <code>size</code> prop.</p>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="patterns-nav-bar.jsx" data-index="4" data-name="HomeRowList" role="region" aria-label="HomeRowList states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Home row list yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">Home row list has close neighbours. Find the line that fits.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">The Home priorities list.</td><td data-label="Use"><a href="card.html">Card kind=&quot;home-row&quot;</a> (<b>HomeRowList</b>, layout 3)</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="card.html">Card</a></li><li><a href="home-row-card.html">HomeRowCard</a></li><li><a href="menu.html">Menu</a></li><li><a href="drop-indicator.html">DropIndicator</a></li><li><a href="investment-value-impact.html">InvestmentValueImpact</a></li><li><a href="bar-chart.html">BarChart</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>HomeRowList</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'HomeRowList', figma: 'home-row-card-organism [patterns] (244:117301)', render: () =&gt; &lt;HomeRowList3 /&gt; });
+function HomeRowList3() {
+  const [rows, setRows] = React.useState(DECISIONS.slice(1));
+  const move = (from, to) =&gt; setRows(r =&gt; { const n = [...r]; const [m] = n.splice(from, 1); n.splice(to, 0, m); return n; });
+  const item = d =&gt; ({ id: d.id, ...card(d), metrics: metricsOf(d), onOpen: () =&gt; toast(`Opening ${d.title}`) });
+  const d = DECISIONS[0];
+  return (
+    &lt;IFS.Stack gap=&quot;300&quot;&gt;
+      &lt;Row label=&quot;layout 3: hover, Tab, drag the handle or Space ↑ ↓ Space; the whole item opens&quot; top&gt;&lt;div style={{ width: 760 }}&gt;
+        &lt;IFS.Card kind=&quot;home-row&quot; onMove={move} items={[{ ...item(d), cooper: 'First because reliability risk rose 12% this month' },
+          ...rows.map(r =&gt; ({ ...item(r), menu: [{ label: 'Dismiss', icon: 'system-close', onClick: () =&gt; toast(`Dismissed ${r.title}`) }] }))]} /&gt;
+      &lt;/div&gt;&lt;/Row&gt;
+      &lt;Row label=&quot;top item with a map (media)&quot; top&gt;&lt;div style={{ width: 760 }}&gt;
+        &lt;IFS.Card kind=&quot;home-row&quot; items={[{ ...item(d), cooper: 'First because reliability risk rose 12% this month', media: &lt;div style={{ height: 160 }}&gt;&lt;MiniMap /&gt;&lt;/div&gt; }]} /&gt;
+      &lt;/div&gt;&lt;/Row&gt;
+      &lt;Row label=&quot;hover · focus&quot; top&gt;&lt;div style={{ width: 760 }}&gt;&lt;IFS.Stack gap=&quot;300&quot;&gt;
+        &lt;HomeRowCard type=&quot;lead&quot; rank={1} {...item(d)} cooper=&quot;First because reliability risk rose 12% this month&quot; state=&quot;hover&quot; /&gt;
+        &lt;ol className=&quot;ifs-home-list__rows&quot;&gt;&lt;li className=&quot;ifs-home-list__item&quot;&gt;&lt;HomeRowCard type=&quot;compact&quot; rank={2} {...item(DECISIONS[1])} state=&quot;hover&quot; /&gt;&lt;/li&gt;
+          &lt;li className=&quot;ifs-home-list__item&quot;&gt;&lt;HomeRowCard type=&quot;compact&quot; rank={3} {...item(DECISIONS[2])} state=&quot;focus&quot; /&gt;&lt;/li&gt;&lt;/ol&gt;
+      &lt;/IFS.Stack&gt;&lt;/div&gt;&lt;/Row&gt;
+      &lt;Row label=&quot;loading&quot; top&gt;&lt;div style={{ width: 760 }}&gt;&lt;IFS.Card kind=&quot;home-row&quot; loading /&gt;&lt;/div&gt;&lt;/Row&gt;
+    &lt;/IFS.Stack&gt;
+  );
+}
+function HomeRowQueue({ width }) {
+  const [rows, setRows] = React.useState(DECISIONS.slice(1, 5));
+  const move = (from, to) =&gt; setRows(r =&gt; { const n = [...r]; const [m] = n.splice(from, 1); n.splice(to, 0, m); return n; });
+  return &lt;IFS.Stack gap=&quot;200&quot; style={{ width }}&gt;
+    {rows.map((r, i) =&gt; &lt;HomeRowCard key={r.id} rank={i + 1} {...card(r)} metrics={metricsOf(r)} onOpen={() =&gt; toast(`Opening ${r.title}`)}
+      onMove={move} menu={[{ label: 'Dismiss', icon: 'system-close', onClick: () =&gt; toast(`Dismissed ${r.title}`) }]} /&gt;)}
+  &lt;/IFS.Stack&gt;;
+}
+
+const PLAN_TREE = [
+  { id: 'dc', label: 'Riverbend Water Capital Improvement Plan', children: [{ id: 'dc-1', label: 'Water mains 2027' }, { id: 'dc-2', label: 'Treatment plant upgrades' }] },
+  { id: 'wa', label: 'Riverbend Americas', children: [
+    { id: 'cot', label: 'Claude optimisation test' },
+    { id: 'demo', label: 'Demo portfolio', children: [{ id: 'demo-1', label: 'Demo scenario A' }] },
+    { id: 'el', label: 'Electrical', children: [{ id: 'el-d', label: 'Electrical Distribution' }, { id: 'el-t', label: 'Electrical Transmission' }] },
+    { id: 'eg', label: 'Electrical Generation', children: [{ id: 'eg-1', label: 'Thermal and gas' }] },
+  ] },
+  { id: 'dist', label: 'Distribution', children: [{ id: 'dist-1', label: 'Urban feeders' }] },
+];
+const PLAN_SECTIONS = [{ label: 'Ad hoc plans', action: { icon: 'system-plus', label: 'Create ad hoc plan', onClick: () =&gt; toast('Create ad hoc plan') },
+  items: [{ id: 'ah1', label: 'All Transformer Investments' }, { id: 'ah2', label: 'Ridgeview Village — All Infrastructure' }, { id: 'ah3', label: 'Pluto Unit 4 Outage — 2026' }, { id: 'ah4', label: 'My investments' }] }];
+const findNode = (nodes, id) =&gt; { for (const n of nodes) { if (n.id === id) return n; const r = n.children &amp;&amp; findNode(n.children, id); if (r) return r; } return null; };</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>[]</code></td><td>[{ id, title, badge (the stage), description (the reason, shown in full on the top item), metrics [{ value, label }] (the top item shows all, a row shows the first value, the cost), cooper (top item: Cooper's line on why it is first, a slot, placeholder copy until Cooper writes it), media (top item: room for a map), href or onOpen, menu (⋯ items), liveAlert, collaboration }]</td></tr><tr><td><code>onMove</code></td><td><span class="d-softer">—</span></td><td>(from, to) (0-based among items 2 onward: drag, the keyboard move or Move up / down in ⋯, as HomeRowCard HR-2)</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>the top item and three rows as skeletons</td></tr><tr><td><code>label</code></td><td><code>Priorities</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.HomeRowList</code></summary><div class="d-kitnotes"><p>Figma: home-row-card-organism (244:117301), layout 3 (HOME-ROW, reference home-layouts-dec14.html). The Home priorities</p><p>list = Card kind=&quot;home-row&quot;: the top item a large card (HomeRowCard type=&quot;lead&quot;), items 2 onward compact one-line rows in one list box</p><p>(HomeRowCard type=&quot;compact&quot;). The whole item is one link; the arrow is only a sign; the drag handle and ⋯ stay their own buttons.</p><p>Props: items = [{ id, title, badge (the stage), description (the reason, shown in full on the top item), metrics [{ value, label }] (the</p><p>top item shows all; a row shows the first value, the cost), cooper (top item: Cooper's line on why it is first; a slot, placeholder copy</p><p>until Cooper writes it), media (top item: room for a map), href or onOpen, menu (⋯ items), liveAlert, collaboration }],</p><p>onMove(from, to) (0-based among items 2 onward: drag, the keyboard move or Move up / down in ⋯, as HomeRowCard HR-2), loading (the top</p><p>item and three rows as skeletons), label (the list's name for screen readers, default &quot;Priorities&quot;).</p><pre class="d-code"><code>function HomeRowList({ items = [], onMove, loading, label = 'Priorities', className, ...rest })</code></pre></div></details>
+  </section>
+
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="HomeRowList"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+<ul class="d-list d-soft"><li>onMove(from, to) (0-based among items 2 onward: drag, the keyboard move or Move up / down in ⋯, as HomeRowCard HR-2), loading (the top</li><li>item and three rows as skeletons), label (the list's name for screen readers, default &quot;Priorities&quot;).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
+</body>
+</html>

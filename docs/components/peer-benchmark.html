@@ -7,14 +7,14 @@
 <title>Peer benchmark – Components – Catalyst Design System</title>
 <meta name="description" content="Peer benchmark: How a value compares with peers, with the median marked.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112256">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112256">
-<link rel="stylesheet" href="../assets/components.css?v=202612112256">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
 </head>
 <body data-root="../" data-page="peer-benchmark" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#pattern-parts">11 · Workflow</a></div>
     <h1>Peer benchmark</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 10, 2026 (kit 2.0.17)</span><span><code>IFS.PeerBenchmark</code></span><span>Figma: Peer benchmark tab of the Evidence chain drawer (Patterns 31:77627</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.PeerBenchmark</code></span><span>Figma: Peer benchmark tab of the Evidence chain drawer (Patterns 31:77627</span></div>
     <p class="d-lead">How a value compares with peers, with the median marked.</p>
     <div id="review-slot" data-component="PeerBenchmark"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="patterns-evidence.jsx" data-index="2" data-name="PeerBenchmark"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/pattern-helpers-evidence-chain-peerbenchmark--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -48,12 +48,7 @@
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Peer benchmark the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="patterns-evidence.jsx" data-index="2" data-name="PeerBenchmark" role="region" aria-label="PeerBenchmark variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -81,16 +76,12 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>PeerBenchmark</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'PeerBenchmark', figma: 'Evidence chain › Peer benchmark [patterns] (31:77627)', render: () =&gt; &lt;IFS.Inline gap=&quot;700&quot; align=&quot;start&quot;&gt;
-  &lt;div style={{ width: 354 }}&gt;&lt;PeerBenchmark {...BENCHMARK} /&gt;&lt;/div&gt;
-  &lt;div style={{ width: 354 }}&gt;&lt;PeerBenchmark empty /&gt;&lt;/div&gt;
-&lt;/IFS.Inline&gt; });</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>(Body/M, secondary)</td></tr><tr><td><code>summary</code></td><td><code>[]</code></td><td>[{ label, value }] (key/value rows under &quot;Summary&quot;)</td></tr><tr><td><code>scope</code></td><td><span class="d-softer">—</span></td><td>{ label, value, legend: [{ label, color }], columns: [{ label, segments: [{ value, color }] }] (top → bottom), max (y-axis top, default 100), ticks (default 100…0 by 20), yTitle ('Number of utilities'), xTitle ('Years') }</td></tr><tr><td><code>empty</code></td><td><span class="d-softer">—</span></td><td>(true → &quot;Peer benchmark isn't available&quot; empty state, no action — nothing the user does fills it), emptyHeading / emptyBody to override the copy.</td></tr><tr><td><code>emptyHeading</code></td><td><code>Peer benchmark isn’t available</code></td><td>/ emptyBody to override the copy.</td></tr><tr><td><code>emptyBody</code></td><td><code>There are too few comparable ideas to compare fairly. Cooper won’t show a benchmark it can’t stand behind.</code></td><td>to override the copy.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>Body/M, secondary</td></tr><tr><td><code>summary</code></td><td><code>[]</code></td><td>[{ label, value }] (key/value rows under &quot;Summary&quot;)</td></tr><tr><td><code>scope</code></td><td><span class="d-softer">—</span></td><td>{ label, value, legend: [{ label, color }], columns: [{ label, segments: [{ value, color }] }] (top → bottom), max (y-axis top, default 100), ticks (default 100…0 by 20), yTitle ('Number of utilities'), xTitle ('Years') }</td></tr><tr><td><code>empty</code></td><td><span class="d-softer">—</span></td><td>true → &quot;Peer benchmark isn't available&quot; empty state; no action — nothing the user does fills it</td></tr><tr><td><code>emptyHeading</code></td><td><code>Peer benchmark isn’t available</code></td><td>to override the copy.</td></tr><tr><td><code>emptyBody</code></td><td><code>There are too few comparable ideas to compare fairly. Cooper won’t show a benchmark it can’t stand behind.</code></td><td>to override the copy.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.PeerBenchmark</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: Peer benchmark tab of the Evidence chain drawer (Patterns 31:77627, empty 297:76637).</p><p>Props: description (Body/M, secondary), summary = [{ label, value }] (key/value rows under &quot;Summary&quot;),</p><p>scope = { label, value, legend: [{ label, color }], columns: [{ label, segments: [{ value, color }] }] (top → bottom),</p><p>max (y-axis top, default 100), ticks (default 100…0 by 20), yTitle ('Number of utilities'), xTitle ('Years') },</p><p>empty (true → &quot;Peer benchmark isn't available&quot; empty state, no action — nothing the user does fills it),</p><p>emptyHeading / emptyBody to override the copy.</p><pre class="d-code"><code>function PeerBenchmark({ description, summary = [], scope, empty, emptyHeading = 'Peer benchmark isn’t available', emptyBody = 'There are too few comparable ideas to compare fairly. Cooper won’t show a benchmark it can’t stand behind.', className, ...rest })</code></pre></div></details>
   </section>
 
@@ -110,21 +101,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112256"></script>
-<script src="../data/components.js?v=202612112256"></script>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112256"></script>
-<script src="../assets/shell.js?v=202612112256"></script>
-<script src="../assets/gallery.js?v=202612112256"></script>
-<script src="../assets/curated.js?v=202612112256"></script>
-<script src="../assets/components.js?v=202612112256"></script>
-<script src="../assets/component-page.js?v=202612112256"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
+<script src="../assets/../data/pages/peer-benchmark.js"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
 </body>
 </html>

@@ -40,7 +40,7 @@
   /* ---------- 1 · Which space to use ---------- */
   mount($('#order'), h(Steps, { rows: [
     { what: 'Use a ready-made component or page template. Its space is already set.', look: 'Components', href: ROOT + 'components/index.html',
-      ex: h('div', { className: 'ly-ex-card' }, h(IFS.ContentCard, { size: 's', title: 'Substation 12', meta: '$4.8M' })) },
+      ex: h('div', { className: 'ly-ex-card' }, h(IFS.Card, { size: 's', title: 'Substation 12', meta: '$4.8M' })) },
     { what: 'Placing things yourself? Use Stack or Inline with a spacing role, and the page grid.', look: 'Space and layout by job', href: '#space-by-job',
       ex: h(IFS.Inline, { gap: 'stack', align: 'center' }, h(Gap, { tok: '--space-stack' }), h(Code, null, 'gap="stack"')) },
     { what: 'No role fits? Use a step on the space scale, and tell the design system team.', look: 'Scales', href: '#scales',
@@ -73,7 +73,7 @@
 
   /* ---------- 2 · Do and don't ---------- */
   const pre = (...kids) => h('pre', { className: 'd-code' }, ...kids);
-  const card = extra => h(IFS.ContentCard, Object.assign({ size: 's', title: 'Substation 12 rebuild', description: 'Replace two transformers and the control building.' }, extra));
+  const card = extra => h(IFS.Card, Object.assign({ size: 's', title: 'Substation 12 rebuild', description: 'Replace two transformers and the control building.' }, extra));
   const fill = node => h('div', { className: 'ly-fill', ref: inert }, node);
   mount($('#pairs-a'), h(React.Fragment, null,
     h(DD, { kind: 'do', cap: 'Use a container’s own padding.', why: 'Kit cards pad by the inset on all four sides, so content lines up across cards.' }, fill(card())),
@@ -86,15 +86,15 @@
   mount($('#pairs-c'), h(React.Fragment, null,
     h(DD, { kind: 'do', cap: 'Snap cards to whole columns.', why: 'Edges line up, and cards reflow as the screen narrows.' },
       fill(h('div', { className: 'ifs-grid' },
-        h(IFS.StatCard, { className: 'ifs-span-6', title: 'Capex', value: '$48.2M' }),
-        h(IFS.StatCard, { className: 'ifs-span-6', title: 'At risk', value: '17' }),
-        h(IFS.ContentCard, { className: 'ifs-span-12', size: 's', title: 'Substation 12 rebuild', description: 'Capital · FY27' })))),
+        h(IFS.Card, { kind: 'stat', className: 'ifs-span-6', title: 'Capex', value: '$48.2M' }),
+        h(IFS.Card, { kind: 'stat', className: 'ifs-span-6', title: 'At risk', value: '17' }),
+        h(IFS.Card, { className: 'ifs-span-12', size: 's', title: 'Substation 12 rebuild', description: 'Capital · FY27' })))),
     h(DD, { kind: 'dont', cap: 'Don’t size cards by eye, off the columns.', why: 'The edges don’t line up, and the cards don’t reflow on smaller screens.' },
       fill(h(IFS.Stack, { gap: 'page-gap' },
         h(IFS.Inline, { gap: 'page-gap' },
-          h(IFS.StatCard, { title: 'Capex', value: '$48.2M', style: { inlineSize: '58%' } }),
-          h(IFS.StatCard, { title: 'At risk', value: '17', style: { inlineSize: '30%' } })),
-        h(IFS.ContentCard, { size: 's', title: 'Substation 12 rebuild', description: 'Capital · FY27' }))))));
+          h(IFS.Card, { kind: 'stat', title: 'Capex', value: '$48.2M', style: { inlineSize: '58%' } }),
+          h(IFS.Card, { kind: 'stat', title: 'At risk', value: '17', style: { inlineSize: '30%' } })),
+        h(IFS.Card, { size: 's', title: 'Substation 12 rebuild', description: 'Capital · FY27' }))))));
   const panelDemo = good => { const kids = [];
     [[0, 200], [1, 120]].forEach(([i, sw]) => { const x = i ? 210 : 0; kids.push(rect('w-line', x, 0, sw, 70, 's' + i)); const pw = good ? 38 : sw * 0.3; kids.push(rect('w-card', x + sw - pw, 0, pw, 70, 'p' + i)); });
     return h('div', { className: 'ly-fill' }, svg(330, 70, good ? 'A panel at a fixed width on a large and a small screen' : 'A panel at a percentage on a large and a small screen', kids)); };
@@ -141,11 +141,11 @@
   }
   const Sample = () => h(IFS.Stack, { gap: 'section', className: 'ly-rl-root' },
     h(IFS.Stack, { gap: '100' }, h('span', { className: 't-heading-h2-medium' }, 'Portfolio overview'), h('span', { className: 't-body-m-regular', style: { color: 'var(--color-text-soft)' } }, 'FY27 capital plan')),
-    h(IFS.StatCard, { rows: 1, cards: [
+    h(IFS.Card, { kind: 'stat', rows: 1, cards: [
       { title: 'Capex this year', value: '$48.2M', description: '214 investments' },
       { title: 'At risk', value: '17', description: 'Need attention' },
       { title: 'Approved', value: '62%', description: 'Of planned spend' }] }),
-    h(IFS.ContentCard, { title: 'Request a change', description: 'Substation 12 rebuild',
+    h(IFS.Card, { title: 'Request a change', description: 'Substation 12 rebuild',
       bottom: h(IFS.Stack, { gap: 'stack' }, h(IFS.TextField, { size: 'm', label: 'Reason', placeholder: 'Add a reason' }), h(IFS.TextField, { size: 'm', label: 'New finish date', placeholder: 'dd/mm/yyyy' })),
       tertiaryAction: { children: 'Cancel' }, primaryAction: { children: 'Send' } }));
   const kids = el => el ? [...el.children].filter(c => c.getBoundingClientRect().height > 0) : [];

@@ -7,14 +7,14 @@
 <title>Search – Components – Catalyst Design System</title>
 <meta name="description" content="Search: A plain keyword search for small lists and column filters.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112256">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112256">
-<link rel="stylesheet" href="../assets/components.css?v=202612112256">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
 </head>
 <body data-root="../" data-page="search" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Search</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 11, 2026 (kit 2.0.17)</span><span><code>IFS.Search</code></span><span>Figma: search-regular-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.Search</code></span><span>Figma: search-regular-organism</span></div>
     <p class="d-lead">A plain keyword search for small lists and column filters.</p>
     <div id="review-slot" data-component="Search"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="forms.jsx" data-index="3" data-name="Search"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/inputs-search--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -48,25 +48,15 @@
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Search the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="forms.jsx" data-index="3" data-name="Search" role="region" aria-label="Search variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
-    <p class="d-soft cp-na">One size: Search has no <code>size</code> prop.</p>
+    <p class="d-soft cp-na">Search has a <code>size</code> prop; its values are under Props in the Code tab.</p>
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
-    <div class="d-example" data-rows-of="states">
-      
-      <div class="d-stage" data-sample data-rows="states" data-gallery="forms.jsx" data-index="3" data-name="Search" role="region" aria-label="Search states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Search yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
@@ -76,36 +66,24 @@
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
 <p class="d-soft">Search has close neighbours. Find the line that fits.</p>
-    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Simple keyword search, when the use case needs no AI (column filters, small lists).</td><td data-label="Use"><b>Search</b></td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Search (default: tables, libraries, pages).</td><td data-label="Use"><b>Search cooper</b> (AI search: keywords or natural language, was <a href="smart-search.html">SmartSearch</a>)</td></tr><tr><td data-label="When">Simple keyword search, when the use case needs no AI (column filters, small lists).</td><td data-label="Use"><b>Search</b></td></tr></tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="smart-search.html">SmartSearch</a></li><li><a href="popover.html">Popover</a></li><li><a href="chip.html">Chip</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-5">14.5</a> Filters apply at once, everywhere</li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="smart-search.html">SmartSearch</a></li><li><a href="popover.html">Popover</a></li><li><a href="chip.html">Chip</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-5">14.5</a> Filters apply at once, everywhere</li><li><a href="../kit/guide/rules.html#r-14-26">14.26</a> When a combobox list opens</li></ul></div></div>
   </section>
   </div>
 
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Search</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Search', figma: 'search-regular-organism (153:63462)', render: () =&gt; &lt;&gt;
-  &lt;Row label=&quot;default&quot;&gt;&lt;Search /&gt;&lt;/Row&gt;
-  &lt;Row label=&quot;hover&quot;&gt;&lt;Search state=&quot;hover&quot; /&gt;&lt;/Row&gt;
-  &lt;Row label=&quot;focus&quot;&gt;&lt;Search state=&quot;focus&quot; /&gt;&lt;/Row&gt;
-  &lt;Row label=&quot;typing&quot;&gt;&lt;Search state=&quot;focus&quot; defaultValue=&quot;Strategy 2025&quot; /&gt;&lt;/Row&gt;
-  &lt;Row label=&quot;filled&quot;&gt;&lt;Search defaultValue=&quot;Strategy&quot; /&gt;&lt;/Row&gt;
-  &lt;Row label=&quot;overflow&quot;&gt;&lt;Search defaultValue=&quot;pricing model impacts different companies&quot; /&gt;&lt;/Row&gt;
-  &lt;Row label=&quot;disabled&quot;&gt;&lt;Search disabled /&gt;&lt;/Row&gt;
-  &lt;Row label=&quot;filter (the kit FilterButton, SR-1)&quot;&gt;&lt;Search filter /&gt;&lt;/Row&gt;
-  &lt;Row label=&quot;filters applied (the dot, SR-4)&quot;&gt;&lt;Search filter filtersApplied /&gt;&lt;/Row&gt;
-  &lt;Row label=&quot;scope: the Global Search type pill (2-E, Dec 8; Global Search only, SR-4)&quot;&gt;&lt;Search scope=&quot;Assets&quot; placeholder=&quot;Search assets&quot; onScopeRemove={() =&gt; {}} style={{ width: 320 }} /&gt;&lt;/Row&gt;
-&lt;/&gt; });</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>placeholder</code></td><td><code>Search</code></td><td>(default &quot;Search&quot;, screens name what it searches, &quot;Search investments&quot;, <a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>), value / defaultValue / onChange(value, event)</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>/ defaultValue / onChange(value, event)</td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td>/ onChange(value, event)</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(value, event)</td></tr><tr><td><code>onSearch</code></td><td><span class="d-softer">—</span></td><td>(value) on Enter</td></tr><tr><td><code>filter</code></td><td><span class="d-softer">—</span></td><td>(Figma Filter boolean → the kit FilterButton, Tertiary S with a 16 icon, SR-1 / SR-9, onFilter called on click)</td></tr><tr><td><code>filtersApplied</code></td><td><span class="d-softer">—</span></td><td>(SR-1 / SR-4: the dot while any filter is on, applied filters live behind the button, never as chips), disabled</td></tr><tr><td><code>onFilter</code></td><td><span class="d-softer">—</span></td><td>called on click</td></tr><tr><td><code>scope</code></td><td><span class="d-softer">—</span></td><td>+ onScopeRemove (2-E, SR-4 Global Search only): the Global Search type pill at the start of the field (only &quot;Assets&quot;), drawn as the kit's removable Chip; its ✕, Delete on the chip, or Backspace in the empty field call onScopeRemove.</td></tr><tr><td><code>onScopeRemove</code></td><td><span class="d-softer">—</span></td><td>(2-E, SR-4 Global Search only): the Global Search type pill at the start of the field (only &quot;Assets&quot;), drawn as the kit's removable Chip; its ✕, Delete on the chip, or Backspace in the empty field call onScopeRemove.</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>resultCount</code></td><td><span class="d-softer">—</span></td><td>(Figma &quot;the number of results is announced&quot;, 4.1.3, <a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>): the screen passes the number of results for the current text, and the field announces it politely once typing pauses (&quot;12 results&quot;, 0 = No results for “text”)</td></tr><tr><td><code>resultLabel</code></td><td><span class="d-softer">—</span></td><td>(count, text) words it (&quot;12 investments found&quot;). inputRef (5-P1): a ref to the input (a list search that keeps focus there); onKeyDown runs before the field's own keys (call e.preventDefault to skip them); other input attributes (role, aria-*, autoFocus) pass to the input.</td></tr><tr><td><code>inputRef</code></td><td><span class="d-softer">—</span></td><td>(5-P1): a ref to the input (a list search that keeps focus there); onKeyDown runs before the field's own keys (call e.preventDefault to skip them); other input attributes (role, aria-*, autoFocus) pass to the input.</td></tr><tr><td><code>onKeyDown</code></td><td><span class="d-softer">—</span></td><td>runs before the field's own keys (call e.preventDefault to skip them); other input attributes (role, aria-*, autoFocus) pass to the input.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Search</code></summary><div class="d-kitnotes"><p>Figma: search-regular-organism (153:63462)</p><p>Props: placeholder (default &quot;Search&quot;, screens name what it searches, &quot;Search investments&quot;, <a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>), value / defaultValue / onChange(value, event), onSearch(value) on Enter,</p><p>filter (Figma Filter boolean → the kit FilterButton, Tertiary S with a 16 icon, SR-1 / SR-9, onFilter called on click), filtersApplied</p><p>(SR-1 / SR-4: the dot while any filter is on, applied filters live behind the button, never as chips), disabled, state hover|focus (gallery only).</p><p>Width: 360 by default (a page or table toolbar), 248 in the map bar, full width inside a panel, drawer, popover or column filter.</p><p>scope + onScopeRemove (2-E, SR-4 Global Search only): the Global Search type pill at the start of the field (only &quot;Assets&quot;),</p><p>drawn as the kit's removable Chip; its ✕, Delete on the chip, or Backspace in the empty field call onScopeRemove. Part of Search, not its own component.</p><p>A clear (×) button appears once there is text; Escape also clears.</p><p>resultCount (Figma &quot;the number of results is announced&quot;, 4.1.3, <a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>): the screen passes the number of results for the</p><p>current text, and the field announces it politely once typing pauses (&quot;12 results&quot;, 0 = No results for “text”); resultLabel(count, text)</p><p>words it (&quot;12 investments found&quot;).</p><p>inputRef (5-P1): a ref to the input (a list search that keeps focus there); onKeyDown runs before the field's own keys (call</p><p>e.preventDefault to skip them); other input attributes (role, aria-*, autoFocus) pass to the input.</p><pre class="d-code"><code>function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, filtersApplied, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, inputRef, onKeyDown, className, style, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>cooper</code></td><td><span class="d-softer">—</span></td><td>: the Cooper search (Figma smart-search-organism 2145:3758, was IFS.SmartSearch, now a deprecated alias): keywords or natural language, the Cooper mark at the start, the voice / keyboard button, suggestions.</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Search</code></summary><div class="d-kitnotes"><p>Figma: search-regular-organism (153:63462)</p><p>Props: placeholder (default &quot;Search&quot;, screens name what it searches, &quot;Search investments&quot;, <a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>), value / defaultValue / onChange(value, event), onSearch(value) on Enter,</p><p>filter (Figma Filter boolean → the kit FilterButton, Tertiary S with a 16 icon, SR-1 / SR-9, onFilter called on click), filtersApplied</p><p>(SR-1 / SR-4: the dot while any filter is on, applied filters live behind the button, never as chips), disabled, state hover|focus (gallery only).</p><p>Width: 360 by default (a page or table toolbar), 248 in the map bar, full width inside a panel, drawer, popover or column filter.</p><p>scope + onScopeRemove (2-E, SR-4 Global Search only): the Global Search type pill at the start of the field (only &quot;Assets&quot;),</p><p>drawn as the kit's removable Chip; its ✕, Delete on the chip, or Backspace in the empty field call onScopeRemove. Part of Search, not its own component.</p><p>A clear (×) button appears once there is text; Escape also clears.</p><p>resultCount (Figma &quot;the number of results is announced&quot;, 4.1.3, <a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>): the screen passes the number of results for the</p><p>current text, and the field announces it politely once typing pauses (&quot;12 results&quot;, 0 = No results for “text”); resultLabel(count, text)</p><p>words it (&quot;12 investments found&quot;).</p><p>inputRef (5-P1): a ref to the input (a list search that keeps focus there); onKeyDown runs before the field's own keys (call</p><p>e.preventDefault to skip them); other input attributes (role, aria-*, autoFocus) pass to the input.</p><p>cooper: the Cooper search (Figma smart-search-organism 2145:3758, was IFS.SmartSearch, now a deprecated alias): keywords</p><p>or natural language, the Cooper mark at the start, the voice / keyboard button, suggestions. It takes the Cooper search's props instead:</p><p>type text|voice / defaultType / onTypeChange, value / defaultValue / onChange(value), onSubmit(value) on Enter or a suggestion pick,</p><p>onClear, suggestions (strings or { label, type, query }; the list opens on a click, typing, ↓ or Alt+↓, never when focus arrives by Tab or by</p><p>code, <a href="../kit/guide/rules.html#r-14-26">rule 14.26</a>), suggestionsTitle, listening, recording, disabled, width (default 360; 248 in the map bar, &quot;100%&quot; in a panel, drawer or</p><p>popover), size l (default) | s (the map-bar instance), keyshortcut, aria-label, state (gallery only). No in-field filter: the filter button</p><p>sits beside it. Without cooper it is the keyword search above, for a use case that needs no AI.</p><pre class="d-code"><code>function Search({ cooper, ...props })</code></pre></div></details>
   </section>
 
 
@@ -124,21 +102,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112256"></script>
-<script src="../data/components.js?v=202612112256"></script>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112256"></script>
-<script src="../assets/shell.js?v=202612112256"></script>
-<script src="../assets/gallery.js?v=202612112256"></script>
-<script src="../assets/curated.js?v=202612112256"></script>
-<script src="../assets/components.js?v=202612112256"></script>
-<script src="../assets/component-page.js?v=202612112256"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
+<script src="../assets/../data/pages/search.js"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
 </body>
 </html>

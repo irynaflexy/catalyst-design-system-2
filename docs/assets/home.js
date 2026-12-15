@@ -22,8 +22,8 @@
         h(IFS.SegmentedControl, { value: tab, onChange: setTab, size: 's', narrowSelect: false, 'aria-label': 'Filter', options: [{ value: 'all', label: 'All' }, { value: 'capital', label: 'Capital' }, { value: 'operating', label: 'Operating' }] }),
         h(IFS.Button, { type: 'secondary', size: 's', iconLeft: 'system-plus' }, 'Create')),
       h('div', { className: 'd-hero__stats' },
-        h(IFS.StatCard, { title: 'Total value', value: '$31.1M', description: 'Across 3 investments', descriptionPosition: 'below' }),
-        h(IFS.StatCard, { title: 'Value per cost', value: '2.4', trend: '0.3', trendDirection: 'up', description: 'Up since last cycle', descriptionPosition: 'below' })),
+        h(IFS.Card, { kind: 'stat', title: 'Total value', value: '$31.1M', description: 'Across 3 investments', descriptionPosition: 'below' }),
+        h(IFS.Card, { kind: 'stat', title: 'Value per cost', value: '2.4', trend: '0.3', trendDirection: 'up', description: 'Up since last cycle', descriptionPosition: 'below' })),
       h(IFS.Table, { rows, rowHeight: 52, columns: [
         { key: 'name', title: 'Investment', type: 'description', width: '1fr' },
         { key: 'value', title: 'Value', type: 'number', width: 96 },

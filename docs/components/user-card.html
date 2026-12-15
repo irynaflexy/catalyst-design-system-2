@@ -7,14 +7,14 @@
 <title>User card – Components – Catalyst Design System</title>
 <meta name="description" content="User card: A person on a record, such as an owner or an assignee.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112256">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112256">
-<link rel="stylesheet" href="../assets/components.css?v=202612112256">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
 </head>
 <body data-root="../" data-page="user-card" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -25,17 +25,17 @@
 <div class="d-content">
 
   <header class="d-head">
-    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#data-display">6 · Data display</a></div>
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#legacy">6 · Data display</a></div>
     <h1>User card</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 11, 2026 (kit 2.0.17)</span><span><code>IFS.UserCard</code></span><span>Figma: user-card — a specific card for a person on an item.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.UserCard</code></span><span>Figma: user-card — a specific card for a person on an item.</span></div>
     <p class="d-lead">A person on a record, such as an owner or an assignee.</p>
     <div id="review-slot" data-component="UserCard"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="activity.jsx" data-index="6" data-name="UserCard"><p class="d-softer">The live demo loads with JavaScript.</p></div>
-    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/activity-collaboration-usercard--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    
   </section>
 
   <div class="d-tabset">
@@ -44,16 +44,11 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>An assigned person / owner. The badge follows <code>type</code> by default: &quot;Assigned&quot; / &quot;Owner&quot;. With <code>onClick</code> the open action is one button stretched over the card, Edit its sibling. <code>draggable</code> and / or <code>onMove</code> / <code>onMoveEnd</code> make the handle a &quot;Move {name}&quot; button with the keyboard move (Space, arrows, Space, Esc, announced).</li></ul></div></div>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>An assigned person / owner. The badge follows <code>type</code> by default: &quot;Assigned&quot; / &quot;Owner&quot;. With <code>onClick</code> the open action is one button stretched over the card, Edit its sibling. <code>draggable</code> and / or <code>onMove</code> / <code>onMoveEnd</code> make the handle a &quot;Move {name}&quot; button with the keyboard move (Space, arrows, Space, Esc, announced).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>A row about one person (collaborators, assignees): use <a href="collaborator-row.html">CollaboratorRow</a>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><b>Deprecated</b> (USER-CARD, works until 3.0, warns once): no Figma file, handover or pattern uses it. A row about one person is <a href="collaborator-row.html">CollaboratorRow</a>.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of User card the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="activity.jsx" data-index="6" data-name="UserCard" role="region" aria-label="UserCard variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -61,12 +56,7 @@
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
-    <div class="d-example" data-rows-of="states">
-      
-      <div class="d-stage" data-sample data-rows="states" data-gallery="activity.jsx" data-index="6" data-name="UserCard" role="region" aria-label="UserCard states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for User card yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
@@ -77,35 +67,27 @@
     <h3 id="formatting">Formatting</h3>
     <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
   </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">User card has close neighbours. Find the line that fits.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">A row about one person (collaborators, assignees).</td><td data-label="Use"><a href="collaborator-row.html">CollaboratorRow</a></td></tr></tbody></table></div>
+  </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="collaborator-row.html">CollaboratorRow</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-7-1">7.1</a> One state pattern (replaces the per-family ladders of S2)</li></ul></div></div>
   </section>
   </div>
 
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>UserCard</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'UserCard', figma: 'user-card (1440:5059) (legacy)', render: () =&gt; &lt;&gt;
-  {[undefined, 'hover', 'drag', 'focus'].map(s =&gt; (
-    &lt;Row key={s || 'default'} label={s || 'default'}&gt;
-      &lt;Col w={448}&gt;&lt;UserCard name=&quot;Morgan Ashby&quot; position=&quot;Planning engineer&quot; avatar={{ initials: 'BD' }} state={s} onEdit={() =&gt; {}} /&gt;&lt;/Col&gt;
-      {s !== 'drag' &amp;&amp; &lt;Col w={448}&gt;&lt;UserCard type=&quot;owner&quot; name=&quot;You&quot; position=&quot;Planning engineer&quot; avatar={{ initials: 'BD' }} date=&quot;Feb 10, 2026 09:14&quot; state={s} /&gt;&lt;/Col&gt;}
-    &lt;/Row&gt;
-  ))}
-  &lt;Row label=&quot;loading / check&quot;&gt;
-    &lt;Col w={448}&gt;&lt;UserCard loading /&gt;&lt;/Col&gt;
-    &lt;Col w={448}&gt;&lt;UserCard type=&quot;owner&quot; loading date=&quot;x&quot; /&gt;&lt;/Col&gt;
-    &lt;Col w={448}&gt;&lt;UserCard name=&quot;Morgan Ashby&quot; position=&quot;Planning engineer&quot; avatar={{ initials: 'BD' }} checked badge={null} /&gt;&lt;/Col&gt;
-  &lt;/Row&gt;
-&lt;/&gt; });</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>assigned</code></td><td>assigned|owner, name, position</td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td>, position</td></tr><tr><td><code>position</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props (default Black M)</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>(label, default follows type: &quot;Assigned&quot; / &quot;Owner&quot;, null hides it)</td></tr><tr><td><code>date</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>checked</code></td><td><span class="d-softer">—</span></td><td>(show-checkmark-icon)</td></tr><tr><td><code>onEdit</code></td><td><span class="d-softer">—</span></td><td>(assigned: edit icon-button), loading</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>the open action is one real button stretched over the card; Edit is its sibling, not inside it.</td></tr><tr><td><code>draggable</code></td><td><span class="d-softer">—</span></td><td>(assigned, HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button (&quot;Move {name}&quot;): Space picks it up, arrows move, Space drops, Esc cancels</td></tr><tr><td><code>onMove</code></td><td><span class="d-softer">—</span></td><td>/ onMoveEnd make the drag handle a button (&quot;Move {name}&quot;): Space picks it up, arrows move, Space drops, Esc cancels</td></tr><tr><td><code>onMoveEnd</code></td><td><span class="d-softer">—</span></td><td>make the drag handle a button (&quot;Move {name}&quot;): Space picks it up, arrows move, Space drops, Esc cancels</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.UserCard</code></summary><div class="d-kitnotes"><p>Figma: user-card (1440:5059) — a specific card for a person on an item.</p><p>Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label; default follows type: &quot;Assigned&quot; /</p><p>&quot;Owner&quot;, CD-12; null hides it), date, checked (show-checkmark-icon), onEdit (assigned: edit icon-button),</p><p>loading, state hover|drag|focus (gallery), onClick.</p><p>CD-11 (Figma refresh): with onClick the open action is one real button stretched over the card; Edit is its sibling, not inside it.</p><p>CD-10: draggable (assigned, HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button (&quot;Move {name}&quot;): Space picks it up,</p><p>arrows move, Space drops, Esc cancels, announced (IFS.useCardMove, onMove({ col, row }), onMoveEnd({ col, row, cancelled })).</p><pre class="d-code"><code>function UserCard({ type = 'assigned', name, position, avatar, badge, date, checked, onEdit, loading, state, onClick, draggable, onMove, onMoveEnd, className, style, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>assigned</code></td><td>assigned|owner</td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>position</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props (default Black M)</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>label; default follows type: &quot;Assigned&quot; / &quot;Owner&quot;, CD-12; null hides it</td></tr><tr><td><code>date</code></td><td><span class="d-softer">—</span></td><td>under the badge</td></tr><tr><td><code>checked</code></td><td><span class="d-softer">—</span></td><td>show-checkmark-icon</td></tr><tr><td><code>onEdit</code></td><td><span class="d-softer">—</span></td><td>assigned: edit icon-button</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>the open action is one real button stretched over the card; Edit is its sibling, not inside it.</td></tr><tr><td><code>draggable</code></td><td><span class="d-softer">—</span></td><td>(assigned, HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button (&quot;Move {name}&quot;): Space picks it up, arrows move, Space drops, Esc cancels</td></tr><tr><td><code>onMove</code></td><td><span class="d-softer">—</span></td><td>make the drag handle a button (&quot;Move {name}&quot;): Space picks it up, arrows move, Space drops, Esc cancels</td></tr><tr><td><code>onMoveEnd</code></td><td><span class="d-softer">—</span></td><td>make the drag handle a button (&quot;Move {name}&quot;): Space picks it up, arrows move, Space drops, Esc cancels</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.UserCard</code></summary><div class="d-kitnotes"><p>Figma: user-card (1440:5059) — a specific card for a person on an item.</p><p>Deprecated (USER-CARD, until 3.0, warns once): no Figma file, handover or pattern uses it. A row about one person is</p><p>IFS.CollaboratorRow.</p><p>Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label; default follows type: &quot;Assigned&quot; /</p><p>&quot;Owner&quot;, CD-12; null hides it), date, checked (show-checkmark-icon), onEdit (assigned: edit icon-button),</p><p>loading, state hover|drag|focus (gallery), onClick.</p><p>CD-11 (Figma refresh): with onClick the open action is one real button stretched over the card; Edit is its sibling, not inside it.</p><p>CD-10: draggable (assigned, HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button (&quot;Move {name}&quot;): Space picks it up,</p><p>arrows move, Space drops, Esc cancels, announced (IFS.useCardMove, onMove({ col, row }), onMoveEnd({ col, row, cancelled })).</p><pre class="d-code"><code>function UserCard({ type = 'assigned', name, position, avatar, badge, date, checked, onEdit, loading, state, onClick, draggable, onMove, onMoveEnd, className, style, ...rest })</code></pre></div></details>
   </section>
 
 
@@ -124,21 +106,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112256"></script>
-<script src="../data/components.js?v=202612112256"></script>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112256"></script>
-<script src="../assets/shell.js?v=202612112256"></script>
-<script src="../assets/gallery.js?v=202612112256"></script>
-<script src="../assets/curated.js?v=202612112256"></script>
-<script src="../assets/components.js?v=202612112256"></script>
-<script src="../assets/component-page.js?v=202612112256"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
+<script src="../assets/../data/pages/user-card.js"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
 </body>
 </html>

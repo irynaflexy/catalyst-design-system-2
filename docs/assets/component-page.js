@@ -99,6 +99,53 @@
   const pg = document.querySelector('[data-playground]');
   if (pg && S.playground) draw(pg, h(Playground));
 
+  /* ---------- Try it without controls (Dec 11): one example, Dark and Light side by side, with its code ---------- */
+  function TryPair() {
+    const darkStage = React.useRef(null);
+    React.useEffect(() => { tokensFrom(darkStage.current); }, []);
+    const code = S.try.code || '';
+    return h('div', { className: 'cp-play' },
+      h('div', { className: 'cp-play__pair' + (S.try.wide ? ' cp-play__pair--stacked' : '') }, THEMES.map(([t, label]) =>
+        h('div', { key: t, className: 'cp-play__col' },
+          h('span', { className: 'cp-label' }, label),
+          h('div', { ref: t === 'dark' ? darkStage : null, className: 'cp-stage cp-play__stage', 'data-theme': t, 'data-sample': '', role: 'region', 'aria-label': `${S.name} example, ${label}` },
+            h(Boundary, null, S.try.render()))))),
+      code ? h('div', { className: 'cp-play__foot' }, h('div', { className: 'cp-play__code' }, h('code', null, code), h(window.DOCS.CopyButton, { text: code, label: 'Copy code' }))) : null);
+  }
+  const tp = document.querySelector('[data-spec-try]');
+  if (tp && S.try) draw(tp, h(TryPair));
+
+  /* ---------- Code tab from the spec (Dec 11): the example in Try it, then each row's prop ---------- */
+  const sc = document.querySelector('[data-spec-code]');
+  if (sc && S.try) {
+    const lists = [['Variants', 'variants'], ['Sizes', 'sizes'], ['States', 'states']].map(([t, k]) => [t, ((S.rows || {})[k] || []).filter(r => r.code)]).filter(x => x[1].length);
+    draw(sc, h(React.Fragment, null,
+      h('div', { className: 'cp-play__code' }, h('code', null, S.try.code || ''), h(window.DOCS.CopyButton, { text: S.try.code || '', label: 'Copy code' })),
+      lists.map(([t, rows]) => h(React.Fragment, { key: t }, h('h3', null, t),
+        h('ul', null, rows.map(r => h('li', { key: r.name }, h('b', null, r.name), ' ', h('code', null, r.code))))))));
+  }
+
+  /* ---------- a part from the spec (Dec 11): one named example ---------- */
+  document.querySelectorAll('[data-spec-part]').forEach(host => {
+    const r = (S.parts || {})[host.dataset.specPart];
+    if (!r) return;
+    draw(host, h('div', { className: 'cp-rows' + (S.rowsWide ? ' cp-rows--wide' : '') }, h('div', { className: 'cp-row' },
+      h('div', { className: 'cp-row__visual', 'data-sample': '' }, h(Boundary, null, r.render())),
+      h('div', { className: 'cp-row__text' },
+        h('span', { className: 'cp-row__name' }, r.name || host.dataset.specPart, r.code ? ' ' : null, r.code ? h('code', null, r.code) : null),
+        r.text ? h('p', null, r.text) : null))));
+  });
+
+  /* ---------- Variants / Sizes / States rows from the spec (Dec 11): each row named, with its prop and one line ---------- */
+  document.querySelectorAll('[data-spec-rows]').forEach(host => {
+    const rows = (S.rows || {})[host.dataset.specRows] || [];
+    draw(host, h('div', { className: 'cp-rows' + (S.rowsWide ? ' cp-rows--wide' : '') }, rows.map(r => h('div', { key: r.name, className: 'cp-row' },
+      h('div', { className: 'cp-row__visual', 'data-sample': '', inert: host.dataset.specRows === 'states' ? '' : undefined }, h(Boundary, null, r.render())),
+      h('div', { className: 'cp-row__text' },
+        h('span', { className: 'cp-row__name' }, r.name, r.code ? ' ' : null, r.code ? h('code', null, r.code) : null),
+        r.text ? h('p', null, r.text) : null)))));
+  });
+
   /* ---------- live visuals ---------- */
   // fam-* keys: the button family table every button page shares (assets/button-family.js, Dec 10).
   const LIVE = Object.assign({}, window.CATALYST_FAMILY_LIVE || {}, S.live || {});

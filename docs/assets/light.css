@@ -212,7 +212,7 @@
 --color-background-sheen-to:var(--palette-core-400-alpha-20);
 --color-background-accent-purple-glow:var(--palette-indigo-400-alpha-25);
 /* Scrims and overlays (lighter scrim: the modal card is see-through, so a black 60 scrim makes it #e3e3e3 and softer text 4.46) */
---color-overlay-element:var(--palette-white-alpha-20); /* avatar hover */
+--color-overlay-element:var(--palette-white-alpha-20); /* was the avatar hover (7-V2, Dec 14: now --color-overlay-avatar-hover) */
 --color-overlay-screen:var(--palette-black-alpha-40); /* SF-7 (owner Dec 9): the one overlay, Light black 40 (Dark black 60) */
 --color-overlay-screen-strong:var(--palette-black-alpha-40); /* Dark black 60 */
 /* Shadows (lighter than Dark: black on a light page reads at a lower alpha) */
@@ -273,7 +273,7 @@
 --color-cooper-art-violet:var(--palette-cooper-art-violet);
 /* Purpose roles */
 --color-icon-handle:var(--palette-core-300); /* drag handle: core grey (owner Dec 4: no lavender on the handle); #4d4d4d, the core step nearest the Light soft icon */
-/* Data viz. Categorical kept (D5: the six light partners fail 3:1 on a white card). Sequential ramps reversed (more = darker on a light card): Light step n = ramp step 10 - n. Status marks follow the icons */
+/* Data viz. Categorical kept (D5: the six light partners fail 3:1 on a white card). Sequential ramps (LIGHT-RAMP D, owner Dec 14): the six hue families run one 9-step ladder, step 1-4 = palette 4, 3, 2, 1, step 5-9 = palette deep-1…5, so higher step = stronger in both themes (8-LV). Red and green keep the old reversed order (Light step n = ramp step 10 - n) until new steps are approved. Status marks follow the icons */
 --color-data-viz-categorical-1:var(--palette-data-viz-violet-1); /* 8-C1 E (owner Dec 11): in Light every chart colour is darker, the dark slots step 1 and the light slots step 4 of their family, so every mark passes 3:1 on the white 60 card (lowest: indigo step 4, 3.01) */
 --color-data-viz-categorical-2:var(--palette-data-viz-violet-4);
 --color-data-viz-categorical-3:var(--palette-data-viz-indigo-1);
@@ -296,60 +296,60 @@
 --color-data-viz-sequential-7:var(--color-data-viz-sequential-violet-7);
 --color-data-viz-sequential-8:var(--color-data-viz-sequential-violet-8);
 --color-data-viz-sequential-9:var(--color-data-viz-sequential-violet-9);
---color-data-viz-sequential-violet-1:var(--palette-data-viz-violet-9);
---color-data-viz-sequential-violet-2:var(--palette-data-viz-violet-8);
---color-data-viz-sequential-violet-3:var(--palette-data-viz-violet-7);
---color-data-viz-sequential-violet-4:var(--palette-data-viz-violet-6);
---color-data-viz-sequential-violet-5:var(--palette-data-viz-violet-5);
---color-data-viz-sequential-violet-6:var(--palette-data-viz-violet-4);
---color-data-viz-sequential-violet-7:var(--palette-data-viz-violet-3);
---color-data-viz-sequential-violet-8:var(--palette-data-viz-violet-2);
---color-data-viz-sequential-violet-9:var(--palette-data-viz-violet-1);
---color-data-viz-sequential-indigo-1:var(--palette-data-viz-indigo-9);
---color-data-viz-sequential-indigo-2:var(--palette-data-viz-indigo-8);
---color-data-viz-sequential-indigo-3:var(--palette-data-viz-indigo-7);
---color-data-viz-sequential-indigo-4:var(--palette-data-viz-indigo-6);
---color-data-viz-sequential-indigo-5:var(--palette-data-viz-indigo-5);
---color-data-viz-sequential-indigo-6:var(--palette-data-viz-indigo-4);
---color-data-viz-sequential-indigo-7:var(--palette-data-viz-indigo-3);
---color-data-viz-sequential-indigo-8:var(--palette-data-viz-indigo-2);
---color-data-viz-sequential-indigo-9:var(--palette-data-viz-indigo-1);
---color-data-viz-sequential-azure-1:var(--palette-data-viz-azure-9);
---color-data-viz-sequential-azure-2:var(--palette-data-viz-azure-8);
---color-data-viz-sequential-azure-3:var(--palette-data-viz-azure-7);
---color-data-viz-sequential-azure-4:var(--palette-data-viz-azure-6);
---color-data-viz-sequential-azure-5:var(--palette-data-viz-azure-5);
---color-data-viz-sequential-azure-6:var(--palette-data-viz-azure-4);
---color-data-viz-sequential-azure-7:var(--palette-data-viz-azure-3);
---color-data-viz-sequential-azure-8:var(--palette-data-viz-azure-2);
---color-data-viz-sequential-azure-9:var(--palette-data-viz-azure-1);
---color-data-viz-sequential-teal-1:var(--palette-data-viz-teal-9);
---color-data-viz-sequential-teal-2:var(--palette-data-viz-teal-8);
---color-data-viz-sequential-teal-3:var(--palette-data-viz-teal-7);
---color-data-viz-sequential-teal-4:var(--palette-data-viz-teal-6);
---color-data-viz-sequential-teal-5:var(--palette-data-viz-teal-5);
---color-data-viz-sequential-teal-6:var(--palette-data-viz-teal-4);
---color-data-viz-sequential-teal-7:var(--palette-data-viz-teal-3);
---color-data-viz-sequential-teal-8:var(--palette-data-viz-teal-2);
---color-data-viz-sequential-teal-9:var(--palette-data-viz-teal-1);
---color-data-viz-sequential-terracotta-1:var(--palette-data-viz-terracotta-9);
---color-data-viz-sequential-terracotta-2:var(--palette-data-viz-terracotta-8);
---color-data-viz-sequential-terracotta-3:var(--palette-data-viz-terracotta-7);
---color-data-viz-sequential-terracotta-4:var(--palette-data-viz-terracotta-6);
---color-data-viz-sequential-terracotta-5:var(--palette-data-viz-terracotta-5);
---color-data-viz-sequential-terracotta-6:var(--palette-data-viz-terracotta-4);
---color-data-viz-sequential-terracotta-7:var(--palette-data-viz-terracotta-3);
---color-data-viz-sequential-terracotta-8:var(--palette-data-viz-terracotta-2);
---color-data-viz-sequential-terracotta-9:var(--palette-data-viz-terracotta-1);
---color-data-viz-sequential-rose-1:var(--palette-data-viz-rose-9);
---color-data-viz-sequential-rose-2:var(--palette-data-viz-rose-8);
---color-data-viz-sequential-rose-3:var(--palette-data-viz-rose-7);
---color-data-viz-sequential-rose-4:var(--palette-data-viz-rose-6);
---color-data-viz-sequential-rose-5:var(--palette-data-viz-rose-5);
---color-data-viz-sequential-rose-6:var(--palette-data-viz-rose-4);
---color-data-viz-sequential-rose-7:var(--palette-data-viz-rose-3);
---color-data-viz-sequential-rose-8:var(--palette-data-viz-rose-2);
---color-data-viz-sequential-rose-9:var(--palette-data-viz-rose-1);
+--color-data-viz-sequential-violet-1:var(--palette-data-viz-violet-4);
+--color-data-viz-sequential-violet-2:var(--palette-data-viz-violet-3);
+--color-data-viz-sequential-violet-3:var(--palette-data-viz-violet-2);
+--color-data-viz-sequential-violet-4:var(--palette-data-viz-violet-1);
+--color-data-viz-sequential-violet-5:var(--palette-data-viz-violet-deep-1);
+--color-data-viz-sequential-violet-6:var(--palette-data-viz-violet-deep-2);
+--color-data-viz-sequential-violet-7:var(--palette-data-viz-violet-deep-3);
+--color-data-viz-sequential-violet-8:var(--palette-data-viz-violet-deep-4);
+--color-data-viz-sequential-violet-9:var(--palette-data-viz-violet-deep-5);
+--color-data-viz-sequential-indigo-1:var(--palette-data-viz-indigo-4);
+--color-data-viz-sequential-indigo-2:var(--palette-data-viz-indigo-3);
+--color-data-viz-sequential-indigo-3:var(--palette-data-viz-indigo-2);
+--color-data-viz-sequential-indigo-4:var(--palette-data-viz-indigo-1);
+--color-data-viz-sequential-indigo-5:var(--palette-data-viz-indigo-deep-1);
+--color-data-viz-sequential-indigo-6:var(--palette-data-viz-indigo-deep-2);
+--color-data-viz-sequential-indigo-7:var(--palette-data-viz-indigo-deep-3);
+--color-data-viz-sequential-indigo-8:var(--palette-data-viz-indigo-deep-4);
+--color-data-viz-sequential-indigo-9:var(--palette-data-viz-indigo-deep-5);
+--color-data-viz-sequential-azure-1:var(--palette-data-viz-azure-4);
+--color-data-viz-sequential-azure-2:var(--palette-data-viz-azure-3);
+--color-data-viz-sequential-azure-3:var(--palette-data-viz-azure-2);
+--color-data-viz-sequential-azure-4:var(--palette-data-viz-azure-1);
+--color-data-viz-sequential-azure-5:var(--palette-data-viz-azure-deep-1);
+--color-data-viz-sequential-azure-6:var(--palette-data-viz-azure-deep-2);
+--color-data-viz-sequential-azure-7:var(--palette-data-viz-azure-deep-3);
+--color-data-viz-sequential-azure-8:var(--palette-data-viz-azure-deep-4);
+--color-data-viz-sequential-azure-9:var(--palette-data-viz-azure-deep-5);
+--color-data-viz-sequential-teal-1:var(--palette-data-viz-teal-4);
+--color-data-viz-sequential-teal-2:var(--palette-data-viz-teal-3);
+--color-data-viz-sequential-teal-3:var(--palette-data-viz-teal-2);
+--color-data-viz-sequential-teal-4:var(--palette-data-viz-teal-1);
+--color-data-viz-sequential-teal-5:var(--palette-data-viz-teal-deep-1);
+--color-data-viz-sequential-teal-6:var(--palette-data-viz-teal-deep-2);
+--color-data-viz-sequential-teal-7:var(--palette-data-viz-teal-deep-3);
+--color-data-viz-sequential-teal-8:var(--palette-data-viz-teal-deep-4);
+--color-data-viz-sequential-teal-9:var(--palette-data-viz-teal-deep-5);
+--color-data-viz-sequential-terracotta-1:var(--palette-data-viz-terracotta-4);
+--color-data-viz-sequential-terracotta-2:var(--palette-data-viz-terracotta-3);
+--color-data-viz-sequential-terracotta-3:var(--palette-data-viz-terracotta-2);
+--color-data-viz-sequential-terracotta-4:var(--palette-data-viz-terracotta-1);
+--color-data-viz-sequential-terracotta-5:var(--palette-data-viz-terracotta-deep-1);
+--color-data-viz-sequential-terracotta-6:var(--palette-data-viz-terracotta-deep-2);
+--color-data-viz-sequential-terracotta-7:var(--palette-data-viz-terracotta-deep-3);
+--color-data-viz-sequential-terracotta-8:var(--palette-data-viz-terracotta-deep-4);
+--color-data-viz-sequential-terracotta-9:var(--palette-data-viz-terracotta-deep-5);
+--color-data-viz-sequential-rose-1:var(--palette-data-viz-rose-4);
+--color-data-viz-sequential-rose-2:var(--palette-data-viz-rose-3);
+--color-data-viz-sequential-rose-3:var(--palette-data-viz-rose-2);
+--color-data-viz-sequential-rose-4:var(--palette-data-viz-rose-1);
+--color-data-viz-sequential-rose-5:var(--palette-data-viz-rose-deep-1);
+--color-data-viz-sequential-rose-6:var(--palette-data-viz-rose-deep-2);
+--color-data-viz-sequential-rose-7:var(--palette-data-viz-rose-deep-3);
+--color-data-viz-sequential-rose-8:var(--palette-data-viz-rose-deep-4);
+--color-data-viz-sequential-rose-9:var(--palette-data-viz-rose-deep-5);
 --color-data-viz-sequential-red-1:var(--palette-data-viz-red-9);
 --color-data-viz-sequential-red-2:var(--palette-data-viz-red-8);
 --color-data-viz-sequential-red-3:var(--palette-data-viz-red-7);
@@ -453,7 +453,6 @@
    elevation-2 for its solid twin (block above). On a base map the Drawer takes the map glass instead (3-C3, owner Dec 8; foundations/layout.css). */
 [data-theme="light"] .ifs-app-shell__panel .ifs-panel{background:transparent}
 [data-theme="light"] :is(.ifs-app-shell--panel-over,.ifs-app-shell--panel-rail) .ifs-app-shell__panel .ifs-panel,
-[data-theme="light"] .ifs-activity-panel--overlay .ifs-panel,
 [data-theme="light"] .ifs-drawer{background:var(--color-surface-elevation-2);backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
 /* Cooper button at rest (1-B2 D, owner Dec 7): the Light glow keeps its colour and rests further toward the end, 110% across (was 99%), so the
    copper starts later as in Dark; RTL mirrors it (button.css). A position, not a colour, so a component rule rather than a role. */
@@ -461,3 +460,10 @@
 /* Notification tray (owner Dec 10): over the Light drawer glass the tray takes its own role, the page colour at 85% (blur from .ifs-drawer);
    the cards and the stack layers read --color-surface-notification (data.css), so they need no Light rule. */
 [data-theme="light"] .ifs-notification-tray{background:var(--color-surface-notification-tray)}
+
+/* Avatars (7-V1 B, owner Dec 14): Light avatars use the Dark collaboration colours with white initials (--color-text-on-solid), so a person keeps one colour
+   in both themes. Scoped to .ifs-avatar only: cursors and other collaboration marks keep the Light family until 11-C1 is decided. */
+[data-theme="light"] .ifs-avatar{--color-collaboration-user-1:var(--palette-collaboration-user-1);--color-collaboration-user-2:var(--palette-collaboration-user-2);--color-collaboration-user-3:var(--palette-collaboration-user-3);--color-collaboration-user-4:var(--palette-collaboration-user-4);--color-collaboration-user-5:var(--palette-collaboration-user-5);--color-collaboration-user-6:var(--palette-collaboration-user-6);--color-collaboration-user-7:var(--palette-collaboration-user-7);--color-collaboration-user-8:var(--palette-collaboration-user-8);--color-collaboration-user-9:var(--palette-collaboration-user-9);--color-collaboration-user-10:var(--palette-collaboration-user-10);--color-collaboration-user-11:var(--palette-collaboration-user-11);--color-collaboration-user-12:var(--palette-collaboration-user-12);--color-collaboration-user-13:var(--palette-collaboration-user-13);--color-collaboration-user-14:var(--palette-collaboration-user-14);--color-collaboration-user-15:var(--palette-collaboration-user-15);--color-collaboration-user-16:var(--palette-core-0)}
+/* Panel items (LIGHT-ITEMS D, owner Dec 14): in Light, notification cards and version history cards stand out by a slight shadow (--elevation-1),
+   no outline; fills stay --color-surface-notification (white 60 / 75 / 50). The keyboard ring (data.css, activity.css) still replaces it on focus. Dark unchanged. */
+[data-theme="light"] :is(.ifs-notification,.ifs-version__card){box-shadow:var(--elevation-1)}

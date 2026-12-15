@@ -94,7 +94,7 @@
   const MONEY = [['Substation 12 rebuild', 19400000], ['Feeder upgrade, North', 600000], ['Pole replacement program', 3040000]];
   const column = opts => h(IFS.Table, { rowHeight: 40, columns: [{ key: 'n', title: 'Investment', width: '1fr' }, { key: 'v', title: 'Cost FY27', type: 'number', width: 'auto' }],
     rows: MONEY.map(([n, v], i) => ({ id: i, n, v: f.money(v, opts) })) });
-  const card = t => h(IFS.ContentCard, { size: 's', title: t, description: '6 investments · ' + f.fyRange(2027, 2031) });
+  const card = t => h(IFS.Card, { size: 's', title: t, description: '6 investments · ' + f.fyRange(2027, 2031) });
   const VIS = {
     'stay-calm-and-give-bad-news-with-the-way-out': () => h(IFS.InlineNotification, { type: 'warning', title: 'No plan fits all 14 constraints', action: 'Adjust constraints', closable: false }, 'The FY27 budget is the tightest: raising it by $2.1M finds a plan.'),
     'use-sentence-case-everywhere': () => card('Capex by fiscal year'),

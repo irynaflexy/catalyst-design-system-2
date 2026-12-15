@@ -7,14 +7,14 @@
 <title>Circular menu – Components – Catalyst Design System</title>
 <meta name="description" content="Circular menu: Two to four related actions around a point on a canvas node, each with a direction and a shortcut.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112256">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112256">
-<link rel="stylesheet" href="../assets/components.css?v=202612112256">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
 </head>
 <body data-root="../" data-page="circular-menu" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#actions">1 · Actions</a></div>
     <h1>Circular menu</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.17)</span><span><code>IFS.CircularMenu</code></span><span>Figma: circular-button-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.CircularMenu</code></span><span>Figma: circular-button-organism</span></div>
     <p class="d-lead">Two to four related actions around a point on a canvas node, each with a direction and a shortcut.</p>
     <div id="review-slot" data-component="CircularMenu"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="extras.jsx" data-index="0" data-name="CircularMenu"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/action-input-extras-circularmenu--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -48,12 +48,7 @@
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Circular menu the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="extras.jsx" data-index="0" data-name="CircularMenu" role="region" aria-label="CircularMenu variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -61,19 +56,14 @@
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
-    <div class="d-example" data-rows-of="states">
-      
-      <div class="d-stage" data-sample data-rows="states" data-gallery="extras.jsx" data-index="0" data-name="CircularMenu" role="region" aria-label="CircularMenu states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Circular menu yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
     <p class="d-soft">Circular menu is built from these parts. Each is part of it and is never placed on its own.</p>
     <h3 id="direction-buttons">Direction buttons</h3>
     <p class="d-soft">Each direction of the menu is a <code>CircularButton</code>: an action with its shortcut. It is part of CircularMenu and is never placed on its own; use CircularMenu.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="extras.jsx" data-index="0" data-name="CircularMenu" role="region" aria-label="CircularButton example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    <div data-spec-part="CircularButton"><p class="d-softer">The example loads with JavaScript.</p></div>
     <h4>How it behaves</h4><ul class="d-list d-soft"><li>Part of <a href="circular-menu.html">CircularMenu</a> (folded). <b>Deprecated:</b> <a href="circular-menu.html#direction-buttons">CircularButton</a> still works until 3.0 (warns once); pass <code>actions</code> to <a href="circular-menu.html">CircularMenu</a>. The direction buttons are described there.</li></ul>
     
   </section>
@@ -96,23 +86,12 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>CircularMenu</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'CircularMenu', figma: 'circular-button-organism (72:10235)', render: () =&gt; &lt;&gt;
-  &lt;Row label=&quot;4 / 3 / 2 buttons&quot;&gt;{[4, 3, 2].map(n =&gt; &lt;CircularMenu key={n} actions={acts(n)} /&gt;)}&lt;/Row&gt;
-  &lt;Row label=&quot;hover&quot;&gt;{dirs.map(d =&gt; &lt;CircularMenu key={d} actions={acts(4)} hover={d} /&gt;)}&lt;/Row&gt;
-  {/* Direction buttons (circular-button-molecule 72:9983; part of CircularMenu since Dec 7, IFS.CircularButton deprecated): rest, hover, pressed, disabled, focus */}
-  &lt;Row label=&quot;direction buttons: default / hover / pressed / disabled / focus&quot;&gt;{[undefined, 'hover', 'pressed', 'disabled', 'focus'].map(st =&gt; (
-    &lt;CircularMenu key={st || 'default'} actions={acts(4).map(a =&gt; ({ ...a, state: st === 'disabled' ? undefined : st, disabled: st === 'disabled' }))} /&gt;))}&lt;/Row&gt;
-  &lt;Row label=&quot;live (Mod+1…4)&quot;&gt;&lt;CircularMenu actions={[
-    { direction: 'top', label: 'Expand', hotkey: '⌘1', shortcut: 'Mod+1' }, { direction: 'right', label: 'Connect', hotkey: '⌘2', shortcut: 'Mod+2' },
-    { direction: 'bottom', label: 'Collapse', hotkey: '⌘3', shortcut: 'Mod+3' }, { direction: 'left', label: 'Back', hotkey: '⌘4', shortcut: 'Mod+4', disabled: true },
-  ]} onSelect={a =&gt; console.log('CircularMenu', a.label)} /&gt;&lt;/Row&gt;
-&lt;/&gt; });</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>actions</code></td><td><code>[]</code></td><td>[{ direction top|right|bottom|left, label, hotkey (display text, e.g. &quot;⌘1&quot;), shortcut (key combo, e.g. &quot;Mod+1&quot;, works while the menu is mounted), onSelect, disabled }]</td></tr><tr><td><code>onSelect</code></td><td><span class="d-softer">—</span></td><td>, disabled</td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td>(Escape)</td></tr><tr><td><code>hover</code></td><td><span class="d-softer">—</span></td><td>(force the hover wedge: direction — gallery, an action's own <code>state</code> hover|pressed|focus forces that look on its direction button — gallery)</td></tr><tr><td><code>autoFocus</code></td><td><span class="d-softer">—</span></td><td>(focus the first action).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>actions</code></td><td><code>[]</code></td><td>[{ direction top|right|bottom|left, label, hotkey (display text, e.g. &quot;⌘1&quot;), shortcut (key combo, e.g. &quot;Mod+1&quot;, works while the menu is mounted), onSelect, disabled }]</td></tr><tr><td><code>onSelect</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td>Escape</td></tr><tr><td><code>hover</code></td><td><span class="d-softer">—</span></td><td>force the hover wedge: direction — gallery; an action's own <code>state</code> hover|pressed|focus forces that look on its direction button — gallery</td></tr><tr><td><code>autoFocus</code></td><td><span class="d-softer">—</span></td><td>focus the first action</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.CircularMenu</code></summary><div class="d-kitnotes"><p>Figma: circular-button-organism (72:10235)</p><p>A radial menu of 2–4 directional actions around a point on a canvas node (more than 4 → use a menu).</p><p>Props: actions = [{ direction top|right|bottom|left, label, hotkey (display text, e.g. &quot;⌘1&quot;),</p><p>shortcut (key combo, e.g. &quot;Mod+1&quot;, works while the menu is mounted), onSelect, disabled }],</p><p>onSelect(action) (any action), onClose (Escape), hover (force the hover wedge: direction — gallery; an action's own <code>state</code></p><p>hover|pressed|focus forces that look on its direction button — gallery),</p><p>autoFocus (focus the first action). Arrow keys move between actions by direction; Enter/Space activate.</p><p>AC-8 (Figma refresh): a single-key shortcut (no Mod / Ctrl / Alt) runs only when IFS.shortcutAllowed(e) (not in a text field, shortcuts</p><p>on; <a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>). AC-9: focus goes back to where it was before the menu opened, on Esc and after an action, when focus was in the menu.</p><pre class="d-code"><code>function CircularMenu({ actions = [], onSelect, onClose, hover, autoFocus, className, style, ...rest })</code></pre></div></details>
   </section>
 
@@ -132,21 +111,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112256"></script>
-<script src="../data/components.js?v=202612112256"></script>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112256"></script>
-<script src="../assets/shell.js?v=202612112256"></script>
-<script src="../assets/gallery.js?v=202612112256"></script>
-<script src="../assets/curated.js?v=202612112256"></script>
-<script src="../assets/components.js?v=202612112256"></script>
-<script src="../assets/component-page.js?v=202612112256"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
+<script src="../assets/../data/pages/circular-menu.js"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
 </body>
 </html>

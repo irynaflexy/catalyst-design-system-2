@@ -7,14 +7,14 @@
 <title>Collaborator – Components – Catalyst Design System</title>
 <meta name="description" content="Collaborator: A specific row for one person on the collaborators list: their name, position and role.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112256">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112256">
-<link rel="stylesheet" href="../assets/components.css?v=202612112256">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
 </head>
 <body data-root="../" data-page="collaborator" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -25,17 +25,17 @@
 <div class="d-content">
 
   <header class="d-head">
-    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#collaboration">10 · Collaboration and comments</a></div>
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#legacy">10 · Collaboration and comments</a></div>
     <h1>Collaborator</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 11, 2026 (kit 2.0.17)</span><span><code>IFS.Collaborator</code></span><span>Figma: collaborator — a specific row for a person on the collaborators list.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.Collaborator</code></span><span>Figma: collaborator — a specific row for a person on the collaborators list.</span></div>
     <p class="d-lead">A specific row for one person on the collaborators list: their name, position and role.</p>
     <div id="review-slot" data-component="Collaborator"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="activity.jsx" data-index="7" data-name="Collaborator"><p class="d-softer">The live demo loads with JavaScript.</p></div>
-    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/activity-collaboration-collaborator--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    
   </section>
 
   <div class="d-tabset">
@@ -44,16 +44,11 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A collaborator row with invite status (the collaboration panel's own row is <a href="collaborator-row.html">CollaboratorRow</a>, a pattern part). A specific component (Figma lists it under Specific), not a legacy card.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>The row is a group named by the person, not a tab stop; its role select and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus.</li><li>Not clickable (CD-U3): the row has no Pressed state; Figma's Pressed variant is dropped (Figma clean-up list).</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>A row about one person (collaborators, assignees): use <a href="collaborator-row.html">CollaboratorRow</a>.</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Collaborator the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="activity.jsx" data-index="7" data-name="Collaborator" role="region" aria-label="Collaborator variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -61,12 +56,7 @@
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
-    <div class="d-example" data-rows-of="states">
-      
-      <div class="d-stage" data-sample data-rows="states" data-gallery="activity.jsx" data-index="7" data-name="Collaborator" role="region" aria-label="Collaborator states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Collaborator yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
@@ -77,6 +67,11 @@
     <h3 id="formatting">Formatting</h3>
     <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
   </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">Collaborator has close neighbours. Find the line that fits.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">A row about one person (collaborators, assignees).</td><td data-label="Use"><a href="collaborator-row.html">CollaboratorRow</a></td></tr></tbody></table></div>
+  </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
 <div class="cp-related"><div><h3>Components</h3><ul><li><a href="collaborator-row.html">CollaboratorRow</a></li><li><a href="collaborators-button.html">CollaboratorsButton</a></li><li><a href="collaborator-section.html">CollaboratorSection</a></li><li><a href="collaborators-panel.html">CollaboratorsPanel</a></li><li><a href="collaborators-menu.html">CollaboratorsMenu</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
@@ -86,26 +81,13 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Collaborator</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Collaborator', figma: 'collaborator (1440:6097) (legacy)', render: () =&gt; &lt;&gt;
-  {[undefined, 'hover', 'focus'].map(s =&gt; (
-    &lt;Row key={s || 'default'} label={s || 'default'}&gt;
-      &lt;Col w={300}&gt;&lt;Collaborator type=&quot;joined&quot; name=&quot;Name&quot; position=&quot;Position&quot; avatar={{ initials: 'IG' }} roles={ROLES} defaultRole=&quot;label&quot; state={s} /&gt;&lt;/Col&gt;
-      &lt;Col w={300}&gt;&lt;Collaborator type=&quot;awaiting&quot; name=&quot;Name&quot; position=&quot;Position&quot; avatar={{ initials: 'IG' }} roles={ROLES} defaultRole=&quot;label&quot; state={s} /&gt;&lt;/Col&gt;
-      &lt;Col w={300}&gt;&lt;Collaborator type=&quot;recommended&quot; name=&quot;Name&quot; position=&quot;Position&quot; avatar={{ initials: 'IG' }} onAdd={() =&gt; {}} state={s} /&gt;&lt;/Col&gt;
-    &lt;/Row&gt;
-  ))}
-  &lt;Row label=&quot;loading / icon-button&quot;&gt;
-    &lt;Col w={300}&gt;&lt;Collaborator loading roles={ROLES} defaultRole=&quot;label&quot; /&gt;&lt;/Col&gt;
-    &lt;Col w={300}&gt;&lt;Collaborator name=&quot;Name&quot; position=&quot;Position&quot; avatar={{ initials: 'IG' }} roles={ROLES} defaultRole=&quot;label&quot; iconButton={{ icon: 'system-trash-delete', label: 'Remove' }} /&gt;&lt;/Col&gt;
-  &lt;/Row&gt;
-&lt;/&gt; });</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>joined</code></td><td>joined|awaiting|recommended, name, position</td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td>, position</td></tr><tr><td><code>position</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props (default: Green joined, Awaiting, Black recommended), role / defaultRole / roles / onRoleChange (dropdown-item, joined + awaiting)</td></tr><tr><td><code>role</code></td><td><span class="d-softer">—</span></td><td>/ defaultRole / roles / onRoleChange (dropdown-item, joined + awaiting)</td></tr><tr><td><code>defaultRole</code></td><td><span class="d-softer">—</span></td><td>/ roles / onRoleChange (dropdown-item, joined + awaiting)</td></tr><tr><td><code>roles</code></td><td><span class="d-softer">—</span></td><td>/ onRoleChange (dropdown-item, joined + awaiting)</td></tr><tr><td><code>onRoleChange</code></td><td><span class="d-softer">—</span></td><td>(dropdown-item, joined + awaiting)</td></tr><tr><td><code>iconButton</code></td><td><span class="d-softer">—</span></td><td>{ icon, label, onClick } (show-icon-button)</td></tr><tr><td><code>onAdd</code></td><td><span class="d-softer">—</span></td><td>(recommended: &quot;+&quot; shown on hover/focus), loading</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Collaborator</code></summary><div class="d-kitnotes"><p>Figma: collaborator (1440:6097) — a specific row for a person on the collaborators list.</p><p>CD-13 (Figma refresh): the row is not a Tab stop and has no action of its own: it is a group named by the person; its role select</p><p>and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus.</p><p>Props: type joined|awaiting|recommended, name, position, avatar = Avatar props (default: Green joined, Awaiting, Black recommended),</p><p>role / defaultRole / roles / onRoleChange (dropdown-item, joined + awaiting), iconButton = { icon, label, onClick } (show-icon-button),</p><p>onAdd (recommended: &quot;+&quot; shown on hover/focus), loading, state hover|focus (gallery).</p><pre class="d-code"><code>function Collaborator({ type = 'joined', name, position, avatar, role, defaultRole, roles, onRoleChange, iconButton, onAdd, loading, state, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>joined</code></td><td>joined|awaiting|recommended</td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>position</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props (default: Green joined, Awaiting, Black recommended)</td></tr><tr><td><code>role</code></td><td><span class="d-softer">—</span></td><td>dropdown-item; joined + awaiting</td></tr><tr><td><code>defaultRole</code></td><td><span class="d-softer">—</span></td><td>dropdown-item; joined + awaiting</td></tr><tr><td><code>roles</code></td><td><span class="d-softer">—</span></td><td>dropdown-item; joined + awaiting</td></tr><tr><td><code>onRoleChange</code></td><td><span class="d-softer">—</span></td><td>dropdown-item; joined + awaiting</td></tr><tr><td><code>iconButton</code></td><td><span class="d-softer">—</span></td><td>{ icon, label, onClick } (show-icon-button)</td></tr><tr><td><code>onAdd</code></td><td><span class="d-softer">—</span></td><td>recommended: &quot;+&quot; shown on hover/focus</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Collaborator</code></summary><div class="d-kitnotes"><p>Figma: collaborator (1440:6097) — a specific row for a person on the collaborators list.</p><p>Deprecated (CN-10 B + USER-CARD note, until 3.0, warns once): the kit built this row twice; the one row is</p><p>IFS.CollaboratorRow (person { name, title, avatar, status joined|awaiting|suggested … }, control, onRoleChange, onAdd, onRemove).</p><p>Collaborator keeps its own drawing until 3.0, because its free <code>roles</code> list has no CollaboratorRow equivalent.</p><p>CD-13 (Figma refresh): the row is not a Tab stop and has no action of its own: it is a group named by the person; its role select</p><p>and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus.</p><p>Props: type joined|awaiting|recommended, name, position, avatar = Avatar props (default: Green joined, Awaiting, Black recommended),</p><p>role / defaultRole / roles / onRoleChange (dropdown-item, joined + awaiting), iconButton = { icon, label, onClick } (show-icon-button),</p><p>onAdd (recommended: &quot;+&quot; shown on hover/focus), loading, state hover|focus (gallery).</p><pre class="d-code"><code>function Collaborator({ type = 'joined', name, position, avatar, role, defaultRole, roles, onRoleChange, iconButton, onAdd, loading, state, className, ...rest })</code></pre></div></details>
   </section>
 
 
@@ -124,21 +106,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112256"></script>
-<script src="../data/components.js?v=202612112256"></script>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112256"></script>
-<script src="../assets/shell.js?v=202612112256"></script>
-<script src="../assets/gallery.js?v=202612112256"></script>
-<script src="../assets/curated.js?v=202612112256"></script>
-<script src="../assets/components.js?v=202612112256"></script>
-<script src="../assets/component-page.js?v=202612112256"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
+<script src="../assets/../data/pages/collaborator.js"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
 </body>
 </html>

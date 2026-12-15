@@ -7,14 +7,14 @@
 <title>Number field – Components – Catalyst Design System</title>
 <meta name="description" content="Number field: An amount or a count in a form: tabular figures, grouping when you leave the field and the compact amount under it (rule 14.22).">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112256">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112256">
-<link rel="stylesheet" href="../assets/components.css?v=202612112256">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
 </head>
 <body data-root="../" data-page="number-field" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Number field</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 11, 2026 (kit 2.0.17)</span><span><code>IFS.NumberField</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.NumberField</code></span></div>
     <p class="d-lead">An amount or a count in a form: tabular figures, grouping when you leave the field and the compact amount under it (<a href="../kit/guide/rules.html#r-14-22">rule 14.22</a>).</p>
     <div id="review-slot" data-component="NumberField"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="forms.jsx" data-index="2" data-name="NumberField"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/inputs-numberfield--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -48,30 +48,15 @@
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Number field the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="forms.jsx" data-index="2" data-name="NumberField" role="region" aria-label="NumberField variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
-
-    <div class="d-example" data-rows-of="sizes">
-      
-      <div class="d-stage" data-sample data-rows="sizes" data-gallery="forms.jsx" data-index="2" data-name="NumberField" role="region" aria-label="NumberField sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="sizes" hidden>One size: Number field has no <code>size</code> prop.</p>
+    <div data-spec-rows="sizes"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
-    <div class="d-example" data-rows-of="states">
-      
-      <div class="d-stage" data-sample data-rows="states" data-gallery="forms.jsx" data-index="2" data-name="NumberField" role="region" aria-label="NumberField states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Number field yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
@@ -96,34 +81,12 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>NumberField</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'NumberField', figma: 'none yet (code first: 2-B, owner Dec 7 + Dec 8; built on text-field-organism)', render: () =&gt; &lt;&gt;
-  &lt;Row label=&quot;required (rule 14.4)&quot;&gt;
-    {['l', 'm'].map(z =&gt; &lt;NumberField key={z} size={z} style={W} label=&quot;Budget for FY27&quot; format=&quot;money&quot; required /&gt;)}
-  &lt;/Row&gt;
-  &lt;Row label=&quot;money (exact in the field, compact under it)&quot;&gt;
-    {['l', 'm'].map(z =&gt; &lt;NumberField key={z} size={z} style={W} label=&quot;Budget for FY27&quot; format=&quot;money&quot; min={0} max={50000000} defaultValue={2400000} /&gt;)}
-  &lt;/Row&gt;
-  &lt;Row label=&quot;number + unit&quot;&gt;
-    {['l', 'm'].map(z =&gt; &lt;NumberField key={z} size={z} style={W} label=&quot;Customers affected&quot; suffix=&quot;customers&quot; defaultValue={4200} /&gt;)}
-  &lt;/Row&gt;
-  &lt;Row label=&quot;range error (min 0)&quot;&gt;
-    {['l', 'm'].map(z =&gt; &lt;NumberField key={z} size={z} style={W} label=&quot;Budget for FY28&quot; format=&quot;money&quot; min={0} defaultValue={-200} /&gt;)}
-  &lt;/Row&gt;
-  &lt;Row label=&quot;warning&quot;&gt;
-    {['l', 'm'].map(z =&gt; &lt;NumberField key={z} size={z} style={W} label=&quot;Budget for FY27&quot; format=&quot;money&quot; min={0} defaultValue={2400000}
-      warning=&quot;Above the FY27 envelope ($2.0M). You can still save.&quot; /&gt;)}
-  &lt;/Row&gt;
-  &lt;Row label=&quot;read-only / disabled&quot;&gt;
-    &lt;NumberField style={W} label=&quot;Approved budget&quot; format=&quot;money&quot; defaultValue={1250000} readOnly /&gt;
-    &lt;NumberField size=&quot;m&quot; style={W} label=&quot;Approved budget&quot; format=&quot;money&quot; defaultValue={1250000} disabled /&gt;
-  &lt;/Row&gt;
-&lt;/&gt; });</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>/ defaultValue (number or null) / onChange(number | null, event)</td></tr><tr><td><code>defaultValue</code></td><td><code>null</code></td><td>(number or null) / onChange(number | null, event)</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(number | null, event)</td></tr><tr><td><code>format</code></td><td><code>number</code></td><td>number|money (default number)</td></tr><tr><td><code>currency</code></td><td><span class="d-softer">—</span></td><td>(money, default the IFS.format currency), min, max</td></tr><tr><td><code>min</code></td><td><span class="d-softer">—</span></td><td>, max</td></tr><tr><td><code>max</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>step</code></td><td><code>1</code></td><td>(default 1), suffix</td></tr><tr><td><code>decimals</code></td><td><span class="d-softer">—</span></td><td>(fixed decimals shown on leaving), plus every TextField prop (size, label, hint, description, error (wins over the built-in messages), warning, readOnly, disabled, required, placeholder…).</td></tr><tr><td><code>suffix</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>warning</code></td><td><span class="d-softer">—</span></td><td>, readOnly, disabled, required, placeholder…</td></tr><tr><td><code>error</code></td><td><span class="d-softer">—</span></td><td>(wins over the built-in messages), warning, readOnly, disabled, required, placeholder…</td></tr><tr><td><code>onFocus</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onBlur</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onKeyDown</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>(number or null) / onChange(number | null, event)</td></tr><tr><td><code>defaultValue</code></td><td><code>null</code></td><td>(number or null) / onChange(number | null, event)</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>number | null, event</td></tr><tr><td><code>format</code></td><td><code>number</code></td><td>number|money (default number)</td></tr><tr><td><code>currency</code></td><td><span class="d-softer">—</span></td><td>money; default the IFS.format currency</td></tr><tr><td><code>min</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>max</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>step</code></td><td><code>1</code></td><td>default 1</td></tr><tr><td><code>decimals</code></td><td><span class="d-softer">—</span></td><td>(fixed decimals shown on leaving), plus every TextField prop (size, label, hint, description, error (wins over the built-in messages), warning, readOnly, disabled, required, placeholder…).</td></tr><tr><td><code>suffix</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>warning</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>error</code></td><td><span class="d-softer">—</span></td><td>wins over the built-in messages</td></tr><tr><td><code>onFocus</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onBlur</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onKeyDown</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.NumberField</code></summary><div class="d-kitnotes"><p>2-B: NumberField, a field for amounts and counts, on the TextField shell (no Figma component yet).</p><p>Number rules: tabular figures (2.11); thousands separators when you leave the field, plain digits while you type (8.27); a true minus</p><p>U+2212 (8.25); the code or unit as suffix (8.26: <code>suffix</code>, money defaults to the currency code); money shows the exact amount in the</p><p>field and the compact amount under it from $10,000 (8.25: &quot;$2.4M&quot;). Start-aligned in the field (tables stay end-aligned).</p><p>↑ / ↓ step by <code>step</code> (Shift: 10 × step). Range errors (min / max) and &quot;not a number&quot; use the normal field error (edge, icon, message).</p><p>Props: value / defaultValue (number or null) / onChange(number | null, event), format number|money (default number), currency (money; default</p><p>the IFS.format currency), min, max, step (default 1), suffix, decimals (fixed decimals shown on leaving), plus every TextField prop</p><p>(size, label, hint, description, error (wins over the built-in messages), warning, readOnly, disabled, required, placeholder…).</p><pre class="d-code"><code>function NumberField({ value, defaultValue = null, onChange, format = 'number', currency, min, max, step = 1, decimals, suffix, description, warning, error, onFocus, onBlur, onKeyDown, className, ...rest })</code></pre></div></details>
   </section>
 
@@ -143,21 +106,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112256"></script>
-<script src="../data/components.js?v=202612112256"></script>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112256"></script>
-<script src="../assets/shell.js?v=202612112256"></script>
-<script src="../assets/gallery.js?v=202612112256"></script>
-<script src="../assets/curated.js?v=202612112256"></script>
-<script src="../assets/components.js?v=202612112256"></script>
-<script src="../assets/component-page.js?v=202612112256"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
+<script src="../assets/../data/pages/number-field.js"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
 </body>
 </html>

@@ -125,7 +125,7 @@ body:not(.d-ready) .d-content { visibility: hidden; animation: d-show 0s linear 
 .d-section { display: flex; flex-direction: column; gap: var(--space-500); }
 /* Dec 7 ramp at Spacious: page title Display M 40 · section H1 32 · sub-section H3 22 · body M 16/24 · lead Body L 18/26 */
 .d-section > h2, .d-section__head > h2, .d-release__head > h2 { font: var(--font-heading-h1-medium); letter-spacing: var(--font-heading-h1-medium-tracking); }
-.d-section h3 { font: var(--font-heading-h3-medium); letter-spacing: var(--font-heading-h3-medium-tracking); }
+.d-section h3:not([data-sample] h3, .d-stage h3) { font: var(--font-heading-h3-medium); letter-spacing: var(--font-heading-h3-medium-tracking); } /* Dec 11: not headings drawn by the kit inside a live example */
 .d-section h4 { font: var(--font-heading-h4-semibold); letter-spacing: var(--font-heading-h4-semibold-tracking); }
 .d-soft { color: var(--color-text-soft); }
 .d-softer { color: var(--color-text-softer); }

@@ -51,6 +51,9 @@
 /* ---------- variants, sizes, states: one row per item, the visual beside its words ---------- */
 .cp-rows { display: flex; flex-direction: column; border-radius: var(--radius-card); border: var(--border-width-default) solid var(--color-border-soft); overflow: hidden; }
 .cp-row { display: grid; grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr); align-items: stretch; }
+/* Dec 11: wide rows (spec rowsWide: true) for tables, panels and trays: the picture takes the full width, its name and line below. */
+.cp-rows--wide .cp-row { grid-template-columns: minmax(0, 1fr); }
+.cp-rows--wide .cp-row__visual { justify-content: flex-start; overflow-x: auto; }
 .cp-row + .cp-row { border-block-start: var(--border-width-default) solid var(--color-border-soft); }
 .cp-row__visual { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-200); padding: var(--space-500); background: var(--color-surface-page); }
 .cp-row__text { display: flex; flex-direction: column; justify-content: center; gap: var(--space-100); padding: var(--space-400) var(--space-500); background: var(--color-surface-raised); }

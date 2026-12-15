@@ -7,14 +7,14 @@
 <title>Approval chain – Components – Catalyst Design System</title>
 <meta name="description" content="Approval chain: The approval history of a record: who approved what, in order.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112256">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112256">
-<link rel="stylesheet" href="../assets/components.css?v=202612112256">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
 </head>
 <body data-root="../" data-page="approval-chain" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#data-display">6 · Data display</a></div>
     <h1>Approval chain</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 11, 2026 (kit 2.0.17)</span><span><code>IFS.ApprovalChain</code></span><span>Figma: approval-chain-timeline — legacy; rebuilt as a configuration of the timeline base (activity-organism 3713:13396).</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.ApprovalChain</code></span><span>Figma: approval-chain-timeline — legacy; rebuilt as a configuration of the timeline base (activity-organism 3713:13396).</span></div>
     <p class="d-lead">The approval history of a record: who approved what, in order.</p>
     <div id="review-slot" data-component="ApprovalChain"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="activity.jsx" data-index="1" data-name="ApprovalChain"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/activity-collaboration-approvalchain--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -44,16 +44,11 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>One step in the display-only approval history in <a href="activity-panel.html">ActivityPanel</a> (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>).</li></ul></div></div>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>One step in the display-only approval history in <a href="activity-panel.html">ActivityPanel</a> (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Part of Timeline: the Approval chain preset.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Approval chain the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="activity.jsx" data-index="1" data-name="ApprovalChain" role="region" aria-label="ApprovalChain variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <p class="d-soft cp-na">One look: Approval chain has no variants.</p>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -61,12 +56,7 @@
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
-    <div class="d-example" data-rows-of="states">
-      
-      <div class="d-stage" data-sample data-rows="states" data-gallery="activity.jsx" data-index="1" data-name="ApprovalChain" role="region" aria-label="ApprovalChain states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Approval chain yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
@@ -86,36 +76,12 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>ApprovalChain</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'ApprovalChain', figma: 'approval-chain-timeline (1440:6174) (legacy) — built on activity-organism', render: () =&gt; &lt;&gt;
-  &lt;Row label=&quot;interactive&quot;&gt;
-    &lt;Col w={432}&gt;
-      &lt;ApprovalChain defaultSteps={[
-        { state: 'success', name: 'Rowan Fischer', position: 'Investment owner', avatar: { initials: 'AL', type: 'purple' }, date: 'May 9', comment: 'Looks good to me.' },
-        { state: 'awaiting', name: 'Ari Lane', position: 'Finance lead', avatar: { initials: 'ZK', type: 'light-purple' } },
-        { state: 'empty', name: 'Parker Diaz', position: 'Portfolio manager', avatar: { initials: 'IG', type: 'blue' } },
-      ]} /&gt;
-    &lt;/Col&gt;
-  &lt;/Row&gt;
-  &lt;Row label=&quot;all states&quot;&gt;
-    &lt;Col w={432}&gt;
-      &lt;ApprovalChain steps={[
-        { state: 'awaiting', name: 'Name', position: 'Position', avatar: { initials: 'ZK', type: 'light-purple' }, actions: { secondary: 'Secondary', primary: 'Primary' } },
-        { state: 'success', name: 'Name', position: 'Position', avatar: { initials: 'ZK', type: 'dark-pink' }, date: 'Date', comment: 'Comment', actions: { secondary: 'Secondary', primary: 'Primary' } },
-        { state: 'disabled', name: 'Name', position: 'Position', avatar: { initials: 'ZK', type: 'dark-pink' }, date: 'Date', comment: 'Comment', actions: { secondary: 'Secondary', primary: 'Primary' } },
-        { state: 'rejected', name: 'Name', position: 'Position', avatar: { initials: 'ZK', type: 'dark-blue' }, date: 'Date', comment: 'Comment', actions: { secondary: 'Secondary', primary: 'Primary' } },
-        { state: 'empty', name: 'Name', position: 'Position', avatar: { initials: 'ZK', type: 'dark-blue' } },
-        { state: 'setting', name: 'Name', position: 'Position', avatar: { initials: 'IG', type: 'green' }, roles: ['label', 'Approver', 'Reviewer'], role: 'label',
-          brief: 'Q1 Strategy Framework needs regulatory sign-off on 3 points…' },
-      ]} onChange={() =&gt; {}} /&gt;
-    &lt;/Col&gt;
-  &lt;/Row&gt;
-&lt;/&gt; });</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>steps</code></td><td><span class="d-softer">—</span></td><td>[{ key, state, name, position, avatar, date, comment, actions, role, roles, brief }], defaultSteps</td></tr><tr><td><code>defaultSteps</code></td><td><code>[]</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(steps) — demo only: in product screens the timeline is display-only history (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>); the chain people act on is ApprovalChainTable. onApprove(step, index) / onReject(step, index) also fire.</td></tr><tr><td><code>onApprove</code></td><td><span class="d-softer">—</span></td><td>(step, index) / onReject(step, index) also fire.</td></tr><tr><td><code>onReject</code></td><td><span class="d-softer">—</span></td><td>(step, index) also fire.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>steps</code></td><td><span class="d-softer">—</span></td><td>[{ key, state, name, position, avatar, date, comment, actions, role, roles, brief }]</td></tr><tr><td><code>defaultSteps</code></td><td><code>[]</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>demo only: in product screens the timeline is display-only history (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>); the chain people act on is ApprovalChainTable. onApprove(step, index) / onReject(step, index) also fire.</td></tr><tr><td><code>onApprove</code></td><td><span class="d-softer">—</span></td><td>(step, index) / onReject(step, index) also fire.</td></tr><tr><td><code>onReject</code></td><td><span class="d-softer">—</span></td><td>(step, index) also fire.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.ApprovalChain</code></summary><div class="d-kitnotes"><p>Figma: approval-chain-timeline (1440:6174) — legacy; rebuilt as a configuration of the timeline base (activity-organism 3713:13396).</p><p>Props: steps = [{ key, state, name, position, avatar, date, comment, actions, role, roles, brief }], defaultSteps,</p><p>onChange(steps) — demo only: in product screens the timeline is display-only history (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>); the chain people act on is ApprovalChainTable.</p><p>onApprove(step, index) / onReject(step, index) also fire.</p><pre class="d-code"><code>function ApprovalChain({ steps, defaultSteps = [], onChange, onApprove, onReject, className, ...rest })</code></pre></div></details>
   </section>
 
@@ -135,21 +101,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112256"></script>
-<script src="../data/components.js?v=202612112256"></script>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112256"></script>
-<script src="../assets/shell.js?v=202612112256"></script>
-<script src="../assets/gallery.js?v=202612112256"></script>
-<script src="../assets/curated.js?v=202612112256"></script>
-<script src="../assets/components.js?v=202612112256"></script>
-<script src="../assets/component-page.js?v=202612112256"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
+<script src="../assets/../data/pages/approval-chain.js"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
 </body>
 </html>

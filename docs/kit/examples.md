@@ -211,53 +211,19 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
-### UserCard
-```jsx
-  IFS_GALLERY.push({ name: 'UserCard', figma: 'user-card (1440:5059) (legacy)', render: () => <>
-    {[undefined, 'hover', 'drag', 'focus'].map(s => (
-      <Row key={s || 'default'} label={s || 'default'}>
-        <Col w={448}><UserCard name="Morgan Ashby" position="Planning engineer" avatar={{ initials: 'BD' }} state={s} onEdit={() => {}} /></Col>
-        {s !== 'drag' && <Col w={448}><UserCard type="owner" name="You" position="Planning engineer" avatar={{ initials: 'BD' }} date="Feb 10, 2026 09:14" state={s} /></Col>}
-      </Row>
-    ))}
-    <Row label="loading / check">
-      <Col w={448}><UserCard loading /></Col>
-      <Col w={448}><UserCard type="owner" loading date="x" /></Col>
-      <Col w={448}><UserCard name="Morgan Ashby" position="Planning engineer" avatar={{ initials: 'BD' }} checked badge={null} /></Col>
-    </Row>
-  </> });
-```
-
-### Collaborator
-```jsx
-  IFS_GALLERY.push({ name: 'Collaborator', figma: 'collaborator (1440:6097) (legacy)', render: () => <>
-    {[undefined, 'hover', 'focus'].map(s => (
-      <Row key={s || 'default'} label={s || 'default'}>
-        <Col w={300}><Collaborator type="joined" name="Name" position="Position" avatar={{ initials: 'IG' }} roles={ROLES} defaultRole="label" state={s} /></Col>
-        <Col w={300}><Collaborator type="awaiting" name="Name" position="Position" avatar={{ initials: 'IG' }} roles={ROLES} defaultRole="label" state={s} /></Col>
-        <Col w={300}><Collaborator type="recommended" name="Name" position="Position" avatar={{ initials: 'IG' }} onAdd={() => {}} state={s} /></Col>
-      </Row>
-    ))}
-    <Row label="loading / icon-button">
-      <Col w={300}><Collaborator loading roles={ROLES} defaultRole="label" /></Col>
-      <Col w={300}><Collaborator name="Name" position="Position" avatar={{ initials: 'IG' }} roles={ROLES} defaultRole="label" iconButton={{ icon: 'system-trash-delete', label: 'Remove' }} /></Col>
-    </Row>
-  </> });
-```
-
 ### FileCard
 ```jsx
   IFS_GALLERY.push({ name: 'FileCard', figma: 'file-card (1440:5465) (legacy)', render: () => <>
     <Row label="states / long name (middle truncation) + actions slot">
       <Col w={300}>
-        <FileCard name="2025 Board Planning Present.pdf" date="Jan 15, 2025" onDownload={() => {}} />
-        <FileCard name="2025 Board Planning Present.pdf" date="Jan 15, 2025" onDownload={() => {}} state="hover" />
-        <FileCard loading />
-        <FileCard name="2025 Board Planning Present.pdf" date="Jan 15, 2025" error onDelete={() => {}} onRetry={() => {}} />
+        <Card kind="file" name="2025 Board Planning Present.pdf" date="Jan 15, 2025" onDownload={() => {}} />
+        <Card kind="file" name="2025 Board Planning Present.pdf" date="Jan 15, 2025" onDownload={() => {}} state="hover" />
+        <Card kind="file" loading />
+        <Card kind="file" name="2025 Board Planning Present.pdf" date="Jan 15, 2025" error onDelete={() => {}} onRetry={() => {}} />
       </Col>
       <Col w={300}>
-        <FileCard name="2025 Board Planning Presentation — Strategic Business Case.pdf" date="Jan 15, 2025" onDownload={() => {}} />
-        <FileCard name="2025 Board Planning Presentation — Strategic Business Case.pdf" date="Jan 15, 2025" active
+        <Card kind="file" name="2025 Board Planning Presentation — Strategic Business Case.pdf" date="Jan 15, 2025" onDownload={() => {}} />
+        <Card kind="file" name="2025 Board Planning Presentation — Strategic Business Case.pdf" date="Jan 15, 2025" active
           actions={<IFS.Menu more label="More actions" items={[{ label: 'Download', icon: 'system-download' }, { label: 'Remove', icon: 'system-trash-delete', destructive: true }]} />} />
       </Col>
     </Row>
@@ -268,9 +234,9 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ```jsx
   IFS_GALLERY.push({ name: 'VersionCard', figma: 'version-card (2104:4022) (legacy)', render: () => <>
     <Row label="default / hover / loading">
-      <Col w={376}><VersionCard items={ITEMS} /></Col>
-      <Col w={376}><VersionCard items={ITEMS} state="hover" /></Col>
-      <Col w={376}><VersionCard items={ITEMS} loading /></Col>
+      <Col w={376}><Card kind="version" items={ITEMS} /></Col>
+      <Col w={376}><Card kind="version" items={ITEMS} state="hover" /></Col>
+      <Col w={376}><Card kind="version" items={ITEMS} loading /></Col>
     </Row>
   </> });
 ```
@@ -645,14 +611,6 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
-### DataVizIndicator
-```jsx
-  IFS_GALLERY.push({ name: 'DataVizIndicator', figma: 'indicator-atom (4440:32643)', render: () => <>
-    <Row label="types">{['default', 'selected', 'intended-target'].map(t => <DataVizIndicator key={t} type={t} />)}</Row>
-    <Row label="categorical slots">{[1, 2, 3, 4].map(c => <DataVizIndicator key={c} color={c} />)}</Row>
-  </> });
-```
-
 ### ValueLabel
 ```jsx
   IFS_GALLERY.push({ name: 'ValueLabel', figma: 'value-label-atom (4440:32611)', render: () => <>
@@ -731,18 +689,12 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
-### HistogramChart
-```jsx
-  IFS_GALLERY.push({ name: 'HistogramChart', figma: 'chart-histogram (9864:14012)', render: states(HistogramChart, { title: 'Project duration distribution', values: durations, binWidth: 10,
-    binFormat: a => `${a}`, valueLabel: 'Projects' }, 5) });
-```
-
 ### BarChart
 ```jsx
-  IFS_GALLERY.push({ name: 'BarChart', figma: 'chart-bar (9862:12961)', render: states(BarChart, { title: 'Outage minutes by region', data: outage, valueLabel: 'Outage minutes', sort: true }, 1) });
-
-  const bva = [{ label: 'FY23', budget: 11e6, actual: 10.2e6, reference: 11.8e6 }, { label: 'FY24', budget: 12.5e6, actual: 13.4e6, reference: 11.8e6 },
-    { label: 'FY25', budget: 14e6, actual: 15.2e6, reference: 15e6 }, { label: 'FY26', budget: 15.4e6, actual: 14.1e6, reference: 14.7e6 }];
+  IFS_GALLERY.push({ name: 'BarChart', figma: 'chart-bar (9862:12961)', render: () => <>
+    {states(BarChart, { title: 'Outage minutes by region', data: outage, valueLabel: 'Outage minutes', sort: true }, 1)()}
+    <Grid><BarChart title="Objective weighting" subtitle="Weight against target, max 40%" data={weights} valueLabel="Weight" track={40} format={v => `${v}%`} labelWidth={110} /></Grid>
+  </> });
 ```
 
 ### GroupedColumnChart
@@ -753,17 +705,21 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   const cat = [{ label: 'Q1', capital: 8e6, maintenance: 5e6, emergency: 2e6 }, { label: 'Q2', capital: 9e6, maintenance: 5.5e6, emergency: 2.4e6 },
     { label: 'Q3', capital: 10e6, maintenance: 6e6, emergency: 2e6 }, { label: 'Q4', capital: 11.2e6, maintenance: 7.1e6, emergency: 3.1e6, delta: { text: '+7% vs Q3', direction: 'down' } },
     { label: 'Q1 next', capital: 10.4e6, maintenance: 6.6e6, emergency: 2.2e6 }];
+  const stackedStates = states(StackedColumnChart, { title: 'Spend by category', data: cat, format: usdAxis,
+    series: [{ key: 'capital', label: 'Capital' }, { key: 'maintenance', label: 'Maintenance' }, { key: 'emergency', label: 'Emergency' }] }, 3);
+  const catSeries = [{ key: 'capital', label: 'Capital' }, { key: 'maintenance', label: 'Maintenance' }, { key: 'emergency', label: 'Emergency' }];
 ```
 
 ### StackedColumnChart
 ```jsx
-  IFS_GALLERY.push({ name: 'StackedColumnChart', figma: 'chart-stacked-column (9863:11139)', render: states(StackedColumnChart, { title: 'Spend by category', data: cat, format: usdAxis,
-    series: [{ key: 'capital', label: 'Capital' }, { key: 'maintenance', label: 'Maintenance' }, { key: 'emergency', label: 'Emergency' }] }, 3) });
-
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const ty = [128, 121, 134, 118, 112, 125, 108, 104, 117, 99, 96, 102], ly = [135, 130, 127, 131, 126, 129, 122, 125, 119, 121, 114, 118], pa = [124, 122, 123, 119, 116, 118, 114, 112, 113, 108, 106, 107];
-  const trend = months.map((m, i) => ({ label: m, ty: ty[i], ly: ly[i], avg: pa[i], lo: pa[i] - 6, hi: pa[i] + 6 }));
-  const plan = months.map((m, i) => ({ label: m, ty: ty[i], plan: 126 - i * 2 }));
+  IFS_GALLERY.push({ name: 'StackedColumnChart', figma: 'chart-stacked-column (9863:11139)', render: () => <>
+    {stackedStates()}
+    <Grid>{/* 8-B B: plan per column · DV-5 A: percent (100 % columns) and horizontal (100 % bars) */}
+      <StackedColumnChart title="Spend by category vs plan" data={cat.map((d, i) => ({ ...d, plan: [16e6, 17e6, 18e6, 19e6][i] }))} series={catSeries} format={usdAxis} tooltipFormat={usdFull} />
+      <StackedColumnChart title="Share of spend by category" data={cat} series={catSeries} percent format={usdAxis} tooltipFormat={usdFull} />
+      <StackedColumnChart title="Share of spend by category" subtitle="Horizontal 100 % bars" data={cat} series={catSeries} horizontal format={usdAxis} tooltipFormat={usdFull} />
+    </Grid>
+  </> });
 ```
 
 ### LineChart
@@ -780,50 +736,16 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
-### AreaChart
-```jsx
-  IFS_GALLERY.push({ name: 'AreaChart', figma: 'chart-area (9863:12167)', render: states(AreaChart, { title: 'Retained risk over time', data: risk, format: usdAxis,
-    series: [{ key: 'risk', label: 'Retained risk' }], referenceKey: 'peer' }, 9) });
-```
-
 ### PieChart
 ```jsx
   IFS_GALLERY.push({ name: 'PieChart', figma: 'chart-pie (9866:12309)', render: states(PieChart, { title: 'Spend share by asset type', format: usd, valueLabel: 'Spend',
     data: [{ label: 'Transformers', value: 48.6e6 }, { label: 'Lines', value: 34.6e6, delta: { text: '+2 pts vs FY25', direction: 'down' } }, { label: 'Substations', value: 26.9e6 }, { label: 'Other', value: 17.9e6, color: 'other' }] }, 1) });
 ```
 
-### DonutChart
-```jsx
-  IFS_GALLERY.push({ name: 'DonutChart', figma: 'chart-donut (9866:12774)', render: states(DonutChart, { title: 'Work orders by status', centerValue: '412', centerLabel: 'work orders', valueLabel: 'Work orders',
-    data: [{ label: 'Done', value: 223 }, { label: 'In progress', value: 103 }, { label: 'Open', value: 62 }, { label: 'Cancelled', value: 24, color: 'other' }] }, 1) });
-
-  const pts = [[20, 12], [23, 13.5], [26, 12.2], [43, 16], [53, 16.5], [75, 12.3], [75, 15.8], [92, 18.3], [95, 21.2], [120, 23.4], [121, 24.8], [150, 24.4], [160, 25], [190, 29.4]]
-    .map(([x, y], i) => ({ label: `Completed project ${i + 1}`, x, y: y * 1e6, series: 'done' }))
-    .concat([[57, 25.5], [70, 26.2], [71, 23.3], [78, 22.2], [90, 23.6], [100, 26.7], [102, 32.1], [143, 33], [165, 37], [188, 42.4]]
-      .map(([x, y], i) => ({ label: i === 6 ? 'Feeder 14 undergrounding' : `Project ${i + 1}`, x, y: y * 1e6, series: 'wip', size: 4 + (i % 4) * 3 })));
-```
-
 ### ScatterChart
 ```jsx
   IFS_GALLERY.push({ name: 'ScatterChart', figma: 'chart-scatter (9866:13245)', render: states(ScatterChart, { title: 'Cost vs duration by project', data: pts, format: usdAxis, xUnit: 'days', xLabel: 'Duration', yLabel: 'Cost',
     series: [{ key: 'done', label: 'Completed' }, { key: 'wip', label: 'In progress' }], xReference: 87, yReference: 21e6 }, 20) });
-```
-
-### BubbleChart
-```jsx
-  IFS_GALLERY.push({ name: 'BubbleChart', figma: 'chart-bubble (9866:13788)', render: () => <Grid>
-    <BubbleChart title="Cost vs duration, sized by customers" data={pts.filter(d => d.series === 'wip')} format={usdAxis} xUnit="days" xLabel="Duration" yLabel="Cost" sizeLabel="Customers (k)" />
-  </Grid> });
-
-  // BETA, not reviewed (owner Dec 10, DV-7 / DV-8): built from the Figma shots; may change after the data-viz review.
-  const usdK = v => IFS.format.money(v, { unit: 'K' }); // $10K
-  const box = [
-    { label: 'North', min: 8.1e3, q1: 10.6e3, median: 12.1e3, q3: 14.2e3, max: 17.2e3, peer: { q1: 10.9e3, median: 11.8e3, q3: 13.1e3 } },
-    { label: 'Coastal', min: 9.4e3, q1: 11.6e3, median: 13.4e3, q3: 15.6e3, max: 18.4e3, outliers: [5.2e3], peer: { q1: 13.2e3, median: 14.6e3, q3: 15.8e3 } },
-    { label: 'Central', min: 7.2e3, q1: 8.8e3, median: 10.4e3, q3: 12.1e3, max: 14.9e3, peer: { q1: 9.1e3, median: 10.1e3, q3: 11.4e3 } },
-    { label: 'Mountain', min: 11.1e3, q1: 13.5e3, median: 15.8e3, q3: 18.4e3, max: 21.6e3, outliers: [25.4e3], peer: { q1: 15.2e3, median: 16.6e3, q3: 17.9e3 }, delta: { text: '+$2.2K vs all regions', direction: 'up', tone: 'negative' } },
-    { label: 'Urban', min: 10.2e3, q1: 12.4e3, median: 14.1e3, q3: 16.8e3, max: 19.5e3, peer: { q1: 12.1e3, median: 13.6e3, q3: 14.9e3 } },
-  ];
 ```
 
 ### GaugeChart
@@ -843,6 +765,15 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'FunnelChart', figma: 'chart-funnel (9867:1065)', render: states(FunnelChart, { title: 'Project pipeline by stage',
     data: [{ label: 'Identified', value: 1240 }, { label: 'Scoped', value: 880, reference: 900 }, { label: 'Approved', value: 540, reference: 585 }, { label: 'In delivery', value: 310, reference: 360 }, { label: 'Completed', value: 190, reference: 230 }] }, 2) });
 
+  // DV-6 A (owner Dec 14): RadarChart, options × criteria on one scale (3–6 options, 5–8 criteria)
+  const radar = [{ label: 'Risk reduced', a: 9, b: 7, c: 4 }, { label: 'Cost', a: 3, b: 6, c: 9 }, { label: 'Value', a: 8, b: 7, c: 5 }, { label: 'Readiness', a: 5, b: 8, c: 9 }, { label: 'Customer impact', a: 9, b: 6, c: 3 }];
+```
+
+### RadarChart
+```jsx
+  IFS_GALLERY.push({ name: 'RadarChart', figma: 'chart-radar template (DV-6, Dec 14)', render: states(RadarChart, { title: 'Alternatives by criterion', data: radar, max: 10,
+    series: [{ key: 'a', label: 'Aggressive' }, { key: 'b', label: 'Median' }, { key: 'c', label: 'Minimal' }], optionLabel: 'Alternative' }, 1) });
+
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const hours = Array.from({ length: 12 }, (_, i) => `${i * 2}h`);
   const heat = days.map((d, r) => hours.map((h, c) => Math.round(2 + 7 * Math.exp(-((c - 8.5) ** 2) / 6) + ((r * 7 + c * 3) % 3) - (r > 4 ? 1 : 0))));
@@ -858,7 +789,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 
 ### BoxPlotChart
 ```jsx
-  IFS_GALLERY.push({ name: 'BoxPlotChart', figma: 'chart-box-plot (9866:14997) · Beta · not reviewed', render: states(BoxPlotChart, { title: 'Cost per km by region', data: box, format: usdK,
+  IFS_GALLERY.push({ name: 'BoxPlotChart', figma: 'chart-box-plot (9866:14997) · Not reviewed yet', render: states(BoxPlotChart, { title: 'Cost per km by region', data: box, format: usdK,
     tooltipFormat: v => IFS.format.money(v, { unit: 'K' }), valueLabel: 'Cost per km', emptyTitle: 'Insufficient data', emptyText: 'Not enough data to display this chart yet.' }, 3) });
 
   const programSpend = [
@@ -871,7 +802,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 
 ### TreemapChart
 ```jsx
-  IFS_GALLERY.push({ name: 'TreemapChart', figma: 'chart-treemap (9867:132) · Beta · not reviewed', render: states(TreemapChart, { title: 'Spend by program', data: programSpend, format: usd, valueLabel: 'Spend',
+  IFS_GALLERY.push({ name: 'TreemapChart', figma: 'chart-treemap (9867:132) · Not reviewed yet', render: states(TreemapChart, { title: 'Spend by program', data: programSpend, format: usd, valueLabel: 'Spend',
     groups: [{ key: 'net', label: 'Network assets' }, { key: 'field', label: 'Field operations', color: 'rose' }, { key: 'corp', label: 'Corporate', color: 'indigo' }],
     emptyTitle: 'Insufficient data', emptyText: 'Not enough data to display this chart yet.' }, 3) });
 
@@ -989,28 +920,48 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
+### Card
+(from the FileCard example)
+```jsx
+  IFS_GALLERY.push({ name: 'FileCard', figma: 'file-card (1440:5465) (legacy)', render: () => <>
+    <Row label="states / long name (middle truncation) + actions slot">
+      <Col w={300}>
+        <Card kind="file" name="2025 Board Planning Present.pdf" date="Jan 15, 2025" onDownload={() => {}} />
+        <Card kind="file" name="2025 Board Planning Present.pdf" date="Jan 15, 2025" onDownload={() => {}} state="hover" />
+        <Card kind="file" loading />
+        <Card kind="file" name="2025 Board Planning Present.pdf" date="Jan 15, 2025" error onDelete={() => {}} onRetry={() => {}} />
+      </Col>
+      <Col w={300}>
+        <Card kind="file" name="2025 Board Planning Presentation — Strategic Business Case.pdf" date="Jan 15, 2025" onDownload={() => {}} />
+        <Card kind="file" name="2025 Board Planning Presentation — Strategic Business Case.pdf" date="Jan 15, 2025" active
+          actions={<IFS.Menu more label="More actions" items={[{ label: 'Download', icon: 'system-download' }, { label: 'Remove', icon: 'system-trash-delete', destructive: true }]} />} />
+      </Col>
+    </Row>
+  </> });
+```
+
 ### StatCard
 ```jsx
   IFS_GALLERY.push({ name: 'StatCard', figma: 'stat-card-organism (3643:35055)', render: () => <>
     <Row label="m / s">
-      <StatCard style={{ width: 286 }} title="Title" value="Value" description="Description" trend="3%" />
-      <StatCard style={{ width: 286 }} size="s" title="Title" value="Value" description="Description" trend="3%" />
+      <Card kind="stat" style={{ width: 286 }} title="Title" value="Value" description="Description" trend="3%" />
+      <Card kind="stat" style={{ width: 286 }} size="s" title="Title" value="Value" description="Description" trend="3%" />
     </Row>
     <Row label="loading">
-      <StatCard style={{ width: 286 }} loading trend="3%" />
-      <StatCard style={{ width: 286 }} size="s" loading trend="3%" />
+      <Card kind="stat" style={{ width: 286 }} loading trend="3%" />
+      <Card kind="stat" style={{ width: 286 }} size="s" loading trend="3%" />
     </Row>
     <Row label="description inline">
-      <StatCard style={{ width: 286 }} descriptionPosition="inline" title="Title" value="Value" description="Description" trend="3%" />
-      <StatCard style={{ width: 286 }} descriptionPosition="inline" size="s" title="Title" value="Value" description="Description" trend="3%" />
+      <Card kind="stat" style={{ width: 286 }} descriptionPosition="inline" title="Title" value="Value" description="Description" trend="3%" />
+      <Card kind="stat" style={{ width: 286 }} descriptionPosition="inline" size="s" title="Title" value="Value" description="Description" trend="3%" />
     </Row>
     <Row label='compare (from → to; the arrow is read "to", CD-5)'>
-      <StatCard style={{ width: 286 }} title="Portfolio value" trend="4.8%" compare={{ from: '$2.14B', to: '$2.24B', fromLabel: 'Current', toLabel: 'Proposed' }} />
-      <StatCard style={{ width: 286 }} size="s" title="Portfolio value" trend="4.8%" compare={{ from: '$2.14B', to: '$2.24B' }} />
-      <StatCard style={{ width: 286 }} title="Risk score" compare={{ to: '6.4', toLabel: 'Current' }} description="No baseline selected" />
+      <Card kind="stat" style={{ width: 286 }} title="Portfolio value" trend="4.8%" compare={{ from: '$2.14B', to: '$2.24B', fromLabel: 'Current', toLabel: 'Proposed' }} />
+      <Card kind="stat" style={{ width: 286 }} size="s" title="Portfolio value" trend="4.8%" compare={{ from: '$2.14B', to: '$2.24B' }} />
+      <Card kind="stat" style={{ width: 286 }} title="Risk score" compare={{ to: '6.4', toLabel: 'Current' }} description="No baseline selected" />
     </Row>
     <Row label='badge / down (the trend is read "Down 12%", CD-5)'>
-      <StatCard style={{ width: 286 }} title="Budget" value="$4.2M" description="of $5M" trend="12%" trendDirection="down" badge={{ children: 'Over' }} />
+      <Card kind="stat" style={{ width: 286 }} title="Budget" value="$4.2M" description="of $5M" trend="12%" trendDirection="down" badge={{ children: 'Over' }} />
     </Row>
   </> });
 ```
@@ -1020,37 +971,37 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'ContentCard', figma: 'content-card-organism (3643:32067)', render: () => <>
     {[undefined, 'hover', 'drag', 'selected', 'focus', 'cooper'].map(s => (
       <Row key={s || 'default'} label={s || 'default'} style={{ gap: 'var(--space-600)', alignItems: 'flex-start' }}>
-        <ContentCard style={{ width: 332 }} state={s} {...cardProps('m')} />
-        <ContentCard style={{ width: 332 }} state={s} {...cardProps('s')} />
+        <Card kind="content" style={{ width: 332 }} state={s} {...cardProps('m')} />
+        <Card kind="content" style={{ width: 332 }} state={s} {...cardProps('s')} />
       </Row>
     ))}
     <Row label="loading" style={{ gap: 'var(--space-600)', alignItems: 'flex-start' }}>
-      <ContentCard style={{ width: 332 }} loading {...cardProps('m')} />
-      <ContentCard style={{ width: 332 }} loading {...cardProps('s')} />
+      <Card kind="content" style={{ width: 332 }} loading {...cardProps('m')} />
+      <Card kind="content" style={{ width: 332 }} loading {...cardProps('s')} />
     </Row>
     <Row label="avatar + icon" style={{ alignItems: 'flex-start' }}>
-      <ContentCard style={{ width: 332 }} avatar={{ name: 'Sam Okoro', type: 'blue' }} iconRight="arrow-right" title="Sam Okoro" description="Neighbouring asset manager" />
+      <Card kind="content" style={{ width: 332 }} avatar={{ name: 'Sam Okoro', type: 'blue' }} iconRight="arrow-right" title="Sam Okoro" description="Neighbouring asset manager" />
     </Row>
     <Row label="icon left / slots only" style={{ alignItems: 'flex-start' }}>
-      <ContentCard style={{ width: 332 }} iconLeft="arrow-caret-right-filled" title="{card-title}" description="{description}" />
-      <ContentCard style={{ width: 332 }} size="s" iconLeft="arrow-caret-right-filled" title="{card-title}" description="{description}" />
-      <ContentCard style={{ width: 332 }} top={<span className="t-body-m-regular" style={{ color: 'var(--color-text-soft)' }}>Top slot only</span>}
+      <Card kind="content" style={{ width: 332 }} iconLeft="arrow-caret-right-filled" title="{card-title}" description="{description}" />
+      <Card kind="content" style={{ width: 332 }} size="s" iconLeft="arrow-caret-right-filled" title="{card-title}" description="{description}" />
+      <Card kind="content" style={{ width: 332 }} top={<span className="t-body-m-regular" style={{ color: 'var(--color-text-soft)' }}>Top slot only</span>}
         bottom={<IFS.ProgressBar value={60} label="Progress" />} />
     </Row>
     <Row label="clickable with buttons (5-C): the title is one real link stretched over the card; the buttons are their own tab stops" style={{ alignItems: 'flex-start' }}>
-      <ContentCard style={{ width: 332 }} href="#investment" title="Northgate substation upgrade" description="Open the investment"
+      <Card kind="content" style={{ width: 332 }} href="#investment" title="Northgate substation upgrade" description="Open the investment"
         tertiaryAction={{ children: 'Compare' }} primaryAction={{ children: 'Approve' }} />
-      <ContentCard style={{ width: 332 }} onClick={() => {}} title="Grid reliability review" description="Opens the review"
+      <Card kind="content" style={{ width: 332 }} onClick={() => {}} title="Grid reliability review" description="Opens the review"
         iconButton={{ icon: 'system-dots-horizont', label: 'More actions' }} />
     </Row>
     <Row label="long title: one line with … and the full title in the Tooltip (CD-3, rule 2.12; hover or Tab to it)" style={{ alignItems: 'flex-start' }}>
-      <ContentCard style={{ width: 240 }} title="Northgate substation transformer replacement and feeder upgrade" description="Not clickable: the cut title takes focus" />
-      <ContentCard style={{ width: 240 }} onClick={() => {}} title="Grid reliability review for the northern service territory" description="Clickable"
+      <Card kind="content" style={{ width: 240 }} title="Northgate substation transformer replacement and feeder upgrade" description="Not clickable: the cut title takes focus" />
+      <Card kind="content" style={{ width: 240 }} onClick={() => {}} title="Grid reliability review for the northern service territory" description="Clickable"
         primaryAction={{ children: 'Open' }} />
     </Row>
     <Row label="control named by the title (CD-1)" style={{ alignItems: 'flex-start' }}>
-      <ContentCard style={{ width: 240 }} size="s" title="Include in scenario" description="Checkbox" control={<IFS.Checkbox />} />
-      <ContentCard style={{ width: 240 }} size="s" title="Show on map" description="Switch" control={<IFS.Switch size="s" />} />
+      <Card kind="content" style={{ width: 240 }} size="s" title="Include in scenario" description="Checkbox" control={<IFS.Checkbox />} />
+      <Card kind="content" style={{ width: 240 }} size="s" title="Show on map" description="Switch" control={<IFS.Switch size="s" />} />
     </Row>
     <CardMoveDemo />
     <CardDemo />
@@ -1079,20 +1030,20 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'NotificationCard', figma: 'notification-card (9943:5373); Notifications handover 2:118507', render: () => <>
     {['all', 'specific', 'grouped'].map(t => (
       <Row key={t} label={t} style={{ gap: 'var(--space-700)', alignItems: 'flex-start' }}>
-        {[false, true].map(r => <NotificationCard key={String(r)} style={{ width: 380 }} type={t} read={r} title="{title}" details="{details}" meta="{item} · {area}" time="{time}" count={t === 'grouped' ? 3 : undefined} onClick={() => {}} />)}
+        {[false, true].map(r => <Card kind="notification" key={String(r)} style={{ width: 380 }} type={t} read={r} title="{title}" details="{details}" meta="{item} · {area}" time="{time}" count={t === 'grouped' ? 3 : undefined} onClick={() => {}} />)}
       </Row>
     ))}
     <Row label="tag (category) · unavailable" style={{ alignItems: 'flex-start', gap: 'var(--space-700)' }}>
-      <NotificationCard style={{ width: 380 }} tag="My work" avatar={{ type: 'cooper' }} title="Cooper finished your draft" details="Business case is ready for your review"
+      <Card kind="notification" style={{ width: 380 }} tag="My work" avatar={{ type: 'cooper' }} title="Cooper finished your draft" details="Business case is ready for your review"
         meta="INV-2025-2210 · Grid Resilience 2027" time="10:52" onClick={() => {}} />
-      <NotificationCard style={{ width: 380 }} unavailable read avatar={{ initials: 'LN' }} title="L. Nguyen deleted INV-2025-0733" details="Removed from the plan"
+      <Card kind="notification" style={{ width: 380 }} unavailable read avatar={{ initials: 'LN' }} title="L. Nguyen deleted INV-2025-0733" details="Removed from the plan"
         meta="INV-2025-0733 · Pump Station Upgrade" time="Tue" />
     </Row>
     <Row label="group, plain stack: collapsed · expanded" style={{ alignItems: 'flex-start', gap: 'var(--space-700)' }}>
-      {[false, true].map(e => <div key={String(e)} style={{ width: 380 }}><NotificationCard {...NOTIF_STACK} defaultExpanded={e} /></div>)}
+      {[false, true].map(e => <div key={String(e)} style={{ width: 380 }}><Card kind="notification" {...NOTIF_STACK} defaultExpanded={e} /></div>)}
     </Row>
     <Row label="group, Cooper summary: collapsed · expanded" style={{ alignItems: 'flex-start', gap: 'var(--space-700)' }}>
-      {[false, true].map(e => <div key={String(e)} style={{ width: 380 }}><NotificationCard {...NOTIF_SUMMARY} defaultExpanded={e} /></div>)}
+      {[false, true].map(e => <div key={String(e)} style={{ width: 380 }}><Card kind="notification" {...NOTIF_SUMMARY} defaultExpanded={e} /></div>)}
     </Row>
   </> });
 ```
@@ -2392,24 +2343,6 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </IFS.Inline> });
 ```
 
-### SearchChatHistoryCard
-```jsx
-  IFS_GALLERY.push({ name: 'SearchChatHistoryCard', figma: 'search-chat-history-card [patterns] (67:120339)', render: () => <IFS.Inline gap="600" align="start" wrap style={stage}>
-    <Cap title="default · current chat · hover" w={360}><div><SearchChatHistoryCard title="Power line risk assessment" query="Risk" time="6h ago" /><SearchChatHistoryCard title="Risk Analysis" query="Risk" time="Now" currentChat /><SearchChatHistoryCard title="Power line risk evaluation" query="Risk" time="1d ago" state="hover" /></div></Cap>
-  </IFS.Inline> });
-```
-
-### ChatReminderCard
-```jsx
-  IFS_GALLERY.push({ name: 'ChatReminderCard', figma: 'chat-reminder-card [patterns] (12:265339)', render: () => <IFS.Inline gap="600" align="start" wrap style={stage}>
-    <Cap title="Default · active · hover" w={234}><div className="ifs-history__list">
-      <ChatReminderCard title="Inspect corrosion on TL-107 joint" badge="In 12 days" due="May 14" />
-      <ChatReminderCard title="Check thermal status of T-902" badge="In 4 days" due="May 2" active />
-      <ChatReminderCard title="Check for leaks on T-491 valve" badge="In 3 days" due="Apr 29" state="hover" onMore={() => {}} />
-    </div></Cap>
-  </IFS.Inline> });
-```
-
 ### HistoryPanel
 ```jsx
   IFS_GALLERY.push({ name: 'HistoryPanel', figma: 'history-panel-molecule "chat history" [patterns] (12:264137)', render: () => <IFS.Inline gap="600" align="start" wrap style={stage}>
@@ -2424,7 +2357,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ```jsx
   IFS_GALLERY.push({ name: 'FolderContent', figma: 'folder content [patterns] (12:264418)', render: () => <IFS.Inline gap="600" align="start" wrap style={stage}>
     <Cap title="type=reminders"><div className="ifs-cooper-surface" style={{ height: 480, borderRadius: 'var(--radius-floating-l)' }}><FolderContent type="reminders" title="Reminders" onCollapse={() => {}}>
-      {chats.filter(c => c.smart === 'reminders').map((c, i) => <ChatReminderCard key={c.id} title={c.title} badge={c.badge} due={c.due} active={i === 0} />)}</FolderContent></div></Cap>
+      {chats.filter(c => c.smart === 'reminders').map((c, i) => <ChatHistoryCard kind="reminder" key={c.id} title={c.title} badge={c.badge} due={c.due} active={i === 0} />)}</FolderContent></div></Cap>
     <Cap title="type=insight (Recommendations)"><div className="ifs-cooper-surface" style={{ height: 480, borderRadius: 'var(--radius-floating-l)' }}><FolderContent type="insight" title="Recommendations">
       {chats.filter(c => c.smart === 'recommendations').map(c => <ChatHistoryCard key={c.id} title={c.title} time={c.time} />)}</FolderContent></div></Cap>
     <Cap title="type=trash"><div className="ifs-cooper-surface" style={{ height: 480, borderRadius: 'var(--radius-floating-l)' }}><FolderContent type="trash" title="Trash">
@@ -2725,6 +2658,56 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   } });
 ```
 
+### HomeRowList
+```jsx
+  IFS_GALLERY.push({ name: 'HomeRowList', figma: 'home-row-card-organism [patterns] (244:117301)', render: () => <HomeRowList3 /> });
+  function HomeRowList3() {
+    const [rows, setRows] = React.useState(DECISIONS.slice(1));
+    const move = (from, to) => setRows(r => { const n = [...r]; const [m] = n.splice(from, 1); n.splice(to, 0, m); return n; });
+    const item = d => ({ id: d.id, ...card(d), metrics: metricsOf(d), onOpen: () => toast(`Opening ${d.title}`) });
+    const d = DECISIONS[0];
+    return (
+      <IFS.Stack gap="300">
+        <Row label="layout 3: hover, Tab, drag the handle or Space ↑ ↓ Space; the whole item opens" top><div style={{ width: 760 }}>
+          <IFS.Card kind="home-row" onMove={move} items={[{ ...item(d), cooper: 'First because reliability risk rose 12% this month' },
+            ...rows.map(r => ({ ...item(r), menu: [{ label: 'Dismiss', icon: 'system-close', onClick: () => toast(`Dismissed ${r.title}`) }] }))]} />
+        </div></Row>
+        <Row label="top item with a map (media)" top><div style={{ width: 760 }}>
+          <IFS.Card kind="home-row" items={[{ ...item(d), cooper: 'First because reliability risk rose 12% this month', media: <div style={{ height: 160 }}><MiniMap /></div> }]} />
+        </div></Row>
+        <Row label="hover · focus" top><div style={{ width: 760 }}><IFS.Stack gap="300">
+          <HomeRowCard type="lead" rank={1} {...item(d)} cooper="First because reliability risk rose 12% this month" state="hover" />
+          <ol className="ifs-home-list__rows"><li className="ifs-home-list__item"><HomeRowCard type="compact" rank={2} {...item(DECISIONS[1])} state="hover" /></li>
+            <li className="ifs-home-list__item"><HomeRowCard type="compact" rank={3} {...item(DECISIONS[2])} state="focus" /></li></ol>
+        </IFS.Stack></div></Row>
+        <Row label="loading" top><div style={{ width: 760 }}><IFS.Card kind="home-row" loading /></div></Row>
+      </IFS.Stack>
+    );
+  }
+  function HomeRowQueue({ width }) {
+    const [rows, setRows] = React.useState(DECISIONS.slice(1, 5));
+    const move = (from, to) => setRows(r => { const n = [...r]; const [m] = n.splice(from, 1); n.splice(to, 0, m); return n; });
+    return <IFS.Stack gap="200" style={{ width }}>
+      {rows.map((r, i) => <HomeRowCard key={r.id} rank={i + 1} {...card(r)} metrics={metricsOf(r)} onOpen={() => toast(`Opening ${r.title}`)}
+        onMove={move} menu={[{ label: 'Dismiss', icon: 'system-close', onClick: () => toast(`Dismissed ${r.title}`) }]} />)}
+    </IFS.Stack>;
+  }
+
+  const PLAN_TREE = [
+    { id: 'dc', label: 'Riverbend Water Capital Improvement Plan', children: [{ id: 'dc-1', label: 'Water mains 2027' }, { id: 'dc-2', label: 'Treatment plant upgrades' }] },
+    { id: 'wa', label: 'Riverbend Americas', children: [
+      { id: 'cot', label: 'Claude optimisation test' },
+      { id: 'demo', label: 'Demo portfolio', children: [{ id: 'demo-1', label: 'Demo scenario A' }] },
+      { id: 'el', label: 'Electrical', children: [{ id: 'el-d', label: 'Electrical Distribution' }, { id: 'el-t', label: 'Electrical Transmission' }] },
+      { id: 'eg', label: 'Electrical Generation', children: [{ id: 'eg-1', label: 'Thermal and gas' }] },
+    ] },
+    { id: 'dist', label: 'Distribution', children: [{ id: 'dist-1', label: 'Urban feeders' }] },
+  ];
+  const PLAN_SECTIONS = [{ label: 'Ad hoc plans', action: { icon: 'system-plus', label: 'Create ad hoc plan', onClick: () => toast('Create ad hoc plan') },
+    items: [{ id: 'ah1', label: 'All Transformer Investments' }, { id: 'ah2', label: 'Ridgeview Village — All Infrastructure' }, { id: 'ah3', label: 'Pluto Unit 4 Outage — 2026' }, { id: 'ah4', label: 'My investments' }] }];
+  const findNode = (nodes, id) => { for (const n of nodes) { if (n.id === id) return n; const r = n.children && findNode(n.children, id); if (r) return r; } return null; };
+```
+
 ### NotificationTray
 ```jsx
   IFS_GALLERY.push({ name: 'NotificationTray', figma: 'notifications-drawer (Notifications handover 2:111967)', render: () => {
@@ -2743,38 +2726,11 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
           hasUnread={all.some(n => !isRead(n))} onMarkAllRead={() => setReadIds(all.map(n => n.id))}
           empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions and follows show up here." />}>
           {shown.map(n => n.group
-            ? <IFS.NotificationCard {...card(n)} expanded={exp} onExpandedChange={setExp} group={n.group.map(card)} />
-            : <IFS.NotificationCard {...card(n)} />)}
+            ? <IFS.Card kind="notification" {...card(n)} expanded={exp} onExpandedChange={setExp} group={n.group.map(card)} />
+            : <IFS.Card kind="notification" {...card(n)} />)}
         </IFS.NotificationTray>
       </div>
     );
-  } });
-```
-
-### SmartSearch
-```jsx
-  IFS_GALLERY.push({ name: 'SmartSearch', figma: 'smart-search-organism (2145:3758)', render: () => {
-    const ph = 'Search strategy frameworks';
-    return <>
-      <IFS.Inline gap="600" align="start" wrap style={grid}>
-        {['text', 'voice'].map(t => (
-          <IFS.Stack gap="400" key={t}>
-            <span className="t-label-m-medium" style={{ color: 'var(--color-text-softer)' }}>Type={t}</span>
-            <SmartSearch type={t} placeholder={ph} />
-            <SmartSearch type={t} placeholder={ph} state="hover" />
-            <SmartSearch type={t} placeholder={ph} state="pressed" listening={t === 'voice'} />
-            <SmartSearch type={t} placeholder={ph} state="pressed" defaultValue={t === 'voice' ? 'Strategy…' : 'Strategy'} />
-            <SmartSearch type={t} placeholder={ph} defaultValue="Strategy plan" />
-            <SmartSearch type={t} placeholder={ph} state="pressed" defaultValue="Explain how our current pricing model impacts different customer segments" />
-            <SmartSearch type={t} placeholder={ph} disabled />
-            {t === 'voice' && <SmartSearch type={t} placeholder={ph} recording defaultValue="Show the feeders" />}
-            <SmartSearch type={t} placeholder={ph} state="focus" />
-          </IFS.Stack>
-        ))}
-      </IFS.Inline>
-      <Row label="size s (28, explore-header)"><SmartSearch size="s" width={248} placeholder="Search" /><SmartSearch size="s" width={248} defaultValue="Northgate" /></Row>
-      <Row label="live, with suggestions"><div style={{ height: 300 }}><SmartSearch placeholder="Search ideas" suggestions={QUESTIONS} onSubmit={v => IFS.toast({ title: `Asked: ${v}` })} /></div></Row>
-    </>;
   } });
 ```
 
@@ -2880,7 +2836,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'TableToolbar', figma: 'table card bar [patterns] (95:106479)', render: () => (
     <div style={{ width: 1000, padding: 'var(--space-400)', borderRadius: 'var(--radius-floating)', background: 'var(--color-surface-secondary)' }}>
       <TableToolbar filter={<IFS.SegmentedControl size="m" aria-label="Filter ideas" options={[{ value: 'all', label: 'All ideas', counter: 11 }, { value: 'p', label: 'Project ideas', counter: 8 }, { value: 'g', label: 'Program ideas', counter: 3 }]} />}
-        search={<SmartSearch placeholder="Search ideas" />} onConfigure={() => {}} />
+        search={<CooperSearch placeholder="Search ideas" />} onConfigure={() => {}} />
     </div>
   ) });
 ```
@@ -3312,7 +3268,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       return <>
         <Row label="loading"><Button size="s" onClick={() => setLoading(l => !l)}>{loading ? 'Finish loading' : 'Reload'}</Button></Row>
         <Row label="wrapped around content">
-          <div style={{ width: 286 }}><Skeleton loading={loading} label="stat" skeleton={<StatCard size="s" loading />}><StatCard size="s" title="Total capex" value="$4.2M" trend="+4%" /></Skeleton></div>
+          <div style={{ width: 286 }}><Skeleton loading={loading} label="stat" skeleton={<Card kind="stat" size="s" loading />}><Card kind="stat" size="s" title="Total capex" value="$4.2M" trend="+4%" /></Skeleton></div>
           <div style={{ width: 286 }}><Skeleton loading={loading} label="results" /></div>
         </Row>
       </>;

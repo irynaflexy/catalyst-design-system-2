@@ -7,14 +7,14 @@
 <title>Popover – Components – Catalyst Design System</title>
 <meta name="description" content="Popover: Small content anchored to a control: a list, a picker or a short form.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112256">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
+<link rel="stylesheet" href="../assets/light.css?v=202612150110">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612150110">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612150110">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112256">
-<link rel="stylesheet" href="../assets/components.css?v=202612112256">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
+<link rel="stylesheet" href="../assets/site.css?v=202612150110">
+<link rel="stylesheet" href="../assets/components.css?v=202612150110">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612150110">
 </head>
 <body data-root="../" data-page="popover" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">4 · Containers and overlays</a></div>
     <h1>Popover</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.17)</span><span><code>IFS.Popover</code></span><span>Figma: popover-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 11, 2026 (kit 2.1.0)</span><span><code>IFS.Popover</code></span><span>Figma: popover-organism</span></div>
     <p class="d-lead">Small content anchored to a control: a list, a picker or a short form.</p>
     <div id="review-slot" data-component="Popover"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="surfaces.jsx" data-index="6" data-name="Popover"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/surfaces-feedback-popover--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -48,21 +48,11 @@
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Popover the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="surfaces.jsx" data-index="6" data-name="Popover" role="region" aria-label="Popover variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
-    <p class="d-soft"><code>size="m"</code> M (default) · <code>size="s"</code> S.</p>
-    <div class="d-example" data-rows-of="sizes">
-      
-      <div class="d-stage" data-sample data-rows="sizes" data-gallery="surfaces.jsx" data-index="6" data-name="Popover" role="region" aria-label="Popover sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="sizes" hidden>The kit gallery has no size row for Popover yet; the sizes are listed above.</p>
+    <div data-spec-rows="sizes"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
@@ -87,32 +77,12 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Popover</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Popover', figma: 'popover-organism (4394:56471)', render: () =&gt; &lt;&gt;
-  &lt;Row label=&quot;default&quot; top&gt;&lt;Popover inline title=&quot;{title}&quot; count={3} search onFilter={() =&gt; {}} style={{ height: 360 }} /&gt;&lt;/Row&gt;
-  &lt;Row label=&quot;controlled search (clearable)&quot; top&gt;&lt;SurfPopoverSearch /&gt;&lt;/Row&gt;
-  &lt;Row label='size=&quot;s&quot;: compact, small pick lists (3-B, owner Dec 8) · with and without a title' top&gt;
-    &lt;Popover inline size=&quot;s&quot; title=&quot;More filters&quot; count={4}&gt;
-      &lt;div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}&gt;{['Shaping', 'Under review', 'Grid reliability', 'Has risk'].map(n =&gt; &lt;IFS.Chip key={n}&gt;{n}&lt;/IFS.Chip&gt;)}&lt;/div&gt;
-    &lt;/Popover&gt;
-    &lt;Popover inline size=&quot;s&quot; showClose={false} aria-label=&quot;Applied filters&quot;&gt;
-      &lt;div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}&gt;{['Shaping', 'Under review'].map(n =&gt; &lt;IFS.Chip key={n}&gt;{n}&lt;/IFS.Chip&gt;)}&lt;/div&gt;
-    &lt;/Popover&gt;
-  &lt;/Row&gt;
-  &lt;Live&gt;
-    &lt;Popover trigger={&lt;Button iconRight=&quot;arrow-chevron-down&quot;&gt;16 Documents&lt;/Button&gt;} title=&quot;Documents&quot; count={16} search onFilter={() =&gt; {}}&gt;
-      &lt;Filler h={80}&gt;Esc, outside click or ✕ closes.&lt;/Filler&gt;
-    &lt;/Popover&gt;
-    &lt;Popover trigger={&lt;Button iconRight=&quot;arrow-chevron-down&quot;&gt;Sort&lt;/Button&gt;} showClose={false} size=&quot;s&quot;&gt;
-      &lt;Filler h={40}&gt;No title: the dialog is named by its trigger, &quot;Sort&quot; (SF-4).&lt;/Filler&gt;
-    &lt;/Popover&gt;
-  &lt;/Live&gt;
-&lt;/&gt; });</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>trigger</code></td><td><span class="d-softer">—</span></td><td>(element, click toggles), open / defaultOpen / onOpenChange</td></tr><tr><td><code>open</code></td><td><span class="d-softer">—</span></td><td>/ defaultOpen / onOpenChange</td></tr><tr><td><code>defaultOpen</code></td><td><span class="d-softer">—</span></td><td>/ onOpenChange</td></tr><tr><td><code>onOpenChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>align</code></td><td><code>start</code></td><td>start|end</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>m (default) | s: the compact popover for small pick lists (3-B compact popover): 280 wide, a compact header (title Label/M in text soft, a 16 counter, no divider) and tighter content; the title stays optional.</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(Title slot, absent = show-title off)</td></tr><tr><td><code>count</code></td><td><span class="d-softer">—</span></td><td>(counter-atom), showClose</td></tr><tr><td><code>showClose</code></td><td><code>true</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>search</code></td><td><span class="d-softer">—</span></td><td>(show-search: true or placeholder string)</td></tr><tr><td><code>searchValue</code></td><td><span class="d-softer">—</span></td><td>/ onSearchChange(value) to control it (onSearch = alias), the field is the kit Search (5-P1, Esc clears)</td></tr><tr><td><code>onSearchChange</code></td><td><span class="d-softer">—</span></td><td>(value) to control it (onSearch = alias), the field is the kit Search (5-P1, Esc clears)</td></tr><tr><td><code>onSearch</code></td><td><span class="d-softer">—</span></td><td>alias</td></tr><tr><td><code>onFilter</code></td><td><span class="d-softer">—</span></td><td>(show-filter: the in-field FilterButton, filtersApplied = its dot)</td></tr><tr><td><code>filtersApplied</code></td><td><span class="d-softer">—</span></td><td>its dot</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>(Content slot), width</td></tr><tr><td><code>width</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>(renders the card alone — gallery).</td></tr><tr><td><code>'aria-label'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>'aria-labelledby'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>trigger</code></td><td><span class="d-softer">—</span></td><td>element; click toggles</td></tr><tr><td><code>open</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultOpen</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onOpenChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>align</code></td><td><code>start</code></td><td>start|end</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>m (default) | s: the compact popover for small pick lists (3-B compact popover): 280 wide, a compact header (title Label/M in text soft, a 16 counter, no divider) and tighter content; the title stays optional.</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>Title slot; absent = show-title off</td></tr><tr><td><code>count</code></td><td><span class="d-softer">—</span></td><td>counter-atom</td></tr><tr><td><code>showClose</code></td><td><code>true</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>search</code></td><td><span class="d-softer">—</span></td><td>show-search: true or placeholder string</td></tr><tr><td><code>searchValue</code></td><td><span class="d-softer">—</span></td><td>to control it (onSearch = alias), the field is the kit Search (5-P1, Esc clears)</td></tr><tr><td><code>onSearchChange</code></td><td><span class="d-softer">—</span></td><td>(value) to control it (onSearch = alias), the field is the kit Search (5-P1, Esc clears)</td></tr><tr><td><code>onSearch</code></td><td><span class="d-softer">—</span></td><td>alias</td></tr><tr><td><code>onFilter</code></td><td><span class="d-softer">—</span></td><td>show-filter: the in-field FilterButton; filtersApplied = its dot</td></tr><tr><td><code>filtersApplied</code></td><td><span class="d-softer">—</span></td><td>its dot</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Content slot</td></tr><tr><td><code>width</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>renders the card alone — gallery</td></tr><tr><td><code>'aria-label'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>'aria-labelledby'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.Popover</code></summary><div class="d-kitnotes"><p>Figma: popover-organism (4394:56471)</p><p>Props: trigger (element, click toggles), open / defaultOpen / onOpenChange, align start|end,</p><p>title (Title slot, absent = show-title off), count (counter-atom), showClose,</p><p>search (show-search: true or placeholder string), searchValue / onSearchChange(value) to control it (onSearch = alias),</p><p>the field is the kit Search (5-P1, Esc clears), onFilter (show-filter: the in-field FilterButton, filtersApplied = its dot),</p><p>children (Content slot), width, inline (renders the card alone — gallery). Esc / outside click / ✕ close.</p><p>Name: role=&quot;dialog&quot; is named by the title (aria-labelledby, a string or a node); with no title, by the trigger. An inline popover</p><p>with no title takes aria-label / aria-labelledby from the screen.</p><p>size m (default) | s: the compact popover for small pick lists (3-B compact popover): 280 wide, a compact header (title Label/M in</p><p>text soft, a 16 counter, no divider) and tighter content; the title stays optional. ChipRow's &quot;+N&quot; uses it.</p><pre class="d-code"><code>function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, filtersApplied, children, width, inline, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, className, style })</code></pre></div></details>
   </section>
 
@@ -132,21 +102,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112256"></script>
-<script src="../data/components.js?v=202612112256"></script>
+<script src="../data/tokens.js?v=202612150110"></script>
+<script src="../data/components.js?v=202612150110"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112256"></script>
-<script src="../assets/shell.js?v=202612112256"></script>
-<script src="../assets/gallery.js?v=202612112256"></script>
-<script src="../assets/curated.js?v=202612112256"></script>
-<script src="../assets/components.js?v=202612112256"></script>
-<script src="../assets/component-page.js?v=202612112256"></script>
+<script src="../assets/decided-icons.js?v=202612150110"></script>
+<script src="../assets/shell.js?v=202612150110"></script>
+<script src="../assets/gallery.js?v=202612150110"></script>
+<script src="../assets/curated.js?v=202612150110"></script>
+<script src="../assets/components.js?v=202612150110"></script>
+<script src="../assets/../data/pages/popover.js"></script>
+<script src="../assets/component-page.js?v=202612150110"></script>
 </body>
 </html>
