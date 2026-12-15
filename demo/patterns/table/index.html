@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table – Pattern prototype</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<!-- IFS-KIT -->
+<link rel="stylesheet" href="../../../dist/ifs-ds.css">
+<script src="../../../dist/ifs-ds.js"></script>
+<!-- /IFS-KIT -->
+<style>
+/* Layout only. Tokens only. */
+html, body, #root { margin: 0; height: 100%; background: var(--color-surface-canvas); color: var(--color-text); }
+.app { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.muted { margin: 0; color: var(--color-text-soft); }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-200); flex-wrap: wrap; }
+/* The "Not in DS" marker: a dashed box that says what the kit is missing (head-start brief). */
+.not-in-ds { box-sizing: border-box; border: var(--border-width-default) dashed var(--color-border-strong); border-radius: var(--radius-card);
+  padding: var(--space-300); display: flex; flex-direction: column; gap: var(--space-100); color: var(--color-text-soft); }
+.not-in-ds strong { color: var(--color-text); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/* Table pattern: first full-screen prototype (head start, Dec 15). Every part is a kit component; this file only lays them out.
+   Screens (hash): #library · #ideas · #investment · #approvals · #states. Display settings (the gear): theme and density. */
+const { useState } = React;
+
+// ── theme + density: user settings (Display settings, as in the demo shell); ~light / ~compact in the address also work ──
+function initialTheme() { const m = location.hash.match(/~(dark|light)/); if (m) return m[1]; try { return localStorage.getItem('catalyst-demo-theme') || 'dark'; } catch (e) { return 'dark'; } }
+IFS.setTheme(initialTheme());
+const dm = location.hash.match(/~(spacious|comfortable|compact)/); if (dm) IFS.setDensity(dm[1]);
+const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+const toast = (title, more) => IFS.toast({ title, ...more });
+
+const STAGES = [
+  { value: 'home', label: 'Home' }, { value: 'value', label: 'Value', href: '#library' }, { value: 'explore', label: 'Explore' },
+  { value: 'build', label: 'Build', href: '#ideas' }, { value: 'plan', label: 'Plan', href: '#investment' }, { value: 'results', label: 'Results' },
+];
+const STAGE_SCREEN = { value: 'library', build: 'ideas', plan: 'investment' };
+const go = id => { location.hash = id; };
+const navStage = v => (STAGE_SCREEN[v] ? go(STAGE_SCREEN[v]) : toast('This stage isn’t part of this prototype'));
+const USER = { initials: 'AR', name: 'Alex Rivera' };
+
+function DisplaySettings({ open, onClose }) {
+  const { Modal, RadioGroup, Stack } = IFS;
+  const [start, setStart] = useState({ t: currentTheme(), d: IFS.getDensity() });
+  const [t, setT] = useState(currentTheme());
+  const [d, setD] = useState(IFS.getDensity());
+  React.useEffect(() => { if (open) { const s = { t: currentTheme(), d: IFS.getDensity() }; setStart(s); setT(s.t); setD(s.d); } }, [open]);
+  const cancel = () => { IFS.setTheme(start.t); IFS.setDensity(start.d); onClose(); };
+  const save = () => { try { localStorage.setItem('catalyst-demo-theme', t); } catch (e) {} onClose(); };
+  return <Modal open={open} onOpenChange={o => { if (!o) cancel(); }} title="Display settings" size="s"
+    secondaryAction={{ label: 'Cancel', onClick: cancel }} primaryAction={{ label: 'Save', onClick: save }}>
+    <Stack gap="stack">
+      <RadioGroup label="Theme" description="Only you see this setting." value={t} onChange={v => { setT(v); IFS.setTheme(v); }}
+        options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
+      <RadioGroup label="Density" description="Changes text size and spacing in every table." value={d} onChange={v => { setD(v); IFS.setDensity(v); }}
+        options={[{ value: 'spacious', label: 'Spacious' }, { value: 'comfortable', label: 'Comfortable (default)' }, { value: 'compact', label: 'Compact' }]} />
+    </Stack>
+  </Modal>;
+}
+
+const navBar = (stage, onSettings) => <IFS.NavBar stages={STAGES} value={stage} onChange={navStage} hasNotifications user={USER}
+  onSearch={() => toast('Global search is its own pattern')} onSettings={onSettings} onNotifications={() => toast('Notifications are their own pattern')} />;
+
+// ── sample data (made up) ──
+const d = s => new Date(`${s}T00:00`);
+const today = new Date();
+const ago = n => new Date(today.getFullYear(), today.getMonth(), today.getDate() - n);
+const fmt = v => IFS.format.date(v);
+const P = {
+  ar: { name: 'Alex Rivera', initials: 'AR', type: 'blue' }, sk: { name: 'Sam Kowalski', initials: 'SK', type: 'orange' },
+  jl: { name: 'Jordan Lee', initials: 'JL', type: 'purple' }, mo: { name: 'Morgan Okafor', initials: 'MO', type: 'green' },
+};
+
+const FRAMEWORKS = [
+  { id: 'f1', name: 'Value framework 2026', status: { type: 'green', label: 'Active' }, modified: d('2026-01-15'), models: 14, measures: 52, by: P.sk },
+  { id: 'f2', name: 'Value framework 2027 draft', status: { type: 'orange', label: 'Pending approval', count: '3/7' }, modified: d('2026-01-10'), models: 12, measures: 47, by: P.ar },
+  { id: 'f3', name: 'Cost focus 2027', status: { type: 'gray', label: 'Draft' }, stage: 'Input', modified: d('2025-12-18'), models: 12, measures: 42, by: P.ar },
+  { id: 'f4', name: 'Resilience update', status: { type: 'gray', label: 'Draft' }, stage: 'Shape', modified: d('2025-12-05'), models: 13, measures: 49, by: P.jl },
+  { id: 'f5', name: 'Decarbonisation targets', status: { type: 'gray', label: 'Draft' }, stage: 'Review', modified: d('2025-11-22'), models: 15, measures: 40, by: P.ar },
+  { id: 'f6', name: 'Value framework 2025', status: { type: 'archive', label: 'Archived' }, modified: d('2025-10-02'), models: 11, measures: 39, by: P.mo },
+  { id: 'f7', name: 'Compliance baseline', status: { type: 'archive', label: 'Archived' }, modified: d('2025-04-18'), models: 5, measures: 18, by: P.mo },
+  { id: 'f8', name: 'Value framework 2024 with an unusually long name that needs to be cut in the table', status: { type: 'archive', label: 'Archived' }, modified: d('2024-11-10'), models: 2, measures: null, by: P.mo },
+];
+
+const IDEA_NAMES = ['North substation transformer replacement', 'Lakeside backup tie to feeder 5', 'Hill road feeder hardening program', 'South feeder replacement, circuit 17',
+  'Elm street underground cable renewal', 'West corridor protection relay upgrade', 'Battery storage to defer a feeder upgrade', 'Recloser swap-outs on feeders 2 and 7',
+  'Flood protection at the river crossing', 'Lateral undergrounding study', 'Harbour road pole line rebuild', 'Pump station motor refurbishment',
+  'Water main lining, zone 4', 'Control room network refresh', 'Depot roof replacement', 'Fleet charging bays, phase 1', 'Bridge deck resurfacing',
+  'Reservoir inlet screen upgrade', 'Meter replacement wave 3', 'Vegetation clearance, east lines', 'Cable joint renewal, ring main', 'Treatment plant UV upgrade'];
+const STATUSES = [{ type: 'blue', label: 'New' }, { type: 'purple', label: 'Shaping' }, { type: 'orange', label: 'Under review', count: '1/4' }, { type: 'gray', label: 'Deferred' }, { type: 'archive', label: 'Rejected' }];
+const TERMS = ['Short', 'Mid', 'Long'];
+const IDEAS = IDEA_NAMES.map((name, i) => {
+  const s = i % 7 === 0 ? 0 : (i % 5 === 0 ? 2 : i % 9 === 0 ? 3 : i % 11 === 0 ? 4 : 1);
+  const start = 29 + (i % 6); const len = [3, 6, 12][i % 3];
+  return { id: `i${i + 1}`, name, program: i % 4 === 0, pinned: i === 0 || i === 5, status: STATUSES[s], horizon: `FY${start}–FY${start + len}`, hz: [start, start + len],
+    term: TERMS[i % 3], modified: i % 8 === 7 ? null : ago(i * 6 + 2), keywords: [name.split(' ')[0], i % 2 ? 'Feeder' : 'Renewal'],
+    collab: i === 1 ? { label: 'View reply', avatar: { initials: 'JL', type: 'purple' }, kind: 'Replied', who: 'J. Lee', request: { name: 'Jordan Lee', role: 'Asset planning', time: '2h ago', text: '“Added the outage history you asked for.”', meta: 'IDEA-0102 · replied' } }
+      : i === 3 ? { label: 'Provide asset health', avatar: { initials: 'MO', type: 'green' }, kind: 'Input required', who: 'M. Okafor', count: 2, request: { name: 'Morgan Okafor', role: 'Engineering review', time: '1h ago', text: '“Focus on the risk of deferring by a year.”', meta: 'IDEA-0104 · sent for review' } }
+      : undefined };
+}).map(r => ({ ...r, icon: r.program ? 'chat-folder' : undefined }));
+
+// ── screen 1: Value › Value frameworks (library table: standard, tabs with counts, row selection + batch bar, Columns drawer) ──
+const VALUE_NAV = [
+  { id: 'active', label: 'Active framework' },
+  { type: 'section', label: 'Library', items: [{ id: 'vf', label: 'Value frameworks', href: '#library' }, { id: 'vm', label: 'Value models' }] },
+  { type: 'section', label: 'Prototype screens', items: [{ id: 'approvals', label: 'Grouped table (approvals)', href: '#approvals' }, { id: 'states', label: 'Table states', href: '#states' }] },
+];
+function ScreenLibrary({ height, onSettings }) {
+  const { AppShell, SideNav, DataTable, Button, Indicator, Badge } = IFS;
+  const [rows, setRows] = useState(FRAMEWORKS);
+  const [selected, setSelected] = useState([]);
+  const actions = (r, api) => [
+    { label: 'Compare', icon: 'compare', disabled: r.stage === 'Input', reason: 'Compare is available once the draft leaves the Input stage', onClick: () => toast(`Compare ${r.name}`) },
+    { label: 'Activity', icon: 'users-group', onClick: () => toast(`Activity of ${r.name}`) },
+    { label: 'Duplicate and update', icon: 'duplicate', onClick: () => toast(`${r.name} duplicated`) },
+    ...(r.status.label !== 'Archived' ? [{ label: 'Rename', icon: 'system-edit-rename', onClick: api.rename }] : []),
+    ...(r.status.label !== 'Active' ? [{ label: 'Archive', icon: 'chat-archive', destructive: true, onClick: () => archive([r.id]) }] : []),
+  ];
+  const archive = ids => {
+    const before = rows;
+    setRows(rs => rs.map(r => (ids.includes(r.id) && r.status.label !== 'Active' ? { ...r, status: { type: 'archive', label: 'Archived' }, stage: undefined } : r)));
+    toast(ids.length === 1 ? 'Value framework archived' : `${ids.length} value frameworks archived`, { primaryAction: { label: 'Undo', onClick: () => setRows(before) } });
+  };
+  const columns = [
+    { key: 'name', title: 'Value framework', name: true, width: '1fr', filter: false },
+    { key: 'status', title: 'Status', width: 220, type: 'custom', filterValue: r => r.status.label,
+      render: r => <><Indicator type={r.status.type}>{r.status.label}</Indicator>{(r.status.count || r.stage) && <Badge color="white" size="m">{r.status.count || r.stage}</Badge>}</> },
+    { key: 'modified', title: 'Last modified', width: 160, kind: 'date', type: 'custom', render: r => fmt(r.modified) }, /* explicit widths: without them the name column drops to 120 (PROBLEMS P-3) */
+    { key: 'models', title: 'Models', width: 104, kind: 'number', filter: false, type: 'number' },
+    { key: 'measures', title: 'Value measures', width: 136, kind: 'number', filter: false, type: 'custom', align: 'end', render: r => (r.measures == null ? '—' : r.measures) },
+    { key: 'by', title: 'Created by', width: 180, type: 'user', filterValue: r => r.by.name },
+  ];
+  return <AppShell height={height} title="Value frameworks" module="Value"
+    navBar={navBar('value', onSettings)}
+    sideNav={<SideNav title="Value" items={VALUE_NAV} value="vf" onSelect={id => (id === 'approvals' || id === 'states' ? go(id) : id !== 'vf' && toast('This page isn’t part of this prototype'))} />}
+    cooper={{ prompts: ['Which frameworks wait on my approval?', 'What changed since the last version?'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
+    <div className="ifs-page ifs-page--wide">
+      <DataTable variant="standard" rows={rows} onRowsChange={setRows} defaultSort={{ key: 'modified', dir: 'desc' }}
+        pageTop={{ title: 'Value frameworks', description: 'Published, archived and draft value frameworks',
+          actions: <Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => toast('Create value framework')}>Create</Button> }}
+        filterTabs={{ variant: 'tabs', items: [{ value: 'all', label: 'All' }, ...['Active', 'Pending approval', 'Draft', 'Archived'].map(s => ({ value: s, label: s, match: r => r.status.label === s }))] }}
+        search={{ placeholder: 'Search value frameworks', suggestions: ['Which frameworks wait on my approval?', 'Drafts not changed in 30 days'], noResults: ['Value framework 2026', 'Cost focus 2027'] }}
+        onOpen={r => (r.id === 'f2' ? go('approvals') : toast(`Opening ${r.name}`))} onRename={(r, name) => toast(`Renamed to ${name}`)}
+        rowActions={actions} follow
+        configurable={{ suggestions: [{ key: 'owner', title: 'Framework owner', render: r => r.by.name }, { key: 'used', title: 'Used by investments', kind: 'number', render: r => r.models * 37 }] }}
+        selectable selected={selected} onSelectionChange={setSelected}
+        batchActions={[
+          { label: 'Export', icon: 'system-download', onClick: ids => toast(`Exporting ${ids.length} value frameworks`) },
+          { label: 'Archive', icon: 'chat-archive', danger: true, onClick: (ids, { clear }) => { archive(ids); clear(); } },
+        ]}
+        columns={columns} />
+    </div>
+  </AppShell>;
+}
+
+// ── screen 2: Build › Idea Pad (ranked table: pins, drag + keyboard, segmented filter, collaboration, preview, progressive loading) ──
+function ScreenIdeas({ height, onSettings }) {
+  const { AppShell, PageHeader, DataTable, Button, Indicator, Badge, RecordPreview, CollaborationBadge, Card, Stack } = IFS;
+  const [rows, setRows] = useState(IDEAS);
+  const [preview, setPreview] = useState(null);
+  const columns = [
+    { key: 'name', title: 'Ideas', name: true, width: '1fr', truncate: 'end', filter: 'chips', filterValue: r => r.keywords },
+    { key: 'status', title: 'Status', width: 200, type: 'custom', filterValue: r => r.status.label,
+      render: r => <><Indicator type={r.status.type}>{r.status.label}</Indicator>{r.status.count && <Badge color="white" size="m">{r.status.count}</Badge>}</> },
+    { key: 'horizon', title: 'Horizon', width: 140, filter: 'chips+period', filterValue: r => r.term, filterOptions: TERMS.map(v => ({ value: v, label: v })),
+      overlaps: (r, s, e) => r.hz[0] <= e.getFullYear() - 2000 + 1 && r.hz[1] >= s.getFullYear() - 2000 + 1 },
+    { key: 'modified', title: 'Modified', width: 150, kind: 'date', type: 'custom', render: r => fmt(r.modified) },
+    { key: 'collab', title: 'Collaboration', width: 200, type: 'custom', filter: 'search-chips', filterValue: r => (r.collab ? [r.collab.kind, r.collab.who] : []),
+      render: r => r.collab && <CollaborationBadge {...r.collab} onOpen={() => toast(`Opening ${r.collab.label.toLowerCase()} on ${r.name}`)} /> },
+  ];
+  const panel = preview && <RecordPreview id={`IDEA-${preview.id.slice(1).padStart(4, '0')}`} onDetails={() => toast(`Opening ${preview.name}`)} onClose={() => setPreview(null)}>
+    <Stack gap="300">
+      <h2 className="t-heading-h2-medium" style={{ margin: 0 }}>{preview.name}</h2>
+      <div><Indicator type={preview.status.type}>{preview.status.label}</Indicator></div>
+      <p className="t-body-l-regular muted">Ageing assets on this route have had two long outages this year. Reliability risk is rising.</p>
+      <Card kind="content" size="s" title="Horizon" description={preview.horizon} />
+    </Stack>
+  </RecordPreview>;
+  return <AppShell height={height} title="Idea Pad" module="Build" panel={panel} onPanelClose={() => setPreview(null)}
+    navBar={navBar('build', onSettings)}
+    cooper={{ prompts: ['Brief me', 'What needs my input first?'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
+    <div className="ifs-page ifs-page--wide">
+      <PageHeader title="Build" actions={<Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => toast('Create idea')}>Create</Button>}
+        tabs={{ size: 'l', items: [{ value: 'ideas', label: 'Idea Pad' }, { value: 'inv', label: 'Investments' }], defaultValue: 'ideas', onChange: v => v === 'inv' && toast('Investments isn’t part of this prototype') }} />
+      <DataTable variant="ranked" rows={rows} onRowsChange={setRows} columns={columns}
+        filterTabs={{ variant: 'segmented', items: [{ value: 'all', label: 'All ideas' }, { value: 'project', label: 'Project ideas', match: r => !r.program }, { value: 'program', label: 'Program ideas', match: r => r.program }] }}
+        search={{ placeholder: 'Search ideas', suggestions: ['Which ideas reduce outage risk most?', 'Ideas waiting on my input'], noResults: ['Hill road feeder hardening program', 'Lateral undergrounding study'] }}
+        onOpen={r => toast(`Opening ${r.name}`)} onPreview={setPreview} previewId={preview && preview.id}
+        rowActions={r => [{ label: 'View on map', icon: 'map', onClick: () => toast('Map is its own pattern') }, { label: 'Activity', icon: 'users-group' }, { label: 'Duplicate', icon: 'duplicate', onClick: () => toast(`${r.name} duplicated`) }]}
+        onRename={() => {}} progressive={{ pageSize: 12 }}
+        configurable={{ suggestions: [{ key: 'conf', title: 'Data confidence', width: 140, render: r => `${60 + (r.id.length * 7) % 35}%` }, { key: 'down', title: 'Customers affected', width: 160, kind: 'number', render: r => (r.hz[1] - r.hz[0]) * 310 }] }} />
+    </div>
+  </AppShell>;
+}
+
+// ── screen 3: Plan › one investment › Relationships (several tables: fixed height + Show more; expandable rows; editable table not built) ──
+const DEPS = [['South feeder replacement, circuit 13', 'Timing', 42, 3.9, 7.5], ['South feeder replacement, circuit 15', 'Program', 11, 2.0, 6.1],
+  ['South feeder replacement, circuit 16', 'Program', 89, 5.7, 12.0], ['South feeder replacement, circuit 12', 'Value', 68, 4.2, 8.7],
+  ['South feeder replacement, circuit 18', 'Timing', 24, 1.8, 4.3], ['North substation transformer replacement', 'Program', 57, 6.4, 11.2],
+  ['Hill road feeder hardening program', 'Value', 35, 3.1, 5.4], ['Elm street underground cable renewal', 'Program', 73, 2.7, 4.9],
+  ['West corridor protection relay upgrade', 'Timing', 15, 0.9, 2.2], ['Harbour road pole line rebuild', 'Value', 50, 1.2, 3.0]]
+  .map(([name, type, progress, cost, value], i) => ({ id: `d${i}`, name, code: `INV-2026-${String(410 + i * 3).padStart(4, '0')}`, type, progress, cost, value }));
+const SEV = [['Critical', 'red', 'var(--color-text-danger)'], ['Moderate', 'orange', 'var(--color-text-warning)'], ['Healthy', 'green', 'var(--color-text-success)']];
+const ASSETS = Array.from({ length: 11 }, (_, i) => { const s = SEV[Math.min(2, Math.floor(i / 4))]; return { id: `a${i}`, name: `Pole ${i + 1}`, segment: 'East substation to recloser 1', sev: s, score: 70 - i * 5 }; });
+const PROGRAM = [
+  { id: 'p1', name: 'Feeder renewal program', kind: 'Program', spend: 18.4, start: d('2027-04-01'), status: { type: 'purple', label: 'Shaping' }, children: [
+    { id: 'p1a', name: 'Circuit 12 cable renewal', kind: 'Project', spend: 4.2, start: d('2027-04-01'), status: { type: 'purple', label: 'Shaping' } },
+    { id: 'p1b', name: 'Circuit 13 cable renewal', kind: 'Project', spend: 6.1, start: d('2027-09-01'), status: { type: 'blue', label: 'New' } },
+    { id: 'p1c', name: 'Circuit 15 pole rebuild', kind: 'Project', spend: 8.1, start: d('2028-02-01'), status: { type: 'blue', label: 'New' } }] },
+  { id: 'p2', name: 'Substation protection program', kind: 'Program', spend: 7.6, start: d('2027-01-15'), status: { type: 'orange', label: 'Under review' }, children: [
+    { id: 'p2a', name: 'Relay upgrade, east', kind: 'Project', spend: 3.4, start: d('2027-01-15'), status: { type: 'orange', label: 'Under review' } },
+    { id: 'p2b', name: 'Relay upgrade, west', kind: 'Project', spend: 4.2, start: d('2027-06-01'), status: { type: 'orange', label: 'Under review' } }] },
+  { id: 'p3', name: 'Depot roof replacement', kind: 'Project', spend: 1.1, start: d('2027-03-01'), status: { type: 'gray', label: 'Deferred' } },
+];
+function ScreenInvestment({ height, onSettings }) {
+  const { AppShell, EntityHeader, StageProgress, Indicator, Badge, Button, IconButton, ContextBar, DataTable, Table, Tabs, ProgressBar, Inline, Stack, Icon } = IFS;
+  const [tab, setTab] = useState('relationships');
+  const cooperAdd = <IconButton icon="cooper-system-icon" type="tertiary" size="s" shape="circle" label="Add with Cooper" onClick={() => toast('Asked Cooper to suggest more')} />;
+  const money = v => IFS.format.money(v * 1e6, { unit: 'M', decimals: 1 });
+  const sevCols = [
+    { key: 'sev', title: 'Status', width: 140, type: 'custom', filterValue: r => r.sev[0], render: r => <Indicator type={r.sev[1]}>{r.sev[0]}</Indicator> },
+    { key: 'score', title: 'Risk score', width: 120, kind: 'number', type: 'custom', align: 'end', render: r => <span style={{ color: r.sev[2], display: 'inline-flex', alignItems: 'center', gap: 'var(--space-50)' }}><Icon name="arrow-caret-up-filled" size={12} />{r.score}%</span> },
+  ];
+  return <AppShell height={height} title="South feeder replacement" module="Plan"
+    navBar={navBar('plan', onSettings)}
+    header={<EntityHeader title="South feeder replacement" id="INV-2026-0418" onBack={() => toast('Back to Investments')} backLabel="Back to Investments" onTitleMenu={() => toast('Investment activity')}
+      status={<Indicator type="purple" size="xs">Refining</Indicator>}
+      center={<StageProgress current={2} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} />}
+      actions={<Button type="secondary" size="s" onClick={() => toast('Dismissed')}>Dismiss</Button>}
+      primaryAction={<Button type="primary" size="s" onClick={() => go('approvals')}>Send for approval</Button>} />}
+    bottom={<ContextBar documents={{ label: '6 documents', icon: 'system-file', onClick: () => toast('Documents are their own pattern') }} onUpload={() => toast('Upload')}
+      prompts={['Explain the dependencies', 'Which assets are most at risk?']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
+    <div className="ifs-page">
+      <Tabs aria-label="Investment views" value={tab} onChange={setTab}
+        items={[{ value: 'general', label: 'General' }, { value: 'program', label: 'Program', count: 3 }, { value: 'relationships', label: 'Relationships' }, { value: 'budget', label: 'Budget' }]} />
+      {tab === 'relationships' && <>
+        <DataTable title="Dependencies" collapsible headerAction={cooperAdd} fixedHeight rows={DEPS} search={{ placeholder: 'Search investments', noResults: ['Circuit 13', 'North substation'] }}
+          onOpen={r => toast(`Opening ${r.name}`)}
+          columns={[
+            { key: 'name', title: 'Investment', name: true, width: '1fr', code: r => r.code, filter: false },
+            { key: 'type', title: 'Dependency type', width: 180, type: 'custom', render: r => <Badge color="white" size="m">{r.type}</Badge> },
+            { key: 'progress', title: 'Progress', width: 160, kind: 'number', sortable: false, type: 'in-progress' },
+            { key: 'cost', title: 'Cost', width: 128, kind: 'number', step: 0.1, type: 'custom', align: 'end', render: r => money(r.cost) },
+            { key: 'value', title: 'Value', width: 128, kind: 'number', step: 0.1, type: 'custom', align: 'end', render: r => money(r.value) },
+          ]} />
+        <DataTable title="Assets affected" collapsible headerAction={cooperAdd} fixedHeight rows={ASSETS}
+          columns={[{ key: 'name', title: 'Asset', name: true, width: '1fr', filter: 'chips' }, { key: 'segment', title: 'Segment', width: '1fr' }, ...sevCols]} />
+      </>}
+      {tab === 'program' && <Stack gap="300">
+        <div className="section-head"><Stack gap="100"><h2 className="t-heading-h4-semibold" style={{ margin: 0 }}>Program and projects</h2>
+          <p className="t-body-m-regular muted">Programs open to show their projects (one level). The header stays in place while the rows scroll.</p></Stack></div>
+        <Table expandable defaultExpanded={['p1']} stickyHeader maxHeight={420} rows={PROGRAM} rowHeight={48}
+          expandLabel={(r, open) => `${open ? 'Hide' : 'Show'} projects in ${r.name}`}
+          onRowClick={r => toast(`Opening ${r.name}`)}
+          columns={[
+            { key: 'name', title: 'Name', width: '1fr', primary: true },
+            { key: 'kind', title: 'Type', type: 'badge', render: r => <Badge color="white" size="m">{r.kind}</Badge> },
+            { key: 'status', title: 'Status', type: 'custom', render: r => <Indicator type={r.status.type}>{r.status.label}</Indicator> },
+            { key: 'start', title: 'Start', type: 'custom', kind: 'date', sortable: true, sortValue: r => r.start, render: r => fmt(r.start) },
+            { key: 'spend', title: 'Spend', type: 'number', sortable: true, sortValue: r => r.spend, render: r => money(r.spend) },
+          ].map(c => (c.render && c.type !== 'custom' ? { ...c, type: 'custom', align: c.type === 'number' ? 'end' : c.align } : c))} />
+      </Stack>}
+      {tab === 'budget' && <Stack gap="300">
+        <div className="section-head"><Stack gap="100"><h2 className="t-heading-h4-semibold" style={{ margin: 0 }}>Budget by year</h2>
+          <p className="t-body-m-regular muted">People change planned amounts here, cell by cell.</p></Stack></div>
+        <div className="not-in-ds" role="note">
+          <strong className="t-label-l-medium">Not in DS: editable table</strong>
+          <span className="t-body-m-regular">Decided Dec 14 (DD-12, Carbon behaviour): a cell turns into its field on Enter or double-click, Enter or leaving the cell saves, Esc cancels, no ✓ / ✕ in the cell, arrow keys move between cells. The kit has no editable cell, no keyboard cell navigation and no cell value status yet.</span>
+        </div>
+        <Table rows={[{ id: 'b1', line: 'Capital', y27: '$1.2M', y28: '$3.4M', y29: '$2.1M' }, { id: 'b2', line: 'Operating', y27: '$0.2M', y28: '$0.3M', y29: '$0.3M' }]} rowHeight={48}
+          columns={[{ key: 'line', title: 'Budget line', width: '1fr' }, { key: 'y27', title: 'FY27', type: 'number' }, { key: 'y28', title: 'FY28', type: 'number' }, { key: 'y29', title: 'FY29', type: 'number' }]} />
+      </Stack>}
+      {tab === 'general' && <IFS.RegionState cause="empty-container" heading="General" body="This view isn’t part of this prototype." />}
+    </div>
+  </AppShell>;
+}
+
+// ── screen 4: Value › framework › Approvals (grouped table: stages open, folded, locked) ──
+const AV = (id, name, role, type, status, extra) => ({ id, name, role, avatar: { type }, status, ...extra });
+const APPROVAL_STAGES = [
+  { id: 's1', label: 'Asset owners', approvers: [AV('ar', 'Alex Rivera', 'Framework owner', 'blue', 'success'), AV('mo', 'Morgan Okafor', 'Asset manager', 'green', 'success'), AV('pn', 'Priya Nair', 'Asset manager', 'orange', 'success')], collapsed: true },
+  { id: 's2', label: 'Finance', approvers: [AV('sk', 'Sam Kowalski', 'Finance lead', 'orange', 'awaiting', { lastNotified: 'Jan 12, 2026', comment: 'Checking the cost measures against the plan.' }),
+    AV('jl', 'Jordan Lee', 'Planning analyst', 'purple', 'revisions', { note: { text: 'Add the 2025 baseline for the reliability measure.', authorId: 'jl' } }),
+    AV('tw', 'Taylor Wu', 'Controller', 'dark-purple', 'awaiting', { replaced: { name: 'Chris Ford', avatar: { type: 'blue' } } }),
+    AV('rb', 'Robin Bauer', 'Finance reviewer', 'light-purple', 'empty')] },
+  { id: 's3', label: 'Executive', approvers: [AV('ec', 'Elena Costa', 'Chief operating officer', 'red', 'empty')], locked: true, note: 'Opens when Finance has approved' },
+];
+function ScreenApprovals({ height, onSettings }) {
+  const { AppShell, EntityHeader, Indicator, Button, ContextBar, ApprovalChainTable, Stack } = IFS;
+  const [stages, setStages] = useState(APPROVAL_STAGES);
+  return <AppShell height={height} title="Value framework 2027 draft" module="Value"
+    navBar={navBar('value', onSettings)}
+    header={<EntityHeader title="Value framework 2027 draft" onBack={() => go('library')} backLabel="Back to Value frameworks" onTitleMenu={() => toast('Framework activity')}
+      status={<Indicator type="orange" size="xs">Pending approval</Indicator>}
+      primaryAction={<Button type="primary" size="s" onClick={() => toast('Approved', { primaryAction: { label: 'Undo', onClick: () => {} } })}>Approve</Button>} />}
+    bottom={<ContextBar documents={{ label: '3 documents', icon: 'system-file', onClick: () => toast('Documents are their own pattern') }}
+      prompts={['Who is holding this up?', 'Summarise the notes']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
+    <div className="ifs-page">
+      <Stack gap="100">
+        <h2 className="t-heading-h3-medium" style={{ margin: 0 }}>Approvals</h2>
+        <p className="t-body-m-regular muted">Stages run in order; reviewers in a stage approve in parallel. A done stage starts folded; a later stage stays locked until it opens.</p>
+      </Stack>
+      <ApprovalChainTable stages={stages} onStagesChange={setStages} currentUserId="ar" ownerId="ar" view="full"
+        onPush={a => toast(`Reminder sent to ${a.name}`)} />
+    </div>
+  </AppShell>;
+}
+
+// ── screen 5: Table states (loading, error + Try again, empty, no results, filters with no match) ──
+function ScreenStates({ height, onSettings }) {
+  const { AppShell, SideNav, DataTable, SegmentedControl, PageHeader, Indicator } = IFS;
+  const [state, setState] = useState('loading');
+  const [rows, setRows] = useState(IDEAS.slice(0, 6));
+  const [err, setErr] = useState(true);
+  const cols = [
+    { key: 'name', title: 'Ideas', name: true, width: '1fr', filter: 'chips', filterValue: r => r.keywords },
+    { key: 'status', title: 'Status', width: 200, type: 'custom', filterValue: r => r.status.label, render: r => <Indicator type={r.status.type}>{r.status.label}</Indicator> },
+    { key: 'horizon', title: 'Horizon', width: 140, filter: 'chips', filterValue: r => r.term, filterOptions: TERMS.map(v => ({ value: v, label: v })) },
+    { key: 'modified', title: 'Modified', width: 150, kind: 'date', type: 'custom', render: r => fmt(r.modified) },
+  ];
+  const help = {
+    loading: 'Skeleton rows in the card; the toolbar, tabs and header stay live.',
+    error: 'The region error state with Try again in the table area, never an empty table. Try again succeeds here.',
+    empty: 'Nothing has been added yet.',
+    search: 'Type “zzz” and press Enter: “No results for …” with suggestions; every tab still shows its count, 0 included.',
+    filters: 'Open Horizon and pick Long, then Status and pick Rejected: “No matches for these filters” with Clear filters.',
+  }[state];
+  return <AppShell height={height} title="Table states" module="Value"
+    navBar={navBar('value', onSettings)}
+    sideNav={<SideNav title="Value" items={VALUE_NAV} value="states" onSelect={id => (id === 'approvals' || id === 'states' ? go(id) : id === 'vf' ? go('library') : toast('This page isn’t part of this prototype'))} />}
+    cooper={{ prompts: ['What do these states mean?', 'Show me an example'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
+    <div className="ifs-page ifs-page--wide">
+      <PageHeader title="Table states" description="Prototype screen: pick a state to see how the table behaves. Density changes in Display settings (the gear)." />
+      <SegmentedControl aria-label="Table state" value={state} onChange={v => { setState(v); setErr(true); }}
+        options={[{ value: 'loading', label: 'Loading' }, { value: 'error', label: 'Error' }, { value: 'empty', label: 'Empty' }, { value: 'search', label: 'No results' }, { value: 'filters', label: 'No filter matches' }]} />
+      <p className="t-body-m-regular muted" aria-live="polite">{help}</p>
+      <DataTable key={state} variant="standard" defaultSort={{ key: 'modified', dir: 'desc' }}
+        rows={state === 'empty' ? [] : rows} onRowsChange={setRows} columns={cols}
+        filterTabs={{ variant: 'segmented', items: [{ value: 'all', label: 'All ideas' }, { value: 'program', label: 'Program ideas', match: r => r.program }] }}
+        search={{ placeholder: 'Search ideas', suggestions: ['Ideas waiting on my input'], noResults: ['Hill road feeder hardening program', 'Lateral undergrounding study'] }}
+        loading={state === 'loading'} error={state === 'error' && err} onRetry={() => setErr(false)}
+        emptyText="No ideas yet" onOpen={r => toast(`Opening ${r.name}`)} />
+    </div>
+  </AppShell>;
+}
+
+const SCREENS = { library: ScreenLibrary, ideas: ScreenIdeas, investment: ScreenInvestment, approvals: ScreenApprovals, states: ScreenStates };
+const screenFromHash = () => { const id = location.hash.slice(1).split('~')[0]; return SCREENS[id] ? id : 'library'; };
+function App() {
+  const [id, setId] = useState(screenFromHash);
+  const [h, setH] = useState(window.innerHeight);
+  const [settings, setSettings] = useState(false);
+  React.useEffect(() => {
+    const hc = () => setId(screenFromHash()); const rs = () => setH(window.innerHeight);
+    window.addEventListener('hashchange', hc); window.addEventListener('resize', rs);
+    return () => { window.removeEventListener('hashchange', hc); window.removeEventListener('resize', rs); };
+  }, []);
+  const Screen = SCREENS[id];
+  return <div className="app">
+    <Screen key={id} height={h} onSettings={() => setSettings(true)} />
+    <DisplaySettings open={settings} onClose={() => setSettings(false)} />
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

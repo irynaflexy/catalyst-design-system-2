@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nav bar and app shell – pattern prototype</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<!-- IFS-KIT -->
+<link rel="stylesheet" href="../../../dist/ifs-ds.css">
+<script src="../../../dist/ifs-ds.js"></script>
+<!-- /IFS-KIT -->
+<style>
+/* Layout-only CSS for this prototype. Tokens only. */
+html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);color:var(--color-text)}
+.frame{position:relative;height:100%;margin-inline:auto;overflow:hidden}
+.pg{box-sizing:border-box;width:100%;max-width:calc(var(--layout-max-content-width) + 2 * var(--layout-page-margin));margin-inline:auto;padding:var(--layout-page-gap) var(--layout-page-margin)}
+.pg--wide{max-width:calc(var(--layout-max-content-width-wide) + 2 * var(--layout-page-margin))} /* tables and maps: the 2240 cap (rule 3.15) */
+.soft{color:var(--color-text-soft);margin:0}
+.nids{box-sizing:border-box;border:var(--border-width-default) dashed var(--color-border-strong);border-radius:var(--radius-card);padding:var(--space-inset);color:var(--color-text-soft)}
+.map-wrap{position:relative;height:100%}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+// Pattern: Nav bar and app shell (incl. page headers, rules section 12). Whole screen.
+// Screens (hash): #list (Value › Strategy frameworks: PageHeader, side nav two levels, floating Cooper)
+//                 #plan (Plan folder tree in the side nav, PageHeader, a table of investments)
+//                 #record (inside one investment: EntityHeader with StageProgress, breadcrumb, the entity's own side nav, context bar, push + over panels)
+//                 #map (Explore: map header, map bar, an over panel)
+// Add ~w760 (or any width, e.g. ~w600) to the hash to see the shell in a narrower frame: #record~w760.
+// All names and numbers are made up.
+const { useState, useEffect } = React;
+const STAGE_SCREEN = { home: null, value: 'list', explore: 'map', build: null, plan: 'plan', results: null };
+const STAGES = [
+  { value: 'home', label: 'Home' }, { value: 'value', label: 'Value', href: '#list' }, { value: 'explore', label: 'Explore', href: '#map' },
+  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan', href: '#plan' }, { value: 'results', label: 'Results' },
+];
+const USER = { initials: 'AR', name: 'Alex Rivera' };
+const toast = (title, more) => IFS.toast(Object.assign({ title }, more));
+const go = id => { location.hash = id + (frameWidth() ? `~w${frameWidth()}` : ''); };
+function frameWidth() { const m = location.hash.match(/~w(\d+)/); return m ? +m[1] : null; }
+function screenFromHash() { const id = location.hash.slice(1).split('~')[0]; return ['list', 'plan', 'record', 'map'].includes(id) ? id : 'list'; }
+function navStage(v) { if (STAGE_SCREEN[v]) go(STAGE_SCREEN[v]); else toast('This stage isn’t part of this prototype'); }
+
+// Theme (user setting): Dark (default) or Light; remembered. ~light in the address also works.
+function initialTheme() { if (/~light/.test(location.hash)) return 'light'; try { return localStorage.getItem('pattern-theme') || 'dark'; } catch (e) { return 'dark'; } }
+IFS.setTheme(initialTheme());
+const themeNow = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+/* ---------- utilities on the end of the nav bar: search, settings, bell, avatar ---------- */
+function DisplaySettings({ open, onClose }) {
+  const [start, setStart] = useState({});
+  const [t, setT] = useState(themeNow());
+  const [d, setD] = useState(IFS.getDensity());
+  const [keys, setKeys] = useState(IFS.getShortcuts() === 'on');
+  useEffect(() => { if (open) { const s = { t: themeNow(), d: IFS.getDensity(), k: IFS.getShortcuts() }; setStart(s); setT(s.t); setD(s.d); setKeys(s.k === 'on'); } }, [open]);
+  const cancel = () => { IFS.setTheme(start.t); IFS.setDensity(start.d); IFS.setShortcuts(start.k); onClose(); };
+  const save = () => { try { localStorage.setItem('pattern-theme', t); } catch (e) {} onClose(); toast('Display settings saved'); };
+  return <IFS.Modal open={open} onOpenChange={o => { if (!o) cancel(); }} title="Display settings" size="s"
+    secondaryAction={{ label: 'Cancel', onClick: cancel }} primaryAction={{ label: 'Save', onClick: save }}>
+    <IFS.Stack gap="stack">
+      <IFS.RadioGroup label="Theme" value={t} onChange={v => { setT(v); IFS.setTheme(v); }} options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
+      <IFS.RadioGroup label="Density" value={d} onChange={v => { setD(v); IFS.setDensity(v); }}
+        options={[{ value: 'spacious', label: 'Spacious' }, { value: 'comfortable', label: 'Comfortable (default)' }, { value: 'compact', label: 'Compact' }]} />
+      <IFS.Switch checked={keys} onChange={on => { setKeys(on); IFS.setShortcuts(on ? 'on' : 'off'); }}
+        description="Single-key shortcuts, such as / for search. Ctrl+. for Cooper always works.">Keyboard shortcuts</IFS.Switch>
+    </IFS.Stack>
+  </IFS.Modal>;
+}
+
+const NOTIF_TABS = ['All', 'My work', 'Mentions', 'Collaboration', 'Follows'].map(l => ({ value: l, label: l }));
+const NOTIFS = [
+  { id: 'n1', category: 'My work', avatar: { initials: 'JC', name: 'Jordan Cole' }, title: 'Jordan Cole changed the cost range', details: '$2.0M → $2.6M (+30%)', meta: 'INV-4108 · North substation upgrade', time: '11:20' },
+  { id: 'n2', category: 'Mentions', avatar: { initials: 'SP', name: 'Sam Patel' }, title: 'Sam Patel mentioned you', details: '“Can you check the Q3 failure rate before Friday?”', meta: 'RSK-0212 · Pump station risk review', time: '9:40' },
+  { id: 'n3', category: 'Follows', avatar: { type: 'cooper' }, title: 'Cooper revised the schedule', details: 'In service Mar 2028 → Jun 2028 (+3 months)', meta: 'INV-4113 · River crossing cable renewal', time: 'Tue', read: true },
+];
+function Tray({ open, onOpenChange, anchor }) {
+  const [tab, setTab] = useState('All');
+  const [read, setRead] = useState([]);
+  const isRead = n => n.read || read.includes(n.id);
+  const shown = NOTIFS.filter(n => tab === 'All' || n.category === tab);
+  return <IFS.NotificationTray open={open} onOpenChange={onOpenChange} anchor={anchor} tabs={NOTIF_TABS} tab={tab} onTabChange={setTab}
+    onFilter={() => toast('Tray filters aren’t in the DS yet')} hasUnread={NOTIFS.some(n => !isRead(n))} onMarkAllRead={() => setRead(NOTIFS.map(n => n.id))}
+    empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions and follows show up here." />}>
+    {shown.map(n => <IFS.Card kind="notification" key={n.id} avatar={n.avatar} title={n.title} details={n.details} meta={n.meta} time={n.time}
+      read={isRead(n)} tag={tab === 'All' ? n.category : undefined} onClick={() => { setRead(r => [...r, n.id]); toast(`Opening ${n.meta.split(' · ')[0]}`); }} />)}
+  </IFS.NotificationTray>;
+}
+
+// The account menu on the avatar is not in the DS yet: the avatar opens a placeholder (a dashed box, layout only).
+// (A Popover can't use the Avatar as its trigger: aria-expanded lands on the avatar's outer span; see PROBLEMS.md.)
+function UserMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = React.useRef();
+  useEffect(() => {
+    if (!open) return undefined;
+    const out = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const esc = e => { if (e.key === 'Escape') { setOpen(false); ref.current && ref.current.querySelector('button').focus(); } };
+    document.addEventListener('mousedown', out); document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('mousedown', out); document.removeEventListener('keydown', esc); };
+  }, [open]);
+  return <div ref={ref} style={{ position: 'relative' }}>
+    <IFS.Avatar size="m" initials={USER.initials} name={USER.name} label="Account: Alex Rivera" onClick={() => setOpen(o => !o)} />
+    {open && <div className="nids t-body-m-regular" role="note" style={{ position: 'absolute', insetInlineEnd: 0, insetBlockStart: 'calc(100% + var(--space-100))', width: 'var(--layout-popover-width-s)', background: 'var(--color-surface-elevation-1)', zIndex: 'var(--z-index-popover)' }}>
+      Not in DS: account menu on the avatar (name and role, theme, density, keyboard shortcuts, sign out). Theme and density are in Settings for now.</div>}
+  </div>;
+}
+
+function useShellChrome(stage) {
+  const [settings, setSettings] = useState(false);
+  const [tray, setTray] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const [bell, setBell] = useState(null);
+  const navBar = <IFS.NavBar stages={STAGES} value={stage} onChange={navStage}
+    onSearch={() => toast('Global search opens here', { description: 'It is its own pattern: Global search.' })}
+    onSettings={() => setSettings(true)}
+    onNotifications={e => { setBell(e.currentTarget); setTray(o => !o); setSeen(true); }}
+    hasNotifications={!seen} notificationsOpen={tray} avatar={<UserMenu />} />;
+  const overlays = <>
+    <DisplaySettings open={settings} onClose={() => setSettings(false)} />
+    <Tray open={tray} onOpenChange={setTray} anchor={bell} />
+  </>;
+  return { navBar, overlays };
+}
+
+/* ---------- Value › Strategy frameworks: a broad page ---------- */
+const VALUE_NAV = [
+  { id: 'active', label: 'Active framework' },
+  { type: 'section', label: 'Library', action: { icon: 'system-plus', label: 'Create strategy framework', onClick: () => toast('Create strategy framework') }, items: [
+    { id: 'sf', label: 'Strategy frameworks' }, { id: 'vf', label: 'Value frameworks' },
+    { id: 'vm', label: 'Value models', children: [{ id: 'vm-rel', label: 'Reliability' }, { id: 'vm-safety', label: 'Safety' }, { id: 'vm-env', label: 'Environment' }] },
+  ] },
+];
+const d = s => new Date(`${s}T00:00`);
+const P1 = { name: 'Morgan Lee', initials: 'ML', type: 'dark-purple' }, P2 = { name: 'Priya Shah', initials: 'PS', type: 'blue' };
+const FRAMEWORKS = [
+  { id: 'f1', name: 'FY27 Strategy framework', status: { type: 'success', label: 'Active' }, modified: d('2026-11-15'), by: P1 },
+  { id: 'f2', name: 'FY28 Strategy framework', status: { type: 'info', label: 'Ready to publish' }, modified: d('2026-12-02'), by: P2 },
+  { id: 'f3', name: 'Cost focus FY28', status: { type: 'neutral', label: 'Draft' }, modified: d('2026-12-10'), by: P2 },
+  { id: 'f4', name: 'Resilience scenario framework', status: { type: 'neutral', label: 'Draft' }, modified: d('2026-10-21'), by: P1 },
+  { id: 'f5', name: 'FY26 Strategy framework', status: { type: 'archive', label: 'Archived' }, modified: d('2025-11-03'), by: P1 },
+];
+const FW_TABS = { variant: 'tabs', items: [
+  { value: 'all', label: 'All' },
+  { value: 'active', label: 'Active', match: r => r.status.label === 'Active' },
+  { value: 'draft', label: 'Draft', match: r => r.status.label === 'Draft' },
+  { value: 'archived', label: 'Archived', match: r => r.status.label === 'Archived' },
+] };
+function ScreenList({ height }) {
+  const { navBar, overlays } = useShellChrome('value');
+  const [rows, setRows] = useState(FRAMEWORKS);
+  const [nav, setNav] = useState('sf');
+  const columns = [
+    { key: 'name', title: 'Strategy framework', name: true, width: '1fr' },
+    { key: 'status', title: 'Status', width: 200, type: 'custom', filterValue: r => r.status.label, render: r => <IFS.Indicator type={r.status.type} size="s">{r.status.label}</IFS.Indicator> },
+    { key: 'modified', title: 'Last modified', width: 136, kind: 'date', filter: false, type: 'custom', render: r => IFS.format.date(r.modified) },
+    { key: 'by', title: 'Created by', width: 200, type: 'user', filterValue: r => r.by.name },
+  ];
+  return <>
+    <IFS.AppShell height={height} title="Strategy frameworks" module="Value" navBar={navBar}
+      sideNav={<IFS.SideNav title="Value" items={VALUE_NAV} value={nav} defaultExpanded={['vm']} onSelect={id => { setNav(id); if (id !== 'sf') toast('This page isn’t part of this prototype'); }} />}
+      cooper={{ prompts: ['Which framework changed most?', 'Summarise the FY28 draft'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
+      <div className="pg pg--wide">
+        <IFS.DataTable variant="standard" rows={rows} onRowsChange={setRows} filterTabs={FW_TABS} columns={columns}
+          pageTop={{ title: 'Strategy frameworks', description: 'Published, draft and archived strategy frameworks',
+            actions: <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => toast('Create strategy framework')}>Create</IFS.Button> }}
+          search={{ placeholder: 'Search strategy frameworks' }}
+          onOpen={r => toast(`Opening ${r.name}`)} />
+      </div>
+    </IFS.AppShell>
+    {overlays}
+  </>;
+}
+
+/* ---------- Plan: folder tree in the side nav ---------- */
+const PLAN_TREE = [
+  { id: 'all', label: 'All portfolios', children: [
+    { id: 'el', label: 'Electrical', children: [{ id: 'el-d', label: 'Electrical distribution' }, { id: 'el-t', label: 'Electrical transmission' }] },
+    { id: 'wa', label: 'Water', children: [{ id: 'wa-m', label: 'Water mains' }, { id: 'wa-t', label: 'Treatment plants' }] },
+    { id: 'fa', label: 'Facilities' },
+  ] },
+  { type: 'section', label: 'Ad hoc plans', action: { icon: 'system-plus', label: 'Create ad hoc plan', onClick: () => toast('Create ad hoc plan') },
+    items: [{ id: 'ah1', label: 'All transformer investments' }, { id: 'ah2', label: 'My investments' }] },
+];
+const INVESTMENTS = [
+  { id: 'INV-4108', name: 'North substation upgrade', status: { type: 'neutral', label: 'Draft' }, spend: '$2.6M', start: 'Jul 2027' },
+  { id: 'INV-4113', name: 'River crossing cable renewal', status: { type: 'info', label: 'In review' }, spend: '$4.1M', start: 'Jan 2028' },
+  { id: 'INV-4120', name: 'Feeder 12 reconductoring', status: { type: 'success', label: 'Approved' }, spend: '$1.2M', start: 'Mar 2027' },
+  { id: 'INV-4131', name: 'Hillside switchgear replacement', status: { type: 'warning', label: 'Needs revision' }, spend: '$3.4M', start: 'Oct 2027' },
+];
+function ScreenPlan({ height }) {
+  const { navBar, overlays } = useShellChrome('plan');
+  const [node, setNode] = useState('el-d');
+  const [tab, setTab] = useState('investments');
+  return <>
+    <IFS.AppShell height={height} title="Electrical distribution" module="Plan" navBar={navBar}
+      sideNav={<IFS.SideNav title="Plan" icons size="s" items={PLAN_TREE} value={node} defaultExpanded={['all', 'el']} onSelect={id => { setNode(id); if (id !== 'el-d') toast('This portfolio isn’t part of this prototype'); }} />}
+      cooper={{ prompts: ['What is over budget in FY28?', 'Which investments slipped?'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
+      <div className="pg pg--wide">
+        <IFS.Stack gap="page-gap">
+          <IFS.PageHeader title="Electrical distribution" description="Investments planned for FY27–FY31"
+            actions={<IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => toast('Create investment')}>Create</IFS.Button>}
+            tabs={{ 'aria-label': 'Plan views', items: [{ value: 'investments', label: 'Investments', count: 4 }, { value: 'scenarios', label: 'Scenarios', count: 3 }], value: tab, onChange: setTab }}
+            search={{ placeholder: 'Search investments' }} />
+          {tab === 'investments'
+            ? <IFS.Table rowHeight={52} onRowClick={r => (r.id === 'INV-4108' ? go('record') : toast(`Opening ${r.name}`))}
+                columns={[{ key: 'name', title: 'Investment', width: '1fr' }, { key: 'id', title: 'ID', width: 120 },
+                  { key: 'status', title: 'Status', type: 'custom', width: 160, render: r => <IFS.Indicator type={r.status.type} size="s">{r.status.label}</IFS.Indicator> },
+                  { key: 'spend', title: 'Total spend', type: 'number', width: 120 }, { key: 'start', title: 'Start', width: 120 }]}
+                rows={INVESTMENTS} />
+            : <IFS.RegionState cause="empty-container" heading="Scenarios" body="This view isn’t part of this prototype." />}
+          <p className="t-body-m-regular soft">Open “North substation upgrade” to go inside the record.</p>
+        </IFS.Stack>
+      </div>
+    </IFS.AppShell>
+    {overlays}
+  </>;
+}
+
+/* ---------- Inside one investment: EntityHeader, context bar, panels ---------- */
+const REC_NAV = [{ id: 'overview', label: 'Overview' }, { id: 'alternatives', label: 'Alternatives' }, { id: 'spend', label: 'Spend forecast' }, { id: 'value', label: 'Value' }, { id: 'risk', label: 'Risk' }];
+const VERSIONS = [
+  { id: 'v3', title: 'Version 3', current: true, description: 'Cost range updated', author: { initials: 'JC', name: 'Jordan Cole' }, time: 'Today, 11:20',
+    activity: [{ id: 'a1', name: 'Jordan Cole', avatar: { initials: 'JC' }, type: 'action', text: 'changed the cost range to $2.0M – $2.6M', time: '11:20' }] },
+  { id: 'v2', title: 'Version 2', description: 'Scope widened to 6 feeders', author: { initials: 'SP', name: 'Sam Patel' }, time: 'Dec 9',
+    activity: [{ id: 'a2', name: 'Sam Patel', avatar: { initials: 'SP' }, type: 'comment', text: 'Added two feeders after the field survey.', time: 'Dec 9' }] },
+  { id: 'v1', title: 'Version 1', description: 'Created', author: { initials: 'AR', name: 'Alex Rivera' }, time: 'Nov 30', activity: [] },
+];
+function ScreenRecord({ height }) {
+  const { navBar, overlays } = useShellChrome('plan');
+  const [page, setPage] = useState('overview');
+  const [panel, setPanel] = useState(false);
+  const [activity, setActivity] = useState(false);
+  const crumbs = [{ label: 'Plan', href: '#plan' }, { label: 'All portfolios', href: '#plan' }, { label: 'Electrical', href: '#plan' },
+    { label: 'Electrical distribution', href: '#plan' }, { label: 'Substations', href: '#plan' }, { label: 'North substation upgrade' }];
+  const header = <IFS.EntityHeader title="North substation upgrade" id="INV-4108" onBack={() => go('plan')} backLabel="Back to Electrical distribution"
+    onTitleMenu={() => setActivity(o => !o)}
+    status={<IFS.Indicator size="xs" type="neutral">Draft</IFS.Indicator>}
+    center={<IFS.StageProgress current={1} steps={['Idea', 'Shape', 'Refine', 'Review', 'Approved'].map(label => ({ label }))} />}
+    actions={<>
+      <IFS.Button type="secondary" size="s" iconLeft="system-info-hint" aria-pressed={panel} onClick={() => setPanel(o => !o)}>System confidence</IFS.Button>
+    </>}
+    primaryAction={<IFS.Button type="primary" size="s" onClick={() => toast('Submitted for review')}>Submit for review</IFS.Button>} />;
+  const pushPanel = panel ? <IFS.Panel title="System confidence" onClose={() => setPanel(false)} showEvidence={false}>
+    <IFS.Stack gap="stack">
+      <p className="t-body-m-regular soft">A push panel: you work with it and the page together, so the page shrinks and reflows (rule 3.18).</p>
+      <IFS.Indicator type="success" size="s">Cost range checked</IFS.Indicator>
+      <IFS.Indicator type="warning" size="s">Timing needs a source</IFS.Indicator>
+      <IFS.Indicator type="danger" size="s">Value model missing</IFS.Indicator>
+    </IFS.Stack>
+  </IFS.Panel> : null;
+  return <>
+    <IFS.AppShell height={height} title="North substation upgrade" module="Plan" navBar={navBar}
+      sideNav={<IFS.SideNav title="Investment" items={REC_NAV} value={page} onSelect={setPage} />}
+      header={header} panel={pushPanel} panelMode="push"
+      bottom={<IFS.ContextBar documents={{ label: '3 documents', icon: 'system-file', onClick: () => toast('Documents') }} onUpload={() => toast('Upload')}
+        prompts={['Why this alternative?', 'What if we start a year later?']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
+      <div className="pg">
+        <IFS.Stack gap="page-gap">
+          <div><IFS.Breadcrumb items={crumbs} /></div>
+          {page === 'overview' ? <>
+            <IFS.Card kind="stat" cards={[
+              { title: 'Total spend', value: '$2.6M', description: 'FY27–FY29', descriptionPosition: 'inline' },
+              { title: 'Value', value: '18,420', description: 'value framework score', descriptionPosition: 'inline' },
+              { title: 'Start', value: 'Jul 2027' }, { title: 'In service', value: 'Dec 2029' }]} />
+            <p className="t-body-m-regular soft t-measure">Replaces two transformers at the north substation and adds a second incoming line, so the area keeps power when one line fails.
+              Use the title menu ▾ for the record’s activity (an over panel) and System confidence for a push panel.</p>
+          </> : <IFS.RegionState cause="empty-container" heading={REC_NAV.find(n => n.id === page).label} body="This page isn’t part of this prototype." />}
+        </IFS.Stack>
+      </div>
+    </IFS.AppShell>
+    <IFS.ActivityPanel open={activity} onOpenChange={setActivity} recordLabel="investment" defaultVersions={VERSIONS}
+      onOpenVersion={v => toast(`Opening ${v.title}`)} onCompare={v => toast(`Comparing ${v.title}`)} onRestore={v => toast(`${v.title} restored as a new draft`)} />
+    {overlays}
+  </>;
+}
+
+/* ---------- Explore: the map header ---------- */
+const PINS = [
+  { id: 'p1', name: 'Transformer T-101', x: 220, y: 180, risk: 'danger' }, { id: 'p2', name: 'Transformer T-102', x: 380, y: 260, risk: 'warning' },
+  { id: 'p3', name: 'Transformer T-103', x: 540, y: 200, risk: 'neutral' }, { id: 'p4', name: 'Transformer T-104', x: 700, y: 320, risk: 'danger' },
+  { id: 'p5', name: 'Transformer T-105', x: 860, y: 240, risk: 'neutral' },
+];
+const RISK = { danger: 'High risk', warning: 'Medium risk', neutral: 'Low risk' };
+function ScreenMap({ height }) {
+  const { navBar, overlays } = useShellChrome('explore');
+  const [view, setView] = useState({ x: 0, y: 40, zoom: 1 });
+  const [picked, setPicked] = useState(null);
+  const [panelOpen, setPanelOpen] = useState(true);
+  const [mapValues, setMapValues] = useState({ region: 'North', domain: 'Power', scale: '1:25k' });
+  return <>
+    <IFS.AppShell height={height} title="Map" module="Explore" navBar={navBar}
+      sideNav={<IFS.SideNav title="Explore" defaultCollapsed defaultValue="map" items={[{ id: 'map', label: 'Map' }, { id: 'studies', label: 'Studies' }]} onSelect={id => id !== 'map' && toast('Studies aren’t part of this prototype')} />}
+      header={<IFS.EntityHeader variant="map" search={{ placeholder: 'Search assets', onSubmit: v => toast(`Searching the map: ${v}`) }} onFilter={() => toast('Map filters')}
+        collaborators="3/5" onCollaborators={() => toast('Collaborators')} onComments={() => toast('Comments')} />}
+      panelMode="over" onPanelClose={() => setPanelOpen(false)}
+      panel={panelOpen ? <IFS.Panel title="Assets" onClose={() => setPanelOpen(false)} showEvidence={false}>
+        <IFS.Tree role="tree" aria-label="Assets" items={PINS.map(p => ({ id: p.id, label: `${p.name} · ${RISK[p.risk]}` }))} value={picked || undefined} onSelect={setPicked} />
+      </IFS.Panel> : null}
+      bottom={<IFS.MapBar values={mapValues} onFieldChange={(k, v) => setMapValues(m => ({ ...m, [k]: v }))}
+        fields={[{ key: 'region', label: 'Region', options: ['North', 'South', 'East', 'West'] }, { key: 'domain', label: 'Domain', options: ['Power', 'Water'] }, { key: 'scale', label: 'Scale', options: ['1:5k', '1:25k', '1:100k'], zoom: true }]}
+        lastSync="Synced 4 min ago" prompts={['What drives the risk here?', 'Compare with last year']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
+      <div className="map-wrap">
+        <IFS.CanvasBackground view={view} onViewChange={setView} aria-label="Asset map" summary={`${PINS.length} transformers, 2 at high risk`} style={{ position: 'absolute', inset: 0 }}>
+          {PINS.map(p => <div key={p.id} style={{ position: 'absolute', left: p.x, top: p.y, transform: 'translate(-50%, -100%)' }}>
+            <IFS.MapPin status={p.risk} icon="asset-type-transformer" label={`${p.name}, ${RISK[p.risk]}`} selected={picked === p.id} onSelectedChange={on => setPicked(on ? p.id : null)} />
+          </div>)}
+        </IFS.CanvasBackground>
+      </div>
+    </IFS.AppShell>
+    {overlays}
+  </>;
+}
+
+const SCREENS = { list: ScreenList, plan: ScreenPlan, record: ScreenRecord, map: ScreenMap };
+function App() {
+  const [id, setId] = useState(screenFromHash);
+  const [w, setW] = useState(frameWidth);
+  const [vh, setVh] = useState(window.innerHeight);
+  useEffect(() => {
+    const hc = () => { setId(screenFromHash()); setW(frameWidth()); };
+    const rs = () => setVh(window.innerHeight);
+    window.addEventListener('hashchange', hc); window.addEventListener('resize', rs);
+    return () => { window.removeEventListener('hashchange', hc); window.removeEventListener('resize', rs); };
+  }, []);
+  const Screen = SCREENS[id];
+  return <div className="frame" style={{ width: w ? IFS.remOf(w) : '100%' } /* ~wNNN: a narrower frame to show the shell's narrow behaviour */}>
+    <Screen key={id} height={vh} />
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

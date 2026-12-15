@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global search – pattern prototype</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<!-- IFS-KIT -->
+<link rel="stylesheet" href="../../../dist/ifs-ds.css">
+<script src="../../../dist/ifs-ds.js"></script>
+<!-- /IFS-KIT -->
+<style>
+/* Layout-only CSS for this prototype. Tokens only; px only for layout widths (commented). */
+html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);color:var(--color-text)}
+.pg{box-sizing:border-box;width:100%;max-width:calc(var(--layout-max-content-width) + 2 * var(--layout-page-margin));margin-inline:auto;padding:var(--layout-page-gap) var(--layout-page-margin)}
+.soft{color:var(--color-text-soft);margin:0}
+.softer{color:var(--color-text-softer)}
+.strong{color:var(--color-text)}
+/* The search layer: the wide field sits in the nav bar's row, before settings, bell and avatar; the dropdown hangs below it. */
+.gs{position:fixed;z-index:var(--z-index-popover);inset-block-start:calc((var(--layout-global-header-height) - var(--size-control-m)) / 2);
+  inset-inline-end:calc(var(--space-300) + 6.5rem); /* covers the search button; clears settings, bell and avatar (2 × 24 + gaps + 32 avatar) */
+  width:clamp(20rem, calc(100vw - 46rem), 37.5rem) /* Figma: 600 wide at 1440; never over the stage tabs */}
+.gs__field{background:var(--color-surface-overlay)}
+.gs__drop{margin-block-start:var(--space-100)}
+.gs__bar{display:flex;align-items:center;gap:var(--space-200);min-width:0}
+.gs__bar > :first-child{flex:1 1 auto;min-width:0}
+.gs__line{display:flex;align-items:center;gap:var(--space-200);flex-wrap:wrap}
+.gs__group-end{padding-inline:var(--space-200)}
+.gs__keys{display:flex;flex-wrap:wrap;gap:var(--space-300);color:var(--color-text-softer)}
+.gs__keys span{display:inline-flex;align-items:center;gap:var(--space-100)}
+.gs-row{display:flex;align-items:center;gap:var(--space-300);width:100%;min-width:0;text-align:start}
+.gs-row__text{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.gs-row__text > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gs-row .soft-part{color:var(--color-text-soft)}
+/* Below 860 the stage tabs collapse; the field takes the bar's width (under the nav bar on small screens). */
+@media (max-width: 53.75rem){ .gs{inset-inline-start:var(--layout-page-margin);inset-inline-end:var(--layout-page-margin);width:auto} }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+// Pattern: Global search (part of a screen). Opens from the nav bar's search button or "/" (rule 9.18).
+// Follows the Global search handover for behaviour; components, tokens and rules come from the kit.
+// Prototype switches in the address: #slow (results take 1.2 s: skeleton rows), #error (the search fails: Retry), #first (nothing opened yet), #open (start open), #light.
+// Try: "substation", "SUB-2210" (best match), "asset: coastal substation" (type pill + area filled from the query), "harbor pump station" (same names),
+//      "substaton" (typo), "maria" (two owners: Narrow with), "which feeders are at risk?" (a question), "zzz" (no results).
+// All names and numbers are made up.
+const { useState, useEffect, useRef, useMemo } = React;
+const flag = f => new RegExp(`[#~]${f}\\b`).test(location.hash);
+IFS.setTheme(flag('light') ? 'light' : (() => { try { return localStorage.getItem('pattern-theme') || 'dark'; } catch (e) { return 'dark'; } })());
+const themeNow = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+const STAGES = ['Home', 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l => ({ value: l.toLowerCase(), label: l }));
+
+/* ---------------- sample records ---------------- */
+const TYPES = [
+  { key: 'asset', label: 'Assets', one: 'asset', prefix: ['asset', 'assets'], icon: 'asset-type-substation', home: 'Explore' },
+  { key: 'investment', label: 'Investments', one: 'investment', prefix: ['inv', 'investment'], icon: 'currency-dollar', home: 'Build' },
+  { key: 'portfolio', label: 'Portfolios', one: 'portfolio', prefix: ['pf', 'portfolio'], icon: 'system-briefcase', home: null },
+  { key: 'scenario', label: 'Scenarios', one: 'scenario', prefix: ['sc', 'scenario'], icon: 'system-radar-graph', home: null },
+  { key: 'study', label: 'Studies', one: 'study', prefix: ['study'], icon: 'map-lens', home: 'Explore' },
+  { key: 'framework', label: 'Value frameworks', one: 'value framework', prefix: ['vf'], icon: 'system-library', home: 'Value' },
+  { key: 'model', label: 'Value models', one: 'value model', prefix: ['vm'], icon: 'system-brain', home: 'Value' },
+  { key: 'location', label: 'Locations', one: 'location', prefix: ['loc', 'location'], icon: 'map-location', home: 'Explore' },
+];
+const TYPE = Object.fromEntries(TYPES.map(t => [t.key, t]));
+const AREAS = ['North', 'Harbor', 'Hillside', 'River', 'Coastal', 'West', 'Central'];
+const OWNERS = ['Maria Lopez', 'Maria Chen', 'Sam Patel', 'Robin Baker', 'Alex Rivera'];
+const KINDS = [['substation', 'SUB', 'Power transformer'], ['feeder', 'FDR', 'Feeder'], ['switchgear', 'SWG', 'Switchgear'], ['pump station', 'PMP', 'Pump station']];
+const COND = [['Healthy', 'success'], ['Watch', 'warning'], ['Poor', 'danger']];
+const R = [];
+let n = 0;
+AREAS.forEach((area, ai) => KINDS.forEach(([k, code, kind], ki) => ['A', 'B', 'C'].slice(0, 1 + ((ai + ki) % 3)).forEach((s, si) => {
+  n++;
+  const c = COND[(ai + ki + si) % 3];
+  R.push({ type: 'asset', name: `${area} ${k} ${s}`, code: `${code}-${2200 + ai * 10 + ki * 3 + si}`, area, kind, desc: `Asset · ${kind} · ${area} district`, status: { label: c[0], type: c[1] }, condition: c[0], updated: (n * 7) % 60 });
+})));
+// Two assets with the same name: no Best match is picked; line 2 tells them apart.
+R.push({ type: 'asset', name: 'Harbor pump station', code: 'PMP-3101', area: 'Harbor', kind: 'Pump station', desc: 'Asset · Pump station · Harbor district · Dock road', status: { label: 'Healthy', type: 'success' }, condition: 'Healthy', updated: 3 });
+R.push({ type: 'asset', name: 'Harbor pump station', code: 'PMP-3102', area: 'Harbor', kind: 'Pump station', desc: 'Asset · Pump station · Harbor district · Canal street', status: { label: 'Poor', type: 'danger' }, condition: 'Poor', updated: 12 });
+const INV = [['North substation upgrade', 'Draft'], ['Harbor substation protection', 'Approved'], ['West substation control system', 'Draft'], ['River crossing cable renewal', 'In review'],
+  ['Feeder 12 reconductoring', 'Approved'], ['Hillside switchgear replacement', 'In review'], ['Coastal substation hardening', 'Draft'], ['Central pump station rebuild', 'Approved'],
+  ['Coastal feeder storm protection', 'In review'], ['North feeder automation', 'Draft'], ['Harbor pump station renewal', 'Draft'], ['River substation second line', 'In review']];
+const ST = { Draft: 'neutral', 'In review': 'info', Approved: 'success' };
+const PF = ['Electrical distribution', 'Water network', 'Coastal resilience'];
+INV.forEach(([name, st], i) => R.push({ type: 'investment', name, code: `INV-${2280 + i * 3}`, owner: OWNERS[i % 5], portfolio: PF[i % 3], desc: `Investment · ${PF[i % 3]} · Owner: ${OWNERS[i % 5]}`, status: { label: st, type: ST[st] }, statusLabel: st, updated: (i * 5) % 40 }));
+[['Substation renewal 2027–2031', 'Planning'], ['Coastal substation hardening', 'Ad hoc'], ['Water network FY28', 'Planning'], ['Feeder reliability', 'Ad hoc']]
+  .forEach(([name, st], i) => R.push({ type: 'portfolio', name, code: `PF-00${31 + i}`, owner: OWNERS[(i + 1) % 5], desc: `Portfolio · Owner: ${OWNERS[(i + 1) % 5]}`, status: { label: st, type: 'neutral' }, updated: i * 9 }));
+['Base case FY28', 'Substation budget cut 10%', 'Storm season first', 'Optimized FY28'].forEach((name, i) => R.push({ type: 'scenario', name, code: `SC-${410 + i}`, owner: OWNERS[i % 5], desc: `Scenario · Substation renewal 2027–2031 · Owner: ${OWNERS[i % 5]}`, updated: i * 4 }));
+['Coastal flood exposure', 'Feeder overload summer', 'North substation capacity'].forEach((name, i) => R.push({ type: 'study', name, code: `STD-${120 + i}`, owner: OWNERS[(i + 2) % 5], desc: `Study · Owner: ${OWNERS[(i + 2) % 5]}`, updated: i * 6 }));
+['FY27 Strategy framework', 'FY28 Strategy framework'].forEach((name, i) => R.push({ type: 'framework', name, code: `VF-0${7 + i}`, owner: OWNERS[i], desc: 'Value framework', status: { label: i ? 'Draft' : 'Active', type: i ? 'neutral' : 'success' }, updated: i * 20 }));
+['Reliability', 'Safety', 'Environment', 'Substation risk'].forEach((name, i) => R.push({ type: 'model', name, code: `VM-${30 + i}`, owner: OWNERS[(i + 3) % 5], desc: 'Value model · FY27 Strategy framework', updated: i * 11 }));
+AREAS.forEach((a, i) => R.push({ type: 'location', name: `${a} district`, code: `LOC-${50 + i}`, area: a, desc: 'Location · Service area', updated: 30 }));
+
+/* ---------------- search ---------------- */
+const FILLER = new Set(['show', 'me', 'the', 'which', 'what', 'are', 'is', 'in', 'of', 'with', 'a', 'an', 'all', 'for', 'near', 'at', 'to', 'do', 'we', 'have', 'list', 'find']);
+const stem = w => w.replace(/[?!.,]/g, '').replace(/(ies)$/, 'y').replace(/s$/, '');
+const words = q => q.toLowerCase().split(/\s+/).map(stem).filter(w => w && !FILLER.has(w));
+const VOCAB = [...new Set(R.flatMap(r => words(`${r.name} ${r.kind || ''}`)))];
+function dist(a, b) { const m = []; for (let i = 0; i <= a.length; i++) { m[i] = [i]; for (let j = 1; j <= b.length; j++) m[i][j] = i ? Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; } return m[a.length][b.length]; }
+const hay = (r, match) => (match === 'code' ? r.code : match === 'name' ? r.name : `${r.name} ${r.code} ${r.desc} ${r.area || ''} ${r.kind || ''} ${r.condition || ''}`).toLowerCase();
+const tokenHit = (r, w, match) => { const h = hay(r, match); return match === 'code' ? h.replace(/\D/g, ' ').includes(w.replace(/\D/g, '')) && /\d/.test(w) : h.split(/[\s·:-]+/).some(x => stem(x).startsWith(w)) || h.includes(w); };
+const FILTERS = {
+  all: [{ id: 'updated', label: 'Updated', multiple: false, defaultValue: 'Any time', options: ['Any time', 'Last 7 days', 'Last 30 days'] }, { id: 'owner', label: 'Owner', options: OWNERS }],
+  asset: [{ id: 'kind', label: 'Asset type', options: KINDS.map(k => k[2]) }, { id: 'area', label: 'Area', options: AREAS }, { id: 'condition', label: 'Condition', options: COND.map(c => c[0]) }],
+  investment: [{ id: 'statusLabel', label: 'Status', options: ['Draft', 'In review', 'Approved'] }, { id: 'portfolio', label: 'Portfolio', options: PF }, { id: 'owner', label: 'Owner', options: OWNERS }],
+};
+const SORT = { id: 'sort', label: 'Sort by', kind: 'sort', multiple: false, defaultValue: 'Relevance', options: ['Relevance', 'Name A–Z', 'Last edited'] };
+const groupsFor = t => [SORT, ...(FILTERS[t] || FILTERS.all)].map(g => ({ ...g, options: g.options.map(v => ({ value: v, label: v })) }));
+const activeFilters = f => Object.entries(f).filter(([k, v]) => k !== 'sort' && [].concat(v).length && !(k === 'updated' && [].concat(v)[0] === 'Any time'));
+function passFilters(r, f) {
+  return activeFilters(f).every(([k, v]) => { const vals = [].concat(v);
+    if (k === 'updated') return r.updated <= (vals[0] === 'Last 7 days' ? 7 : 30);
+    return vals.includes(r[k]); });
+}
+function run(q, { type, match, filters }) {
+  let ws = words(q);
+  const list = R.filter(r => (type === 'all' || r.type === type) && ws.every(w => tokenHit(r, w, match)) && passFilters(r, filters));
+  const sort = [].concat(filters.sort || 'Relevance')[0];
+  if (sort === 'Name A–Z') list.sort((a, b) => a.name.localeCompare(b.name));
+  else if (sort === 'Last edited') list.sort((a, b) => a.updated - b.updated);
+  else { const ql = q.trim().toLowerCase(); list.sort((a, b) => (b.name.toLowerCase().startsWith(ql) - a.name.toLowerCase().startsWith(ql))); }
+  return list;
+}
+function correct(q) { // small typos still find results (handover 2 · Typo corrected)
+  const ws = q.toLowerCase().split(/\s+/).filter(Boolean);
+  let changed = false;
+  const fixed = ws.map(w => { if (FILLER.has(w) || VOCAB.includes(stem(w))) return w; let best = null, d = 3; VOCAB.forEach(v => { const x = dist(stem(w), v); if (x < d) { d = x; best = v; } }); if (best && d <= 2) { changed = true; return best; } return w; });
+  return changed ? fixed.join(' ') : null;
+}
+// "Narrow with": a word that names a known value is offered as a one-click filter (handover 3.5)
+function narrowOptions(q, ctx) {
+  const out = [];
+  words(q).forEach(w => {
+    AREAS.filter(a => a.toLowerCase() === w).forEach(a => out.push({ word: w, group: 'area', value: a, label: `Area: ${a}`, type: 'asset' }));
+    OWNERS.filter(o => o.split(' ')[0].toLowerCase() === w).forEach(o => out.push({ word: w, group: 'owner', value: o, label: `Owner: ${o}`, type: ctx.type === 'asset' ? 'all' : ctx.type }));
+    if (w === 'risk') out.push({ word: w, group: 'condition', value: 'Poor', label: 'Condition: Poor', type: 'asset' });
+  });
+  return out.map(o => {
+    const t = o.type === 'all' && ctx.type !== 'all' ? ctx.type : o.type;
+    const count = run(q.split(/\s+/).filter(x => stem(x.toLowerCase()) !== o.word).join(' '), { type: t, match: ctx.match, filters: { ...(t === ctx.type ? ctx.filters : {}), [o.group]: [o.value] } }).length;
+    return { ...o, count, target: t };
+  }).filter(o => o.count);
+}
+const stripWord = (q, w) => q.split(/\s+/).filter(x => stem(x.toLowerCase()) !== w).join(' ').trim();
+
+/* ---------------- the search layer ---------------- */
+const MATCH = [{ value: 'any', label: 'Any' }, { value: 'name', label: 'Name' }, { value: 'code', label: 'ID code' }];
+const PREFIX = Object.fromEntries(TYPES.flatMap(t => t.prefix.map(p => [p, t.key])));
+const LATENCY = flag('slow') || flag('error') ? 1200 : 120;
+const ago = d => (d === 0 ? 'Updated today' : `Updated ${d} days ago`);
+
+function Highlight({ text, q }) { // the matched part in the text colour, the rest soft (as the kit's SearchCard user-query); no bold (rule 2.8)
+  const ws = words(q).filter(w => w.length > 1);
+  if (!ws.length) return <span>{text}</span>;
+  const re = new RegExp(`(${ws.map(w => w.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')).join('|')})`, 'ig');
+  return <span className="soft-part">{String(text).split(re).map((p, i) => (i % 2 ? <span key={i} className="strong">{p}</span> : p))}</span>;
+}
+function Row({ r, q }) {
+  return <span className="gs-row">
+    <IFS.Icon name={TYPE[r.type].icon} size={16} />
+    <span className="gs-row__text">{/* one line: the kit's SearchCard has room for one (a two-line result row is not in the DS) */}
+      <span className="t-body-m-regular">{q ? <Highlight text={r.name} q={q} /> : r.name} <span className="softer">{r.code} · {r.desc.replace(/^[^·]+· /, '')}</span></span>
+    </span>
+    {r.status && <IFS.Indicator size="xs" type={r.status.type}>{r.status.label}</IFS.Indicator>}
+  </span>;
+}
+
+function GlobalSearch({ open, onClose, returnTo }) {
+  const [q, setQ] = useState('');
+  const [type, setType] = useState('all');
+  const [match, setMatch] = useState('any');
+  const [filters, setFilters] = useState({});
+  const [showFilters, setShowFilters] = useState(false);
+  const [active, setActive] = useState(0);
+  const [res, setRes] = useState({ state: 'idle' });      // idle | loading | done | error
+  const [skeleton, setSkeleton] = useState(false);
+  const [shown, setShown] = useState(10);                  // one type: rows loaded so far
+  const [note, setNote] = useState(null);                  // { text, undo } the line above the results
+  const [autoOff, setAutoOff] = useState(false);
+  const [searches, setSearches] = useState(flag('first') ? [] : ['substation', 'coastal feeder', 'INV-2283']);
+  const [recent, setRecent] = useState(flag('first') ? [] : [R[0], R.find(r => r.type === 'investment'), R.find(r => r.type === 'portfolio'), R[5], R.find(r => r.type === 'study'), R.find(r => r.type === 'model')]);
+  const [fail, setFail] = useState(flag('error'));
+  const inputRef = useRef();
+  const boxRef = useRef();
+  const seq = useRef(0);
+  const ctx = { type, match, filters };
+
+  useEffect(() => { if (open) setTimeout(() => inputRef.current && inputRef.current.focus(), 0); }, [open]);
+  // Outside click closes and leaves focus where the person clicked.
+  useEffect(() => {
+    if (!open) return undefined;
+    const out = e => { if (boxRef.current && !boxRef.current.contains(e.target) && !e.target.closest('[data-global-search], .ifs-floating, .ifs-menu, [role=menu]')) onClose(false); };
+    document.addEventListener('mousedown', out); return () => document.removeEventListener('mousedown', out);
+  }, [open]);
+
+  // Debounced search: 250 ms after typing stops; skeleton only when the answer takes over 300 ms, and then for at least 300 ms.
+  useEffect(() => {
+    if (!q.trim()) { setRes({ state: 'idle' }); setSkeleton(false); return undefined; }
+    const id = ++seq.current; let skelAt = 0;
+    const t1 = setTimeout(() => {
+      setRes(r => (r.state === 'done' ? { ...r, refining: true } : { state: 'loading' }));
+      const t2 = setTimeout(() => { if (seq.current === id) { skelAt = Date.now(); setSkeleton(true); } }, 300);
+      setTimeout(() => {
+        if (seq.current !== id) return;
+        clearTimeout(t2);
+        const finish = () => {
+          if (seq.current !== id) return; setSkeleton(false);
+          if (fail) { setRes({ state: 'error' }); setSearches(s => [q.trim(), ...s.filter(x => x !== q.trim())].slice(0, 5)); return; }
+          let list = run(q, ctx), fixed = null;
+          if (!list.length && match === 'any') { const c = correct(q); if (c) { const l2 = run(c, ctx); if (l2.length) { list = l2; fixed = c; } } }
+          setRes({ state: 'done', list, fixed, q });
+          setActive(0); setShown(10);
+          IFS.announce(list.length ? `${list.length} results` : `No results for ${q}`);
+        };
+        const wait = skelAt ? Math.max(0, 300 - (Date.now() - skelAt)) : 0;
+        setTimeout(finish, wait);
+      }, LATENCY);
+    }, 250);
+    return () => clearTimeout(t1);
+  }, [q, type, match, JSON.stringify(filters), fail]);
+
+  // Prefixes typed in the field: "asset:" becomes the type pill; "code:" / "name:" switch Match.
+  const onChange = v => {
+    const m = v.match(/^\s*([a-z]+):\s*(.*)$/i);
+    if (m && PREFIX[m[1].toLowerCase()]) { pickType(PREFIX[m[1].toLowerCase()], m[2]); return; }
+    if (m && /^(code|name)$/i.test(m[1])) { setMatch(m[1].toLowerCase()); setQ(m[2]); return; }
+    setQ(v); setAutoOff(false);
+    if (note && note.kind === 'cleared') setNote(null);
+  };
+  // Auto-fill: with a type chosen, a word that names exactly one value of that type's filter leaves the text and fills the filter (with Undo).
+  useEffect(() => {
+    if (autoOff || type !== 'asset') return;
+    const hit = words(q).map(w => ({ w, a: AREAS.filter(a => a.toLowerCase() === w) })).find(x => x.a.length === 1);
+    if (!hit) return;
+    const word = q.split(/\s+/).find(x => stem(x.toLowerCase()) === hit.w);
+    setQ(stripWord(q, hit.w)); setFilters(f => ({ ...f, area: [hit.a[0]] }));
+    setNote({ kind: 'filled', text: `Area: ${hit.a[0]} filled from “${word}”`, undo: () => { setFilters(f => { const x = { ...f }; delete x.area; return x; }); setQ(v => `${v} ${word}`.trim()); setAutoOff(true); setNote(null); } });
+  }, [q, type, autoOff]);
+
+  function pickType(t, text) {
+    if (t !== type) {
+      const had = activeFilters(filters).filter(([k]) => k !== 'owner' && k !== 'updated').map(([k]) => groupsFor(type).find(g => g.id === k)?.label).filter(Boolean);
+      setFilters(f => (t === 'all' || type === 'all' ? Object.fromEntries(Object.entries(f).filter(([k]) => ['owner', 'updated', 'sort'].includes(k) && (t === 'all' ? (k !== 'owner' || true) : true))) : {}));
+      setNote(had.length ? { kind: 'cleared', text: `${had.join(', ')} ${had.length > 1 ? 'were' : 'was'} cleared: each type has its own filters.` } : null);
+    }
+    setType(t); setActive(0); setShown(10);
+    if (text != null) setQ(text);
+  }
+  const typeLabel = TYPE[type] ? TYPE[type].label : 'All types';
+  const resultQ = res.state === 'done' ? (res.fixed || res.q) : q;
+  const list = res.state === 'done' ? res.list : [];
+  const counts = useMemo(() => {
+    if (!q.trim()) return null;
+    const qq = res.fixed || q; const c = {};
+    TYPES.forEach(t => { c[t.key] = run(qq, { type: t.key, match, filters: Object.fromEntries(Object.entries(filters).filter(([k]) => ['owner', 'updated'].includes(k))) }).length; });
+    c.all = TYPES.reduce((s, t) => s + c[t.key], 0); return c;
+  }, [q, match, JSON.stringify(filters), res.fixed]);
+  const exact = res.state === 'done' && list.filter(r => r.code.toLowerCase() === resultQ.trim().toLowerCase() || r.name.toLowerCase() === resultQ.trim().toLowerCase());
+  const best = exact && exact.length === 1 ? exact[0] : null;
+
+  // What the keyboard moves through, in order.
+  const recentRows = recent.filter(r => type === 'all' || r.type === type);
+  let sections = [];
+  if (!q.trim()) sections = recentRows.length ? [{ title: 'Recently opened', rows: recentRows.slice(0, 6) }] : [];
+  else if (res.state === 'done' || res.refining) {
+    if (type === 'all') {
+      if (best) sections.push({ title: 'Best match', rows: [best] });
+      TYPES.forEach(t => { const rows = list.filter(r => r.type === t.key && r !== best); if (rows.length) sections.push({ title: `${t.label} · ${rows.length + (best && best.type === t.key ? 1 : 0)}`, rows: rows.slice(0, 3), more: rows.length + (best && best.type === t.key ? 1 : 0), type: t }); });
+    } else {
+      if (best) sections.push({ title: 'Best match', rows: [best] });
+      sections.push({ title: null, rows: list.filter(r => r !== best).slice(0, shown), all: true });
+    }
+  }
+  const flat = sections.flatMap(s => s.rows);
+  const openRecord = (r, newTab) => {
+    IFS.toast({ title: newTab ? `${r.name} opened in a new tab` : `Opening ${r.name}` });
+    setRecent(l => [r, ...l.filter(x => x !== r)].slice(0, 6));
+    if (q.trim()) setSearches(s => [q.trim(), ...s.filter(x => x !== q.trim())].slice(0, 5));
+    if (!newTab) { onClose(true); reset(); }
+  };
+  const reset = () => { setQ(''); setType('all'); setMatch('any'); setFilters({}); setNote(null); setShowFilters(false); setRes({ state: 'idle' }); };
+  useEffect(() => { if (flat[active]) IFS.announce(`${flat[active].name}, ${TYPE[flat[active].type].one}, ${active + 1} of ${flat.length}`); }, [active]);
+
+  const visibleTypes = !q.trim() ? TYPES : TYPES.filter(t => t.key === type || (counts && counts[t.key]));
+  const onKeyDown = e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (flat.length) setActive(a => (a + (e.key === 'ArrowDown' ? 1 : -1) + flat.length) % flat.length); return; }
+    if (e.key === 'Enter' && flat[active]) { e.preventDefault(); openRecord(flat[active], e.metaKey || e.ctrlKey); return; }
+    if (e.key === 'Tab' && !e.altKey && (q.trim() || recentRows.length) && !(res.state === 'done' && !list.length)) { // Tab / Shift+Tab: next or previous type (handover 1, 7)
+      const keys = ['all', ...visibleTypes.map(t => t.key)]; const i = keys.indexOf(type);
+      const next = keys[(i + (e.shiftKey ? -1 : 1) + keys.length) % keys.length];
+      e.preventDefault(); pickType(next); return;
+    }
+    if (e.altKey && (e.key === 'f' || e.code === 'KeyF')) { e.preventDefault(); setShowFilters(s => !s); return; }
+    if (e.altKey && /^Digit[123]$/.test(e.code)) { e.preventDefault(); setMatch(MATCH[+e.code.slice(-1) - 1].value); return; }
+    if (e.key === 'Escape') { // Esc clears the text, then the filters, then closes and returns focus to the search button
+      e.preventDefault(); e.stopPropagation();
+      if (q) setQ(''); else if (activeFilters(filters).length || type !== 'all' || match !== 'any') { setFilters({}); setType('all'); setMatch('any'); setNote(null); }
+      else { onClose(true); reset(); }
+    }
+  };
+  if (!open) return null;
+  const fCount = activeFilters(filters).length;
+  const noHits = res.state === 'done' && !list.length && !!q.trim(); // with no results only All stays, without a counter (handover 6)
+  const loadingFirst = q.trim() && !res.refining && res.state !== 'done' && res.state !== 'error';
+  const narrow = res.state === 'done' && !autoOff ? narrowOptions(resultQ, ctx).filter(o => !(filters[o.group] || []).includes(o.value)) : [];
+  const applyNarrow = o => {
+    const word = q.split(/\s+/).find(x => stem(x.toLowerCase()) === o.word) || o.word;
+    const prev = { q, type, filters };
+    if (o.target !== type) setType(o.target);
+    setQ(stripWord(q, o.word)); setFilters(f => ({ ...(o.target === type ? f : {}), [o.group]: [o.value] }));
+    setNote({ kind: 'filled', text: `${o.label} applied from “${word}”`, undo: () => { setQ(prev.q); setType(prev.type); setFilters(prev.filters); setAutoOff(true); setNote(null); } });
+  };
+  const widen = res.state === 'done' && !list.length ? [
+    match !== 'any' && { label: 'Match any field', n: run(q, { ...ctx, match: 'any' }).length, go: () => setMatch('any') },
+    fCount && { label: 'Remove filters', n: run(q, { ...ctx, filters: {} }).length, go: () => setFilters({}) },
+    type !== 'all' && { label: 'Show all types', n: run(q, { ...ctx, type: 'all' }).length, go: () => pickType('all') },
+  ].filter(x => x && x.n) : [];
+  let idx = 0;
+  const askCooper = q.trim() && <IFS.Button type="cooper" size="m" onClick={() => { IFS.toast({ title: `Opening Cooper with “${q.trim()}”` }); onClose(false); }}>Ask Cooper</IFS.Button>;
+  const searchedIn = [type === 'all' ? 'all types' : typeLabel.toLowerCase(), match === 'code' ? 'codes' : match === 'name' ? 'names' : null, fCount ? `${fCount} filter${fCount > 1 ? 's' : ''}` : null].filter(Boolean).join(', ');
+
+  return <div className="gs" ref={boxRef} role="search" aria-label="Global search">
+    <div className="gs__field">
+      <IFS.Search placeholder="Search assets, investments, portfolios and more" value={q} onChange={onChange} inputRef={inputRef} onKeyDown={onKeyDown}
+        scope={TYPE[type] ? TYPE[type].label : null} onScopeRemove={() => pickType('all')}
+        filter filtersApplied={fCount > 0} onFilter={() => setShowFilters(s => !s)}
+        resultCount={res.state === 'done' ? list.length : undefined} style={{ width: '100%' }}
+        aria-label="Search everything" aria-describedby="gs-keys" />
+    </div>
+    <div className="gs__drop">
+      <IFS.Popover inline aria-label="Search results" width="100%" showClose={false}>
+        <IFS.Stack gap="stack">
+          {!(q.trim() === '' && !recent.length && !searches.length) && <div className="gs__bar">
+            <IFS.ChipRow label="Types">
+              <IFS.Chip key="all" selected={type === 'all'} onChange={() => pickType('all')} counter={counts && !noHits ? counts.all : undefined}>All</IFS.Chip>
+              {!noHits && visibleTypes.map(t => <IFS.Chip key={t.key} selected={type === t.key} onChange={() => pickType(t.key)} counter={counts ? counts[t.key] : undefined}>{t.label}</IFS.Chip>)}
+            </IFS.ChipRow>
+            <IFS.Menu label="Match" align="end" onSelect={it => setMatch(it.value)} items={MATCH.map((m, i) => ({ label: m.label, value: m.value, selected: m.value === match, shortcut: `Alt+${i + 1}` }))}
+              trigger={<IFS.Button type="tertiary" size="s" iconRight="arrow-caret-down-filled">{`Match: ${MATCH.find(m => m.value === match).label}`}</IFS.Button>} />
+          </div>}
+          {showFilters && <IFS.FilterPanel inline kind="categories" title={`Sort and filter · ${typeLabel}`} width="100%" groups={groupsFor(type)} value={filters}
+            onChange={setFilters} onClearAll={() => setFilters({})} resultCount={res.state === 'done' ? list.length : undefined} />}
+          {note && <div className="gs__line t-body-m-regular soft">{note.text}{note.undo && <IFS.Button type="tertiary" size="s" iconLeft="arrow-back-up" onClick={note.undo}>Undo</IFS.Button>}</div>}
+          {res.state === 'done' && res.fixed && <div className="gs__line t-body-m-regular soft">Showing results for “{res.fixed}”.
+            <IFS.Button type="ghost" size="s" onClick={() => { setMatch('name'); }}>{`Search for “${res.q}” instead`}</IFS.Button></div>}
+          {narrow.length > 0 && <div className="gs__bar"><span className="t-body-m-regular soft">Narrow with</span>
+            <IFS.ChipRow label="Narrow with">{narrow.map(o => <IFS.Chip key={o.label} kind="suggestion" counter={o.count} onClick={() => applyNarrow(o)}>{o.label}</IFS.Chip>)}</IFS.ChipRow></div>}
+
+          <IFS.ScrollArea maxHeight={560 /* Figma: the popup grows to 804 at most, then the list scrolls; bar, chips and hints stay */}>
+            <IFS.Stack gap="stack">
+              {/* empty field: your searches + recently opened (handover 1, 9, 10) */}
+              {!q.trim() && type === 'all' && searches.length > 0 && <IFS.Stack gap="200">
+                <div className="gs__line"><span className="t-label-m-medium">Your searches</span>
+                  <IFS.Button type="tertiary" size="s" onClick={() => setSearches([])}>Clear all</IFS.Button></div>
+                <IFS.ChipRow label="Your searches">{searches.map(s => <IFS.Chip key={s} kind="suggestion" iconLeft="system-clock-time" onClick={() => setQ(s)}>{s}</IFS.Chip>)}</IFS.ChipRow>
+              </IFS.Stack>}
+              {!q.trim() && !recentRows.length && <IFS.RegionState cause="first-run" icon={null} heading={type === 'all' ? 'Nothing opened yet' : `No ${typeLabel.toLowerCase()} opened yet`}
+                body="Search by name, ID code or any detail. Items you open show up here." />}
+
+              {loadingFirst && skeleton && <IFS.Stack gap="300" aria-hidden="true">{[0, 1, 2].map(i => <IFS.Inline key={i} gap="300" align="center">
+                <IFS.Skeleton shape="block" width={24} height={24} /><IFS.Stack gap="100" style={{ flex: 1 }}><IFS.Skeleton width="45%" height={14} /><IFS.Skeleton width="70%" height={12} /></IFS.Stack><IFS.Skeleton width={64} height={16} />
+              </IFS.Inline>)}</IFS.Stack>}
+
+              {res.state === 'error' && <IFS.RegionState cause="error" heading="Search didn’t respond" body={`Your search for “${q}” is kept. Try again.`}
+                primaryAction={{ label: 'Retry', onClick: () => { setFail(false); setRes({ state: 'loading' }); setQ(v => v + ' '); setTimeout(() => setQ(v => v.trimEnd()), 0); } }} />}
+
+              {q.trim() && type !== 'all' && res.state === 'done' && list.length > 0 && <div className="gs__line" style={{ justifyContent: 'space-between' }}>
+                <span className="t-label-m-medium">{`${list.length} result${list.length > 1 ? 's' : ''}`}</span>
+                {TYPE[type].home && <IFS.LinkButton size="s" href={`#view-all-${type}`} onClick={e => { e.preventDefault(); IFS.toast({ title: `Opening ${TYPE[type].label} in ${TYPE[type].home} with this search` }); onClose(false); }}>{`View all in ${TYPE[type].home}`}</IFS.LinkButton>}
+              </div>}
+
+              {sections.map((s, si) => {
+                const start = idx; idx += s.rows.length;
+                return <IFS.Stack gap="100" key={si}>
+                  <IFS.SearchModal inline title={s.title} maxHeight={10000 /* the outer ScrollArea scrolls */} activeIndex={active - start}
+                    items={s.rows.map(r => ({ label: <Row r={r} q={q.trim() ? resultQ : ''} /> }))} onSelect={(l, i) => openRecord(s.rows[i])} />
+                  {s.more > 3 && <div className="gs__group-end"><IFS.Button type="tertiary" size="s" iconRight="arrow-right" onClick={() => pickType(s.type.key)}>{`Show all ${s.more} ${s.type.label.toLowerCase()}`}</IFS.Button></div>}
+                  {s.all && list.length > shown && <LoadMore onMore={() => setShown(x => x + 10)} />}
+                </IFS.Stack>;
+              })}
+
+              {res.state === 'done' && !list.length && <IFS.Stack gap="stack">
+                <IFS.RegionState cause="no-results" icon={null} heading={`No results for “${q.trim()}”`} body={`Searched in ${searchedIn}.`} />
+                {widen.length > 0 && <IFS.Stack gap="200"><span className="t-label-m-medium">Widen the search</span>
+                  <IFS.Inline gap="200" wrap>{widen.map(w => <IFS.Button key={w.label} type="secondary" size="s" onClick={w.go}>{`${w.label} (${w.n})`}</IFS.Button>)}</IFS.Inline></IFS.Stack>}
+              </IFS.Stack>}
+              {q.trim() && (res.state === 'done') && <div>{askCooper}</div>}
+            </IFS.Stack>
+          </IFS.ScrollArea>
+
+          <div className="gs__keys t-body-m-regular" id="gs-keys">
+            <span><IFS.Hotkey>↑↓</IFS.Hotkey> Move</span><span><IFS.Hotkey>Enter</IFS.Hotkey> Open</span><span><IFS.Hotkey>Ctrl+Enter</IFS.Hotkey> New tab</span>
+            <span><IFS.Hotkey>Tab</IFS.Hotkey> Type</span><span><IFS.Hotkey>Alt+F</IFS.Hotkey> Sort and filter</span><span><IFS.Hotkey>Esc</IFS.Hotkey> Clear, then close</span>
+          </div>
+        </IFS.Stack>
+      </IFS.Popover>
+    </div>
+  </div>;
+}
+function LoadMore({ onMore }) { // more results load as you scroll (no paging, rule 14.6)
+  const ref = useRef();
+  useEffect(() => { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) setTimeout(onMore, 500); }); ref.current && io.observe(ref.current); return () => io.disconnect(); }, [onMore]);
+  return <div ref={ref}><IFS.InlineLoading>Loading more…</IFS.InlineLoading></div>;
+}
+
+/* ---------------- the page behind: Home ---------------- */
+function DisplaySettings({ open, onClose }) {
+  const [t, setT] = useState(themeNow()); const [start, setStart] = useState(themeNow());
+  useEffect(() => { if (open) { setStart(themeNow()); setT(themeNow()); } }, [open]);
+  const cancel = () => { IFS.setTheme(start); onClose(); };
+  return <IFS.Modal open={open} onOpenChange={o => !o && cancel()} title="Display settings" size="s" secondaryAction={{ label: 'Cancel', onClick: cancel }}
+    primaryAction={{ label: 'Save', onClick: () => { try { localStorage.setItem('pattern-theme', t); } catch (e) {} onClose(); } }}>
+    <IFS.RadioGroup label="Theme" value={t} onChange={v => { setT(v); IFS.setTheme(v); }} options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
+  </IFS.Modal>;
+}
+function App() {
+  const [vh, setVh] = useState(window.innerHeight);
+  useEffect(() => { const r = () => setVh(window.innerHeight); window.addEventListener('resize', r); return () => window.removeEventListener('resize', r); }, []);
+  const [open, setOpen] = useState(flag('open'));
+  const [settings, setSettings] = useState(false);
+  const close = refocus => { setOpen(false); if (refocus) setTimeout(() => { const b = document.querySelector('[data-global-search]'); b && b.focus(); }, 0); };
+  return <>
+    <IFS.AppShell height={vh} title="Home"
+      navBar={<IFS.NavBar stages={STAGES} defaultValue="home" onChange={() => IFS.toast({ title: 'Other stages aren’t part of this prototype' })}
+        onSearch={() => setOpen(o => !o)} onSettings={() => setSettings(true)} onNotifications={() => IFS.toast({ title: 'Notifications are their own pattern' })}
+        hasNotifications user={{ initials: 'AR', name: 'Alex Rivera' }} />}
+      cooper={{ prompts: ['Brief me', 'What needs my input first?'], onPrompt: l => IFS.toast({ title: `Asked Cooper: ${l}` }), onCooper: () => IFS.toast({ title: 'Opening Cooper' }) }}>
+      <div className="pg">
+        <IFS.Stack gap="page-gap">
+          <IFS.PageHeader title="Your priorities" description="Press / or the search button to search everything" />
+          <div className="ifs-grid">
+            {[['Harbor substation protection', 'Waiting for your approval', 'Due Friday'], ['Coastal flood exposure', 'Study finished with 4 new risks', 'Today'], ['FY28 Strategy framework', 'Draft ready for review', 'Dec 18']]
+              .map(([t, d, m]) => <IFS.Card kind="content" key={t} className="ifs-span-4" title={t} description={d} meta={m} onClick={() => IFS.toast({ title: `Opening ${t}` })} />)}
+          </div>
+        </IFS.Stack>
+      </div>
+    </IFS.AppShell>
+    <GlobalSearch open={open} onClose={close} />
+    <DisplaySettings open={settings} onClose={() => setSettings(false)} />
+  </>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

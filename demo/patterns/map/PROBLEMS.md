@@ -1,0 +1,157 @@
+# Map — head-start problems
+
+- **Pattern:** Map (renamed from Explore). It covers the map and its panels, and Explore and Study both use it.
+- **Size:** whole screen.
+- **Screens covered:**
+  - `#map`: the map with the hierarchy, search results, studies, a study with the horizon, the details panel, the selected bar, the draw bar, Layers and Cooper.
+  - `#preview`: the map with the "Exit map preview" slot.
+  - Map states come from Settings (cog in the nav bar) → Map state: Normal / Loading assets / Asset data didn't load / The map didn't load. You can also add `~loading`, `~data-error` or `~map-error` to the hash.
+- **How to open:** serve the kit root, for example `python3 -m http.server`, and open `demo/patterns/map/index.html`. Theme: Settings → Theme, or `?theme=light`.
+- **Sample data:** made up. Four groups with 29 assets.
+
+## Problems
+
+**P-1 · Map tools · Lasso is a box**
+- **What's wrong:** the kit has the lasso tool button, but no free-form path and no drawn outline. In the prototype both tools draw a dashed "Not in DS" box.
+- **Why it matters:** the decided interaction is that the lasso path goes away on release and the selected areas stay highlighted. Nobody can review that yet.
+- **Options:**
+  - (a) Add a map-draw overlay part (path plus area fill) to the kit.
+  - (b) Leave drawing to the map library and only style it with tokens.
+- **Suggestion:** (b), plus a token spec for the outline and fill. Lasso edit handles stay in the backlog.
+
+**P-2 · Pins · The cluster pin has no issue badge**
+- **What's wrong:** in the handover, a cluster is a grey dot with the count and a small badge (yellow for warnings, red for critical). When every asset in the cluster is affected, the whole dot takes the dominant colour, and critical wins. Hover shows a breakdown.
+- **What the kit has:** `MapPinDot` has `counter` and `status`, with no badge and no breakdown. The prototype colours the whole dot with the worst status, which over-states a cluster where only 1 of 8 assets is critical.
+- **Options:**
+  - (a) Add a `badge` status to `MapPinDot`.
+  - (b) Keep whole-dot colour and accept the over-statement.
+- **Suggestion:** (a). Put the hover breakdown in the pin's tooltip text.
+
+**P-3 · Slots · The handover panel logic conflicts with rule 13.1**
+- **What's wrong:** the handover says panels stack automatically, the most recent stays on top, users can move panels, positions are kept, and panels collapse on zoom.
+- **The kit:** fixed slots, one panel per side, panels can't be moved. The kit wins and the prototype follows 13.1.
+- **Why it matters:** it is the core rule of the pattern, and the Figma frames will keep showing free panels.
+- **Suggestion:** confirm 13.1 with the owner, then mark the handover note as superseded.
+
+**P-4 · Horizon bar (rule 13.5) · Not a kit part**
+- **What's wrong:** the prototype puts a kit `Slider` inside a dashed box in the bottom slot.
+- **Options:**
+  - (a) Make a `HorizonBar` from Slider plus year ticks plus play.
+  - (b) Use a Slider with marks.
+- **Suggestion:** (a). Study needs it on every screen.
+
+**P-5 · Layers popover · Layer cards and the data credit are missing**
+- **What's wrong:** the prototype lists layers as Checkbox rows and puts the key inside the popover (as decided). `card-layer-organism` (rule 14.16) is not coded. The handover's map display options (style, 2D/3D, labels, relief and so on) have no home.
+- **Where the map data credit goes:** open (scope: "map data credit never covered by panels").
+- **Suggestion:**
+  - Code the layer card.
+  - Put display options under the Settings tool.
+  - Pin the credit to the bottom end, inside `.ifs-slot-tools-bottom`'s safe area.
+
+**P-6 · Study panel · No System confidence in the end slot**
+- **What's wrong:** rule 13.1 lists System confidence for the end slot, but the kit's confidence part needs an issue controller and there is no map example. It is shown as "Not in DS".
+
+**P-7 · Narrow · The bottom sheet doesn't fill the width**
+- **What happens:** at 600 wide the start panel becomes the kit's sheet, but it keeps the panel width and covers the bottom map tools.
+- **Why it matters:** below 720 the tools and Cooper become hard to reach.
+- **Suggestion:** have the sheet span the full width and push `.ifs-slot-tools-bottom` above it, in kit CSS.
+
+**P-8 · Map states · No designed loading chip**
+- **What's wrong:** rule 13.12 asks for `InlineLoading` "Loading assets…" at the top centre. The prototype wraps it in a `Card` so it can be seen on the map, because the bare InlineLoading has no surface.
+- **Suggestion:** add a `chip` look to `InlineLoading`, or name the wrapper in the rule.
+
+**P-9 · Map tools · Settings, locate, compass and measure**
+- **What's wrong:** the Settings tool only shows a toast. Locate, home, compass, scale bar and measure are in the backlog and not shown.
+- **Also open:** the right-click context menu on the map (copy coordinates, then a toast) from the handover is not in the kit or the rules.
+- **Suggestion:** decide whether the context menu is Now or Backlog.
+
+**P-10 · Scope Now items not built**
+- Low-confidence marking on pins: not decided.
+- Map readouts (risk %, live value) on pins: no kit part.
+- Hierarchy slider: backlog.
+- Cooper recommendations on the map (send to build, live signal): covered by the Cooper pattern, so not repeated here.
+
+**P-11 · Accessibility · What I could and couldn't check**
+- **Checked by hand:**
+  - Pins are buttons with names that include the risk.
+  - The cluster name says how many assets are high risk.
+  - Selection is announced (`IFS.announce`).
+  - The canvas has a summary that points to the hierarchy as the full keyboard route.
+  - Risk is shown in words in the hierarchy, the counts and the facts, so colour is never the only signal.
+  - Esc closes, newest first.
+- **Not checked:** screen-reader output with a real reader; the focus order when a panel opens (focus stays on the pin, which is probably right but is not decided); contrast of dimmed pins.
+- **Gap:** the area tool has no keyboard route. The hierarchy and search are the alternative, and the rule should say so.
+
+**P-12 · Open question · Group selection**
+- **What happens:** a fully selected group (from a cluster, the tree or the lasso) shows group details with a list. A partial selection shows one asset at a time with a Pager. This matches the handover.
+- **Question:** confirm it, and confirm whether the selected bar should say "Group" or the group's type.
+
+**P-13 · Kit API · The map slots are CSS classes, not a component**
+- **What's wrong:** check.mjs flags every `.ifs-slot-*` class as "kit class used by hand". Rule 13 and the kit demos only offer the slots as classes. There is no `IFS.MapSlots` that takes `start`, `end`, `top`, `bottom`, `tools`, `popover`, `fab` and `exit` as props.
+- **Why it matters:**
+  - Every screen hand-builds the state classes (`has-left`, `has-left-l`, `has-right`, `has-exit`).
+  - The 13.7 fold and the 13.10 camera padding live in page code. This prototype measures the slot rects itself.
+- **Suggestion:** add a `MapSlots` component that owns the classes, the fold, Esc / outside click below 1100, and a `visibleRect()` for camera padding.
+
+## Alloy check (Dec 15, kit 2.1.1)
+
+The Alloy check (skill/CHECK.md: tokens, components, accessibility, content) on this head start. "To fix" items are for the pattern; "Kit findings" and "Gaps" are for the DS team and need no change here unless the pattern works around them.
+
+```
+Alloy check · map (demo/patterns/map/index.html) · 2026-12-15
+Ready to share: not yet (5 to fix)
+
+1 Tokens         1 to fix · 4 layout sizes (fine)
+2 Components     0 to fix · 8 gaps in the design system
+3 Accessibility  2 to fix (axe on 5 screens/states + 3 open states, Dark and Light + hand check)
+4 Content        2 to fix
+```
+
+Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#map`, `#preview`, `#map~loading`, `#map~data-error`, `#map~map-error`. Open states checked: a cluster then a pin selected (details panel + selected bar), the Layers popover, Studies → "Wildfire exposure" study with the horizon. axe-core 4.10 (the repo's own copy), wcag2a / 2aa / 21a / 21aa / 22aa, over http, `?theme=dark` and `?theme=light`.
+
+### To fix
+- 1 · line 25 · `.filter-at` positions the FilterPanel with `var(--slot-l)`, a kit-internal variable that isn't in tokens.txt (`--slot-inset` is at least named in rule 13.3) → don't rely on internal slot variables. Where the filter panel sits on a map is not in rule 13 (see gaps).
+- 3 · line 329 · Select area and Lasso work by pointer drag only (`aria-hidden` draw layer). Single assets and whole groups can be reached through the hierarchy, but picking a set of assets by area has no keyboard route → WCAG 2.1.1 (the rectangle isn't a path-dependent gesture, so the exception doesn't apply). Fix: a keyboard alternative (for example multi-select in the hierarchy or search results), and say so in the rule (P-11).
+- 3 · lines 287–288 · the four MapPinDots in the Layers map key render as toggle buttons (`aria-pressed`, tab stops, "High risk, toggle button") that do nothing → pass `tabIndex={-1}` and `aria-hidden="true"` (rest props) so the key reads only as text. The kit has no static MapPinDot (gap below).
+- 4 · line 63 · study "Ageing poles" → "Aging poles" (US spelling, rule 8.9)
+- 4 · line 59 · layer "Outages (last 30 days)" → "Outages, last 30 days" (rule 8.40: parentheses only for units, codes, short IDs, shortcuts)
+
+### Layout sizes (fine)
+- `max-width: 1099px` breakpoint (lines 109, 119): matches `--layout-bp-map-overlay` (1100); media queries can't take `var()`.
+- Sample map geometry (group centres, pin offsets 64 / 78), zoom limits, camera padding numbers 120 / 200 (line 134).
+- `inlineSize: 'auto'` on the folded study slot (line 345).
+- `IFS.Icon size={16}` (line 281).
+
+### Gaps in the design system (tell the DS team)
+- Map tools · the lasso path and drawn area outline: both tools draw a dashed "Not in DS" box (P-1).
+- MapPinDot · no issue badge on a cluster and no breakdown (P-2).
+- Study · the horizon bar (rule 13.5): a kit Slider inside a "Not in DS" box (P-4).
+- Layers · layer cards (card-layer-organism, rule 14.16) and the map data credit (P-5).
+- Study panel · System confidence in the end slot (P-6).
+- Map states · a "Loading assets…" chip: InlineLoading has no surface, so it's wrapped in a Card (line 270, P-8).
+- Map slots · there's no `MapSlots` component; the page builds the state classes, the 13.7 fold and the 13.10 camera padding itself (P-13). The slot classes are documented (rule 13.1–13.2), so check.mjs's "kit class used by hand" hits are false alarms.
+- Map header filter · no slot or anchor for the FilterPanel opened by the EntityHeader map filter button; the page pins it by hand (line 332). Closest: Popover with `trigger`, or a slot in rule 13.1.
+- MapPinDot · no non-interactive variant for a map key (see To fix).
+
+### Kit findings for the DS team (not prototype fixes)
+- Light · MapPinDot L `danger` cluster count: dark text on red 4.03:1, needs 4.5:1 (axe color-contrast, serious, every Light screen with clusters; WCAG 1.4.3). Dark passes.
+- EntityHeader `variant="map"` has no title, so map screens have no h1 (first heading is the panel h2 "Asset hierarchy"); on `#map~map-error` the only heading is RegionState's h3. A page title heading per screen is missing (rule: one page title).
+- Focus order: the CanvasBackground (and its pins) comes first in the DOM, before the map tools and the start panel that sit visually top-start. Tab order runs pins → tools → panel (WCAG 2.4.3 worth a look in the slot layout).
+
+### Today's kit changes
+- FtaButton is used with defaults (`indicator={false}`, no `stroke`), so the orb shows without its circle as decided. No comment field or CooperChip override. Nothing to report.
+
+### Hand checks (by reading the code)
+- Names: every pin and cluster has a name that includes the risk and count; tool buttons are kit MapToolButtons with labels; no unnamed focusables.
+- Colour alone: risk is in words in the tree ("· high"), the selected bar counts, the facts and the tables.
+- Esc closes the newest surface first (lines 150–159); selection is announced with `IFS.announce`.
+- Map states follow rule 13.12 (warning strip, RegionState for a dead map with "Last synced …", no-results inside the panel).
+- One primary per container: "Create idea" in the selected bar only.
+- Static check: "Oak Lane feeder", "Asset risk scores, Dec 2026", "Ask Cooper about this" Title Case hits are names (fine).
+
+
+### PROBLEMS.md notes
+- P-11 says the area tool's missing keyboard route is a gap; it is a WCAG 2.1.1 failure for selecting a set of assets: listed under To fix.
+- P-11 doesn't cover the Light cluster-count contrast (kit) or the map key's empty toggle buttons.
+
+Fix the 5 items now?

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity, versions and Timeline – Pattern prototype</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<!-- IFS-KIT -->
+<link rel="stylesheet" href="../../../dist/ifs-ds.css">
+<script src="../../../dist/ifs-ds.js"></script>
+<!-- /IFS-KIT -->
+<style>
+/* Layout only. Tokens only. */
+html, body, #root { margin: 0; height: 100%; background: var(--color-surface-canvas); color: var(--color-text); }
+.app { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.muted { margin: 0; color: var(--color-text-soft); }
+.page { box-sizing: border-box; width: 100%; max-width: calc(var(--layout-max-content-width) + 2 * var(--layout-page-margin)); margin: 0 auto;
+  padding: var(--layout-page-gap) var(--layout-page-margin); display: flex; flex-direction: column; gap: var(--layout-page-gap); }
+.timeline-col { width: 100%; max-width: 40rem; } /* layout width: a readable timeline column, not a token decision */
+.fill { position: relative; height: 100%; min-height: 0; display: flex; flex-direction: column; }
+.fill > .canvas { position: relative; flex: 1 1 auto; min-height: 0; }
+.node { position: absolute; } /* node positions on the canvas are layout geometry */
+.notice { padding: var(--space-200) var(--layout-page-margin) 0; }
+/* The "Not in DS" marker: a dashed box that says what the kit is missing (head-start brief). */
+.not-in-ds { box-sizing: border-box; border: var(--border-width-default) dashed var(--color-border-strong); border-radius: var(--radius-card);
+  padding: var(--space-300); display: flex; flex-direction: column; gap: var(--space-100); color: var(--color-text-soft); }
+.not-in-ds strong { color: var(--color-text); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/* Activity, versions and Timeline: first full-screen prototype (head start, Dec 15). Kit components only; this file lays them out.
+   Screens (hash): #library (Value › Strategy frameworks, row ⋯ › Activity) · #framework-<id> (the record; title ▾ opens Activity)
+   · #compare-<id> (Compare with a baseline) · #timeline (Plan › an investment › Activity tab: the Timeline page with its two presets).
+   The gear in the nav bar opens Display settings (Dark / Light, density). ~light in the address also works. */
+const { useState, useEffect } = React;
+
+// ── theme + density: user settings ──
+function initialTheme() { const m = location.hash.match(/~(dark|light)/); if (m) return m[1]; try { return localStorage.getItem('catalyst-demo-theme') || 'dark'; } catch (e) { return 'dark'; } }
+IFS.setTheme(initialTheme());
+const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+const toast = (title, more) => IFS.toast({ title, ...more });
+
+const STAGES = [
+  { value: 'home', label: 'Home' }, { value: 'value', label: 'Value', href: '#library' }, { value: 'explore', label: 'Explore' },
+  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan', href: '#timeline' }, { value: 'results', label: 'Results' },
+];
+const STAGE_SCREEN = { value: 'library', plan: 'timeline' };
+const go = id => { location.hash = id; };
+const navStage = v => (STAGE_SCREEN[v] ? go(STAGE_SCREEN[v]) : toast('This stage isn’t part of this prototype'));
+const ME = { name: 'Alex Rivera', initials: 'AR', type: 'blue' };
+
+function DisplaySettings({ open, onClose }) {
+  const { Modal, RadioGroup, Stack } = IFS;
+  const [start, setStart] = useState({ t: currentTheme(), d: IFS.getDensity() });
+  const [t, setT] = useState(currentTheme());
+  const [d, setD] = useState(IFS.getDensity());
+  useEffect(() => { if (open) { const s = { t: currentTheme(), d: IFS.getDensity() }; setStart(s); setT(s.t); setD(s.d); } }, [open]);
+  const cancel = () => { IFS.setTheme(start.t); IFS.setDensity(start.d); onClose(); };
+  const save = () => { try { localStorage.setItem('catalyst-demo-theme', t); } catch (e) {} onClose(); };
+  return <Modal open={open} onOpenChange={o => { if (!o) cancel(); }} title="Display settings" size="s"
+    secondaryAction={{ label: 'Cancel', onClick: cancel }} primaryAction={{ label: 'Save', onClick: save }}>
+    <Stack gap="stack">
+      <RadioGroup label="Theme" description="Only you see this setting." value={t} onChange={v => { setT(v); IFS.setTheme(v); }}
+        options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
+      <RadioGroup label="Density" description="Changes text size and spacing across Catalyst." value={d} onChange={v => { setD(v); IFS.setDensity(v); }}
+        options={[{ value: 'spacious', label: 'Spacious' }, { value: 'comfortable', label: 'Comfortable (default)' }, { value: 'compact', label: 'Compact' }]} />
+    </Stack>
+  </Modal>;
+}
+
+// ── sample data (made up) ──
+const P = {
+  ar: ME,
+  pn: { name: 'Priya Nair', initials: 'PN', type: 'green' },
+  sk: { name: 'Sam Kowalski', initials: 'SK', type: 'orange' },
+  jl: { name: 'Jordan Lee', initials: 'JL', type: 'purple' },
+  mo: { name: 'Morgan Okafor', initials: 'MO', type: 'dark-pink' },
+  dw: { name: 'Dana Whitfield', initials: 'DW', type: 'light-purple' },
+  ig: { name: 'Ivan Gomez', initials: 'IG', type: 'dark-purple' },
+  cooper: { name: 'Cooper', type: 'cooper' },
+};
+const now = new Date();
+const hoursAgo = h => new Date(now.getTime() - h * 3600e3);
+const daysAgo = n => hoursAgo(n * 24);
+const rel = dt => IFS.format.relative(dt);
+const act = (id, who, type, role, text, dt) => ({ id, name: P[who].name, avatar: P[who], type, role, text, time: rel(dt), dateTime: dt });
+
+const FY27_VERSIONS = [
+  { id: 'v4', title: 'Version 4', current: true, description: 'Published this version and set it as the active framework.', author: P.ar, time: rel(hoursAgo(3)), dateTime: hoursAgo(3),
+    activity: [
+      act('a1', 'ar', 'action', 'Framework owner', 'Published this version and set it as the active framework.', hoursAgo(3)),
+      act('a2', 'cooper', 'auto-action', null, 'Moved the previous active framework, FY26 Strategy framework, to Archived.', hoursAgo(3)),
+      act('a3', 'cooper', 'auto-action', null, 'Status changed to Ready to publish. All 3 approvals collected.', daysAgo(2)),
+      act('a4', 'mo', 'action', 'Finance lead', 'Approved.', daysAgo(2)),
+      act('a5', 'jl', 'comment', 'Asset planning', 'Approved. The reliability weights now match next year’s regulator guidance.', daysAgo(3)),
+      act('a6', 'pn', 'action', 'Strategy lead', 'Sent for approval to 3 reviewers.', daysAgo(5)),
+    ] },
+  { id: 'v3', title: 'Version 3', description: 'Added the grid resilience driver and linked it to the FY27 capital plan.', author: P.pn, time: rel(daysAgo(6)), dateTime: daysAgo(6),
+    activity: [
+      act('b1', 'pn', 'action', 'Strategy lead', 'Added the grid resilience driver under Reliability.', daysAgo(6)),
+      act('b2', 'sk', 'comment', 'Planning engineer', 'Linked to the FY27 capital plan. Please check the capex split.', daysAgo(6)),
+      act('b3', 'cooper', 'auto-action', null, 'Re-scored 12 measures after the driver change.', daysAgo(6)),
+    ] },
+  { id: 'v2', title: 'Version 2', description: 'Adjusted the reliability KPI thresholds.', author: P.sk, time: IFS.format.date(daysAgo(14)), dateTime: daysAgo(14),
+    activity: [
+      act('c1', 'sk', 'action', 'Planning engineer', 'Raised the outage-minutes target from 92 to 95.', daysAgo(14)),
+      act('c2', 'jl', 'comment', 'Asset planning', 'Thresholds now match the regulator’s guidance.', daysAgo(14)),
+    ] },
+  { id: 'v1', title: 'Version 1', description: 'First draft of the framework.', author: P.pn, time: IFS.format.date(daysAgo(30)), dateTime: daysAgo(30),
+    activity: [
+      act('d1', 'pn', 'action', 'Strategy lead', 'Created the framework from the FY26 template.', daysAgo(30)),
+      act('d2', 'cooper', 'auto-action', null, 'Imported 6 enterprise goals from the FY26 Strategy framework.', daysAgo(30)),
+    ] },
+];
+const genVersions = (by, n) => Array.from({ length: n }, (_, i) => {
+  const k = n - i; const dt = daysAgo(4 + i * 5);
+  return { id: `g${k}`, title: `Version ${k}`, current: i === 0, description: k === 1 ? 'First draft of the framework.' : `Updated value measures (draft ${k}).`,
+    author: by, time: rel(dt), dateTime: dt,
+    activity: [{ id: `g${k}a`, name: by.name, avatar: by, type: 'action', role: 'Strategy lead', text: k === 1 ? 'Created this version.' : 'Saved a new version.', time: rel(dt), dateTime: dt }] };
+});
+const appr = (key, who, position, state, date, comment) => ({ key, state, name: P[who].name, position, avatar: P[who], date, comment });
+const APPROVED = [
+  appr('jl', 'jl', 'Asset planning', 'success', IFS.format.date(daysAgo(3))),
+  appr('mo', 'mo', 'Finance lead', 'success', IFS.format.date(daysAgo(2))),
+  appr('dw', 'dw', 'Operations lead', 'success', IFS.format.date(daysAgo(2))),
+];
+const PENDING = [
+  appr('jl', 'jl', 'Asset planning', 'success', IFS.format.date(daysAgo(2))),
+  appr('mo', 'mo', 'Finance lead', 'awaiting', `Requested ${IFS.format.date(daysAgo(2))}`),
+  appr('sk', 'sk', 'Planning engineer', 'rejected', IFS.format.date(daysAgo(1)), 'The capex split needs the updated FY28 figures.'),
+  appr('dw', 'dw', 'Operations lead', 'empty'),
+];
+const d = s => new Date(`${s}T00:00`);
+const FRAMEWORKS = [
+  { id: 'fy27', name: 'FY27 Strategy framework', status: { type: 'green', label: 'Active' }, modified: hoursAgo(3), by: P.pn, versions: FY27_VERSIONS, approvals: APPROVED },
+  { id: 'fy28', name: 'FY28 Strategy framework', status: { type: 'orange', label: 'Pending approval', count: '1/4' }, modified: daysAgo(1), by: P.pn, versions: genVersions(P.pn, 3), approvals: PENDING },
+  { id: 'cost', name: 'Cost efficiency review', status: { type: 'gray', label: 'Draft' }, stage: 'Input', modified: daysAgo(4), by: P.sk, versions: genVersions(P.sk, 1), approvals: [] },
+  { id: 'new', name: 'Resilience framework (new)', status: { type: 'gray', label: 'Draft' }, stage: 'Input', modified: hoursAgo(1), by: ME, versions: [], approvals: [] },
+  { id: 'fy26', name: 'FY26 Strategy framework', status: { type: 'archive', label: 'Archived' }, modified: d('2026-03-02'), by: P.jl, versions: genVersions(P.jl, 3), approvals: APPROVED },
+  { id: 'fy25', name: 'FY25 Strategy framework', status: { type: 'archive', label: 'Archived' }, modified: d('2025-03-18'), by: P.jl, versions: genVersions(P.jl, 2), approvals: APPROVED },
+];
+
+// Compare: baselines and their numbers (made up)
+const BASELINES = {
+  best: { label: 'Best in class', cap: 'Best in class', goals: 6, k: [61, 91, 1.14, 2.2] },
+  peer: { label: 'Peer average', cap: 'Peer average', goals: 5, k: [48, 84, 1.02, 1.9] },
+  v3: { label: 'Version 3', cap: 'Version 3', goals: 5, k: [60, 92, 1.21, 2.4] },
+  v2: { label: 'Version 2', cap: 'Version 2', goals: 5, k: [58, 90, 1.19, 2.3] },
+  v1: { label: 'Version 1', cap: 'Version 1', goals: 4, k: [55, 88, 1.16, 2.1] },
+  g3: { label: 'Version 3', cap: 'Version 3', goals: 5, k: [57, 89, 1.10, 2.2] },
+  g2: { label: 'Version 2', cap: 'Version 2', goals: 5, k: [56, 88, 1.08, 2.1] },
+  g1: { label: 'Version 1', cap: 'Version 1', goals: 4, k: [54, 86, 1.05, 2.0] },
+  fy26: { label: 'FY26 Strategy framework', cap: 'FY26', goals: 5, k: [57, 89, 1.08, 2.0] },
+  fy28: { label: 'FY28 Strategy framework', cap: 'FY28', goals: 6, k: [59, 90, 1.18, 2.3] },
+};
+const groupsFor = r => [
+  { title: 'Top benchmarks', items: [{ value: 'best', label: 'Best in class' }, { value: 'peer', label: 'Peer average' }] },
+  { title: 'Versions', items: r.versions.filter(v => !v.current).map(v => ({ value: v.id, label: v.title, status: { type: 'archive', label: 'Archived' } })) },
+  { title: 'All frameworks', items: FRAMEWORKS.filter(f => f.id !== r.id && BASELINES[f.id]).map(f => ({ value: f.id, label: f.name, status: { type: f.status.type, label: f.status.label } })) },
+];
+const ordinal = n => `${n}${['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)]}`;
+const statsFor = (b, cur) => {
+  const base = b && BASELINES[b]; const k = (base || BASELINES.best).k; const cap = base ? base.cap : null;
+  const up = (a, c) => (c >= a ? 'up' : 'down');
+  return [
+    { key: 'pos', title: 'Industry position percentile', trend: `${Math.abs(62 - k[0])}`, trendDirection: up(k[0], 62), fromLabel: cap, from: ordinal(k[0]), toLabel: cur, to: '62nd', description: 'among peer utilities' },
+    { key: 'risk', title: 'Risk coverage', trend: `${Math.abs(94 - k[1])} %`, trendDirection: up(k[1], 94), fromLabel: cap, from: `${k[1]}%`, toLabel: cur, to: '94%', description: 'of investments scored' },
+    { key: 'cap', title: 'Total capital', trend: IFS.format.percent(Math.abs((1.24 - k[2]) / k[2] * 100)), trendDirection: up(k[2], 1.24), fromLabel: cap, from: IFS.format.money(k[2] * 1e9), toLabel: cur, to: '$1.24B' },
+    { key: 'bcr', title: 'Portfolio benefit-cost ratio', trend: `${Math.abs(2.5 - k[3]).toFixed(1)}`, trendDirection: up(k[3], 2.5), fromLabel: cap, from: `${k[3]}`, toLabel: cur, to: '2.5' },
+  ];
+};
+const sankeyFor = (b, curName) => {
+  const base = b ? BASELINES[b] : null; const cap = base ? base.cap.toUpperCase() : null;
+  const hdr = (abbr, from, to) => (base ? { abbr, fromLabel: cap, toLabel: 'CURRENT', from, to } : undefined);
+  const objs = ['Reliability', 'Finance', 'Environmental', 'Social', 'Governance', 'Safety'];
+  const mods = ['Outage risk v4', 'Asset health v1', 'Reliability index v1', 'Capex v3', 'Carbon v4', 'Community impact v2', 'Reporting score v4', 'Public safety risk', 'Worker safety'];
+  const meas = ['Outage minutes', 'Outage count', 'Restore time', 'Wildfire risk', 'Total capex', 'Direct capex', 'tCO₂e avoided', 'Customer hardship', 'Disclosure score', 'Risk exposure $', 'Penalty exposure $'];
+  const nodes = [
+    { id: 'g1', column: 'g', type: 'source', color: 'violet', count: 6, label: curName },
+    ...(base ? [{ id: 'g2', column: 'g', type: 'source', color: 'green', count: base.goals, label: base.label }] : []),
+    ...objs.map((l, i) => ({ id: `o${i}`, column: 'o', label: l, from: '$1.24B', to: i < 5 ? '$1.27B' : undefined })),
+    ...mods.map((l, i) => ({ id: `m${i}`, column: 'm', label: l, from: '$1.24B', to: i < 7 ? '$1.27B' : undefined, change: '4.5%' })),
+    ...meas.map((l, i) => ({ id: `e${i}`, column: 'me', type: 'measure', label: l, from: '$1.24B', to: i < 9 ? '$1.27B' : undefined })),
+  ];
+  const links = [
+    ['g1', 'o0', 3], ['g1', 'o1', 2], ['g1', 'o2', 2], ['g1', 'o5', 1],
+    ...(base ? [['g2', 'o0', 2], ['g2', 'o3', 2], ['g2', 'o4', 2]] : [['g1', 'o3', 1], ['g1', 'o4', 1]]),
+    ['o0', 'm0', 2], ['o0', 'm1', 2], ['o0', 'm2', 1], ['o1', 'm3', 2], ['o2', 'm4', 2], ['o3', 'm5', 1], ['o4', 'm6', 1], ['o5', 'm7', 1], ['o5', 'm8', 1],
+    ['m0', 'e0', 1], ['m0', 'e1', 1], ['m2', 'e2', 1], ['m1', 'e3', 1], ['m3', 'e4', 1], ['m3', 'e5', 1], ['m4', 'e6', 1], ['m5', 'e7', 1], ['m6', 'e8', 1], ['m7', 'e9', 1], ['m8', 'e10', 1],
+  ].map(([source, target, value]) => ({ source, target, value }));
+  return { columns: [{ id: 'g', label: 'Goals' }, { id: 'vf', label: 'Value framework' }, { id: 'o', label: 'Strategic objectives', header: hdr('OBJ.', '6', '5') },
+    { id: 'm', label: 'Models', header: hdr('MOD.', '9', '7') }, { id: 'me', label: 'Measure output', header: hdr('MEAS.', '20', '14') }], nodes, links };
+};
+
+// ── shared chrome ──
+const SIDE = <IFS.SideNav title="Value" defaultValue="sf" onSelect={id => id !== 'sf' && toast('This page isn’t part of this prototype')} items={[
+  { id: 'active', label: 'Active framework' },
+  { type: 'section', label: 'Library', items: [{ id: 'sf', label: 'Strategy frameworks', href: '#library' }, { id: 'vf', label: 'Value frameworks' }, { id: 'vm', label: 'Value models' }] },
+]} />;
+function Nav({ stage, onSettings }) {
+  return <IFS.NavBar stages={STAGES} value={stage} onChange={navStage} hasNotifications user={ME}
+    onSearch={() => toast('Global search is its own pattern')} onSettings={onSettings} onNotifications={() => toast('Notifications are their own pattern')} />;
+}
+const MAP_NODES = [['enterprise-goal', 'Enterprise goals', 6], ['value-framework', 'Value framework'], ['strategic-objective', 'Strategic objectives', 6], ['value-model', 'Value models', 9], ['measure', 'Measures', 20]];
+const viewsFor = (value, onChange) => <IFS.SegmentedControl size="s" iconOnly aria-label="View" value={value} onChange={onChange}
+  options={[{ value: 'map', iconLeft: 'node-map', label: 'Framework map' }, { value: 'compare', iconLeft: 'compare', label: 'Compare' }]} />;
+
+// ── screens ──
+function Library({ rows, setRows, h, nav, openActivity, actions }) {
+  const rowActions = (r, api) => [
+    { label: 'Activity', icon: 'users-group', onClick: () => openActivity(r.id) },
+    { label: 'Compare', icon: 'compare', disabled: r.versions.length < 2, reason: 'This framework has no earlier version to compare with yet', onClick: () => go(`compare-${r.id}`) },
+    { divider: true },
+    { label: 'Duplicate', icon: 'duplicate', onClick: () => actions.duplicate(r, r.versions[0]) },
+    { label: 'Rename', icon: 'system-edit-rename', onClick: api.rename },
+  ];
+  return <IFS.AppShell height={h} title="Strategy frameworks" module="Value" navBar={nav} sideNav={SIDE}
+    cooper={{ prompts: ['Which frameworks wait on my approval?', 'What changed in the active framework?'], onPrompt: l => toast(`Asked Cooper: ${l}`) }}>
+    <div className="page" style={{ maxWidth: 'calc(var(--layout-max-content-width-wide) + 2 * var(--layout-page-margin))' }}>
+      <IFS.DataTable variant="standard" rows={rows} onRowsChange={setRows} defaultSort={{ key: 'modified', dir: 'desc' }}
+        pageTop={{ title: 'Strategy frameworks', description: 'Published, archived and draft strategy frameworks',
+          actions: <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => toast('Create is its own flow')}>Create</IFS.Button> }}
+        filterTabs={{ variant: 'tabs', items: [{ value: 'all', label: 'All' }, ...['Active', 'Pending approval', 'Draft', 'Archived'].map(s => ({ value: s, label: s, match: r => r.status.label === s }))] }}
+        search={{ placeholder: 'Search strategy frameworks', suggestions: ['Which frameworks wait on my approval?', 'What changed this month?'] }}
+        onOpen={r => go(`framework-${r.id}`)} onRename={(r, name) => setRows(rows.map(x => (x.id === r.id ? { ...x, name } : x)))} rowActions={rowActions}
+        columns={[
+          { key: 'name', title: 'Strategy framework', name: true, width: '1fr', filter: false },
+          { key: 'status', title: 'Status', width: 260, type: 'custom', filterValue: r => r.status.label,
+            render: r => <IFS.Inline gap="200" align="center"><IFS.Indicator type={r.status.type}>{r.status.label}</IFS.Indicator>{(r.status.count || r.stage) && <IFS.Badge color="white" size="s">{r.status.count || r.stage}</IFS.Badge>}</IFS.Inline> },
+          { key: 'modified', title: 'Last modified', width: 200, kind: 'date', type: 'custom', render: r => IFS.format.date(r.modified) },
+          { key: 'by', title: 'Created by', width: 240, type: 'user', filterValue: r => r.by.name },
+        ]} />
+    </div>
+  </IFS.AppShell>;
+}
+
+function Framework({ r, readOnly, h, nav, openActivity, actions, setRestore }) {
+  const draft = r.status.label === 'Draft';
+  const status = readOnly ? <IFS.Indicator type="archive" size="xs">{`${readOnly.title} · Read-only`}</IFS.Indicator> : <IFS.Indicator type={r.status.type} size="xs">{r.status.label}</IFS.Indicator>;
+  return <IFS.AppShell height={h} title={r.name} module="Value" navBar={nav}
+    header={<>
+      <IFS.EntityHeader title={r.name} id={r.id.toUpperCase()} onBack={() => (readOnly ? go(`framework-${r.id}`) : go('library'))}
+        backLabel={readOnly ? `Back to ${(r.versions.find(v => v.current) || {}).title || 'the current version'}` : 'Back to Strategy frameworks'}
+        onTitleMenu={() => openActivity(r.id)} status={status}
+        views={viewsFor('map', v => v === 'compare' && go(`compare-${r.id}`))}
+        center={draft && !readOnly ? <IFS.StageProgress current={0} steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} /> : undefined}
+        actions={<><IFS.CollaboratorsButton accepted={2} invited={3} onClick={() => toast('Collaboration is its own pattern')} />
+          <IFS.CommentButton onClick={() => toast('Comments are their own pattern')} /></>}
+        primaryAction={readOnly ? <IFS.Button type="secondary" size="s" iconLeft="arrow-back-up" onClick={() => setRestore(readOnly)}>Restore as new draft</IFS.Button>
+          : draft ? <IFS.Button type="primary" size="s" onClick={() => toast('Sending for review is in the Workflow pattern')}>Send for review</IFS.Button> : undefined} />
+      <IFS.CanvasColumns columns={['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output']} />
+    </>}
+    bottom={<IFS.ContextBar documents={{ label: '12 documents', icon: 'system-file', onClick: () => toast('Documents are their own pattern') }}
+      onUpload={readOnly || r.status.label !== 'Draft' ? undefined : () => toast('Upload')}
+      prompts={['Walk me through this framework', 'What changed since the last version?']} onPrompt={l => toast(`Asked Cooper: ${l}`)} />}>
+    <div className="fill">
+      {readOnly && <div className="notice"><IFS.InlineNotification type="info" closable={false} title={`You’re viewing ${readOnly.title}. It’s read-only.`}>
+        {`Saved ${IFS.format.dateTime(readOnly.dateTime)} by ${readOnly.author.name}. To change it, restore it as a new draft; the history stays as it is.`}</IFS.InlineNotification></div>}
+      <div className="canvas">
+        <IFS.CanvasBackground style={{ position: 'absolute', inset: 0 }}>
+          {MAP_NODES.map(([t, ttl, n], i) => <div key={t} className="node" style={{ insetInlineStart: `calc(${i} * 15rem + var(--space-600))`, top: 'calc(2 * var(--space-600))' /* canvas node placement: layout geometry */ }}>
+            <IFS.NodeCard type={t} title={ttl} counter={n} /></div>)}
+        </IFS.CanvasBackground>
+      </div>
+    </div>
+  </IFS.AppShell>;
+}
+
+function Compare({ r, h, nav, openActivity, baseline, setBaseline }) {
+  const cur = (r.versions.find(v => v.current) || r.versions[0] || { title: 'Current' }).title;
+  return <IFS.AppShell height={h} title={`${r.name} · Compare`} module="Value" navBar={nav}
+    header={<IFS.EntityHeader title={r.name} id={r.id.toUpperCase()} onBack={() => go('library')} backLabel="Back to Strategy frameworks" onTitleMenu={() => openActivity(r.id)}
+      status={<IFS.Indicator type={r.status.type} size="xs">{r.status.label}</IFS.Indicator>}
+      views={viewsFor('compare', v => v === 'map' && go(`framework-${r.id}`))} actions={<IFS.CooperChip />} />}
+    bottom={<IFS.ContextBar documents={{ label: '12 documents', icon: 'system-file', onClick: () => toast('Documents are their own pattern') }}
+      prompts={['Summarize the differences', 'Explain Best in class']} onPrompt={l => toast(`Asked Cooper: ${l}`)} />}>
+    <IFS.CompareView groups={groupsFor(r)} value={baseline} onChange={setBaseline} stats={statsFor(baseline, cur)} sankey={sankeyFor(baseline, cur)} height={520} />
+  </IFS.AppShell>;
+}
+
+// The Timeline page: one record's history as a page (Plan › an investment › Activity), with the two presets.
+const INV_VERSIONS = [
+  { key: 'i3', title: 'Version 3', badge: 'Current', description: 'Moved the in-service date to Q3 FY28 after the outage plan changed.', author: { name: P.sk.name, avatar: P.sk }, time: rel(hoursAgo(5)), dateTime: hoursAgo(5),
+    activity: [
+      { key: 'x1', avatar: P.sk, title: P.sk.name, badge: 'Action', subtitle: 'Investment owner', time: rel(hoursAgo(5)), dateTime: hoursAgo(5), children: 'Moved the in-service date from Q1 FY28 to Q3 FY28.' },
+      { key: 'x2', avatar: P.cooper, title: 'Cooper', badge: 'Auto-action', time: rel(hoursAgo(5)), dateTime: hoursAgo(5), children: 'Recalculated the spend forecast: FY28 capex $3.1M → $2.4M.' },
+      { key: 'x3', avatar: P.mo, title: P.mo.name, badge: 'Comment', subtitle: 'Finance lead', time: rel(hoursAgo(20)), dateTime: hoursAgo(20), children: 'The later date keeps FY28 inside the envelope.' },
+    ] },
+  { key: 'i2', title: 'Version 2', description: 'Picked “Replace transformer” as the recommended alternative.', author: { name: P.ar.name, avatar: P.ar }, time: rel(daysAgo(3)), dateTime: daysAgo(3),
+    activity: [{ key: 'y1', avatar: P.ar, title: P.ar.name, badge: 'Action', subtitle: 'Portfolio owner', time: rel(daysAgo(3)), dateTime: daysAgo(3), children: 'Selected the Replace transformer alternative.' }] },
+  { key: 'i1', title: 'Version 1', description: 'Created from the North region inspection findings.', author: { name: P.cooper.name, avatar: P.cooper }, time: IFS.format.date(daysAgo(21)), dateTime: daysAgo(21),
+    activity: [{ key: 'z1', avatar: P.cooper, title: 'Cooper', badge: 'Auto-action', time: IFS.format.date(daysAgo(21)), dateTime: daysAgo(21), children: 'Drafted this investment from 3 inspection reports.' }] },
+];
+const INV_STAGES = [
+  { id: 'tech', label: 'Technical review', steps: [appr('jl', 'jl', 'Asset planning', 'success', IFS.format.date(daysAgo(2))), appr('dw', 'dw', 'Operations lead', 'success', IFS.format.date(daysAgo(2)))] },
+  { id: 'fin', label: 'Financial review', steps: [appr('mo', 'mo', 'Finance lead', 'rejected', IFS.format.date(daysAgo(1)), 'Please add the FY29 cost breakdown before I can approve.'), appr('pn', 'pn', 'Strategy lead', 'awaiting', `Requested ${IFS.format.date(daysAgo(1))}`)] },
+  { id: 'exec', label: 'Executive review', steps: [appr('ig', 'ig', 'Executive sponsor', 'empty')] },
+];
+function TimelinePage({ h, nav, openActivity }) {
+  const [tab, setTab] = useState('activity');
+  const [preset, setPreset] = useState(() => (/~approvals/.test(location.hash) ? 'approvals' : 'versions'));
+  const [open, setOpen] = useState(null);
+  const tabs = [{ value: 'overview', label: 'Overview' }, { value: 'alternatives', label: 'Alternatives', count: 2 }, { value: 'spend', label: 'Spend forecast' },
+    { value: 'approvals', label: 'Approvals' }, { value: 'activity', label: 'Activity' }];
+  const versions = INV_VERSIONS.map(v => ({ ...v, onOpen: () => setOpen(v), menu: <IFS.Menu more label={`${v.title} actions`} items={[
+    { label: 'Compare', icon: 'compare', onClick: () => toast('Compare for investments: see the framework Compare view') },
+    { label: 'Duplicate', icon: 'duplicate', onClick: () => toast(`Duplicated ${v.title} as a new draft investment`) },
+    ...(v.badge ? [] : [{ label: 'Restore', icon: 'arrow-up', onClick: () => toast(`${v.title} restored as a new draft`, { description: 'The original history is unchanged.' }) }]),
+  ]} /> }));
+  return <IFS.AppShell height={h} title="North substation upgrade · Activity" module="Plan" navBar={nav}
+    header={<IFS.EntityHeader title="North substation upgrade" id="INV-2207" onBack={() => toast('Back to Investments')} backLabel="Back to Investments"
+      onTitleMenu={() => openActivity('inv')} status={<IFS.Indicator type="orange" size="xs">Pending approval</IFS.Indicator>}
+      center={<IFS.StageProgress current={3} steps={['Initial', 'Long term planning', 'Short term planning', 'Approve'].map(label => ({ label }))} />}
+      actions={<><IFS.CollaboratorsButton accepted={4} invited={4} onClick={() => toast('Collaboration is its own pattern')} /><IFS.CommentButton onClick={() => toast('Comments are their own pattern')} /></>} />}
+    bottom={<IFS.ContextBar documents={{ label: '3 documents', icon: 'system-file', onClick: () => toast('Documents are their own pattern') }}
+      prompts={['What changed this week?', 'Who hasn’t responded yet?']} onPrompt={l => toast(`Asked Cooper: ${l}`)} />}>
+    <div className="page">
+      <IFS.Tabs aria-label="Investment views" items={tabs} value={tab} onChange={setTab} />
+      {tab !== 'activity' ? <IFS.RegionState cause="empty-container" heading={tabs.find(t => t.value === tab).label} body="This view isn’t part of this prototype." /> : <>
+        <p className="t-body-m-regular muted">Everything that happened to this investment: saved versions and the approval chain. Newest first.</p>
+        <div className="timeline-col"><IFS.Stack gap="stack">
+          <IFS.SegmentedControl size="m" aria-label="Timeline" value={preset} onChange={setPreset}
+            options={[{ value: 'versions', label: 'Version history', counter: INV_VERSIONS.length }, { value: 'approvals', label: 'Approval chain', counter: INV_STAGES.reduce((n, s) => n + s.steps.length, 0) }]} />
+          {preset === 'versions' ? <IFS.VersionHistory versions={versions} /> : <IFS.Stack gap="section">
+            {INV_STAGES.map(s => <IFS.Stack key={s.id} gap="200" as="section" aria-labelledby={`st-${s.id}`}>
+              <h2 id={`st-${s.id}`} className="t-heading-h4-semibold" style={{ margin: 0 }}>{s.label}</h2>
+              <IFS.ApprovalChain steps={s.steps.map(x => ({ ...x, actions: false }))} />
+            </IFS.Stack>)}
+            <div className="not-in-ds" role="note"><strong>Not in DS: approval stages as groups of the timeline</strong>
+              <span className="t-body-m-regular">The stages above are headings stacked by hand. The approval table groups stages itself (name, status, done/total, locked); the timeline preset has no stage grouping and no replaced-reviewer look yet.</span></div>
+          </IFS.Stack>}
+        </IFS.Stack></div>
+      </>}
+    </div>
+    <IFS.Modal open={!!open} onOpenChange={o => !o && setOpen(null)} size="s" title={open ? `Open ${open.title}?` : ''}
+      secondaryAction={{ label: 'Cancel', onClick: () => setOpen(null) }}
+      primaryAction={{ label: 'Open read-only', onClick: () => { toast(`${open.title} opened read-only`); setOpen(null); } }}>
+      <p className="t-body-m-regular" style={{ margin: 0 }}>The investment opens as it was saved. You can’t edit it there; restore it as a new draft to change it.</p>
+    </IFS.Modal>
+  </IFS.AppShell>;
+}
+
+// ── app ──
+function parse() { const h = location.hash.slice(1).split('~')[0]; const [s, rest = ''] = h.split(/-(.+)/); const [id, ver] = rest.split('/'); return { s: ['library', 'framework', 'compare', 'timeline'].includes(s) ? s : 'library', id, ver }; }
+function App() {
+  const [route, setRoute] = useState(parse);
+  const [vh, setVh] = useState(window.innerHeight);
+  const [rows, setRows] = useState(FRAMEWORKS);
+  // ~activity in the address opens the Activity panel of the record on screen (deep link for review)
+  const [panelFor, setPanelFor] = useState(() => (/~activity/.test(location.hash) ? (parse().s === 'timeline' ? 'inv' : parse().id || 'fy27') : null));
+  const [restore, setRestore] = useState(null);
+  const [baseline, setBaseline] = useState('best');
+  const [settings, setSettings] = useState(false);
+  useEffect(() => {
+    const hc = () => { setRoute(parse()); setPanelFor(null); }; const rs = () => setVh(window.innerHeight);
+    window.addEventListener('hashchange', hc); window.addEventListener('resize', rs);
+    return () => { window.removeEventListener('hashchange', hc); window.removeEventListener('resize', rs); };
+  }, []);
+  const fw = id => rows.find(r => r.id === id) || rows[0];
+  const newDraft = (name, v, note) => {
+    const copy = { id: `c${Date.now().toString(36)}`, name, status: { type: 'gray', label: 'Draft' }, stage: 'Input', modified: new Date(), by: ME,
+      versions: [{ ...(v || {}), id: 'n1', title: 'Version 1', current: true, description: note, author: ME, time: 'just now', dateTime: new Date(), activity: [] }], approvals: [] };
+    setRows(rs => [copy, ...rs]); setPanelFor(null); go(`framework-${copy.id}`);
+    return copy;
+  };
+  const actions = {
+    duplicate: (r, v) => { const c = newDraft(`Copy of ${r.name}`, v, `Duplicated from ${r.name}${v ? ` · ${v.title}` : ''}.`); toast(`Duplicated as “${c.name}”`, { description: 'A new framework in Draft' }); },
+    restore: (r, v) => { newDraft(`${r.name} (restored ${v.title})`, v, `Restored from ${v.title}.`); toast(`${v.title} restored as a new draft`, { description: 'The original history is unchanged.' }); },
+  };
+  const nav = <Nav stage={route.s === 'timeline' ? 'plan' : 'value'} onSettings={() => setSettings(true)} />;
+  const r = fw(route.id);
+  const readOnly = route.ver ? r.versions.find(v => v.id === route.ver && !v.current) || null : null;
+  let screen;
+  if (route.s === 'framework') screen = <Framework r={r} readOnly={readOnly} h={vh} nav={nav} openActivity={setPanelFor} actions={actions} setRestore={v => setRestore({ r, v })} />;
+  else if (route.s === 'compare') screen = <Compare r={r} h={vh} nav={nav} openActivity={setPanelFor} baseline={baseline} setBaseline={setBaseline} />;
+  else if (route.s === 'timeline') screen = <TimelinePage h={vh} nav={nav} openActivity={setPanelFor} />;
+  else screen = <Library rows={rows} setRows={setRows} h={vh} nav={nav} openActivity={setPanelFor} actions={actions} />;
+
+  // The Activity panel for the investment on the Timeline page reuses the page's data.
+  const invRecord = { id: 'inv', name: 'North substation upgrade',
+    versions: INV_VERSIONS.map((v, i) => ({ id: v.key, title: v.title, current: i === 0, description: v.description, author: v.author.avatar, time: v.time, dateTime: v.dateTime,
+      activity: v.activity.map(a => ({ id: a.key, name: a.title, avatar: a.avatar, type: a.badge === 'Comment' ? 'comment' : a.badge === 'Action' ? 'action' : 'auto-action', role: a.subtitle, text: a.children, time: a.time, dateTime: a.dateTime })) })),
+    approvals: INV_STAGES.flatMap(s => s.steps) };
+  const pr = panelFor === 'inv' ? invRecord : panelFor && fw(panelFor);
+  return <div className="app">
+    {screen}
+    {pr && <IFS.ActivityPanel key={pr.id} layout="overlay" open onOpenChange={o => !o && setPanelFor(null)} recordLabel={pr.id === 'inv' ? 'investment' : 'framework'}
+      versions={pr.versions} onVersionsChange={vs => setRows(rs => rs.map(x => (x.id === pr.id ? { ...x, versions: vs } : x)))}
+      approvals={pr.approvals}
+      onOpenVersion={v => { setPanelFor(null); if (pr.id === 'inv') { toast(`${v.title} opened read-only`); return; }
+        go(v.current ? `framework-${pr.id}` : `framework-${pr.id}/${v.id}`); }}
+      onCompare={v => { setPanelFor(null); if (pr.id === 'inv') { toast('Compare for investments isn’t designed yet'); return; }
+        const prev = pr.versions[pr.versions.findIndex(x => x.id === v.id) + 1]; setBaseline(v.current ? (prev ? prev.id : 'best') : v.id); go(`compare-${pr.id}`); }}
+      onDuplicate={v => (pr.id === 'inv' ? toast(`Duplicated ${v.title} as a new draft investment`) : actions.duplicate(pr, v))}
+      onRestore={v => (pr.id === 'inv' ? toast(`${v.title} restored as a new draft`) : actions.restore(pr, v))}
+      onRename={(v, t) => toast(`Renamed to “${t}”`, { secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => toast('Rename undone') } })} />}
+    <IFS.Modal open={!!restore} onOpenChange={o => !o && setRestore(null)} size="s" title="Restore this version?"
+      secondaryAction={{ label: 'Cancel', onClick: () => setRestore(null) }}
+      primaryAction={{ label: 'Restore', onClick: () => { const x = restore; setRestore(null); actions.restore(x.r, x.v); } }}>
+      <p className="t-body-m-regular" style={{ margin: 0 }}>{restore ? `${restore.v.title} becomes a new draft framework that goes through approval again. The history of ${restore.r.name} stays as it is.` : ''}</p>
+    </IFS.Modal>
+    <DisplaySettings open={settings} onClose={() => setSettings(false)} />
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

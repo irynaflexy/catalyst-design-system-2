@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications – pattern prototype</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<!-- IFS-KIT -->
+<link rel="stylesheet" href="../../../dist/ifs-ds.css">
+<script src="../../../dist/ifs-ds.js"></script>
+<!-- /IFS-KIT -->
+<style>
+/* Layout-only CSS for this prototype. Tokens only. */
+html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);color:var(--color-text)}
+.pg{box-sizing:border-box;width:100%;max-width:calc(var(--layout-max-content-width) + 2 * var(--layout-page-margin));margin-inline:auto;padding:var(--layout-page-gap) var(--layout-page-margin)}
+.soft{color:var(--color-text-soft);margin:0}
+.h3{margin:0}
+.nids{box-sizing:border-box;border:var(--border-width-default) dashed var(--color-border-strong);border-radius:var(--radius-card);padding:var(--space-inset);color:var(--color-text-soft)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+// Pattern: Notifications (small). Which message goes where (rules 8.52–8.56, 14.12):
+//  - toast: the result of your own action (no avatar), or an event elsewhere (with the person's avatar; it stays in the tray)
+//  - inline notification: about this page and it blocks you or must not be missed (info, warning, error; never success)
+//  - tray: the bell opens it; updates only, newest first, unread dots, Mark all as read, category tabs, groups
+// One screen (an investment page). "Try the messages" fires each kind. All names and numbers are made up.
+const { useState, useEffect } = React;
+const STAGES = ['Home', 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l => ({ value: l.toLowerCase(), label: l }));
+function initialTheme() { if (/light/.test(location.hash)) return 'light'; try { return localStorage.getItem('pattern-theme') || 'dark'; } catch (e) { return 'dark'; } }
+IFS.setTheme(initialTheme());
+const themeNow = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+const TABS = ['All', 'My work', 'Mentions', 'Collaboration', 'Follows'].map(l => ({ value: l, label: l }));
+const START = [
+  { id: 'g', category: 'My work', avatar: { initials: 'JC', name: 'Jordan Cole' }, title: 'Jordan Cole changed the cost range', details: '$2.0M → $2.6M (+30%)', meta: 'INV-4108 · North substation upgrade', time: '11:20',
+    group: [
+      { id: 'g2', category: 'My work', avatar: { initials: 'SP', name: 'Sam Patel' }, title: 'Sam Patel updated the scope', details: '4 feeders → 6 feeders', meta: 'INV-4108 · Overview · Scope', time: '10:43' },
+      { id: 'g3', category: 'My work', avatar: { initials: 'ML', name: 'Morgan Lee' }, title: 'Morgan Lee moved the in-service date', details: 'Mar 2029 → Jun 2029 (+3 months)', meta: 'INV-4108 · Timing', time: '8:45' },
+    ] },
+  { id: 'c', category: 'My work', summary: 'Cost, timing and scope changed', details: '3 updates on River crossing cable renewal', meta: 'INV-4113 · River crossing cable renewal', time: '10:52',
+    group: [
+      { id: 'c1', category: 'My work', avatar: { initials: 'RB', name: 'Robin Baker' }, title: 'Robin Baker raised the cost estimate', details: '$3.7M → $4.1M (+11%)', meta: 'INV-4113 · Cost', time: '10:52' },
+      { id: 'c2', category: 'My work', avatar: { initials: 'SP', name: 'Sam Patel' }, title: 'Sam Patel moved the start date', details: 'Q4 2027 → Q1 2028', meta: 'INV-4113 · Timing', time: '10:30' },
+      { id: 'c3', category: 'My work', avatar: { type: 'cooper' }, title: 'Cooper updated the scope', details: 'Added 2 river crossings', meta: 'INV-4113 · Scope', time: '9:58' },
+    ] },
+  { id: 'n2', category: 'Mentions', avatar: { initials: 'TK', name: 'Taylor Kim' }, title: 'Taylor Kim mentioned you', details: '“Can you check the Q3 failure rate before Friday?”', meta: 'RSK-0212 · Pump station risk review', time: '9:40' },
+  { id: 'n3', category: 'Collaboration', avatar: { initials: 'ML', name: 'Morgan Lee' }, title: 'Morgan Lee approved the cost estimate', details: 'Step 2 of 3 · Finance review passed', meta: 'INV-4120 · Feeder 12 reconductoring', time: '8:45', read: true },
+  { id: 'n4', category: 'Follows', avatar: { type: 'cooper' }, title: 'Cooper found 4 new risks', details: 'New matches for your followed search “feeder overload”', meta: 'Followed search · Risks', time: '14:30', read: true },
+  { id: 'n5', category: 'Follows', avatar: { initials: 'RB', name: 'Robin Baker' }, title: 'Robin Baker deleted INV-4097', details: 'Removed from the plan', meta: 'INV-4097 · Depot roof renewal', time: 'Tue', read: true, unavailable: true },
+];
+
+function Tray({ open, onOpenChange, anchor, items, readMap, setReadMap }) {
+  const [tab, setTab] = useState('All');
+  const isRead = n => (readMap[n.id] !== undefined ? readMap[n.id] : !!n.read);
+  const setRead = list => setReadMap(m => { const x = { ...m }; list.forEach(n => { x[n.id] = true; }); return x; });
+  const flat = items.flatMap(n => [n, ...(n.group || [])]);
+  const shown = items.filter(n => tab === 'All' || n.category === tab);
+  const inView = shown.flatMap(n => [n, ...(n.group || [])]);
+  const card = n => ({ key: n.id, avatar: n.avatar, title: n.title, details: n.details, meta: n.meta, time: n.time, read: isRead(n), unavailable: n.unavailable,
+    tag: tab === 'All' ? n.category : undefined, onClick: () => { setRead([n]); IFS.toast({ title: `Opening ${n.meta.split(' · ')[0]}` }); } });
+  return <IFS.NotificationTray open={open} onOpenChange={onOpenChange} anchor={anchor} tabs={TABS} tab={tab} onTabChange={setTab}
+    onFilter={() => IFS.toast({ title: 'Tray filters aren’t in the DS yet' })}
+    hasUnread={inView.some(n => !isRead(n))} onMarkAllRead={() => setRead(inView)}
+    empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions and follows show up here." />}>
+    {shown.map(n => n.group
+      ? <IFS.Card kind="notification" {...card(n)} summary={n.summary} group={n.group.map(card)} onGroupRead={() => setRead([n, ...n.group])} />
+      : <IFS.Card kind="notification" {...card(n)} />)}
+  </IFS.NotificationTray>;
+}
+
+function DisplaySettings({ open, onClose }) {
+  const [t, setT] = useState(themeNow());
+  const [start, setStart] = useState(themeNow());
+  useEffect(() => { if (open) { setStart(themeNow()); setT(themeNow()); } }, [open]);
+  return <IFS.Modal open={open} onOpenChange={o => { if (!o) { IFS.setTheme(start); onClose(); } }} title="Display settings" size="s"
+    secondaryAction={{ label: 'Cancel', onClick: () => { IFS.setTheme(start); onClose(); } }}
+    primaryAction={{ label: 'Save', onClick: () => { try { localStorage.setItem('pattern-theme', t); } catch (e) {} onClose(); IFS.toast({ title: 'Display settings saved' }); } }}>
+    <IFS.RadioGroup label="Theme" value={t} onChange={v => { setT(v); IFS.setTheme(v); }} options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
+  </IFS.Modal>;
+}
+
+function App() {
+  const [vh, setVh] = useState(window.innerHeight);
+  useEffect(() => { const r = () => setVh(window.innerHeight); window.addEventListener('resize', r); return () => window.removeEventListener('resize', r); }, []);
+  const [items, setItems] = useState(START);
+  const [readMap, setReadMap] = useState({});
+  const [tray, setTray] = useState(false);
+  const [bell, setBell] = useState(null);
+  const [fresh, setFresh] = useState(true); // the bell's dot: new since the tray was last opened
+  const [settings, setSettings] = useState(false);
+  const [overCap, setOverCap] = useState(true);   // warning: stays while the condition holds
+  const [blocked, setBlocked] = useState(false);  // error: stays until resolved
+  const [oldVersion, setOldVersion] = useState(false); // info: a condition of the page
+  const [deferred, setDeferred] = useState(false);
+  const openTray = el => { setBell(el || document.querySelector('.ifs-navbar [aria-label^="Notifications"]')); setTray(true); setFresh(false); };
+  let seq = React.useRef(0);
+
+  // Something done by someone else while you're in the app: a live toast with their avatar, and the same item in the tray.
+  const someoneApproves = () => {
+    const id = 'live' + (++seq.current);
+    const n = { id, category: 'Collaboration', avatar: { initials: 'TK', name: 'Taylor Kim' }, title: 'Taylor Kim approved North substation upgrade', details: 'All 3 gates are approved. It moves to Plan.', meta: 'INV-4108 · Approvals', time: 'Now' };
+    setItems(l => [n, ...l]);
+    setFresh(true);
+    IFS.toast({ title: n.title, avatar: n.avatar, secondaryAction: { label: 'View', onClick: () => openTray() } });
+  };
+  const defer = () => {
+    setDeferred(true);
+    IFS.toast({ title: 'Investment deferred to FY29', secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setDeferred(false); IFS.toast({ title: 'Deferral undone' }); } } });
+  };
+  const uploadFails = () => IFS.toast({ status: 'error', title: 'Site survey.pdf wasn’t uploaded', description: 'The file is over 25 MB.', secondaryAction: { label: 'Try again', onClick: () => IFS.toast({ title: 'Site survey.pdf uploaded' }) } });
+  const syncWarns = () => IFS.toast({ status: 'warning', title: 'Asset data is 2 days old', description: 'The nightly sync didn’t finish.' });
+
+  const header = <IFS.EntityHeader title="North substation upgrade" id="INV-4108" onTitleMenu={() => IFS.toast({ title: 'Activity' })}
+    status={<IFS.Indicator size="xs" type={deferred ? 'warning' : 'neutral'}>{deferred ? 'Deferred' : 'Draft'}</IFS.Indicator>}
+    actions={<IFS.Button type="secondary" size="s" onClick={defer} disabled={deferred} disabledReason="Already deferred to FY29">Defer to FY29</IFS.Button>}
+    primaryAction={<IFS.Button type="primary" size="s" onClick={() => (blocked ? IFS.toast({ title: 'Fix the problem at the top first' }) : setBlocked(true))}>Submit for review</IFS.Button>} />;
+
+  return <>
+    <IFS.AppShell height={vh} title="North substation upgrade" module="Plan"
+      navBar={<IFS.NavBar stages={STAGES} defaultValue="plan" onChange={() => IFS.toast({ title: 'Other stages aren’t part of this prototype' })}
+        onSearch={() => IFS.toast({ title: 'Global search is its own pattern' })} onSettings={() => setSettings(true)}
+        onNotifications={e => (tray ? setTray(false) : openTray(e.currentTarget))} hasNotifications={fresh} notificationsOpen={tray}
+        user={{ initials: 'AR', name: 'Alex Rivera' }} />}
+      sideNav={<IFS.SideNav title="Investment" defaultValue="overview" items={[{ id: 'overview', label: 'Overview' }, { id: 'spend', label: 'Spend forecast' }, { id: 'value', label: 'Value' }]}
+        onSelect={id => id !== 'overview' && IFS.toast({ title: 'This page isn’t part of this prototype' })} />}
+      header={header}
+      bottom={<IFS.ContextBar documents={{ label: '3 documents', icon: 'system-file', onClick: () => IFS.toast({ title: 'Documents' }) }} onUpload={uploadFails}
+        prompts={['Why is it over the cap?', 'What if we defer a year?']} onPrompt={l => IFS.toast({ title: `Asked Cooper: ${l}` })} onCooper={() => IFS.toast({ title: 'Opening Cooper' })} />}>
+      <div className="pg">
+        <IFS.Stack gap="page-gap">
+          {/* Inline notifications: at the top of the page content, full width, about this page only. Not closable while the condition holds. */}
+          {oldVersion && <IFS.InlineNotification type="info" title="You’re viewing version 2" closable={false} action="Restore version"
+            onAction={() => { setOldVersion(false); IFS.toast({ title: 'Version 2 restored as a new draft' }); }}>Changes are read-only. Restore this version to edit it.</IFS.InlineNotification>}
+          {blocked && <IFS.InlineNotification type="error" title="This investment can’t be submitted yet" closable={false} action="Add a value model"
+            onAction={() => { setBlocked(false); IFS.toast({ title: 'Value model added' }); }}>It has no value model, so reviewers can’t score it. Add one, then submit again.</IFS.InlineNotification>}
+          {overCap && <IFS.InlineNotification type="warning" title="FY29 spend is over the cap" closable={false} action="Lower FY29 spend"
+            onAction={() => { setOverCap(false); IFS.toast({ title: 'FY29 spend lowered to $0.9M' }); }}>The investment is $0.3M over the FY29 cap. Lower the FY29 spend or ask for a higher cap.</IFS.InlineNotification>}
+          <IFS.Card kind="stat" cards={[
+            { title: 'Total spend', value: '$2.6M', description: 'FY27–FY29', descriptionPosition: 'inline' },
+            { title: 'FY29 spend', value: overCap ? '$1.2M' : '$0.9M', description: 'cap $0.9M', descriptionPosition: 'inline' },
+            { title: 'In service', value: deferred ? 'Dec 2030' : 'Dec 2029' }]} />
+
+          <IFS.Stack gap="stack">
+            <h2 className="t-heading-h3-medium h3">Try the messages</h2>
+            <p className="t-body-m-regular soft t-measure">Each button shows one kind of message. Esc closes the newest toast; hovering or focusing a toast holds it.</p>
+            <IFS.Inline gap="200" wrap>
+              <IFS.Button type="secondary" size="m" onClick={() => IFS.toast({ title: 'Changes saved' })}>Save changes</IFS.Button>
+              <IFS.Button type="secondary" size="m" onClick={defer} disabled={deferred} disabledReason="Already deferred to FY29">Defer to FY29 (Undo)</IFS.Button>
+              <IFS.Button type="secondary" size="m" onClick={someoneApproves}>Someone approves it</IFS.Button>
+              <IFS.Button type="secondary" size="m" onClick={uploadFails}>An upload fails</IFS.Button>
+              <IFS.Button type="secondary" size="m" onClick={syncWarns}>A sync is late</IFS.Button>
+            </IFS.Inline>
+            <IFS.Inline gap="200" wrap>
+              <IFS.Button type="tertiary" size="m" onClick={() => setOldVersion(v => !v)}>{oldVersion ? 'Back to the current version' : 'View an old version'}</IFS.Button>
+              <IFS.Button type="tertiary" size="m" onClick={() => setOverCap(v => !v)}>{overCap ? 'Fix the FY29 spend' : 'Go over the FY29 cap'}</IFS.Button>
+              <IFS.Button type="tertiary" size="m" onClick={() => setBlocked(v => !v)}>{blocked ? 'Clear the submit error' : 'Show a submit error'}</IFS.Button>
+            </IFS.Inline>
+          </IFS.Stack>
+
+          <IFS.Stack gap="stack">
+            <h2 className="t-heading-h3-medium h3">Not in the DS yet</h2>
+            <div className="ifs-grid">
+              <div className="nids t-body-m-regular ifs-span-4">Not in DS: progress toast for a long job (for example an optimization: what is running, how far, Cancel; rule 8.23 asks for it after 10 s).</div>
+              <div className="nids t-body-m-regular ifs-span-4">Not in DS: a limit on how many toasts show at once (several errors can fill the screen edge).</div>
+              <div className="nids t-body-m-regular ifs-span-4">Not in DS: what the tray’s filter button opens (the button is there, nothing behind it).</div>
+            </div>
+          </IFS.Stack>
+        </IFS.Stack>
+      </div>
+    </IFS.AppShell>
+    <Tray open={tray} onOpenChange={setTray} anchor={bell} items={items} readMap={readMap} setReadMap={setReadMap} />
+    <DisplaySettings open={settings} onClose={() => setSettings(false)} />
+  </>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

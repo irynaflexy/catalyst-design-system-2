@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooper pattern – prototype</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<!-- IFS-KIT -->
+<link rel="stylesheet" href="../../../dist/ifs-ds.css">
+<script src="../../../dist/ifs-ds.js"></script>
+<!-- /IFS-KIT -->
+<style>
+/* Layout-only CSS for this prototype. Tokens only; logical properties only. */
+html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);color:var(--color-text)}
+.app{position:relative;inline-size:100%;block-size:100%;overflow:hidden}
+.page{position:relative;box-sizing:border-box;min-block-size:100%;padding:var(--layout-page-margin);display:flex;flex-direction:column;gap:var(--layout-page-gap)}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--layout-page-gap);align-items:start}
+/* layout breakpoint: stack the two columns */ @media (max-width: 900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.nids{box-sizing:border-box;border:var(--border-width-default) dashed var(--color-border-strong);border-radius:var(--radius-control);padding:var(--space-200);color:var(--color-text-soft)}
+.muted{color:var(--color-text-soft)}
+.cooper-host{position:absolute;inset:0;pointer-events:none}
+.cooper-host > *{pointer-events:auto}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/* Cooper pattern: entry points, chat sizes, streaming with steps, stop/retry, sources, follow-ups, history,
+   the recommendations walkthrough, confirm before acting, and Cooper writing into a field. Kit components only; sample data is made up. */
+const { useState, useRef, useEffect } = React;
+
+// ---------- sample data (made up) ----------
+const OBJECTIVES0 = [
+  { id: 'o1', name: 'Keep the network reliable', measures: 4, owner: 'Jordan Pike', updated: new Date(2026, 10, 30) },
+  { id: 'o2', name: 'Lower wildfire risk', measures: 3, owner: 'Sam Okafor', updated: new Date(2026, 9, 12) },
+  { id: 'o3', name: 'Cut carbon emissions', measures: 2, owner: null, updated: new Date(2026, 4, 3) },
+  { id: 'o4', name: 'Keep customer bills affordable', measures: 3, owner: 'Lee Moreno', updated: new Date(2026, 11, 2) },
+];
+const RECS0 = [
+  { id: 'r1', group: 'Strategic objectives', title: 'Add a water stewardship objective', applyLabel: 'Add objective',
+    description: 'Two of your value models already score water use, but no objective links them to the framework.',
+    impact: [{ label: 'Risk coverage', value: '91%', delta: '2%' }, { label: 'Linked value models', value: '14', delta: '2' }] },
+  { id: 'r2', group: 'Measures', title: 'Give “Carbon intensity” an owner', applyLabel: 'Assign owner',
+    description: 'This measure has had no owner since May, so nobody has reviewed its targets this year.',
+    impact: [{ label: 'Measures with an owner', value: '12 of 12', delta: '1' }] },
+  { id: 'r3', group: 'Value models', title: 'Refresh the failure-rate inputs', applyLabel: 'Refresh inputs',
+    description: 'The failure-rate inputs are 9 months old. The last 12 months of outage records are ready to use.',
+    impact: [{ label: 'Models up to date', value: '17 of 18', delta: '1' }] },
+];
+const CHATS0 = [
+  { id: 'c1', title: 'Framework health check', time: '2h ago', group: 'today' },
+  { id: 'c2', title: 'Wildfire measures review', time: '5h ago', group: 'today', folder: 'f1' },
+  { id: 'c3', title: 'Owner gaps across measures', time: '2d ago', group: 'week' },
+  { id: 'c4', title: 'Bill impact of the reliability plan', time: 'Nov 28', group: 'earlier', folder: 'f2' },
+  { id: 'm1', title: 'Review carbon targets', time: '1d ago', group: 'week', smart: 'reminders', badge: 'In 3 days', due: 'Dec 18' },
+  { id: 'i1', title: 'Add a water stewardship objective', time: '1d ago', group: 'week', smart: 'recommendations' },
+  { id: 't1', title: 'Old draft questions', time: 'Nov 2', group: 'earlier', trashed: true },
+];
+const FOLDERS0 = [{ id: 'f1', name: 'Risk', icon: 'chat-folder' }, { id: 'f2', name: 'Board prep', icon: 'system-briefcase' }];
+const PROMPTS = ['Walk me through this framework', 'What hasn’t been updated in a while?'];
+const DRAFT = 'Wildfire risk in the northern service area has doubled since 2021, while 40% of the overhead lines there are past their design life. Without action, the expected yearly cost of outages and fire damage rises from $4.1M to about $7.8M by FY30. This investment replaces the highest-risk spans first and adds sectionalising switches so a fault can be isolated without a full feeder outage.';
+
+const answerFor = q => {
+  if (/walk me through/i.test(q)) return {
+    title: 'Walkthrough of this framework', steps: ['Reading the framework structure', 'Checking each objective', 'Comparing with last quarter'],
+    reasoning: ['Read the 4 objectives, 12 measures and 18 value models in this framework', 'Compared owners and update dates with last quarter'],
+    text: 'This framework has 4 objectives. Reliability and affordability are in good shape. Wildfire risk is up to date but has only 3 measures. Carbon emissions needs attention: its measure has no owner and it was last updated in May. I have 3 recommendations ready for you.',
+    sources: [{ label: 'Grid modernisation framework, version 4' }, { label: 'Measure owners report, Dec 2026' }],
+    followUps: ['Show the recommendations', 'Which measures have no owner?', 'What changed since last quarter?'],
+  };
+  if (/updated/i.test(q)) return {
+    title: 'Stale items', steps: ['Checking update dates', 'Sorting by age'],
+    text: '“Cut carbon emissions” was last updated on May 3, more than 7 months ago. Its measure “Carbon intensity” has no owner. Everything else was updated in the last 3 months.',
+    sources: [{ label: 'Framework change log' }], followUps: ['Who could own carbon intensity?', 'Show the recommendations'],
+  };
+  if (/attention|this week/i.test(q)) return {
+    title: 'Your week', steps: ['Checking your frameworks', 'Checking reminders'],
+    text: 'One thing needs you today: the Grid modernisation framework is still a draft and has 3 Cooper recommendations waiting. This week 2 measures changed owner and the water network framework was approved.',
+    sources: [{ label: 'Framework change log' }, { label: 'Your reminders' }], followUps: ['Open the draft framework', 'Who changed the measures?'],
+  };
+  return {
+    title: 'Question about this framework', steps: ['Reading your question', 'Searching this framework'],
+    text: 'I looked through this framework for that. The closest match is the wildfire objective, which links 3 measures and 6 value models. Ask me about one of them for more detail.',
+    sources: [{ label: 'Grid modernisation framework, version 4' }], followUps: ['List the wildfire measures', 'Show the recommendations'],
+  };
+};
+
+function Nids({ children }) { return <div className="nids t-body-s-regular">Not in DS: {children}</div>; }
+
+// ---------- shell pieces ----------
+const STAGES = [
+  { value: 'home', label: 'Home', href: '#home' }, { value: 'value', label: 'Value', href: '#record' }, { value: 'explore', label: 'Explore' },
+  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
+];
+const notHere = what => IFS.toast({ title: `${what} isn’t part of this prototype` });
+function Nav({ value, onSettings }) {
+  return <IFS.NavBar stages={STAGES} value={value} onChange={v => { if (!['home', 'value'].includes(v)) notHere('This stage'); else location.hash = v === 'home' ? '#home' : '#record'; }}
+    user={{ initials: 'AR', name: 'Alex Rivera' }} onSearch={() => notHere('Global search')} onSettings={onSettings} onNotifications={() => notHere('The notification tray')} />;
+}
+
+// The chat with its history dock. Controlled so other parts of the page can add lines to it.
+function useCooper() {
+  const api = useRef(null);
+  const [size, setSize] = useState('closed');
+  const [mode, setMode] = useState('voice');
+  const [msgs, setMsgs] = useState([]);
+  const [title, setTitle] = useState('New chat');
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [chats, setChats] = useState(CHATS0);
+  const [folders, setFolders] = useState(FOLDERS0);
+  const [active, setActive] = useState(null);
+  const openChat = id => {
+    setActive(id);
+    const c = chats.find(x => x.id === id);
+    if (!c) { setMsgs([]); setTitle('New chat'); return; }
+    const a = answerFor(c.title);
+    setTitle(c.title);
+    setMsgs([{ id: 'u' + id, role: 'user', text: c.title }, { id: 'a' + id, role: 'cooper', q: c.title, status: 'answered', ...a }]);
+  };
+  const ask = q => { setMode('text'); if (size === 'closed') setSize('compact'); setTimeout(() => api.current && api.current.send(q), 0); };
+  const say = text => { setMsgs(m => [...m, { id: 'n' + Date.now(), role: 'cooper', status: 'answered', text }]); };
+  const chat = (
+    <IFS.CooperChat size={size} onSizeChange={setSize} mode={mode} onModeChange={setMode} apiRef={api} answer={answerFor} prompts={PROMPTS}
+      messages={msgs} onMessagesChange={setMsgs} title={title} onTitleChange={setTitle} onNewChat={() => openChat(null)}
+      historyOpen={historyOpen} onHistory={setHistoryOpen}
+      renderPanel={panel => historyOpen ? <div className="ifs-cooper-dock ifs-cooper-surface">
+        <IFS.CooperHistory chats={chats} onChatsChange={setChats} folders={folders} onFoldersChange={setFolders} activeChatId={active}
+          onOpenChat={openChat} onNewChat={() => openChat(null)} onCollapse={() => setHistoryOpen(false)} />{panel}</div> : panel} />
+  );
+  return { chat, size, setSize, setMode, ask, say };
+}
+
+// ---------- #record: a page inside one entity (ContextBar, CooperChip, recommendations, field writing) ----------
+function RecordScreen({ suggestions, onSettings }) {
+  const { AppShell, SideNav, EntityHeader, CooperChip, ContextBar, Stack, Inline, Card, Table, TextArea, Button, CooperRecommendations } = IFS;
+  const c = useCooper();
+  const [objectives, setObjectives] = useState(OBJECTIVES0);
+  const [recs, setRecs] = useState(RECS0);
+  const [recsOpen, setRecsOpen] = useState(false);
+  const [problem, setProblem] = useState('');
+  const [writing, setWriting] = useState(false);
+  const [mark, setMark] = useState(false);
+  const timer = useRef(null);
+  useEffect(() => () => clearInterval(timer.current), []);
+  useEffect(() => { if (c.size !== 'closed') setRecsOpen(false); }, [c.size]); // the two are never open together
+
+  const apply = rec => {
+    const before = objectives;
+    const prevRecs = recs;
+    if (rec.id === 'r1') setObjectives(o => [...o, { id: 'o5', name: 'Use water responsibly', measures: 2, owner: 'Alex Rivera', updated: new Date(2026, 11, 15), cooper: true }]);
+    if (rec.id === 'r2') setObjectives(o => o.map(x => x.id === 'o3' ? { ...x, owner: 'Alex Rivera', updated: new Date(2026, 11, 15), cooper: true } : x));
+    c.say(`Done: ${rec.title.charAt(0).toLowerCase() + rec.title.slice(1)}. You can undo it from the message at the bottom of the screen.`);
+    IFS.toast({ title: `${rec.applyLabel}: done`, secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setObjectives(before); setRecs(prevRecs); IFS.announce('Change undone'); } } });
+  };
+  const draft = () => {
+    const before = problem;
+    setProblem(''); setWriting(true); setMark(true);
+    const words = DRAFT.split(' '); let n = 0;
+    clearInterval(timer.current);
+    timer.current = setInterval(() => {
+      n += 3; setProblem(words.slice(0, n).join(' '));
+      if (n >= words.length) {
+        clearInterval(timer.current); setWriting(false);
+        IFS.toast({ title: 'Cooper drafted the problem statement', secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setProblem(before); setMark(false); } } });
+      }
+    }, 120);
+  };
+
+  const fmt = d => IFS.format.date(d);
+  const nav = [{ id: 'overview', label: 'Overview' }, { id: 'objectives', label: 'Objectives' }, { id: 'measures', label: 'Measures' }, { id: 'models', label: 'Value models' }];
+  return (
+    <AppShell title="Grid modernisation framework" module="Value"
+      navBar={<Nav value="value" onSettings={onSettings} />}
+      sideNav={<SideNav title="Framework" items={nav} value="overview" onSelect={id => id !== 'overview' && notHere('That page')} />}
+      header={<EntityHeader title="Grid modernisation framework" id="SF-104" status="Draft" onBack={() => { location.hash = '#home'; }} backLabel="Back to Home"
+        actions={suggestions && recs.length > 0 ? <CooperChip selected={recsOpen} onClick={() => { c.setSize('closed'); setRecsOpen(o => !o); }}>{recs.length === 1 ? '1 recommendation' : `${recs.length} recommendations`}</CooperChip> : null} />}
+      bottom={<ContextBar prompts={suggestions ? PROMPTS : []} showPrompts={suggestions && c.size === 'closed' && !recsOpen} showCooper={c.size === 'closed' && !recsOpen}
+        onPrompt={p => c.ask(p)} onCooper={() => { c.setMode('voice'); c.setSize('bar'); }}
+        documents={{ label: '6 documents', icon: 'system-file', onClick: () => notHere('The documents list') }} onUpload={() => notHere('Upload')} />}>
+      <div className="page">
+        <div className="cols">
+          <Stack gap="400">
+            <Card title="Problem statement" description="Why this framework needs the investment. Cooper can draft it from the linked documents."
+              bottom={<div style={{ inlineSize: '100%' }} /* layout: fill the card slot */><Stack gap="300">
+                <TextArea label="Problem statement" value={problem} onChange={v => { setProblem(v); }} cooper={mark} onCooperChange={setMark}
+                  cooperWriting={writing} cooperDoneLabel="Cooper finished the draft" maxLength={600} />
+                <Inline gap="200"><Button type="cooper" size="m" iconLeft="system-brain" loading={writing} onClick={draft} disabled={writing}>{problem ? 'Redraft with Cooper' : 'Draft with Cooper'}</Button></Inline>
+              </Stack></div>} />
+            <Table title="Strategic objectives" columns={[{ key: 'name', title: 'Objective' }, { key: 'measures', title: 'Measures', type: 'number' }, { key: 'owner', title: 'Owner' }, { key: 'updated', title: 'Last updated' }]}
+              rows={objectives.map(o => ({ id: o.id, name: o.cooper ? `${o.name} (changed by Cooper)` : o.name, measures: o.measures, owner: o.owner || 'No owner', updated: fmt(o.updated) }))} />
+          </Stack>
+          <Stack gap="300">
+            <div className="t-heading-h4-semibold">Cooper behaviour the kit doesn’t have yet</div>
+            <Nids>rating an answer (thumbs up / down, rule 8.67)</Nids>
+            <Nids>first-open card that says what Cooper can do (rule 8.66)</Nids>
+            <Nids>“Ask Cooper to explain” on selected text</Nids>
+            <Nids>“Jump to latest” in a long chat, and a screen-reader announcement of each new message</Nids>
+            <Nids>resume or start over a recommendations walkthrough</Nids>
+          </Stack>
+        </div>
+        {recsOpen && recs.length > 0 && <div className="cooper-host"><div className="ifs-cooper-float ifs-cooper-fade" style={{ insetBlockStart: 'var(--space-200)', insetInlineEnd: 'var(--space-200)', maxBlockSize: 'calc(100% - 2 * var(--space-200))', display: 'flex' }}>
+          <CooperRecommendations recommendations={recs} onRecommendationsChange={setRecs} onApply={apply}
+            onClose={() => setRecsOpen(false)} onDone={() => setRecsOpen(false)} onAsk={() => { setRecsOpen(false); c.ask('Walk me through this framework'); }} />
+        </div></div>}
+        <div className="cooper-host">{c.chat}</div>
+      </div>
+    </AppShell>
+  );
+}
+
+// ---------- #home: a page with no entity (no ContextBar; the orb and prompts float, AppShell cooper) ----------
+function HomeScreen({ suggestions, onSettings }) {
+  const { AppShell, PageHeader, Table, Button } = IFS;
+  const c = useCooper();
+  const rows = [
+    { id: 'a', name: 'Grid modernisation framework', status: { type: 'warning', label: 'Draft' }, updated: IFS.format.date(new Date(2026, 11, 14)) },
+    { id: 'b', name: 'Water network framework', status: { type: 'success', label: 'Active' }, updated: IFS.format.date(new Date(2026, 10, 20)) },
+    { id: 'c', name: 'Fleet and facilities framework', status: { type: 'success', label: 'Active' }, updated: IFS.format.date(new Date(2026, 8, 2)) },
+  ];
+  const prompts = ['What needs my attention today?', 'Summarise this week’s changes'];
+  return (
+    <AppShell title="Home" navBar={<Nav value="home" onSettings={onSettings} />}
+      cooper={{ prompts: suggestions ? prompts : [], showPrompts: suggestions && c.size === 'closed', onPrompt: p => c.ask(p), onCooper: () => { c.setMode('voice'); c.setSize('bar'); } }}>
+      <div className="page">
+        <PageHeader title="Good morning, Alex" description="3 frameworks · 1 draft waiting for you"
+          actions={<Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => notHere('Create')}>Create</Button>} />
+        <Table title="Frameworks" columns={[{ key: 'name', title: 'Framework' }, { key: 'status', title: 'Status', type: 'status' }, { key: 'updated', title: 'Last updated' }]}
+          rows={rows} onRowClick={r => { if (r.id === 'a') location.hash = '#record'; else notHere('That framework'); }} />
+        <div className="cooper-host">{c.chat}</div>
+      </div>
+    </AppShell>
+  );
+}
+
+// ---------- settings + router ----------
+function initialTheme() { const m = (location.search + location.hash).match(/(dark|light)/); if (m) return m[1]; try { return localStorage.getItem('pattern-theme') || 'dark'; } catch (e) { return 'dark'; } }
+IFS.setTheme(initialTheme());
+function Settings({ open, onClose, suggestions, setSuggestions }) {
+  const { Modal, RadioGroup, Switch, Stack } = IFS;
+  const [t, setT] = useState(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  const [s, setS] = useState(suggestions);
+  useEffect(() => { if (open) setS(suggestions); }, [open]);
+  const save = () => { IFS.setTheme(t); try { localStorage.setItem('pattern-theme', t); } catch (e) {} setSuggestions(s); onClose(); };
+  return <Modal open={open} onOpenChange={o => !o && onClose()} title="Display settings" size="s"
+    secondaryAction={{ label: 'Cancel', onClick: onClose }} primaryAction={{ label: 'Save', onClick: save }}>
+    <Stack gap="400">
+      <RadioGroup label="Theme" value={t} onChange={setT} options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
+      <Switch checked={s} onChange={setS} description="Hides suggested prompts and the recommendations chip. Cooper stays one click away.">Cooper suggestions</Switch>
+    </Stack>
+  </Modal>;
+}
+function App() {
+  const [hash, setHash] = useState(location.hash || '#record');
+  const [settings, setSettings] = useState(false);
+  const [suggestions, setSuggestions] = useState(true);
+  useEffect(() => { const on = () => setHash(location.hash); window.addEventListener('hashchange', on); return () => window.removeEventListener('hashchange', on); }, []);
+  const home = /^#home/.test(hash);
+  const props = { suggestions, onSettings: () => setSettings(true) };
+  return <div className="app">
+    {home ? <HomeScreen key="home" {...props} /> : <RecordScreen key="record" {...props} />}
+    <Settings open={settings} onClose={() => setSettings(false)} suggestions={suggestions} setSuggestions={setSuggestions} />
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

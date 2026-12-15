@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map pattern – prototype</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<!-- IFS-KIT -->
+<link rel="stylesheet" href="../../../dist/ifs-ds.css">
+<script src="../../../dist/ifs-ds.js"></script>
+<!-- /IFS-KIT -->
+<style>
+/* Layout-only CSS for this prototype. Tokens only; logical properties only. */
+html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);color:var(--color-text)}
+.app{position:relative;inline-size:100%;block-size:100%;overflow:hidden}
+.map-region{position:relative;block-size:100%}
+.map-fill{position:absolute;inset:0}
+/* "Not in DS" marker: a dashed box that says what the kit is missing (head-start brief) */
+.nids{box-sizing:border-box;border:var(--border-width-default) dashed var(--color-border-strong);border-radius:var(--radius-control);padding:var(--space-200);color:var(--color-text-soft)}
+.draw-layer{position:absolute;inset:0;cursor:crosshair;touch-action:none}
+.draw-rect{position:absolute;pointer-events:none}
+.pin-at{position:absolute}
+.filter-at{position:absolute;inset-block-start:var(--slot-inset);inset-inline-start:var(--slot-l);z-index:var(--z-index-popover)}
+.muted{color:var(--color-text-soft)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/* Map pattern (renamed from Explore, owner Dec 15): the map and its panels, as used by Explore and Study.
+   Kit components only (IFS.*); own markup is layout. Sample data is made up. */
+const { useState, useRef, useEffect } = React;
+
+// ---------- sample data (made up) ----------
+const RISK = {
+  danger: { label: 'High risk', short: 'high', ind: 'danger' },
+  warning: { label: 'Medium risk', short: 'medium', ind: 'warning' },
+  neutral: { label: 'Low risk', short: 'low', ind: 'neutral' },
+};
+const GROUPS = [
+  { id: 'g-hill', label: 'Hillcrest substation', cx: 240, cy: 220, icon: 'asset-type-transformer', type: 'Transformer', prefix: 'HC', risks: ['danger', 'warning', 'neutral', 'neutral', 'danger', 'neutral', 'warning', 'neutral'] },
+  { id: 'g-oak', label: 'Oak Lane feeder', cx: 660, cy: 170, icon: 'asset-type-pole', type: 'Pole', prefix: 'OL', risks: ['neutral', 'neutral', 'warning', 'neutral', 'neutral', 'neutral'] },
+  { id: 'g-river', label: 'Riverside district', cx: 940, cy: 450, icon: 'asset-type-breaker', type: 'Breaker', prefix: 'RD', risks: ['danger', 'danger', 'warning', 'neutral', 'neutral', 'warning', 'neutral', 'neutral', 'neutral', 'danger'] },
+  { id: 'g-north', label: 'North yard', cx: 420, cy: 560, icon: 'asset-type-cable', type: 'Cable segment', prefix: 'NY', risks: ['neutral', 'neutral', 'neutral', 'neutral', 'neutral'] },
+];
+const CONDITION = { danger: 'Poor', warning: 'Fair', neutral: 'Good' };
+GROUPS.forEach(g => {
+  g.assets = g.risks.map((r, i) => ({
+    id: `${g.prefix}-${String(i + 1).padStart(2, '0')}`, name: `${g.type} ${g.prefix}-${String(i + 1).padStart(2, '0')}`,
+    group: g.id, groupLabel: g.label, type: g.type, icon: g.icon, risk: r, condition: CONDITION[r], inService: 1966 + ((i * 7 + g.cx) % 45),
+    x: g.cx + ((i % 4) - 1.5) * 64, y: g.cy + (Math.floor(i / 4) - 0.5) * 78,
+  }));
+});
+const ASSETS = GROUPS.flatMap(g => g.assets);
+const byId = id => ASSETS.find(a => a.id === id);
+const worst = list => (list.some(a => a.risk === 'danger') ? 'danger' : list.some(a => a.risk === 'warning') ? 'warning' : 'neutral');
+const LAYERS = ['Assets', 'Feeders', 'Substations', 'Flood zones', 'Wildfire risk', 'Vegetation corridors', 'Outages (last 30 days)'];
+const STUDIES = [
+  { id: 's1', name: 'Wildfire exposure', horizon: 'FY27–FY36', assets: 14, groups: ['g-hill', 'g-river'] },
+  { id: 's2', name: 'Flood resilience', horizon: 'FY27–FY40', assets: 11, groups: ['g-river', 'g-north'] },
+  { id: 's3', name: 'Ageing poles', horizon: 'FY27–FY32', assets: 6, groups: ['g-oak'] },
+];
+const CLUSTER_ZOOM = 0.95; // below this zoom the map shows one cluster pin per group
+const MIN_ZOOM = 0.5, MAX_ZOOM = 2;
+
+// Cooper on the map: canned, made-up answers (CooperChat answer(q))
+const mapAnswer = q => ({
+  steps: ['Reading the risk scores in this area', 'Comparing them with last year'],
+  title: /riverside/i.test(q) ? 'Risk in Riverside district' : /driving the risk at/i.test(q) ? 'What drives this risk' : 'Risk on this map',
+  text: /driving the risk at/i.test(q)
+    ? 'Most of this risk comes from condition and age: the condition score is Poor and the asset is past 40 years in service. The wildfire risk layer also covers it, which raises the consequence score.'
+    : /riverside/i.test(q)
+    ? 'Riverside district carries most of the high risk on this map: 3 of its 10 breakers are rated high, up from 1 last year. Two of them are past 50 years in service, and the third sits in the flood zone layer.'
+    : '4 groups are on this map. Hillcrest substation and Riverside district hold all 5 high-risk assets; Oak Lane feeder and North yard have none.',
+  sources: [{ label: 'Asset risk scores, Dec 2026' }, { label: 'Flood zones layer' }],
+  followUps: ['Show the high-risk breakers', 'Which assets are past 50 years?'],
+});
+
+function Nids({ children, style, className }) { return <div className={IFS.cx('nids t-body-s-regular', className)} style={style}>Not in DS: {children}</div>; }
+
+// ---------- the map screen ----------
+function MapScreen({ preview, mapState, setMapState }) {
+  const { AppShell, NavBar, EntityHeader, CanvasBackground, MapPin, MapPinDot, MapToolbar, MapToolCluster, MapToolButton, Panel, Tree, FloatingBar,
+    Indicator, Inline, Stack, Popover, Checkbox, ReadinessFacts, Pager, Table, Button, LinkButton, RegionState, InlineNotification, InlineLoading,
+    FilterPanel, PromptButton, FtaButton, CooperChat, Card, Slider } = IFS;
+  const contRef = useRef(null);
+  const api = useRef(null);
+  const chat = useRef(null);
+  const [view, setView] = useState({ x: 40, y: 40, zoom: 0.7 });
+  const [start, setStart] = useState('hierarchy');     // start slot: hierarchy | studies | search | study | null
+  const [end, setEnd] = useState(null);                  // end slot: details | null (Cooper full is the other end-slot content)
+  const [cooper, setCooper] = useState('closed');
+  const [sel, setSel] = useState([]);
+  const [page, setPage] = useState(1);
+  const [tool, setTool] = useState(null);
+  const [drag, setDrag] = useState(null);
+  const [layersOpen, setLayersOpen] = useState(false);
+  const [layers, setLayers] = useState(['Assets', 'Feeders', 'Wildfire risk']);
+  const [layerQ, setLayerQ] = useState('');
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [risk, setRisk] = useState([]);
+  const [query, setQuery] = useState('');
+  const [study, setStudy] = useState(null);
+  const [year, setYear] = useState(2030);
+  const [expanded, setExpanded] = useState(['root', 'g-hill']);
+  // layout breakpoint: below 1100 the end panel overlays the map (rule 13)
+  const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 1099px)').matches);
+
+  const loading = mapState === 'loading', mapDown = mapState === 'map-error', dataDown = mapState === 'data-error';
+  const cooperFull = cooper === 'full';
+  const rightOpen = !!end || cooperFull;
+  const studyFolded = start === 'study' && rightOpen;          // rule 13.7
+  const visible = loading || dataDown ? [] : ASSETS.filter(a => !risk.length || risk.includes(a.risk));
+  const selAssets = sel.map(byId).filter(Boolean);
+  const selGroup = selAssets.length > 1 && GROUPS.find(g => g.assets.length === selAssets.length && g.assets.every(a => sel.includes(a.id)));
+
+  useEffect(() => { const m = window.matchMedia('(max-width: 1099px)'); const on = () => setNarrow(m.matches); m.addEventListener('change', on); return () => m.removeEventListener('change', on); }, []);
+  useEffect(() => { fly(ASSETS, CLUSTER_ZOOM - 0.1); }, []);
+  useEffect(() => { if (mapState === 'loading') { const t = setTimeout(() => setMapState('normal'), 2500); return () => clearTimeout(t); } }, [mapState]);
+
+  // Camera padding (rule 13.10): centre the target in the gap the open panels leave.
+  function fly(points, maxZoom = 1.4) {
+    requestAnimationFrame(() => {
+      const c = contRef.current; if (!c || !points.length) return;
+      const r = c.getBoundingClientRect();
+      const L = c.querySelector('.ifs-slot-left'), R = c.querySelector('.ifs-slot-right, .ifs-cooper-float');
+      let x0 = L ? L.getBoundingClientRect().right - r.left : 0;
+      let x1 = R ? R.getBoundingClientRect().left - r.left : r.width;
+      if (x1 - x0 < r.width / 3) { x0 = 0; x1 = r.width; }
+      const xs = points.map(p => p.x), ys = points.map(p => p.y);
+      const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+      const z = Math.max(MIN_ZOOM, Math.min(maxZoom, (x1 - x0 - 120) / Math.max(1, maxX - minX), (r.height - 200) / Math.max(1, maxY - minY)));
+      setView({ zoom: z, x: (x0 + x1) / 2 - ((minX + maxX) / 2) * z, y: r.height / 2 - ((minY + maxY) / 2) * z });
+    });
+  }
+  const select = (ids, { details = true } = {}) => {
+    setSel(ids); setPage(1);
+    if (details && ids.length) { setEnd('details'); if (cooperFull) setCooper('closed'); }
+    IFS.announce(ids.length === 1 ? `${byId(ids[0]).name} selected` : `${ids.length} assets selected`);
+  };
+  const clear = () => { setSel([]); setEnd(null); }; // rule 13.8: clearing the selection closes the selected bar and the details
+  const openStart = id => setStart(s => (s === id ? null : id));
+  const onCooperSize = s => { setCooper(s); if (s === 'full') setEnd(null); };
+  const askCooper = q => { setEnd(null); chat.current && chat.current.send(q); setTimeout(() => setCooper('full'), 0); };
+  const notHere = what => IFS.toast({ title: `${what} isn’t part of this prototype` });
+
+  // Esc closes the newest surface first (rule 9.6)
+  useEffect(() => {
+    const k = e => {
+      if (e.key !== 'Escape') return;
+      if (tool) { setTool(null); setDrag(null); }
+      else if (layersOpen) setLayersOpen(false);
+      else if (filterOpen) setFilterOpen(false);
+      else if (narrow && end) setEnd(null);
+    };
+    document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k);
+  }, [tool, layersOpen, filterOpen, narrow, end]);
+
+  // Area select (the box). The lasso tool uses the same box here: a free-form path is not in the kit.
+  const local = e => { const r = contRef.current.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const drawDown = e => { const p = local(e); e.currentTarget.setPointerCapture(e.pointerId); setDrag({ x0: p.x, y0: p.y, x1: p.x, y1: p.y }); };
+  const drawMove = e => { if (!drag) return; const p = local(e); setDrag(d => ({ ...d, x1: p.x, y1: p.y })); };
+  const drawUp = () => {
+    if (!drag) return;
+    const w = s => ({ x: (s.x - view.x) / view.zoom, y: (s.y - view.y) / view.zoom });
+    const a = w({ x: Math.min(drag.x0, drag.x1), y: Math.min(drag.y0, drag.y1) }), b = w({ x: Math.max(drag.x0, drag.x1), y: Math.max(drag.y0, drag.y1) });
+    const hit = visible.filter(p => p.x >= a.x && p.x <= b.x && p.y >= a.y && p.y <= b.y).map(p => p.id);
+    setDrag(null); setTool(null);
+    if (hit.length) select(hit); else IFS.toast({ title: 'No assets in that area' });
+  };
+
+  // ---------- slots content ----------
+  const treeItems = [{ id: 'root', label: 'Distribution network', children: GROUPS.map(g => ({ id: g.id, label: g.label,
+    children: g.assets.filter(a => visible.includes(a)).map(a => ({ id: a.id, label: `${a.name} · ${RISK[a.risk].short}`, folder: false })) }))
+    .filter(g => g.children.length) }];
+  const pickTree = id => {
+    const g = GROUPS.find(x => x.id === id);
+    if (g) { const ids = g.assets.filter(a => visible.includes(a)).map(a => a.id); select(ids); fly(g.assets, 1.3); return; }
+    const a = byId(id); if (a) { select([a.id]); fly([a], 1.4); }
+  };
+  const noResults = !loading && !dataDown && visible.length === 0;
+  const hierarchy = (
+    <Panel title="Asset hierarchy" showEvidence={false} onClose={() => setStart(null)}>
+      {loading ? <InlineLoading>Loading assets…</InlineLoading>
+        : dataDown ? <RegionState cause="error" heading="Asset data didn’t load" body="The map still works. Try again to load the assets." primaryAction={{ label: 'Try again', onClick: () => setMapState('loading') }} />
+        : noResults ? <RegionState cause="no-results" heading="No assets match the filters" secondaryAction={{ label: 'Clear filters', onClick: () => setRisk([]) }} />
+        : <Tree role="tree" aria-label="Asset hierarchy" icons size="s" items={treeItems} value={selAssets.length === 1 ? sel[0] : selGroup ? selGroup.id : undefined}
+            expanded={expanded} onExpandedChange={setExpanded} onSelect={pickTree} />}
+    </Panel>
+  );
+  const matches = query ? visible.filter(a => `${a.name} ${a.groupLabel} ${a.type} ${RISK[a.risk].label}`.toLowerCase().includes(query.toLowerCase())) : [];
+  const results = (
+    <Panel title="Search results" showEvidence={false} onClose={() => { setQuery(''); setStart('hierarchy'); }}>
+      {matches.length
+        ? <Stack gap="200"><div className="t-body-m-regular muted">{matches.length === 1 ? '1 asset' : `${matches.length} assets`} for “{query}”</div>
+            <Tree role="tree" aria-label="Search results" icons size="s" items={matches.map(a => ({ id: a.id, label: `${a.name} · ${a.groupLabel}`, folder: false }))}
+              value={selAssets.length === 1 ? sel[0] : undefined} onSelect={pickTree} /></Stack>
+        : <RegionState cause="no-results" heading={`No results for “${query}”`} body="Check the spelling, or search by asset ID or group."
+            secondaryAction={{ label: 'Clear search', onClick: () => { setQuery(''); setStart('hierarchy'); } }} />}
+    </Panel>
+  );
+  const studies = (
+    <Panel title="Studies" showEvidence={false} onClose={() => setStart(null)}>
+      <Table columns={[{ key: 'name', title: 'Study', type: 'description' }, { key: 'assets', title: 'Assets', type: 'number' }]}
+        rows={STUDIES.map(s => ({ ...s, name: { text: s.name, description: s.horizon } }))} onRowClick={r => { const row = STUDIES.find(x => x.id === r.id); setStudy(row); setStart('study'); setEnd(null); if (cooperFull) setCooper('closed'); fly(GROUPS.filter(g => row.groups.includes(g.id)).flatMap(g => g.assets), 1.1); }} />
+    </Panel>
+  );
+  const studyAssets = study ? ASSETS.filter(a => study.groups.includes(a.group)) : [];
+  const atRisk = studyAssets.filter(a => a.risk === 'danger' || (a.risk === 'warning' && year >= 2033));
+  const studyPanel = study && (
+    <Panel title={study.name} showEvidence={false} expanded={!studyFolded}
+      onExpandedChange={v => { if (v) { setEnd(null); if (cooperFull) setCooper('closed'); } }} onClose={() => { setStudy(null); setStart('studies'); }}>
+      <Stack gap="400">
+        <div className="t-body-m-regular muted">Horizon {study.horizon} · showing {IFS.format.fy(year)}</div>
+        <Card kind="stat" cards={[
+          { size: 'm', title: 'Assets in study', value: IFS.format.number(studyAssets.length) },
+          { size: 'm', title: `High risk by ${IFS.format.fy(year)}`, value: IFS.format.number(atRisk.length) },
+          { size: 'm', title: 'Risk cost', value: IFS.format.money(atRisk.length * 410000) },
+        ]} />
+        <Table title="Assets at risk" columns={[{ key: 'name', title: 'Asset' }, { key: 'st', title: 'Risk', type: 'status' }]}
+          rows={atRisk.map(a => ({ id: a.id, name: a.name, st: { type: RISK[year >= 2033 && a.risk === 'warning' ? 'danger' : a.risk].ind, label: year >= 2033 && a.risk === 'warning' ? 'High risk' : RISK[a.risk].label } }))}
+          onRowClick={row => { select([row.id]); fly([byId(row.id)], 1.4); }} />
+        <Nids>System confidence for a study in the end slot (rule 13.1 lists it; the kit's SystemConfidence needs an issue controller and no map example exists)</Nids>
+      </Stack>
+    </Panel>
+  );
+  const startPanel = { hierarchy, search: results, studies, study: studyPanel }[start];
+
+  const one = selAssets[Math.min(page, selAssets.length) - 1];
+  const facts = a => [['Type', a.type], ['Group', a.groupLabel], ['In service', String(a.inService)], ['Condition', a.condition],
+    { label: 'Risk', value: RISK[a.risk].label, tone: a.risk === 'danger' ? 'danger' : undefined }];
+  const details = end === 'details' && selAssets.length > 0 && (
+    <Panel title={selGroup ? selGroup.label : selAssets.length === 1 ? one.name : `${selAssets.length} selected assets`} showEvidence={false} onClose={() => setEnd(null)}>
+      <Stack gap="400">
+        {selGroup ? <>
+          <ReadinessFacts rows={[['Assets', String(selGroup.assets.length)], ['High risk', String(selGroup.assets.filter(a => a.risk === 'danger').length)],
+            ['Medium risk', String(selGroup.assets.filter(a => a.risk === 'warning').length)], ['Oldest in service', String(Math.min(...selGroup.assets.map(a => a.inService)))]]} />
+          <Table columns={[{ key: 'name', title: 'Asset' }, { key: 'st', title: 'Risk', type: 'status' }]} onRowClick={row => { select([row.id]); fly([byId(row.id)], 1.4); }}
+            rows={selGroup.assets.map(a => ({ id: a.id, name: a.name, st: { type: RISK[a.risk].ind, label: RISK[a.risk].label } }))} />
+        </> : <>
+          {selAssets.length > 1 && <Pager page={page} total={selAssets.length} item="asset" onChange={p => { setPage(p); fly([selAssets[p - 1]], view.zoom); }} />}
+          {selAssets.length > 1 && <div className="t-heading-h4-semibold">{one.name}</div>}
+          <ReadinessFacts rows={facts(one)} />
+        </>}
+        <Inline gap="200" wrap>
+          <Button type="cooper" size="s" iconLeft="system-brain" onClick={() => askCooper(`What’s driving the risk at ${selGroup ? selGroup.label : one.name}?`)}>Ask Cooper about this</Button>
+          <LinkButton href="#map" size="s" onClick={e => { e.preventDefault(); notHere('The asset record'); }}>Open asset record</LinkButton>
+        </Inline>
+      </Stack>
+    </Panel>
+  );
+
+  const counts = ['danger', 'warning', 'neutral'].map(r => [r, selAssets.filter(a => a.risk === r).length]).filter(([, n]) => n);
+  const selectedBar = sel.length > 0 && !tool && (
+    <FloatingBar inline open category={selGroup ? 'Group' : 'Assets'} categoryIcon="map-tool-bar-select-area"
+      item={selGroup ? selGroup.label : sel.length === 1 ? one.name : `${sel.length} assets selected`}
+      badge={<Inline gap="200">{counts.map(([r, n]) => <Indicator key={r} size="xs" type={RISK[r].ind}>{`${n} ${RISK[r].short}`}</Indicator>)}</Inline>}
+      secondaryAction={{ label: 'View details', onClick: () => { setEnd('details'); if (cooperFull) setCooper('closed'); } }}
+      primaryAction={{ label: 'Create idea', onClick: () => IFS.toast({ title: `Idea created from ${sel.length === 1 ? '1 asset' : `${sel.length} assets`}` }) }}
+      onClose={clear} />
+  );
+  const drawBar = tool && (
+    <FloatingBar inline open category={tool === 'lasso' ? 'Lasso select' : 'Select area'} categoryIcon={tool === 'lasso' ? 'map-tool-bar-lasso' : 'map-tool-bar-select-area'}
+      item="Drag on the map to draw an area" secondaryAction={{ label: 'Cancel', onClick: () => { setTool(null); setDrag(null); } }} onClose={() => { setTool(null); setDrag(null); }} />
+  );
+  const topSlot = dataDown
+    ? <div className="ifs-slot-fill"><InlineNotification type="warning" title="Asset data didn’t load" action="Try again" onAction={() => setMapState('loading')} closable={false}>The base map works; pins and the hierarchy are missing.</InlineNotification></div>
+    : loading ? <Card size="s" top={<InlineLoading>Loading assets…</InlineLoading>} />
+    : drawBar || selectedBar;
+
+  const shownLayers = LAYERS.filter(l => !layerQ || l.toLowerCase().includes(layerQ.toLowerCase()));
+  const layersPopover = layersOpen && (
+    <Popover inline open title="Layers" count={layers.length} search="Search layers" searchValue={layerQ} onSearchChange={setLayerQ}
+      onOpenChange={o => !o && setLayersOpen(false)}>
+      <Stack gap="400">
+        <Stack gap="100">
+          {shownLayers.map(l => <Inline key={l} gap="200" align="center">
+            <Checkbox checked={layers.includes(l)} onChange={on => setLayers(s => (on ? [...s, l] : s.filter(x => x !== l)))}>{l}</Checkbox>
+            {dataDown && l === 'Assets' && <IFS.Icon name="status-warning-triangle-filled" size={16} title="Didn’t load" style={{ color: 'var(--color-icon-warning)' }} />}
+          </Inline>)}
+          {!shownLayers.length && <div className="t-body-m-regular muted">No results for “{layerQ}”</div>}
+        </Stack>
+        <Stack gap="200">
+          <div className="t-label-m-medium">Map key</div>
+          {['danger', 'warning', 'neutral'].map(r => <Inline key={r} gap="200" align="center"><MapPinDot size="s" type="icon" icon="status-neutral-filled" status={r} label={RISK[r].label} /><span className="t-body-m-regular">{RISK[r].label}</span></Inline>)}
+          <Inline gap="200" align="center"><MapPinDot size="m" status="neutral" counter="8" label="Cluster of 8 assets" /><span className="t-body-m-regular">Cluster: number of assets</span></Inline>
+        </Stack>
+        <Nids>layer cards (card-layer-organism, rule 14.16) and the map data credit; where the credit sits is open (rule 15)</Nids>
+      </Stack>
+    </Popover>
+  );
+
+  // ---------- pins ----------
+  const clusters = view.zoom < CLUSTER_ZOOM;
+  const pins = clusters
+    ? GROUPS.map(g => { const list = g.assets.filter(a => visible.includes(a)); if (!list.length) return null;
+        const high = list.filter(a => a.risk === 'danger').length;
+        return <div key={g.id} className="pin-at" style={{ insetInlineStart: g.cx, insetBlockStart: g.cy, transform: 'translate(-50%, -50%)' }}>
+          <MapPinDot size="l" status={worst(list)} counter={String(list.length)} label={`${g.label}: ${list.length} assets, ${high} high risk. Zoom in`}
+            onClick={() => fly(g.assets, 1.3)} />
+        </div>; })
+    : visible.map(a => <div key={a.id} className="pin-at" style={{ insetInlineStart: a.x, insetBlockStart: a.y, transform: 'translate(-50%, -100%)' }}>
+        <MapPin status={a.risk} icon={a.icon} label={`${a.name}, ${RISK[a.risk].label}`} selected={sel.includes(a.id)} dimmed={sel.length > 0 && !sel.includes(a.id)}
+          onSelectedChange={on => (on ? select([a.id]) : clear())} />
+      </div>);
+
+  const slotsClass = IFS.cx('ifs-slots map-region', startPanel && !studyFolded && 'has-left', start === 'study' && !studyFolded && 'has-left-l', rightOpen && 'has-right', preview && 'has-exit');
+  const prompts = ['What’s driving the risk here?', 'Which assets are past 50 years?'];
+
+  return (
+    <AppShell title={preview ? 'Map preview' : 'Map'} module="Explore"
+      navBar={<NavBar stages={STAGES} value="explore" onChange={navStage} hasNotifications user={{ initials: 'AR', name: 'Alex Rivera' }}
+        onSearch={() => notHere('Global search')} onSettings={openSettings} onNotifications={() => notHere('The notification tray')} />}
+      header={<EntityHeader variant="map" filtersApplied={risk.length > 0} onFilter={() => setFilterOpen(o => !o)}
+        search={{ placeholder: 'Search assets', suggestions: ['Which assets are high risk?', 'Breakers in Riverside district'],
+          onSubmit: v => { setQuery(v || ''); setStart('search'); } }}
+        collaborators="2/4" onCollaborators={() => notHere('Collaborators')} onComments={() => notHere('Comments')} />}>
+      {mapDown
+        ? <RegionState cause="error" size="full" heading="The map didn’t load" body={`Last synced ${IFS.format.dateTime(new Date(2026, 11, 15, 9, 12))}`}
+            primaryAction={{ label: 'Try again', onClick: () => setMapState('loading') }} />
+        : <div ref={contRef} className={slotsClass} data-base-map="dark">
+          <CanvasBackground apiRef={api} view={view} onViewChange={setView} minZoom={MIN_ZOOM} maxZoom={MAX_ZOOM} className="map-fill" aria-label="Asset map"
+            summary={`${visible.length} assets in ${GROUPS.length} groups${sel.length ? `, ${sel.length} selected` : ''}. Use the asset hierarchy to reach every asset.`}
+            onPointerDown={() => { if (narrow && end) setEnd(null); }}>
+            {pins}
+          </CanvasBackground>
+          {tool && <div className="draw-layer" onPointerDown={drawDown} onPointerMove={drawMove} onPointerUp={drawUp} aria-hidden="true">
+            {drag && <Nids className="draw-rect" style={{ insetInlineStart: Math.min(drag.x0, drag.x1), insetBlockStart: Math.min(drag.y0, drag.y1), inlineSize: Math.abs(drag.x1 - drag.x0), blockSize: Math.abs(drag.y1 - drag.y0) }}>{tool === 'lasso' ? 'lasso path (drawn as a box here)' : 'area outline'}</Nids>}
+          </div>}
+          {filterOpen && <div className="filter-at">
+            <FilterPanel inline kind="simple" title="Risk" options={['danger', 'warning', 'neutral'].map(v => ({ value: v, label: RISK[v].label }))}
+              value={risk} onChange={setRisk} onClearAll={() => setRisk([])} resultCount={visible.length} />
+          </div>}
+          {preview && <div className="ifs-slot-exit"><LinkButton href="#map" type="secondary" size="m" iconLeft="arrow-left">Exit map preview</LinkButton></div>}
+          <div className="ifs-slot-tools">
+            <MapToolbar aria-label="Map panels">
+              <MapToolCluster label="Panels">
+                <MapToolButton icon="chat-logic-tree" label="Asset hierarchy" active={start === 'hierarchy' || start === 'search'} onClick={() => openStart('hierarchy')} />
+                <MapToolButton icon="map-lens" label="Studies" active={start === 'studies' || start === 'study'} onClick={() => openStart(study ? 'study' : 'studies')} />
+              </MapToolCluster>
+            </MapToolbar>
+          </div>
+          {startPanel && <div className="ifs-slot-left" style={studyFolded ? { inlineSize: 'auto' } : undefined}>{startPanel}</div>}
+          {details && <div className="ifs-slot-right">{details}</div>}
+          {topSlot && <div className="ifs-slot-top">{topSlot}</div>}
+          {start === 'study' && study && <div className="ifs-slot-bottom"><div className="ifs-slot-fill">
+            <Nids><span>horizon bar (rule 13.5); built here from the kit Slider</span>
+              <Slider label="Horizon" min={2027} max={2036} step={1} value={year} onChange={setYear} formatValue={v => IFS.format.fy(v)} />
+            </Nids>
+          </div></div>}
+          <div className="ifs-slot-tools-bottom">
+            <MapToolbar tool={tool} onToolChange={t => { setTool(t); setLayersOpen(false); }}
+              zoomInDisabled={view.zoom >= MAX_ZOOM - 0.001} zoomOutDisabled={view.zoom <= MIN_ZOOM + 0.001} openPanel={layersOpen ? 'layers' : null}
+              onAction={id => {
+                const c = contRef.current.getBoundingClientRect(); const cx = c.width / 2, cy = c.height / 2;
+                const zoomTo = z => { z = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z)); setView(v => ({ zoom: z, x: cx - (cx - v.x) * z / v.zoom, y: cy - (cy - v.y) * z / v.zoom })); };
+                if (id === 'zoom-in') zoomTo(view.zoom * 1.25);
+                else if (id === 'zoom-out') zoomTo(view.zoom / 1.25);
+                else if (id === 'layers') setLayersOpen(o => !o);
+                else if (id === 'settings') notHere('Map display settings');
+              }} />
+          </div>
+          {layersPopover && <div className="ifs-slot-popover">{layersPopover}</div>}
+          <div className="ifs-slot-fab">
+            <Inline gap="200" align="center">
+              {cooper === 'closed' && !study && !rightOpen && prompts.map(p => <PromptButton key={p} size="m" onClick={() => askCooper(p)}>{p}</PromptButton>)}
+              <FtaButton onClick={() => setCooper('bar')} indicator={false} />
+            </Inline>
+          </div>
+          <CooperChat size={cooper} onSizeChange={onCooperSize} apiRef={chat} answer={mapAnswer} prompts={prompts} />
+        </div>}
+    </AppShell>
+  );
+}
+
+// ---------- shell: stages, settings (theme + map state), router ----------
+const STAGES = [
+  { value: 'home', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore', href: '#map' },
+  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
+];
+function navStage(v) { if (v !== 'explore') IFS.toast({ title: 'This stage isn’t part of this prototype' }); }
+function initialTheme() { const m = (location.search + location.hash).match(/(dark|light)/); if (m) return m[1]; try { return localStorage.getItem('pattern-theme') || 'dark'; } catch (e) { return 'dark'; } }
+IFS.setTheme(initialTheme());
+let openSettings = () => {};
+const MAP_STATES = [
+  { value: 'normal', label: 'Normal' }, { value: 'loading', label: 'Loading assets' },
+  { value: 'data-error', label: 'Asset data didn’t load (map still works)' }, { value: 'map-error', label: 'The map didn’t load' },
+];
+function Settings({ open, onClose, mapState, setMapState }) {
+  const { Modal, RadioGroup, Stack } = IFS;
+  const [t, setT] = useState(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  const [s, setS] = useState(mapState);
+  useEffect(() => { if (open) setS(mapState); }, [open]);
+  const save = () => { IFS.setTheme(t); try { localStorage.setItem('pattern-theme', t); } catch (e) {} setMapState(s); onClose(); };
+  return <Modal open={open} onOpenChange={o => !o && onClose()} title="Prototype settings" size="s"
+    secondaryAction={{ label: 'Cancel', onClick: onClose }} primaryAction={{ label: 'Save', onClick: save }}>
+    <Stack gap="400">
+      <RadioGroup label="Theme" value={t} onChange={setT} options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
+      <RadioGroup label="Map state" value={s} onChange={setS} options={MAP_STATES} />
+    </Stack>
+  </Modal>;
+}
+function App() {
+  const [hash, setHash] = useState(location.hash);
+  const [settings, setSettings] = useState(false);
+  const [mapState, setMapState] = useState(() => { const m = location.hash.match(/~(loading|data-error|map-error)/); return m ? m[1] : 'normal'; });
+  openSettings = () => setSettings(true);
+  useEffect(() => { const on = () => { setHash(location.hash); const m = location.hash.match(/~(loading|data-error|map-error)/); setMapState(m ? m[1] : 'normal'); }; window.addEventListener('hashchange', on); return () => window.removeEventListener('hashchange', on); }, []);
+  const preview = /^#preview/.test(hash);
+  return <div className="app">
+    <MapScreen key={preview ? 'p' : 'm'} preview={preview} mapState={mapState} setMapState={setMapState} />
+    <Settings open={settings} onClose={() => setSettings(false)} mapState={mapState} setMapState={setMapState} />
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

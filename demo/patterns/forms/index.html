@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forms – Pattern prototype</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<!-- IFS-KIT -->
+<link rel="stylesheet" href="../../../dist/ifs-ds.css">
+<script src="../../../dist/ifs-ds.js"></script>
+<!-- /IFS-KIT -->
+<style>
+/* Layout only. Tokens only. */
+html, body, #root { margin: 0; height: 100%; background: var(--color-surface-canvas); color: var(--color-text); }
+.app { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.muted { margin: 0; color: var(--color-text-soft); }
+.form-col { display: flex; flex-direction: column; gap: var(--space-400); }
+.form-page { width: 100%; max-width: 45rem; /* layout width: a readable form column (720 at 16px). The kit has no page-form width token (PROBLEMS) */ }
+.form-row { display: flex; flex-direction: column; gap: var(--space-400); } /* one field per line (GOV.UK, Carbon): easier to scan and to fix errors */
+.form-actions { display: flex; gap: var(--space-200); justify-content: flex-start; flex-wrap: wrap; }
+/* The "Not in DS" marker: a dashed box that says what the kit is missing (head-start brief). */
+.not-in-ds { box-sizing: border-box; border: var(--border-width-default) dashed var(--color-border-strong); border-radius: var(--radius-card);
+  padding: var(--space-300); display: flex; flex-direction: column; gap: var(--space-100); color: var(--color-text-soft); }
+.not-in-ds strong { color: var(--color-text); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/* Forms pattern: first full-screen prototype (head start, Dec 15). Every part is a kit component; this file only lays them out.
+   Screens (hash): #investments (create in a dialog) · #edit (edit page). Settings form: the gear (Display settings). */
+const { useState, useRef } = React;
+
+function initialTheme() { const m = location.hash.match(/~(dark|light)/); if (m) return m[1]; try { return localStorage.getItem('catalyst-demo-theme') || 'dark'; } catch (e) { return 'dark'; } }
+IFS.setTheme(initialTheme());
+const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+const toast = (title, more) => IFS.toast({ title, ...more });
+const STAGES = [
+  { value: 'home', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
+  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan', href: '#investments' }, { value: 'results', label: 'Results' },
+];
+const go = id => { location.hash = id; };
+const navStage = v => (v === 'plan' ? go('investments') : toast('This stage isn’t part of this prototype'));
+const USER = { initials: 'AR', name: 'Alex Rivera' };
+
+// A settings form: changes preview at once, Save keeps them, Cancel puts them back.
+function DisplaySettings({ open, onClose }) {
+  const { Modal, RadioGroup, Stack } = IFS;
+  const [start, setStart] = useState({ t: currentTheme(), d: IFS.getDensity() });
+  const [t, setT] = useState(currentTheme());
+  const [d, setD] = useState(IFS.getDensity());
+  React.useEffect(() => { if (open) { const s = { t: currentTheme(), d: IFS.getDensity() }; setStart(s); setT(s.t); setD(s.d); } }, [open]);
+  const cancel = () => { IFS.setTheme(start.t); IFS.setDensity(start.d); onClose(); };
+  const save = () => { try { localStorage.setItem('catalyst-demo-theme', t); } catch (e) {} onClose(); toast('Display settings saved'); };
+  return <Modal open={open} onOpenChange={o => { if (!o) cancel(); }} title="Display settings" size="s"
+    secondaryAction={{ label: 'Cancel', onClick: cancel }} primaryAction={{ label: 'Save', onClick: save }}>
+    <Stack gap="stack">
+      <RadioGroup label="Theme" description="Only you see this setting." value={t} onChange={v => { setT(v); IFS.setTheme(v); }}
+        options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
+      <RadioGroup label="Density" description="Changes text size and spacing across Catalyst." value={d} onChange={v => { setD(v); IFS.setDensity(v); }}
+        options={[{ value: 'spacious', label: 'Spacious' }, { value: 'comfortable', label: 'Comfortable (default)' }, { value: 'compact', label: 'Compact' }]} />
+    </Stack>
+  </Modal>;
+}
+const navBar = onSettings => <IFS.NavBar stages={STAGES} value="plan" onChange={navStage} hasNotifications user={USER}
+  onSearch={() => toast('Global search is its own pattern')} onSettings={onSettings} onNotifications={() => toast('Notifications are their own pattern')} />;
+
+// ── sample data (made up) ──
+const PORTFOLIOS = ['Distribution', 'Transmission', 'Facilities', 'Fleet'];
+const OWNERS = ['Alex Rivera', 'Sam Kowalski', 'Jordan Lee', 'Morgan Okafor'];
+const d = s => new Date(`${s}T00:00`);
+const INITIAL = [
+  { id: 'v1', name: 'South feeder replacement', code: 'INV-2026-0418', portfolio: 'Distribution', owner: 'Alex Rivera', budget: 4.2e6, start: d('2027-04-01'), status: { type: 'purple', label: 'Refining' } },
+  { id: 'v2', name: 'North substation transformer replacement', code: 'INV-2026-0402', portfolio: 'Transmission', owner: 'Sam Kowalski', budget: 12.6e6, start: d('2027-01-15'), status: { type: 'orange', label: 'Under review' } },
+  { id: 'v3', name: 'Depot roof replacement', code: 'INV-2026-0377', portfolio: 'Facilities', owner: 'Jordan Lee', budget: 1.1e6, start: d('2027-03-01'), status: { type: 'gray', label: 'Draft' } },
+  { id: 'v4', name: 'Fleet charging bays, phase 1', code: 'INV-2026-0355', portfolio: 'Fleet', owner: 'Morgan Okafor', budget: 2.3e6, start: d('2026-11-01'), status: { type: 'green', label: 'Approved' } },
+];
+const PLAN_NAV = [
+  { id: 'investments', label: 'Investments', href: '#investments' },
+  { id: 'scenarios', label: 'Scenarios' },
+  { type: 'section', label: 'Reports', items: [{ id: 'r1', label: 'Spend by year' }, { id: 'r2', label: 'Value by measure' }] },
+];
+const ENVELOPE = 25e6;
+
+// ── shared: validation the way rule 14.4 says (show on leave or submit, never while typing; clear as soon as valid) ──
+function useValidation(values, check) {
+  const [touched, setTouched] = useState({});
+  const [tried, setTried] = useState(false);
+  const all = check(values);
+  const errors = Object.fromEntries(Object.entries(all).filter(([k, v]) => v && (tried || touched[k])));
+  const touch = k => () => setTouched(t => ({ ...t, [k]: true }));
+  const reset = () => { setTouched({}); setTried(false); };
+  return { errors, touch, reset, submit: () => { setTried(true); return Object.values(all).filter(Boolean).length === 0; } };
+}
+const checkInvestment = v => ({
+  name: !v.name.trim() ? 'Enter a name.' : undefined,
+  portfolio: !v.portfolio ? 'Choose a portfolio.' : undefined,
+  owner: !v.owner ? 'Choose an owner.' : undefined,
+  budget: v.budget == null ? 'Enter a budget.' : v.budget <= 0 ? 'Enter a budget above $0.' : undefined,
+  start: !v.start ? 'Choose a start date.' : undefined,
+});
+
+// ── screen 1: Plan › Investments, Create opens a dialog (a short form) ──
+function CreateDialog({ open, onClose, onCreated, names }) { /* a short form: 4 fields */
+  const { Modal, Form, RequiredNote, TextField, RadioGroup, NumberField, TextArea, Button } = IFS;
+  const EMPTY = { name: '', portfolio: null, owner: 'Alex Rivera', budget: null, start: d('2027-07-01'), notes: '' };
+  const [v, setV] = useState(EMPTY);
+  const [busy, setBusy] = useState(false);
+  const ref = useRef(null);
+  const val = useValidation(v, x => ({ ...checkInvestment(x), name: checkInvestment(x).name || (names.includes(x.name.trim()) ? 'An investment with this name already exists. Use another name.' : undefined) }));
+  React.useEffect(() => { if (open) { setV(EMPTY); setBusy(false); val.reset(); } }, [open]);
+  const set = k => x => setV(o => ({ ...o, [k]: x }));
+  const save = e => {
+    if (e && e.preventDefault) e.preventDefault();
+    if (busy) return;
+    if (!val.submit()) { setTimeout(() => IFS.focusFirstError(ref.current), 0); return; }
+    setBusy(true);
+    setTimeout(() => { setBusy(false); onCreated(v); }, 1600);
+  };
+  const cancel = () => { if (!busy) onClose(); };
+  return <Modal open={open} onOpenChange={o => { if (!o) cancel(); }} title="Create investment" size="m" dismissible={!busy}
+    footer={<>
+      <Button type="secondary" size="l" disabled={busy} disabledReason="Wait for the save to finish." onClick={cancel}>Cancel</Button>
+      <Button type="primary" size="l" loading={busy} onClick={save}>Create</Button>
+    </>}>
+    <div ref={ref}>
+      <Form busy={busy} onSubmit={save} noValidate aria-label="Create investment">
+        <div className="form-col">
+          <RequiredNote />
+          <TextField size="m" label="Name" required value={v.name} onChange={set('name')} onBlur={val.touch('name')} error={val.errors.name} />
+          {/* Select, Combobox and DatePicker lists open BEHIND a Modal today (PROBLEMS P-1), so this dialog only uses fields that work in one:
+              a RadioGroup for the 4 portfolios; owner defaults to you and start date is set on the edit page. */}
+          <RadioGroup label="Portfolio" required direction="horizontal" value={v.portfolio} onChange={set('portfolio')} error={val.errors.portfolio}
+            options={PORTFOLIOS.map(x => ({ value: x, label: x }))} />
+          <NumberField size="m" label="Budget" required format="money" value={v.budget} onChange={set('budget')} onBlur={val.touch('budget')} error={val.errors.budget}
+            description="The total over the plan period." />
+          <TextArea size="m" label="Description" value={v.notes} onChange={set('notes')} maxLength={300} description="What the investment fixes, in a sentence or two." />
+        </div>
+      </Form>
+    </div>
+  </Modal>;
+}
+
+function ScreenInvestments({ height, onSettings, rows, setRows }) {
+  const { AppShell, SideNav, DataTable, Button, Indicator } = IFS;
+  const [open, setOpen] = useState(/~create/.test(location.hash));
+  const created = v => {
+    const id = `v${Date.now()}`;
+    setRows(rs => [{ id, name: v.name.trim(), code: `INV-2026-0${430 + rs.length}`, portfolio: v.portfolio, owner: v.owner, budget: v.budget, start: v.start, status: { type: 'gray', label: 'Draft' } }, ...rs]);
+    setOpen(false);
+    toast('Investment created', { primaryAction: { label: 'Open', onClick: () => go('edit') } });
+  };
+  return <AppShell height={height} title="Investments" module="Plan"
+    navBar={navBar(onSettings)}
+    sideNav={<SideNav title="Plan" items={PLAN_NAV} value="investments" onSelect={id => id !== 'investments' && toast('This page isn’t part of this prototype')} />}
+    cooper={{ prompts: ['Which investments start next year?', 'What is over budget?'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
+    <div className="ifs-page ifs-page--wide">
+      <DataTable variant="standard" rows={rows} onRowsChange={setRows} defaultSort={{ key: 'start', dir: 'desc' }}
+        pageTop={{ title: 'Investments', description: 'Every investment in the current plan',
+          actions: <Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => setOpen(true)}>Create</Button> }}
+        search={{ placeholder: 'Search investments' }}
+        onOpen={r => (r.id === 'v1' ? go('edit') : toast(`Opening ${r.name}`))}
+        columns={[
+          { key: 'name', title: 'Investment', name: true, width: '1fr', code: r => r.code, filter: false },
+          { key: 'status', title: 'Status', width: 160, type: 'custom', filterValue: r => r.status.label, render: r => <Indicator type={r.status.type}>{r.status.label}</Indicator> },
+          { key: 'portfolio', title: 'Portfolio', width: 160 },
+          { key: 'owner', title: 'Owner', width: 180 },
+          { key: 'start', title: 'Start', width: 150, kind: 'date', type: 'custom', render: r => IFS.format.date(r.start) },
+          { key: 'budget', title: 'Budget', width: 140, kind: 'number', type: 'custom', align: 'end', render: r => IFS.format.money(r.budget, { unit: 'M', decimals: 1 }) },
+        ]} />
+    </div>
+    <CreateDialog open={open} onClose={() => setOpen(false)} onCreated={created} names={rows.map(r => r.name)} />
+  </AppShell>;
+}
+
+// ── screen 2: Plan › one investment › Edit details (a page form on a Card: large fields, Save and Cancel at the end) ──
+function ScreenEdit({ height, onSettings, rows, setRows }) {
+  const { AppShell, EntityHeader, StageProgress, Indicator, Button, ContextBar, Card, Form, RequiredNote, TextField, Select, NumberField, DatePicker,
+    TextArea, RadioGroup, CheckboxGroup, Stack, InlineNotification } = IFS;
+  const rec = rows.find(r => r.id === 'v1');
+  const SAVED = { name: rec.name, owner: rec.owner, portfolio: rec.portfolio, budget: rec.budget, start: rec.start, approved: 3.8e6, delivery: 'contract',
+    regions: ['North'], notes: 'Seven ageing feeders serve the lakeside area. Two long outages this year; reliability risk is rising.' };
+  const [saved, setSaved] = useState(SAVED);
+  const [v, setV] = useState(SAVED);
+  const [busy, setBusy] = useState(false);
+  const [failNext, setFailNext] = useState(false);
+  const [saveError, setSaveError] = useState(false);
+  const ref = useRef(null);
+  const val = useValidation(v, x => ({ ...checkInvestment(x), delivery: !x.delivery ? 'Choose how it is delivered.' : undefined }));
+  const set = k => x => setV(o => ({ ...o, [k]: x }));
+  const dirty = JSON.stringify(v) !== JSON.stringify(saved);
+  const warnBudget = v.budget != null && v.budget > ENVELOPE ? `Above the portfolio envelope of ${IFS.format.money(ENVELOPE, { unit: 'M', decimals: 1 })}. You can still save.` : undefined;
+  const save = e => {
+    if (e && e.preventDefault) e.preventDefault();
+    if (busy) return;
+    setSaveError(false);
+    if (!val.submit()) { setTimeout(() => IFS.focusFirstError(ref.current), 0); return; }
+    setBusy(true);
+    setTimeout(() => {
+      setBusy(false);
+      if (failNext) { setFailNext(false); setSaveError(true); return; }
+      setSaved(v); val.reset();
+      setRows(rs => rs.map(r => (r.id === 'v1' ? { ...r, name: v.name.trim(), owner: v.owner, portfolio: v.portfolio, budget: v.budget, start: v.start } : r)));
+      toast('Details saved');
+    }, 1600);
+  };
+  const cancel = () => { setV(saved); val.reset(); setSaveError(false); };
+  return <AppShell height={height} title={`Edit details – ${saved.name}`} module="Plan"
+    navBar={navBar(onSettings)}
+    header={<EntityHeader title={saved.name} id={rec.code} onBack={() => go('investments')} backLabel="Back to Investments" onTitleMenu={() => toast('Investment activity')}
+      status={<Indicator type="purple" size="xs">Refining</Indicator>}
+      center={<StageProgress current={2} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} />} />}
+    bottom={<ContextBar documents={{ label: '4 documents', icon: 'system-file', onClick: () => toast('Documents are their own pattern') }} onUpload={() => toast('Upload')}
+      prompts={['Suggest a description', 'Is this budget realistic?']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
+    <div className="ifs-page">
+      <div className="form-page">
+        <Stack gap="400">
+          <Stack gap="100">
+            <h2 className="t-heading-h2-medium" style={{ margin: 0 }}>Edit details</h2>
+            <p className="t-body-m-regular muted">The basics people see in every list. Changes apply when you save.</p>
+          </Stack>
+          {saveError && <InlineNotification type="error" title="Couldn’t save the details" action="Try again" onAction={save} closable={false}>
+            Nothing was lost. Check your connection and try again.</InlineNotification>}
+          <Card kind="content" title="Investment details" bottom={
+            <div ref={ref}>
+              <Form busy={busy} onSubmit={save} noValidate aria-label="Edit investment details">
+                <div className="form-col">
+                  <RequiredNote />
+                  <TextField label="Name" required value={v.name} onChange={set('name')} onBlur={val.touch('name')} error={val.errors.name} clearable />
+                  <div className="form-row">
+                    <Select size="l" label="Owner" required options={OWNERS} value={v.owner} onChange={set('owner')} error={val.errors.owner} />
+                    <Select size="l" label="Portfolio" required options={PORTFOLIOS} value={v.portfolio} onChange={set('portfolio')} error={val.errors.portfolio} />
+                  </div>
+                  <div className="form-row">
+                    <NumberField label="Budget" required format="money" value={v.budget} onChange={set('budget')} onBlur={val.touch('budget')} error={val.errors.budget}
+                      warning={warnBudget} description="The total over the plan period." />
+                    <NumberField label="Approved amount" format="money" value={v.approved} readOnly description="Set by the last approval. Finance changes it." />
+                  </div>
+                  <DatePicker size="l" label="Start date" required value={v.start} onChange={set('start')} error={val.errors.start} description="When spending starts." />
+                  <RadioGroup label="Delivery" required value={v.delivery} onChange={set('delivery')} error={val.errors.delivery}
+                    options={[{ value: 'internal', label: 'Our own crews' }, { value: 'contract', label: 'Contractor' }, { value: 'mixed', label: 'Both' }]} />
+                  <CheckboxGroup label="Regions" description="Where the work happens. Pick any." value={v.regions} onChange={set('regions')} direction="horizontal"
+                    options={['North', 'South', 'East', 'West'].map(x => ({ value: x, label: x }))} />
+                  <TextArea label="Description" value={v.notes} onChange={set('notes')} maxLength={500} description="What the investment fixes and why now." />
+                  <div className="form-actions">
+                    <Button type="primary" size="l" loading={busy} onClick={save}>Save</Button>
+                    <Button type="secondary" size="l" disabled={busy} disabledReason="Wait for the save to finish." onClick={cancel}>Cancel</Button>
+                  </div>
+                </div>
+              </Form>
+            </div>} />
+          <div className="not-in-ds" role="note">
+            <strong className="t-label-l-medium">Not in DS: unsaved changes warning</strong>
+            <span className="t-body-m-regular">{dirty ? 'You have unsaved changes. ' : ''}Leaving with unsaved changes (Back, a stage, closing the tab) needs a rule and a confirmation; Back leaves without asking today.</span>
+          </div>
+          <IFS.Checkbox checked={failNext} onChange={() => setFailNext(f => !f)} description="Prototype control: shows what happens when the server can’t save.">Make the next save fail</IFS.Checkbox>
+        </Stack>
+      </div>
+    </div>
+  </AppShell>;
+}
+
+const SCREENS = { investments: ScreenInvestments, edit: ScreenEdit };
+const screenFromHash = () => { const id = location.hash.slice(1).split('~')[0]; return SCREENS[id] ? id : 'investments'; };
+function App() {
+  const [id, setId] = useState(screenFromHash);
+  const [h, setH] = useState(window.innerHeight);
+  const [settings, setSettings] = useState(false);
+  const [rows, setRows] = useState(INITIAL);
+  React.useEffect(() => {
+    const hc = () => setId(screenFromHash()); const rs = () => setH(window.innerHeight);
+    window.addEventListener('hashchange', hc); window.addEventListener('resize', rs);
+    return () => { window.removeEventListener('hashchange', hc); window.removeEventListener('resize', rs); };
+  }, []);
+  const Screen = SCREENS[id];
+  return <div className="app">
+    <Screen key={id} height={h} onSettings={() => setSettings(true)} rows={rows} setRows={setRows} />
+    <DisplaySettings open={settings} onClose={() => setSettings(false)} />
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widget builder pattern – prototype</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<!-- IFS-KIT -->
+<link rel="stylesheet" href="../../../dist/ifs-ds.css">
+<script src="../../../dist/ifs-ds.js"></script>
+<!-- /IFS-KIT -->
+<style>
+/* Layout-only CSS for this prototype. Tokens only; logical properties only. */
+html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);color:var(--color-text)}
+.app{position:relative;inline-size:100%;block-size:100%;overflow:hidden}
+.page{box-sizing:border-box;padding:var(--space-300);display:flex;flex-direction:column;gap:var(--space-300);min-inline-size:0}
+.page-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-400);flex-wrap:wrap}
+.page-top h2{margin:0}
+.muted{color:var(--color-text-soft)}
+.drawer-at{position:absolute;inset-block:0;inset-inline-end:0;z-index:var(--z-index-floating)}
+.overlay-at{position:absolute;inset:0;z-index:var(--z-index-floating)}
+.body-text{margin:0}
+.nids{box-sizing:border-box;border:var(--border-width-default) dashed var(--color-border-strong);border-radius:var(--radius-control);padding:var(--space-200);color:var(--color-text-soft)}
+.cooper-host{position:absolute;inset:0;pointer-events:none}
+.cooper-host > *{pointer-events:auto}
+.content{position:relative;min-block-size:100%}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/* Widget builder pattern: the dashboard grid (3 columns, widths 1/3..3/3), report sections, Draft-only edit,
+   keyboard moves (⋮ menu → Move), remove with Undo, the Widgets drawer, the empty board. Kit components only; sample data is made up. */
+const { useState, useRef, useEffect } = React;
+
+// ---------- sample data (made up) ----------
+const money = v => IFS.format.money(v, { unit: 'M' });
+const forecast = [{ label: 'FY27', value: 0.4e6 }, { label: 'FY28', value: 1.8e6 }, { label: 'FY29', value: 1.3e6 }, { label: 'FY30', value: 2.1e6 }, { label: 'FY31', value: 0.9e6 }];
+const valueBy = [{ label: 'Reliability', value: 2.9e6 }, { label: 'Wildfire risk', value: 2.2e6 }, { label: 'Safety', value: 0.8e6 }, { label: 'Opex savings', value: 0.7e6 }, { label: 'Compliance', value: 0.3e6 }];
+const STATS = [
+  { size: 'm', descriptionPosition: 'inline', title: 'Benefit-cost ratio', value: '2.1', description: 'Benefit per $1 spent' },
+  { size: 'm', descriptionPosition: 'inline', title: 'Estimated cost', value: '$6.5M', description: 'Expected delivery cost' },
+  { size: 'm', descriptionPosition: 'inline', title: 'Investment value', value: '$13.7M', description: 'Total expected value' },
+  { size: 'm', descriptionPosition: 'inline', title: 'Baseline risk', value: '$9.8M', description: 'Risk before the work' },
+];
+const Text = ({ children }) => <p className="t-body-l-regular body-text">{children}</p>;
+
+// The widget whose data fails, to show the widget error and loading states.
+function FlakyValue() {
+  const [st, setSt] = useState('error');
+  useEffect(() => { if (st === 'loading') { const t = setTimeout(() => setSt('ok'), 1500); return () => clearTimeout(t); } }, [st]);
+  if (st === 'error') return <IFS.RegionState cause="error" size="section" heading="This chart didn’t load" body="The value data is taking too long."
+    primaryAction={{ label: 'Try again', onClick: () => setSt('loading') }} />;
+  if (st === 'loading') return <IFS.Skeleton loading height={200} aria-label="Loading the chart" />;
+  return <IFS.BarChart data={valueBy} valueLabel="Value" format={money} labelWidth={120} height={220} />;
+}
+
+const BASE = {
+  metrics: { kind: 'metrics', title: 'Metrics', render: () => <IFS.Card kind="stat" cards={STATS} /> },
+  details: { kind: 'text', title: 'Investment details', render: () => <IFS.ReadinessFacts rows={[['Name', 'Northern overhead line renewal'], ['Code', 'INV-27-0315'], ['Type', 'Capital replacement'], ['Portfolio', 'FY27–28 distribution capital']]} /> },
+  summary: { kind: 'text', title: 'Problem statement', render: () => <Text>About 40% of the overhead lines in the northern service area are past their design life, and wildfire risk there has doubled since 2021.</Text> },
+  forecast: { kind: 'chart', title: 'Yearly forecast', bare: true, render: () => <IFS.ColumnChart data={forecast} valueLabel="Forecast" format={money} height={220} /> },
+  value: { kind: 'chart', title: 'Investment value by measure', bare: true, render: () => <FlakyValue /> },
+};
+const CATALOG = [
+  { id: 'split', kind: 'chart', bare: true, preview: 'strategic-objectives', title: 'Capital and opex by year', description: 'Projected spend split into capital and opex.', previewTitle: 'Capital and opex by year',
+    render: () => <IFS.StackedColumnChart format={money} height={220} data={forecast.map(f => ({ label: f.label, capital: f.value * 0.7, opex: f.value * 0.3 }))} series={[{ key: 'capital', label: 'Capital' }, { key: 'opex', label: 'Opex' }]} /> },
+  { id: 'share', kind: 'chart', bare: true, preview: 'framework-coverage', title: 'Value share', description: 'Each measure’s share of the total value.', previewTitle: 'Value share',
+    render: () => <IFS.PieChart donut height={220} centerValue="$6.9M" centerLabel="total value" valueLabel="Value" data={valueBy.map((v, i) => ({ ...v, color: ['muted-purple', 'teal', 'steel-blue', 'deep-green', 'rose'][i] }))} /> },
+  { id: 'spans', kind: 'wide', preview: 'portfolio', title: 'Highest-risk spans', description: 'The line spans with the highest risk score.', previewTitle: 'Highest-risk spans',
+    render: () => <IFS.Table columns={[{ key: 'span', title: 'Span' }, { key: 'risk', title: 'Risk score', type: 'number' }, { key: 'age', title: 'Age (years)', type: 'number' }]}
+      rows={[{ id: 1, span: 'N-114 to N-121', risk: 92, age: 58 }, { id: 2, span: 'N-207 to N-210', risk: 88, age: 61 }, { id: 3, span: 'N-033 to N-040', risk: 81, age: 49 }]} /> },
+  { id: 'quarter', kind: 'chart', bare: true, preview: 'investment-value', title: 'Capex by quarter', description: 'Capital spend against plan for each quarter.', previewTitle: 'Capex by quarter',
+    render: () => <IFS.ColumnChart format={money} height={220} valueLabel="Capex" data={[{ label: 'Q1', value: 0.5e6 }, { label: 'Q2', value: 0.9e6 }, { label: 'Q3', value: 1.2e6 }, { label: 'Q4', value: 0.7e6 }]} /> },
+];
+
+const REPORT_WIDGETS = {
+  summary: { kind: 'text', title: 'Summary', render: () => <Text>Portfolio value rose 3.6% this edition. Wildfire work leads the gain; one executing investment needs a review.</Text> },
+  metrics: { kind: 'metrics', title: 'Metrics', render: () => <IFS.Card kind="stat" cards={[
+    { size: 'm', descriptionPosition: 'inline', title: 'Investments re-scored', value: '1,284', description: '301 gained · 402 lost' },
+    { size: 'm', descriptionPosition: 'inline', title: 'Tier changes', value: '612', description: '41 gained · 27 lost' },
+    { size: 'm', descriptionPosition: 'inline', title: 'Flags', value: '1', description: 'Executing investment' }]} /> },
+  reliability: { kind: 'text', title: 'Reliability', render: () => <Text>Reliability gained 4 points of value share since edition 8, led by the northern line renewal.</Text> },
+  peer: { kind: 'text', title: 'Peer position', render: () => <Text>Upper half on reliability value per dollar among 24 opted-in utilities.</Text> },
+  exec: { kind: 'chart', title: 'Execution by objective', bare: true, render: () => <IFS.BarChart data={[{ label: 'Reliability', value: 41 }, { label: 'Wildfire', value: 36 }, { label: 'Safety', value: 30 }]} valueLabel="Executing %" format={v => `${v}%`} height={180} /> },
+  spendText: { kind: 'text', title: 'Spend outlook', render: () => <Text>Spend is on the $31M envelope; two programs moved to FY29.</Text> },
+  spendChart: { kind: 'chart', title: 'Spend by year', bare: true, render: () => <IFS.ColumnChart data={forecast} valueLabel="Spend" format={money} height={200} /> },
+};
+const REPORT_LAYOUT = { sections: [
+  { id: 'summary', title: 'Summary', rows: [{ id: 's1', items: ['summary'], widths: null }, { id: 's2', items: ['metrics'], widths: null }] },
+  { id: 'performance', title: 'Performance', rows: [{ id: 'p1', items: ['reliability', 'peer'], widths: null }, { id: 'p2', items: ['exec'], widths: null }] },
+  { id: 'spend', title: 'Spend', rows: [{ id: 'sp1', items: ['spendText'], widths: null }, { id: 'sp2', items: ['spendChart'], widths: null }] },
+] };
+
+// ---------- shell ----------
+const STAGES = [{ value: 'home', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
+  { value: 'build', label: 'Build', href: '#dashboard' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results', href: '#report' }];
+const notHere = what => IFS.toast({ title: `${what} isn’t part of this prototype` });
+const Nav = ({ value, onSettings }) => <IFS.NavBar stages={STAGES} value={value}
+  onChange={v => { if (v === 'build') location.hash = '#dashboard'; else if (v === 'results') location.hash = '#report'; else notHere('This stage'); }}
+  user={{ initials: 'AR', name: 'Alex Rivera' }} onSearch={() => notHere('Global search')} onSettings={onSettings} onNotifications={() => notHere('The notification tray')} />;
+
+// ---------- #dashboard and #empty: one investment's overview board ----------
+function Dashboard({ empty, onSettings }) {
+  const { AppShell, SideNav, EntityHeader, Indicator, Button, Card, WidgetBoard, WidgetsDrawer, Overlay, ContextBar, InlineNotification, RegionState, CooperChat } = IFS;
+  const chat = useRef(null);
+  const [cooper, setCooper] = useState('closed');
+  const [draft, setDraft] = useState(true);
+  const editWithCooper = title => () => { chat.current && chat.current.send(`Change the “${title}” widget to show capital and opex separately`); };
+  const withCooper = w => Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v.kind === 'metrics' ? v : { ...v, onEditWithCooper: editWithCooper(v.title) }]));
+  const [widgets, setWidgets] = useState(() => withCooper(empty ? {} : BASE));
+  const [layout, setLayout] = useState(empty ? { sections: [{ id: 'page', rows: [] }] }
+    : { sections: [{ id: 'page', rows: [{ id: 'r0', items: ['metrics'], widths: null }, { id: 'r1', items: ['details', 'summary'], widths: null }, { id: 'r2', items: ['forecast', 'value'], widths: null }] }] });
+  const [drawer, setDrawer] = useState(false);
+  const [catalog, setCatalog] = useState(CATALOG);
+  const [ext, setExt] = useState(null);
+  const seq = useRef(0);
+  useEffect(() => { if (!drawer) return; const k = e => { if (e.key === 'Escape') setDrawer(false); }; document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [drawer]); // Esc closes the drawer (the drawer doesn't do it itself, P-6)
+  const E = IFS.widgetLayoutEngine(widgets);
+  const define = it => setWidgets(w => ({ ...w, [it.id]: { kind: it.kind, title: it.title, bare: it.bare, render: it.render, onEditWithCooper: editWithCooper(it.title) } }));
+  const add = it => {
+    const prev = { layout, catalog };
+    define(it);
+    setLayout(E.move(layout, it.id, { type: 'new', sec: 'page', before: null })); setCatalog(c => c.filter(x => x.id !== it.id));
+    IFS.toast({ title: `“${it.title}” widget added`, secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setLayout(prev.layout); setCatalog(prev.catalog); } } });
+  };
+  const grab = (it, e) => {
+    const sx = e.clientX, sy = e.clientY;
+    const mv = ev => {
+      if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 4) return;
+      cleanup(); define(it); setDrawer(false);
+      setExt({ id: it.id, kind: it.kind, title: it.title, pointer: { x: ev.clientX, y: ev.clientY }, w: 368, h: 200, seq: ++seq.current }); // ghost size: layout geometry
+    };
+    const cleanup = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', cleanup); };
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', cleanup);
+  };
+  const onExternalDrop = (id, placed) => {
+    setExt(null);
+    const it = catalog.find(x => x.id === id);
+    if (placed) {
+      const prevCatalog = catalog;
+      setCatalog(c => c.filter(x => x.id !== id));
+      IFS.toast({ title: `“${it.title}” widget added`, secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setLayout(l => E.remove(l, id)); setCatalog(prevCatalog); } } });
+    } else setDrawer(true);
+  };
+  const onRemove = id => { const w = CATALOG.find(x => x.id === id); if (w) setCatalog(c => (c.some(x => x.id === id) ? c : [...c, w])); };
+  const isEmpty = layout.sections[0].rows.length === 0;
+  const publish = () => { setDraft(false); setDrawer(false); IFS.toast({ title: 'Investment published. The layout is now read-only.' }); };
+
+  return (<>
+    <AppShell title="Investment overview" module="Build"
+      navBar={<Nav value="build" onSettings={onSettings} />}
+      sideNav={<SideNav title="Investment" items={[{ id: 'overview', label: 'Investment overview' }, { id: 'alternatives', label: 'Alternatives' }, { id: 'forecast', label: 'Forecast' }, { id: 'documents', label: 'Documents' }]}
+        value="overview" onSelect={id => id !== 'overview' && notHere('That page')} />}
+      header={<EntityHeader title="Northern overhead line renewal" id="INV-27-0315" onBack={() => notHere('The investments list')} backLabel="Back to Investments"
+        status={<Indicator type={draft ? 'purple' : 'success'} size="xs">{draft ? 'Draft' : 'Active'}</Indicator>}
+        primaryAction={draft ? <Button type="primary" size="s" onClick={publish}>Publish</Button>
+          : <Button type="secondary" size="s" onClick={() => { setDraft(true); IFS.toast({ title: 'Draft created. You can change the layout.' }); }}>Create draft</Button>} />}
+      bottom={<ContextBar documents={{ label: '8 documents', icon: 'system-file', onClick: () => notHere('The documents list') }} onUpload={draft ? () => notHere('Upload') : undefined}
+        prompts={['Suggest a chart for the risk drivers', 'What’s missing from this overview?']} showPrompts={cooper === 'closed'} showCooper={cooper === 'closed'}
+        onPrompt={p => chat.current && chat.current.send(p)} onCooper={() => setCooper('bar')} />}>
+      <div className="content">
+        <div className="page">
+          <div className="page-top">
+            <div>
+              <h2 className="t-heading-h1-medium">Investment overview</h2>
+              <div className="t-body-m-regular muted">Key numbers, spend and value for this investment</div>
+            </div>
+            {draft && !isEmpty && <Button type="secondary" size="m" iconLeft="chart" onClick={() => setDrawer(true)}>Widgets</Button>}
+          </div>
+          {!draft && <InlineNotification type="info" title="This investment is active" closable={false} action="Create draft"
+            onAction={() => { setDraft(true); IFS.toast({ title: 'Draft created. You can change the layout.' }); }}>You can change the layout only in a draft.</InlineNotification>}
+          {isEmpty
+            ? <RegionState cause="first-run" size="full" heading="Build this overview from widgets" body="Add charts, tables and notes. You can move and resize them later."
+                primaryAction={draft ? { label: 'Add widgets', onClick: () => setDrawer(true) } : undefined} />
+            : <WidgetBoard value={layout} onChange={setLayout} widgets={widgets} editable={draft} onRemove={onRemove}
+                moveMessage={w => `“${w.title}” widget moved`} removeMessage={w => `“${w.title}” widget removed`} external={ext} onExternalDrop={onExternalDrop} />}
+          <div className="nids t-body-s-regular">Not in DS: one-column reflow of the board on narrow screens (scope 7, No). Below about 900 wide the 3-column grid squeezes instead.</div>
+        </div>
+      </div>
+    </AppShell>
+        {drawer && <>
+      <div className="overlay-at"><Overlay type="base" inline onClick={() => setDrawer(false)} /></div>
+      <div className="drawer-at"><WidgetsDrawer open onOpenChange={setDrawer} items={catalog} onAdd={add} onGrab={grab} style={{ blockSize: '100%' }} /></div>
+    </>}
+    <div className="cooper-host"><CooperChat size={cooper} onSizeChange={setCooper} apiRef={chat} defaultMode="text"
+      answer={q => ({ steps: ['Reading the widget data', 'Choosing a chart'], title: 'Widget change',
+        text: /widget/i.test(q) ? 'I can split this chart into capital and opex. Changing a widget from the chat is not built yet, so nothing on the board has changed.' : 'A stacked column chart of risk by driver would fit the empty space in the last row. Open Widgets to add one.',
+        sources: [{ label: 'Investment forecast, version 3' }], followUps: ['Which widgets are out of date?'] })} /></div>
+    </>
+  );
+}
+
+// ---------- #report: a report with titled sections ----------
+function Report({ onSettings }) {
+  const { AppShell, SideNav, EntityHeader, Indicator, Button, WidgetBoard, ContextBar } = IFS;
+  const [layout, setLayout] = useState(REPORT_LAYOUT);
+  const [sel, setSel] = useState('summary');
+  const [draft, setDraft] = useState(true);
+  return (
+    <AppShell title="Weekly portfolio outcomes" module="Results"
+      navBar={<Nav value="results" onSettings={onSettings} />}
+      sideNav={<SideNav title="Sections" items={layout.sections.map(s => ({ id: s.id, label: s.title }))} value={sel}
+        onSelect={id => { setSel(id); const el = document.querySelector(`[data-wb-section="${id}"]`); el && el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} />}
+      header={<EntityHeader title="Weekly portfolio outcomes" id="Edition 9" onBack={() => notHere('The reports list')} backLabel="Back to Reports"
+        status={<Indicator type={draft ? 'purple' : 'success'} size="xs">{draft ? 'Draft' : 'Published'}</Indicator>}
+        primaryAction={draft ? <Button type="primary" size="s" onClick={() => { setDraft(false); IFS.toast({ title: 'Report published. The layout is now read-only.' }); }}>Publish</Button>
+          : <Button type="secondary" size="s" onClick={() => setDraft(true)}>Create draft</Button>} />}
+      bottom={<ContextBar documents={{ label: '3 documents', icon: 'system-file', onClick: () => notHere('The documents list') }} prompts={['What needs my review?', 'What changed this edition?']} onPrompt={() => notHere('Cooper on this screen')} onCooper={() => notHere('Cooper on this screen')} />}>
+      <div className="page">
+        <WidgetBoard value={layout} onChange={setLayout} widgets={REPORT_WIDGETS} editable={draft}
+          moveMessage={w => `“${w.title}” widget moved`} removeMessage={w => `“${w.title}” widget removed`} />
+      </div>
+    </AppShell>
+  );
+}
+
+// ---------- settings + router ----------
+function initialTheme() { const m = (location.search + location.hash).match(/(dark|light)/); if (m) return m[1]; try { return localStorage.getItem('pattern-theme') || 'dark'; } catch (e) { return 'dark'; } }
+IFS.setTheme(initialTheme());
+function Settings({ open, onClose }) {
+  const { Modal, RadioGroup } = IFS;
+  const [t, setT] = useState(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  const save = () => { IFS.setTheme(t); try { localStorage.setItem('pattern-theme', t); } catch (e) {} onClose(); };
+  return <Modal open={open} onOpenChange={o => !o && onClose()} title="Display settings" size="s"
+    secondaryAction={{ label: 'Cancel', onClick: onClose }} primaryAction={{ label: 'Save', onClick: save }}>
+    <RadioGroup label="Theme" value={t} onChange={setT} options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
+  </Modal>;
+}
+function App() {
+  const [hash, setHash] = useState(location.hash || '#dashboard');
+  const [settings, setSettings] = useState(false);
+  useEffect(() => { const on = () => setHash(location.hash); window.addEventListener('hashchange', on); return () => window.removeEventListener('hashchange', on); }, []);
+  const route = /^#report/.test(hash) ? 'report' : /^#empty/.test(hash) ? 'empty' : 'dashboard';
+  const onSettings = () => setSettings(true);
+  return <div className="app">
+    {route === 'report' ? <Report key="r" onSettings={onSettings} /> : <Dashboard key={route} empty={route === 'empty'} onSettings={onSettings} />}
+    <Settings open={settings} onClose={() => setSettings(false)} />
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents – Pattern prototype</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<!-- IFS-KIT -->
+<link rel="stylesheet" href="../../../dist/ifs-ds.css">
+<script src="../../../dist/ifs-ds.js"></script>
+<!-- /IFS-KIT -->
+<style>
+/* Layout only. Tokens only. */
+html, body, #root { margin: 0; height: 100%; background: var(--color-surface-canvas); color: var(--color-text); }
+.app { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.drop { min-height: 100%; }
+.muted { margin: 0; color: var(--color-text-soft); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--layout-page-gap); } /* two content cards side by side when they fit */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200); }
+.not-in-ds-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--space-300); }
+/* The "Not in DS" marker: a dashed box that says what the kit is missing (head-start brief). */
+.not-in-ds { box-sizing: border-box; border: var(--border-width-default) dashed var(--color-border-strong); border-radius: var(--radius-card);
+  padding: var(--space-300); display: flex; flex-direction: column; gap: var(--space-100); color: var(--color-text-soft); }
+.not-in-ds strong { color: var(--color-text); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/* Documents pattern: first full-screen prototype (head start, Dec 15). Every part is a kit component; this file only lays them out.
+   One record page in five situations (hash): #editable · #required · #optional · #active · #viewer. Prototype controls sit at the top of the page. */
+const { useState } = React;
+
+function initialTheme() { const m = location.hash.match(/~(dark|light)/); if (m) return m[1]; try { return localStorage.getItem('catalyst-demo-theme') || 'dark'; } catch (e) { return 'dark'; } }
+IFS.setTheme(initialTheme());
+const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+const toast = (title, more) => IFS.toast({ title, ...more });
+const STAGES = [
+  { value: 'home', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
+  { value: 'build', label: 'Build', href: '#editable' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
+];
+const go = id => { location.hash = id; };
+const USER = { initials: 'AR', name: 'Alex Rivera' };
+
+function DisplaySettings({ open, onClose }) {
+  const { Modal, RadioGroup, Stack } = IFS;
+  const [start, setStart] = useState({ t: currentTheme(), d: IFS.getDensity() });
+  const [t, setT] = useState(currentTheme());
+  const [d, setD] = useState(IFS.getDensity());
+  React.useEffect(() => { if (open) { const s = { t: currentTheme(), d: IFS.getDensity() }; setStart(s); setT(s.t); setD(s.d); } }, [open]);
+  const cancel = () => { IFS.setTheme(start.t); IFS.setDensity(start.d); onClose(); };
+  const save = () => { try { localStorage.setItem('catalyst-demo-theme', t); } catch (e) {} onClose(); };
+  return <Modal open={open} onOpenChange={o => { if (!o) cancel(); }} title="Display settings" size="s"
+    secondaryAction={{ label: 'Cancel', onClick: cancel }} primaryAction={{ label: 'Save', onClick: save }}>
+    <Stack gap="stack">
+      <RadioGroup label="Theme" description="Only you see this setting." value={t} onChange={v => { setT(v); IFS.setTheme(v); }}
+        options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
+      <RadioGroup label="Density" description="Changes text size and spacing across Catalyst." value={d} onChange={v => { setD(v); IFS.setDensity(v); }}
+        options={[{ value: 'spacious', label: 'Spacious' }, { value: 'comfortable', label: 'Comfortable (default)' }, { value: 'compact', label: 'Compact' }]} />
+    </Stack>
+  </Modal>;
+}
+
+// ── sample data (made up) ──
+const DOCS = [
+  ['Feeder inspection report 2026.pdf', 'Dec 2, 2026'], ['Outage history, lakeside feeders.xlsx', 'Nov 28, 2026'], ['Cable condition survey.pdf', 'Nov 20, 2026'],
+  ['Replacement cost estimate v3.xlsx', 'Nov 14, 2026'], ['Customer impact summary.docx', 'Nov 9, 2026'], ['Crew availability plan 2027.xlsx', 'Oct 30, 2026'],
+  ['Environmental screening notes.docx', 'Oct 22, 2026'], ['Board briefing, capital plan.pptx', 'Oct 15, 2026'],
+  ['Asset register extract, feeders 2 to 7, with every joint and termination listed by location.csv', 'Oct 3, 2026'],
+  ['Vendor quotes, underground cable.pdf', 'Sep 26, 2026'], ['Risk workshop minutes.docx', 'Sep 18, 2026'], ['Reliability targets 2027.txt', 'Sep 2, 2026'],
+].map(([name, date], i) => ({ id: `doc${i}`, name, date }));
+const FILES = {
+  valid: [{ name: 'Field photos, circuit 14.pdf', size: 3100000 }],
+  zip: [{ name: 'Survey archive.zip', size: 1200000 }],
+  big: [{ name: 'Lidar scan, river crossing.pdf', size: 61000000 }],
+  seven: [{ name: 'Load forecast 2027.xlsx', size: 610000 }, { name: 'Pole test results.csv', size: 300000 }, { name: 'Survey archive.zip', size: 1200000 },
+    { name: 'Planning deck.pptx', size: 2400000 }, { name: 'Drone survey footage.mp4', size: 90000000 }, { name: 'Approval memo.pdf', size: 400000 },
+    { name: 'Lidar scan, river crossing.pdf', size: 61000000 }],
+};
+const SITUATIONS = {
+  editable: { label: 'Editable, 12 documents', status: ['purple', 'Refining'], stage: 2, docs: DOCS, editable: true, required: false },
+  required: { label: 'New, context required', status: ['gray', 'Draft'], stage: 0, docs: [], editable: true, required: true },
+  optional: { label: 'New, context optional', status: ['gray', 'Draft'], stage: 0, docs: [], editable: true, required: false },
+  active: { label: 'Active (read-only)', status: ['green', 'Active'], stage: 3, docs: DOCS.slice(0, 7), editable: false, required: false },
+  viewer: { label: 'Viewer access (read-only)', status: ['purple', 'Refining'], stage: 2, docs: DOCS.slice(0, 5), editable: false, required: false, viewer: true },
+};
+
+function RecordPage({ id, height, onSettings }) {
+  const { AppShell, NavBar, EntityHeader, StageProgress, Indicator, Button, LinkButton, ContextBar, DocumentsContext, DocumentsDropArea, DocumentsFeedback,
+    Card, Stack, Checkbox, InlineNotification, CollaboratorsButton, CommentButton } = IFS;
+  const s = SITUATIONS[id];
+  const c = IFS.useDocuments({ defaultDocuments: s.docs, editable: s.editable, required: s.required,
+    onOpen: doc => toast(`Opening ${doc.name} in a new window`), onDownload: doc => toast(`Downloading ${doc.name}`) });
+  const name = id === 'required' || id === 'optional' ? 'Lakeside cable renewal' : 'South feeder replacement';
+  const header = <EntityHeader title={name} id={id === 'required' || id === 'optional' ? 'INV-2026-0431' : 'INV-2026-0418'}
+    onBack={() => toast('Back to Investments')} backLabel="Back to Investments" onTitleMenu={() => toast('Investment activity')}
+    status={<Indicator type={s.status[0]} size="xs">{s.status[1]}</Indicator>}
+    center={<StageProgress current={s.stage} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} />}
+    actions={<><CollaboratorsButton accepted={3} invited={4} onClick={() => toast('Collaboration is its own pattern')} /><CommentButton onClick={() => toast('Comments are their own pattern')} /></>}
+    primaryAction={s.editable ? <Button type="primary" size="s" onClick={() => toast('Sent for approval')}>Send for approval</Button> : undefined} />;
+  return <AppShell height={height} title={name} module="Build"
+    navBar={<NavBar stages={STAGES} value="build" onChange={v => (v === 'build' ? go('editable') : toast('This stage isn’t part of this prototype'))} hasNotifications user={USER}
+      onSearch={() => toast('Global search is its own pattern')} onSettings={onSettings} onNotifications={() => toast('Notifications are their own pattern')} />}
+    header={header}
+    bottom={<ContextBar left={<DocumentsContext controller={c} />}
+      prompts={['What do the documents say about cost?', 'What context is missing?']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
+    <DocumentsDropArea controller={c} className="drop">
+      <div className="ifs-page">
+        <Card kind="content" size="s" title="Prototype controls" description="Not part of the design: switch the record and try the upload cases."
+          bottom={<Stack gap="300">
+            <div className="controls">
+              {Object.entries(SITUATIONS).map(([k, v]) => <LinkButton key={k} href={`#${k}`} size="s" type={k === id ? 'secondary' : 'ghost'} aria-current={k === id ? 'page' : undefined}>{v.label}</LinkButton>)}
+            </div>
+            {s.editable && <div className="controls">
+              <Button size="s" type="tertiary" onClick={() => c.addFiles(FILES.valid)}>Add a valid file</Button>
+              <Button size="s" type="tertiary" onClick={() => c.addFiles(FILES.zip)}>Add an unsupported file (.zip)</Button>
+              <Button size="s" type="tertiary" onClick={() => c.addFiles(FILES.big)}>Add a file over 25 MB</Button>
+              <Button size="s" type="tertiary" onClick={() => c.addFiles(FILES.seven)}>Add 7 files, 3 rejected</Button>
+              <Button size="s" type="tertiary" iconLeft="system-file" {...c.dragSource(FILES.valid[0])}>Drag this file onto the page</Button>
+              <Checkbox checked={c.failNext} onChange={() => c.setFailNext(!c.failNext)}>Next upload fails (network)</Checkbox>
+            </div>}
+          </Stack>} />
+        {s.viewer && <InlineNotification type="info" title="You can view this investment" closable={false}>
+          Only editors can add or remove documents. Ask Alex Rivera for edit access.</InlineNotification>}
+        {s.editable && <div className="not-in-ds-row">
+          <div className="not-in-ds" role="note"><strong className="t-label-l-medium">Not in DS: limits before upload</strong>
+            <span className="t-body-m-regular">Formats (PDF, DOCX, XLSX, PPTX, TXT, CSV) and the 25 MB limit should show before people pick files; today they only appear when a file is refused.</span></div>
+          <div className="not-in-ds" role="note"><strong className="t-label-l-medium">Not in DS: “Processing” row state</strong>
+            <span className="t-body-m-regular">After upload Cooper still has to read the file. The row goes straight from uploading to done, so nobody can tell which files Cooper hasn’t read yet.</span></div>
+        </div>}
+        <Stack gap="100">
+          <h2 className="t-heading-h2-medium" style={{ margin: 0 }}>Investment overview</h2>
+          <p className="t-body-m-regular muted">Summary, key numbers and progress. Documents live in the bar at the bottom.</p>
+        </Stack>
+        <Card kind="stat" cards={[
+          { title: 'Estimated cost', value: '$4.2M', description: 'Expected delivery cost' },
+          { title: 'Benefit-cost ratio', value: '2.5x', description: 'Benefit per $1 spent' },
+          { title: 'Customers affected', value: '9,400', description: 'On the seven feeders' },
+          { title: 'Baseline risk', value: '$12.6M', description: 'Before the work' },
+        ]} />
+        <div className="cards">
+          <Card kind="content" title="The need" description="Seven ageing feeders serve the lakeside area. Fault frequency is up three times in two years, with two long outages this year." />
+          <Card kind="content" title="Recommended alternative" description="Replace the cable on circuits 12 to 18 over two seasons, starting April 2027." meta="$4.2M" />
+          <Card kind="content" title="Schedule" description="Design in Q1 2027, crews from April, energised by December 2028." />
+          <Card kind="content" title="Open questions" description="Confirm the crew plan with the contractor and the outage windows with operations." />
+        </div>
+      </div>
+    </DocumentsDropArea>
+    <DocumentsFeedback controller={c} />
+  </AppShell>;
+}
+
+const screenFromHash = () => { const id = location.hash.slice(1).split('~')[0]; return SITUATIONS[id] ? id : 'editable'; };
+function App() {
+  const [id, setId] = useState(screenFromHash);
+  const [h, setH] = useState(window.innerHeight);
+  const [settings, setSettings] = useState(false);
+  React.useEffect(() => {
+    const hc = () => setId(screenFromHash()); const rs = () => setH(window.innerHeight);
+    window.addEventListener('hashchange', hc); window.addEventListener('resize', rs);
+    return () => { window.removeEventListener('hashchange', hc); window.removeEventListener('resize', rs); };
+  }, []);
+  return <div className="app">
+    <RecordPage key={id} id={id} height={h} onSettings={() => setSettings(true)} />
+    <DisplaySettings open={settings} onClose={() => setSettings(false)} />
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

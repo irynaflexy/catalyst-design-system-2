@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow – Pattern prototype</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<!-- IFS-KIT -->
+<link rel="stylesheet" href="../../../dist/ifs-ds.css">
+<script src="../../../dist/ifs-ds.js"></script>
+<!-- /IFS-KIT -->
+<style>
+/* Layout only. Tokens only. */
+html, body, #root { margin: 0; height: 100%; background: var(--color-surface-canvas); color: var(--color-text); }
+.root { display: flex; flex-direction: column; height: 100%; }
+/* The prototype strip sits OUTSIDE the app: it walks the flow and switches who you are. It is not product UI. */
+.strip { flex: none; display: flex; align-items: center; gap: var(--space-300); flex-wrap: wrap; padding: var(--space-100) var(--layout-page-margin);
+  border-block-end: var(--border-width-default) solid var(--color-border-soft); background: var(--color-surface-primary); }
+.strip-tabs { min-width: 0; flex: 1 1 30rem; } /* layout width */
+.app { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.muted { margin: 0; color: var(--color-text-soft); }
+.scroll { height: 100%; overflow: auto; box-sizing: border-box; padding: var(--layout-page-gap) var(--layout-page-margin); }
+.page { display: flex; flex-direction: column; gap: var(--layout-page-gap); max-width: var(--layout-max-content-width); margin: 0 auto; }
+.fill { position: relative; height: 100%; min-height: 0; }
+.node { position: absolute; } /* node positions on the canvas are layout geometry */
+/* Floating surfaces: one --layout-float-inset in (rule 3.18). */
+.float-end { position: absolute; z-index: var(--z-index-floating); top: var(--layout-float-inset); inset-inline-end: var(--layout-float-inset); bottom: var(--layout-float-inset);
+  width: var(--layout-region-panel); display: flex; pointer-events: none; }
+.float-end > * { pointer-events: auto; }
+.float-top { bottom: auto; }
+/* Evidence chain from a side panel: it opens in the panel's place, below the nav bar, ending one float inset above the context bar.
+   2.5rem = the 40 context bar height, which has no token yet (PROBLEMS.md). */
+.evidence-over-panel { position: absolute; z-index: var(--z-index-floating); top: var(--layout-global-header-height); inset-inline-end: 0;
+  bottom: calc(2.5rem + var(--layout-float-inset)); width: var(--layout-region-panel); display: flex; }
+.panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--layout-region-panel), 1fr)); gap: var(--layout-page-gap); align-items: start; }
+.panel-box { height: 44rem; display: flex; min-width: 0; } /* layout height so the four panels line up */
+.panel-box > * { flex: 1 1 auto; min-width: 0; }
+.not-in-ds { box-sizing: border-box; border: var(--border-width-default) dashed var(--color-border-strong); border-radius: var(--radius-card);
+  padding: var(--space-300); display: flex; flex-direction: column; gap: var(--space-100); color: var(--color-text-soft); }
+.not-in-ds strong { color: var(--color-text); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/* Workflow: first full-screen prototype (head start, Dec 15). Kit components only; this file lays them out.
+   One framework, one flow, so the overlap of the four "system verdict" surfaces is visible (owner flag, PROBLEMS.md P-1):
+   #shape    1 · Author on the map: a change triggers the Trace report (drawer over the canvas)
+   #review   2 · Author on Review: System confidence panel; Evidence chain from the panel and from the summary; Send for approval
+   #reviewer 3 · Reviewer: Readiness evaluation panel, Approval chain popover / full screen, Approve or Request revisions
+   #owner    4 · Owner: Approval chain table as a sidebar (notes, Remind, replaced reviewer), Publish gate
+   #side     The four surfaces side by side with the same data, and a comparison table
+   The strip above the app walks the flow; the gear in the nav bar opens Display settings (Dark / Light, density). ~light works in the address. */
+const { useState, useEffect, useRef } = React;
+
+function initialTheme() { const m = location.hash.match(/~(dark|light)/); if (m) return m[1]; try { return localStorage.getItem('catalyst-demo-theme') || 'dark'; } catch (e) { return 'dark'; } }
+IFS.setTheme(initialTheme());
+const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+const toast = (title, more) => IFS.toast({ title, ...more });
+const go = id => { location.hash = id; };
+
+function DisplaySettings({ open, onClose }) {
+  const { Modal, RadioGroup, Stack } = IFS;
+  const [start, setStart] = useState({ t: currentTheme(), d: IFS.getDensity() });
+  const [t, setT] = useState(currentTheme());
+  const [d, setD] = useState(IFS.getDensity());
+  useEffect(() => { if (open) { const s = { t: currentTheme(), d: IFS.getDensity() }; setStart(s); setT(s.t); setD(s.d); } }, [open]);
+  const cancel = () => { IFS.setTheme(start.t); IFS.setDensity(start.d); onClose(); };
+  const save = () => { try { localStorage.setItem('catalyst-demo-theme', t); } catch (e) {} onClose(); };
+  return <Modal open={open} onOpenChange={o => { if (!o) cancel(); }} title="Display settings" size="s"
+    secondaryAction={{ label: 'Cancel', onClick: cancel }} primaryAction={{ label: 'Save', onClick: save }}>
+    <Stack gap="stack">
+      <RadioGroup label="Theme" description="Only you see this setting." value={t} onChange={v => { setT(v); IFS.setTheme(v); }}
+        options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
+      <RadioGroup label="Density" description="Changes text size and spacing across Catalyst." value={d} onChange={v => { setD(v); IFS.setDensity(v); }}
+        options={[{ value: 'spacious', label: 'Spacious' }, { value: 'comfortable', label: 'Comfortable (default)' }, { value: 'compact', label: 'Compact' }]} />
+    </Stack>
+  </Modal>;
+}
+
+// ── people and the record (made up) ──
+const PEOPLE = {
+  ar: { name: 'Alex Rivera', initials: 'AR', type: 'blue', role: 'Framework owner' },
+  pn: { name: 'Priya Nair', initials: 'PN', type: 'green', role: 'Asset manager' },
+  sk: { name: 'Sam Kowalski', initials: 'SK', type: 'orange', role: 'Field team lead' },
+  mo: { name: 'Morgan Okafor', initials: 'MO', type: 'dark-pink', role: 'Finance lead' },
+  dw: { name: 'Dana Whitfield', initials: 'DW', type: 'light-purple', role: 'Value framework reviewer' },
+  ig: { name: 'Ivan Gomez', initials: 'IG', type: 'dark-purple', role: 'Asset manager' },
+};
+const FRAMEWORK = 'FY28 Value framework (draft)';
+const ROLE_OF = { shape: 'ar', review: 'ar', reviewer: 'pn', owner: 'ar', side: 'ar' };
+const STAGES = ['Home', 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l => ({ value: l.toLowerCase(), label: l }));
+const STEPS = ['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }));
+const STATUS = { draft: ['gray', 'Draft'], pending: ['orange', 'Pending approval'], revisions: ['red', 'Needs revision'], ready: ['blue', 'Ready to publish'], active: ['green', 'Active'] };
+
+// ── one set of findings, used by every surface (that is the point: they repeat) ──
+const GATES = [{ id: 'obj', label: 'Objective weighting' }, { id: 'strat', label: 'Strategic alignment' }, { id: 'risk', label: 'Risk balance' }, { id: 'gov', label: 'Governance flags' }];
+const WILDFIRE_FIX = [
+  { id: 's1', title: 'Cap the wildfire weight at 28%', description: 'Keeps this year’s strategic alignment', recommended: true },
+  { id: 's2', title: 'Accept the 45% weight in full', description: 'Needs a strategy review first' },
+  { id: 's3', title: 'Leave it for the next version', description: 'Plan the change for the FY29 framework' },
+];
+// 1 · Trace report: the author's change on the map broke something
+const TRACE_ISSUES = [
+  { id: 'e1', kind: 'error', title: 'Weighting is no longer balanced', description: 'Adding Community engagement takes the strategic objective weights above 100%.',
+    solutions: [{ id: 'a', title: 'Rebalance all objective weights', description: 'Spread the weights so the total is 100% again.', recommended: true },
+      { id: 'b', title: 'Use Cooper’s suggested weight', description: 'Give Community engagement 6% and lower Finance by the same.' },
+      { id: 'c', title: 'Add it without a weight', description: 'Save it as a draft objective and weight it before review.' }] },
+  { id: 'e2', kind: 'error', title: 'No measures linked yet', description: 'Community engagement has no measures, so it can’t add value.',
+    solutions: [{ id: 'a', title: 'Link measures now', description: 'Open Measure output and link at least one measure.', recommended: true }, { id: 'b', title: 'Use the Social goal’s measures' }] },
+  { id: 'w1', kind: 'warning', title: 'Wildfire risk over-weighted', description: 'Risk balance shifts more capital to wildfire mitigation.', okay: true },
+  { id: 'n1', kind: 'note', title: 'Investments will be re-scored', description: '1,621 investments get new scores when this framework is published.', okay: true },
+];
+// 2 · System confidence: the same framework at Review, as questions and warnings by gate
+const CONF_ISSUES = [
+  { id: 'q1', kind: 'question', gate: 'risk', title: 'Wildfire risk over-weighted', description: 'The new weights pull capital into wildfire mitigation.', solutions: WILDFIRE_FIX, upload: true, answer: true },
+  { id: 'q2', kind: 'question', gate: 'gov', title: 'Corridor 7 above the concentration cap', description: '41% of capital lands in one corridor, 6 points over the cap.',
+    solutions: [{ id: 'c1', title: 'Cap Corridor 7 at 35%', description: 'Move the excess to the other corridors', recommended: true }, { id: 'c2', title: 'Accept 41% for this cycle', description: 'Needs a risk committee sign-off' }], upload: true, answer: true },
+  { id: 'w1', kind: 'warning', gate: 'gov', title: 'Investments will be re-scored', description: '1,621 investments get new scores; 1 executing investment is affected.', okay: true },
+  { id: 'w2', kind: 'warning', gate: 'gov', title: 'Reports may need updating', description: '3 dashboards don’t include Community engagement yet.', okay: true },
+];
+// 3 · Readiness evaluation: the reviewer's read of the same facts
+const P = t => <p className="t-body-m-regular" style={{ margin: 0, color: 'var(--color-text-soft)' }}>{t}</p>;
+const readinessFor = (blocked, notes) => ({
+  summary: blocked
+    ? { title: 'Budget envelope exceeded', text: 'Portfolio value rises to $2.24B, $140M above the approved FY28 capital envelope. 38 funding-tier changes fall outside pre-approved budget lines.' }
+    : { title: 'Ready to approve', text: 'All governance checks passed and the wildfire flag was resolved by the author. Portfolio value rises 4.8% ($2.14B → $2.24B) with 1,621 investments re-scored.' },
+  readiness: blocked ? 40 : 100,
+  checks: blocked
+    ? [{ label: 'Objective weighting', end: 'Passed' }, { label: 'Strategic alignment', end: 'Passed' }, { label: 'Budget envelope', type: 'error', end: 'Exceeded' }, { label: 'Governance flags', end: 'Passed' }]
+    : GATES.map(g => ({ label: g.label, end: 'Passed' })),
+  sections: [
+    ...(blocked ? [{ id: 'budget', title: 'Budget envelope', badge: { label: 'Over by $140M', tone: 'danger' }, content: <>{P('Proposed value is above the FY28 capital envelope approved for this framework.')}
+      <IFS.ReadinessFacts rows={[['Approved envelope', '$2.10B'], ['Proposed value', '$2.24B'], ['Over by', '$140M', 'danger'], ['Needs', 'Finance committee waiver']]} /></> }] : []),
+    { id: 'impact', title: 'Portfolio impact', badge: { label: '+4.8%', tone: 'success', icon: 'arrow-caret-up-filled' }, content: <IFS.ReadinessFacts rows={[['Current', '$2.14B'], ['Proposed', '$2.24B'], ['Change', '+4.8%', 'success']]} /> },
+    { id: 'rescored', title: 'Investments re-scored', badge: '1,621', content: <IFS.ReadinessFacts rows={[['Gained', '357'], ['Lost', '519'], ['Unchanged', '745']]} /> },
+    { id: 'tiers', title: 'Funding-tier changes', badge: '38', content: <IFS.ReadinessFacts rows={[['Gained', '52'], ['Lost', '31'], ['Significant shift', '12']]} /> },
+    { id: 'risks', title: 'Flagged risks', badge: { label: '2 resolved', tone: 'success' }, content: P('Wildfire risk over-weighted: capped at 28% by the author. Corridor 7 concentration: capped at 35%.') },
+    { id: 'notes', title: 'Reviewer notes', count: notes.length, content: notes.length
+      ? <IFS.Stack gap="200">{notes.map(n => <IFS.SourceCard key={n.name} type="user" user={{ name: n.name, initials: n.initials, type: n.type }}>{`“${n.text}”`}</IFS.SourceCard>)}</IFS.Stack>
+      : P('No reviewer notes yet.') },
+  ],
+});
+// 4 · Evidence chain: why Cooper wrote what it wrote
+const RATIONALE = [
+  { title: 'Why it’s flagged', items: [
+    { key: 'fca', title: 'Feeder condition assessment', children: '“7 feeder sections show worsening condition and a rising chance of failure.”', badge: 'Aging asset risk increasing' },
+    { key: 'ol', title: 'Outage log · high', icon: null, children: '4 sustained outages on these feeders in 90 days, against about 1 a quarter before.' },
+  ] },
+  { title: 'Decisions', items: [{ key: 'dec', title: 'Reliability risk review', content: 'text', children: 'Weight wildfire risk at 28% so it stays in line with the other reliability drivers.', badge: 'Balanced risk weights' }] },
+  { title: 'Considered but not included', items: [{ key: 'dw', type: 'user', user: { name: 'Dana Whitfield', initials: 'DW', type: 'light-purple' }, children: '“A 45% weight: rejected. It would starve the safety programme of capital.”' }] },
+];
+const SC = { a: 'var(--color-data-viz-categorical-1)', b: 'var(--color-data-viz-categorical-3)', c: 'var(--color-data-viz-categorical-5)', d: 'var(--color-data-viz-categorical-7)' };
+const BENCHMARK = {
+  description: 'Similar frameworks most often weight wildfire risk between 20% and 30% of the reliability objective.',
+  summary: [{ label: 'Similar frameworks', value: '64' }, { label: 'Peer utilities', value: '19' }, { label: 'Typical wildfire weight', value: '20–30%' }],
+  scope: { label: 'Typical weight', value: '20–30%', legend: [{ label: 'Under 20%', color: SC.a }, { label: '20–30%', color: SC.b }, { label: '30–40%', color: SC.c }, { label: 'Over 40%', color: SC.d }],
+    columns: [['FY25', [2, 6, 20, 9]], ['FY26', [3, 8, 26, 7]], ['FY27', [2, 7, 30, 6]], ['FY28', [1, 9, 28, 8]]]
+      .map(([label, v]) => ({ label, segments: [SC.d, SC.c, SC.b, SC.a].map((color, i) => ({ value: v[i], color })) })), xTitle: 'Planning year', yTitle: 'Number of frameworks' },
+};
+
+// ── review content (the main column on steps 2–4) ──
+const STATS = [
+  { title: 'Portfolio value', trend: '4.8%', compare: { from: '$2.14B', to: '$2.24B' } },
+  { title: 'Investments re-scored', value: '1,621', description: '357 gained · 519 lost · 745 unchanged' },
+  { title: 'Funding-tier changes', value: '38', description: '52 gained · 31 lost · 12 significant shift' },
+  { title: 'Governance flags', value: '1', description: 'Executing investment affected' },
+];
+const INVESTMENTS = [
+  ['Substation 12 reliability upgrade', 'Reliability', '$3.1M', '$4.4M', '+$1.3M', 'up', '2.6', '3.7', 'Biggest gainers'],
+  ['Grid hardening programme', 'Reliability', '$5.0M', '$6.2M', '+$1.2M', 'up', '2.5', '3.1', 'Biggest gainers'],
+  ['North transformer replacement', 'Asset replacement', '$2.8M', '$3.4M', '+$0.6M', 'up', '1.9', '2.3', 'Biggest gainers'],
+  ['Vegetation management', 'Safety', '$4.2M', '$2.9M', '-$1.3M', 'down', '1.6', '1.1', 'Lost the most value'],
+  ['Safety compliance retrofit', 'Cost', '$3.6M', '$3.0M', '-$0.6M', 'down', '1.7', '1.4', 'Lost the most value'],
+  ['Meter data platform', 'Cost', '$1.2M', '$1.2M', null, null, '1.4', '1.4', 'Unchanged'],
+  ['East feeder automation', 'Reliability', '$2.0M', '$2.0M', null, null, '2.1', '2.1', 'Unchanged'],
+].map(([name, type, f, t, v, dir, r1, r2, group], i) => ({ id: `i${i}`, group, name, type, total: { from: f, to: t }, ...(v ? { change: { value: v, direction: dir } } : {}), ratio: { from: r1, to: r2 } }));
+
+function ReviewContent({ evidence }) {
+  const [tab, setTab] = useState('impact');
+  return <div className="scroll"><div className="page">
+    <IFS.Stack gap="200">
+      <IFS.Inline gap="200" align="center">
+        <h2 className="t-heading-h1-medium" style={{ margin: 0 }}>Executive summary</h2>
+        {/* Cooper wrote this summary, so it carries the Evidence button (Evidence chain rule 1) */}
+        <IFS.EvidenceButton active={evidence.key === 'summary'} onClick={evidence.toggle('summary')} label="Evidence chain: Executive summary" />
+      </IFS.Inline>
+      <p className="t-body-l-regular muted">Applying this change raises Reliability’s influence by 18%, lowers Safety’s by 7% and changes the value of 876 investments.
+        3 investments move into the top funding tier; 2 safety programmes drop out of it.</p>
+    </IFS.Stack>
+    <IFS.Card kind="stat" cards={STATS} />
+    <div><IFS.Tabs aria-label="Review views" value={tab} onChange={setTab} items={[{ value: 'impact', label: 'Portfolio impact' }, { value: 'alignment', label: 'Strategic alignment' }]} /></div>
+    {tab === 'impact' ? <IFS.InvestmentValueImpact /> : <IFS.RegionState cause="empty-container" heading="Strategic alignment" body="This view isn’t part of this prototype." />}
+    <IFS.TableReview rows={INVESTMENTS} defaultCollapsed={['Unchanged']} />
+    <div className="not-in-ds" role="note"><strong>Not in DS: Load more in the review table</strong>
+      <span className="t-body-m-regular">The scope asks for the review table grouped from → to with Load more. TableReview has the groups and from → to, but no Load more for a long group.</span></div>
+  </div></div>;
+}
+
+function useEvidence() {
+  const [key, setKey] = useState(null);
+  const trigger = useRef(null);
+  const toggle = k => e => { trigger.current = e && e.currentTarget; setKey(cur => (cur === k ? null : k)); };
+  const close = () => { setKey(null); const t = trigger.current; t && setTimeout(() => t.focus(), 0); };
+  return { key, toggle, close };
+}
+function EvidenceDrawer({ evidence, placement }) {
+  const [tab, setTab] = useState('rationale');
+  if (!evidence.key) return null;
+  return <div className={placement}><IFS.EvidenceChainDrawer key={evidence.key} open onOpenChange={v => !v && evidence.close()} value={evidence.key === 'summary' ? 92 : 87}
+    rationale={RATIONALE} benchmark={BENCHMARK} tab={tab} onTabChange={setTab} /></div>;
+}
+
+const header = (status, step, actions, extra) => <IFS.EntityHeader title={FRAMEWORK} id="VF-28" onBack={() => toast('Back to Value frameworks')} backLabel="Back to Value frameworks"
+  onTitleMenu={() => toast('The title menu opens Activity (Activity pattern)')} status={<IFS.Indicator type={STATUS[status][0]} size="xs">{STATUS[status][1]}</IFS.Indicator>}
+  center={<IFS.StageProgress current={step} steps={STEPS} />} actions={<><IFS.CollaboratorsButton accepted={4} invited={5} onClick={() => toast('Collaboration is its own pattern')} />
+    <IFS.CommentButton onClick={() => toast('Comments are their own pattern')} />{extra}</>} primaryAction={actions} />;
+const contextBar = prompts => <IFS.ContextBar documents={{ label: '16 documents', icon: 'system-file', onClick: () => toast('Documents are their own pattern') }}
+  prompts={prompts} onPrompt={l => toast(`Asked Cooper: ${l}`)} />;
+
+// ── 1 · Shape: Trace report ──
+const COLS = ['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output'];
+const SOCIAL = ['Customer reach', 'Affordability', 'Worker safety', 'Public safety'];
+function ShapeScreen({ shell, run, rerun }) {
+  const [shown, setShown] = useState(true);
+  const [added, setAdded] = useState(true);
+  const c = IFS.useIssueReport({ issues: TRACE_ISSUES, kinds: IFS.TRACE_KINDS, onResolvedAll: () => { setShown(false); toast('All issues resolved'); } });
+  return <IFS.AppShell {...shell} title={FRAMEWORK} module="Value"
+    header={<>{header('draft', 1, <IFS.Button type="primary" size="s" disabled={shown} disabledReason="Resolve the trace report first" onClick={() => go('review')}>Review</IFS.Button>)}
+      <IFS.CanvasColumns columns={COLS} /></>}
+    bottom={contextBar(['Walk me through this framework', 'What did my last change affect?'])}>
+    <div className="fill">
+      <IFS.CanvasBackground style={{ position: 'absolute', inset: 0 }}>
+        <div className="node" style={{ insetInlineStart: 'calc(2 * 18rem + var(--space-600))', top: 'var(--space-600)' }}><IFS.NodeCard type="strategic-objective" title="Social" counter={added ? 5 : 4} /></div>
+        {[...SOCIAL, ...(added ? ['Community engagement'] : [])].map((t, i) => <div key={t} className="node" style={{ insetInlineStart: 'calc(3 * 18rem + var(--space-600))', top: `calc(var(--space-600) + ${i} * 6rem)` }}>
+          <IFS.NodeCard type="subnode" title={t} selected={t === 'Community engagement' && shown} /></div>)}
+      </IFS.CanvasBackground>
+      {shown && <div className="float-end float-top"><IFS.TraceReport key={run} controller={c} onUndo={() => { setShown(false); setAdded(false); toast('Change undone', { description: 'Community engagement was removed.' }); }} /></div>}
+      {!shown && <div className="float-end float-top"><IFS.Button type="secondary" size="s" onClick={() => { setAdded(true); setShown(true); rerun(); }}>Add Community engagement again</IFS.Button></div>}
+    </div>
+  </IFS.AppShell>;
+}
+
+// ── 2 · Review: System confidence (author) ──
+function ReviewScreen({ shell, onSent }) {
+  const c = IFS.useIssueReport({ issues: CONF_ISSUES, gates: GATES });
+  const evidence = useEvidence();
+  const [confirm, setConfirm] = useState(false);
+  const send = () => {
+    if (!c.allResolved) { const n = c.showFirstOpen(); IFS.announce(IFS.format.plural(n, { one: '# item needs attention before sending', other: '# items need attention before sending' })); return; }
+    setConfirm(true);
+  };
+  return <>
+    <IFS.AppShell {...shell} title={FRAMEWORK} module="Value"
+      header={header('draft', 2, <IFS.Button type="primary" size="s" onClick={send}>Send for approval</IFS.Button>)}
+      panel={<IFS.SystemConfidence controller={c} onEvidence={evidence.toggle('panel')} />}
+      bottom={contextBar(['Explain the value impact', 'Evaluate publish risk'])}>
+      <div className="fill"><ReviewContent evidence={evidence} />
+        {evidence.key === 'summary' && <EvidenceDrawer evidence={evidence} placement="float-end" />}</div>
+    </IFS.AppShell>
+    {evidence.key === 'panel' && <EvidenceDrawer evidence={evidence} placement="evidence-over-panel" />}
+    <IFS.Modal open={confirm} onOpenChange={o => !o && setConfirm(false)} size="s" title="Send this framework for approval?"
+      secondaryAction={{ label: 'Cancel', onClick: () => setConfirm(false) }}
+      primaryAction={{ label: 'Send for approval', onClick: () => { setConfirm(false); onSent(); } }}>
+      <p className="t-body-m-regular" style={{ margin: 0 }}>4 reviewers get a request. You can still follow it in the approval chain.</p>
+    </IFS.Modal>
+  </>;
+}
+
+// ── approval chain data ──
+const LONG_NOTE = 'The 12–18 month action window is treated as a key reason to move this forward, but the evidence doesn’t fully support that urgency yet.';
+const approver = (id, status, more) => ({ id, name: PEOPLE[id].name, role: PEOPLE[id].role, avatar: { type: PEOPLE[id].type }, status, ...more });
+const CHAIN = [
+  approver('ar', 'success'),
+  approver('pn', 'awaiting', { note: { text: LONG_NOTE, authorId: 'ar' }, lastNotified: IFS.format.date(new Date(Date.now() - 2 * 864e5)) }),
+  approver('sk', 'empty', { replaced: { name: PEOPLE.ig.name, avatar: { type: PEOPLE.ig.type } } }),
+  approver('mo', 'empty'),
+  approver('dw', 'empty'),
+];
+
+// ── 3 · Reviewer: Readiness evaluation ──
+function ReviewerScreen({ shell, chain, setChain, blocked }) {
+  const me = 'pn';
+  const [decision, setDecision] = useState(null);
+  const [chainMode, setChainMode] = useState(null);
+  const [modal, setModal] = useState(null);
+  const [note, setNote] = useState('');
+  const [exp, setExp] = useState(true);
+  const evidence = useEvidence();
+  const setMine = patch => setChain(cs => cs.map(a => (a.id === me ? { ...a, ...patch } : a)));
+  const approve = () => { setModal(null); setDecision('approved'); setMine({ status: 'success' });
+    toast('Framework approved', { secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setDecision(null); setMine({ status: 'awaiting' }); } } }); };
+  const revise = () => { setModal(null); setDecision('info'); setChainMode(null); setMine({ status: 'revisions', comment: note.trim() });
+    toast('Revisions requested', { description: 'Sent back to Alex Rivera.', secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setDecision(null); setMine({ status: 'awaiting', comment: undefined }); } } }); };
+  const notes = chain.filter(a => a.note && a.note.text).map(a => ({ name: PEOPLE[a.note.authorId].name, initials: PEOPLE[a.note.authorId].initials, type: PEOPLE[a.note.authorId].type, text: a.note.text }));
+  const data = readinessFor(blocked, notes);
+  const main = decision === 'approved' ? <IFS.SplitButton disabled iconLeft="system-check" items={[{ label: 'Request revisions' }]}>Approved</IFS.SplitButton>
+    : decision === 'info' ? <IFS.SplitButton disabled iconLeft="system-check">Revisions requested</IFS.SplitButton>
+      : <IFS.SplitButton onClick={() => setModal('approve')} items={[{ label: 'Request revisions', description: 'Send it back to the author to revise.', onClick: () => { setNote(''); setModal('info'); } }]}>Approve</IFS.SplitButton>;
+  const table = <IFS.ApprovalChainTable approvers={chain} onChange={setChain} currentUserId={me} ownerId="ar" view={chainMode === 'full' ? 'full' : 'compact'} />;
+  const panel = chainMode === 'full' ? undefined : <IFS.Panel title="Readiness evaluation" expanded={exp} onExpandedChange={setExp} dot={blocked ? 'error' : undefined} onEvidence={evidence.toggle('panel')}>
+    <IFS.ReadinessEvaluation key={blocked ? 'b' : 'r'} summary={data.summary} readiness={data.readiness} checks={data.checks} sections={data.sections} defaultOpenSections={blocked ? ['budget'] : []} /></IFS.Panel>;
+  return <>
+    <IFS.AppShell {...shell} title={FRAMEWORK} module="Value" panel={panel}
+      header={header(decision === 'info' ? 'revisions' : 'pending', 3, main,
+        decision !== 'info' && <IFS.Button type="secondary" size="s" aria-expanded={!!chainMode} aria-haspopup="dialog" onClick={() => setChainMode(chainMode ? null : 'popover')}>Approval chain</IFS.Button>)}
+      bottom={contextBar(['Explain the value impact', 'Evaluate publish risk'])}>
+      <div className="fill">
+        {chainMode === 'full'
+          ? <div className="scroll"><IFS.ApprovalChainPanel mode="full" onExpandedChange={f => setChainMode(f ? 'full' : 'popover')} onClose={() => setChainMode(null)}>{table}</IFS.ApprovalChainPanel></div>
+          : <ReviewContent evidence={evidence} />}
+        {chainMode === 'popover' && <IFS.ApprovalChainPanel mode="popover" style={{ top: 'var(--space-100)', insetInlineEnd: 'var(--space-300)' }}
+          onExpandedChange={f => setChainMode(f ? 'full' : 'popover')} onClose={() => setChainMode(null)}>{table}</IFS.ApprovalChainPanel>}
+        {evidence.key === 'summary' && <EvidenceDrawer evidence={evidence} placement="float-end" />}
+      </div>
+    </IFS.AppShell>
+    {evidence.key === 'panel' && <EvidenceDrawer evidence={evidence} placement="evidence-over-panel" />}
+    <IFS.Modal open={modal === 'approve'} onOpenChange={o => !o && setModal(null)} title="Approve this framework?" size="s"
+      secondaryAction={{ label: 'Cancel', onClick: () => setModal(null) }} primaryAction={{ label: 'Approve', onClick: approve }}>
+      <p className="t-body-m-regular" style={{ margin: 0 }}>“{FRAMEWORK}” moves to the next reviewer once you approve it.</p>
+    </IFS.Modal>
+    <IFS.Modal open={modal === 'info'} onOpenChange={o => !o && setModal(null)} title="Request revisions" size="s"
+      secondaryAction={{ label: 'Cancel', onClick: () => setModal(null) }} primaryAction={{ label: 'Request revisions', onClick: revise }}>
+      <IFS.Stack gap="stack">
+        <p className="t-body-m-regular" style={{ margin: 0 }}>Say what needs to change. The framework goes back to Shape, marked Needs revision.</p>
+        <IFS.TextArea size="m" label="Note" value={note} onChange={setNote} placeholder="Add the FY29 cost breakdown for the wildfire programme." />
+      </IFS.Stack>
+    </IFS.Modal>
+  </>;
+}
+
+// ── 4 · Owner: Approval chain and publish ──
+function OwnerScreen({ shell, chain, setChain, phase, setPhase }) {
+  const [mode, setMode] = useState('sidebar');
+  const [collapsed, setCollapsed] = useState(false);
+  const [modal, setModal] = useState(null);
+  const reviewers = chain.filter(a => a.id !== 'ar');
+  const approved = reviewers.filter(a => a.status === 'success').length;
+  const allApproved = approved === reviewers.length;
+  const revisions = reviewers.some(a => a.status === 'revisions' || a.status === 'rejected');
+  const status = phase === 'active' ? 'active' : revisions ? 'revisions' : allApproved ? 'ready' : 'pending';
+  const publish = () => { setModal(null); setPhase('active'); toast(`${FRAMEWORK} is now active`, { description: 'Re-scoring 1,621 investments.' }); };
+  const sendAgain = () => { setModal(null); setPhase('pending'); setChain(cs => cs.map(a => (a.id === 'ar' ? a : { ...a, status: 'empty', comment: undefined }))); toast('Sent for review', { description: 'Reviewers see the current state; earlier approvals were reset.' }); };
+  const action = status === 'revisions' ? <IFS.Button type="primary" size="s" onClick={() => setModal('send')}>Send for review</IFS.Button>
+    : phase === 'active' ? <IFS.SplitButton disabled iconLeft="system-check">Published</IFS.SplitButton>
+      : <IFS.SplitButton disabled={!allApproved} disabledReason={`Publishes when every reviewer approves (${approved} of ${reviewers.length} so far)`}
+          onClick={() => setModal('publish')} items={[{ label: 'Schedule publish', description: 'Pick when it becomes active.', onClick: () => setModal('schedule') }]}>Publish</IFS.SplitButton>;
+  const table = <IFS.ApprovalChainTable approvers={chain} onChange={setChain} currentUserId="ar" ownerId="ar" view={mode} onPush={a => toast(`Reminder sent to ${a.name}`)} />;
+  return <>
+    <IFS.AppShell {...shell} title={FRAMEWORK} module="Value"
+      panel={mode === 'full' ? undefined : <IFS.ApprovalChainPanel mode="sidebar" collapsed={collapsed} onCollapsedChange={setCollapsed} onExpandedChange={f => setMode(f ? 'full' : 'sidebar')}>{table}</IFS.ApprovalChainPanel>}
+      header={header(status, status === 'ready' || status === 'active' ? 4 : 3, action)}
+      bottom={contextBar(status === 'ready' ? ['Prepare a decision summary', 'Summarize open gaps'] : ['Who hasn’t responded yet?', 'Evaluate publish risk'])}>
+      <div className="fill">
+        {mode === 'full' ? <div className="scroll"><IFS.ApprovalChainPanel mode="full" onExpandedChange={f => setMode(f ? 'full' : 'sidebar')}>{table}</IFS.ApprovalChainPanel></div>
+          : <ReviewContent evidence={{ key: null, toggle: () => () => toast('Evidence chain: see steps 2 and 3') }} />}
+      </div>
+    </IFS.AppShell>
+    <IFS.Modal open={modal === 'publish'} onOpenChange={o => !o && setModal(null)} title="Publish this framework?" size="s"
+      secondaryAction={{ label: 'Cancel', onClick: () => setModal(null) }} primaryAction={{ label: 'Publish', onClick: publish }}>
+      <p className="t-body-m-regular" style={{ margin: 0 }}>“{FRAMEWORK}” becomes active. Further changes need a new version.</p>
+    </IFS.Modal>
+    <IFS.Modal open={modal === 'send'} onOpenChange={o => !o && setModal(null)} title="Send this framework for review?" size="s"
+      secondaryAction={{ label: 'Cancel', onClick: () => setModal(null) }} primaryAction={{ label: 'Send for review', onClick: sendAgain }}>
+      <p className="t-body-m-regular" style={{ margin: 0 }}>Reviewers see the current state and can give feedback. Their earlier approvals are reset.</p>
+    </IFS.Modal>
+    <IFS.Modal open={modal === 'schedule'} onOpenChange={o => !o && setModal(null)} title="Schedule publish" size="m"
+      secondaryAction={{ label: 'Cancel', onClick: () => setModal(null) }} primaryAction={{ label: 'Schedule', disabled: true, disabledReason: 'Not built yet', onClick: () => {} }}>
+      <div className="not-in-ds" role="note"><strong>Not in DS: schedule publish</strong>
+        <span className="t-body-m-regular">Designed (date and time, scheduled state, “Scheduled · date” status) but never built. A DatePicker + TimePicker form and a Scheduled status would cover it.</span></div>
+    </IFS.Modal>
+  </>;
+}
+
+// ── Side by side: the four surfaces with the same data ──
+const COMPARE_ROWS = [
+  ['Who sees it', 'Author', 'Author', 'Reviewer', 'Anyone, on a value Cooper wrote'],
+  ['When', 'Right after a change the system thinks is wrong', 'On the Review step, before sending', 'On the Approve step', 'On demand'],
+  ['Where', 'Drawer over the canvas, or a sidebar', 'Pushed side panel', 'Pushed side panel', 'Floating drawer (over)'],
+  ['Readiness % and gates', '—', 'Yes (4 gates)', 'Yes (same 4 gates)', '—'],
+  ['Issue list, one at a time', 'Errors, warnings, notes', 'Open questions, warnings', '— (sections instead)', '—'],
+  ['Solutions, Cooper’s pick', 'Yes', 'Yes (same cards)', '—', '—'],
+  ['Shows “wildfire over-weighted”', 'As a warning', 'As an open question', 'As a resolved flagged risk', 'As the rationale'],
+  ['Shows “investments re-scored”', 'As a note', 'As a warning', 'As a section', '—'],
+  ['Its own %', '—', 'Readiness', 'Readiness', 'Cooper’s confidence (zones Reject / Review / Approve)'],
+  ['How it closes', 'Only when resolved, or Undo', 'Collapses to a rail', 'Collapses to a rail', '✕ or Esc'],
+].map(([aspect, t, s, r, e], i) => ({ id: `r${i}`, aspect, t, s, r, e }));
+function SideScreen({ shell }) {
+  const trace = IFS.useIssueReport({ issues: TRACE_ISSUES, kinds: IFS.TRACE_KINDS });
+  const conf = IFS.useIssueReport({ issues: CONF_ISSUES, gates: GATES });
+  const data = readinessFor(false, []);
+  const box = (label, who, node) => <IFS.Stack gap="200"><div><div className="t-heading-h4-semibold">{label}</div><p className="t-body-m-regular muted">{who}</p></div><div className="panel-box">{node}</div></IFS.Stack>;
+  return <IFS.AppShell {...shell} title="Workflow surfaces side by side" module="Value"
+    header={header('draft', 2, undefined)} bottom={contextBar(['Explain the value impact', 'Evaluate publish risk'])}>
+    <div className="scroll"><IFS.Stack gap="page-gap">
+      <IFS.Stack gap="200">
+        <h2 className="t-heading-h2-medium" style={{ margin: 0 }}>Four verdicts on one framework</h2>
+        <p className="t-body-m-regular muted" style={{ maxWidth: '72ch' }}>The same framework and the same findings, as each surface shows them today. The wildfire weighting shows up in all four.
+          Owner flag: align, simplify and combine where possible (PROBLEMS.md P-1).</p>
+      </IFS.Stack>
+      <div className="panels">
+        {box('1 · Trace report', 'Author, right after the change on the map', <IFS.TraceReport controller={trace} type="sidebar" onUndo={() => toast('Change undone')} />)}
+        {box('2 · System confidence', 'Author, on the Review step', <IFS.SystemConfidence controller={conf} onEvidence={() => toast('Opens the Evidence chain (step 2)')} />)}
+        {box('3 · Readiness evaluation', 'Reviewer, on the Approve step', <IFS.Panel title="Readiness evaluation" onEvidence={() => toast('Opens the Evidence chain (step 3)')}>
+          <IFS.ReadinessEvaluation summary={data.summary} readiness={data.readiness} checks={data.checks} sections={data.sections} defaultOpenSections={['risks']} /></IFS.Panel>)}
+        {box('4 · Evidence chain', 'Anyone, on a value Cooper wrote', <IFS.EvidenceChainDrawer floating={false} value={87} rationale={RATIONALE} benchmark={BENCHMARK} onOpenChange={() => toast('The drawer closes with ✕ or Esc')} />)}
+      </div>
+      <IFS.Table rowHeight={48} columns={[
+        { key: 'aspect', title: 'What', width: '1fr' }, { key: 't', title: 'Trace report', width: '1fr' }, { key: 's', title: 'System confidence', width: '1fr' },
+        { key: 'r', title: 'Readiness evaluation', width: '1fr' }, { key: 'e', title: 'Evidence chain', width: '1fr' }]} rows={COMPARE_ROWS} />
+    </IFS.Stack></div>
+  </IFS.AppShell>;
+}
+
+// ── app ──
+const SCREENS = [
+  { value: 'shape', label: '1 · Shape: Trace report' }, { value: 'review', label: '2 · Review: System confidence' },
+  { value: 'reviewer', label: '3 · Approve: Readiness evaluation' }, { value: 'owner', label: '4 · Approve: Approval chain' }, { value: 'side', label: 'Side by side' },
+];
+const parse = () => { const id = location.hash.slice(1).split('~')[0]; return SCREENS.some(s => s.value === id) ? id : 'shape'; };
+function App() {
+  const [screen, setScreen] = useState(parse);
+  const [settings, setSettings] = useState(false);
+  const [chain, setChain] = useState(CHAIN);
+  const [phase, setPhase] = useState('pending');
+  const [blocked, setBlocked] = useState(() => /~blocked/.test(location.hash));
+  const [run, setRun] = useState(0);
+  useEffect(() => { const hc = () => setScreen(parse()); window.addEventListener('hashchange', hc); return () => window.removeEventListener('hashchange', hc); }, []);
+  const me = PEOPLE[ROLE_OF[screen]];
+  const shell = { height: '100%' /* fills the area under the prototype strip */, navBar: <IFS.NavBar stages={STAGES} value="value" onChange={v => v !== 'value' && toast('This stage isn’t part of this prototype')} hasNotifications
+    user={{ initials: me.initials, name: me.name }} onSearch={() => toast('Global search is its own pattern')} onSettings={() => setSettings(true)} onNotifications={() => toast('Notifications are their own pattern')} /> };
+  const nextApproves = () => setChain(cs => { const i = cs.findIndex(a => a.id !== 'ar' && a.status !== 'success'); return i < 0 ? cs : cs.map((a, j) => (j === i ? { ...a, status: 'success' } : a)); });
+  let body;
+  if (screen === 'review') body = <ReviewScreen shell={shell} onSent={() => { setChain(CHAIN); setPhase('pending'); toast('Sent for approval', { description: '4 reviewers got a request.' }); go('reviewer'); }} />;
+  else if (screen === 'reviewer') body = <ReviewerScreen shell={shell} chain={chain} setChain={setChain} blocked={blocked} />;
+  else if (screen === 'owner') body = <OwnerScreen shell={shell} chain={chain} setChain={setChain} phase={phase} setPhase={setPhase} />;
+  else if (screen === 'side') body = <SideScreen shell={shell} />;
+  else body = <ShapeScreen key={run} shell={shell} run={run} rerun={() => setRun(r => r + 1)} />;
+  return <div className="root">
+    <div className="strip" role="region" aria-label="Prototype flow (not part of the product)">
+      <span className="t-label-m-medium muted">Prototype flow</span>
+      <div className="strip-tabs"><IFS.Tabs aria-label="Flow step" items={SCREENS} value={screen} onChange={go} /></div>
+      <span className="t-body-m-regular muted">{`You are ${me.name} (${me.role.toLowerCase()})`}</span>
+      {screen === 'reviewer' && <IFS.Switch checked={blocked} onChange={setBlocked}>Budget exceeded case</IFS.Switch>}
+      {screen === 'owner' && <IFS.Button type="tertiary" size="s" disabled={phase === 'active' || chain.every(a => a.status === 'success')} onClick={nextApproves}>Next reviewer approves</IFS.Button>}
+      {screen === 'owner' && <IFS.Button type="tertiary" size="s" onClick={() => setChain(cs => cs.map(a => (a.id === 'mo' ? { ...a, status: 'revisions', comment: 'The capex split needs the updated FY28 figures.' } : a)))}>A reviewer requests revisions</IFS.Button>}
+    </div>
+    <div className="app">{body}</div>
+    <DisplaySettings open={settings} onClose={() => setSettings(false)} />
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

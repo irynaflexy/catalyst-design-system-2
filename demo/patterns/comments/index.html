@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comments pattern – prototype</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<!-- IFS-KIT -->
+<link rel="stylesheet" href="../../../dist/ifs-ds.css">
+<script src="../../../dist/ifs-ds.js"></script>
+<!-- /IFS-KIT -->
+<style>
+/* Layout-only CSS for this prototype. Tokens only. */
+html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);color:var(--color-text)}
+.not-in-ds{box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--space-300);
+  border:var(--border-width-default) dashed var(--color-border-strong);border-radius:var(--radius-card);color:var(--color-text-soft)}
+.soft{color:var(--color-text-soft);margin:0}
+.layer{position:absolute;inset:0;pointer-events:none;z-index:var(--z-index-panels)}
+.layer > *{pointer-events:auto}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/* Comments pattern head start (Dec 15). Screens (hash): #map (Value: comments on the framework canvas; #map~comment-12 opens a thread from a
+   copied link), #record (Plan: an investment record, comments outside the canvas). Kit components only; own markup is layout.
+   Built on the kit's own pattern example (src/gallery/patterns-comments.jsx). Sample data is made up. */
+
+function initialTheme() {
+  const q = (location.search + location.hash).match(/[?&~]theme=(dark|light)|~(dark|light)/);
+  const t = q && (q[1] || q[2]); if (t) return t;
+  try { return localStorage.getItem('alloy-pattern-theme') || 'dark'; } catch (e) { return 'dark'; }
+}
+IFS.setTheme(initialTheme());
+const currentTheme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+const say = (title, more) => IFS.toast({ title, ...more });
+const ROUTES = ['map', 'record'];
+const routeOf = () => { const r = location.hash.slice(1).split(/[~?]/)[0]; return ROUTES.includes(r) ? r : 'map'; };
+const go = r => { location.hash = r; };
+const STAGES = [
+  { value: 'home', label: 'Home' }, { value: 'value', label: 'Value', href: '#map' }, { value: 'explore', label: 'Explore' },
+  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan', href: '#record' }, { value: 'results', label: 'Results' },
+];
+
+// ---------- people and threads (made up) ----------
+const ME = { name: 'Alex Rivera', avatar: { initials: 'AR', type: 'black' } };
+const PEOPLE = [
+  { name: 'Jamie Tan', role: 'Reliability lead', avatar: { initials: 'JT', type: 'green' } },
+  { name: 'Sam Kowalski', role: 'Planning engineer', avatar: { initials: 'SK', type: 'blue' } },
+  { name: 'Priya Nair', role: 'Asset manager', avatar: { initials: 'PN', type: 'dark-pink' } },
+  { name: 'Morgan Lee', role: 'Finance partner', avatar: { initials: 'ML', type: 'yellow' } },
+];
+const P = Object.fromEntries(PEOPLE.map(p => [p.name, p]));
+const c = (id, who, time, text, extra) => ({ id, name: who, time, text, avatar: (P[who] || ME).avatar, ...(who === ME.name ? { you: true } : {}), ...extra });
+const THREADS0 = [
+  { id: 't12', number: '#12', place: 'Value models', node: 'm2', dx: 150, dy: -4, type: 'action', unread: true,
+    comments: [c('a', 'Jamie Tan', '30 minutes ago', 'The cost of failure model still uses last year’s failure rates. Can we switch to the new survey data before review?')] },
+  { id: 't11', number: '#11', place: 'Strategic objectives', node: 'env', dx: 150, dy: -4, type: 'question', unread: true,
+    comments: [c('a', 'Priya Nair', '2 hours ago', 'Should habitat impact sit under Environmental or under Safety?')] },
+  { id: 't10', number: '#10', place: 'Strategic objectives', node: 'rel-2', dx: 140, dy: -4, type: 'info',
+    comments: [c('a', 'Sam Kowalski', 'yesterday', 'Outage frequency now counts momentary outages too.'), c('b', 'Jamie Tan', 'yesterday', 'Good, that matches the regulator’s definition.')] },
+  { id: 't9', number: '#9', place: 'Value models', node: 'm5', dx: 150, dy: -4, type: 'action', cooper: true, unread: true,
+    comments: [c('a', 'Morgan Lee', '2 days ago', 'Asset health model has no link to Outage count. Cooper flagged it as a likely gap.')] },
+  { id: 't8', number: '#8', place: 'Enterprise goals', node: 'g3', dx: 150, dy: -4, type: 'question',
+    comments: [c('a', 'Morgan Lee', '3 days ago', 'Is 2040 the board’s date or the regulator’s?')] },
+  { id: 't7', number: '#7', place: 'Measures', node: 'x3', dx: 150, dy: -4, type: 'info',
+    comments: [c('a', 'Sam Kowalski', '4 days ago', 'Total capital cost is in nominal dollars for now.')] },
+  { id: 't6', number: '#6', place: 'Strategic objectives', node: 'rel-1', dx: 140, dy: -4, type: 'question', resolved: true,
+    comments: [c('a', 'Priya Nair', 'Nov 30, 2026', 'Do customer minutes include planned outages?'), c('b', ME.name, 'Nov 30, 2026', 'No, planned outages are excluded.')] },
+  { id: 't5', number: '#5', place: 'Value framework', node: 'vf', dx: 150, dy: -4, type: 'info', resolved: true,
+    comments: [c('a', 'Jamie Tan', 'Nov 28, 2026', 'Weights now add up to 100%.')] },
+];
+
+// ---------- canvas data (the same framework as the Canvas prototype) ----------
+const COLS = ['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measures'];
+const COL_TYPE = ['enterprise-goal', 'value-framework', 'strategic-objective', 'value-model', 'measure'];
+const NODES = [
+  ['g1', 0, 'Safe, reliable network'], ['g2', 0, 'Affordable service'], ['g3', 0, 'Net zero by 2040'], ['vf', 1, 'Network value framework'],
+  ['rel', 2, 'Reliability'], ['fin', 2, 'Financial'], ['env', 2, 'Environmental'], ['saf', 2, 'Safety'],
+  ['rel-1', 2, 'Customer minutes lost', 'rel'], ['rel-2', 2, 'Outage frequency', 'rel'], ['rel-3', 2, 'Network resilience', 'rel'],
+  ['m1', 3, 'Outage risk model'], ['m2', 3, 'Cost of failure model'], ['m3', 3, 'Carbon model'], ['m4', 3, 'Public safety model'], ['m5', 3, 'Asset health model'],
+  ['x1', 4, 'Customer minutes'], ['x2', 4, 'Outage count'], ['x3', 4, 'Total capital cost'], ['x4', 4, 'Emissions avoided'], ['x5', 4, 'Injury risk'], ['x6', 4, 'Health index'],
+].map(([id, col, title, parent]) => ({ id, col, title, parent }));
+const EDGES = [['g1', 'vf'], ['g2', 'vf'], ['g3', 'vf'], ['vf', 'rel'], ['vf', 'fin'], ['vf', 'env'], ['vf', 'saf'], ['rel', 'm1'], ['rel', 'm5'], ['fin', 'm2'], ['env', 'm3'], ['saf', 'm4'],
+  ['m1', 'x1'], ['m1', 'x2'], ['m2', 'x3'], ['m3', 'x4'], ['m4', 'x5'], ['m5', 'x6']];
+const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+const NW = 200, NH = 48, SH = 40, GAP = 24, SGAP = 8, TOP = 48; // canvas geometry, world px (layout geometry)
+function layout(expanded, colW) {
+  const pos = {}; const heights = [];
+  COLS.forEach((_, ci) => {
+    let y = 0; const list = [];
+    NODES.filter(n => n.col === ci && !n.parent).forEach(n => {
+      list.push([n.id, y, false]); y += NH + GAP;
+      if (expanded.includes(n.id)) NODES.filter(s => s.parent === n.id).forEach(s => { list.push([s.id, y, true]); y += SH + SGAP; });
+    });
+    heights[ci] = y; list.forEach(([id, yy, sub]) => { pos[id] = { x: ci * colW + (colW - NW) / 2 + (sub ? GAP : 0), y: yy, h: sub ? SH : NH, w: sub ? NW - GAP : NW }; });
+  });
+  const max = Math.max(...heights);
+  NODES.forEach(n => { if (pos[n.id]) pos[n.id].y += TOP + (max - heights[n.col]) / 2; });
+  return pos;
+}
+const topOf = id => byId[id] && byId[id].parent ? byId[id].parent : id;
+
+// ---------- shell ----------
+function DisplaySettings({ open, onClose }) {
+  const [start, setStart] = React.useState(currentTheme());
+  const [t, setT] = React.useState(currentTheme());
+  React.useEffect(() => { if (open) { setStart(currentTheme()); setT(currentTheme()); } }, [open]);
+  return <IFS.Modal open={open} onOpenChange={o => { if (!o) { IFS.setTheme(start); onClose(); } }} title="Display settings" size="s"
+    secondaryAction={{ label: 'Cancel', onClick: () => { IFS.setTheme(start); onClose(); } }}
+    primaryAction={{ label: 'Save', onClick: () => { try { localStorage.setItem('alloy-pattern-theme', t); } catch (e) {} onClose(); } }}>
+    <IFS.Stack gap="stack">
+      <p className="t-body-m-regular soft">Dark or Light. Only you see this setting.</p>
+      <IFS.RadioGroup label="Theme" value={t} onChange={v => { setT(v); IFS.setTheme(v); }} options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
+    </IFS.Stack>
+  </IFS.Modal>;
+}
+function Shell({ stage, title, module, header, panel, bottom, children, height }) {
+  const [settings, setSettings] = React.useState(false);
+  return <>
+    <IFS.AppShell height={height} title={title} module={module} header={header} panel={panel} bottom={bottom}
+      navBar={<IFS.NavBar stages={STAGES} value={stage} hasNotifications user={{ initials: 'AR', name: ME.name }}
+        onChange={v => { if (!STAGES.find(s => s.value === v).href) say('This stage isn’t part of this prototype'); }}
+        onSearch={() => say('Global search is its own pattern')} onNotifications={() => say('Notifications are their own pattern')} onSettings={() => setSettings(true)} />}>
+      {children}
+    </IFS.AppShell>
+    <DisplaySettings open={settings} onClose={() => setSettings(false)} />
+  </>;
+}
+function Bottom({ prompts }) {
+  const docs = IFS.useDocuments({ defaultDocuments: [{ id: 'd1', name: 'Board strategy 2027.pdf', date: 'Nov 3, 2026' }] });
+  return <IFS.ContextBar left={<IFS.DocumentsContext controller={docs} />} prompts={prompts} onPrompt={p => say(`Asked Cooper: ${p}`)} onCooper={() => say('Cooper is its own pattern')} />;
+}
+// A new @mention notifies the person (the notification itself is the Notifications pattern)
+function notifyMentions(before, after) {
+  const old = new Set(before.map(x => x.id));
+  after.filter(x => !old.has(x.id)).forEach(x => {
+    const named = PEOPLE.filter(p => (x.mentions || []).includes(p.name) || (x.text || '').includes('@' + p.name));
+    if (named.length) say(`${named.map(p => p.name).join(' and ')} notified`, { description: 'They get it in their notifications.' });
+  });
+}
+
+// ---------- screen 1: comments on the framework canvas ----------
+function MapScreen({ height }) {
+  const st = IFS.useCommentThreads({ defaultThreads: THREADS0 });
+  const { threads } = st;
+  const deep = (location.hash.match(/comment-(\d+)/) || [])[1];
+  const deepThread = deep && THREADS0.find(t => t.number === '#' + deep);
+  const [panel, setPanel] = React.useState(!!deepThread);
+  const [tab, setTab] = React.useState(deepThread && deepThread.resolved ? 'resolved' : 'unresolved');
+  const [expanded, setExpanded] = React.useState(deepThread && byId[deepThread.node].parent ? [byId[deepThread.node].parent] : []);
+  const [openId, setOpenId] = React.useState(deepThread ? deepThread.id : null);
+  const [draft, setDraft] = React.useState(null);  // { sx, sy, node, dx, dy }
+  const [mouse, setMouse] = React.useState(null);
+  const [view, setView] = React.useState({ x: 0, y: 0, zoom: 1 });
+  const [colW, setColW] = React.useState(280);
+  const [box, setBox] = React.useState({ w: 1200, h: 700 });
+  const host = React.useRef(null);
+  React.useLayoutEffect(() => {
+    const el = host.current; if (!el) return undefined;
+    const strip = () => document.querySelector('[data-strip] > *') || el;
+    const m = () => { setColW(Math.max(200, strip().getBoundingClientRect().width / COLS.length)); setBox({ w: el.clientWidth, h: el.clientHeight }); };
+    m(); const ro = new ResizeObserver(m); ro.observe(el); ro.observe(strip()); return () => ro.disconnect();
+  }, []);
+  const pos = layout(expanded, colW);
+  const S = (wx, wy) => ({ x: view.x + wx * view.zoom, y: view.y + wy * view.zoom });
+  const inTab = threads.filter(t => (tab === 'resolved') === !!t.resolved);
+  const individual = t => !!pos[t.node];
+  const anchor = t => { const p = pos[t.node]; return p ? { x: p.x + Math.min(t.dx || 0, p.w - 24), y: p.y + (t.dy || 0) } : null; };
+  const focusOn = (t, open = true) => {
+    const top = topOf(t.node);
+    if (top !== t.node && !expanded.includes(top)) setExpanded(e => [...e, top]);
+    const p = layout(top !== t.node ? [...expanded, top] : expanded, colW)[t.node];
+    if (p) setView({ zoom: 1, x: Math.max(-p.x + 80, Math.min(0, box.w / 2 - p.x)), y: Math.min(0, box.h / 2 - p.y) });
+    if (open) { setOpenId(t.id); st.open(t.id); }
+    setDraft(null);
+  };
+  React.useEffect(() => { if (deepThread) { st.open(deepThread.id); } }, []);
+  const resolve = t => { const nextId = st.resolve(t.id); if (openId === t.id) { const next = threads.find(x => x.id === nextId); if (next) focusOn(next); else setOpenId(null); }
+    say(`Comment ${t.number} resolved`, { primaryAction: { label: 'Undo', onClick: () => st.unresolve(t.id) } }); };
+  const unresolve = t => { st.unresolve(t.id); say(`Comment ${t.number} reopened`); };
+  const copyLink = t => { const url = `${location.href.split('#')[0]}#map~comment-${t.number.slice(1)}`; try { navigator.clipboard && navigator.clipboard.writeText(url); } catch (e) { /* prototype */ } };
+  // C toggles Comments mode (IFS.shortcutAllowed: not in a text field, shortcuts on); Esc drops a draft, then closes the callout.
+  React.useEffect(() => {
+    const k = e => {
+      if ((e.key === 'c' || e.key === 'C') && !e.metaKey && !e.ctrlKey && !e.altKey && IFS.shortcutAllowed(e)) { setPanel(p => !p); setDraft(null); }
+      if (e.key === 'Escape' && !e.defaultPrevented) { if (draft) setDraft(null); else if (openId) setOpenId(null); }
+    };
+    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
+  }, [draft, openId]);
+  const place = e => {
+    const r = host.current.getBoundingClientRect(); const sx = e.clientX - r.left, sy = e.clientY - r.top;
+    const wx = (sx - view.x) / view.zoom, wy = (sy - view.y) / view.zoom;
+    const hit = document.elementsFromPoint(e.clientX, e.clientY).map(el => el.closest && el.closest('[data-node-id]')).find(Boolean);
+    const ids = Object.keys(pos);
+    const nid = hit ? hit.getAttribute('data-node-id') : ids.reduce((b, id) => (!b || Math.hypot(pos[id].x - wx, pos[id].y - wy) < Math.hypot(pos[b].x - wx, pos[b].y - wy) ? id : b), null);
+    setOpenId(null); setDraft({ sx, sy, node: nid, dx: wx - pos[nid].x, dy: wy - pos[nid].y });
+  };
+  const send = text => {
+    const t = st.add({ place: COLS[byId[draft.node].col], node: draft.node, dx: draft.dx, dy: draft.dy, type: 'info',
+      comments: [{ id: 'a', name: ME.name, time: 'just now', text, avatar: ME.avatar, you: true }] });
+    notifyMentions([], [{ id: 'new', text }]);
+    setTab('unresolved'); setDraft(null); say('Comment added');
+    return t;
+  };
+  const openThread = threads.find(t => t.id === openId);
+  const openAnchor = openThread && individual(openThread) && anchor(openThread);
+  const rolled = {};
+  inTab.forEach(t => { if (!individual(t)) { const top = topOf(t.node); (rolled[top] = rolled[top] || []).push(t); } });
+  const unreadAny = threads.some(t => t.unread && !t.resolved);
+
+  const header = <>
+    <IFS.EntityHeader title="Network value framework" id="VF-0312" onBack={() => say('Back to Value frameworks (not part of this prototype)')} backLabel="Back to Value frameworks"
+      status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
+      center={<IFS.StageProgress current={1} steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} />}
+      actions={<>
+        <IFS.CollaboratorsButton accepted={4} invited={5} onClick={() => say('Collaborators: see the Collaboration prototype', { primaryAction: { label: 'Open', onClick: () => { location.href = '../collaboration/index.html'; } } })} />
+        <IFS.CommentButton hasNew={unreadAny} aria-pressed={panel} label={panel ? 'Close comments' : 'Comments'} hotkey="C" onClick={() => { setPanel(!panel); setDraft(null); }} />
+      </>}
+      primaryAction={<IFS.Button type="primary" size="s" onClick={() => say(unreadAny ? 'Resolve or answer the action-required comments first' : 'Review is the Workflow pattern')}>Review</IFS.Button>} />
+    <div data-strip><IFS.CanvasColumns columns={COLS} /></div>
+  </>;
+  const panelEl = panel ? <IFS.CommentsPanel threads={threads} filter={tab} onFilterChange={v => { setTab(v); setOpenId(null); }} selectedId={openId} currentUser={ME}
+    onOpen={t => focusOn(t)} onResolve={resolve} onUnresolve={unresolve} onCopyLink={copyLink} onClose={() => { setPanel(false); setDraft(null); }} /> : null;
+
+  return <Shell stage="value" height={height} title="Network value framework" module="Value" header={header} panel={panelEl}
+    bottom={<Bottom prompts={['Summarise the open comments', 'Which comments need me?']} />}>
+    <div ref={host} style={{ position: 'relative', height: '100%', overflow: 'hidden', isolation: 'isolate' }}
+      onMouseMove={e => { if (!panel) return; const r = host.current.getBoundingClientRect(); setMouse({ x: e.clientX - r.left, y: e.clientY - r.top }); }}
+      onMouseLeave={() => setMouse(null)}>
+      <IFS.CanvasBackground style={{ position: 'absolute', inset: 0 }} view={view} onViewChange={setView} minZoom={0.4} maxZoom={1.6} aria-label="Framework canvas"
+        summary={`${Object.keys(pos).length} nodes, ${threads.filter(t => !t.resolved).length} unresolved comments.`}
+        overlay={<div style={{ position: 'absolute', insetInlineStart: 'var(--layout-float-inset)', bottom: 'var(--layout-float-inset)' }}>
+          <IFS.ValueMapButton type="shape" onFit={() => setView({ x: 0, y: 0, zoom: 1 })} onExpand={() => setExpanded(['rel'])} onCollapse={() => setExpanded([])} /></div>}>
+        {EDGES.concat(NODES.filter(n => n.parent).map(n => [n.parent, n.id, 'sub'])).filter(([a, b]) => pos[a] && pos[b]).map(([a, b, k]) => {
+          const p = pos[a], q = pos[b];
+          return <IFS.CanvasConnector key={a + b} from={k ? { x: p.x + GAP / 2, y: p.y + p.h } : { x: p.x + p.w, y: p.y + p.h / 2 }} to={{ x: q.x, y: q.y + q.h / 2 }} />;
+        })}
+        {NODES.filter(n => pos[n.id]).map(n => { const p = pos[n.id]; const subs = NODES.filter(s => s.parent === n.id).length;
+          return <div key={n.id} data-node-id={n.id} style={{ left: p.x, top: p.y, width: p.w }}>
+            <IFS.NodeCard type={n.parent ? 'subnode' : COL_TYPE[n.col]} title={n.title} style={{ minHeight: p.h }} stackIcons={false}
+              counter={subs && !expanded.includes(n.id) ? subs : undefined} selected={!!openThread && openThread.node === n.id}
+              hoverActions={subs ? { type: expanded.includes(n.id) ? 'collapse' : 'expand', onAction: () => setExpanded(e => e.includes(n.id) ? e.filter(x => x !== n.id) : [...e, n.id]) } : undefined} />
+          </div>; })}
+      </IFS.CanvasBackground>
+
+      {/* Comments mode: the canvas takes the comment cursor and a click places a new comment. A pointer surface only: no name (rule 9.26). */}
+      {panel && <div style={{ position: 'absolute', inset: 0, cursor: 'none', zIndex: 'var(--z-index-sticky)' }} onClick={e => { if (e.target === e.currentTarget) place(e); }} />}
+      {panel && mouse && !draft && <span style={{ position: 'absolute', left: mouse.x, top: mouse.y, transform: 'translateY(-100%)', pointerEvents: 'none', zIndex: 'var(--z-index-floating)' }}>
+        <IFS.Icon name="cursor-comment" size={32} /></span>}
+
+      <div className="layer">
+        {inTab.filter(individual).map(t => { if (t.id === openId) return null; const a = anchor(t); const p = S(a.x, a.y); const f = t.comments[0];
+          return <IFS.CommentPin key={t.id} type={t.cooper ? 'cooper' : t.unread ? 'unread' : 'read'}
+            avatars={t.cooper ? [{ type: 'cooper' }, { name: f.name, ...f.avatar }] : [{ name: f.name, ...f.avatar, ...(t.unread ? {} : { type: 'inactive' }) }]}
+            label={`Comment ${t.number} by ${f.name} on ${byId[t.node].title}`}
+            preview={{ name: f.name, time: f.time, text: f.text, replies: t.comments.length > 1 ? `${t.comments.length - 1} ${t.comments.length > 2 ? 'replies' : 'reply'}` : undefined }}
+            style={{ position: 'absolute', left: p.x, top: p.y, transform: 'translateY(-100%)' }} onClick={() => { setDraft(null); setOpenId(t.id); st.open(t.id); }} />; })}
+        {Object.entries(rolled).map(([top, list]) => { const n = pos[top]; if (!n) return null; const p = S(n.x + n.w - 40, n.y - 4);
+          return <IFS.CommentPin key={'r' + top} count={list.length} type={tab === 'resolved' || !list.some(t => t.unread) ? 'read' : 'unread'}
+            label={`Expand ${byId[top].title}: ${list.length} ${tab} ${list.length === 1 ? 'comment' : 'comments'}`}
+            style={{ position: 'absolute', left: p.x, top: p.y, transform: 'translateY(-100%)' }} onClick={() => focusOn(list[0], false)} />; })}
+      </div>
+
+      {draft && <IFS.Inline gap="200" align="center" style={{ position: 'absolute', left: Math.min(draft.sx, box.w - 440), top: draft.sy, transform: 'translateY(-50%)', width: 'var(--layout-modal-width-m)', maxWidth: '90%', zIndex: 'var(--z-index-popover)' }}>
+        <IFS.Icon name="cursor-comment" size={32} />
+        <IFS.CommentComposer autoFocus avatar={{ name: ME.name, ...ME.avatar }} mentionables={PEOPLE} onSubmit={send} style={{ flex: 1 }} />
+      </IFS.Inline>}
+
+      {openThread && openAnchor && (() => { const p = S(openAnchor.x, openAnchor.y);
+        const below = p.y < box.h / 2;
+        return <IFS.CommentCallout thread={openThread} currentUser={ME} people={PEOPLE}
+          style={{ position: 'absolute', left: Math.max(12, Math.min(p.x - 40, box.w - 420)), top: below ? p.y + 12 : p.y + 24, transform: below ? 'none' : 'translateY(-100%)',
+            maxHeight: below ? box.h - p.y - 24 : Math.max(240, p.y), zIndex: 'var(--z-index-popover)' }}
+          onCommentsChange={cm => { notifyMentions(openThread.comments, cm); st.setComments(openThread.id, cm); }}
+          onResolve={() => resolve(openThread)} onUnresolve={() => unresolve(openThread)} onCopyLink={() => copyLink(openThread)} onClose={() => setOpenId(null)}
+          cooperSuggestion={openThread.type === 'action' ? { label: 'Shape with Cooper', onClick: () => say('Shape with Cooper', { description: 'Opens Cooper’s recommendations (Cooper pattern).' }) } : undefined} />; })()}
+    </div>
+  </Shell>;
+}
+
+// ---------- screen 2: an investment record (comments outside the canvas: to confirm) ----------
+const REC_THREADS = [
+  { id: 'r3', number: '#3', place: 'Spend forecast', node: 'spend', type: 'question', unread: true, comments: [c('a', 'Morgan Lee', '1 hour ago', 'Why does 2028 jump by $2M?')] },
+  { id: 'r2', number: '#2', place: 'Overview', node: 'overview', type: 'info', comments: [c('a', 'Priya Nair', 'yesterday', 'Scope now includes the two spare transformers.')] },
+  { id: 'r1', number: '#1', place: 'Risk', node: 'risk', type: 'action', resolved: true, comments: [c('a', 'Jamie Tan', 'Dec 1, 2026', 'Add the outage risk from the survey.')] },
+];
+function RecordScreen({ height }) {
+  const st = IFS.useCommentThreads({ defaultThreads: REC_THREADS });
+  const [panel, setPanel] = React.useState(true);
+  const [openId, setOpenId] = React.useState(null);
+  const [tab, setTab] = React.useState('overview');
+  const thread = st.threads.find(t => t.id === openId);
+  const docs = IFS.useDocuments({ defaultDocuments: [{ id: 'd1', name: 'Feeder survey 2026.pdf', date: 'Sep 2, 2026' }] });
+  return <Shell stage="plan" height={height} title="North feeder upgrade" module="Plan"
+    header={<IFS.EntityHeader title="North feeder upgrade" id="INV-2041" onBack={() => say('Back to the plan (not part of this prototype)')} backLabel="Back to the plan"
+      status={<IFS.Indicator type="info" size="xs">Refining</IFS.Indicator>}
+      actions={<><IFS.CollaboratorsButton accepted={3} invited={5} />
+        <IFS.CommentButton hasNew={st.threads.some(t => t.unread && !t.resolved)} aria-pressed={panel} onClick={() => setPanel(!panel)} /></>}
+      primaryAction={<IFS.Button type="primary" size="s" onClick={() => say('Approval is the Workflow pattern')}>Send for approval</IFS.Button>} />}
+    panel={panel ? <IFS.CommentsPanel threads={st.threads} selectedId={openId} currentUser={ME} onOpen={t => { setOpenId(t.id); st.open(t.id); setTab(t.node); }}
+      onResolve={t => st.resolve(t.id)} onUnresolve={t => st.unresolve(t.id)} onClose={() => setPanel(false)} /> : null}
+    bottom={<IFS.ContextBar left={<IFS.DocumentsContext controller={docs} />} prompts={['Summarise the comments', 'What changed this week?']} onPrompt={p => say(`Asked Cooper: ${p}`)} onCooper={() => say('Cooper is its own pattern')} />}>
+    <div className="ifs-page">
+      <IFS.Stack gap="page-gap">
+        <IFS.Tabs aria-label="Investment views" value={tab} onChange={setTab} items={[{ value: 'overview', label: 'Overview' }, { value: 'spend', label: 'Spend forecast' }, { value: 'risk', label: 'Risk', count: 2 }]} />
+        <IFS.Card kind="stat" cards={[{ title: 'Total spend', value: '$14.8M' }, { title: 'Value', value: '41,200' }, { title: 'In service', value: 'Jun 2029' }]} />
+        {thread && <IFS.CommentCallout thread={thread} currentUser={ME} people={PEOPLE} onCommentsChange={cm => { notifyMentions(thread.comments, cm); st.setComments(thread.id, cm); }}
+          onResolve={() => st.resolve(thread.id)} onUnresolve={() => st.unresolve(thread.id)} onClose={() => setOpenId(null)} />}
+        <div className="not-in-ds t-body-m-regular" style={{ minHeight: 'var(--size-80)' }}>
+          Not in DS: anchoring a comment to a record section, a field or a table row (a pin or marker outside the canvas, and where its thread opens). Scope: Now, to confirm.
+        </div>
+      </IFS.Stack>
+    </div>
+  </Shell>;
+}
+
+function App() {
+  const [route, setRoute] = React.useState(routeOf);
+  const [h, setH] = React.useState(window.innerHeight);
+  React.useEffect(() => { const hc = () => setRoute(routeOf()); const rs = () => setH(window.innerHeight);
+    window.addEventListener('hashchange', hc); window.addEventListener('resize', rs); return () => { window.removeEventListener('hashchange', hc); window.removeEventListener('resize', rs); }; }, []);
+  return route === 'record' ? <RecordScreen height={h} /> : <MapScreen key={location.hash} height={h} />;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
