@@ -70,7 +70,8 @@
 .ifs-activity-panel--overlay{position:fixed;top:calc(var(--float-top, 0px) + var(--layout-float-inset));bottom:calc(var(--float-bottom, 0px) + var(--layout-float-inset))} /* below the header, above the context bar (AppShell sets --float-top / --float-bottom) */
 .ifs-activity-panel--contained{position:absolute;inset-block:var(--layout-float-inset)} /* in from the edges of its positioned content area */
 .ifs-activity-panel--static{position:relative}
-.ifs-activity-panel > .ifs-panel{flex:1 1 auto;height:auto}
+.ifs-activity-panel > .ifs-panel{flex:1 1 auto;height:auto;
+  background:var(--color-surface-notification-tray);backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))} /* ACT-PANEL (owner Dec 14): the notification tray's panel colour in both themes (Dark: the level 2 glass, as before; Light: page 85 %, the tray's tint). It slides in as an over panel (motion.css) */
 .ifs-activity-panel .ifs-panel__content{padding:var(--space-inset)}
 /* Figma's activity panel header carries only ✕ (no collapse toggle); see guide/figma.json › patterns › Activity & versions */
 .ifs-activity-panel .ifs-panel__toggle{visibility:hidden}

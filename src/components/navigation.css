@@ -369,7 +369,8 @@
 .ifs-app-shell--panel-over .ifs-app-shell__panel{position:absolute;inset-block:var(--layout-float-inset);inset-inline-end:var(--layout-float-inset);z-index:var(--z-index-floating);max-width:calc(100% - 2 * var(--layout-float-inset));box-shadow:var(--elevation-floating) /* level 2: solid edge + shadow (Q2, owner Dec 1: Cooper and over panels too) */}
 /* A13 (owner Dec 9): in Dark too, an over panel (and the rail expanded over the content) takes the floating glass, as the Drawer: level 2
    (rule 4.2), --color-surface-elevation-1 + --blur-glass; reduced transparency swaps the solid twin (tokens.css). Light restates it (theme-light.css). */
-:is(.ifs-app-shell--panel-over,.ifs-app-shell--panel-rail) .ifs-app-shell__panel .ifs-panel,.ifs-activity-panel--overlay .ifs-panel{
+:is(.ifs-app-shell--panel-over,.ifs-app-shell--panel-rail) .ifs-app-shell__panel .ifs-panel{ /* ActivityPanel takes the tray fill instead (ACT-PANEL, patterns-activity.css) */
+  
   background:var(--color-surface-elevation-1);backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
 .ifs-app-shell__bottom{flex:none}
 /* 4-E2 (Dec 9): with the floating orb (AppShell cooper, pages with no entity) the content gets bottom padding, so nothing hides under it (48 orb + 2 insets) */

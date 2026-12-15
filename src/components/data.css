@@ -69,7 +69,7 @@ button.ifs-avatar__base{cursor:pointer}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 /* "gradient": soft-light highlight on the top half, blurred */
 .ifs-avatar__base::after{content:"";position:absolute;inset-inline-start:0;inset-inline-end:0;top:-4%;height:50%;z-index:1;pointer-events:none;opacity:.8;mix-blend-mode:soft-light;
-  background:linear-gradient(0deg,var(--color-background-neutral-strong),var(--color-background-neutral-stronger));filter:blur(calc(var(--av) * .135))}
+  background:linear-gradient(0deg,var(--color-background-avatar-sheen-from),var(--color-background-avatar-sheen-to));filter:blur(calc(var(--av) * .135))} /* AV-SHEEN A: own theme-fixed roles, raised in both themes */
 /* hover / pressed overlay ("hoverLight") */
 .ifs-avatar__overlay{position:absolute;inset:0;border-radius:inherit;z-index:1;background:transparent;pointer-events:none}
 
