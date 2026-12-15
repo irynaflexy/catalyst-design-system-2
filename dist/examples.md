@@ -645,14 +645,6 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
-### DataVizIndicator
-```jsx
-  IFS_GALLERY.push({ name: 'DataVizIndicator', figma: 'indicator-atom (4440:32643)', render: () => <>
-    <Row label="types">{['default', 'selected', 'intended-target'].map(t => <DataVizIndicator key={t} type={t} />)}</Row>
-    <Row label="categorical slots">{[1, 2, 3, 4].map(c => <DataVizIndicator key={c} color={c} />)}</Row>
-  </> });
-```
-
 ### ValueLabel
 ```jsx
   IFS_GALLERY.push({ name: 'ValueLabel', figma: 'value-label-atom (4440:32611)', render: () => <>
@@ -731,18 +723,12 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
-### HistogramChart
-```jsx
-  IFS_GALLERY.push({ name: 'HistogramChart', figma: 'chart-histogram (9864:14012)', render: states(HistogramChart, { title: 'Project duration distribution', values: durations, binWidth: 10,
-    binFormat: a => `${a}`, valueLabel: 'Projects' }, 5) });
-```
-
 ### BarChart
 ```jsx
-  IFS_GALLERY.push({ name: 'BarChart', figma: 'chart-bar (9862:12961)', render: states(BarChart, { title: 'Outage minutes by region', data: outage, valueLabel: 'Outage minutes', sort: true }, 1) });
-
-  const bva = [{ label: 'FY23', budget: 11e6, actual: 10.2e6, reference: 11.8e6 }, { label: 'FY24', budget: 12.5e6, actual: 13.4e6, reference: 11.8e6 },
-    { label: 'FY25', budget: 14e6, actual: 15.2e6, reference: 15e6 }, { label: 'FY26', budget: 15.4e6, actual: 14.1e6, reference: 14.7e6 }];
+  IFS_GALLERY.push({ name: 'BarChart', figma: 'chart-bar (9862:12961)', render: () => <>
+    {states(BarChart, { title: 'Outage minutes by region', data: outage, valueLabel: 'Outage minutes', sort: true }, 1)()}
+    <Grid><BarChart title="Objective weighting" subtitle="Weight against target, max 40%" data={weights} valueLabel="Weight" track={40} format={v => `${v}%`} labelWidth={110} /></Grid>
+  </> });
 ```
 
 ### GroupedColumnChart
@@ -753,17 +739,21 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   const cat = [{ label: 'Q1', capital: 8e6, maintenance: 5e6, emergency: 2e6 }, { label: 'Q2', capital: 9e6, maintenance: 5.5e6, emergency: 2.4e6 },
     { label: 'Q3', capital: 10e6, maintenance: 6e6, emergency: 2e6 }, { label: 'Q4', capital: 11.2e6, maintenance: 7.1e6, emergency: 3.1e6, delta: { text: '+7% vs Q3', direction: 'down' } },
     { label: 'Q1 next', capital: 10.4e6, maintenance: 6.6e6, emergency: 2.2e6 }];
+  const stackedStates = states(StackedColumnChart, { title: 'Spend by category', data: cat, format: usdAxis,
+    series: [{ key: 'capital', label: 'Capital' }, { key: 'maintenance', label: 'Maintenance' }, { key: 'emergency', label: 'Emergency' }] }, 3);
+  const catSeries = [{ key: 'capital', label: 'Capital' }, { key: 'maintenance', label: 'Maintenance' }, { key: 'emergency', label: 'Emergency' }];
 ```
 
 ### StackedColumnChart
 ```jsx
-  IFS_GALLERY.push({ name: 'StackedColumnChart', figma: 'chart-stacked-column (9863:11139)', render: states(StackedColumnChart, { title: 'Spend by category', data: cat, format: usdAxis,
-    series: [{ key: 'capital', label: 'Capital' }, { key: 'maintenance', label: 'Maintenance' }, { key: 'emergency', label: 'Emergency' }] }, 3) });
-
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const ty = [128, 121, 134, 118, 112, 125, 108, 104, 117, 99, 96, 102], ly = [135, 130, 127, 131, 126, 129, 122, 125, 119, 121, 114, 118], pa = [124, 122, 123, 119, 116, 118, 114, 112, 113, 108, 106, 107];
-  const trend = months.map((m, i) => ({ label: m, ty: ty[i], ly: ly[i], avg: pa[i], lo: pa[i] - 6, hi: pa[i] + 6 }));
-  const plan = months.map((m, i) => ({ label: m, ty: ty[i], plan: 126 - i * 2 }));
+  IFS_GALLERY.push({ name: 'StackedColumnChart', figma: 'chart-stacked-column (9863:11139)', render: () => <>
+    {stackedStates()}
+    <Grid>{/* 8-B B: plan per column · DV-5 A: percent (100 % columns) and horizontal (100 % bars) */}
+      <StackedColumnChart title="Spend by category vs plan" data={cat.map((d, i) => ({ ...d, plan: [16e6, 17e6, 18e6, 19e6][i] }))} series={catSeries} format={usdAxis} tooltipFormat={usdFull} />
+      <StackedColumnChart title="Share of spend by category" data={cat} series={catSeries} percent format={usdAxis} tooltipFormat={usdFull} />
+      <StackedColumnChart title="Share of spend by category" subtitle="Horizontal 100 % bars" data={cat} series={catSeries} horizontal format={usdAxis} tooltipFormat={usdFull} />
+    </Grid>
+  </> });
 ```
 
 ### LineChart
@@ -780,50 +770,16 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
-### AreaChart
-```jsx
-  IFS_GALLERY.push({ name: 'AreaChart', figma: 'chart-area (9863:12167)', render: states(AreaChart, { title: 'Retained risk over time', data: risk, format: usdAxis,
-    series: [{ key: 'risk', label: 'Retained risk' }], referenceKey: 'peer' }, 9) });
-```
-
 ### PieChart
 ```jsx
   IFS_GALLERY.push({ name: 'PieChart', figma: 'chart-pie (9866:12309)', render: states(PieChart, { title: 'Spend share by asset type', format: usd, valueLabel: 'Spend',
     data: [{ label: 'Transformers', value: 48.6e6 }, { label: 'Lines', value: 34.6e6, delta: { text: '+2 pts vs FY25', direction: 'down' } }, { label: 'Substations', value: 26.9e6 }, { label: 'Other', value: 17.9e6, color: 'other' }] }, 1) });
 ```
 
-### DonutChart
-```jsx
-  IFS_GALLERY.push({ name: 'DonutChart', figma: 'chart-donut (9866:12774)', render: states(DonutChart, { title: 'Work orders by status', centerValue: '412', centerLabel: 'work orders', valueLabel: 'Work orders',
-    data: [{ label: 'Done', value: 223 }, { label: 'In progress', value: 103 }, { label: 'Open', value: 62 }, { label: 'Cancelled', value: 24, color: 'other' }] }, 1) });
-
-  const pts = [[20, 12], [23, 13.5], [26, 12.2], [43, 16], [53, 16.5], [75, 12.3], [75, 15.8], [92, 18.3], [95, 21.2], [120, 23.4], [121, 24.8], [150, 24.4], [160, 25], [190, 29.4]]
-    .map(([x, y], i) => ({ label: `Completed project ${i + 1}`, x, y: y * 1e6, series: 'done' }))
-    .concat([[57, 25.5], [70, 26.2], [71, 23.3], [78, 22.2], [90, 23.6], [100, 26.7], [102, 32.1], [143, 33], [165, 37], [188, 42.4]]
-      .map(([x, y], i) => ({ label: i === 6 ? 'Feeder 14 undergrounding' : `Project ${i + 1}`, x, y: y * 1e6, series: 'wip', size: 4 + (i % 4) * 3 })));
-```
-
 ### ScatterChart
 ```jsx
   IFS_GALLERY.push({ name: 'ScatterChart', figma: 'chart-scatter (9866:13245)', render: states(ScatterChart, { title: 'Cost vs duration by project', data: pts, format: usdAxis, xUnit: 'days', xLabel: 'Duration', yLabel: 'Cost',
     series: [{ key: 'done', label: 'Completed' }, { key: 'wip', label: 'In progress' }], xReference: 87, yReference: 21e6 }, 20) });
-```
-
-### BubbleChart
-```jsx
-  IFS_GALLERY.push({ name: 'BubbleChart', figma: 'chart-bubble (9866:13788)', render: () => <Grid>
-    <BubbleChart title="Cost vs duration, sized by customers" data={pts.filter(d => d.series === 'wip')} format={usdAxis} xUnit="days" xLabel="Duration" yLabel="Cost" sizeLabel="Customers (k)" />
-  </Grid> });
-
-  // BETA, not reviewed (owner Dec 10, DV-7 / DV-8): built from the Figma shots; may change after the data-viz review.
-  const usdK = v => IFS.format.money(v, { unit: 'K' }); // $10K
-  const box = [
-    { label: 'North', min: 8.1e3, q1: 10.6e3, median: 12.1e3, q3: 14.2e3, max: 17.2e3, peer: { q1: 10.9e3, median: 11.8e3, q3: 13.1e3 } },
-    { label: 'Coastal', min: 9.4e3, q1: 11.6e3, median: 13.4e3, q3: 15.6e3, max: 18.4e3, outliers: [5.2e3], peer: { q1: 13.2e3, median: 14.6e3, q3: 15.8e3 } },
-    { label: 'Central', min: 7.2e3, q1: 8.8e3, median: 10.4e3, q3: 12.1e3, max: 14.9e3, peer: { q1: 9.1e3, median: 10.1e3, q3: 11.4e3 } },
-    { label: 'Mountain', min: 11.1e3, q1: 13.5e3, median: 15.8e3, q3: 18.4e3, max: 21.6e3, outliers: [25.4e3], peer: { q1: 15.2e3, median: 16.6e3, q3: 17.9e3 }, delta: { text: '+$2.2K vs all regions', direction: 'up', tone: 'negative' } },
-    { label: 'Urban', min: 10.2e3, q1: 12.4e3, median: 14.1e3, q3: 16.8e3, max: 19.5e3, peer: { q1: 12.1e3, median: 13.6e3, q3: 14.9e3 } },
-  ];
 ```
 
 ### GaugeChart
@@ -843,6 +799,15 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'FunnelChart', figma: 'chart-funnel (9867:1065)', render: states(FunnelChart, { title: 'Project pipeline by stage',
     data: [{ label: 'Identified', value: 1240 }, { label: 'Scoped', value: 880, reference: 900 }, { label: 'Approved', value: 540, reference: 585 }, { label: 'In delivery', value: 310, reference: 360 }, { label: 'Completed', value: 190, reference: 230 }] }, 2) });
 
+  // DV-6 A (owner Dec 14): RadarChart, options × criteria on one scale (3–6 options, 5–8 criteria)
+  const radar = [{ label: 'Risk reduced', a: 9, b: 7, c: 4 }, { label: 'Cost', a: 3, b: 6, c: 9 }, { label: 'Value', a: 8, b: 7, c: 5 }, { label: 'Readiness', a: 5, b: 8, c: 9 }, { label: 'Customer impact', a: 9, b: 6, c: 3 }];
+```
+
+### RadarChart
+```jsx
+  IFS_GALLERY.push({ name: 'RadarChart', figma: 'chart-radar template (DV-6, Dec 14)', render: states(RadarChart, { title: 'Alternatives by criterion', data: radar, max: 10,
+    series: [{ key: 'a', label: 'Aggressive' }, { key: 'b', label: 'Median' }, { key: 'c', label: 'Minimal' }], optionLabel: 'Alternative' }, 1) });
+
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const hours = Array.from({ length: 12 }, (_, i) => `${i * 2}h`);
   const heat = days.map((d, r) => hours.map((h, c) => Math.round(2 + 7 * Math.exp(-((c - 8.5) ** 2) / 6) + ((r * 7 + c * 3) % 3) - (r > 4 ? 1 : 0))));
@@ -858,7 +823,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 
 ### BoxPlotChart
 ```jsx
-  IFS_GALLERY.push({ name: 'BoxPlotChart', figma: 'chart-box-plot (9866:14997) · Beta · not reviewed', render: states(BoxPlotChart, { title: 'Cost per km by region', data: box, format: usdK,
+  IFS_GALLERY.push({ name: 'BoxPlotChart', figma: 'chart-box-plot (9866:14997) · Not reviewed yet', render: states(BoxPlotChart, { title: 'Cost per km by region', data: box, format: usdK,
     tooltipFormat: v => IFS.format.money(v, { unit: 'K' }), valueLabel: 'Cost per km', emptyTitle: 'Insufficient data', emptyText: 'Not enough data to display this chart yet.' }, 3) });
 
   const programSpend = [
@@ -871,7 +836,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 
 ### TreemapChart
 ```jsx
-  IFS_GALLERY.push({ name: 'TreemapChart', figma: 'chart-treemap (9867:132) · Beta · not reviewed', render: states(TreemapChart, { title: 'Spend by program', data: programSpend, format: usd, valueLabel: 'Spend',
+  IFS_GALLERY.push({ name: 'TreemapChart', figma: 'chart-treemap (9867:132) · Not reviewed yet', render: states(TreemapChart, { title: 'Spend by program', data: programSpend, format: usd, valueLabel: 'Spend',
     groups: [{ key: 'net', label: 'Network assets' }, { key: 'field', label: 'Field operations', color: 'rose' }, { key: 'corp', label: 'Corporate', color: 'indigo' }],
     emptyTitle: 'Insufficient data', emptyText: 'Not enough data to display this chart yet.' }, 3) });
 

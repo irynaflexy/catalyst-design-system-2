@@ -598,7 +598,8 @@ Base (building blocks; atoms/molecules) and chart containers:
 ### data-viz-card-organism · `DataVizCard`
 Use: The card that holds any chart on a dashboard; Drag for dashboard edit mode.
 With `onClick` (2.0.7, final audit M4) the title is the one button, stretched over the card; the actions are its siblings.
-Anatomy (`variant="chart"`, drawn by every core chart; rule 10.2): inset on all four sides, stack gap between header · plot · legend. Header (items 9 and 11, Nov 25): `title` (H4, `--color-text`) with an optional one-line `subtitle` (Body/M, `--color-text-soft`, ellipsis + full text on hover) under it · the chart's own control · [hover / focus: Edit with Cooper (its own button on cards 416 px and wider; the first ⋯ item below that), ⋯ (Move, then `menuItems`), `actions`] · Chart / Table switch (icon-only `SegmentedControl` M, when `onViewChange` is set) · Evidence button (always visible). The 6-dot drag handle sits in the start inset on hover / keyboard focus; the title never moves. `description` is screen-reader text (`aria-describedby`, and the top of the table view), never shown on the card (with the table view it is the text alternative, WCAG 1.1.1; there is no visible setting, removed Nov 30).
+Anatomy (`variant="chart"`, drawn by every core chart; rule 10.2): inset on all four sides, stack gap between header · plot · legend. Header (items 9 and 11, Nov 25): `title` (H4, `--color-text`) with an optional one-line `subtitle` (Body/M, `--color-text-soft`, ellipsis + the full text in the kit Tooltip on a focusable trigger, never a native title; fx-title, Dec 14) under it · the chart's own control · [hover / focus: Edit with Cooper (its own button on cards 416 px and wider; the first ⋯ item below that), ⋯ (Move, then `menuItems`), `actions`] · Chart / Table switch (icon-only `SegmentedControl` M, when `onViewChange` is set; on cards under 416 px it moves into ⋯ as "Show as table" / "Show as chart", 8-A B, owner Dec 14) · Evidence button (always visible).
+A chart card is the card (8-CC, owner Dec 14; rule 10.14): it carries its own title, description and actions and never sits inside another card (a `ContentCard` around a chart goes). A `DataVizCard` holding a `bare` chart is one chart card. Hover: the edge takes `--color-border-soft-hover`, inside the card, as every clickable card (CARD-CHART B, Dec 14). The 6-dot drag handle sits in the start inset on hover / keyboard focus; the title never moves. `description` is screen-reader text (`aria-describedby`, and the top of the table view), never shown on the card (with the table view it is the text alternative, WCAG 1.1.1; there is no visible setting, removed Nov 30).
 Moving (item 9, `movable`, default true): drag from the whole header (grab cursor, 4 px threshold, buttons excluded; `onDragEnd({ dx, dy })`); keyboard: the card is a tab stop, Space picks it up, arrows move one grid step (`onMove({ col, row })`), Space drops, Esc cancels (`onMoveEnd({ col, row, cancelled })`); "Move" in ⋯ does the same; every step is announced. Where the card lands is the dashboard pattern's job (phase 2).
 Size (rule 10.3): `size` default (`--size-data-viz-card`, 3 dashboard rows + 2 page gaps: 380 / 332 / 284 at a 16 gap) | large (2 default cards + the page gap); the plot fills what is left (and the subtitle line when there is none). `autoHeight` for the `height` escape hatch; `bare` fills its frame. `legendPlacement` below | beside (pie, donut). `hideControls` hides the switch and Evidence (no data, rule 10.10).
 
@@ -611,7 +612,7 @@ Use: Chart tooltip / info pop-up showing exact values on hover.
 Notes: `variant="chart"` is content-sized (12–20rem); charts place it beside the mark, 8 away, end side first, or above it when neither side has room (rule 10.6); it follows the pointer across the data, swaps to the next point, stays while the pointer is over the plot, Esc closes it (rule 14.11, chart version). Rows: `items` = [{ label, value, color, shape }], `shape` square | line | dashed | dot = the legend swatch of that series. Swatches show only when more than one row has a colour. Spacing: `--space-inset` start and end, `--space-300` top and bottom, `--space-150` title → rows, `--space-100` between rows.
 
 ### indicator-atom · `DataVizIndicator`
-Use: Target/selection marker on a chart (e.g. bullet-chart target).
+**Deprecated** (V-INDICATOR, owner Dec 14; works until 3.0, warns once): no chart, legend or screen uses it. A coloured key dot is `LegendSwatch`.
 
 ### value-label-atom · `ValueLabel`
 Use: Axis or data value label.
@@ -621,7 +622,7 @@ Use: Gridline / reference line; dashed for reference lines and the peer median. 
 
 ### legend-swatch-atom · `LegendSwatch`
 Use: One legend entry (`LegendSwatch`; `Legend` for a whole legend). Rules 10.1, 10.5.
-Notes: `shape` (2.0.6) matches the mark: square (bars, areas, slices, cells, default) · line · dashed (lines) · dot (scatter). `color` = a categorical slot (1–12), `'other'`, `'neutral'` or a data-viz token. Hover only; a hovered entry dims the other series.
+Notes: `shape` (2.0.6) matches the mark: square (bars, areas, slices, cells, default) · line · dashed (lines) · dot (scatter). A coloured key dot anywhere (the old `DataVizIndicator`) is a `LegendSwatch` (V-INDICATOR, Dec 14). A legend that folds into "+N more" lists the rest in the kit Tooltip on a focusable trigger (fx-title, Dec 14). `color` = a categorical slot (1–12), `'other'`, `'neutral'` or a data-viz token. Hover only; a hovered entry dims the other series.
 
 ### bar-atom · `DataVizBar`
 Use: One bar; Background = the meter track. `color` = a categorical slot (default 1); hover keeps the colour, Out of focus dims it (Dark darkens, Light mixes with the card; never transparent, rule 10.6).
@@ -629,11 +630,11 @@ Use: One bar; Background = the meter track. `color` = a categorical slot (defaul
 ### grouped-bar-molecule · `DataVizGroupedBar`
 Use: Grouped bars: compare series across the same categories (4 or fewer read best, rule 10.9); Progress=True = meter bar against a max. Segments take the categorical slots 1, 2, 3 … in order.
 
-### donut-chart-atom · `DonutChart`
-Use: Building block of `DonutChart` (share of a whole); legend and labels: rule 10.5.
+### donut-chart-atom · `PieChart donut`
+Use: Building block of `PieChart donut` (share of a whole); legend and labels: rule 10.5.
 
-### radar-chart-atom
-Use: Comparing 3–6 options across 5–8 criteria; hover dims the other polygons, never transparent (rule 10.6).
+### radar-chart-atom · `RadarChart`
+Use: Building block of `RadarChart`: comparing 3–6 options across 5–8 criteria; hover dims the other polygons, never transparent (rule 10.6).
 
 ### progress-bar-molecule · `ProgressBar`
 Use: Linear progress for measurable work (uploads, steps). `value` takes the real value, any number 0–100 (DV-U7, owner Dec 10): Figma's fixed steps (0, 10, 20, 40, 50, 60, 80, 100) are drawing variants only; never round a value to them.
@@ -647,6 +648,7 @@ Use: Circular progress in tight spaces (cards, KPI tiles).
 
 ### evidence-strength-bar-molecule · `EvidenceStrength`
 Use: Strength of evidence behind a Cooper recommendation, mapped to Reject/Review/Approve.
+Bands take the status icon roles `--color-icon-danger` / `-warning` / `-success` in both themes; the pointer sits right above the active band, its tip touching the band's top edge (8-E1 B, owner Dec 14).
 
 ### sankey-header · `SankeyHeader`
 Use: Column header of a Sankey chart; building block.
@@ -670,64 +672,72 @@ Notes: A phase row expands and collapses with a caret `IconButton` S; the phase 
 Figma refresh (Dec 10): the phase header can take `sort` + `onSort`, `filter` ({ applied, onClick }) and `hint`, all off by default (DV-16); a bar is focusable and shows the kit Tooltip with its name and "start – end" on hover and focus, the other bars dim (DV-17); rows take the hover fill (DV-18); each phase and task row says its dates in hidden text, "Q1 2027 to Q2 2027", from the axis or `startLabel` / `endLabel` (DV-19).
 The DS timeline / Gantt (owner Dec 10, DV-A1): Catalyst needs it for investments, so it is in the DS (rule 14.16 no longer lists it). Editing in the chart (dragging or resizing bars) is not built yet: open: editable timeline (owner Dec 10), to design in group 9.
 
-Core chart types. All share the states Default, Hover, Cooper, Loading, Empty (no data), No results and Error, each at the card's height (rule 10.10; `state`, `onRetry`, `onClearFilters`), and the props `title`, `subtitle`, `description` (screen-reader only), `size` (default | large), `valueTicks` (2–8 value-axis intervals, default 4), `view` / `onViewChange`, `onCooper`, `onEditWithCooper`, `actions`, `menuItems`, `movable` / `onMove` / `onMoveEnd` / `onDragEnd`, `bare`, `height` (escape hatch), `legendPosition` (2.0.7: `below` | `beside`; unset = the type's default, rule 10.5). Column, bar, grouped, stacked, line and area charts take `references = [{ value, label }]`: dashed `--color-border-strong` lines labelled at the end, in the legend and the table (rule 10.13). Give the same entity the same `color` on every chart of a screen (rule 10.12). Series take the categorical slots in order (keep it to 8: guidance; lines colour up to 12; stacks and slices fold into "Other", rule 10.7). Types with no kit component: radar (box plot and treemap are built, marked Beta).
+Core chart types. All share the states Default, Hover, Cooper, Loading, Empty (no data), No results and Error, each at the card's height (rule 10.10; `state`, `onRetry`, `onClearFilters`), and the props `title`, `subtitle`, `description` (screen-reader only), `size` (default | large), `valueTicks` (2–8 value-axis intervals, default 4), `view` / `onViewChange`, `onCooper`, `onEditWithCooper`, `actions`, `menuItems`, `movable` / `onMove` / `onMoveEnd` / `onDragEnd`, `bare`, `height` (escape hatch), `legendPosition` (2.0.7: `below` | `beside`; unset = the type's default, rule 10.5). Column, bar, grouped, stacked, line and area charts take `references = [{ value, label }]`: dashed `--color-border-strong` lines labelled at the end, in the legend and the table (rule 10.13). Give the same entity the same `color` on every chart of a screen (rule 10.12). Series take the categorical slots in order (keep it to 8: guidance; lines colour up to 12; stacks and slices fold into "Other", rule 10.7). Every core type has a kit component, radar included (`RadarChart`, Dec 14).
+One chart family per type (CN-2 B, owner Dec 14): area, donut, bubble and histogram are props of their base chart: `LineChart area`, `PieChart donut`, `ScatterChart bubble`, `ColumnChart bins`. The old names `AreaChart`, `DonutChart`, `BubbleChart` and `HistogramChart` are **deprecated** aliases (same props; they work until 3.0 and warn once).
 
 ### chart-column · `ColumnChart`
 Use: One measure across few or time-ordered categories ("which is biggest"); zero-based, one colour (slot 1). Legend only with a reference or plan (one series = no legend); the radius sits on the end away from the baseline. Bars are always solid: forecast is the default and unmarked (rule 10.13, decided Nov 27). `forecastFrom` (the last actual point, index or label, as `LineChart`) draws a "Today" line after that column and a faint "Actual" zone behind the past columns; the tooltip says "Actual" and the table marks those rows "(actual)" (the words are props, whole strings for translation: `actualLabel`, `todayLabel`, `actualSuffix`). `plan: <number>` on a datum draws the plan as a short line across that bar in the strong neutral (`--color-text`), named "Plan" in the legend (a flat line key), tooltip and table; the value axis includes it. Deprecated: `forecast: true` and `plan: true` (both draw a normal solid bar; without `forecastFrom`, Today stands before the first `forecast` datum) and `forecastLabel`.
 Peer range (DV-22, Dec 10; also on `BarChart`): `range = { low, high }` on a datum draws a `--color-data-viz-band` band behind the peer-median tick, named "Peer range" in the legend, tooltip and table (rule 10.13).
+The plan line is 2 px `--color-text` with a 1 px `--color-border-chart-gap` edge on each side, on every bar chart (8-B B, owner Dec 14; rule 10.13).
+`bins` (CN-2 B, owner Dec 14; was `HistogramChart`): the distribution of one measure across bins, contiguous zero-based columns 1 apart. `bins` = the bin count (`true` = 10) with `values` = raw numbers, or `binWidth`; or pre-binned `data` with `bins` set; `binFormat(lo, hi)` words the bin labels; `valueLabel` defaults to "Count".
 
 ### chart-bar · `BarChart`
 Use: Horizontal bars for many categories, long labels or rankings (sort biggest → smallest). Also the answer when column labels would need rotating (rule 10.4).
+Track and target (DV-3/4 A, owner Dec 14; Figma meter bar with track + bullet): `track` = the most each bar could reach (a number, or `true` = the axis max): a `--color-border` track behind every bar, and the value sits at the end of the track. `target: <number>` on a datum = a 2 px `--color-text` line across that bar with the card-colour edge (as the plan line); "Target" (`targetLabel`) in the legend, tooltip and table.
 
 ### chart-grouped-column · `GroupedColumnChart`
 Use: A few series side by side per category; every series and group is drawn (4 or fewer read best), legend below, consistent series order; bars at least `--size-data-viz-bar-min` with a 1 gap and groups at least `--size-data-viz-group-gap-min` apart, otherwise the plot scrolls sideways under a fixed value axis (rule 10.9). `forecastFrom` adds the Actual zone and the Today line, and `plan: <number>` on a datum a plan line across the whole group, as on `ColumnChart` (DV-N1, Nov 30; off unless the screen sets them; rule 10.13).
 
 ### chart-stacked-column · `StackedColumnChart`
 Use: Composition of a total per category; the one stacked-column component (rule 10.9). Up to 8 named segments + one grey "Other" (5 or fewer read best), most important on the baseline, a 1 card-colour gap, only the outer end rounded; legend below in stack order; the tooltip lists the named segments top to bottom, then "Other" with its total and each folded series under it. `levels` (2.0.7, rule 10.7): each column is a group with levels inside: the group's dark slot on the baseline and its family's ramp upwards (every other step up to 4 levels, every step up to 8, then Other); the legend shows the levels in the hovered column's ramp. `forecastFrom` adds the Actual zone and the Today line, as on `ColumnChart` (DV-N1, Nov 30; off unless the screen sets it; rule 10.13).
+`plan: <number>` per column (8-B B, owner Dec 14; off unless the screen sets it): the 2 px plan line across the column (card-colour edge each side), "Plan" in the legend (line swatch), in the tooltip head next to Total, and in the table. `percent` (DV-5 A): 100 % columns, each segment its share. `horizontal` (DV-5 A): 100 % bars with the share inside the segments (label ink by colour, rule 10.11). Still the one stacked component (D8).
 
 ### chart-line · `LineChart`
 Use: Change over time — spend/burn tracking, actual vs forecast (every line solid; forecast is unmarked, rule 10.13), trend and rate of change. `endLabels` (default on) names each line at its end; when the names collide or don't fit, a vertical legend sits on the end side of the plot (line / dashed swatches), in the order the lines end (top line first), or below when that would leave the plot under half the card (DV-N2); no points by default (`series.points`), and on hover every line shows its point at the hovered position (A34); the tooltip lists the series by value at the hovered point, highest first. Every line up to 12 has its own colour (keep it to 8: guidance); the 13th and later grey with one "Other" entry. Missing values (2.0.7): the line breaks at a gap, a lone value is a dot, the tooltip says "No data"; `connectGaps` joins across with a dotted bridge (rule 10.10). `forecastFrom` (the last actual point, index or label) draws a "Today" line there and a faint "Actual" zone behind the past points; the tooltip says "Actual" and the table marks those rows "(actual)" (rule 10.13; `actualLabel`, `todayLabel`, `actualSuffix` change the words). `plan: true` on a series draws it as a thin 1 px line in the strong neutral (`--color-text`), with a line key; `dashed` draws a dashed line: the person's choice, solid by default; the kit never assigns a dash or a meaning to it (A33, rule 10.13). `curve` (DV-U3, owner Dec 10): `"straight"` (default; period data, a straight segment never invents values) or `"smooth"` (a monotone curve along x that never overshoots a point; only for a continuous trend, never period totals; rule 10.13); the dotted `connectGaps` bridge stays straight. A KPI headline (Figma draws a big number above the plot) is screen content: the chart `subtitle` or a `StatCard` beside it, not a chart part (DV-U2, owner Dec 10).
 
-### chart-area · `AreaChart`
+### chart-area · `LineChart area`
+`area` on `LineChart` (CN-2 B, owner Dec 14). `AreaChart` is a deprecated alias until 3.0 (warns once).
 Use: Cumulative volume over time; zero-based; names at the line ends, or a vertical legend on the end side when they collide (square swatches). Gaps, `connectGaps`, `forecastFrom`, `plan` series (a line, no fill), `references` and `curve` (straight by default, `smooth` for a continuous trend, DV-U3) as `LineChart` (the fill breaks at a gap).
 
-### chart-histogram · `HistogramChart`
+### chart-histogram · `ColumnChart bins`
+`bins` on `ColumnChart` (CN-2 B, owner Dec 14; props under chart-column). `HistogramChart` is a deprecated alias until 3.0 (warns once).
 Use: Distribution of one measure across bins.
 
 ### chart-pie · `PieChart`
-Use: Parts of one whole with few slices. Prefer `chart-donut` (documented). Legend: a list beside the chart, names only (DV-U4b, owner Dec 10; rule 10.5): a slice too small for its ring label shows its % at the end of its row, and an amount (not a share) shows in every row; `legendValue` auto (default) | none | value; share labels on the bigger slices, in white or black by contrast; up to 7 slices + "Other"; colours follow the displayed order.
+Use: Parts of one whole with few slices. Prefer the ring, `donut` (chart-donut). Legend: a list beside the chart, names only (DV-U4b, owner Dec 10; rule 10.5): a slice too small for its ring label shows its % at the end of its row, and an amount (not a share) shows in every row; `legendValue` auto (default) | none | value; share labels on the bigger slices, in white or black by contrast; up to 7 slices + "Other"; colours follow the displayed order.
 
-### chart-donut · `DonutChart`
+### chart-donut · `PieChart donut`
+`donut` on `PieChart` (CN-2 B, owner Dec 14), with `centerValue` and `centerLabel` for the hole. `DonutChart` is a deprecated alias until 3.0 (warns once).
 Use: Share of a whole; slices largest → smallest clockwise from top; the legend is a list beside the chart, names only, plus the % of a slice too small for its ring label, or the amount when the value is an amount (DV-U4b, owner Dec 10; `legendValue`; rule 10.5); up to 7 slices + "Other"; colours follow the displayed order (slot 1 = largest). One layout for every donut, whatever its slice count: the list, never names and values on the ring (DV-U4, owner Dec 10; Figma's 2–3 slice layout is not used). Hover: the hovered slice stays in place and the others dim, no pop-out (DV-U5, rule 10.6).
 
 ### chart-scatter · `ScatterChart`
 Use: Relationship between two measures; clusters and outliers. Legend below (dot swatches); every point has a 24 hit area (rule 3.9).
 
-### chart-bubble · `BubbleChart`
-Use: Scatter with a third measure as size; the legend carries a size key (smallest and largest).
+### chart-bubble · `ScatterChart bubble`
+`bubble` on `ScatterChart` (CN-2 B, owner Dec 14); data items carry `size`. `BubbleChart` is a deprecated alias until 3.0 (warns once).
+Use: Scatter with a third measure as size; the legend carries a size key (smallest and largest). Bubbles keep the 85 % fill, so overlaps show, with a `--border-width-default` edge in the series colour that carries the 3:1 (8-U1 D, owner Dec 14).
 
 ### chart-heatmap · `HeatmapChart`
 Use: Ordered magnitude across a matrix, using a sequential ramp (`ramp` violet default | indigo | azure | teal | terracotta | rose, the ramp of the entity the chart shows; `classes` 5 or 9; rule 10.8). The legend is a scale bar below. Often the large card.
 
 ### chart-box-plot · `BoxPlotChart`
-**Beta, not reviewed (owner Dec 10):** may change (DV-7; built from the Figma shots, not yet through the data-viz review).
 Use: Comparing distributions side by side. Per category a box from Q1 to Q3 in slot 1 with the median line (`--color-data-viz-reference`), whiskers from min to max (outliers excluded) and outlier rings; an optional peer box beside it (`peer = { q1, median, q3 }`, the white reference colour, legend "Peer Q1–Q3 · median"). Zero-based value axis; hover or focus a category and the others dim (rule 10.6); the tooltip gives the median (with `delta`), Q1 to Q3, the outlier count and the peer median; the table view lists min, Q1, median, Q3, max, outliers and peer median. States as every chart (empty: pass `emptyTitle` "Insufficient data" / `emptyText`).
 
-### chart-radar
-Use: Profile of 3–6 options across 5–8 criteria.
+### chart-radar · `RadarChart`
+Use: Profile of 3–6 options across 5–8 criteria on one scale (DV-6 A, owner Dec 14; Figma radar template). `data` = one row per criterion, `series` = the options (categorical slots in order), `max` (the outer ring), `valueTicks` (rings), `optionLabel` (the table's first column). Each option is a closed 2 px outline with a 10 % fill of its colour, so overlaps show; rings and spokes are the 1 px gridlines. Legend below (hovering an option dims the others). The plot is one tab stop; arrow keys walk the criteria and the tooltip lists every option's value there. Table: options × criteria. Forced colours: one dash style per option.
 
 ### chart-waterfall · `WaterfallChart`
 Use: Bridge from a start value to an end value through increments. Totals neutral; increases and decreases on the diverging pair: the better side azure, the worse side rose (`better` = `increase` default, for value bridges · `decrease` for cost or risk bridges · `none` when there is no good or bad: increases rose, decreases azure); always signed + / − (rule 10.8).
 
 ### chart-treemap · `TreemapChart`
-**Beta, not reviewed (owner Dec 10):** may change (DV-8; built from the Figma shots, not yet through the data-viz review).
 Use: Hierarchical part-to-whole by area. Squarified tiles, grouped by `group` (groups laid out first, then their items, so a group stays together), a 1 card-colour gap between tiles. Each group takes a family (`groups[].color`, as `StackedColumnChart levels`); its biggest item takes the family's dark colour (the legend swatch) and the next ones step up the ramp. The legend names the groups (hovering one dims the others). Name and value sit inside a tile when they fit, in `--color-text` or `--color-text-inverse` by contrast (rule 10.11); hover or focus a tile and the others dim; the tooltip gives the value (with `delta`) and its `details` breakdown; arrow keys move between tiles. The table view lists item, group, value and share.
 
 ### chart-gauge · `GaugeChart`
 Use: One KPI against one reference value; the arc in slot 1, as thick as the donut ring, `--radius-mark` ends; the centre metric is the StatCard S value (rule 10.11).
+Marks (8-G1, owner Dec 14, option D): `target` and the peer median (`reference`) are the same length, centred on the band, 2 px `--color-text` with a `--color-border-chart-gap` halo; target solid, peer median dashed. The track shade is still open (owner, Dec 15).
 
 ### chart-funnel · `FunnelChart`
-Use: Drop-off across ordered stages.
+Use: Drop-off across ordered stages. Stages are solid (never opacity), each a step of the colour's own sequential ramp, picked as `StackedColumnChart levels` picks them (up to 4 stages 2 · 4 · 6 · 8, more every step); the outcome keeps its own slot (`outcomeColor`); labels take white or dark ink by colour (8-F1 C, owner Dec 14; rule 10.11).
 
 Legacy and domain charts (Chart List frame; no kit component; keys in figma.json). Built before the base; use one only to match an existing screen, otherwise build from the base + a core type. Each charts the metric in its name: chart-portfolio (by weight or budget), chart-projects, chart-strategic-objectives-breakdown, chart-strategic-objectives (five sets with the same name), chart-coverage-measure, Capex burn by quarter, chart-framework-coverage, investment value, scatter chart (use `chart-scatter`), the admin charts (chart-draft-disposition, chart-brief-to-decision, chart-cooper-findings, chart-needs-you-flags), the sponsor charts (chart-capital-by-cycle, chart-decisions-by-source, chart-benefits-realized, chart-risk-reduction) and the dashboard charts (planned-vs-actual, retained-risk-by-feeder, outage-minutes-vs-peers, capex-variance-by-project, feeders-by-outage-minutes, cost-per-km-vs-peer-range).
 

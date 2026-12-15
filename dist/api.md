@@ -673,6 +673,7 @@ Props: dashed (3/5 dash — median, reference lines; a dash on a data line is th
 **Tier:** Component
 **In handovers:** placed 165× (Plan, Explore) · usual: Type point 99%
 Figma: indicator-atom (4440:32643)
+Deprecated (V-INDICATOR, owner Dec 14; until 3.0, warns once): no chart, legend or screen uses it. A coloured key dot is IFS.LegendSwatch.
 Props: type default (8px data point) | selected (point + white ring) | intended-target (2×16 target tick), color = categorical slot (default 1) or data-viz token.
 `function DataVizIndicator({ type = 'default', color = 1, className, style, ...rest })`
 
@@ -772,15 +773,16 @@ Deprecated (2.0.8, until 3.0): forecast: true on a datum draws a normal solid ba
 one); plan: true draws a normal solid bar; forecastLabel is ignored.
 color (categorical slot or data-viz token; default 1), format(v) for values/axis, tooltip(datum, i) → DataVizTooltip props, valueTicks.
 Shell props (every chart): see ChartShell; among them legendPosition below | beside (2.0.7: where the legend sits; unset = the type's default, rule 10.5).
-`function ColumnChart(props)`
+bins (CN-2 B, owner Dec 14; was HistogramChart, Figma chart-histogram 9864:14012): the distribution of one measure across bins, drawn as
+contiguous zero-based columns 1 px apart. bins = the bin count (true = 10) with values = raw numbers, or binWidth; or data = pre-binned
+[{ label, value }] with bins set; binFormat(lo, hi) words the bin labels; valueLabel defaults to "Count".
+`function ColumnChart(propsIn)`
 
 ### HistogramChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: chart-histogram (9864:14012) — distribution of one measure across bins (contiguous zero-based columns, 1 px apart).
-Props: values = raw numbers + bins (count, default 10) or binWidth — or data = pre-binned [{ label, value }];
-binFormat(lo, hi) for bin labels, valueLabel (default 'Count'), + ColumnChart props.
-`function HistogramChart({ values, bins = 10, binWidth, binFormat, data, valueLabel = 'Count', ...props })`
+HistogramChart: deprecated alias of ColumnChart bins (CN-2 B, owner Dec 14; until 3.0, warns once). Its props are ColumnChart's; bins defaults to 10.
+`function HistogramChart({ bins = 10, ...props })`
 
 ### BarChart
 **Tier:** Component
@@ -851,36 +853,39 @@ both sides); every line stays solid; the tooltip says "Actual" and the table mar
 actualSuffix rename the words, rule 11.8).
 curve (DV-U3, owner Dec 10) 'straight' (default: period data, straight segments never invent values between points) | 'smooth' (monotone
 cubic along x, never overshooting a point: for continuous trends, not period totals). It shapes the lines, the area fill, the peer band and
-the reference line; a dotted connectGaps bridge stays straight. AreaChart takes it too.
+the reference line; a dotted connectGaps bridge stays straight. LineChart area takes it too.
+area (CN-2 B, owner Dec 14; was AreaChart, Figma chart-area 9863:12167): cumulative volume over time; zero-based; each series' fill fades
+from 45% to 0 of its colour.
 A KPI headline above the chart (Figma draws one, DV-U2) is screen content: the chart's subtitle or a StatCard, not a chart part.
 `function LineChart(props)`
 
 ### AreaChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: chart-area (9863:12167) — cumulative volume over time; zero-based; series fill fades from 45% to 0 of its colour.
-Props: as LineChart (zeroBased defaults to true; points hidden unless series.points, like every line: A34; curve straight|smooth, DV-U3).
+AreaChart: deprecated alias of LineChart area (CN-2 B, owner Dec 14; until 3.0, warns once). Figma chart-area (9863:12167) = LineChart area:
+cumulative volume over time, zero-based, each series' fill fades from 45% to 0 of its colour.
 `function AreaChart(props)`
 
 ### PieChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: chart-pie (9866:12309) — parts of one whole with few slices (prefer DonutChart). Slices largest → smallest clockwise from 12;
+Figma: chart-pie (9866:12309) — parts of one whole with few slices (prefer the ring, `donut`). Slices largest → smallest clockwise from 12;
 up to 7, then "Other"; colours follow the displayed order. The legend is a list beside the chart; share % labels sit on the bigger slices, so the
 list shows names only, plus the % of a slice too small for its label, or the amount when the value is an amount (DV-U4b, owner Dec 10; rule 10.5).
 The tooltip and the table view give every value.
 Props: data = [{ label, value, color?, opacity?, delta?, details? }], sort (default true), valueLabel, format, tooltip,
 legendValue auto (default, the rule above) | none (names only; small slices still show their %) | value (every row shows the formatted value). + shell props.
-`function PieChart(props) { return <RoundChart {...props} donut={false} />; }`
+donut (CN-2 B, owner Dec 14; was DonutChart, Figma chart-donut 9866:12774): the ring, the preferred share-of-a-whole chart; the hole carries
+the total: centerValue (big number) + centerLabel (caption under it). One layout for every donut, whatever the slice count: the list beside
+it, never names and values on the ring (DV-U4, owner Dec 10; rule 10.5). Hover: the others dim, the hovered slice stays in place (no
+pop-out; DV-U5, owner Dec 10; rule 10.6).
+`function PieChart({ donut = false, ...props }) { return <RoundChart {...props} donut={!!donut} />; }`
 
 ### DonutChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: chart-donut (9866:12774) — share of a whole; one legend beside it; the hole carries the total.
-One layout for every donut, whatever the slice count: the list beside it, never names and values on the ring (DV-U4, owner Dec 10; rule 10.5).
-Hover: the others dim, the hovered slice stays in place (no pop-out; DV-U5, owner Dec 10; rule 10.6).
-Props: as PieChart + centerValue (big number) + centerLabel (caption under it).
-`function DonutChart(props) { return <RoundChart {...props} donut />; }`
+DonutChart: deprecated alias of PieChart donut (CN-2 B, owner Dec 14; until 3.0, warns once).
+`function DonutChart(props)`
 
 ### ScatterChart
 **Tier:** Component
@@ -896,8 +901,9 @@ sizeLabel, tooltip, valueTicks. + shell props. Every point has at least a 24 px 
 ### BubbleChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: chart-bubble (9866:13788) — scatter with a third measure as bubble area. Props: as ScatterChart; data items carry `size`.
-`function BubbleChart(props) { return <ScatterChart {...props} bubble />; }`
+BubbleChart: deprecated alias of ScatterChart bubble (CN-2 B, owner Dec 14; until 3.0, warns once). Figma chart-bubble (9866:13788) =
+ScatterChart bubble: a third measure as bubble area; data items carry `size`.
+`function BubbleChart(props)`
 
 ### GaugeChart
 **Tier:** Component

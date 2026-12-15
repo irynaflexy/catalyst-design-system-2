@@ -2,14 +2,14 @@
 import sections from '../../gallery/charts.jsx';
 import { IFS } from '../../components/index.js';
 
-const section = sections.find(s => s.name === "HistogramChart");
+const section = sections.find(s => s.name === "ColumnChart bins");
 
 export default {
-  title: "Data Visualisation/HistogramChart",
-  component: IFS["HistogramChart"],
+  title: "Data Visualisation/ColumnChart bins",
+  component: IFS["ColumnChart bins"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** chart-histogram (9864:14012)\n\n\nUse: Distribution of one measure across bins." } },
+    docs: { description: { component: "**Figma:** chart-histogram (9864:14012)\n\n\n`bins` on `ColumnChart` (CN-2 B, owner Dec 14; props under chart-column). `HistogramChart` is a deprecated alias until 3.0 (warns once).\n\nUse: Distribution of one measure across bins." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=9864-14012"},
     
   },

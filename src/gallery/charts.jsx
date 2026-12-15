@@ -5,9 +5,9 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { DataVizBar, DataVizGroupedBar, DataVizLine, DataVizIndicator, ValueLabel, LegendSwatch, DataVizHeader, DataVizCard, DataVizTooltip,
-    ColumnChart, BarChart, GroupedColumnChart, StackedColumnChart, LineChart, AreaChart, PieChart, DonutChart, ScatterChart, BubbleChart,
-    GaugeChart, WaterfallChart, FunnelChart, RadarChart, HeatmapChart, HistogramChart, BoxPlotChart, TreemapChart, ProgressRing, EvidenceStrength } = IFS;
+  const { DataVizBar, DataVizGroupedBar, DataVizLine, ValueLabel, LegendSwatch, DataVizHeader, DataVizCard, DataVizTooltip,
+    ColumnChart, BarChart, GroupedColumnChart, StackedColumnChart, LineChart, PieChart, ScatterChart,
+    GaugeChart, WaterfallChart, FunnelChart, RadarChart, HeatmapChart, BoxPlotChart, TreemapChart, ProgressRing, EvidenceStrength } = IFS;
   const Row = ({ label, children, style }) => <div className="g-row" style={style}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Grid = ({ children, w = 558 }) => <div style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, ${w}px)`, gap: 'var(--space-600)', alignItems: 'start' }}>{children}</div>;
   const STATES = ['default', 'hover', 'cooper', 'loading', 'empty', 'no-results', 'error']; // D9 (2.0.6): every state keeps the card height
@@ -38,10 +38,7 @@ export default IFS_GALLERY;
     <Row label="vertical"><IFS.Inline gap="600" style={{ height: 60 }}><DataVizLine orientation="vertical" /><DataVizLine orientation="vertical" dashed /></IFS.Inline></Row>
   </> });
 
-  IFS_GALLERY.push({ name: 'DataVizIndicator', figma: 'indicator-atom (4440:32643)', render: () => <>
-    <Row label="types">{['default', 'selected', 'intended-target'].map(t => <DataVizIndicator key={t} type={t} />)}</Row>
-    <Row label="categorical slots">{[1, 2, 3, 4].map(c => <DataVizIndicator key={c} color={c} />)}</Row>
-  </> });
+  // DataVizIndicator is deprecated (V-INDICATOR, owner Dec 14; warns once): a key dot is LegendSwatch, so it has no section here.
 
   IFS_GALLERY.push({ name: 'ValueLabel', figma: 'value-label-atom (4440:32611)', render: () => <>
     <Row label="states">{['primary', 'secondary', 'tertiary', 'empty', 'loading'].map(s => <ValueLabel key={s} state={s}>{'{info}'}</ValueLabel>)}</Row>
@@ -158,13 +155,15 @@ export default IFS_GALLERY;
   </> });
 
   const risk = months.map((m, i) => ({ label: m, risk: [5.8, 6.2, 6.9, 6.4, 7.3, 7.9, 7.5, 8.2, 8.8, 8.4, 9.1, 8.4][i] * 1e6, peer: (5.2 + i * 0.17) * 1e6 }));
-  IFS_GALLERY.push({ name: 'AreaChart', figma: 'chart-area (9863:12167)', render: states(AreaChart, { title: 'Retained risk over time', data: risk, format: usdAxis,
+  // CN-2 B (owner Dec 14): Area, Donut, Bubble and Histogram are props of Line, Pie, Scatter and Column (the old names warn once).
+  const AreaLine = p => <LineChart area {...p} />, DonutPie = p => <PieChart donut {...p} />, BubbleScatter = p => <ScatterChart bubble {...p} />, BinColumns = p => <ColumnChart bins {...p} />;
+  IFS_GALLERY.push({ name: 'LineChart area', figma: 'chart-area (9863:12167)', render: states(AreaLine, { title: 'Retained risk over time', data: risk, format: usdAxis,
     series: [{ key: 'risk', label: 'Retained risk' }], referenceKey: 'peer' }, 9) });
 
   IFS_GALLERY.push({ name: 'PieChart', figma: 'chart-pie (9866:12309)', render: states(PieChart, { title: 'Spend share by asset type', format: usd, valueLabel: 'Spend',
     data: [{ label: 'Transformers', value: 48.6e6 }, { label: 'Lines', value: 34.6e6, delta: { text: '+2 pts vs FY25', direction: 'down' } }, { label: 'Substations', value: 26.9e6 }, { label: 'Other', value: 17.9e6, color: 'other' }] }, 1) });
 
-  IFS_GALLERY.push({ name: 'DonutChart', figma: 'chart-donut (9866:12774)', render: states(DonutChart, { title: 'Work orders by status', centerValue: '412', centerLabel: 'work orders', valueLabel: 'Work orders',
+  IFS_GALLERY.push({ name: 'PieChart donut', figma: 'chart-donut (9866:12774)', render: states(DonutPie, { title: 'Work orders by status', centerValue: '412', centerLabel: 'work orders', valueLabel: 'Work orders',
     data: [{ label: 'Done', value: 223 }, { label: 'In progress', value: 103 }, { label: 'Open', value: 62 }, { label: 'Cancelled', value: 24, color: 'other' }] }, 1) });
 
   const pts = [[20, 12], [23, 13.5], [26, 12.2], [43, 16], [53, 16.5], [75, 12.3], [75, 15.8], [92, 18.3], [95, 21.2], [120, 23.4], [121, 24.8], [150, 24.4], [160, 25], [190, 29.4]]
@@ -195,11 +194,11 @@ export default IFS_GALLERY;
     lowLabel: 'Fewer outages', highLabel: 'More outages', valueLabel: 'outages', columnLabelEvery: 2 }, [3, 8]) });
 
   const durations = Array.from({ length: 160 }, (_, i) => Math.round(30 + 90 * Math.abs(Math.sin(i * 12.9898) * 0.5 + Math.sin(i * 4.1) * 0.5)));
-  IFS_GALLERY.push({ name: 'HistogramChart', figma: 'chart-histogram (9864:14012)', render: states(HistogramChart, { title: 'Project duration distribution', values: durations, binWidth: 10,
+  IFS_GALLERY.push({ name: 'ColumnChart bins', figma: 'chart-histogram (9864:14012)', render: states(BinColumns, { title: 'Project duration distribution', values: durations, binWidth: 10,
     binFormat: a => `${a}`, valueLabel: 'Projects' }, 5) });
 
-  IFS_GALLERY.push({ name: 'BubbleChart', figma: 'chart-bubble (9866:13788)', render: () => <Grid>
-    <BubbleChart title="Cost vs duration, sized by customers" data={pts.filter(d => d.series === 'wip')} format={usdAxis} xUnit="days" xLabel="Duration" yLabel="Cost" sizeLabel="Customers (k)" />
+  IFS_GALLERY.push({ name: 'ScatterChart bubble', figma: 'chart-bubble (9866:13788)', render: () => <Grid>
+    <ScatterChart bubble title="Cost vs duration, sized by customers" data={pts.filter(d => d.series === 'wip')} format={usdAxis} xUnit="days" xLabel="Duration" yLabel="Cost" sizeLabel="Customers (k)" />
   </Grid> });
 
   // Not reviewed yet (owner Dec 10, DV-7 / DV-8; beta tag removed Dec 14): built from the Figma shots; may change after the data-viz review.

@@ -166,7 +166,7 @@ export default IFS_GALLERY;
   const CATALOG = [
     { id: 'yearlyInv', kind: 'chart', bare: true, ...CARDS[0], render: () => <IFS.StackedColumnChart format={usdAxis} height={220}
       data={forecast.map(f => ({ label: f.label, capital: f.value * 0.6, opex: f.value * 0.4 }))} series={[{ key: 'capital', label: 'Capital' }, { key: 'opex', label: 'OPEX' }]} /> },
-    { id: 'draftFy', kind: 'chart', bare: true, ...CARDS[1], render: () => <IFS.DonutChart height={220} centerValue="$7.1M" centerLabel="draft total" valueLabel="Draft forecast"
+    { id: 'draftFy', kind: 'chart', bare: true, ...CARDS[1], render: () => <IFS.PieChart donut height={220} centerValue="$7.1M" centerLabel="draft total" valueLabel="Draft forecast"
       data={forecast.map((f, i) => ({ label: f.label, value: f.value, color: ['muted-purple', 'teal', 'steel-blue', 'deep-green', 'rose'][i] }))} /> },
     { id: 'valueByMeasure', kind: 'wide', ...CARDS[2], render: () => (
       <IFS.Table columns={[{ key: 'm', title: 'Measure', width: '1fr' }, { key: 'you', title: 'Your company', align: 'end', width: 140 }, { key: 'peer', title: 'Peer avg', align: 'end', width: 120 }, { key: 'best', title: 'Best in class', align: 'end', width: 140 }]}

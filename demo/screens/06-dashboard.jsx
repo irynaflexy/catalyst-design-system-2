@@ -59,7 +59,7 @@ function DashboardLegend({ proj }) {
 
 function ScreenDashboard({ bp, height }) {
   const { AppShell, NavBar, SideNav, EntityHeader, Indicator, SegmentedControl, CooperChip, StatCard, DataVizCard,
-    BarChartItem, StackedColumnChart, DonutChart, ContextBar } = IFS;
+    BarChartItem, StackedColumnChart, PieChart, ContextBar } = IFS;
   const toast = useToast();
   const [nav, setNav] = React.useState('active');
   const [view, setView] = React.useState('overview');
@@ -118,7 +118,7 @@ function ScreenDashboard({ bp, height }) {
               <StackedColumnChart bare levels height={353} data={dashboardColumns[so]} series={dashboardLevels} />
             </DataVizCard>
             <DataVizCard title="Framework coverage by measure type" className="ifs-span-4">
-              <DonutChart bare data={dashboardCoverage} sort={false} height={300} valueLabel="Share" format={v => `${v}%`} />
+              <PieChart donut bare data={dashboardCoverage} sort={false} height={300} valueLabel="Share" format={v => `${v}%`} />
             </DataVizCard>
           </div>
 

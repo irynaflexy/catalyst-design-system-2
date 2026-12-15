@@ -18,6 +18,12 @@ const SERIES_MAX = 8;    // series per chart by default (D6)
 const SERIES_MAX_LABELLED = 12; // with direct labels (D6)
 
 const SLOTS = 12;
+// Old chart names (CN-2, owner Dec 14) and DataVizIndicator (V-INDICATOR): each still works until 3.0 and warns once per page load.
+const chartWarned = {};
+function chartDeprecated(name, msg) {
+  if (chartWarned[name] || typeof console === 'undefined') return;
+  chartWarned[name] = true; console.warn(`[IFS] ${name} is deprecated (until 3.0): ${msg}`);
+}
 const slotVar = n => `var(--color-data-viz-categorical-${n})`;
 const OTHER = 'var(--color-data-viz-other)';
 const WHITE = 'var(--color-data-viz-reference)'; // peer-median / reference marks
@@ -228,8 +234,10 @@ function DataVizLine({ dashed = false, orientation = 'horizontal', className, ..
 }
 
 // Figma: indicator-atom (4440:32643)
+// Deprecated (V-INDICATOR, owner Dec 14; until 3.0, warns once): no chart, legend or screen uses it. A coloured key dot is IFS.LegendSwatch.
 // Props: type default (8px data point) | selected (point + white ring) | intended-target (2×16 target tick), color = categorical slot (default 1) or data-viz token.
 function DataVizIndicator({ type = 'default', color = 1, className, style, ...rest }) {
+  chartDeprecated('DataVizIndicator', 'a coloured key dot is IFS.LegendSwatch.');
   return <span aria-hidden="true" className={IFS.cx('ifs-dv-indicator', `ifs-dv-indicator--${type}`, className)} style={{ '--dv-c': dvColor(color, 0, 4), ...style }} {...rest} />;
 }
 
@@ -986,7 +994,7 @@ function todayOf(data, forecastFrom) {
   return first > 0 ? first - 1 : null;
 }
 // The words are props (rule 11.8, whole strings for translation): actualLabel ('Actual'), todayLabel ('Today') and actualSuffix ('(actual)',
-// the table and screen-reader mark on past rows) on ColumnChart, LineChart and AreaChart.
+// the table and screen-reader mark on past rows) on ColumnChart and LineChart (area too).
 // The actual zone and the Today line. x = the Today line's x; top = the top of the label row (the zone reaches up behind "Actual").
 // DV-N2 (Nov 30, rule 10.13): when the zone is too narrow for "Actual" beside "Today", the label is dropped (the tooltip and table still
 // say Actual); it never drops into the plot.
@@ -1025,7 +1033,11 @@ const rangeRow = (d, format) => { const r = rangeOf(d); return { rl: r ? format(
 // one); plan: true draws a normal solid bar; forecastLabel is ignored.
 // color (categorical slot or data-viz token; default 1), format(v) for values/axis, tooltip(datum, i) → DataVizTooltip props, valueTicks.
 // Shell props (every chart): see ChartShell; among them legendPosition below | beside (2.0.7: where the legend sits; unset = the type's default, rule 10.5).
-function ColumnChart(props) {
+// bins (CN-2 B, owner Dec 14; was HistogramChart, Figma chart-histogram 9864:14012): the distribution of one measure across bins, drawn as
+// contiguous zero-based columns 1 px apart. bins = the bin count (true = 10) with values = raw numbers, or binWidth; or data = pre-binned
+// [{ label, value }] with bins set; binFormat(lo, hi) words the bin labels; valueLabel defaults to "Count".
+function ColumnChart(propsIn) {
+  const props = useBins(propsIn);
   const { data = [], valueLabel = 'Value', referenceLabel = 'Peer median', planLabel = 'Plan', rangeLabel = 'Peer range', color = 1, format = defaultFormat, tooltip, contiguous, valueTicks, forecastFrom,
     actualLabel = 'Actual', todayLabel = 'Today', actualSuffix = '(actual)' } = props;
   const hasRange = data.some(d => rangeOf(d));
@@ -1082,21 +1094,28 @@ function ColumnChart(props) {
   );
 }
 
-// Figma: chart-histogram (9864:14012) — distribution of one measure across bins (contiguous zero-based columns, 1 px apart).
-// Props: values = raw numbers + bins (count, default 10) or binWidth — or data = pre-binned [{ label, value }];
-// binFormat(lo, hi) for bin labels, valueLabel (default 'Count'), + ColumnChart props.
-function HistogramChart({ values, bins = 10, binWidth, binFormat, data, valueLabel = 'Count', ...props }) {
+// ColumnChart bins: raw values → [{ label, value }] bins (contiguous columns, valueLabel "Count" unless set). Without bins / binWidth the props pass through.
+function useBins(props) {
+  const { values, bins, binWidth, binFormat, data } = props;
+  const on = (bins != null && bins !== false) || binWidth != null;
+  const count = typeof bins === 'number' ? bins : 10;
   const binned = React.useMemo(() => {
-    if (data || !values || !values.length) return data || [];
+    if (!on || data || !values || !values.length) return data || [];
     const v = finite(values), lo = Math.min(...v), hi = Math.max(...v);
-    const w = binWidth || niceStep(hi - lo || 1, bins);
+    const w = binWidth || niceStep(hi - lo || 1, count);
     const start = Math.floor(lo / w) * w, n = Math.max(1, Math.ceil((hi - start) / w + 1e-9));
     const out = Array.from({ length: n }, (_, i) => ({ lo: start + i * w, hi: start + (i + 1) * w, value: 0 }));
     v.forEach(x => { out[Math.min(n - 1, Math.floor((x - start) / w))].value += 1; });
     const f = binFormat || ((a, b) => `${defaultFormat(a)}–${defaultFormat(b)}`);
     return out.map(b => ({ label: f(b.lo, b.hi), value: b.value }));
-  }, [data, values, bins, binWidth, binFormat]);
-  return <ColumnChart {...props} data={binned} valueLabel={valueLabel} contiguous />;
+  }, [on, data, values, count, binWidth, binFormat]);
+  return on ? { ...props, data: binned, valueLabel: props.valueLabel ?? 'Count', contiguous: true } : props;
+}
+
+// HistogramChart: deprecated alias of ColumnChart bins (CN-2 B, owner Dec 14; until 3.0, warns once). Its props are ColumnChart's; bins defaults to 10.
+function HistogramChart({ bins = 10, ...props }) {
+  chartDeprecated('HistogramChart', 'use <IFS.ColumnChart bins …> (same props).');
+  return <ColumnChart {...props} bins={bins} />;
 }
 
 // Figma: chart-bar (9862:12961) — horizontal bars for many categories, long labels or rankings (sort biggest → smallest).
@@ -1435,7 +1454,9 @@ function smoothPath(pts, lead = 'M') {
 // actualSuffix rename the words, rule 11.8).
 // curve (DV-U3, owner Dec 10) 'straight' (default: period data, straight segments never invent values between points) | 'smooth' (monotone
 // cubic along x, never overshooting a point: for continuous trends, not period totals). It shapes the lines, the area fill, the peer band and
-// the reference line; a dotted connectGaps bridge stays straight. AreaChart takes it too.
+// the reference line; a dotted connectGaps bridge stays straight. LineChart area takes it too.
+// area (CN-2 B, owner Dec 14; was AreaChart, Figma chart-area 9863:12167): cumulative volume over time; zero-based; each series' fill fades
+// from 45% to 0 of its colour.
 // A KPI headline above the chart (Figma draws one, DV-U2) is screen content: the chart's subtitle or a StatCard, not a chart part.
 function LineChart(props) {
   const { data = [], band, referenceKey, referenceLabel = 'Peer median', zeroBased = false, format = defaultFormat, tooltip, area = false, valueTicks,
@@ -1579,9 +1600,10 @@ function LineChart(props) {
   );
 }
 
-// Figma: chart-area (9863:12167) — cumulative volume over time; zero-based; series fill fades from 45% to 0 of its colour.
-// Props: as LineChart (zeroBased defaults to true; points hidden unless series.points, like every line: A34; curve straight|smooth, DV-U3).
+// AreaChart: deprecated alias of LineChart area (CN-2 B, owner Dec 14; until 3.0, warns once). Figma chart-area (9863:12167) = LineChart area:
+// cumulative volume over time, zero-based, each series' fill fades from 45% to 0 of its colour.
 function AreaChart(props) {
+  chartDeprecated('AreaChart', 'use <IFS.LineChart area …> (same props).');
   return <LineChart zeroBased {...props} area />;
 }
 
@@ -1681,19 +1703,23 @@ function RoundChart(props) {
   );
 }
 
-// Figma: chart-pie (9866:12309) — parts of one whole with few slices (prefer DonutChart). Slices largest → smallest clockwise from 12;
+// Figma: chart-pie (9866:12309) — parts of one whole with few slices (prefer the ring, `donut`). Slices largest → smallest clockwise from 12;
 // up to 7, then "Other"; colours follow the displayed order. The legend is a list beside the chart; share % labels sit on the bigger slices, so the
 // list shows names only, plus the % of a slice too small for its label, or the amount when the value is an amount (DV-U4b, owner Dec 10; rule 10.5).
 // The tooltip and the table view give every value.
 // Props: data = [{ label, value, color?, opacity?, delta?, details? }], sort (default true), valueLabel, format, tooltip,
 // legendValue auto (default, the rule above) | none (names only; small slices still show their %) | value (every row shows the formatted value). + shell props.
-function PieChart(props) { return <RoundChart {...props} donut={false} />; }
+// donut (CN-2 B, owner Dec 14; was DonutChart, Figma chart-donut 9866:12774): the ring, the preferred share-of-a-whole chart; the hole carries
+// the total: centerValue (big number) + centerLabel (caption under it). One layout for every donut, whatever the slice count: the list beside
+// it, never names and values on the ring (DV-U4, owner Dec 10; rule 10.5). Hover: the others dim, the hovered slice stays in place (no
+// pop-out; DV-U5, owner Dec 10; rule 10.6).
+function PieChart({ donut = false, ...props }) { return <RoundChart {...props} donut={!!donut} />; }
 
-// Figma: chart-donut (9866:12774) — share of a whole; one legend beside it; the hole carries the total.
-// One layout for every donut, whatever the slice count: the list beside it, never names and values on the ring (DV-U4, owner Dec 10; rule 10.5).
-// Hover: the others dim, the hovered slice stays in place (no pop-out; DV-U5, owner Dec 10; rule 10.6).
-// Props: as PieChart + centerValue (big number) + centerLabel (caption under it).
-function DonutChart(props) { return <RoundChart {...props} donut />; }
+// DonutChart: deprecated alias of PieChart donut (CN-2 B, owner Dec 14; until 3.0, warns once).
+function DonutChart(props) {
+  chartDeprecated('DonutChart', 'use <IFS.PieChart donut …> (same props).');
+  return <RoundChart {...props} donut />;
+}
 
 /* ------------------------------------------------------------------ scatter / bubble */
 
@@ -1767,8 +1793,12 @@ function ScatterChart(props) {
   );
 }
 
-// Figma: chart-bubble (9866:13788) — scatter with a third measure as bubble area. Props: as ScatterChart; data items carry `size`.
-function BubbleChart(props) { return <ScatterChart {...props} bubble />; }
+// BubbleChart: deprecated alias of ScatterChart bubble (CN-2 B, owner Dec 14; until 3.0, warns once). Figma chart-bubble (9866:13788) =
+// ScatterChart bubble: a third measure as bubble area; data items carry `size`.
+function BubbleChart(props) {
+  chartDeprecated('BubbleChart', 'use <IFS.ScatterChart bubble …> (same props).');
+  return <ScatterChart {...props} bubble />;
+}
 
 /* ------------------------------------------------------------------ gauge */
 
