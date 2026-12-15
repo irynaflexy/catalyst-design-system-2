@@ -1839,7 +1839,7 @@ function GaugeChart(props) {
   return (
     <ChartShell {...shellProps(props)} skeleton="ring" legend={legend} table={table}>
       <Plot p={p} label={props.title} tip={tip} n={1} pick={pick} describe={() => `${valueLabel}: ${format(value)}${target != null ? `, ${targetLabel} ${format(target)}` : ''}`}>
-        {/* the gauge track stays --color-border-soft: the progress bar and ring moved to --color-border (6-R1 E, Dec 10); the gauge may follow later (8-G1, group 8) */}
+        {/* the gauge track stays --color-border-soft (8-G1 A, owner Dec 15): visible enough without 3:1, the value is printed and in the table; bar and ring use --color-border (6-R1 E) */}
         <path d={value > min ? band(value, max, GAP_MARK) : band(min, max)} fill="var(--color-border-soft)" stroke="var(--color-border-soft)" strokeWidth={2 * R_MARK} strokeLinejoin="round" className="ifs-chart__gauge-track" />
         {value > min && <path d={band(min, value)} fill={dvColor(color)} stroke={dvColor(color)} strokeWidth={2 * R_MARK} strokeLinejoin="round" className="ifs-chart__gauge-arc" />}
         {[[reference, true], [target, false]].map(([v, dashed]) => v != null && <g key={dashed ? 'ref' : 'target'} aria-hidden="true">

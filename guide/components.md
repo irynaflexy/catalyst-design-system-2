@@ -655,7 +655,7 @@ Use: Building block of `RadarChart`: comparing 3–6 options across 5–8 criter
 ### progress-bar-molecule · `ProgressBar`
 Use: Linear progress for measurable work (uploads, steps). `value` takes the real value, any number 0–100 (DV-U7, owner Dec 10): Figma's fixed steps (0, 10, 20, 40, 50, 60, 80, 100) are drawing variants only; never round a value to them.
 Long tasks (owner Dec 10, 6-B; rule 8.23: over 10 s, say what and how far): `title` (Label/M/medium, `--color-text`, above the bar at the start; it names the progressbar, else `label`), `valueText` (at the end of the same row, `--color-text-soft`, tabular, e.g. "520 of 1,240"; absent with `showValue`, the % shows there), `helper` (Body/S/regular below, `--color-text-soft`), `indeterminate` (unknown length: a ~30% segment slides from start to end, looping; with reduced motion a still partial bar; no `aria-valuenow`), `status="error"` (the bar keeps its value, the fill `--color-icon-danger`, the helper `--color-text-danger`). No success state: a toast says it finished. With none of these it is the plain bar as before.
-Track (owner Dec 10, 6-R1 E): bar and ring share one track, `--color-border` (the line role) in both themes (Light 1.61, Dark 2.04 on cards; tertiary was 1.17 / 1.59, too faint). The gauge track is group 8 (8-G1) and may follow later.
+Track (owner Dec 10, 6-R1 E): bar and ring share one track, `--color-border` (the line role) in both themes (Light 1.61, Dark 2.04 on cards; tertiary was 1.17 / 1.59, too faint). The gauge keeps `--color-border-soft` for its empty part (8-G1 A, owner Dec 15).
 `announce` (opt-in, DV-1, Dec 10): a polite live region says the label and the milestone once each at 25, 50, 75 and 100 %; nothing while indeterminate.
 
 ### progress-ring-molecule · `ProgressRing`
@@ -750,7 +750,7 @@ Use: Hierarchical part-to-whole by area. Squarified tiles, grouped by `group` (g
 
 ### chart-gauge · `GaugeChart`
 Use: One KPI against one reference value; the arc in slot 1, as thick as the donut ring, `--radius-mark` ends; the centre metric is the stat card S value (rule 10.11).
-Marks (8-G1, owner Dec 14, option D): `target` and the peer median (`reference`) are the same length, centred on the band, 2 px `--color-text` with a `--color-border-chart-gap` halo; target solid, peer median dashed. The track shade is still open (owner, Dec 15).
+Marks (8-G1, owner Dec 14, option D): `target` and the peer median (`reference`) are the same length, centred on the band, 2 px `--color-text` with a `--color-border-chart-gap` halo; target solid, peer median dashed. The empty part stays `--color-border-soft` (owner Dec 15, option A): clearly visible without 3:1, since the value is printed and in the table view.
 
 ### chart-funnel · `FunnelChart`
 Use: Drop-off across ordered stages. Stages are solid (never opacity), each a step of the colour's own sequential ramp, picked as `StackedColumnChart levels` picks them (up to 4 stages 2 · 4 · 6 · 8, more every step); the outcome keeps its own slot (`outcomeColor`); labels take white or dark ink by colour (8-F1 C, owner Dec 14; rule 10.11).
