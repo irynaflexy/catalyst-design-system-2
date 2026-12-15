@@ -821,7 +821,7 @@ Use: Measurable work (uploads, steps, known duration). For long tasks add `title
 ## Comments (pattern page)
 
 ### comment-input-atom · `CommentComposer`
-Use: The comment input pill; modes switch without clearing the draft; Cooper mode has an orange border (attribution). Its buttons (Draft with Cooper, Dictate, Send) are 32 with the same 4 gap between each (`--space-100`; owner Dec 15, CM-U2 B).
+Use: The comment input, styled as a text field (11-M1 F, owner Dec 15: input fill, `--radius-control`, the bottom field line; the edit box matches); modes switch without clearing the draft; Cooper mode has an orange border (attribution). Its buttons (Draft with Cooper, Dictate, Send) are 32 with the same 4 gap between each (`--space-100`; owner Dec 15, CM-U2 B).
 
 ### comment-input-molecule · `CommentComposer`
 Use: Input + current-user avatar; used inline on the canvas next to an anchor.

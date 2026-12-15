@@ -104,7 +104,7 @@
 /* ⋯ menu list (single-select-list-molecule, 160 wide), portalled to <body> */
 
 /* ================= CommentComposer — comment-input-atom (2290:15642) / -molecule (1660:10933) ================= */
-.ifs-composer{position:relative;flex:1;min-width:0;box-sizing:border-box;border-radius:var(--radius-pill);background:var(--color-background-neutral-soft);cursor:text}
+.ifs-composer{position:relative;flex:1;min-width:0;box-sizing:border-box;border-radius:var(--radius-control);background:var(--color-background-neutral-soft);cursor:text} /* owner Dec 15 (11-M1 F): the text field shape, not a pill; pill ends stay for AI (Smart Search, Cooper chat) */
 .ifs-composer__inner{display:flex;flex-direction:column}
 .ifs-composer__row{display:flex;align-items:center;gap:var(--space-100);padding-block:var(--space-100);padding-inline:calc(var(--space-100) + var(--space-200)) var(--space-100)}
 .ifs-composer__input{flex:1;min-width:0;height:var(--size-20);margin:var(--space-150) 0;padding:0;border:0;outline:0;resize:none;background:transparent;overflow:hidden;
@@ -112,8 +112,13 @@
 .ifs-composer__input::placeholder{color:var(--color-text-placeholder)}
 .ifs-composer__buttons{display:flex;align-items:center;flex:none;gap:var(--space-100)} /* owner Dec 15, CM-U2 B: the same 4 gap between every button (Dictate sat against Send) */
 .ifs-composer:focus-within{box-shadow:var(--focus-ring)}
-/* Multi line: --radius-control (4: a field inside a floating card, Nov 24), text padding 14/16, buttons row padding 8 right-aligned */
-.ifs-composer--multi{border-radius:var(--radius-control)}
+/* 11-M1 F (owner Dec 15): the comment field and the edit field take the field styling (G2 C3, forms.css): input fill, no outline at rest,
+   a straight 1 px bottom line (--color-border-input-strong; hover -strong-hover; while in the field --color-border-input-focus + the focus ring). Cooper mode keeps its own ring. */
+:is(.ifs-composer:not(.ifs-composer--cooper),.ifs-comment-edit){--line:var(--color-border-input-strong);background-color:var(--color-background-input);
+  background-image:linear-gradient(var(--line),var(--line));background-repeat:no-repeat;background-size:100% var(--border-width-default);background-position:center bottom}
+:is(.ifs-composer:not(.ifs-composer--cooper),.ifs-comment-edit):hover{--line:var(--color-border-input-strong-hover)}
+:is(.ifs-composer:not(.ifs-composer--cooper),.ifs-comment-edit):focus-within{--line:var(--color-border-input-focus)}
+/* Multi line (same --radius-control since 11-M1 F, Dec 15): text padding 14/16, buttons row padding 8 right-aligned */
 .ifs-composer--multi .ifs-composer__row{padding:var(--size-14) var(--space-400) 0}
 .ifs-composer--multi .ifs-composer__input{margin:0}
 .ifs-composer--multi .ifs-composer__inner > .ifs-composer__buttons{justify-content:flex-end;padding:var(--space-200)}
@@ -127,7 +132,7 @@
   background:linear-gradient(225deg,var(--color-cooper-text),var(--color-text));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.ifs-composer--cooper.ifs-composer--multi::after{border-radius:calc(var(--radius-control) + var(--cooper-ring-out))}
+.ifs-composer--cooper::after{border-radius:calc(var(--radius-control) + var(--cooper-ring-out))} /* 11-M1 F: one shape, single and multi line */
 .ifs-composer--cooper .ifs-composer__row{gap:var(--space-200)}
 /* .ifs-composer__cooper is IFS.IconButton ghost S (Nov 19) */
 .ifs-composer--disabled{cursor:not-allowed}

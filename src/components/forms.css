@@ -238,7 +238,7 @@ legend.ifs-field__label{padding:0;float:none}
 /* G2 fields, C3 (Nov 25; solid core 450 since Dec 3, was white 30): fields keep their rounded corners and fill; a straight 1 px line runs the full bottom edge as a
    background layer, clipped by the corners (no curl); hover core 550; active core 600 (Dec 3, solid, rule 1.4); no outline at rest (focus = the ring); in the error state the line is
    removed and the danger outline alone marks the field. Field, Select (M–XL; the quiet variant has no line), Combobox, MultiSelect, DatePicker, RangeField,
-   RoleSelect. Search and Search cooper (SR-8, owner Dec 9) read the same --line colours but draw them as a full 1 px inside edge with no fill and
+   RoleSelect, and the comment composer and edit box (activity.css, 11-M1 F Dec 15). Search and Search cooper (SR-8, owner Dec 9) read the same --line colours but draw them as a full 1 px inside edge with no fill and
    no bottom line (after this block). The Cooper message input keeps its --color-border-strong outline. Check Safari and Firefox before release. */
 :is(.ifs-field__control,.ifs-select__field,.ifs-search,.ifs-range-field,.ifs-select--xl .ifs-select__trigger,.ifs-role-select__trigger,.ifs-smart-search__field){
   --line:var(--color-border-input-strong);

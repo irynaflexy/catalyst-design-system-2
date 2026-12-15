@@ -207,11 +207,11 @@ Docked panels sit flush against the content-area edge; the page beside them keep
 | Radius role | Value | Use |
 |---|---|---|
 | `--radius-mark` | 2 | small marks |
-| `--radius-control` | 4 | every control at every size, segmented controls, menu items, tooltip; multi-line fields inside floating cards (the comment composer and edit box, chat bubbles, chat input and chat bar once they hold more than one line; on one line they are pills, `--radius-pill`) |
+| `--radius-control` | 4 | every control at every size, segmented controls, menu items, tooltip; every text field, including the comment composer and edit box on one line or more (11-M1 F, owner Dec 15); multi-line chat bubbles, and the Cooper chat input and chat bar once they hold more than one line (on one line they are pills, `--radius-pill`) |
 | `--radius-card` | 4 | every card, the table card |
 | `--radius-floating` | 8 | popover, menu list, select list, toast notification, inline notification, modal, drawer, floating bar, comment thread |
 | `--radius-floating-l` | 12 | Cooper chat and the agent window |
-| `--radius-pill` | full | chips, badges, avatars, switch, counters |
+| `--radius-pill` | full | chips, badges, avatars, switch, counters; **inputs only for AI** (owner Dec 15): Smart Search and the one-line Cooper chat input and bar. Other fields never take pill ends. |
 
 | Border-width role | Value | Use |
 |---|---|---|
