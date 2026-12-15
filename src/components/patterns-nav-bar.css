@@ -114,6 +114,39 @@
 .ifs-home-row-card.is-dragging{z-index:var(--z-index-max);background:var(--color-surface-raised-hover);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong);cursor:grabbing;user-select:none}
 .ifs-home-row-card__drop{position:absolute;z-index:var(--z-index-max);inset-inline:0;transform:translateY(-50%)}
 
+/* ---------- HomeRowList: layout 3 (HOME-ROW, owner Dec 14; reference home-layouts-dec14.html) ----------
+   The top item a large card (HomeRowCard type="lead"); items 2 onward one-line rows inside one list box (type="compact"). The whole item is
+   the link (the stretched __open); the chevron is only a sign. Hover and pressed fills are the card's (rule 7.1); focus = the ring round the item. */
+.ifs-home-list{display:flex;flex-direction:column;gap:var(--space-300);min-width:0}
+.ifs-home-list__rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-radius:var(--radius-card);overflow:hidden;
+  background:var(--color-surface-secondary);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft) /* B1: the list box draws the card line */}
+.ifs-home-list__item{display:block;min-width:0}
+.ifs-home-list__item + .ifs-home-list__item{box-shadow:inset 0 var(--border-width-default) 0 var(--color-border-soft)} /* the line between rows */
+.ifs-home-row-card--lead{flex-direction:column;gap:var(--space-300);padding:var(--space-500)}
+.ifs-home-row-card--compact{display:grid;grid-template-columns:var(--size-72) minmax(0,1fr) auto auto auto;align-items:center;column-gap:var(--space-300);
+  min-height:var(--size-target-min);padding-block:var(--space-200);padding-inline:0 var(--space-400);border-radius:0;background:transparent;box-shadow:none}
+.ifs-home-row-card--compact:hover,.ifs-home-row-card--compact[data-state=hover]{background:var(--color-surface-raised-hover)}
+.ifs-home-row-card--compact:active,.ifs-home-row-card--compact[data-state=pressed]{background:var(--color-surface-raised-pressed)}
+.ifs-home-row-card--compact:has(> .ifs-home-row-card__open:focus-visible),.ifs-home-row-card--compact[data-state=focus]{box-shadow:var(--focus-ring)} /* the inner half of the ring shows inside the list box */
+.ifs-home-row-card:is(.ifs-home-row-card--lead,.ifs-home-row-card--compact) .ifs-home-row-card__rank{width:auto;padding:0;justify-content:center;align-items:center}
+.ifs-home-row-card--lead .ifs-home-row-card__rank{justify-content:flex-start}
+.ifs-home-row-card__lead-head{display:flex;align-items:center;gap:var(--space-200);min-width:0;min-height:var(--size-target-min)}
+.ifs-home-row-card__lead-head > .ifs-badge,.ifs-home-row-card--compact > .ifs-badge{flex:none}
+.ifs-home-row-card__end{margin-inline-start:auto;display:inline-flex;align-items:center;gap:var(--space-100);position:relative;z-index:2;color:var(--color-icon-soft)}
+.ifs-home-row-card__sign{flex:none;pointer-events:none}
+.ifs-home-row-card--lead .ifs-home-row-card__rank-lead,.ifs-home-row-card__lead-head > :not(.ifs-home-row-card__end){position:relative;z-index:2} /* above the link: the handle, avatar and pin */
+.ifs-home-row-card--compact .ifs-home-row-card__rank-lead{position:relative;z-index:2}
+.ifs-home-row-card--lead > .ifs-home-row-card__title{margin:0;white-space:normal;font:var(--font-heading-h4-semibold);letter-spacing:var(--font-heading-h4-semibold-tracking) /* Heading/H4 */}
+.ifs-home-row-card--lead > .ifs-home-row-card__desc{white-space:normal;color:var(--color-text-soft)}
+.ifs-home-row-card--lead > .ifs-home-row-card__metrics{gap:var(--space-600)}
+.ifs-home-row-card--lead .ifs-home-row-card__metric,.ifs-home-row-card--lead .ifs-home-row-card__metric+.ifs-home-row-card__metric{width:auto;padding:0}
+.ifs-home-row-card__why{margin:0;display:flex;align-items:center;gap:var(--space-150);color:var(--color-text-soft);
+  font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking) /* Body/S/regular: Cooper's line */}
+.ifs-home-row-card__why > .ifs-icon{flex:none}
+.ifs-home-row-card__lead-media{position:relative;z-index:2;min-width:0;border-radius:var(--radius-control);overflow:hidden} /* room for a map (its own controls stay usable) */
+.ifs-home-row-card--compact > .ifs-home-row-card__title{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
+.ifs-home-row-card--compact > .ifs-home-row-card__value{min-inline-size:var(--size-72);text-align:end} /* the cost lines up from row to row */
+
 /* ---------- NotificationTray (Notifications handover 2:111967): the floating drawer the bell opens ---------- */
 /* Owner Dec 10: the medium panel width (--layout-region-panel-m, 440; 380 was tried and felt cramped); the tray fill is its own role (--color-surface-notification-tray:
    Dark the level 2 glass, Light the page colour at 85%), the drawer's blur behind it; the popover layer (rules.md layer table). */
@@ -133,3 +166,10 @@
 .ifs-notification-tray__tabs .ifs-segmented--full .ifs-segmented__item{flex:1 0 auto;white-space:nowrap}
 .ifs-notification-tray__end{margin:0;padding:var(--space-300) 0 var(--space-100);text-align:center;color:var(--color-text-soft);
   font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular; text soft (owner Dec 10: readable over a light screen behind the glass) */
+/* Layout 3 below 600 (WCAG 1.4.10): a row keeps rank, title and the sign on its first line; stage and cost wrap under the title. */
+@media (max-width:37.4375rem){
+  .ifs-home-row-card--compact{grid-template-columns:var(--size-72) minmax(0,1fr) auto;row-gap:var(--space-100)}
+  .ifs-home-row-card--compact > .ifs-home-row-card__title{grid-column:2;white-space:normal}
+  .ifs-home-row-card--compact > .ifs-badge,.ifs-home-row-card--compact > .ifs-home-row-card__value{grid-column:2;grid-row:auto;justify-self:start;text-align:start}
+  .ifs-home-row-card--compact > .ifs-home-row-card__end{grid-column:3;grid-row:1}
+}

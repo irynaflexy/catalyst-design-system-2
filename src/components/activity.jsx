@@ -366,7 +366,7 @@ function CommentMentionMenu({ people = [], query = '', activeIndex = 0, onPick, 
         <div className="ifs-popover__content ifs-scroll">
           <div className="ifs-cmention__list" role="listbox" id={id} aria-label="Mention someone">
             {list.map((p, i) => (
-              <IFS.ContentCard key={p.name} size="s" role="option" id={`${id}-${i}`} tabIndex={-1} aria-selected={i === activeIndex} title={p.name} description={p.role}
+              <IFS.Card kind="content" key={p.name} size="s" role="option" id={`${id}-${i}`} tabIndex={-1} aria-selected={i === activeIndex} title={p.name} description={p.role}
                 avatar={{ name: p.name, ...p.avatar, size: 'm' }} state={i === activeIndex ? 'hover' : undefined}
                 onMouseEnter={() => onActiveChange && onActiveChange(i)} onMouseDown={e => e.preventDefault()} onClick={() => onPick && onPick(p)} />
             ))}
@@ -601,7 +601,16 @@ function CommentThread({ number = '#00', comments, defaultComments = [], onComme
 
 /* ===================================================== People & files (legacy cards) ===================================================== */
 
+// Deprecated people cards (owner Dec 14): each still works until 3.0 and warns once per page load.
+const peopleWarned = {};
+function peopleDeprecated(name, msg) {
+  if (peopleWarned[name] || typeof console === 'undefined') return;
+  peopleWarned[name] = true; console.warn(`[IFS] ${name} is deprecated (until 3.0): ${msg}`);
+}
+
 // Figma: user-card (1440:5059) — a specific card for a person on an item (assigned / owner).
+// Deprecated (USER-CARD, owner Dec 14; until 3.0, warns once): no Figma file, handover or pattern uses it. A row about one person is
+// IFS.CollaboratorRow.
 // Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label; default follows type: "Assigned" /
 // "Owner", CD-12; null hides it), date (owner: under the badge), checked (show-checkmark-icon), onEdit (assigned: edit icon-button),
 // loading, state hover|drag|focus (gallery), onClick.
@@ -609,6 +618,7 @@ function CommentThread({ number = '#00', comments, defaultComments = [], onComme
 // CD-10: draggable (assigned; HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button ("Move {name}"): Space picks it up,
 // arrows move, Space drops, Esc cancels, announced (IFS.useCardMove; onMove({ col, row }), onMoveEnd({ col, row, cancelled })).
 function UserCard({ type = 'assigned', name, position, avatar, badge, date, checked, onEdit, loading, state, onClick, draggable, onMove, onMoveEnd, className, style, ...rest }) {
+  peopleDeprecated('UserCard', 'a row about one person is IFS.CollaboratorRow.');
   const owner = type === 'owner';
   const label = badge === undefined ? (owner ? 'Owner' : 'Assigned') : badge;
   const gripRef = React.useRef(null);
@@ -645,12 +655,16 @@ function UserCard({ type = 'assigned', name, position, avatar, badge, date, chec
 }
 
 // Figma: collaborator (1440:6097) — a specific row for a person on the collaborators list (CD-19, Dec 10).
+// Deprecated (CN-10 B + USER-CARD note, owner Dec 14; until 3.0, warns once): the kit built this row twice; the one row is
+// IFS.CollaboratorRow (person { name, title, avatar, status joined|awaiting|suggested … }, control, onRoleChange, onAdd, onRemove).
+// Collaborator keeps its own drawing until 3.0, because its free `roles` list has no CollaboratorRow equivalent.
 // CD-13 (Figma refresh Dec 9): the row is not a Tab stop and has no action of its own: it is a group named by the person; its role select
 // and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus.
 // Props: type joined|awaiting|recommended, name, position, avatar = Avatar props (default: Green joined, Awaiting, Black recommended),
 // role / defaultRole / roles / onRoleChange (dropdown-item; joined + awaiting), iconButton = { icon, label, onClick } (show-icon-button),
 // onAdd (recommended: "+" shown on hover/focus), loading, state hover|focus (gallery).
 function Collaborator({ type = 'joined', name, position, avatar, role, defaultRole, roles, onRoleChange, iconButton, onAdd, loading, state, className, ...rest }) {
+  peopleDeprecated('Collaborator', 'the one person row is IFS.CollaboratorRow.');
   const avType = type === 'joined' ? 'green' : type === 'awaiting' ? 'awaiting' : 'black';
   return (
     <div className={actCx('ifs-collab', `ifs-collab--${type}`, className)} data-state={state} aria-busy={loading || undefined}
@@ -703,6 +717,7 @@ function FileCardName({ name }) {
   return cut ? <IFS.Tooltip content={s} arrow="left">{text}</IFS.Tooltip> : text;
 }
 
+// Card kind="file" (CN-5, owner Dec 14). IFS.FileCard is a deprecated alias until 3.0 (same props; warns once per page load).
 // Figma: file-card (1440:5465) — legacy ("Documents"; guide: "can be content-card-organism"). CD-14: the open button has a pressed step.
 // Props: name (long names truncate in the middle, full name as tooltip), date, error (State=error: red tile + delete / retry),
 // loading, onDownload (shown on hover/focus), onDelete, onRetry, onClick (open), actions (node replacing the right-hand buttons,
@@ -745,6 +760,8 @@ function FileCard({ name, date, error, loading, onDownload, onDelete, onRetry, o
   );
 }
 
+// Card kind="version" (CN-5, owner Dec 14; the "Ready to publish" card, not the version history entry). IFS.VersionCard is a deprecated
+// alias until 3.0 (same props; warns once per page load).
 // Figma: version-card (2104:4022) — legacy (guide: "can be content-card-organism").
 // Props: label (caption, default "Ready to publish"), items = [{ name, type (indicator colour, default orange), meta }] (the List slot),
 // secondaryAction / primaryAction = Button props incl. children (default "Schedule" / "Publish"), loading, state hover (gallery).
@@ -781,8 +798,10 @@ function VersionCard({ label = 'Ready to publish', items = [], secondaryAction =
 
 Object.assign(IFS, { CommentMentionMenu,
   TimelineMarker, TimelineConnector, TimelineItem, Timeline, ApprovalChain, VersionEntry, VersionHistory,
-  Comment, CommentComposer, CommentThread, UserCard, Collaborator, FileCard, VersionCard,
+  Comment, CommentComposer, CommentThread, UserCard, Collaborator,
+  FileCard: IFS.cardAlias('FileCard', 'file', FileCard), VersionCard: IFS.cardAlias('VersionCard', 'version', VersionCard),
 });
+Object.assign(IFS.cardKinds, { file: FileCard, version: VersionCard }); // Card kind="file" | "version" (CN-5)
 export { CommentMentionMenu,
   TimelineMarker, TimelineConnector, TimelineItem, Timeline, ApprovalChain, VersionEntry, VersionHistory,
   Comment, CommentComposer, CommentThread, UserCard, Collaborator, FileCard, VersionCard,

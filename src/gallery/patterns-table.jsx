@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { SmartSearch, SearchModal, SearchCard, FollowButton, ColumnFilter, CollaborationBadge, TruncatedText,
+  const { SearchModal, SearchCard, FollowButton, ColumnFilter, CollaborationBadge, TruncatedText,
     TableToolbar, ColumnSettings, RecordPreview, DataTable } = IFS;
   const Row = ({ label, children }) => <div className="g-row"><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Cell = ({ title, children, w = 376 }) => (
@@ -32,28 +32,29 @@ export default IFS_GALLERY;
     </IFS.Stack>
   );
 
-  // ── SmartSearch ──
-  IFS_GALLERY.push({ name: 'SmartSearch', figma: 'smart-search-organism (2145:3758)', render: () => {
+  // ── Search cooper (J-1, owner Dec 14; was SmartSearch, now a deprecated alias) ──
+  const CooperSearch = p => <IFS.Search cooper {...p} />;
+  IFS_GALLERY.push({ name: 'Search cooper', figma: 'smart-search-organism (2145:3758)', render: () => {
     const ph = 'Search strategy frameworks';
     return <>
       <IFS.Inline gap="600" align="start" wrap style={grid}>
         {['text', 'voice'].map(t => (
           <IFS.Stack gap="400" key={t}>
             <span className="t-label-m-medium" style={{ color: 'var(--color-text-softer)' }}>Type={t}</span>
-            <SmartSearch type={t} placeholder={ph} />
-            <SmartSearch type={t} placeholder={ph} state="hover" />
-            <SmartSearch type={t} placeholder={ph} state="pressed" listening={t === 'voice'} />
-            <SmartSearch type={t} placeholder={ph} state="pressed" defaultValue={t === 'voice' ? 'Strategy…' : 'Strategy'} />
-            <SmartSearch type={t} placeholder={ph} defaultValue="Strategy plan" />
-            <SmartSearch type={t} placeholder={ph} state="pressed" defaultValue="Explain how our current pricing model impacts different customer segments" />
-            <SmartSearch type={t} placeholder={ph} disabled />
-            {t === 'voice' && <SmartSearch type={t} placeholder={ph} recording defaultValue="Show the feeders" />}
-            <SmartSearch type={t} placeholder={ph} state="focus" />
+            <CooperSearch type={t} placeholder={ph} />
+            <CooperSearch type={t} placeholder={ph} state="hover" />
+            <CooperSearch type={t} placeholder={ph} state="pressed" listening={t === 'voice'} />
+            <CooperSearch type={t} placeholder={ph} state="pressed" defaultValue={t === 'voice' ? 'Strategy…' : 'Strategy'} />
+            <CooperSearch type={t} placeholder={ph} defaultValue="Strategy plan" />
+            <CooperSearch type={t} placeholder={ph} state="pressed" defaultValue="Explain how our current pricing model impacts different customer segments" />
+            <CooperSearch type={t} placeholder={ph} disabled />
+            {t === 'voice' && <CooperSearch type={t} placeholder={ph} recording defaultValue="Show the feeders" />}
+            <CooperSearch type={t} placeholder={ph} state="focus" />
           </IFS.Stack>
         ))}
       </IFS.Inline>
-      <Row label="size s (28, explore-header)"><SmartSearch size="s" width={248} placeholder="Search" /><SmartSearch size="s" width={248} defaultValue="Northgate" /></Row>
-      <Row label="live, with suggestions"><div style={{ height: 300 }}><SmartSearch placeholder="Search ideas" suggestions={QUESTIONS} onSubmit={v => IFS.toast({ title: `Asked: ${v}` })} /></div></Row>
+      <Row label="size s (28, explore-header)"><CooperSearch size="s" width={248} placeholder="Search" /><CooperSearch size="s" width={248} defaultValue="Northgate" /></Row>
+      <Row label="live, with suggestions"><div style={{ height: 300 }}><CooperSearch placeholder="Search ideas" suggestions={QUESTIONS} onSubmit={v => IFS.toast({ title: `Asked: ${v}` })} /></div></Row>
     </>;
   } });
 
@@ -136,7 +137,7 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'TableToolbar', figma: 'table card bar [patterns] (95:106479)', render: () => (
     <div style={{ width: 1000, padding: 'var(--space-400)', borderRadius: 'var(--radius-floating)', background: 'var(--color-surface-secondary)' }}>
       <TableToolbar filter={<IFS.SegmentedControl size="m" aria-label="Filter ideas" options={[{ value: 'all', label: 'All ideas', counter: 11 }, { value: 'p', label: 'Project ideas', counter: 8 }, { value: 'g', label: 'Program ideas', counter: 3 }]} />}
-        search={<SmartSearch placeholder="Search ideas" />} onConfigure={() => {}} />
+        search={<CooperSearch placeholder="Search ideas" />} onConfigure={() => {}} />
     </div>
   ) });
 
@@ -196,7 +197,7 @@ export default IFS_GALLERY;
     <h3 className="t-heading-h2-medium" style={{ margin: '0 0 var(--space-150)', color: 'var(--color-text)' }}>{r.name}</h3>
     <IFS.Indicator type={r.status.type}>{r.status.label}</IFS.Indicator>
     <p className="t-body-l-regular" style={{ color: 'var(--color-text-soft)' }}>7 aging feeders serve Ridgeview Village and about 9,400 customers. Reliability risk is rising, flagged before failure, with an investment idea already drafted.</p>
-    <IFS.ContentCard size="s" title="The need" description="Fault frequency on these feeders is up 3.1× over 24 months, with two sustained outages this year." />
+    <IFS.Card kind="content" size="s" title="The need" description="Fault frequency on these feeders is up 3.1× over 24 months, with two sustained outages this year." />
   </>;
 
   const BuildShell = ({ children, aside, header }) => (

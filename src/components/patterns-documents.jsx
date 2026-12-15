@@ -302,11 +302,11 @@ function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, edi
 // state hover|menu (forced, gallery).
 function DocumentRow({ doc, editable = true, onOpen, onDownload, onRemove, onRetry, state, className, ...rest }) {
   const [menuOpen, setMenuOpen] = React.useState(false);
-  if (doc.status === 'uploading') return <IFS.FileCard loading role="img" aria-label={`Uploading ${doc.name}`} />; // A11Y M5: a label needs a role
+  if (doc.status === 'uploading') return <IFS.Card kind="file" loading role="img" aria-label={`Uploading ${doc.name}`} />; // A11Y M5: a label needs a role
   const call = fn => () => fn && fn(doc);
   if (doc.status === 'error') {
     return (
-      <IFS.FileCard name={doc.name} date={fmtDate(doc.date)} error className={cx('ifs-doc-row', className)} {...rest}
+      <IFS.Card kind="file" name={doc.name} date={fmtDate(doc.date)} error className={cx('ifs-doc-row', className)} {...rest}
         actions={<>
           {editable && <IFS.IconButton type="ghost" size="s" icon="system-trash-delete" label="Remove" onClick={call(onRemove)} />}
           <IFS.IconButton type="ghost" size="s" icon="arrow-refresh" label="Try again" onClick={call(onRetry)} />
@@ -315,7 +315,7 @@ function DocumentRow({ doc, editable = true, onOpen, onDownload, onRemove, onRet
   }
   const active = menuOpen || state === 'menu';
   return (
-    <IFS.FileCard name={doc.name} date={fmtDate(doc.date)} onClick={() => onOpen && onOpen(doc)} active={active}
+    <IFS.Card kind="file" name={doc.name} date={fmtDate(doc.date)} onClick={() => onOpen && onOpen(doc)} active={active}
       state={state === 'hover' ? 'hover' : undefined} className={cx('ifs-doc-row', className)} {...rest}
       actions={editable
         ? <IFS.Menu open={menuOpen} onOpenChange={setMenuOpen} label="More actions"

@@ -3,6 +3,8 @@ import { IFS } from './registry.js';
 // Widths in JS follow the user's text size, like zoom: px at the default 16px, scaled by root font size / 16.
 const rootPx = () => (typeof document !== 'undefined' && parseFloat(getComputedStyle(document.documentElement).fontSize)) || 16;
 const cssPx = (v, fallback) => { const n = parseFloat(v); return Number.isNaN(n) ? fallback : /rem\s*$/.test(v) ? n * rootPx() : n; };
+// PageHeader's search (an object of props) is the Cooper search (J-1, owner Dec 14: IFS.Search cooper; was IFS.SmartSearch).
+const CooperSearchNode = p => <IFS.Search cooper {...p} />;
 // Navigation family. Organisms (SideNav, Tree, Tabs, Breadcrumb, StageProgress, Pager, CanvasColumns, NavBar, EntityHeader, PageHeader)
 // are what screens use; NavItem, Tab, Crumb, CanvasColumn are the atoms they are built from (a StageProgress stage is internal).
 
@@ -830,7 +832,7 @@ function ThinHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
 // height follows the tallest part + 4 top and bottom, so 36 / 32 / 32. Start (Figma "Content right slot"): smart-search-organism (248 wide, small
 // control height --size-control-s, "Search") + icon-button-filter (round, same height; beside the search, owner Dec 10, NV-19: 5-P1's in-field filter is IFS.Search only). End ("container-left"): collaborators button (Button
 // Tertiary S, users-group, "3/5") + icon-button-comment.
-// Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,
+// Props: search = IFS.Search cooper props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,
 // default "3/5"; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).
 // NV-18 (Figma refresh Dec 9): cooper = a CooperChip node, placed first on the end side (before collaborators and comments).
 function MapHeader({ search = {}, onFilter, filtersApplied, collaborators = '3/5', onCollaborators, onComments, hasNewComments,
@@ -839,7 +841,7 @@ function MapHeader({ search = {}, onFilter, filtersApplied, collaborators = '3/5
     <div className={IFS.cx('ifs-explore-header', 'ifs-entity-header--map', className)} {...rest}>
       <div className="ifs-explore-header__bar">
       <div className="ifs-explore-header__search">
-        <IFS.SmartSearch width={248} size="s" placeholder="Search" keyshortcut="/" {...search} />
+        <IFS.Search cooper width={248} size="s" placeholder="Search" keyshortcut="/" {...search} />
         <IFS.FilterButton shape="round" hasNew={filtersApplied} onClick={onFilter} />
       </div>
       {children != null && <div className="ifs-explore-header__left">{children}</div>}
@@ -869,13 +871,13 @@ function EntityHeader({ variant, ...props }) {
 //   tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
 // Props: title, description (one line; omit for a title-only page-top), eyebrow (Figma "cooper": true → "Cooper", or a string)
 // with the Cooper Insight mark, actions (node, e.g. <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>),
-// tabs (IFS.Tabs props, or a node), search (IFS.SmartSearch props, or a node), headingLevel (default 1).
+// tabs (IFS.Tabs props, or a node), search (IFS.Search cooper props, or a node), headingLevel (default 1).
 // With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).
 function PageHeader({ title, description, eyebrow, actions, tabs, search, headingLevel = 1, className, ...rest }) {
   const H = `h${headingLevel}`;
   const node = (v, C) => (v == null || v === false ? null : React.isValidElement(v) ? v : <C {...v} />);
   const tabsNode = node(tabs, IFS.Tabs);
-  const searchNode = node(search && !React.isValidElement(search) && search !== true ? { keyshortcut: '/', ...search } : search, IFS.SmartSearch); // "/" focuses it (rule 9.18)
+  const searchNode = node(search && !React.isValidElement(search) && search !== true ? { keyshortcut: '/', ...search } : search, CooperSearchNode); // "/" focuses it (rule 9.18)
   const single = !description && !eyebrow;
   return (
     <div className={IFS.cx('ifs-page-top', single && 'ifs-page-top--single', className)} {...rest}>

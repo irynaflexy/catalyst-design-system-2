@@ -10,11 +10,11 @@ const { useState, useRef, useEffect, useLayoutEffect, useCallback } = React;
 const cx = (...a) => a.filter(Boolean).join(' ');
 
 /* ------------------------------------------------------------------------------------------ */
-// StatCardsRow: deprecated until 3.0 (B7, owner Dec 9; warns once): a row of stat cards is <IFS.StatCard cards={[...]} rows={1|2} /> (data.jsx).
+// StatCardsRow: deprecated until 3.0 (B7, owner Dec 9; warns once): a row of stat cards is <IFS.Card kind="stat" cards={[...]} rows={1|2} /> (data.jsx).
 let statCardsRowWarned = false;
 function StatCardsRow(props) {
-  if (!statCardsRowWarned && typeof console !== 'undefined') { statCardsRowWarned = true; console.warn('[IFS] StatCardsRow is deprecated (2.0.12, until 3.0): use <IFS.StatCard cards={[...]} rows={1|2} />.'); }
-  return <IFS.StatCard cards={props.cards || []} {...props} />;
+  if (!statCardsRowWarned && typeof console !== 'undefined') { statCardsRowWarned = true; console.warn('[IFS] StatCardsRow is deprecated (2.0.12, until 3.0): use <IFS.Card kind="stat" cards={[...]} rows={1|2} />.'); }
+  return <IFS.Card kind="stat" cards={props.cards || []} {...props} />;
 }
 
 /* ------------------------------------------------------------------------------------------ */

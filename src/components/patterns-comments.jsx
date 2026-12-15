@@ -162,9 +162,9 @@ function searchComments(threads = [], query = '') {
 
 /* ───────────────────────────── Comments drawer ───────────────────────────── */
 
-// Pattern helper: Comments drawer list — built from Drawer + SegmentedControl + SmartSearch + CommentDrawerCard + RegionState.
+// Pattern helper: Comments drawer list — built from Drawer + SegmentedControl + Search cooper + CommentDrawerCard + RegionState.
 // The Comments panel (Figma "Map - Overview - Comments panel unresolved" 12:34047): kit Drawer titled "Comments" with an
-// Unresolved | Resolved SegmentedControl, the SmartSearch "Search comments", and one CommentDrawerCard per thread,
+// Unresolved | Resolved SegmentedControl, the Cooper search (Search cooper) "Search comments", and one CommentDrawerCard per thread,
 // newest first. Rows never expand: a click opens the thread's callout on the canvas (onOpen).
 // Props: threads [{ id, number, place, type: action|question|info, unread, resolved, comments }], filter / defaultFilter /
 // onFilterChange ('unresolved' | 'resolved'), selectedId, onOpen(thread), onResolve(thread), onUnresolve(thread),
@@ -198,7 +198,7 @@ function CommentsPanel({ threads = [], filter, defaultFilter = 'unresolved', onF
       segmented={<IFS.SegmentedControl size="m" value={view} onChange={setView}
         options={[{ value: 'unresolved', label: 'Unresolved' }, { value: 'resolved', label: 'Resolved' }]} />}>
       <div className="ifs-cpanel__search">
-        <IFS.SmartSearch width="100%" placeholder="Search comments" value={text} onChange={v => { setText(v); if (!v) setQuery(''); }}
+        <IFS.Search cooper width="100%" placeholder="Search comments" value={text} onChange={v => { setText(v); if (!v) setQuery(''); }}
           onSubmit={setQuery} onClear={() => setQuery('')} />
       </div>
       {empty ? <div className="ifs-cpanel__empty">{empty}</div> : (

@@ -35,7 +35,7 @@ const filteringFilterValues = {
 };
 
 function ScreenFiltering({ bp, height }) {
-  const { AppShell, NavBar, PageHeader, Button, Tabs, Table, SegmentedControl, SmartSearch, Indicator, Badge, Tooltip, ColumnFilter, RegionState } = IFS;
+  const { AppShell, NavBar, PageHeader, Button, Tabs, Table, SegmentedControl, Search, Indicator, Badge, Tooltip, ColumnFilter, RegionState } = IFS;
   const toast = useToast();
   const [segment, setSegment] = React.useState('all');
   const [query, setQuery] = React.useState('');
@@ -114,7 +114,7 @@ function ScreenFiltering({ bp, height }) {
             <Table columns={columns} rows={rows}
               onRowClick={r => toast(`Opening ${r.name}`)}
               tabs={<SegmentedControl size="m" aria-label="Filter ideas" value={segment} onChange={setSegment} options={segOptions} />}
-              search={<SmartSearch placeholder="Search ideas" value={query}
+              search={<Search cooper placeholder="Search ideas" value={query}
                 onChange={v => { setQuery(v); if (!v) setApplied(''); }} onSubmit={runSearch} onClear={() => runSearch('')} />} />
             {rows.length === 0 && (
               <div style={{ position: 'absolute', left: 0, right: 0, top: 120 }}>

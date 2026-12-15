@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { RegionState, Spinner, InlineLoading, Skeleton, FtaButton, PromptButton, CooperChip, ContextBar, MapBar, Button, StatCard } = IFS;
+  const { RegionState, Spinner, InlineLoading, Skeleton, FtaButton, PromptButton, CooperChip, ContextBar, MapBar, Button, Card } = IFS;
   const states = [undefined, 'hover', 'pressed', 'focus'];
   const Row = ({ label, children }) => <div className="g-row"><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Cell = ({ title, children, h }) => (
@@ -52,7 +52,7 @@ export default IFS_GALLERY;
       return <>
         <Row label="loading"><Button size="s" onClick={() => setLoading(l => !l)}>{loading ? 'Finish loading' : 'Reload'}</Button></Row>
         <Row label="wrapped around content">
-          <div style={{ width: 286 }}><Skeleton loading={loading} label="stat" skeleton={<StatCard size="s" loading />}><StatCard size="s" title="Total capex" value="$4.2M" trend="+4%" /></Skeleton></div>
+          <div style={{ width: 286 }}><Skeleton loading={loading} label="stat" skeleton={<Card kind="stat" size="s" loading />}><Card kind="stat" size="s" title="Total capex" value="$4.2M" trend="+4%" /></Skeleton></div>
           <div style={{ width: 286 }}><Skeleton loading={loading} label="results" /></div>
         </Row>
       </>;

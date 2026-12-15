@@ -395,7 +395,18 @@ function NumberField({ value, defaultValue = null, onChange, format = 'number', 
 // words it ("12 investments found").
 // inputRef (5-P1, Dec 9): a ref to the input (a list search that keeps focus there); onKeyDown runs before the field's own keys (call
 // e.preventDefault() to skip them); other input attributes (role, aria-*, autoFocus) pass to the input.
-function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, filtersApplied, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, inputRef, onKeyDown, className, style, ...rest }) {
+// cooper (J-1, owner Dec 14): the Cooper search (Figma smart-search-organism 2145:3758; was IFS.SmartSearch, now a deprecated alias): keywords
+// or natural language, the Cooper mark at the start, the voice / keyboard button, suggestions. It takes the Cooper search's props instead:
+// type text|voice / defaultType / onTypeChange, value / defaultValue / onChange(value), onSubmit(value) on Enter or a suggestion pick,
+// onClear, suggestions (strings or { label, type, query }; the list opens on a click, typing, ↓ or Alt+↓, never when focus arrives by Tab or by
+// code, rule 14.26), suggestionsTitle, listening, recording, disabled, width (default 360; 248 in the map bar, "100%" in a panel, drawer or
+// popover), size l (default) | s (the map-bar instance), keyshortcut, aria-label, state (gallery only). No in-field filter: the filter button
+// sits beside it (NV-19). Without cooper it is the keyword search above, for a use case that needs no AI.
+function Search({ cooper, ...props }) {
+  if (cooper) return <IFS.CooperSearchField {...props} />;
+  return <KeywordSearch {...props} />;
+}
+function KeywordSearch({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, filtersApplied, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, inputRef, onKeyDown, className, style, ...rest }) {
   const [val, setVal] = useFormsValue(value, defaultValue, onChange);
   React.useEffect(() => {
     if (resultCount == null || val == null || val === '') return undefined;

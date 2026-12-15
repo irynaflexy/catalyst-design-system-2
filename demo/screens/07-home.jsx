@@ -1,5 +1,5 @@
-// Screen 07 — Home. A page with no entity: PageHeader, no bar (the orb and prompts float), HomeRowCard queue with
-// hover tools and reorder, clickable ContentCards with buttons (stretched title link), a long activity list in a ScrollArea,
+// Screen 07 — Home. A page with no entity: PageHeader, no bar (the orb and prompts float), the priorities list (Card kind="home-row",
+// layout 3: the top item large, the rest compact rows, each one link) with hover tools and reorder, clickable ContentCards with buttons (stretched title link), a long activity list in a ScrollArea,
 // and a long Menu for typeahead. Data: an invented decision queue (same names as the kit gallery and the Idea Pad).
 const homeQueue = [
   { id: 'q1', title: 'Northgate cluster · 7 aging feeders replacement', badge: 'Explore', description: '7 aging feeders serve Ridgeview Village and about 9,400 customers. Reliability risk is rising, flagged before failure, with an investment idea already drafted.', cpv: '$18.1M', vc: '1,345 V/$K', go: 'explore' },
@@ -10,6 +10,8 @@ const homeQueue = [
   { id: 'q6', title: 'Harbor feeders · Underground cable refurbishment', badge: 'Explore', description: '4 salt-exposed cable sections flagged ahead of storm season', cpv: '$9.8M', vc: '1,583 V/$K', go: 'explore' },
 ];
 const homeMetrics = d => [{ value: d.cpv, label: 'CPV' }, { value: d.vc, label: 'V/C' }];
+// Cooper's line on why the top item is first: placeholder copy (HOME-ROW layout 3, owner Dec 14) until Cooper writes it.
+const homeWhy = 'First because reliability risk rose 12% this month';
 
 // Recent items: invented sample investments. The third title is long on purpose: it is cut with "…" and the full name shows in a tooltip.
 const homeRecent = [
@@ -43,7 +45,7 @@ const homePortfolios = ['Riverbend Americas', 'Riverbend Asia Pacific & Japan', 
   'Gas Transmission', 'Highways & Roads', 'Nuclear', 'Public Transit', 'Railway', 'Renewables', 'Standard investments', 'Thermal', 'Wastewater'];
 
 function ScreenHome({ bp, height }) {
-  const { AppShell, NavBar, PageHeader, Button, Menu, HomeRowCard, ContentCard, ScrollArea, NotificationCard, Search, FilterPanel, Stack, Inline } = IFS;
+  const { AppShell, NavBar, PageHeader, Button, Menu, ScrollArea, Search, FilterPanel, Stack, Inline, Card } = IFS;
   const toast = useToast();
   const [queue, setQueue] = React.useState(homeQueue.slice(1));
   const [portfolio, setPortfolio] = React.useState('Riverbend Americas');
@@ -67,20 +69,17 @@ function ScreenHome({ bp, height }) {
               trigger={<Button type="secondary" size="m" iconRight="arrow-caret-down-filled">{portfolio}</Button>} />} />
           <div className="pg-row" style={{ flexWrap: 'wrap', alignItems: 'flex-start' }}>
             <Stack gap="200" className="pg-fill" style={{ flex: '2 1 36rem' }}>
-              <HomeRowCard type="primary" rank={1} title={top.title} badge={top.badge} description={top.description} metrics={homeMetrics(top)}
-                onOpen={() => goScreen(top.go)} openLabel={`Open ${top.title}`} />
-              {queue.map((d, i) => (
-                <HomeRowCard key={d.id} rank={i + 2} index={i} count={queue.length} title={d.title} badge={d.badge} description={d.description}
-                  metrics={homeMetrics(d)} onOpen={() => goScreen(d.go)} openLabel={`Open ${d.title}`} onMove={move}
-                  menu={[{ label: 'Snooze for a day', icon: 'calendar-time', onClick: () => toast(`Snoozed ${d.title}`) },
-                    { label: 'Dismiss', icon: 'system-close', onClick: () => { setQueue(r => r.filter(x => x.id !== d.id)); toast(`Dismissed ${d.title}`); } }]} />
-              ))}
+              <Card kind="home-row" label="Your priorities" onMove={move}
+                items={[{ ...top, cooper: homeWhy, href: `#${top.go}`, metrics: homeMetrics(top) },
+                  ...queue.map(d => ({ ...d, href: `#${d.go}`, metrics: homeMetrics(d),
+                    menu: [{ label: 'Snooze for a day', icon: 'calendar-time', onClick: () => toast(`Snoozed ${d.title}`) },
+                      { label: 'Dismiss', icon: 'system-close', onClick: () => { setQueue(r => r.filter(x => x.id !== d.id)); toast(`Dismissed ${d.title}`); } }] }))]} />
             </Stack>
             <Stack gap="page-gap" style={{ flex: '1 1 22rem', minWidth: 0 }}>
               <Stack gap="200">
                 <h2 className="t-heading-h4-semibold" style={{ margin: 0 }}>Recent</h2>
                 {homeRecent.map(r => (
-                  <ContentCard key={r.id} title={r.title} description={r.description} meta={r.meta} href={r.href}
+                  <Card kind="content" key={r.id} title={r.title} description={r.description} meta={r.meta} href={r.href}
                     iconButton={{ icon: 'users-group', label: `Share ${r.title}`, onClick: () => toast(`Share ${r.title}`) }} />
                 ))}
               </Stack>
@@ -95,7 +94,7 @@ function ScreenHome({ bp, height }) {
                 <ScrollArea maxHeight={420} aria-labelledby="home-activity-title">
                   <Stack gap="100">
                     {list.map(a => (
-                      <NotificationCard key={a.id} type="specific" read={a.read} title={a.what} meta={`${a.item} · ${a.area}`} time={a.time}
+                      <Card kind="notification" key={a.id} type="specific" read={a.read} title={a.what} meta={`${a.item} · ${a.area}`} time={a.time}
                         avatar={{ initials: a.initials, type: a.type, name: a.name }} onClick={() => toast(`Opening ${a.item}`)} />
                     ))}
                   </Stack>

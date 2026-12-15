@@ -33,7 +33,7 @@ const invNav = [
 
 function ScreenInvestment({ bp, height }) {
   const { AppShell, NavBar, SideNav, Breadcrumb, EntityHeader, StageProgress, Indicator, CollaboratorsButton, CommentButton, Button, Tabs,
-    StatCard, ContentCard, ContextBar, DocumentsContext, useDocuments, Modal, Table, TextField, TextArea, Select, RegionState, Stack } = IFS;
+    ContextBar, DocumentsContext, useDocuments, Modal, Table, TextField, TextArea, Select, RegionState, Stack, Card } = IFS;
   const toast = useToast();
   const [tab, setTab] = React.useState('overview');
   const [alts, setAlts] = React.useState(invAlternatives);
@@ -61,7 +61,7 @@ function ScreenInvestment({ bp, height }) {
   );
 
   const overview = <>
-    <StatCard cards={[
+    <Card kind="stat" cards={[
       { title: 'Total spend', value: '$20.4M', description: 'Replace transformer, 2028–2031', descriptionPosition: 'inline' },
       { title: 'Value', value: '76,679', description: 'value framework score', descriptionPosition: 'inline' },
       { title: 'Spend starts', value: 'Jul 2028' },
@@ -77,7 +77,7 @@ function ScreenInvestment({ bp, height }) {
       </IFS.Inline>
       <div className="ifs-grid">
         {alts.map(a => (
-          <ContentCard key={a.id} className="ifs-span-6" title={a.name} description={`${a.start} – ${a.end}`} meta={a.spend}
+          <Card kind="content" key={a.id} className="ifs-span-6" title={a.name} description={`${a.start} – ${a.end}`} meta={a.spend}
             selected={a.selected} onClick={() => setTab('alternatives')}
             tertiaryAction={a.selected ? undefined : { children: 'Delete', iconLeft: 'system-trash-delete', onClick: () => setModal({ kind: 'delete', alt: a }) }}
             primaryAction={a.selected ? undefined : { children: 'Select', onClick: () => { setAlts(l => l.map(x => ({ ...x, selected: x.id === a.id }))); toast(`${a.name} selected`); } }} />

@@ -72,6 +72,7 @@ function SearchModal({ title = 'Suggested questions', items = [], activeIndex = 
   );
 }
 
+let smartSearchWarned = false;
 // ───────────────────────────── smart-search-organism ─────────────────────────────
 // Figma: smart-search-organism (2145:3758) — the Cooper search bar (Figma placeholder "Ask anything…"; the kit default is "Search", rule 8.46) (shown in older screens as "ai smart search").
 // Props: type text|voice / defaultType / onTypeChange (Text shows the mic button, Voice shows the keyboard button and listens),
@@ -83,8 +84,14 @@ function SearchModal({ title = 'Suggested questions', items = [], activeIndex = 
 // The focus ring shows on any focus, a click included (SR-5, Dec 9, rule 7.3). The voice / keyboard button is the kit Tertiary S, round, 16 icon (SR-9).
 // state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input; PageHeader and EntityHeader variant="map" pass "/", rule 9.18).
 // The default search (AI search: keywords or natural language). IFS.Search (search-regular-organism) is the simple keyword search, when the use case needs no AI.
-// No in-field filter (owner Dec 10, NV-19): the filter button sits beside SmartSearch (the pill holds voice and clear); 5-P1's in-field FilterButton is IFS.Search only.
-function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear,
+// No in-field filter (owner Dec 10, NV-19): the filter button sits beside the Cooper search (the pill holds voice and clear); 5-P1's in-field FilterButton is the keyword Search only.
+// J-1 (owner Dec 14): this is IFS.Search cooper. SmartSearch is a deprecated alias until 3.0 (same props; warns once per page load).
+function SmartSearch(props) {
+  if (!smartSearchWarned && typeof console !== 'undefined') { smartSearchWarned = true; console.warn('[IFS] SmartSearch is deprecated (until 3.0): use <IFS.Search cooper …> (same props).'); }
+  return <CooperSearch {...props} />;
+}
+// The Cooper search field itself (IFS.Search cooper renders it; not placed on its own).
+function CooperSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear,
   suggestions, suggestionsTitle = 'Suggested questions', listening, recording, disabled, width = 360, size = 'l', state, className, style, 'aria-label': ariaLabel, keyshortcut, ...rest }) {
   const [val, setVal] = usePtValue(value, defaultValue, onChange);
   const [mode, setMode] = usePtValue(type, defaultType, onTypeChange);
@@ -462,7 +469,7 @@ function TruncatedText({ children, mode = 'end', className, tooltip = true }) {
 
 // ───────────────────────────── Table toolbar ─────────────────────────────
 // The bar above the table (Figma table-card "Frame" row, 40px): filter (SegmentedControl M with counts inside a table card,
-// or Tabs with counts on library pages), search (SmartSearch), onConfigure → divider + Tertiary S icon-button system-filter-settings
+// or Tabs with counts on library pages), search (IFS.Search cooper), onConfigure → divider + Tertiary S icon-button system-filter-settings
 // (opens the column settings). Props: filter, search, onConfigure, configureLabel, actions (extra nodes before the divider).
 function TableToolbar({ filter, search, onConfigure, configureLabel = 'Table configuration', actions, className }) {
   return (
@@ -508,7 +515,7 @@ function ColumnSettings({ columns = [], onChange, suggestions = [], onAdd, findC
   const shownSuggestions = found || suggestions;
   return (
     <div className={ptCx('ifs-column-settings', className)}>
-      <SmartSearch width="100%" placeholder="Search columns" value={q} onChange={v => { setQ(v); if (!v) setFound(null); }} onSubmit={run} onClear={() => setFound(null)} />
+      <CooperSearch width="100%" placeholder="Search columns" value={q} onChange={v => { setQ(v); if (!v) setFound(null); }} onSubmit={run} onClear={() => setFound(null)} />
       {searching ? <div className="ifs-data-table__searching">Searching…</div> : <>
         {!found && <>
           <div className="ifs-column-settings__label">Shown in table</div>
@@ -516,7 +523,7 @@ function ColumnSettings({ columns = [], onChange, suggestions = [], onAdd, findC
             {columns.map((c, i) => (
               <div key={c.key} data-col-row className={ptCx('ifs-column-settings__row', drag && drag.from === i && 'is-dragging')} style={{ position: 'relative' }}>
                 {drag && drag.over === i && drag.from !== i && drag.from !== i - 1 && <IFS.DropIndicator style={{ position: 'absolute', insetInlineStart: 0, insetInlineEnd: 0, top: 'calc(-1 * var(--size-4))' }} />}
-                <IFS.ContentCard size="s" state={drag && drag.from === i ? 'drag' : undefined}
+                <IFS.Card kind="content" size="s" state={drag && drag.from === i ? 'drag' : undefined}
                   title={<span className="ifs-column-settings__name"><span className="ifs-column-settings__handle" onPointerDown={e => startDrag(e, i)} aria-label={`Drag ${c.title}`} role="button" tabIndex={0}
                     onKeyDown={e => { const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!d) return; e.preventDefault(); const j = i + d; if (j < 0 || j >= columns.length) return; const n = [...columns]; [n[i], n[j]] = [n[j], n[i]]; onChange && onChange(n); }}>
                     <IFS.Icon name="system-drag-and-drop" size={16} /></span><span className={c.hidden ? 'ifs-column-settings__hidden' : undefined}>{c.title}</span></span>}
@@ -531,7 +538,7 @@ function ColumnSettings({ columns = [], onChange, suggestions = [], onAdd, findC
         <div className="ifs-column-settings__list">
           {shownSuggestions.length === 0 && <div className="ifs-column-settings__none">{found && q ? `No columns match “${q}”` /* rule 8.51: name the search */ : 'No matching column. Try describing the value you need.'}</div>}
           {shownSuggestions.map(s => (
-            <IFS.ContentCard key={s.key} size="s" title={<span className="ifs-column-settings__name"><IFS.Icon name="system-drag-and-drop" size={16} className="ifs-column-settings__handle" />{s.title}</span>}
+            <IFS.Card kind="content" key={s.key} size="s" title={<span className="ifs-column-settings__name"><IFS.Icon name="system-drag-and-drop" size={16} className="ifs-column-settings__handle" />{s.title}</span>}
               iconButton={{ icon: 'system-plus', label: `Add ${s.title}`, onClick: () => { onAdd && onAdd(s); setFound(null); setQ(''); } }} />
           ))}
         </div>
@@ -892,7 +899,7 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
         <IFS.Select size="m" clearable={false} className="ifs-table-card__filter-narrow" aria-label="Filter rows" value={tab} onChange={v => setTab(v)}
           options={tabItems.map(t => ({ value: t.value, label: t.count != null ? `${t.label} (${t.count})` : t.label, disabled: t.disabled }))} />
       </span>);
-  const searchNode = search && <SmartSearch placeholder={search.placeholder} suggestions={search.suggestions} value={query}
+  const searchNode = search && <CooperSearch placeholder={search.placeholder} suggestions={search.suggestions} value={query}
     onChange={v => { setQuery(v); if (!v) setApplied(''); }} onSubmit={runSearch} onClear={() => runSearch('')} />;
   const toolbar = (tabsNode || searchNode || configurable) && <TableToolbar filter={tabsNode} search={searchNode} onConfigure={configurable && !toolbarOutside ? () => setSettingsOpen(true) : undefined} />;
 
@@ -952,5 +959,5 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   return <>{card}{settings}</>;
 }
 
-Object.assign(IFS, { SmartSearch, SearchModal, SearchCard, FollowButton, ColumnFilter, FilterPanel, CollaborationBadge, TruncatedText, TableToolbar, ColumnSettings, RecordPreview, DataTable });
+Object.assign(IFS, { SmartSearch, CooperSearchField: CooperSearch, SearchModal, SearchCard, FollowButton, ColumnFilter, FilterPanel, CollaborationBadge, TruncatedText, TableToolbar, ColumnSettings, RecordPreview, DataTable });
 export { SmartSearch, SearchModal, SearchCard, FollowButton, ColumnFilter, FilterPanel, CollaborationBadge, TruncatedText, TableToolbar, ColumnSettings, RecordPreview, DataTable };

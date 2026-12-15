@@ -98,7 +98,7 @@ function DemoNotifications({ open, onOpenChange, anchor, toast }) {
   return <IFS.NotificationTray open={open} onOpenChange={onOpenChange} anchor={anchor} tabs={NOTIF_TABS} tab={tab} onTabChange={setTab} onFilter={() => toast('Filters')}
     hasUnread={all.some(n => !isRead(n))} onMarkAllRead={() => setRead(all, true)}
     empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions and follows show up here." />}>
-    {shown.map(n => n.group ? <IFS.NotificationCard {...card(n)} summary={n.summary} group={n.group.map(card)} onGroupRead={() => setRead([n, ...n.group], true)} /> : <IFS.NotificationCard {...card(n)} />)}
+    {shown.map(n => n.group ? <IFS.Card kind="notification" {...card(n)} summary={n.summary} group={n.group.map(card)} onGroupRead={() => setRead([n, ...n.group], true)} /> : <IFS.Card kind="notification" {...card(n)} />)}
   </IFS.NotificationTray>;
 }
 function openSettings() { window.__openSettings && window.__openSettings(); }

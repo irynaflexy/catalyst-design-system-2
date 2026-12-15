@@ -121,7 +121,7 @@ function IssueSolution({ title, description, recommended, onSelect, onUndo, undo
     </span>
   );
   return (
-    <IFS.ContentCard className={cx('ifs-trc-solution', recommended && 'ifs-trc-solution--recommended', onUndo && 'ifs-trc-solution--applied', className)}
+    <IFS.Card kind="content" className={cx('ifs-trc-solution', recommended && 'ifs-trc-solution--recommended', onUndo && 'ifs-trc-solution--applied', className)}
       title={text} onClick={onSelect} state={state} /* WCAG 2.5.3 (audit Nov 30): no hand-made name; it is the visible text (the title, then the description), and "Apply" is its description */
       aria-describedby={onSelect ? `${uid}-apply` : undefined}
       iconButton={onUndo ? { icon: 'arrow-back-up', label: undoLabel, onClick: onUndo } : undefined} {...rest} />
@@ -132,7 +132,7 @@ function IssueSolution({ title, description, recommended, onSelect, onUndo, undo
 // the issue title (Body/M/regular, --color-text-soft) and a 12px status-success-filled when resolved. Click opens the item.
 function IssueListItem({ number, title, resolved, onClick, state, className, ...rest }) {
   return (
-    <IFS.ContentCard className={cx('ifs-trc-item', className)} onClick={onClick} state={state}
+    <IFS.Card kind="content" className={cx('ifs-trc-item', className)} onClick={onClick} state={state}
       title={<span className="ifs-trc-item__row">
         <IFS.Counter size="s">{number}</IFS.Counter>
         <span className="ifs-trc-item__title">{title}</span>
@@ -269,7 +269,7 @@ function SystemConfidence({ controller: c, title = 'System confidence', expanded
   return (
     <IFS.Panel title={title} expanded={isExp} onExpandedChange={setExp} dot={c.dot || undefined} onEvidence={onEvidence}
       className={cx(isExp && 'ifs-trc-panel', tag, className)} style={style}>
-      <IFS.ContentCard className="ifs-trc-card"
+      <IFS.Card kind="content" className="ifs-trc-card"
         title={<ConfidenceGates controller={c} />}
         bottom={c.issues.length > 0 && <div className={cx('ifs-trc-card__issues', c.present.length > 1 && 'has-kinds')}>
           {c.present.length > 1 && <div className="ifs-trc-card__kinds"><IssueKindSwitch controller={c} /></div>}

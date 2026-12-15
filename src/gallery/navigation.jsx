@@ -247,7 +247,7 @@ export default IFS_GALLERY;
             sideNav={<SideNav title="Value" items={valueNav} defaultValue="active" />}
             header={<EntityHeader title="Q1 2026 Strategy Framework" />}
             panel={<IFS.Panel title="Readiness evaluation"><div className="t-body-m-regular">Panel content</div></IFS.Panel>}>
-            <div style={{ padding: "var(--layout-page-margin)" }}><div className="ifs-grid">{[1, 2, 3, 4].map(i => <IFS.StatCard key={i} className="ifs-span-3" title={`Metric ${i}`} value="1,621" />)}</div></div>
+            <div style={{ padding: "var(--layout-page-margin)" }}><div className="ifs-grid">{[1, 2, 3, 4].map(i => <IFS.Card kind="stat" key={i} className="ifs-span-3" title={`Metric ${i}`} value="1,621" />)}</div></div>
           </AppShell>
         </section>
         <section aria-label="Over panel" style={{ width: w, border: '1px solid var(--color-border-soft)' }}>

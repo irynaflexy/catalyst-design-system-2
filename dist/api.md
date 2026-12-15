@@ -237,6 +237,8 @@ Your own reply's ⋯ = Edit / Delete (12:46616). Edit → inline editor with Can
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: user-card (1440:5059) — a specific card for a person on an item (assigned / owner).
+Deprecated (USER-CARD, owner Dec 14; until 3.0, warns once): no Figma file, handover or pattern uses it. A row about one person is
+IFS.CollaboratorRow.
 Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label; default follows type: "Assigned" /
 "Owner", CD-12; null hides it), date (owner: under the badge), checked (show-checkmark-icon), onEdit (assigned: edit icon-button),
 loading, state hover|drag|focus (gallery), onClick.
@@ -249,6 +251,9 @@ arrows move, Space drops, Esc cancels, announced (IFS.useCardMove; onMove({ col,
 **Tier:** Component
 **In handovers:** placed 9× (Value) · usual: type recommended 100%
 Figma: collaborator (1440:6097) — a specific row for a person on the collaborators list (CD-19, Dec 10).
+Deprecated (CN-10 B + USER-CARD note, owner Dec 14; until 3.0, warns once): the kit built this row twice; the one row is
+IFS.CollaboratorRow (person { name, title, avatar, status joined|awaiting|suggested … }, control, onRoleChange, onAdd, onRemove).
+Collaborator keeps its own drawing until 3.0, because its free `roles` list has no CollaboratorRow equivalent.
 CD-13 (Figma refresh Dec 9): the row is not a Tab stop and has no action of its own: it is a group named by the person; its role select
 and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus.
 Props: type joined|awaiting|recommended, name, position, avatar = Avatar props (default: Green joined, Awaiting, Black recommended),
@@ -259,6 +264,7 @@ onAdd (recommended: "+" shown on hover/focus), loading, state hover|focus (galle
 ### FileCard
 **Tier:** Component
 **In handovers:** placed 4× (Explore) · usual: state=Default (100%)
+Card kind="file" (CN-5, owner Dec 14). IFS.FileCard is a deprecated alias until 3.0 (same props; warns once per page load).
 Figma: file-card (1440:5465) — legacy ("Documents"; guide: "can be content-card-organism"). CD-14: the open button has a pressed step.
 Props: name (long names truncate in the middle, full name as tooltip), date, error (State=error: red tile + delete / retry),
 loading, onDownload (shown on hover/focus), onDelete, onRetry, onClick (open), actions (node replacing the right-hand buttons,
@@ -269,6 +275,8 @@ the actions visible, e.g. while its menu is open), state hover (gallery).
 ### VersionCard
 **Tier:** Component
 **In handovers:** placed 5× (Value) · usual: Property 1=Default (100%)
+Card kind="version" (CN-5, owner Dec 14; the "Ready to publish" card, not the version history entry). IFS.VersionCard is a deprecated
+alias until 3.0 (same props; warns once per page load).
 Figma: version-card (2104:4022) — legacy (guide: "can be content-card-organism").
 Props: label (caption, default "Ready to publish"), items = [{ name, type (indicator colour, default orange), meta }] (the List slot),
 secondaryAction / primaryAction = Button props incl. children (default "Schedule" / "Publish"), loading, state hover (gallery).
@@ -1113,10 +1121,20 @@ onPersonClick(person, index) optional (each avatar and each listed person become
 also the popover title). The group is role="group"; each visible avatar keeps its own name for screen readers.
 `function AvatarGroup({ people = [], size = 'm', max = 4, onPersonClick, label = 'People', className, ...rest })`
 
+### Card
+**Tier:** Component
+One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | version | notification. A thin wrapper: each kind renders
+the existing component with the same props, so the props are those of its old entry (ContentCard, StatCard, HomeRowList, FileCard,
+VersionCard, NotificationCard). kind="home-row" is the Home priorities list (HomeRowList: the top item large, the rest compact rows).
+There is no kind="user": UserCard is deprecated (people rows are CollaboratorRow). The old card names are deprecated aliases until 3.0
+(same props; each warns once per page load). Families register their kinds on load (file, version: activity; home-row: patterns-nav-bar).
+`function Card({ kind = 'content', ...props })`
+
 ### StatCard
 **Tier:** Component
 **In handovers:** placed 104× (Plan) · usual: Size m 100% · Loading false 100%
 Figma: stat-card-organism (3643:35055)
+Card kind="stat" (CN-5, owner Dec 14). IFS.StatCard is a deprecated alias until 3.0 (same props; warns once per page load).
 Props: size m|s (default m, rule 2.6, Nov 25: M everywhere and the only size on dashboards and in the widget builder, there with the description inline; s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case
 Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. "3 %"; show-trend), trendDirection up|down,
 badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading,
@@ -1151,6 +1169,7 @@ Move (CD-4): draggable makes the card a real drag source (HTML5 drag; onDragStar
 a keyboard move: the card is a tab stop, Space picks it up, the arrow keys move it one grid step (onMove({ col, row })), Space drops it
 (onMoveEnd({ col, row })), Esc cancels (onMoveEnd({ ..., cancelled: true })); every step is announced (rule 9.19; the chart card's move,
 rule 10.2). Where a card lands is the screen's job. A draggable card with onClick always uses the stretched target.
+Card kind="content" (CN-5, owner Dec 14). IFS.ContentCard is a deprecated alias until 3.0 (same props; warns once per page load).
 `function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, style, className, ...rest })`
 
 ### Table
@@ -1226,6 +1245,7 @@ Inside an expanded group the cards drop the item code from meta (the heading or 
 Collapsed, the dot shows while any update is unread; expanded, each card shows its own. Expanding a group reads it (owner Dec 10,
 replaces handover dev-note 1-4-5 "expanding never changes the dots"): onGroupRead(group) lets the screen mark every update read; without
 it the group clears its own dots. Expanding or reading never changes the count, the order or the headline.
+Card kind="notification" (CN-5, owner Dec 14; it keeps its own look). IFS.NotificationCard is a deprecated alias until 3.0 (same props; warns once).
 `function NotificationCard({ critical, status, actions, actionRequired, actionLabel, ...props })`
 
 ### ProgressBar
@@ -1513,7 +1533,14 @@ current text, and the field announces it politely once typing pauses ("12 result
 words it ("12 investments found").
 inputRef (5-P1, Dec 9): a ref to the input (a list search that keeps focus there); onKeyDown runs before the field's own keys (call
 e.preventDefault() to skip them); other input attributes (role, aria-*, autoFocus) pass to the input.
-`function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, filtersApplied, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, inputRef, onKeyDown, className, style, ...rest })`
+cooper (J-1, owner Dec 14): the Cooper search (Figma smart-search-organism 2145:3758; was IFS.SmartSearch, now a deprecated alias): keywords
+or natural language, the Cooper mark at the start, the voice / keyboard button, suggestions. It takes the Cooper search's props instead:
+type text|voice / defaultType / onTypeChange, value / defaultValue / onChange(value), onSubmit(value) on Enter or a suggestion pick,
+onClear, suggestions (strings or { label, type, query }; the list opens on a click, typing, ↓ or Alt+↓, never when focus arrives by Tab or by
+code, rule 14.26), suggestionsTitle, listening, recording, disabled, width (default 360; 248 in the map bar, "100%" in a panel, drawer or
+popover), size l (default) | s (the map-bar instance), keyshortcut, aria-label, state (gallery only). No in-field filter: the filter button
+sits beside it (NV-19). Without cooper it is the keyword search above, for a use case that needs no AI.
+`function Search({ cooper, ...props })`
 
 ### Checkbox
 **Tier:** Component
@@ -1754,7 +1781,7 @@ EntityHeader variant="map" — Figma: explore-header (key ae9026ad…; Patterns 
 height follows the tallest part + 4 top and bottom, so 36 / 32 / 32. Start (Figma "Content right slot"): smart-search-organism (248 wide, small
 control height --size-control-s, "Search") + icon-button-filter (round, same height; beside the search, owner Dec 10, NV-19: 5-P1's in-field filter is IFS.Search only). End ("container-left"): collaborators button (Button
 Tertiary S, users-group, "3/5") + icon-button-comment.
-Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,
+Props: search = IFS.Search cooper props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,
 default "3/5"; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).
 NV-18 (Figma refresh Dec 9): cooper = a CooperChip node, placed first on the end side (before collaborators and comments).
 `function EntityHeader({ variant, ...props })`
@@ -1771,7 +1798,7 @@ PageHeader meant the thin header, now EntityHeader). The page intro on a library
   tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
 Props: title, description (one line; omit for a title-only page-top), eyebrow (Figma "cooper": true → "Cooper", or a string)
 with the Cooper Insight mark, actions (node, e.g. <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>),
-tabs (IFS.Tabs props, or a node), search (IFS.SmartSearch props, or a node), headingLevel (default 1).
+tabs (IFS.Tabs props, or a node), search (IFS.Search cooper props, or a node), headingLevel (default 1).
 With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).
 `function PageHeader({ title, description, eyebrow, actions, tabs, search, headingLevel = 1, className, ...rest })`
 
@@ -1786,7 +1813,7 @@ PageHeader meant the thin header, now EntityHeader). The page intro on a library
   tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
 Props: title, description (one line; omit for a title-only page-top), eyebrow (Figma "cooper": true → "Cooper", or a string)
 with the Cooper Insight mark, actions (node, e.g. <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>),
-tabs (IFS.Tabs props, or a node), search (IFS.SmartSearch props, or a node), headingLevel (default 1).
+tabs (IFS.Tabs props, or a node), search (IFS.Search cooper props, or a node), headingLevel (default 1).
 With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).
 `function PageTop(props)`
 
@@ -2132,9 +2159,9 @@ unresolved = ⋯ (Copy link) + ✓ + ✕; own reply ⋯ = Edit / Delete; the com
 
 ### CommentsPanel
 **Tier:** Pattern helper
-Pattern helper: Comments drawer list — built from Drawer + SegmentedControl + SmartSearch + CommentDrawerCard + RegionState.
+Pattern helper: Comments drawer list — built from Drawer + SegmentedControl + Search cooper + CommentDrawerCard + RegionState.
 The Comments panel (Figma "Map - Overview - Comments panel unresolved" 12:34047): kit Drawer titled "Comments" with an
-Unresolved | Resolved SegmentedControl, the SmartSearch "Search comments", and one CommentDrawerCard per thread,
+Unresolved | Resolved SegmentedControl, the Cooper search (Search cooper) "Search comments", and one CommentDrawerCard per thread,
 newest first. Rows never expand: a click opens the thread's callout on the canvas (onOpen).
 Props: threads [{ id, number, place, type: action|question|info, unread, resolved, comments }], filter / defaultFilter /
 onFilterChange ('unresolved' | 'resolved'), selectedId, onOpen(thread), onResolve(thread), onUnresolve(thread),
@@ -2329,23 +2356,24 @@ Props: heading, count (Show counter), icon (Figma shows chat-history; omit to hi
 **Tier:** Component
 **In handovers:** placed 47× (Value) · usual: type general 72%
 Figma: chat-history-card (a81629cbaf9e…) (Patterns 12:264367). One chat in history.
-Props: title, time ("3h ago", "Mar 26"), pinned (Type=pinned: pin icon), active (open chat), onClick, onMore (⋯ on hover — replaces the time),
+kind (CN-9 B, owner Dec 14): chat (default) | search (a search hit; Figma search-chat-history-card 67:120339: title with the query
+highlighted, time, currentChat = the "Current" badge, onClick) | reminder (a chat with a reminder in the Reminders smart folder; Figma
+chat-reminder-card 12:265339: title, badge "In 4 days", due "May 2", active, onClick, onMore on hover).
+Props (kind chat): title, time ("3h ago", "Mar 26"), pinned (Type=pinned: pin icon), active (open chat), onClick, onMore (⋯ on hover — replaces the time),
 selectable/selected/onSelectedChange (Select mode), renaming/onRename/onCancelRename, state hover (gallery).
-`function ChatHistoryCard({ title, time, pinned, active, onClick, onMore, selectable, selected, onSelectedChange, renaming, onRename, onCancelRename, state, className, ...rest })`
+`function ChatHistoryCard({ kind = 'chat', ...props })`
 
 ### SearchChatHistoryCard
 **Tier:** Component
 **In handovers:** placed 23× (Value) · usual: Property 1=default (96%)
-Figma: search-chat-history-card (94783d9b1419…) (Patterns 67:120339). A search hit: title with the query highlighted, time,
-currentChat (badge "Current" — Figma current chat?), onClick.
-`function SearchChatHistoryCard({ title, query = '', time, currentChat, onClick, state, className, ...rest })`
+SearchChatHistoryCard: deprecated alias of ChatHistoryCard kind="search" (CN-9 B, owner Dec 14; until 3.0, warns once).
+`function SearchChatHistoryCard(props) { historyDeprecated('SearchChatHistoryCard', 'search'); return <HistorySearchRow {...props} />; }`
 
 ### ChatReminderCard
 **Tier:** Component
 **In handovers:** only inside other components (3×); don't place on its own
-Figma: chat-reminder-card (0dd1e3f87389…) (Patterns 12:265339). A chat with a reminder in the Reminders smart folder.
-Props: title, badge ("In 4 days" — Badge Black M), due ("May 2"), active, onClick, onMore (hover).
-`function ChatReminderCard({ title, badge, due, active, onClick, onMore, state, className, ...rest })`
+ChatReminderCard: deprecated alias of ChatHistoryCard kind="reminder" (CN-9 B, owner Dec 14; until 3.0, warns once).
+`function ChatReminderCard(props) { historyDeprecated('ChatReminderCard', 'reminder'); return <HistoryReminderRow {...props} />; }`
 
 ### HistoryPanel
 **Tier:** Component
@@ -2363,7 +2391,7 @@ footer (node — e.g. the Move / Delete bar in Select mode). Empty chats → Fig
 **In handovers:** placed 24× (Value) · usual: type general 83%
 Figma: folder content (3194c4515e7f…) (Patterns 12:264418). Second 240px column listing one folder's chats.
 Props: type general|reminders|insight|trash (Smart folders reminders/insight(Recommendations)/trash are system-managed),
-title, children (rows: ChatHistoryCard / ChatReminderCard), count, onBack (general folders), onMore, onCollapse, empty (text).
+title, children (rows: ChatHistoryCard, kind chat or reminder), count, onBack (general folders), onMore, onCollapse, empty (text).
 `function FolderContent({ type = 'general', title, count, children, onBack, onMore, onCollapse, empty = 'This folder is empty', className, ...rest })`
 
 ### ConfirmDeleteCard
@@ -2639,10 +2667,36 @@ re-renders the list (key the rows by id). Drag the handle (a drop line marks the
 move it one place (onMove at every step), Space drops it, Esc puts it back (onMove to where it started); or Move up / Move down in ⋯.
 Every step is announced (IFS.announce, rule 9.19). index / count give the position and the list length; without them the card counts its
 sibling HomeRowCards in the page.
-`function HomeRowCard({ type = 'secondary', rank, title, badge, description, metrics = [], liveAlert, collaboration, media, onOpen, openLabel = 'Open', loading, state, onMove, menu, index, count, className, ...rest })`
+Layout 3 (HOME-ROW, owner Dec 14; the parts of HomeRowList, which places them): type lead = the top item as a large card (rank, stage badge,
+the title in Heading/H4, the full reason (description), the numbers (metrics), cooper = Cooper's line on why it is first (a slot: a string
+or node; screens write it), media = room for a map under it); type compact = items 2 onward as one-line rows in the list box (rank, title,
+stage badge, the first metric's value). In both the whole item is one link: href (an <a>, the usual case: it opens another page) or
+onOpen (a button), stretched over the item and named "{rank}. {title}"; the arrow is only a sign (an icon, hidden from screen readers),
+never a button. The drag handle (onMove) and ⋯ (menu) stay their own buttons beside the link.
+`function HomeRowCard({ type = 'secondary', rank, title, badge, description, metrics = [], liveAlert, collaboration, media, onOpen, openLabel = 'Open', loading, state, onMove, menu, index, count, href, cooper, className, ...rest })`
+
+### HomeRowList
+**Tier:** Component
+Figma: home-row-card-organism (244:117301), layout 3 (HOME-ROW, owner Dec 14; reference home-layouts-dec14.html). The Home priorities
+list = Card kind="home-row": the top item a large card (HomeRowCard type="lead"), items 2 onward compact one-line rows in one list box
+(HomeRowCard type="compact"). The whole item is one link; the arrow is only a sign; the drag handle and ⋯ stay their own buttons.
+Props: items = [{ id, title, badge (the stage), description (the reason; shown in full on the top item), metrics [{ value, label }] (the
+top item shows all; a row shows the first value, the cost), cooper (top item: Cooper's line on why it is first; a slot, placeholder copy
+until Cooper writes it), media (top item: room for a map), href or onOpen, menu (⋯ items), liveAlert, collaboration }],
+onMove(from, to) (0-based among items 2 onward: drag, the keyboard move or Move up / down in ⋯, as HomeRowCard HR-2), loading (the top
+item and three rows as skeletons), label (the list's name for screen readers, default "Priorities").
+`function HomeRowList({ items = [], onMove, loading, label = 'Priorities', className, ...rest })`
 
 ### SideNavTree
 **Tier:** Pattern helper
+Figma: home-row-card-organism (244:117301), layout 3 (HOME-ROW, owner Dec 14; reference home-layouts-dec14.html). The Home priorities
+list = Card kind="home-row": the top item a large card (HomeRowCard type="lead"), items 2 onward compact one-line rows in one list box
+(HomeRowCard type="compact"). The whole item is one link; the arrow is only a sign; the drag handle and ⋯ stay their own buttons.
+Props: items = [{ id, title, badge (the stage), description (the reason; shown in full on the top item), metrics [{ value, label }] (the
+top item shows all; a row shows the first value, the cost), cooper (top item: Cooper's line on why it is first; a slot, placeholder copy
+until Cooper writes it), media (top item: room for a map), href or onOpen, menu (⋯ items), liveAlert, collaboration }],
+onMove(from, to) (0-based among items 2 onward: drag, the keyboard move or Move up / down in ⋯, as HomeRowCard HR-2), loading (the top
+item and three rows as skeletons), label (the list's name for screen readers, default "Priorities").
 `function SideNavTree({ tree = [], sections = [], ...rest })`
 
 ### NotificationTray
@@ -2683,8 +2737,9 @@ disabled, width (default 360, Figma; SR-6, Dec 9: 360 in a page or table toolbar
 The focus ring shows on any focus, a click included (SR-5, Dec 9, rule 7.3). The voice / keyboard button is the kit Tertiary S, round, 16 icon (SR-9).
 state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input; PageHeader and EntityHeader variant="map" pass "/", rule 9.18).
 The default search (AI search: keywords or natural language). IFS.Search (search-regular-organism) is the simple keyword search, when the use case needs no AI.
-No in-field filter (owner Dec 10, NV-19): the filter button sits beside SmartSearch (the pill holds voice and clear); 5-P1's in-field FilterButton is IFS.Search only.
-`function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear, suggestions, suggestionsTitle = 'Suggested questions', listening, recording, disabled, width = 360, size = 'l', state, className, style, 'aria-label': ariaLabel, keyshortcut, ...rest })`
+No in-field filter (owner Dec 10, NV-19): the filter button sits beside the Cooper search (the pill holds voice and clear); 5-P1's in-field FilterButton is the keyword Search only.
+J-1 (owner Dec 14): this is IFS.Search cooper. SmartSearch is a deprecated alias until 3.0 (same props; warns once per page load).
+`function SmartSearch(props)`
 
 ### SearchModal
 **Tier:** Component
@@ -2766,7 +2821,7 @@ Props: children = full text (string), mode end|middle|start|wrap|segment (a tabl
 **Tier:** Pattern helper
 ───────────────────────────── Table toolbar ─────────────────────────────
 The bar above the table (Figma table-card "Frame" row, 40px): filter (SegmentedControl M with counts inside a table card,
-or Tabs with counts on library pages), search (SmartSearch), onConfigure → divider + Tertiary S icon-button system-filter-settings
+or Tabs with counts on library pages), search (IFS.Search cooper), onConfigure → divider + Tertiary S icon-button system-filter-settings
 (opens the column settings). Props: filter, search, onConfigure, configureLabel, actions (extra nodes before the divider).
 `function TableToolbar({ filter, search, onConfigure, configureLabel = 'Table configuration', actions, className })`
 

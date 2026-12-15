@@ -6,7 +6,7 @@ export default IFS_GALLERY;
 
 {
   const { ChatHeader, UserMessage, Attachment, TextMessageInput, VoiceMessageInput, SpeakingControl, ChatCard, ChatLink, CooperProgress, CooperMessage,
-    ChatCollapsedBar, ChatCompactPanel, ChatFullPanel, FolderItem, SectionHeader, ChatHistoryCard, SearchChatHistoryCard, ChatReminderCard,
+    ChatCollapsedBar, ChatCompactPanel, ChatFullPanel, FolderItem, SectionHeader, ChatHistoryCard,
     HistoryPanel, FolderContent, ConfirmDeleteCard, HistorySearch, AgentWindow, RecommendationGroup, RecommendationItem, RecommendationDetail,
     CooperChat, CooperHistory, CooperRecommendations } = IFS;
   const Row = ({ label, children, style }) => <div className="g-row" style={{ alignItems: 'flex-start', ...style }}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
@@ -207,15 +207,15 @@ export default IFS_GALLERY;
     <Cap title="rename" w={234}><ChatHistoryCard title="Network capacity review" renaming /></Cap>
   </IFS.Inline> });
 
-  IFS_GALLERY.push({ name: 'SearchChatHistoryCard', figma: 'search-chat-history-card [patterns] (67:120339)', render: () => <IFS.Inline gap="600" align="start" wrap style={stage}>
-    <Cap title="default · current chat · hover" w={360}><div><SearchChatHistoryCard title="Power line risk assessment" query="Risk" time="6h ago" /><SearchChatHistoryCard title="Risk Analysis" query="Risk" time="Now" currentChat /><SearchChatHistoryCard title="Power line risk evaluation" query="Risk" time="1d ago" state="hover" /></div></Cap>
+  IFS_GALLERY.push({ name: 'ChatHistoryCard search', figma: 'search-chat-history-card [patterns] (67:120339)', render: () => <IFS.Inline gap="600" align="start" wrap style={stage}>
+    <Cap title="default · current chat · hover" w={360}><div><ChatHistoryCard kind="search" title="Power line risk assessment" query="Risk" time="6h ago" /><ChatHistoryCard kind="search" title="Risk Analysis" query="Risk" time="Now" currentChat /><ChatHistoryCard kind="search" title="Power line risk evaluation" query="Risk" time="1d ago" state="hover" /></div></Cap>
   </IFS.Inline> });
 
-  IFS_GALLERY.push({ name: 'ChatReminderCard', figma: 'chat-reminder-card [patterns] (12:265339)', render: () => <IFS.Inline gap="600" align="start" wrap style={stage}>
+  IFS_GALLERY.push({ name: 'ChatHistoryCard reminder', figma: 'chat-reminder-card [patterns] (12:265339)', render: () => <IFS.Inline gap="600" align="start" wrap style={stage}>
     <Cap title="Default · active · hover" w={234}><div className="ifs-history__list">
-      <ChatReminderCard title="Inspect corrosion on TL-107 joint" badge="In 12 days" due="May 14" />
-      <ChatReminderCard title="Check thermal status of T-902" badge="In 4 days" due="May 2" active />
-      <ChatReminderCard title="Check for leaks on T-491 valve" badge="In 3 days" due="Apr 29" state="hover" onMore={() => {}} />
+      <ChatHistoryCard kind="reminder" title="Inspect corrosion on TL-107 joint" badge="In 12 days" due="May 14" />
+      <ChatHistoryCard kind="reminder" title="Check thermal status of T-902" badge="In 4 days" due="May 2" active />
+      <ChatHistoryCard kind="reminder" title="Check for leaks on T-491 valve" badge="In 3 days" due="Apr 29" state="hover" onMore={() => {}} />
     </div></Cap>
   </IFS.Inline> });
 
@@ -232,7 +232,7 @@ export default IFS_GALLERY;
 
   IFS_GALLERY.push({ name: 'FolderContent', figma: 'folder content [patterns] (12:264418)', render: () => <IFS.Inline gap="600" align="start" wrap style={stage}>
     <Cap title="type=reminders"><div className="ifs-cooper-surface" style={{ height: 480, borderRadius: 'var(--radius-floating-l)' }}><FolderContent type="reminders" title="Reminders" onCollapse={() => {}}>
-      {chats.filter(c => c.smart === 'reminders').map((c, i) => <ChatReminderCard key={c.id} title={c.title} badge={c.badge} due={c.due} active={i === 0} />)}</FolderContent></div></Cap>
+      {chats.filter(c => c.smart === 'reminders').map((c, i) => <ChatHistoryCard kind="reminder" key={c.id} title={c.title} badge={c.badge} due={c.due} active={i === 0} />)}</FolderContent></div></Cap>
     <Cap title="type=insight (Recommendations)"><div className="ifs-cooper-surface" style={{ height: 480, borderRadius: 'var(--radius-floating-l)' }}><FolderContent type="insight" title="Recommendations">
       {chats.filter(c => c.smart === 'recommendations').map(c => <ChatHistoryCard key={c.id} title={c.title} time={c.time} />)}</FolderContent></div></Cap>
     <Cap title="type=trash"><div className="ifs-cooper-surface" style={{ height: 480, borderRadius: 'var(--radius-floating-l)' }}><FolderContent type="trash" title="Trash">

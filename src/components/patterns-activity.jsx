@@ -143,7 +143,7 @@ function CompareView({ groups, value, defaultValue = null, onChange, stats = [],
       <CompareHeader groups={groups} value={val} onChange={setVal} cooperBanner={cooperBanner} />
       <div className="ifs-compare-view__stats">
         {stats.map((s, i) => (
-          <IFS.StatCard key={s.key || i} title={s.title} trend={val != null ? s.trend : undefined} trendDirection={s.trendDirection}
+          <IFS.Card kind="stat" key={s.key || i} title={s.title} trend={val != null ? s.trend : undefined} trendDirection={s.trendDirection}
             description={s.description}
             compare={{ fromLabel: val != null ? s.fromLabel : undefined, from: val != null ? s.from : undefined, toLabel: s.toLabel, to: s.to }} />
         ))}
@@ -323,7 +323,7 @@ function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, appro
       <IFS.Panel title={title} showEvidence={false}>
         {hasApprovals && <IFS.SegmentedControl size="m" fullWidth value={tab} onChange={v => setCur(v)}
           options={[{ value: 'versions', label: 'Version history' }, { value: 'approvals', label: 'Approval chain' }]} />}
-        <IFS.SmartSearch width="100%" className="ifs-activity-panel__search" value={q}
+        <IFS.Search cooper width="100%" className="ifs-activity-panel__search" value={q}
           onChange={v => { setQ(v); if (!v) setApplied(''); }} onSubmit={v => setApplied(v)} onClear={() => setApplied('')}
           placeholder={tab === 'versions' ? 'Search version history' : 'Search approval chain'}
           suggestions={q ? undefined : (tab === 'versions' ? versionSuggestions : approvalSuggestions)} />

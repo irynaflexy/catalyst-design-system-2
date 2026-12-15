@@ -159,13 +159,13 @@ export default IFS_GALLERY;
             <div className="t-heading-h2-medium">Targeted Hardening</div>
             <div className="t-body-l-regular" style={{ color: 'var(--color-text-soft)', margin: 'var(--space-150) 0 var(--space-300)' }}>Replaces only the worst 40% or so of units, starting with Feeder 4. Lower cost and faster, but leaves aging sections in place. Partial risk reduction: the cluster stays exposed to repeat failures.</div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--space-300)' }}>
-              {[['BCR', '2.5'], ['Cost range', '$2.4M-$3.8M'], ['Timing', 'about 8 months'], ['Potential value', '6M-9M']].map(([t, v]) => <IFS.StatCard key={t} title={t} value={v} />)}
+              {[['BCR', '2.5'], ['Cost range', '$2.4M-$3.8M'], ['Timing', 'about 8 months'], ['Potential value', '6M-9M']].map(([t, v]) => <IFS.Card kind="stat" key={t} title={t} value={v} />)}
             </div>
           </div>
         </div>)}
         {card('options', 'Other options', <div style={{ ...pad, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-300)' }}>
-          <IFS.ContentCard title="Full Replacement" description="Replace all 7 feeders in one program. Highest cost, removes the cluster risk." />
-          <IFS.ContentCard title="Reactive Repair" description="Fix on failure. Lowest near-term cost; outage exposure keeps rising." />
+          <IFS.Card kind="content" title="Full Replacement" description="Replace all 7 feeders in one program. Highest cost, removes the cluster risk." />
+          <IFS.Card kind="content" title="Reactive Repair" description="Fix on failure. Lowest near-term cost; outage exposure keeps rising." />
         </div>)}
       </IFS.Stack>
     );
@@ -256,9 +256,9 @@ export default IFS_GALLERY;
           <IFS.Pager defaultPage={1} total={2} percent={0} onShowAll={noop} showAllLabel="All" />
           <div><div className="t-heading-h2-medium">Wildfire risk over-weighted</div><div className="t-body-l-regular" style={{ color: 'var(--color-text-soft)', marginTop: 'var(--space-100)' }}>V2 pulls capital into ignition mitigation</div></div>
           <div className="t-label-m-medium" style={{ color: 'var(--color-text-soft)' }}>Solutions</div>
-          <IFS.ContentCard size="s" cooper title="Lock weight at 28%, restore methodology only" description="Hybrid restore · Keeps FY26 strategic alignment" />
-          <IFS.ContentCard size="s" title="Accept v2's 45% weighting in full" description="Faithful restore · Requires Strategy OKR review" />
-          <IFS.ContentCard size="s" title="Skip restore now, plan for v3.2 release" description="Capture V2's calculation features in FY27 release plan" />
+          <IFS.Card kind="content" size="s" cooper title="Lock weight at 28%, restore methodology only" description="Hybrid restore · Keeps FY26 strategic alignment" />
+          <IFS.Card kind="content" size="s" title="Accept v2's 45% weighting in full" description="Faithful restore · Requires Strategy OKR review" />
+          <IFS.Card kind="content" size="s" title="Skip restore now, plan for v3.2 release" description="Capture V2's calculation features in FY27 release plan" />
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-200)' }}><IFS.Button type="secondary" size="m" iconLeft="system-upload">Upload file</IFS.Button><IFS.Button type="secondary" size="m" iconLeft="system-plus">My answer</IFS.Button></div>
         </IFS.Stack>
       </IFS.Panel>
@@ -294,7 +294,7 @@ export default IFS_GALLERY;
               <IFS.Stack gap="300" ref={scroller} style={{ overflow: 'auto', padding: 'var(--space-300)' }}>
                 <div><div className="t-heading-h1-medium">Executive summary</div>
                   <div className="t-body-l-regular" style={{ color: 'var(--color-text-soft)', marginTop: 'var(--space-200)' }}>Applying this change increases Reliability influence by 18%, decreases Safety influence by 7%, and changes the value of 876 investments. 3 investments move into the top funding tier under the proposed framework; 2 safety initiatives drop out of it.</div></div>
-                <IFS.StatCard cards={[{ title: 'Portfolio value', value: '$2.24B', description: 'Proposed · $2.14B current', trend: '4.8%' },
+                <IFS.Card kind="stat" cards={[{ title: 'Portfolio value', value: '$2.24B', description: 'Proposed · $2.14B current', trend: '4.8%' },
                   { title: 'Investments re-scored', value: '1,621', description: '357 gained · 519 lost · 745 unchanged' },
                   { title: 'Funding tier changes', value: '876', description: '52 gained · 31 lost · 12 significant shift' },
                   { title: 'Governance flags', value: '1', description: 'executing investment affected' }]} />

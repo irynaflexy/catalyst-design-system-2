@@ -433,10 +433,25 @@ function SectionHeader({ heading, count, icon, actions = [], state, className, .
   );
 }
 
+// Old history-card names (CN-9 B, owner Dec 14): each still works until 3.0 and warns once per page load.
+const historyWarned = {};
+function historyDeprecated(name, kind) {
+  if (historyWarned[name] || typeof console === 'undefined') return;
+  historyWarned[name] = true; console.warn(`[IFS] ${name} is deprecated (until 3.0): use <IFS.ChatHistoryCard kind="${kind}" …> (same props).`);
+}
+
 // Figma: chat-history-card (a81629cbaf9e…) (Patterns 12:264367). One chat in history.
-// Props: title, time ("3h ago", "Mar 26"), pinned (Type=pinned: pin icon), active (open chat), onClick, onMore (⋯ on hover — replaces the time),
+// kind (CN-9 B, owner Dec 14): chat (default) | search (a search hit; Figma search-chat-history-card 67:120339: title with the query
+// highlighted, time, currentChat = the "Current" badge, onClick) | reminder (a chat with a reminder in the Reminders smart folder; Figma
+// chat-reminder-card 12:265339: title, badge "In 4 days", due "May 2", active, onClick, onMore on hover).
+// Props (kind chat): title, time ("3h ago", "Mar 26"), pinned (Type=pinned: pin icon), active (open chat), onClick, onMore (⋯ on hover — replaces the time),
 // selectable/selected/onSelectedChange (Select mode), renaming/onRename/onCancelRename, state hover (gallery).
-function ChatHistoryCard({ title, time, pinned, active, onClick, onMore, selectable, selected, onSelectedChange, renaming, onRename, onCancelRename, state, className, ...rest }) {
+function ChatHistoryCard({ kind = 'chat', ...props }) {
+  if (kind === 'search') return <HistorySearchRow {...props} />;
+  if (kind === 'reminder') return <HistoryReminderRow {...props} />;
+  return <HistoryChatRow {...props} />;
+}
+function HistoryChatRow({ title, time, pinned, active, onClick, onMore, selectable, selected, onSelectedChange, renaming, onRename, onCancelRename, state, className, ...rest }) {
   const [draft, setDraft] = React.useState(title);
   React.useEffect(() => { if (renaming) setDraft(title); }, [renaming]);
   if (renaming) return (
@@ -463,9 +478,10 @@ function ChatHistoryCard({ title, time, pinned, active, onClick, onMore, selecta
   );
 }
 
-// Figma: search-chat-history-card (94783d9b1419…) (Patterns 67:120339). A search hit: title with the query highlighted, time,
-// currentChat (badge "Current" — Figma current chat?), onClick.
-function SearchChatHistoryCard({ title, query = '', time, currentChat, onClick, state, className, ...rest }) {
+// SearchChatHistoryCard: deprecated alias of ChatHistoryCard kind="search" (CN-9 B, owner Dec 14; until 3.0, warns once).
+function SearchChatHistoryCard(props) { historyDeprecated('SearchChatHistoryCard', 'search'); return <HistorySearchRow {...props} />; }
+// kind="search" (Figma search-chat-history-card 94783d9b1419…, Patterns 67:120339): title with the query highlighted, time, currentChat (badge "Current"), onClick.
+function HistorySearchRow({ title, query = '', time, currentChat, onClick, state, className, ...rest }) {
   const i = query ? title.toLowerCase().indexOf(query.toLowerCase()) : -1;
   const label = i < 0 ? title : <>{title.slice(0, i)}<mark>{title.slice(i, i + query.length)}</mark>{title.slice(i + query.length)}</>;
   return (
@@ -479,9 +495,10 @@ function SearchChatHistoryCard({ title, query = '', time, currentChat, onClick, 
   );
 }
 
-// Figma: chat-reminder-card (0dd1e3f87389…) (Patterns 12:265339). A chat with a reminder in the Reminders smart folder.
-// Props: title, badge ("In 4 days" — Badge Black M), due ("May 2"), active, onClick, onMore (hover).
-function ChatReminderCard({ title, badge, due, active, onClick, onMore, state, className, ...rest }) {
+// ChatReminderCard: deprecated alias of ChatHistoryCard kind="reminder" (CN-9 B, owner Dec 14; until 3.0, warns once).
+function ChatReminderCard(props) { historyDeprecated('ChatReminderCard', 'reminder'); return <HistoryReminderRow {...props} />; }
+// kind="reminder" (Figma chat-reminder-card 0dd1e3f87389…, Patterns 12:265339): title, badge ("In 4 days", the white Badge M), due ("May 2"), active, onClick, onMore (hover).
+function HistoryReminderRow({ title, badge, due, active, onClick, onMore, state, className, ...rest }) {
   return (
     <div data-state={state} className={IFS.cx('ifs-hrow', 'ifs-hrow--reminder', active && 'ifs-hrow--active', className)} {...rest}>
       <button type="button" className="ifs-hrow__main" aria-current={active ? 'true' : undefined} onClick={onClick}>
@@ -551,7 +568,7 @@ function HistoryPanel({ chats = [], folders = [], smart = {}, activeChatId, onOp
 
 // Figma: folder content (3194c4515e7f…) (Patterns 12:264418). Second 240px column listing one folder's chats.
 // Props: type general|reminders|insight|trash (Smart folders reminders/insight(Recommendations)/trash are system-managed),
-// title, children (rows: ChatHistoryCard / ChatReminderCard), count, onBack (general folders), onMore, onCollapse, empty (text).
+// title, children (rows: ChatHistoryCard, kind chat or reminder), count, onBack (general folders), onMore, onCollapse, empty (text).
 function FolderContent({ type = 'general', title, count, children, onBack, onMore, onCollapse, empty = 'This folder is empty', className, ...rest }) {
   const icon = { reminders: 'system-clock-time', insight: 'cooper-system-icon', trash: 'system-trash-delete' }[type];
   const kids = React.Children.toArray(children);
@@ -607,7 +624,7 @@ function HistorySearch({ chats = [], query, defaultQuery = '', onQueryChange, on
         {groups.map(([g, label]) => {
           const list = hits.filter(c => (c.group || 'earlier') === g);
           return list.length ? <React.Fragment key={g}><div className="ifs-history__date">{label}</div>
-            {list.map(c => <SearchChatHistoryCard key={c.id} title={c.title} query={q} time={c.time} currentChat={c.id === activeChatId} onClick={() => onOpenChat && onOpenChat(c.id)} />)}
+            {list.map(c => <ChatHistoryCard kind="search" key={c.id} title={c.title} query={q} time={c.time} currentChat={c.id === activeChatId} onClick={() => onOpenChat && onOpenChat(c.id)} />)}
           </React.Fragment> : null;
         })}
       </div>
@@ -956,7 +973,7 @@ function CooperHistory({ chats, defaultChats = [], onChatsChange, folders, defau
         onMore={['reminders', 'recommendations', 'trash'].includes(open) ? undefined : e => folderMenu(fols.find(f => f.id === open), e)}
         empty={open === 'trash' ? 'Trash is empty' : 'No chats in this folder yet'}>
         {inFolder.map(c => open === 'reminders'
-          ? <ChatReminderCard key={c.id} title={c.title} badge={c.badge} due={c.due} active={c.id === activeChatId} onClick={() => onOpenChat && onOpenChat(c.id)} />
+          ? <ChatHistoryCard kind="reminder" key={c.id} title={c.title} badge={c.badge} due={c.due} active={c.id === activeChatId} onClick={() => onOpenChat && onOpenChat(c.id)} />
           : <ChatHistoryCard key={c.id} title={c.title} time={c.time} active={c.id === activeChatId}
               onClick={open === 'trash' ? undefined : () => onOpenChat && onOpenChat(c.id)}
               onMore={open === 'trash' ? e => setMenu({ anchor: at(e), items: [{ icon: 'arrow-back-up', label: 'Restore', onClick: () => upd([c.id], { trashed: false }) }] }) : e => chatMenu(c, e)} />)}

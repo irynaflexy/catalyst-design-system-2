@@ -330,6 +330,7 @@ function ApprovalStatus({ type = 'empty', ...props }) {
 }
 
 // Figma: stat-card-organism (3643:35055)
+// Card kind="stat" (CN-5, owner Dec 14). IFS.StatCard is a deprecated alias until 3.0 (same props; warns once per page load).
 // Props: size m|s (default m, rule 2.6, Nov 25: M everywhere and the only size on dashboards and in the widget builder, there with the description inline; s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case
 // Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. "3 %"; show-trend), trendDirection up|down,
 // badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading,
@@ -421,6 +422,7 @@ function StatCardOne({ size = 'm', title, value, description, descriptionPositio
 // a keyboard move: the card is a tab stop, Space picks it up, the arrow keys move it one grid step (onMove({ col, row })), Space drops it
 // (onMoveEnd({ col, row })), Esc cancels (onMoveEnd({ ..., cancelled: true })); every step is announced (rule 9.19; the chart card's move,
 // rule 10.2). Where a card lands is the screen's job. A draggable card with onClick always uses the stretched target.
+// Card kind="content" (CN-5, owner Dec 14). IFS.ContentCard is a deprecated alias until 3.0 (same props; warns once per page load).
 let ccUid = 0;
 function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction,
   selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, style, className, ...rest }) {
@@ -766,6 +768,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
 // Collapsed, the dot shows while any update is unread; expanded, each card shows its own. Expanding a group reads it (owner Dec 10,
 // replaces handover dev-note 1-4-5 "expanding never changes the dots"): onGroupRead(group) lets the screen mark every update read; without
 // it the group clears its own dots. Expanding or reading never changes the count, the order or the headline.
+// Card kind="notification" (CN-5, owner Dec 14; it keeps its own look). IFS.NotificationCard is a deprecated alias until 3.0 (same props; warns once).
 let notifOldPropsWarned = false;
 function NotificationCard({ critical, status, actions, actionRequired, actionLabel, ...props }) {
   if (!notifOldPropsWarned && [critical, status, actions, actionRequired, actionLabel].some(v => v !== undefined) && typeof console !== 'undefined') {
@@ -920,5 +923,29 @@ function ProgressBar({ value = 0, label = 'Progress', showValue, title, valueTex
   );
 }
 
-Object.assign(IFS, { statusMark, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, AvatarGroup, StatCard, ContentCard, Table, NotificationCard, ProgressBar });
-export { counterParts, useProgressAnnounce, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, AvatarGroup, StatCard, ContentCard, Table, NotificationCard, ProgressBar };
+const CARD_KINDS = { content: ContentCard, stat: StatCard, notification: NotificationCard };
+// One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | version | notification. A thin wrapper: each kind renders
+// the existing component with the same props, so the props are those of its old entry (ContentCard, StatCard, HomeRowList, FileCard,
+// VersionCard, NotificationCard). kind="home-row" is the Home priorities list (HomeRowList: the top item large, the rest compact rows).
+// There is no kind="user": UserCard is deprecated (people rows are CollaboratorRow). The old card names are deprecated aliases until 3.0
+// (same props; each warns once per page load). Families register their kinds on load (file, version: activity; home-row: patterns-nav-bar).
+function Card({ kind = 'content', ...props }) {
+  const C = CARD_KINDS[kind];
+  if (!C) { if (typeof console !== 'undefined') console.warn(`[IFS] Card has no kind "${kind}" (${Object.keys(CARD_KINDS).join(', ')})`); return null; }
+  return <C {...props} />;
+}
+// The old name of a Card kind: same component, one warning per page load (CN-5).
+const cardAliasWarned = {};
+function cardAlias(name, kind, C) {
+  const A = props => {
+    if (!cardAliasWarned[name] && typeof console !== 'undefined') { cardAliasWarned[name] = true; console.warn(`[IFS] ${name} is deprecated (until 3.0): use <IFS.Card kind="${kind}" …> (same props).`); }
+    return <C {...props} />;
+  };
+  A.displayName = name;
+  return A;
+}
+IFS.cardKinds = CARD_KINDS; IFS.cardAlias = cardAlias; // used by the families that add a kind (not for screens)
+
+Object.assign(IFS, { statusMark, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, AvatarGroup, Card, Table, ProgressBar,
+  StatCard: cardAlias('StatCard', 'stat', StatCard), ContentCard: cardAlias('ContentCard', 'content', ContentCard), NotificationCard: cardAlias('NotificationCard', 'notification', NotificationCard) });
+export { counterParts, useProgressAnnounce, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, AvatarGroup, Card, StatCard, ContentCard, Table, NotificationCard, ProgressBar };

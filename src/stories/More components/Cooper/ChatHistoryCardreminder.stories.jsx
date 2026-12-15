@@ -2,11 +2,11 @@
 import sections from '../../../gallery/patterns-cooper.jsx';
 import { IFS } from '../../../components/index.js';
 
-const section = sections.find(s => s.name === "ChatReminderCard");
+const section = sections.find(s => s.name === "ChatHistoryCard reminder");
 
 export default {
-  title: "More components/Cooper/ChatReminderCard",
-  component: IFS["ChatReminderCard"],
+  title: "More components/Cooper/ChatHistoryCard reminder",
+  component: IFS["ChatHistoryCard reminder"],
   tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "**Figma:** chat-reminder-card [patterns] (12:265339)" } },

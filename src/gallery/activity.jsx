@@ -6,7 +6,7 @@ export default IFS_GALLERY;
 
 {
   const { TimelineMarker, TimelineConnector, TimelineItem, Timeline, ApprovalChain, VersionEntry, VersionHistory,
-    Comment, CommentComposer, CommentThread, UserCard, Collaborator, FileCard, VersionCard } = IFS;
+    Comment, CommentComposer, CommentThread, Card } = IFS;
   const Row = ({ label, children, style }) => <div className="g-row" style={{ alignItems: 'flex-start', ...style }}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Col = ({ w = 354, children, style }) => <IFS.Stack gap="300" style={{ width: w, ...style }}>{children}</IFS.Stack>;
   const LOREM = 'There are people within organizations that have a say in the results of scenarios but are not Copperleaf users.';
@@ -128,46 +128,19 @@ export default IFS_GALLERY;
     <Row label="resolved (⋯ = Unresolve / Copy link)"><CommentThread number="#52" defaultComments={THREAD} currentUser={ME} defaultResolved /></Row>
   </> });
 
-  IFS_GALLERY.push({ name: 'UserCard', figma: 'user-card (1440:5059) (legacy)', render: () => <>
-    {[undefined, 'hover', 'drag', 'focus'].map(s => (
-      <Row key={s || 'default'} label={s || 'default'}>
-        <Col w={448}><UserCard name="Barbara Dickinson" position="Planning engineer" avatar={{ initials: 'BD' }} state={s} onEdit={() => {}} /></Col>
-        {s !== 'drag' && <Col w={448}><UserCard type="owner" name="You" position="Planning engineer" avatar={{ initials: 'BD' }} date="Feb 10, 2026 09:14" state={s} /></Col>}
-      </Row>
-    ))}
-    <Row label="loading / check">
-      <Col w={448}><UserCard loading /></Col>
-      <Col w={448}><UserCard type="owner" loading date="x" /></Col>
-      <Col w={448}><UserCard name="Barbara Dickinson" position="Planning engineer" avatar={{ initials: 'BD' }} checked badge={null} /></Col>
-    </Row>
-  </> });
-
-  const ROLES = ['label', 'Editor', 'Viewer'];
-  IFS_GALLERY.push({ name: 'Collaborator', figma: 'collaborator (1440:6097) (legacy)', render: () => <>
-    {[undefined, 'hover', 'focus'].map(s => (
-      <Row key={s || 'default'} label={s || 'default'}>
-        <Col w={300}><Collaborator type="joined" name="Name" position="Position" avatar={{ initials: 'IG' }} roles={ROLES} defaultRole="label" state={s} /></Col>
-        <Col w={300}><Collaborator type="awaiting" name="Name" position="Position" avatar={{ initials: 'IG' }} roles={ROLES} defaultRole="label" state={s} /></Col>
-        <Col w={300}><Collaborator type="recommended" name="Name" position="Position" avatar={{ initials: 'IG' }} onAdd={() => {}} state={s} /></Col>
-      </Row>
-    ))}
-    <Row label="loading / icon-button">
-      <Col w={300}><Collaborator loading roles={ROLES} defaultRole="label" /></Col>
-      <Col w={300}><Collaborator name="Name" position="Position" avatar={{ initials: 'IG' }} roles={ROLES} defaultRole="label" iconButton={{ icon: 'system-trash-delete', label: 'Remove' }} /></Col>
-    </Row>
-  </> });
+  // UserCard and Collaborator are deprecated (owner Dec 14; each warns once): a row about one person is CollaboratorRow (patterns-collaboration).
 
   IFS_GALLERY.push({ name: 'FileCard', figma: 'file-card (1440:5465) (legacy)', render: () => <>
     <Row label="states / long name (middle truncation) + actions slot">
       <Col w={300}>
-        <FileCard name="2025 Board Planning Present.pdf" date="Jan 15, 2025" onDownload={() => {}} />
-        <FileCard name="2025 Board Planning Present.pdf" date="Jan 15, 2025" onDownload={() => {}} state="hover" />
-        <FileCard loading />
-        <FileCard name="2025 Board Planning Present.pdf" date="Jan 15, 2025" error onDelete={() => {}} onRetry={() => {}} />
+        <Card kind="file" name="2025 Board Planning Present.pdf" date="Jan 15, 2025" onDownload={() => {}} />
+        <Card kind="file" name="2025 Board Planning Present.pdf" date="Jan 15, 2025" onDownload={() => {}} state="hover" />
+        <Card kind="file" loading />
+        <Card kind="file" name="2025 Board Planning Present.pdf" date="Jan 15, 2025" error onDelete={() => {}} onRetry={() => {}} />
       </Col>
       <Col w={300}>
-        <FileCard name="2025 Board Planning Presentation — Strategic Business Case.pdf" date="Jan 15, 2025" onDownload={() => {}} />
-        <FileCard name="2025 Board Planning Presentation — Strategic Business Case.pdf" date="Jan 15, 2025" active
+        <Card kind="file" name="2025 Board Planning Presentation — Strategic Business Case.pdf" date="Jan 15, 2025" onDownload={() => {}} />
+        <Card kind="file" name="2025 Board Planning Presentation — Strategic Business Case.pdf" date="Jan 15, 2025" active
           actions={<IFS.Menu more label="More actions" items={[{ label: 'Download', icon: 'system-download' }, { label: 'Remove', icon: 'system-trash-delete', destructive: true }]} />} />
       </Col>
     </Row>
@@ -176,9 +149,9 @@ export default IFS_GALLERY;
   const ITEMS = [{ name: '2025 Strategy v2', meta: 'A. Singh · No date set' }];
   IFS_GALLERY.push({ name: 'VersionCard', figma: 'version-card (2104:4022) (legacy)', render: () => <>
     <Row label="default / hover / loading">
-      <Col w={376}><VersionCard items={ITEMS} /></Col>
-      <Col w={376}><VersionCard items={ITEMS} state="hover" /></Col>
-      <Col w={376}><VersionCard items={ITEMS} loading /></Col>
+      <Col w={376}><Card kind="version" items={ITEMS} /></Col>
+      <Col w={376}><Card kind="version" items={ITEMS} state="hover" /></Col>
+      <Col w={376}><Card kind="version" items={ITEMS} loading /></Col>
     </Row>
   </> });
 }

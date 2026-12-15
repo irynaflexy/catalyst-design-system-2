@@ -39,9 +39,15 @@ function ExploreHeader(props) {
 // move it one place (onMove at every step), Space drops it, Esc puts it back (onMove to where it started); or Move up / Move down in ⋯.
 // Every step is announced (IFS.announce, rule 9.19). index / count give the position and the list length; without them the card counts its
 // sibling HomeRowCards in the page.
+// Layout 3 (HOME-ROW, owner Dec 14; the parts of HomeRowList, which places them): type lead = the top item as a large card (rank, stage badge,
+// the title in Heading/H4, the full reason (description), the numbers (metrics), cooper = Cooper's line on why it is first (a slot: a string
+// or node; screens write it), media = room for a map under it); type compact = items 2 onward as one-line rows in the list box (rank, title,
+// stage badge, the first metric's value). In both the whole item is one link: href (an <a>, the usual case: it opens another page) or
+// onOpen (a button), stretched over the item and named "{rank}. {title}"; the arrow is only a sign (an icon, hidden from screen readers),
+// never a button. The drag handle (onMove) and ⋯ (menu) stay their own buttons beside the link.
 const HR_MOVE_THRESHOLD = 4; // px: the pointer travel before a press becomes a drag (as the chart card, item 9)
 function HomeRowCard({ type = 'secondary', rank, title, badge, description, metrics = [], liveAlert, collaboration, media, onOpen,
-  openLabel = 'Open', loading, state, onMove, menu, index, count, className, ...rest }) {
+  openLabel = 'Open', loading, state, onMove, menu, index, count, href, cooper, className, ...rest }) {
   const primary = type === 'primary';
   const interactive = !!onOpen && !loading;
   const S = IFS.Skeleton;
@@ -159,6 +165,51 @@ function HomeRowCard({ type = 'secondary', rank, title, badge, description, metr
     onClick={e => { e.stopPropagation(); onOpen && onOpen(); }} tabIndex={interactive ? -1 : undefined} aria-hidden={interactive ? 'true' : undefined} /> : null;
   const arrow = more ? <>{more}{arrowBtn}</> : arrowBtn; // HR-1: ⋯ before the open button
 
+  if (type === 'lead' || type === 'compact') { // layout 3 (HOME-ROW, owner Dec 14)
+    const lead = type === 'lead';
+    const named = `${rank != null ? `${rank}. ` : ''}${name}`;
+    const link = !loading && (href || onOpen) ? (href
+      ? <a className="ifs-home-row-card__open" href={href} aria-label={named} onClick={onOpen ? e => onOpen(e) : undefined} />
+      : <button type="button" className="ifs-home-row-card__open" aria-label={named} onClick={() => onOpen()} />) : null;
+    const sign = (href || onOpen) && !loading ? <IFS.Icon name="arrow-chevron-right" size={16} className="ifs-home-row-card__sign" /> : null;
+    const rankCell = (
+      <span className="ifs-home-row-card__rank-lead">
+        {movable && <button ref={handleRef} type="button" className="ifs-home-row-card__handle ifs-home-row-card__tool" aria-label={`Move ${name}. Space to pick up.`}
+          onKeyDown={onHandleKey} onBlur={onHandleBlur} onPointerDown={onHandleDown}>
+          <IFS.Icon name="system-drag-and-drop" size={16} /></button>}
+        {rank != null && <IFS.Counter size="s">{loading ? '' : rank}</IFS.Counter>}
+      </span>
+    );
+    const stage = badge && !loading ? <IFS.Badge color="white" size="s">{badge}</IFS.Badge> : null;
+    return (
+      <div ref={rootRef} className={cx('ifs-home-row-card', `ifs-home-row-card--${type}`, loading && 'ifs-home-row-card--loading ifs-sk',
+        (picked || (drag && drag.y != null)) && 'is-dragging', className)} data-state={state} aria-busy={loading || undefined} {...rest}>
+        {link}
+        {showLine && IFS.DropIndicator && <IFS.DropIndicator className="ifs-home-row-card__drop" style={{ top: drag.y }} />}
+        {lead ? <>
+          <div className="ifs-home-row-card__lead-head">
+            <span className="ifs-home-row-card__rank">{rankCell}</span>
+            {stage}
+            {collaboration && <IFS.Avatar size="s" {...collaboration} />}
+            {liveAlert && IFS.MapPinDefect && <IFS.MapPinDefect {...liveAlert} />}
+            <span className="ifs-home-row-card__end">{more}{sign}</span>
+          </div>
+          {loading ? <S width={320} height={20} /> : <p className="ifs-home-row-card__title">{title}</p>}
+          {loading ? <S width={420} height={14} /> : description && <p className="ifs-home-row-card__desc">{description}</p>}
+          {metrics.length > 0 && <div className="ifs-home-row-card__metrics">{metricCells}</div>}
+          {cooper && !loading && <p className="ifs-home-row-card__why"><IFS.Icon name="cooper-system-icon" size={16} /><span>{cooper}</span></p>}
+          {media && !loading && <div className="ifs-home-row-card__lead-media">{media}</div>}
+        </> : <>
+          <span className="ifs-home-row-card__rank">{rankCell}</span>
+          {loading ? <S width={240} height={14} /> : <span className="ifs-home-row-card__title">{title}</span>}
+          {stage || <span />}
+          <span className="ifs-home-row-card__value">{loading ? <S width={56} height={14} /> : metrics[0] && metrics[0].value}</span>
+          <span className="ifs-home-row-card__end">{more}{sign}</span>
+        </>}
+      </div>
+    );
+  }
+
   return (
     <div ref={rootRef} className={cx('ifs-home-row-card', `ifs-home-row-card--${primary ? 'primary' : 'secondary'}`, loading && 'ifs-home-row-card--loading ifs-sk',
       (picked || (drag && drag.y != null)) && 'is-dragging', className)}
@@ -190,6 +241,35 @@ function HomeRowCard({ type = 'secondary', rank, title, badge, description, metr
     </div>
   );
 }
+
+// Figma: home-row-card-organism (244:117301), layout 3 (HOME-ROW, owner Dec 14; reference home-layouts-dec14.html). The Home priorities
+// list = Card kind="home-row": the top item a large card (HomeRowCard type="lead"), items 2 onward compact one-line rows in one list box
+// (HomeRowCard type="compact"). The whole item is one link; the arrow is only a sign; the drag handle and ⋯ stay their own buttons.
+// Props: items = [{ id, title, badge (the stage), description (the reason; shown in full on the top item), metrics [{ value, label }] (the
+// top item shows all; a row shows the first value, the cost), cooper (top item: Cooper's line on why it is first; a slot, placeholder copy
+// until Cooper writes it), media (top item: room for a map), href or onOpen, menu (⋯ items), liveAlert, collaboration }],
+// onMove(from, to) (0-based among items 2 onward: drag, the keyboard move or Move up / down in ⋯, as HomeRowCard HR-2), loading (the top
+// item and three rows as skeletons), label (the list's name for screen readers, default "Priorities").
+function HomeRowList({ items = [], onMove, loading, label = 'Priorities', className, ...rest }) {
+  const part = d => ({ title: d.title, badge: d.badge, description: d.description, metrics: d.metrics, href: d.href, onOpen: d.onOpen,
+    openLabel: d.openLabel, menu: d.menu, liveAlert: d.liveAlert, collaboration: d.collaboration });
+  const [top, ...rest2] = loading ? [{}, {}, {}, {}] : items;
+  return (
+    <section className={cx('ifs-home-list', className)} aria-label={label} {...rest}>
+      {top && <HomeRowCard type="lead" rank={1} loading={loading} {...(loading ? {} : part(top))} cooper={top.cooper} media={top.media} />}
+      {rest2.length > 0 && (
+        <ol className="ifs-home-list__rows" start={2}>
+          {rest2.map((d, i) => (
+            <li key={d.id ?? i} className="ifs-home-list__item">
+              <HomeRowCard type="compact" rank={i + 2} index={i} count={rest2.length} loading={loading} {...(loading ? {} : part(d))} onMove={loading ? undefined : onMove} />
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}
+IFS.cardKinds['home-row'] = HomeRowList; // Card kind="home-row" (CN-5)
 
 // SideNavTree: deprecated until 3.0 (A8, owner Dec 9; warns once): a SideNav holding a Tree with folder icons. Use
 // <IFS.SideNav icons size="s" items={[...tree, { type: 'section', label, action, items }]} />, or IFS.Tree on its own.
@@ -254,5 +334,5 @@ function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notificati
   );
 }
 
-Object.assign(IFS, { ExploreHeader, HomeRowCard, SideNavTree, NotificationTray });
-export { ExploreHeader, HomeRowCard, SideNavTree, NotificationTray };
+Object.assign(IFS, { ExploreHeader, HomeRowCard, HomeRowList, SideNavTree, NotificationTray });
+export { ExploreHeader, HomeRowCard, HomeRowList, SideNavTree, NotificationTray };

@@ -2,11 +2,11 @@
 import sections from '../../../gallery/patterns-cooper.jsx';
 import { IFS } from '../../../components/index.js';
 
-const section = sections.find(s => s.name === "SearchChatHistoryCard");
+const section = sections.find(s => s.name === "ChatHistoryCard search");
 
 export default {
-  title: "More components/Cooper/SearchChatHistoryCard",
-  component: IFS["SearchChatHistoryCard"],
+  title: "More components/Cooper/ChatHistoryCard search",
+  component: IFS["ChatHistoryCard search"],
   tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "**Figma:** search-chat-history-card [patterns] (67:120339)" } },

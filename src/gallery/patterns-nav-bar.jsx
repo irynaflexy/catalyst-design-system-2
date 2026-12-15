@@ -46,8 +46,8 @@ export default IFS_GALLERY;
           hasUnread={all.some(n => !isRead(n))} onMarkAllRead={() => setReadIds(all.map(n => n.id))}
           empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions and follows show up here." />}>
           {shown.map(n => n.group
-            ? <IFS.NotificationCard {...card(n)} expanded={exp} onExpandedChange={setExp} group={n.group.map(card)} />
-            : <IFS.NotificationCard {...card(n)} />)}
+            ? <IFS.Card kind="notification" {...card(n)} expanded={exp} onExpandedChange={setExp} group={n.group.map(card)} />
+            : <IFS.Card kind="notification" {...card(n)} />)}
         </IFS.NotificationTray>
       </div>
     );
@@ -112,6 +112,32 @@ export default IFS_GALLERY;
       </IFS.Stack>
     );
   } });
+  // HOME-ROW layout 3 (owner Dec 14): the Home priorities list = Card kind="home-row" (HomeRowList). The top item large, the rest compact rows;
+  // each item one link, the arrow only a sign; the handle and ⋯ are their own buttons. Cooper's line is placeholder copy.
+  IFS_GALLERY.push({ name: 'HomeRowList', figma: 'home-row-card-organism [patterns] (244:117301)', render: () => <HomeRowList3 /> });
+  function HomeRowList3() {
+    const [rows, setRows] = React.useState(DECISIONS.slice(1));
+    const move = (from, to) => setRows(r => { const n = [...r]; const [m] = n.splice(from, 1); n.splice(to, 0, m); return n; });
+    const item = d => ({ id: d.id, ...card(d), metrics: metricsOf(d), onOpen: () => toast(`Opening ${d.title}`) });
+    const d = DECISIONS[0];
+    return (
+      <IFS.Stack gap="300">
+        <Row label="layout 3: hover, Tab, drag the handle or Space ↑ ↓ Space; the whole item opens" top><div style={{ width: 760 }}>
+          <IFS.Card kind="home-row" onMove={move} items={[{ ...item(d), cooper: 'First because reliability risk rose 12% this month' },
+            ...rows.map(r => ({ ...item(r), menu: [{ label: 'Dismiss', icon: 'system-close', onClick: () => toast(`Dismissed ${r.title}`) }] }))]} />
+        </div></Row>
+        <Row label="top item with a map (media)" top><div style={{ width: 760 }}>
+          <IFS.Card kind="home-row" items={[{ ...item(d), cooper: 'First because reliability risk rose 12% this month', media: <div style={{ height: 160 }}><MiniMap /></div> }]} />
+        </div></Row>
+        <Row label="hover · focus" top><div style={{ width: 760 }}><IFS.Stack gap="300">
+          <HomeRowCard type="lead" rank={1} {...item(d)} cooper="First because reliability risk rose 12% this month" state="hover" />
+          <ol className="ifs-home-list__rows"><li className="ifs-home-list__item"><HomeRowCard type="compact" rank={2} {...item(DECISIONS[1])} state="hover" /></li>
+            <li className="ifs-home-list__item"><HomeRowCard type="compact" rank={3} {...item(DECISIONS[2])} state="focus" /></li></ol>
+        </IFS.Stack></div></Row>
+        <Row label="loading" top><div style={{ width: 760 }}><IFS.Card kind="home-row" loading /></div></Row>
+      </IFS.Stack>
+    );
+  }
   function HomeRowQueue({ width }) {
     const [rows, setRows] = React.useState(DECISIONS.slice(1, 5));
     const move = (from, to) => setRows(r => { const n = [...r]; const [m] = n.splice(from, 1); n.splice(to, 0, m); return n; });
