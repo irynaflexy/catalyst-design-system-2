@@ -83,7 +83,21 @@ function SortFilter({ at, filters, setFilters, onClose, all }) {
   all.forEach(n => { const k = itemOf(n); if (!/^[A-Z]+-\d+/.test(k)) return; const type = k.startsWith('INV') ? 'Investments' : 'Risks'; (groups[type] = groups[type] || new Set()).add(k + ' · ' + n.meta.split(' · ').slice(1).join(' · ').split(' · ')[0]); });
   const itemOptions = Object.entries(groups).flatMap(([t, set]) => [{ title: t }, ...[...set].map(v => ({ value: v.split(' · ')[0], label: v }))]);
   const people = [...new Set(all.map(nameOf))].sort();
-  return ReactDOM.createPortal(<div ref={ref} style={{ position: 'fixed', insetBlockStart: at.top, insetInlineEnd: at.end, zIndex: 'var(--z-index-popover)' /* placed under the tray's filter button */ }}>
+  // The tray's glass makes it the containing block for fixed children, so viewport numbers land off target:
+  // after the first paint, measure where the popover sits and move it 4 under the filter button, end edges lined up.
+  const [shift, setShift] = React.useState({ top: 0, end: 0 });
+  React.useLayoutEffect(() => {
+    const place = () => {
+      if (!ref.current) return;
+      const p = ref.current.getBoundingClientRect(), b = at.btn.getBoundingClientRect();
+      const rtl = getComputedStyle(at.btn).direction === 'rtl';
+      setShift(s => ({ top: s.top + (b.bottom + 4 - p.top), end: s.end + (rtl ? b.left - p.left : p.right - b.right) }));
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, []);
+  return ReactDOM.createPortal(<div ref={ref} style={{ position: 'fixed', insetBlockStart: at.top + shift.top, insetInlineEnd: at.end + shift.end, zIndex: 'var(--z-index-popover)' /* 4 under the tray's filter button, end edges lined up */ }}>
     <IFS.FilterPanel kind="fields" title="Sort & filter" width={320} value={filters} onChange={setFilters}
       onClearAll={() => setFilters(DEFAULT_FILTERS)}>
       {(d, set) => <IFS.Stack gap="stack">
