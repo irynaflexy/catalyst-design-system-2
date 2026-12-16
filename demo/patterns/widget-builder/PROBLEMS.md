@@ -82,6 +82,14 @@
   - focus after Undo;
   - the focus order after the drawer closes.
 
+
+## Open questions handed to the pattern team (Dec 16)
+
+These are about how the pattern behaves or what it builds for launch, so the pattern team decides them. Each has the design system team's suggested answer as a starting point. If an answer needs a colour, token or component look to change, raise it as a proposal.
+
+- **WF-U2 · Does the moving chip keep the widget's view switch while dragging?** Suggested: Title only.
+- **G12-B · Let a screen add its own widget menu items (for example Configure), placed before Remove?** Suggested: Yes.
+
 ## Alloy check (Dec 15, kit 2.1.1)
 
 The Alloy check (skill/CHECK.md: tokens, components, accessibility, content) on this head start. "To fix" items are for the pattern; "Kit findings" and "Gaps" are for the DS team and need no change here unless the pattern works around them.

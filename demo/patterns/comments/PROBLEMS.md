@@ -32,6 +32,14 @@ P-9 · Pins and callout at narrow widths · At ~600 wide the push drawer covers 
 
 P-10 · Many pins · Each pin is a Tab stop in screen order, not in thread order. · Keyboard users get a random order. · Kit: pins in thread number order; the drawer is the main keyboard path. · Document the drawer as the keyboard path.
 
+
+## Open questions handed to the pattern team (Dec 16)
+
+These are about how the pattern behaves or what it builds for launch, so the pattern team decides them. Each has the design system team's suggested answer as a starting point. If an answer needs a colour, token or component look to change, raise it as a proposal.
+
+- **CM-U3 · An inline Cooper suggestion in the comment field now?** Suggested: Not now.
+- **G11-A · Which comment parts to build?** Suggested: Now: CM-4 delete thread (confirm, toast with Undo), CM-5 full-width edit box with @ at its start, CM-6 pin stack (3 most recent, newest on top), CM-7 a resolved thread's pin leaves the canvas. Later: CM-1 start a comment at a point on the canvas, CM-2 real dictation.
+
 ## Alloy check (Dec 15, kit 2.1.1)
 
 The Alloy check (skill/CHECK.md: tokens, components, accessibility, content) on this head start. "To fix" items are for the pattern; "Kit findings" and "Gaps" are for the DS team and need no change here unless the pattern works around them.

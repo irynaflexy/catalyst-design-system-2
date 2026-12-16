@@ -93,6 +93,14 @@
   - The 13.7 fold and the 13.10 camera padding live in page code. This prototype measures the slot rects itself.
 - **Suggestion:** add a `MapSlots` component that owns the classes, the fold, Esc / outside click below 1100, and a `visibleRect()` for camera padding.
 
+
+## Open questions handed to the pattern team (Dec 16)
+
+These are about how the pattern behaves or what it builds for launch, so the pattern team decides them. Each has the design system team's suggested answer as a starting point. If an answer needs a colour, token or component look to change, raise it as a proposal.
+
+- **CM-U1 · One cluster pin (the dot with a count), or also the Figma square pin for scenarios and investments?** Suggested: The dot with a count only; revisit when Explore shows investments on the map.
+- **CM-U4 · Which of the six small Figma map parts to build for launch: a second count badge on the dot pin, the risk readout, the live readout, the layer card, the lasso handle dot, the hierarchy slider?** Suggested: The readouts and the layer card now; the rest after launch.
+
 ## Alloy check (Dec 15, kit 2.1.1)
 
 The Alloy check (skill/CHECK.md: tokens, components, accessibility, content) on this head start. "To fix" items are for the pattern; "Kit findings" and "Gaps" are for the DS team and need no change here unless the pattern works around them.

@@ -85,6 +85,14 @@
   - Give CooperRecommendations an `open` prop and its own float.
   - Give CooperChat a `history` prop that renders the dock.
 
+
+## Open questions handed to the pattern team (Dec 16)
+
+These are about how the pattern behaves or what it builds for launch, so the pattern team decides them. Each has the design system team's suggested answer as a starting point. If an answer needs a colour, token or component look to change, raise it as a proposal.
+
+- **CO-U1 · Reply inside the recommendations window, or keep Ask (which opens the chat) for launch?** Suggested: Keep Ask for launch.
+- **CO-G · Which Cooper gaps to build now?** Suggested: Now: CO-1 the chat stops jumping when you scrolled up, with Jump to latest; CO-2 a cut chat title or file name shows the kit Tooltip; CO-5 a new chat types its name into the history row; CO-6 the delete confirm says how many chats go. Later: CO-3 SpeakingControl states and CO-4 recommendations window states. CO-8 is already built.
+
 ## Alloy check (Dec 15, kit 2.1.1)
 
 The Alloy check (skill/CHECK.md: tokens, components, accessibility, content) on this head start. "To fix" items are for the pattern; "Kit findings" and "Gaps" are for the DS team and need no change here unless the pattern works around them.

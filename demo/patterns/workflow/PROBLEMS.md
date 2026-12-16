@@ -72,6 +72,13 @@ Auto-reminders (see P-9). Schedule publish (P-2, by scope). Backlog (delegate, d
 **P-12 · Accessibility · to check by hand.**
 (a) Send for approval with open items moves focus to the first open item and announces the count; check with a screen reader. (b) Trace report can't be closed, only collapsed: check it never traps focus. (c) The approval chain popover: check Esc and focus return to the "Approval chain" button. (d) Evidence drawer from the panel returns focus to the panel's Evidence button (built); check in the summary too. (e) The SplitButton disabled reason must be reachable by keyboard.
 
+
+## Open questions handed to the pattern team (Dec 16)
+
+These are about how the pattern behaves or what it builds for launch, so the pattern team decides them. Each has the design system team's suggested answer as a starting point. If an answer needs a colour, token or component look to change, raise it as a proposal.
+
+- **G12-A · End a long TableReview group with Load more instead of drawing every row?** Suggested: Yes: Secondary S, new rows announced politely.
+
 ## Alloy check (Dec 15, kit 2.1.1)
 
 The Alloy check (skill/CHECK.md: tokens, components, accessibility, content) on this head start. "To fix" items are for the pattern; "Kit findings" and "Gaps" are for the DS team and need no change here unless the pattern works around them.

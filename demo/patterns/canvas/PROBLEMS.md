@@ -42,6 +42,13 @@ P-13 · Narrow widths (~600) · Columns keep a 220 minimum so the canvas is wide
 
 P-14 · check.mjs · The check flags the map slot classes (`ifs-slots`, `ifs-slot-top`, `ifs-slot-tools-bottom`) as "kit class used by hand", but they are the kit's documented layout API (demo screens use them). · False alarm on every canvas prototype. · Allow-list the slot classes in check.mjs. · Allow-list.
 
+
+## Open questions handed to the pattern team (Dec 16)
+
+These are about how the pattern behaves or what it builds for launch, so the pattern team decides them. Each has the design system team's suggested answer as a starting point. If an answer needs a colour, token or component look to change, raise it as a proposal.
+
+- **TL-E · How does someone change a phase's dates on the timeline?** Suggested: A form for now (works with the keyboard and screen readers); dragging later, once the design draws its states.
+
 ## Alloy check (Dec 15, kit 2.1.1)
 
 The Alloy check (skill/CHECK.md: tokens, components, accessibility, content) on this head start. "To fix" items are for the pattern; "Kit findings" and "Gaps" are for the DS team and need no change here unless the pattern works around them.
