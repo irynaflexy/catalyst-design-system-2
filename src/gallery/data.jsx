@@ -174,6 +174,18 @@ export default IFS_GALLERY;
       columns={columns} rows={rows} groupBy={grouped ? 'region' : undefined} defaultCollapsed={grouped ? ['East'] : []}
       selectedId={sel} onRowClick={r => setSel(r.id)} defaultSort={grouped ? null : { key: 'cost', dir: 'desc' }} />;
   }
+  // F-11 B (owner Dec 16): editable columns (DD-12: Enter or double-click edits, Enter or blur saves, Esc cancels; arrows move between cells)
+  const EditableTableDemo = () => {
+    const [rows, setRows] = React.useState([
+      { id: 1, line: 'North Substation upgrade', owner: 'Ivy Okafor', cost: 1250000, phase: 'plan' },
+      { id: 2, line: 'Hill road feeder hardening', owner: 'Jordan Park', cost: 480000, phase: 'build' },
+      { id: 3, line: 'Protection relays', owner: 'Ivy Okafor', cost: 90000, phase: 'plan' }]);
+    return <Table rows={rows} onCellEdit={(r, k, v) => setRows(rs => rs.map(x => (x.id === r.id ? { ...x, [k]: v } : x)))} columns={[
+      { key: 'line', title: 'Line item', width: '1fr' }, { key: 'owner', title: 'Owner', editable: { validate: v => (String(v).trim() ? null : 'Enter an owner') } },
+      { key: 'cost', title: 'Cost', kind: 'currency', editable: { min: 0 } },
+      { key: 'phase', title: 'Phase', editable: { options: [{ value: 'plan', label: 'Plan' }, { value: 'build', label: 'Build' }, { value: 'close', label: 'Close' }] } }]} />;
+  };
+
   IFS_GALLERY.push({ name: 'Table', figma: 'table-card-organism (4835:4031), table-header (1440:5904), table-cell (1440:5941), group-row (4833:19072), content-row (4835:3501)', render: () => <>
     <TableDemo />
     <div style={{ height: 24 }} />
@@ -187,6 +199,8 @@ export default IFS_GALLERY;
     {/* F-14 A: kind "currency" (IFS.format.money, end-aligned, tabular); format passes its options */}
     <Table columns={[{ key: 'line', title: 'Line item', width: '1fr' }, { key: 'fy27', title: 'FY27', kind: 'currency', sortable: true }, { key: 'fy28', title: 'FY28 (full)', kind: 'currency', format: { compact: false } }]}
       rows={[{ id: 1, line: 'Transformer T-101 replacement', fy27: 420000, fy28: 380000 }, { id: 2, line: 'Second incoming line', fy27: 610000, fy28: null }, { id: 3, line: 'Protection relays', fy27: 90000, fy28: 1250000 }]} />
+    <div style={{ height: 24 }} />
+    <EditableTableDemo />
     <div style={{ height: 24 }} />
     <Table columns={columns.slice(0, 3)} rows={rows.slice(0, 3)} rowHeight={60}
       rowProps={r => (r.id === 2 ? { className: 'g-dim', style: { opacity: 0.4 }, 'data-row-id': r.id } : { 'data-row-id': r.id })} />

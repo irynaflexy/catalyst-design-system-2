@@ -542,6 +542,47 @@ function renderCell(col, row) {
   }
 }
 
+// F-11 B (owner Dec 16; DD-12 behaviour, owner Dec 14): the editor inside an editable cell. Kit fields at M (32, the smallest field size
+// the kit has: TextField, NumberField, Select). Enter saves, Esc cancels, blur saves (an invalid value is dropped on blur); a select saves on pick.
+// No ✓ / ✕ buttons. onDone(save, value, how) — how 'key' returns focus to the cell, 'blur' leaves focus where the person put it.
+const editKindOf = (c, ed) => ed.kind || (ed.options ? 'select' : c.type === 'currency' ? 'money' : c.type === 'number' ? 'number' : 'text');
+function TableCellEditor({ col, row, ed, label, onDone }) {
+  const kind = editKindOf(col, ed);
+  const v0 = row[col.key];
+  const [draft, setDraft] = React.useState(kind === 'text' ? (v0 == null ? '' : String(v0)) : v0 == null ? null : v0);
+  const [err, setErr] = React.useState(null);
+  const done = React.useRef(false), wrap = React.useRef(null);
+  React.useEffect(() => { const i = wrap.current && wrap.current.querySelector('input, [tabindex="0"]'); if (i) { i.focus(); if (i.select) i.select(); } }, []);
+  const finish = (save, how, value = draft) => {
+    if (done.current) return;
+    if (save) {
+      const bad = wrap.current && wrap.current.querySelector('[aria-invalid="true"]');
+      const msg = !bad && ed.validate ? ed.validate(value, row) : null;
+      if (bad || msg) { if (how === 'key') { if (msg) { setErr(msg); IFS.announce(msg); } return; } save = false; }
+    }
+    done.current = true; onDone(save, value, how);
+  };
+  React.useEffect(() => { // a select has no blur save: a press outside the cell and its list ends the edit
+    if (kind !== 'select') return undefined;
+    const down = e => { if (wrap.current && !wrap.current.contains(e.target) && !(e.target.closest && e.target.closest('.ifs-floating'))) finish(false, 'blur'); };
+    document.addEventListener('mousedown', down); return () => document.removeEventListener('mousedown', down);
+  });
+  const keys = e => {
+    if (e.defaultPrevented) return; // a Select closes its own list on Esc first
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(false, 'key'); }
+    else if (e.key === 'Enter' && kind !== 'select') { e.preventDefault(); e.stopPropagation(); finish(true, 'key'); }
+    else if (e.key === 'Tab' && kind === 'select') finish(false, 'blur');
+  };
+  const common = { 'aria-label': label, size: 'm' };
+  const field = kind === 'select'
+    ? <IFS.Select {...common} options={ed.options} value={draft} defaultOpen clearable={false} onChange={v => { setDraft(v); finish(true, 'key', v); }} />
+    : kind === 'number' || kind === 'money'
+      ? <IFS.NumberField {...common} format={kind === 'money' ? 'money' : 'number'} currency={ed.currency || (col.format && col.format.currency)} min={ed.min} max={ed.max}
+          step={ed.step} value={draft} error={err || undefined} onChange={v => { setDraft(v); setErr(null); }} onBlur={() => finish(true, 'blur')} />
+      : <IFS.TextField {...common} value={draft} error={err || undefined} onChange={v => { setDraft(v); setErr(null); }} onBlur={() => finish(true, 'blur')} />;
+  return <div ref={wrap} className="ifs-table__editor" onKeyDown={keys} onClick={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}>{field}</div>;
+}
+
 // Figma: table-card-organism (4835:4031) with table-header-molecule (1440:5904), table-cell-atom (1440:5941),
 // table-sort-atom (1440:5921), table-filter-atom (1440:5932), group-row-molecule (4833:19072), content-row-molecule (4835:3501).
 // Figma rule: tables show every row (no pagination). Filter with the `tabs` slot: the Figma table card puts a
@@ -580,6 +621,12 @@ function renderCell(col, row) {
 //   DD-14 column `hint` (text): a 16 system-question-hint after the title, a button named "About {title}", the text in the kit Tooltip.
 // F-14 A (owner Dec 16): type (or kind) "currency": a number shown with IFS.format.money (format = its options, e.g. { compact: false }),
 //   end-aligned with tabular figures, the number column widths; a missing value is "—" (No value).
+// F-11 B (owner Dec 16): editable (column) = true or { kind text|number|money|select (default from the column type; options = Select
+//   options → select), options, min, max, step, currency, validate(value, row) → message | null } + onCellEdit(row, key, value) on Table.
+//   DD-12 behaviour (owner Dec 14, Carbon's inline edit): Enter or double-click edits, Enter or blur saves, Esc cancels, no ✓ / ✕.
+//   Any editable column makes the table an ARIA grid (role grid / gridcell, one cell in the tab order, arrows move between cells, Home / End
+//   to the row's ends, Ctrl+Home / End to the first / last cell); entering edit mode is announced; Enter on a cell that can't be edited
+//   opens the row (onRowClick). Clicks in an editable cell never open the row. Non-editable cells are aria-readonly.
 // The filter button's name (audit round 4 H3): plain text only, never "[object Object]" from an element title.
 const filterName = c => {
   const t = c.filterLabel != null ? c.filterLabel : (typeof c.title === 'string' || typeof c.title === 'number') ? String(c.title) : '';
@@ -590,7 +637,8 @@ const filterName = c => {
 function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup,
   sort, defaultSort = null, onSortChange,
   selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5,
-  expandable, childrenKey = 'children', expanded: expandedProp, defaultExpanded = [], onExpandedChange, expandLabel, stickyHeader, maxHeight, rowHeader = true, className, ...rest }) {
+  expandable, childrenKey = 'children', expanded: expandedProp, defaultExpanded = [], onExpandedChange, expandLabel, stickyHeader, maxHeight, rowHeader = true,
+  onCellEdit, className, ...rest }) {
   columns = columns.map(c => (c.kind === 'currency' && !c.type ? { ...c, type: 'currency' } : c)); // F-14 A: kind "currency" = the currency cell
   // M3 (Nov 23): when the rows change (a tab change, a filter), the new rows show at once and only the table height glides
   // (200, standard), so nothing below jumps. Reduced motion snaps.
@@ -613,6 +661,10 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
   const [expandedInner, setExpandedInner] = React.useState(() => new Set(defaultExpanded)); // 7-B
   const expandedSet = expandedProp !== undefined ? new Set(expandedProp) : expandedInner;
   const toggleRow = id => { const n = new Set(expandedSet); n.has(id) ? n.delete(id) : n.add(id); if (expandedProp === undefined) setExpandedInner(n); onExpandedChange && onExpandedChange([...n]); };
+  const editOf = c => (c.editable ? (c.editable === true ? {} : c.editable) : null); // F-11 B
+  const isGrid = columns.some(c => c.editable);
+  const [active, setActive] = React.useState(null); // { id, key }: the grid's one tab stop
+  const [editing, setEditing] = React.useState(null); // { id, key }: the cell in edit mode
   const cycle = key => setSort(!cur || cur.key !== key ? { key, dir: 'asc' } : cur.dir === 'asc' ? { key, dir: 'desc' } : null);
 
   const sorted = React.useMemo(() => {
@@ -679,7 +731,8 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
   const kidsOf = row => (expandable && Array.isArray(row[childrenKey]) ? row[childrenKey] : []);
   const plainName = row => { const v = row[primaryKey]; return typeof v === 'string' || typeof v === 'number' ? String(v) : v && typeof v === 'object' ? (v.text ?? v.name ?? v.label ?? 'this row') : 'this row'; };
   const cellOf = (c, row, level) => { // 7-B: the caret (or its gap) before the name; child rows indent the name
-    const content = renderCell(c, row);
+    const eo = editOf(c), opt = eo && eo.options && !c.render ? eo.options.find(o => o.value === row[c.key]) : null;
+    const content = opt ? opt.label : renderCell(c, row); // F-11 B: a select cell shows its option's label
     if (!expandable || c.key !== primaryKey) return content;
     if (level) return <span className="ifs-table__xp ifs-table__xp--child">{content}</span>;
     const id = row[rowKey], open = expandedSet.has(id);
@@ -688,14 +741,54 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
           label={expandLabel ? expandLabel(row, open) : `${open ? 'Hide' : 'Show'} rows under ${plainName(row)}`} onClick={e => { e.stopPropagation(); toggleRow(id); }} />
       : <span className="ifs-table__xp-gap" />}{content}</span>;
   };
+  // F-11 B: the grid. visList = the rows on screen in order (open groups, open children), for arrow moves and the one tab stop.
+  const visList = !isGrid || loading ? [] : (groupOf ? groups.flatMap(([g, rs]) => { const info = (groupInfo && groupInfo(g, rs)) || {}; return !info.locked && !collapsed.has(g) ? rs : []; }) : sorted)
+    .flatMap(r => [r, ...(kidsOf(r).length && expandedSet.has(r[rowKey]) ? kidsOf(r) : [])]);
+  const act = active && visList.some(r => r[rowKey] === active.id) && columns.some(c => c.key === active.key) ? active
+    : visList.length && columns.length ? { id: visList[0][rowKey], key: columns[0].key } : null;
+  const titleText = c => (typeof c.title === 'string' || typeof c.title === 'number' ? String(c.title) : c.filterLabel || c.key);
+  const focusCell = (id, key) => {
+    setActive({ id, key });
+    requestAnimationFrame(() => { const el = glideRef.current && [...glideRef.current.querySelectorAll('[data-col]')].find(n => n.dataset.rowId === String(id) && n.dataset.col === key); if (el) el.focus(); });
+  };
+  const startEdit = (row, c) => { setActive({ id: row[rowKey], key: c.key }); setEditing({ id: row[rowKey], key: c.key }); IFS.announce(`Editing ${titleText(c)}, ${plainName(row)}. Enter saves, Escape cancels.`); };
+  const endEdit = (row, c) => (save, value, how) => {
+    setEditing(null);
+    if (save && value !== row[c.key] && onCellEdit) onCellEdit(row, c.key, value);
+    if (how === 'key') focusCell(row[rowKey], c.key);
+  };
+  const gridKeys = (row, c) => e => {
+    if (e.target !== e.currentTarget) return; // a control inside the cell keeps its own keys
+    const ri = visList.findIndex(r => r[rowKey] === row[rowKey]), ci = columns.findIndex(x => x.key === c.key);
+    const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
+    let to = null;
+    if (e.key === 'ArrowDown') to = [ri + 1, ci]; else if (e.key === 'ArrowUp') to = [ri - 1, ci];
+    else if (e.key === 'ArrowRight') to = [ri, ci + (rtl ? -1 : 1)]; else if (e.key === 'ArrowLeft') to = [ri, ci + (rtl ? 1 : -1)];
+    else if (e.key === 'Home') to = e.ctrlKey ? [0, 0] : [ri, 0]; else if (e.key === 'End') to = e.ctrlKey ? [visList.length - 1, columns.length - 1] : [ri, columns.length - 1];
+    else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (c.editable) startEdit(row, c); else if (onRowClick) onRowClick(row); return; }
+    if (!to) return;
+    e.preventDefault();
+    const [r2, c2] = [Math.max(0, Math.min(visList.length - 1, to[0])), Math.max(0, Math.min(columns.length - 1, to[1]))];
+    focusCell(visList[r2][rowKey], columns[c2].key);
+  };
+  const gridCell = (row, c) => {
+    const id = row[rowKey], isAct = act && act.id === id && act.key === c.key, ed = editOf(c);
+    return { role: rowHeader && c.key === primaryKey ? 'rowheader' : 'gridcell', tabIndex: isAct ? 0 : -1, 'data-row-id': String(id), 'data-col': c.key,
+      'aria-readonly': ed ? undefined : true, onKeyDown: gridKeys(row, c), onFocus: e => { if (e.target === e.currentTarget && !isAct) setActive({ id, key: c.key }); },
+      ...(ed ? { onClick: e => { e.stopPropagation(); setActive({ id, key: c.key }); }, onDoubleClick: e => { e.stopPropagation(); startEdit(row, c); } } : {}) };
+  };
   const renderRow = (row, level = 0) => {
     const id = row[rowKey];
     const sel = selectedId != null && id === selectedId;
     const { className: xCls, style: xStyle, ...xAttrs } = (rowProps && rowProps(row)) || {};
     return (
-      <div role="row" key={id} {...xAttrs} style={xStyle} aria-selected={onRowClick ? sel : undefined} {...(onRowClick ? { tabIndex: 0, onClick: () => onRowClick(row), onKeyDown: e => { if (e.target !== e.currentTarget) return; /* a control inside the row keeps its own Enter / Space */ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRowClick(row); } } } : {})}
+      <div role="row" key={id} {...xAttrs} style={xStyle} aria-selected={onRowClick ? sel : undefined} {...(onRowClick && isGrid ? { onClick: () => onRowClick(row) } : onRowClick ? { tabIndex: 0, onClick: () => onRowClick(row), onKeyDown: e => { if (e.target !== e.currentTarget) return; /* a control inside the row keeps its own Enter / Space */ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRowClick(row); } } } : {})}
         className={IFS.cx('ifs-table__row', 'ifs-table__row--content', onRowClick && 'ifs-table__row--clickable', sel && 'ifs-table__row--selected', level && 'ifs-table__row--child', xCls)}>
-        {columns.map(c => <div role={rowHeader && c.key === primaryKey ? 'rowheader' : 'cell'} key={c.key} className={IFS.cx('ifs-table__td', `ifs-table__td--${c.type || 'text'}`, alignOf(c) && `ifs-table__td--${alignOf(c)}`, c.key === primaryKey && 'ifs-table__td--primary')}>{cellOf(c, row, level)}</div>)}
+        {columns.map(c => { const isEd = isGrid && editing && editing.id === id && editing.key === c.key;
+          return <div role={rowHeader && c.key === primaryKey ? 'rowheader' : 'cell'} key={c.key} {...(isGrid ? gridCell(row, c) : {})}
+            className={IFS.cx('ifs-table__td', `ifs-table__td--${c.type || 'text'}`, alignOf(c) && `ifs-table__td--${alignOf(c)}`, c.key === primaryKey && 'ifs-table__td--primary',
+              isGrid && c.editable && 'ifs-table__td--editable', isEd && 'ifs-table__td--editing')}>
+            {isEd ? <TableCellEditor col={c} row={row} ed={editOf(c)} label={`${titleText(c)}, ${plainName(row)}`} onDone={endEdit(row, c)} /> : cellOf(c, row, level)}</div>; })}
       </div>
     );
   };
@@ -728,7 +821,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
         const open = !info.locked && !collapsed.has(g);
         return (
           <React.Fragment key={String(g)}>
-            <div role="row" className="ifs-table__group-row"><div role="cell" aria-colspan={columns.length} className="ifs-table__group-cell">{/* row > cell keeps the table structure for screen readers (WCAG 1.3.1) */}
+            <div role="row" className="ifs-table__group-row"><div role={isGrid ? 'gridcell' : 'cell'} aria-colspan={columns.length} className="ifs-table__group-cell">{/* row > cell keeps the table structure for screen readers (WCAG 1.3.1) */}
             <button type="button" className={IFS.cx('ifs-table__group', info.locked && 'ifs-table__group--locked')} aria-expanded={info.locked ? undefined : open}
               aria-disabled={info.locked || undefined} onClick={() => { if (!info.locked) setCollapsed(s => { const n = new Set(s); open ? n.add(g) : n.delete(g); return n; }); }}>
               {info.locked ? <IFS.Icon name="lock" size={16} />
@@ -743,7 +836,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
         );
       }) : sorted.map(r => renderWithKids(r));
   const table = (
-    <div ref={glideRef} role="table" aria-busy={loading || undefined} className={IFS.cx('ifs-table', stickyHeader && 'ifs-table--sticky', !(title || tabs || search) && className)}
+    <div ref={glideRef} role={isGrid ? 'grid' : 'table'} aria-busy={loading || undefined} className={IFS.cx('ifs-table', stickyHeader && 'ifs-table--sticky', !(title || tabs || search) && className)}
       style={{ '--cols': cols, ...(rowHeight != null && { '--ifs-table-row-h': `${rowHeight / 16}rem` }), ...(stickyHeader && maxHeight != null && { '--ifs-table-max-h': `${maxHeight / 16}rem` }) }} {...(title || tabs || search ? {} : rest)}>
       {!(groupOf && headerPerGroup) && headerRow}
       {stickyHeader ? <div role="rowgroup" className="ifs-table__body">{body}</div> /* DD-9: the rows scroll in their own area */ : body}

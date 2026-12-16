@@ -336,6 +336,13 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-table__row--clickable:active,.ifs-table__row--content[data-state=pressed]{background:var(--color-surface-raised-pressed)} /* rule 7.1: pressed if clickable (T4-13) */
 .ifs-table__row--selected{box-shadow:inset 0 0 0 var(--border-width-selected) var(--color-border-strong)}
 .ifs-table__row--clickable:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+/* F-11 B (owner Dec 16): editable cells (the table is an ARIA grid). The focused cell draws the inset ring, so neighbours never cover it; an
+   editable cell shows the text cursor; in edit mode the kit field (M) fills the cell. No check / close buttons (DD-12). */
+.ifs-table__td[data-col]:focus-visible{outline:none;box-shadow:var(--focus-ring-inset)}
+.ifs-table__td--editable{cursor:text}
+.ifs-table__td--editing{padding-inline:var(--space-100)}
+.ifs-table__editor{flex:1;min-width:0}
+.ifs-table__editor .ifs-field,.ifs-table__editor .ifs-select{width:100%}
 /* table-header-molecule (1440:5904) */
 .ifs-table__th{display:flex;align-items:center;gap:var(--space-200);min-width:0;box-sizing:border-box;height:var(--size-table-header);padding:var(--space-table-header-top) var(--space-table-x) var(--space-table-header-bottom); /* header text centred in the fixed header height (accepted Nov 19) */
   color:var(--color-text-softer);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);white-space:nowrap} /* Label/M/medium: column headers in sentence case, body size (2.0.1 review) */

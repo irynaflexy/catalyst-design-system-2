@@ -599,6 +599,8 @@ const ptDayMs = 864e5;
 //   onOpen(row) (row click), onPreview(row) + previewId (eye button on hover), rowActions(row) → Menu items,
 //   follow (show icon-button-following in the actions column), onRename(row, name) (double-click the name; must be unique),
 //   collaboration: handled by columns with render → CollaborationBadge.
+//   editable (column, F-11 B, owner Dec 16) = Table's editable cells (Enter or double-click edits, Enter or blur saves, Esc cancels); the saved
+//     value goes into the rows (onRowsChange) and onCellEdit(row, key, value). Don't make the name column editable: it renames by double-click.
 //   configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns drawer (Backlog scope, F-16 A, owner Dec 16: not on launch screens),
 //   title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),
 //   maxHeight (fixed-height card, default 600 when `fixedHeight`) + Show more / Show less, progressive { pageSize } (single-table pages),
@@ -619,7 +621,7 @@ const ptDayMs = 864e5;
 function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort,
   filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false,
   headerAction, fixedHeight, maxHeight = 600, progressive, loading, error, onRetry, errorTitle, errorText, toolbarOutside, pageTop, emptyText, empty,
-  selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], className, style }) {
+  selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], onCellEdit, className, style }) {
   const [data, setData] = usePtValue(rows, defaultRows, onRowsChange);
   const [selectedRaw, setSelected] = usePtValue(selectedProp, defaultSelected, onSelectionChange);
   const ranked = variant === 'ranked';
@@ -935,6 +937,7 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   else body = (
     <div className="ifs-data-table__table" ref={tableRef}>
       <IFS.Table columns={selectCol ? [isEmpty ? { ...selectCol, title: '' } : selectCol, ...tableCols] : tableCols} rows={rowsShown} rowKey={rowKey} sort={sort} onSortChange={onSortChange} selectedId={previewId}
+        onCellEdit={(r, key, value) => { update(d => d.map(x => (x[rowKey] === r[rowKey] ? { ...x, [key]: value } : x))); onCellEdit && onCellEdit(r, key, value); } /* F-11 B: editable columns save into the rows */}
         rowProps={drag || selCount ? r => ({ className: ptCx(drag && r[rowKey] === drag.id && 'ifs-data-table__row--dragged', selSet.has(r[rowKey]) && 'ifs-data-table__row--checked') }) : undefined}
         onRowClick={onOpen ? r => { if (editing) return; clearTimeout(clickTimer.current); clickTimer.current = setTimeout(() => onOpen(r), 220); } : undefined} />
       {noFilterMatch && <div className="ifs-data-table__empty"><IFS.RegionState cause="no-results" heading="No matches for these filters" body="Try a different term, or clear filters to see everything."
