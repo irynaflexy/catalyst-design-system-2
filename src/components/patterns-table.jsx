@@ -599,7 +599,7 @@ const ptDayMs = 864e5;
 //   onOpen(row) (row click), onPreview(row) + previewId (eye button on hover), rowActions(row) → Menu items,
 //   follow (show icon-button-following in the actions column), onRename(row, name) (double-click the name; must be unique),
 //   collaboration: handled by columns with render → CollaborationBadge.
-//   configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns drawer,
+//   configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns drawer (Backlog scope, F-16 A, owner Dec 16: not on launch screens),
 //   title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),
 //   maxHeight (fixed-height card, default 600 when `fixedHeight`) + Show more / Show less, progressive { pageSize } (single-table pages),
 //   loading (skeleton rows), error + onRetry (V-DATATABLE B, owner Dec 14: the region error state, size section, heading, body and Try again,
