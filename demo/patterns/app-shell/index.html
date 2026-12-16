@@ -30,6 +30,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 //                 #plan (Plan folder tree in the side nav, PageHeader, a table of investments)
 //                 #record (inside one investment: EntityHeader with StageProgress, breadcrumb, the entity's own side nav, context bar, push + over panels)
 //                 #map (Explore: map header, map bar, an over panel)
+//                 #settings (User settings: opened from the avatar; Profile and Display & accessibility)
 // Add ~w760 (or any width, e.g. ~w600) to the hash to see the shell in a narrower frame: #record~w760.
 // All names and numbers are made up.
 const { useState, useEffect } = React;
@@ -42,7 +43,7 @@ const USER = { initials: 'AR', name: 'Alex Rivera' };
 const toast = (title, more) => IFS.toast(Object.assign({ title }, more));
 const go = id => { location.hash = id + (frameWidth() ? `~w${frameWidth()}` : ''); };
 function frameWidth() { const m = location.hash.match(/~w(\d+)/); return m ? +m[1] : null; }
-function screenFromHash() { const id = location.hash.slice(1).split('~')[0]; return ['list', 'plan', 'record', 'map'].includes(id) ? id : 'list'; }
+function screenFromHash() { const id = location.hash.slice(1).split('~')[0]; return ['list', 'plan', 'record', 'map', 'settings'].includes(id) ? id : 'list'; }
 function navStage(v) { if (STAGE_SCREEN[v]) go(STAGE_SCREEN[v]); else toast('This stage isn’t part of this prototype'); }
 
 // Theme (user setting): Dark (default) or Light; remembered. ~light in the address also works.
@@ -90,23 +91,9 @@ function Tray({ open, onOpenChange, anchor }) {
   </IFS.NotificationTray>;
 }
 
-// The account menu on the avatar is not in the DS yet: the avatar opens a placeholder (a dashed box, layout only).
-// (A Popover can't use the Avatar as its trigger: aria-expanded lands on the avatar's outer span; see PROBLEMS.md.)
-function UserMenu() {
-  const [open, setOpen] = useState(false);
-  const ref = React.useRef();
-  useEffect(() => {
-    if (!open) return undefined;
-    const out = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
-    const esc = e => { if (e.key === 'Escape') { setOpen(false); ref.current && ref.current.querySelector('button').focus(); } };
-    document.addEventListener('mousedown', out); document.addEventListener('keydown', esc);
-    return () => { document.removeEventListener('mousedown', out); document.removeEventListener('keydown', esc); };
-  }, [open]);
-  return <div ref={ref} style={{ position: 'relative' }}>
-    <IFS.Avatar size="m" initials={USER.initials} name={USER.name} label="Account: Alex Rivera" onClick={() => setOpen(o => !o)} />
-    {open && <div className="nids t-body-m-regular" role="note" style={{ position: 'absolute', insetInlineEnd: 0, insetBlockStart: 'calc(100% + var(--space-100))', width: 'var(--layout-popover-width-s)', background: 'var(--color-surface-elevation-1)', zIndex: 'var(--z-index-popover)' }}>
-      Not in DS: account menu on the avatar (name and role, theme, density, keyboard shortcuts, sign out). Theme and density are in Settings for now.</div>}
-  </div>;
+// The avatar opens the User settings page (owner Dec 16, P-1): no menu. With onClick the kit Avatar is a real button.
+function UserAvatar() {
+  return <IFS.Avatar size="m" initials={USER.initials} name={USER.name} label="User settings" onClick={() => go('settings')} />;
 }
 
 function useShellChrome(stage) {
@@ -118,7 +105,7 @@ function useShellChrome(stage) {
     onSearch={() => toast('Global search opens here', { description: 'It is its own pattern: Global search.' })}
     onSettings={() => setSettings(true)}
     onNotifications={e => { setBell(e.currentTarget); setTray(o => !o); setSeen(true); }}
-    hasNotifications={!seen} notificationsOpen={tray} avatar={<UserMenu />} />;
+    hasNotifications={!seen} notificationsOpen={tray} avatar={<UserAvatar />} />;
   const overlays = <>
     <DisplaySettings open={settings} onClose={() => setSettings(false)} />
     <Tray open={tray} onOpenChange={setTray} anchor={bell} />
@@ -237,11 +224,11 @@ function ScreenRecord({ height }) {
   const crumbs = [{ label: 'Plan', href: '#plan' }, { label: 'All portfolios', href: '#plan' }, { label: 'Electrical', href: '#plan' },
     { label: 'Electrical distribution', href: '#plan' }, { label: 'Substations', href: '#plan' }, { label: 'North substation upgrade' }];
   const header = <IFS.EntityHeader title="North substation upgrade" id="INV-4108" onBack={() => go('plan')} backLabel="Back to Electrical distribution"
-    onTitleMenu={() => setActivity(o => !o)}
+    onTitleMenu={() => { setPanel(false); setActivity(o => !o); }}
     status={<IFS.Indicator size="xs" type="neutral">Draft</IFS.Indicator>}
     center={<IFS.StageProgress current={1} steps={['Idea', 'Shape', 'Refine', 'Review', 'Approved'].map(label => ({ label }))} />}
     actions={<>
-      <IFS.Button type="secondary" size="s" iconLeft="system-info-hint" aria-pressed={panel} onClick={() => setPanel(o => !o)}>System confidence</IFS.Button>
+      <IFS.Button type="secondary" size="s" iconLeft="system-info-hint" aria-pressed={panel} onClick={() => { setActivity(false); setPanel(o => !o); }}>System confidence</IFS.Button>
     </>}
     primaryAction={<IFS.Button type="primary" size="s" onClick={() => toast('Submitted for review')}>Submit for review</IFS.Button>} />;
   const pushPanel = panel ? <IFS.Panel title="System confidence" onClose={() => setPanel(false)} showEvidence={false}>
@@ -267,7 +254,7 @@ function ScreenRecord({ height }) {
               { title: 'Value', value: '18,420', description: 'value framework score', descriptionPosition: 'inline' },
               { title: 'Start', value: 'Jul 2027' }, { title: 'In service', value: 'Dec 2029' }]} />
             <p className="t-body-m-regular soft t-measure">Replaces two transformers at the north substation and adds a second incoming line, so the area keeps power when one line fails.
-              Use the title menu ▾ for the record’s activity (an over panel) and System confidence for a push panel.</p>
+              Use the title menu ▾ for the record’s activity (an over panel) and System confidence for a push panel. Only one right panel is open at a time.</p>
           </> : <IFS.RegionState cause="empty-container" heading={REC_NAV.find(n => n.id === page).label} body="This page isn’t part of this prototype." />}
         </IFS.Stack>
       </div>
@@ -315,7 +302,50 @@ function ScreenMap({ height }) {
   </>;
 }
 
-const SCREENS = { list: ScreenList, plan: ScreenPlan, record: ScreenRecord, map: ScreenMap };
+
+/* ---------- User settings: opened from the avatar ---------- */
+const SETTINGS_NAV = [{ id: 'profile', label: 'Profile' }, { id: 'language', label: 'Language and locale' }, { id: 'display', label: 'Display and accessibility' },
+  { id: 'notifications', label: 'Notifications' }, { id: 'cooper', label: 'Cooper' }, { id: 'security', label: 'Security and sessions' }];
+function DisplayForm() {
+  const [t, setT] = useState(themeNow());
+  const [dn, setDn] = useState(IFS.getDensity());
+  const [keys, setKeys] = useState(IFS.getShortcuts() === 'on');
+  return <IFS.Stack gap="stack">
+    <IFS.RadioGroup label="Theme" value={t} onChange={v => { setT(v); IFS.setTheme(v); try { localStorage.setItem('pattern-theme', v); } catch (e) {} }}
+      options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
+    <IFS.RadioGroup label="Density" value={dn} onChange={v => { setDn(v); IFS.setDensity(v); }}
+      options={[{ value: 'spacious', label: 'Spacious' }, { value: 'comfortable', label: 'Comfortable (default)' }, { value: 'compact', label: 'Compact' }]} />
+    <IFS.Switch checked={keys} onChange={on => { setKeys(on); IFS.setShortcuts(on ? 'on' : 'off'); }}
+      description="Single-key shortcuts, such as / for search. Ctrl+. for Cooper always works.">Keyboard shortcuts</IFS.Switch>
+  </IFS.Stack>;
+}
+function ScreenSettings({ height }) {
+  const { navBar, overlays } = useShellChrome(null);
+  const [page, setPage] = useState('profile');
+  const item = SETTINGS_NAV.find(n => n.id === page);
+  return <>
+    <IFS.AppShell height={height} title={item.label} module="User settings" navBar={navBar}
+      sideNav={<IFS.SideNav title="User settings" items={SETTINGS_NAV} value={page} onSelect={setPage} />}
+      cooper={{ prompts: ['What needs attention?', 'What changed recently?'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
+      <div className="pg">
+        <IFS.Stack gap="page-gap">
+          <IFS.PageHeader title={item.label} />
+          {page === 'profile' && <IFS.Stack gap="stack" className="t-measure">
+            <IFS.Avatar size="xl" initials={USER.initials} name={USER.name} tooltip={false} />
+            <IFS.TextField size="m" label="Display name" defaultValue="Alex R." />
+            <IFS.TextField size="m" label="Full name" defaultValue={USER.name} />
+            <IFS.TextField size="m" label="Work email" defaultValue="alex.rivera@example.com" readOnly />
+          </IFS.Stack>}
+          {page === 'display' && <DisplayForm />}
+          {!['profile', 'display'].includes(page) && <IFS.RegionState cause="empty-container" heading={item.label} body="This page isn’t part of this prototype." />}
+        </IFS.Stack>
+      </div>
+    </IFS.AppShell>
+    {overlays}
+  </>;
+}
+
+const SCREENS = { list: ScreenList, plan: ScreenPlan, record: ScreenRecord, map: ScreenMap, settings: ScreenSettings };
 function App() {
   const [id, setId] = useState(screenFromHash);
   const [w, setW] = useState(frameWidth);

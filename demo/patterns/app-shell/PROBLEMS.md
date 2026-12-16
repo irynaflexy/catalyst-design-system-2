@@ -6,9 +6,11 @@
 
 ## Owner flags
 
-- **P-1 · Avatar (nav bar end) · The account menu is not in the DS.** · People expect name, role, theme, density, shortcuts and sign out behind the avatar; today theme and density sit in Settings. · Options: A) add an account menu (Menu anchored to the avatar) to NavBar; B) keep everything in Settings and make the avatar read-only. · Suggestion: A. Shown as a dashed "Not in DS" box in the prototype.
-- **P-2 · Avatar as a trigger · The Avatar can't be a Popover or Menu trigger.** aria-expanded lands on the Avatar's outer span (axe: aria-allowed-attr), so the prototype's avatar has no expanded state. · Screen readers don't hear that the menu is open (WCAG 4.1.2). · Options: A) Avatar `as="button"` passes aria props to the button; B) NavBar takes a `userMenu` prop and owns the trigger. · Suggestion: B, together with P-1.
-- **P-3 · Record page, panels · The title-menu Activity panel (over) opens on top of an open push panel (System confidence).** · Two right panels at once; it's unclear which Esc closes and where focus goes. · Options: A) opening one closes the other; B) over sits on push (as now). · Suggestion: A, one right panel at a time. Open question.
+- **P-1 · Avatar (nav bar end) · Resolved (owner Dec 16).** No account menu: the avatar is a button that opens the User settings page (side nav: Profile, Language and locale, Display and accessibility, Notifications, Cooper, Security and sessions). Built as `#settings`; Profile and Display and accessibility are filled in, the other pages show an empty state.
+- **P-2 · Avatar as a trigger · Resolved with P-1.** With no menu there is no aria-expanded to carry: the kit Avatar with onClick is a real button named "User settings". No component change needed.
+- **P-3 · Record page, panels · Resolved (owner Dec 16).** One right panel at a time: opening a panel closes the one that is open (Activity closes System confidence and back). A Drawer doesn't count: it can open over a right panel.
+
+- **P-12 · Nav bar end · Settings (gear) and User settings overlap.** The gear opens a Display settings dialog (theme, density, shortcuts); the same options now live in User settings › Display and accessibility, and the Figma nav bar shows no gear. · Options: A) the gear opens system settings (admin), Display moves to User settings only; B) remove the gear; C) keep both. · Suggestion: A. Open question.
 
 ## Scope items not built
 
