@@ -32,6 +32,8 @@ details.d-code-more[open] > summary { margin-block-end: var(--space-300); }
 .d-rulelist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-200); max-inline-size: var(--font-measure); }
 .d-rulelist li { display: flex; gap: var(--space-300); color: var(--color-text-soft); }
 .d-rulelist li > a:first-child { flex: none; min-inline-size: 4.5rem; color: var(--color-text-softer); }
+/* Rule cards (owner Dec 16; shell.js draws each item as the kit's content card) */
+.d-rulelist > li.d-rulelist__item { display: block; color: inherit; }
 .d-tokgroup { display: flex; flex-direction: column; gap: var(--space-200); }
 .d-tokgroup + .d-tokgroup { margin-block-start: var(--space-300); }
 .d-tokgroup__label { font: var(--font-label-m-medium); color: var(--color-text-softer); }

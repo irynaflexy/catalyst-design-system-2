@@ -396,6 +396,19 @@
   // Foundation pages: replace their per-page GitHub-issues feedback link with the launch wording (the form is on the roadmap).
   document.querySelectorAll('.d-foot a[href$="/issues"]').forEach(a => { const d = document.createElement('div'); d.textContent = 'Feedback on this page: message the design system team. A feedback form is on the roadmap.'; a.parentElement.replaceWith(d); });
 
+  /* Rule cards (owner Dec 16): each <li> of a <ul class="d-rulelist"> (<a>Rule n</a> then the rule text) shows as the kit's content
+     card, stacked: the rule link is the title, the text (with its code and links) the description. The plain list stays in the HTML
+     for search and for anyone without scripts. */
+  document.querySelectorAll('ul.d-rulelist > li').forEach(li => {
+    const a = li.firstElementChild;
+    if (!a || a.tagName !== 'A' || !IFS.Card) return;
+    const rest = li.cloneNode(true); rest.firstElementChild.remove();
+    li.classList.add('d-rulelist__item');
+    ReactDOM.createRoot(li).render(h(IFS.Card, {
+      title: h('a', { href: a.getAttribute('href') }, a.textContent.trim()),
+      description: h('span', { dangerouslySetInnerHTML: { __html: rest.innerHTML.trim() } }) }));
+  });
+
   window.DOCS = { h, ROOT, PAGE, SECTION, RULES_URL, KIT_URL, FIGMA_URL, NAV, T, byName, mountCopy, CopyButton, rgba: relLum, over, contrast, tokenWords, useAnnounceCount,
     STATUS, buildToc, getTheme, setTheme, status: () => h(IFS.Indicator, { type: STATUS.type, size: 's' }, STATUS.label), reviewOn, IS_LOCAL, openSearch,
     rule: n => `${RULES_URL}#r-${String(n).replace('.', '-')}`, value: name => (byName.get(name) || {}).values?.comfortable };
