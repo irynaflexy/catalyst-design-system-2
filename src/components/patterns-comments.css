@@ -41,7 +41,7 @@
 .ifs-cdcard__avatars{display:flex;align-items:center}
 .ifs-cdcard__avatars > * + *{margin-inline-start:calc(-1 * var(--space-200))}
 .ifs-cdcard__meta{display:flex;align-items:center;gap:var(--space-stack)}
-.ifs-cdcard__dot{width:var(--size-8);height:var(--size-8);border-radius:50%;background:var(--color-background-accent-blue-strong);flex:none}
+.ifs-cdcard__dot{width:var(--size-8);height:var(--size-8);border-radius:50%;background:var(--color-icon-info);flex:none} /* 11-U1 B (owner Dec 16): the info icon role, 3:1+ in both themes (Light 5.52, Dark 9.62) */
 .ifs-cdcard__buttons{display:none;align-items:center;gap:var(--space-150);align-self:flex-start}
 .ifs-cdcard:hover .ifs-cdcard__buttons,.ifs-cdcard:focus-within .ifs-cdcard__buttons,.ifs-cdcard[data-state] .ifs-cdcard__buttons,
 .ifs-cdcard--selected .ifs-cdcard__buttons,.ifs-cdcard--menu .ifs-cdcard__buttons{display:flex}
