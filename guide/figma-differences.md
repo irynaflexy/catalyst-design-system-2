@@ -210,6 +210,7 @@ From the pattern pull requests' PROBLEMS.md lists, decided on the Dec 16 proposa
 | Where | Figma | Kit | Figma pass |
 |---|---|---|---|
 | Side nav expanded over the content below 1024 (F-1 A; `AppShell`, `SideNav`) | the side nav fill only (Light: none, on the page) | the floating glass, as an over panel: `--color-surface-elevation-1` (Light `--color-surface-elevation-2`) + `--blur-glass` | draw the expanded-over state with the glass and blur |
+| Breadcrumb trail (F-3 B; `Breadcrumb`) | the trail in a box (fill + soft edge) | no fill or edge, folded or not; the "…" stays a ghost S button | drop the box from breadcrumb-organism |
 
 ## Figma clean-up list (archive at the Figma clean-up)
 

@@ -356,7 +356,7 @@ States (S3, Nov 24): in progress = the one solid white bar (`--color-border-sele
 Use: One crumb; building block. Height `--size-control-s` (4-T1), Label/M medium (NV-8); with `href` a link, a button only for an in-page action (4-A). The current crumb is plain text (`aria-current="page"`), not focusable (NV-U5). `type="next"` is deprecated until 3.0 (warns once): the trail ends at the current page (NV-U6).
 
 ### breadcrumb-organism · `Breadcrumb`
-Use: The whole trail, only where a screen truly needs it; going up one level is the page header's back button (rule 14.1). Keyboard: rule 9.8. Items take `href` (links; Ctrl / ⌘-click opens a new tab). The trail ends at the current page (items after `current` are not shown). From 5 levels the middle folds (4-C, owner Dec 9): first, "…" (ghost S, "Show hidden levels", opening the kit `Menu` with each hidden level as a link, in order), parent, current.
+Use: The whole trail, only where a screen truly needs it; going up one level is the page header's back button (rule 14.1). Keyboard: rule 9.8. Items take `href` (links; Ctrl / ⌘-click opens a new tab). The trail ends at the current page (items after `current` are not shown). From 5 levels the middle folds (4-C, owner Dec 9): first, "…" (ghost S, "Show hidden levels", opening the kit `Menu` with each hidden level as a link, in order), parent, current. The trail has no box of its own (2.1.1, F-3 B owner Dec 16; was a level 2 fill with a soft edge): the crumbs, dots and the ghost "…" sit straight on the header or page.
 
 ### pagination-organism · `Pager`
 Use: A record pager for item-by-item content (Trace report). Never for tables (rule 14.6).

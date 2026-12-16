@@ -155,8 +155,8 @@
 
 /* ---------- Breadcrumb: breadcrumb-organism + breadcrumb-atom ---------- */
 .ifs-breadcrumb{box-sizing:border-box;display:inline-flex;align-items:center;height:var(--size-control-s);
-  padding-block:0;padding-inline:var(--space-200) var(--space-300);border-radius:var(--radius-control);
-  background:var(--color-surface-elevation-1);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
+  padding-block:0;padding-inline:var(--space-200) var(--space-300);border-radius:var(--radius-control)} /* F-3 B (owner Dec 16): no fill or edge of its own,
+  folded or not (was --color-surface-elevation-1 + a --color-border-soft edge, a bordered box heavier than the header around it); the "…" stays a ghost S button */
 .ifs-breadcrumb__list{display:flex;align-items:center;gap:var(--space-100);margin:0;padding:0;list-style:none}
 .ifs-breadcrumb__list > li{display:flex;align-items:center;gap:var(--space-100)}
 .ifs-breadcrumb .ifs-menu{display:inline-flex} /* the 4-C "…" fold */
