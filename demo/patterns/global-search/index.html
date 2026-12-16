@@ -370,7 +370,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
               {sections.map((s, si) => {
                 const start = idx; idx += s.rows.length;
                 return <IFS.Stack gap="100" key={si}>
-                  <IFS.SearchModal inline title={s.title} maxHeight={10000 /* the outer ScrollArea scrolls */} activeIndex={active - start}
+                  <IFS.SearchModal inline title={s.title} style={{ width: '100%' /* P-9: inline SearchModal is fixed at 462 wide and its end edge was cut off; the style prop makes it fill the results column */ }} maxHeight={10000 /* the outer ScrollArea scrolls */} activeIndex={active - start}
                     items={s.rows.map(r => ({ label: <Row r={r} q={q.trim() ? resultQ : ''} /> }))} onSelect={(l, i) => openRecord(s.rows[i])} />
                   {s.more > 3 && <div className="gs__group-end"><IFS.Button type="tertiary" size="s" iconRight="arrow-right" onClick={() => pickType(s.type.key)}>{`Show all ${s.more} ${s.type.label.toLowerCase()}`}</IFS.Button></div>}
                   {s.all && list.length > shown && <LoadMore onMore={() => setShown(x => x + 10)} />}
