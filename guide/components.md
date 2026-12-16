@@ -111,6 +111,8 @@ Use: Opening a filter surface; dot = filters applied.
 ### FTA button · `FtaButton`
 Use: The Cooper FAB. The orb alone, with no glass circle around it, on every surface (owner Dec 15, ORB-1; `stroke` now defaults to false; the 48 target and focus ring stay). Hides while the chat is open (Cooper rule 3). Its label is "Ask Cooper" (owner Dec 10, W-1; was "Cooper"): the accessible name, and the tooltip "Ask Cooper" with the shortcut (Ctrl+. / ⌘.); the assistant itself stays "Cooper". With `indicator` its name adds ", new insight" (AC-10); on a black bar its tooltip is grey (`tooltipColor`, FB-8).
 
+Look (owner Dec 16): white dots on the orb in both themes; a thin purple glow at rest (`--color-cooper-fab-shadow`, purple 300 in both themes). On hover, soft white, purple and copper light turns slowly inside the orb and a blurred copper + purple aurora turns behind it (`--color-cooper-orb-light*`, `--color-cooper-aurora-*`; softer in Light). Still at rest; no motion with reduced motion.
+
 ### prompt-button · `PromptButton`
 Use: Quick prompt placed near the Cooper FAB for fast interaction. A row of prompts is a group named "Suggested questions" (AC-12: the context bar, the floating corner and the empty chat panel). The label behaves as Button's (AC-A1, owner Dec 10; 1-B4): it keeps `--color-text` on hover and turns `--color-text-soft` while pressed. Size M everywhere, including the empty full chat (owner Dec 15, AC-U1 B; was L there). Its level 2 shadow shows all round: the floating row clips 20 outside the prompts, not at their edge (K10, Dec 15).
 Don't: General actions — use `button`.

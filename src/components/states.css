@@ -86,6 +86,22 @@
 .ifs-fta__sphere{position:absolute;left:-0.06875rem;top:0;width:var(--size-36) !important;height:var(--size-32) !important;overflow:visible; /* ltr: icon art offset */
   filter:var(--shadow-cooper-fab-filter)}
 .ifs-fta:disabled .ifs-fta__sphere{filter:grayscale(1) /* LUMINOSITY blend in Figma */}
+/* owner Dec 16 (orb hover, Swirl): on hover, soft white, purple and copper light turns slowly inside the orb (over the sphere art, under the white dots),
+   and a blurred copper + purple aurora turns and breathes behind it. Still at rest; both fade in and out; no motion with reduced motion; never when disabled. */
+.ifs-fta__orb{isolation:isolate}
+.ifs-fta__mark{z-index:2}
+.ifs-fta__orb::before,.ifs-fta__orb::after{content:"";position:absolute;border-radius:50%;pointer-events:none;opacity:0;transition:opacity var(--motion-duration-300) var(--motion-ease-standard)}
+.ifs-fta__orb::before{inset:0;z-index:1;mix-blend-mode:screen;filter:blur(var(--size-3));
+  background:conic-gradient(from var(--ifs-orb-turn),var(--color-cooper-orb-light),var(--color-cooper-orb-light-purple),transparent,var(--color-cooper-orb-light-copper),var(--color-cooper-orb-light))}
+.ifs-fta__orb::after{inset:calc(-1 * var(--size-8));z-index:-1;filter:blur(var(--size-6));
+  background:conic-gradient(from var(--ifs-orb-aurora),var(--color-cooper-aurora-copper),var(--color-cooper-aurora-purple),var(--color-cooper-aurora-copper-soft),var(--color-cooper-aurora-purple-soft),var(--color-cooper-aurora-copper))}
+@property --ifs-orb-turn{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --ifs-orb-aurora{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ifs-orb-swirl{to{--ifs-orb-turn:360deg}}
+@keyframes ifs-orb-aurora{0%{--ifs-orb-aurora:0deg;transform:scale(.92)}50%{transform:scale(1.08)}100%{--ifs-orb-aurora:360deg;transform:scale(.92)}}
+.ifs-fta:is(:hover,[data-state=hover]):not(:disabled) .ifs-fta__orb::before{opacity:1;animation:ifs-orb-swirl calc(var(--motion-loop-pulse) * 4) linear infinite}
+.ifs-fta:is(:hover,[data-state=hover]):not(:disabled) .ifs-fta__orb::after{opacity:1;animation:ifs-orb-aurora calc(var(--motion-loop-pulse) * 4) linear infinite}
+@media (prefers-reduced-motion: reduce){.ifs-fta__orb::before,.ifs-fta__orb::after{animation:none!important}}
 .ifs-fta__mark{position:absolute;left:var(--size-8);top:var(--size-8);color:var(--color-text-on-solid) /* owner Dec 16: the dots stay white on the orb in both themes (Light had turned them black) */} /* ltr: icon art offset */
 .ifs-fta__dot{position:absolute;left:var(--size-24);top:0} /* ltr: icon art offset */
 .ifs-fta:focus-visible,.ifs-fta[data-state=focus]{outline:none;--ring:var(--focus-ring)}

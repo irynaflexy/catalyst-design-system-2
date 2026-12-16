@@ -247,6 +247,9 @@
 --color-cooper-background:var(--palette-cooper-500-alpha-25);
 --color-cooper-glow-center:var(--palette-cooper-light-400-alpha-35); /* Figma Light: #e8a46f59 (Dec 3 draft: cooper-500-alpha-20) */
 --color-cooper-glow-edge:var(--palette-cooper-light-400-alpha-0); /* Figma Light: #e8a46f00 (Dec 3 draft: white-alpha-20) */
+/* owner Dec 16 (orb hover): the aurora is softer on the light page; the inner light is the same as Dark */
+--color-cooper-aurora-copper:var(--palette-cooper-500-alpha-20); --color-cooper-aurora-purple:var(--palette-purple-500-alpha-25);
+--color-cooper-aurora-copper-soft:var(--palette-cooper-500-alpha-10); --color-cooper-aurora-purple-soft:var(--palette-purple-500-alpha-10);
 --color-cooper-speaking-center:var(--palette-purple-500-alpha-25); /* Figma Light: #8366f747 (Dec 3 draft: purple-500-alpha-48) */
 --color-cooper-speaking-edge:var(--palette-purple-500-alpha-0); /* Figma Light: #8366f700 (Dec 3 draft: black-alpha-24) */
 --color-cooper-button-fill:var(--palette-white-alpha-85); /* Figma Light: #ffffffd9 (Dec 3 draft: white-alpha-60) */
