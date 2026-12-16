@@ -12,9 +12,11 @@
 
 - **P-12 · Nav bar end · Settings (gear) and the Settings page · Resolved (owner Dec 16): keep as is.** The gear stays and opens Display settings; the Settings page opens from the avatar. Both are already in use.
 
+- **P-13 · Below 1024, side nav expanded over the content · The content shows through it.** The expanded rail is `--color-surface-elevation-1` (85% black) with no blur: the rule A13 glass in navigation.css covers over panels only, not the side nav. Text under it is readable through the nav (every screen, Dark). · Fix in the kit: give `.ifs-app-shell--nav-overlay .ifs-app-shell__side > :not(.ifs-sidenav--collapsed)` the same `backdrop-filter: blur(var(--blur-glass))` as over panels, or a solid fill. · Skipped this round: component change.
+
 ## Skipped: needs a component change
 
-Component changes are on hold this round (owner Dec 16). Items that can only be fixed in a component are skipped, not worked around: P-7, P-10, and the Light contrast of SideNav section labels (kit finding below).
+Component changes are on hold this round (owner Dec 16). Items that can only be fixed in a component are skipped, not worked around: P-7, P-10, P-13, and the Light contrast of SideNav section labels (kit finding below).
 
 ## Scope items not built
 
