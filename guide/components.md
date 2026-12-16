@@ -413,7 +413,7 @@ Name (SF-4): `role="dialog"` is named by its title (`aria-labelledby`, a string 
 ### menu · `Menu`
 Use: The one shared list (owner Dec 8): the items, groups, dividers, checks and keys that menu buttons (`Menu` with a `trigger` or `more`), `Select`, `MultiSelect` and `Combobox` open; it sits with `Popover` among the containers and overlays. Rules 14.9 (the list), 9.7 (keys), 3.8 (offsets). Figma: `single-select-list-molecule` and `-atom` (Selection).
 Options (3-E, 3-E4, 3-E5): 1 line, or 2 lines with a `description` (pick by content; size `l` for descriptions); text in `--color-text` at rest, on hover and when picked; only the row fill marks hover (`--color-state-menu-hover`: Dark white 20, Light the normal hover) and only the check marks the pick, on the first line of a 2-line row; descriptions `--color-text-soft`, unchanged on hover.
-Groups (3-E, 3-E2): `{ title }` draws a list group title (12 bold capitals, tracking +0.3, `--color-text-group-title`: Dark #999, Light core 450; extra space above, not hoverable) and the list adds a divider before every group title but the first.
+Groups (3-E, 3-E2): `{ title }` draws a list group title (12 bold capitals, tracking +0.3, `--color-text-group-title`: Dark #999, Light core 400 (KF-1, Dec 16); extra space above, not hoverable) and the list adds a divider before every group title but the first.
 Trigger: gets `aria-haspopup="menu"` and `aria-expanded`; its open look is the menu trigger open look (buttons).
 Overflow icon (owner Dec 10, DD-U6): `more` draws the horizontal ⋯ (`system-dots-horizont`), as every kit overflow; Figma's vertical ⋮ swaps to ⋯ in the Figma pass.
 
