@@ -163,6 +163,10 @@ details.d-more[open] > summary { margin-block-end: var(--space-500); }
 /* Tables */
 .d-table-wrap { overflow-x: auto; border-radius: var(--radius-card); border: var(--border-width-default) solid var(--color-border-soft); } /* a border, not an inset shadow: the header fill never covers the outline (owner Dec 11) */
 table.d-table { inline-size: 100%; border-collapse: collapse; font: var(--font-body-m-regular); }
+/* Even columns (owner Dec 16): a two-column table (When / Use, Term / Meaning…) splits 50 / 50 instead of sizing each column by its
+   content, and the component comparison tables split evenly whatever their column count. Props, token and data tables keep their own
+   widths (they have three or more columns of very different lengths). */
+table.d-table:has(> * > tr:first-child > :nth-child(2):last-child), table.d-table.cp-compare { table-layout: fixed; }
 .d-table th { text-align: start; font: var(--font-label-m-medium); color: var(--color-text-soft); padding: var(--space-300) var(--space-400); background: var(--color-surface-raised); white-space: nowrap; }
 :root[data-theme="light"] .d-table th { background: var(--palette-white-alpha-30); } /* owner Dec 11: a light header in Light (white 30), the outline still shows */
 .d-table td { padding: var(--space-300) var(--space-400); vertical-align: middle; box-shadow: inset 0 var(--border-width-default) 0 var(--color-border-soft); }
