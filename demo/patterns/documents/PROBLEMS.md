@@ -25,7 +25,7 @@
 
 ## Skipped: needs a component change
 
-Component changes are on hold this round (Dec 16). Logged, not worked around: P-1 (Processing row state), P-2 (limits before upload), P-4 (a "create a new version" line in a read-only popover), P-7 (row spacing in the popover), P-9 (where the popover sits). P-5 (coverage formula) is a product question for the DS team.
+Component changes are on hold this round (Dec 16). Logged, not worked around: P-1 (Processing row state), P-2 (limits before upload), P-4 (a "create a new version" line in a read-only popover), P-7 (row spacing in the popover), P-9 and P-9b (where the popover sits, and its placement when the page is scaled). P-5 (coverage formula) is a product question for the DS team.
 
 ## 2. Figma vs kit
 
@@ -42,6 +42,8 @@ Checked: axe-core (WCAG 2.2 A + AA) found nothing on four screens; the popover o
 ## 4. Open questions
 
 **P-9 · Where the popover sits.** It opens 4 above the context bar at the start, over the page content. On a page with a side nav it may cover the nav's bottom rows; fine as a popover, but check on canvas pages with tools at the bottom start.
+
+**P-9b · Popover placement breaks when the page is scaled (Dec 16).** `DocumentsContext` portals the popover with `position: fixed` and computes `bottom` from `window.innerHeight − bar.top + 4`. In a normal browser the gap is 4 at every size (measured at 1440×900, 1180×1000, 1000×1300). When the page is shown scaled (zoom, or a preview that scales the page, as in the Claude artifact viewer), the popover lands far from the bar or over it. Suggestion for the kit: anchor the popover to the bar itself (for example `position: absolute; bottom: 100%` inside the bar, or a Popover with `trigger`), not window maths. Skipped: component change.
 
 **P-10 · Prototype controls.** The controls card at the top of the page is a prototype aid only (switch record, trigger rejections and failures); it is not part of the pattern.
 
