@@ -184,6 +184,10 @@ export default IFS_GALLERY;
       { key: 'c', title: 'Counter', render: r => <IFS.Icon name="system-dots-horizont" size={16} /> }]}
       rows={[{ id: 1, a: 'Text', b: { name: 'Tom Nguyen', description: 'Neighbouring asset manager', type: 'blue' } }]} />
     <div style={{ height: 24 }} />
+    {/* F-14 A: kind "currency" (IFS.format.money, end-aligned, tabular); format passes its options */}
+    <Table columns={[{ key: 'line', title: 'Line item', width: '1fr' }, { key: 'fy27', title: 'FY27', kind: 'currency', sortable: true }, { key: 'fy28', title: 'FY28 (full)', kind: 'currency', format: { compact: false } }]}
+      rows={[{ id: 1, line: 'Transformer T-101 replacement', fy27: 420000, fy28: 380000 }, { id: 2, line: 'Second incoming line', fy27: 610000, fy28: null }, { id: 3, line: 'Protection relays', fy27: 90000, fy28: 1250000 }]} />
+    <div style={{ height: 24 }} />
     <Table columns={columns.slice(0, 3)} rows={rows.slice(0, 3)} rowHeight={60}
       rowProps={r => (r.id === 2 ? { className: 'g-dim', style: { opacity: 0.4 }, 'data-row-id': r.id } : { 'data-row-id': r.id })} />
   </> });

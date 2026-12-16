@@ -585,7 +585,8 @@ const ptDayMs = 864e5;
 // Every table behaviour on the Table pattern page, composed around IFS.Table (the kit table is not modified).
 // Props:
 //   columns: IFS.Table columns plus
-//     kind text|date|number — sorting only on date/number columns (Figma rule); text columns get chips, numbers a range.
+//     kind text|date|number|currency — sorting only on date/number/currency columns (Figma rule); text columns get chips, numbers a range.
+//       currency (F-14 A, owner Dec 16): a number column shown with IFS.format.money (column format = its options), end-aligned, tabular.
 //     filter: 'chips' | 'presets' (date presets + custom period) | 'chips+period' | 'range' | 'search-chips' | false (default: chips for text, range for number, presets for date)
 //     filterValue(row) → value or array of values for chips; value(row) → number/Date for range/date/sort (default row[key]).
 //     filterOptions [{ value, label }] (default: values present in the rows — only values that exist are shown), maxChips (default 8).
@@ -645,7 +646,8 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   const colOf = k => cols.find(c => c.key === k) || {};
   const valOf = (c, r) => (c.value ? c.value(r) : r[c.key]);
   const kindOf = c => c.kind || 'text';
-  const filterKind = c => (c.filter === false ? null : c.filter || (kindOf(c) === 'number' ? 'range' : kindOf(c) === 'date' ? 'presets' : 'chips'));
+  const numLike = c => kindOf(c) === 'number' || kindOf(c) === 'currency'; // F-14 A: currency sorts and filters as a number
+  const filterKind = c => (c.filter === false ? null : c.filter || (numLike(c) ? 'range' : kindOf(c) === 'date' ? 'presets' : 'chips'));
   const shownCols = cols.filter(c => !c.hidden);
 
   // ── search ──
@@ -816,7 +818,7 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   const isEmpty = !noFilterMatch && ordered.length === 0 && !((applied || anyFilter) && filtered.length > 0);
   const tableCols = shownCols.map(c => {
     const fk = filterKind(c);
-    const sortable = c.sortable !== false && (kindOf(c) === 'date' || kindOf(c) === 'number');
+    const sortable = c.sortable !== false && (kindOf(c) === 'date' || numLike(c));
     const out = { ...c, sortable, sortValue: r => (sort && sort.dir === 'desc' ? -1 : 1) * idx.get(r[rowKey]) };
     if (c.name) { out.render = r => nameCell(c, r); out.type = 'custom'; out.primary = true; }
     else if (added[c.key]) out.render = () => <IFS.Skeleton width="60%" height={12} />;

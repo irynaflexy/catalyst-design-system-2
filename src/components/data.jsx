@@ -515,15 +515,16 @@ function TableSort({ dir, state }) {
 // align start|center|end (rule 11.4, logical; RULES L-20, Dec 1); left and right still work as aliases. The end class (--right) uses
 // flex-end / text-align:end, so it follows the reading direction.
 const ALIGN = { start: null, left: null, center: 'center', end: 'right', right: 'right' }; /* ltr: the old prop values left / right, read as aliases (not CSS) */
-const alignOf = c => (c.align ? ALIGN[c.align] || null : c.type === 'number' ? 'right' : null);
+const alignOf = c => (c.align ? ALIGN[c.align] || null : c.type === 'number' || c.type === 'currency' ? 'right' : null); // F-14 A: currency ends too
 
 // F1: a missing value is "—" (IFS.format), read as "No value"; zero is never a dash.
 const NoValue = () => <><span aria-hidden="true">{IFS.format.empty()}</span><span className="ifs-sr-only">No value</span></>;
 function renderCell(col, row) {
   if (col.render) return col.render(row);
   const v = row[col.key];
-  if ((!col.type || col.type === 'text' || col.type === 'number') && (v == null || v === '' || (typeof v === 'number' && Number.isNaN(v)) || v === IFS.format.empty())) return <NoValue />;
+  if ((!col.type || col.type === 'text' || col.type === 'number' || col.type === 'currency') && (v == null || v === '' || (typeof v === 'number' && Number.isNaN(v)) || v === IFS.format.empty())) return <NoValue />;
   switch (col.type) {
+    case 'currency': return typeof v === 'number' ? IFS.format.money(v, col.format) : v; // F-14 A (owner Dec 16): IFS.format.money (col.format = its options), end-aligned, tabular
     case 'description': return <div className="ifs-table__stack"><span>{v && v.text}</span><span className="ifs-table__desc">{v && v.description}</span></div>;
     case 'counter': return <><span>{v && v.text}</span>{v && v.value != null && <span className={IFS.cx('ifs-table__trend', v.direction === 'down' && 'ifs-table__trend--down')}><IFS.Icon name="arrow-caret-up-filled" size={12} />{v.value}</span>}</>;
     case 'badge': return v ? <Badge {...(typeof v === 'object' ? v : { children: v })} /> : null;
@@ -577,6 +578,8 @@ function renderCell(col, row) {
 //   F-12 A (owner Dec 16): sortable adds --layout-table-col-sort-room (24) and filter --layout-table-col-filter-room (32) to every other column's width.
 //   DD-13 loading (+ loadingRows, default 5): skeleton cells shaped by the column type, aria-busy (DataTable passes its loading here).
 //   DD-14 column `hint` (text): a 16 system-question-hint after the title, a button named "About {title}", the text in the kit Tooltip.
+// F-14 A (owner Dec 16): type (or kind) "currency": a number shown with IFS.format.money (format = its options, e.g. { compact: false }),
+//   end-aligned with tabular figures, the number column widths; a missing value is "—" (No value).
 // The filter button's name (audit round 4 H3): plain text only, never "[object Object]" from an element title.
 const filterName = c => {
   const t = c.filterLabel != null ? c.filterLabel : (typeof c.title === 'string' || typeof c.title === 'number') ? String(c.title) : '';
@@ -588,6 +591,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
   sort, defaultSort = null, onSortChange,
   selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5,
   expandable, childrenKey = 'children', expanded: expandedProp, defaultExpanded = [], onExpandedChange, expandLabel, stickyHeader, maxHeight, rowHeader = true, className, ...rest }) {
+  columns = columns.map(c => (c.kind === 'currency' && !c.type ? { ...c, type: 'currency' } : c)); // F-14 A: kind "currency" = the currency cell
   // M3 (Nov 23): when the rows change (a tab change, a filter), the new rows show at once and only the table height glides
   // (200, standard), so nothing below jumps. Reduced motion snaps.
   const glideRef = React.useRef(null), lastH = React.useRef(null);
@@ -635,7 +639,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
   const byType = c => { // DD-10
     const t = c.type === 'date' || c.kind === 'date' ? 'date' : c.type, r = roomOf(c);
     if (c.key === primaryKey) return 'minmax(max(var(--layout-table-col-primary-min), var(--layout-table-col-flex-min)), 1fr)';
-    if (t === 'number') return `minmax(${plus('var(--layout-table-col-number-min)', r)}, ${plus('var(--layout-table-col-number-max)', r)})`;
+    if (t === 'number' || t === 'currency') return `minmax(${plus('var(--layout-table-col-number-min)', r)}, ${plus('var(--layout-table-col-number-max)', r)})`;
     if (t === 'user' || t === 'user-description') return `minmax(${plus('var(--layout-table-col-user-min)', r)}, ${plus('var(--layout-table-col-user-max)', r)})`;
     if (t === 'date') return plus('var(--layout-table-col-date)', r);
     if (t === 'badge' || t === 'status' || t === 'check') return `minmax(${plus('var(--layout-table-col-short-min)', r)}, ${plus('var(--layout-table-col-short-max)', r)})`;
@@ -663,7 +667,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
     const t = c.type || 'text';
     if (t === 'user' || t === 'user-description') return <><IFS.Skeleton shape="circle" width="var(--size-24)" height="var(--size-24)" /><IFS.Skeleton width="60%" height="var(--size-12)" /></>;
     if (t === 'badge' || t === 'status') return <IFS.Skeleton shape="block" width="var(--size-64)" height="var(--size-20)" />;
-    if (t === 'number') return <IFS.Skeleton width="var(--size-48)" height="var(--size-12)" />;
+    if (t === 'number' || t === 'currency') return <IFS.Skeleton width="var(--size-48)" height="var(--size-12)" />;
     return <IFS.Skeleton width={c.key === primaryKey ? '50%' : i % 2 ? '40%' : '60%'} height="var(--size-12)" />;
   };
   const skeletonRows = loading ? Array.from({ length: loadingRows }, (_, r) => (
