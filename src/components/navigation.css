@@ -358,6 +358,7 @@
 .ifs-app-shell--nav-overlay{grid-template-columns:var(--layout-region-rail) minmax(0,1fr)}
 .ifs-app-shell--nav-overlay .ifs-app-shell__side{width:var(--layout-region-rail);z-index:4}
 .ifs-app-shell--nav-overlay .ifs-app-shell__side > :not(.ifs-sidenav--collapsed){position:absolute;inset-block:0;inset-inline-start:0;
+  backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass)) /* the floating glass, as over panels (A13): the content no longer shows through */;
   box-shadow:inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft),var(--elevation-floating-shadow)} /* C1 level 2: over the content, no scrim */
 :where([dir="rtl"]) .ifs-app-shell--nav-overlay .ifs-app-shell__side > :not(.ifs-sidenav--collapsed){box-shadow:inset var(--border-width-default) 0 0 var(--color-border-soft),var(--elevation-floating-shadow)} /* rtl: one-side border mirrors */
 /* Push panel with no room (below md): a rail; it expands over the content, which keeps a rail's width free */
