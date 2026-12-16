@@ -9,7 +9,7 @@ a { color: var(--color-text-link); text-underline-offset: 0.2em; }
 a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-control); }
 code, .mono { font: var(--font-code-s-regular); letter-spacing: var(--font-code-s-regular-tracking); }
 p code, li code { white-space: nowrap; }
-p { margin: 0; max-width: var(--font-measure); }
+p { margin: 0; max-width: var(--font-measure); } /* every reading text stops at the same measure: p, lists, steps, rule lists (owner Dec 15) */
 h1, h2, h3, h4 { margin: 0; }
 
 /* Density and theme (Dec 7). The site's own chrome and reading text run at the kit's Spacious density (data-density on the
@@ -228,7 +228,7 @@ pre.d-code b { color: var(--color-text); font-weight: var(--font-weight-medium);
 @media (max-width: 719px) { .d-gs__values { grid-template-columns: minmax(0, 1fr); } }
 .d-gs__go { padding-block-start: var(--space-300); }
 .d-gs__go .ifs-button { text-decoration: none; }
-.d-gs__links { display: flex; flex-direction: column; gap: var(--space-400); margin: 0; padding: var(--space-300) 0 0; list-style: none; }
+.d-gs__links { display: flex; flex-direction: column; gap: var(--space-400); margin: 0; padding: var(--space-300) 0 0; list-style: none; max-inline-size: var(--font-measure); }
 .d-gs__links li { display: flex; flex-direction: column; gap: var(--space-50); }
 .d-gs__links a { display: inline-flex; align-items: center; gap: var(--space-100); font: var(--font-label-l-medium); }
 .d-gs__links li > span { color: var(--color-text-softer); }

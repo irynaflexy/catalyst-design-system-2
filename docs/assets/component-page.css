@@ -125,7 +125,7 @@
 .cp-compare td.cp-compare__visual > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200); }
 .cp-compare td { vertical-align: middle; color: var(--color-text-soft); }
 .cp-compare td:nth-child(2) :is(a, b) { font: var(--font-label-l-medium); letter-spacing: var(--font-label-l-medium-tracking); white-space: nowrap; }
-.cp-also { color: var(--color-text-soft); max-inline-size: none; }
+.cp-also { color: var(--color-text-soft); } /* the reading column, like every p (owner Dec 15; was max-inline-size: none) */
 
 /* ---------- related ---------- */
 .cp-related { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-600); }
