@@ -54,7 +54,7 @@
 --color-text-softer:var(--palette-core-300); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 4.42 to 3.89 -> 5.74; now the same as soft (no core step between 300 and 400) (Dec 3 draft: core-400) */
 --color-text-disabled:var(--palette-core-550); /* Figma Light: @core/550 (Dec 3 draft: core-600) */
 --color-text-completed:var(--palette-core-200); /* as soft */
---color-text-group-title:var(--palette-core-450); /* list group titles, Light only (owner Dec 8): lighter, core 450 #737373, 4.74:1 on white (the lightest passing step) */
+--color-text-group-title:var(--palette-core-400); /* list group titles, Light only: core 400 (owner Dec 16, KF-1 B; was core 450 from Dec 8, which fell to 4.25 on the Light side nav). Still a step lighter than soft text */
 --color-text-label:var(--color-text); /* 3-J (owner Dec 8): control labels in the main text colour; restated so it re-resolves */
 --color-text-placeholder:var(--color-text-softer); /* restated so it re-resolves */
 --color-text-focus:var(--palette-info-700); /* info 600 is 4.34 on a hovered row in a modal */

@@ -616,7 +616,7 @@ function SegmentedControl({ options = [], value, defaultValue, onChange, size = 
 
 // Figma: chips (832:235895)
 // Props: children = label, selected/defaultSelected/onChange(selected) (Figma Select=True|False), iconLeft, iconRight (icon names),
-// indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma show-counter), onRemove (input chips: the ✕, default
+// indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma show-counter; drawn as plain text beside the label in the label colour, no pill: KF-2, owner Dec 16), onRemove (input chips: the ✕, default
 // system-close; Delete/Backspace also removes; its name is "Remove {label}", SO-5), disabled, state hover|pressed|focus.
 // kind (C-3, owner Dec 8: chips that behave differently are told apart):
 //   selection (default): a filter value that toggles on and off (aria-pressed);
@@ -646,7 +646,7 @@ function Chip({ children, kind: kindProp = 'selection', selected, defaultSelecte
       {indicator && <span className={cx('ifs-chip__indicator', `ifs-chip__indicator--${indicator}`)} />}
       {iconLeft && <IFS.Icon name={iconLeft} size={12} />}
       {children != null && <span>{children}</span>}
-      {counter != null && <span className="ifs-selection-counter">{counter}</span>}
+      {counter != null && <span className="ifs-chip__count">{counter}</span>}
       {rightIcon && (onRemove
         ? <span className="ifs-chip__remove" role="button" aria-label={name ? `Remove ${name}` : 'Remove'} onClick={e => { e.stopPropagation(); e.preventDefault(); if (!disabled) onRemove(); }}><IFS.Icon name={rightIcon} size={12} /></span>
         : <IFS.Icon name={rightIcon} size={12} />)}

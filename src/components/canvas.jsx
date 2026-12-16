@@ -624,7 +624,7 @@ function SankeyHeader({ abbr, fromLabel, toLabel, from, to, className, ...rest }
 //   DV-13 with more than one source block, a period legend under the strip: each source's colour and its `period` (default its label).
 //   DV-14 the body scrolls when the laid-out content is taller than `height`; the strip and Fit stay put. DV-15 node.disabled is passed on
 //   (no click).
-const SANKEY_INK = { violet: 'var(--color-text-on-solid-dark)' /* rule 10.8: black from step 3; white on violet 4 is 3.39:1 */, green: 'var(--color-text-on-solid)' };
+const SANKEY_INK = { violet: 'var(--color-text-inverse)' /* KF-3 B (owner Dec 16): ink by theme, black in Dark, white in Light (black on the darker Light violet was 3.25) */, green: 'var(--color-text-on-solid)' };
 const SANKEY_COLOR = { violet: 'var(--color-data-viz-sequential-violet-4)' /* nearest role to the old violet-data-3 (2.0.7 palette) */, green: 'var(--color-data-viz-categorical-7)' /* a series colour, not the status green (rules 10.1, 10.7): categorical slot 7, teal dark; the prop value keeps its name */ };
 function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClick, showFit = true, onFit, compact, ruler = true, className, ...rest }) {
   const ref = React.useRef(null);
