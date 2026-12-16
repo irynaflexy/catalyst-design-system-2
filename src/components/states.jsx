@@ -224,7 +224,8 @@ function CooperChip({ children = '1 recommendation', selected, defaultSelected =
   );
 }
 
-// zoom-slider-atom (3275:483), used in the Explore bottom sheet. value 0–100 (Figma "%"), keyboard ←/→.
+// zoom-slider-atom (3275:483). RETIRED (9-Z1, owner Dec 16): the map bar no longer shows it (zoom with the map toolbar + / −); kept exported
+// for old screens until 3.0. value 0–100 (Figma "%"), keyboard ←/→.
 function ZoomSlider({ value, defaultValue = 20, onChange, label = 'Zoom', className }) {
   const [v, setV] = useStatesControlled(value, defaultValue, onChange);
   const ticks = 20, cur = Math.round((v / 100) * (ticks - 1));
@@ -243,7 +244,7 @@ function ZoomSlider({ value, defaultValue = 20, onChange, label = 'Zoom', classN
 const DEFAULT_MAP_FIELDS = [
   { key: 'region', label: 'Region', options: ['North', 'South', 'East', 'West'] },
   { key: 'center', label: 'Center', options: ['Depot A', 'Depot B'] },
-  { key: 'scale', label: 'Scale', options: ['1:5k', '1:25k', '1:100k'], zoom: true },
+  { key: 'scale', label: 'Scale', options: ['1:5k', '1:25k', '1:100k'] },
   { key: 'domain', label: 'Domain', options: ['Water', 'Power', 'Gas'] },
 ];
 const DEFAULT_MAP_TOOLS = [
@@ -318,8 +319,9 @@ function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = 
 }
 
 // Figma: explore-bottom-sheet (72:4676); its own part MapBar (owner Dec 9, B2; was BottomSheet / ContextBar type="explore").
-// The Explore / Study map bar: map fields, zoom, last sync, map tools, and the orb. It reuses the bar shell.
-// Props: fields [{ key, label, options, value, zoom }], values / onFieldChange(key, value), zoom / defaultZoom / onZoomChange, lastSync,
+// The Explore / Study map bar: map fields, last sync, map tools, and the orb. It reuses the bar shell.
+// Props: fields [{ key, label, options, value }], values / onFieldChange(key, value), lastSync (9-Z1, owner Dec 16: no zoom slider; zoom / defaultZoom /
+// onZoomChange and a field's zoom are ignored, kept so old screens don't break),
 // tools [{ icon, label, onClick }] (ghost S icon buttons), left (replaces the whole left side), prompts / onPrompt / showPrompts / showCooper /
 // onCooper / cooperIndicator as ContextBar. Narrow: the map fields scroll sideways, then the prompts hide; the FAB and map tools never get cut.
 function MapBar({ fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defaultZoom = 20, onZoomChange, lastSync, tools = DEFAULT_MAP_TOOLS,
@@ -334,7 +336,6 @@ function MapBar({ fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defa
             <IFS.Select variant="quiet" listPosition="up" aria-label={f.label} options={f.options || []} /* rule 8.46 (audit final H09): no placeholder; the visible label is above */
               value={values ? (values[f.key] ?? null) : undefined} defaultValue={f.value ?? null}
               onChange={v => onFieldChange && onFieldChange(f.key, v)} />
-            {f.zoom && <ZoomSlider value={zoom} defaultValue={defaultZoom} onChange={onZoomChange} />}
           </div>
         </div>
       ))}

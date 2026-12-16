@@ -687,6 +687,7 @@ Use: One phase row of the Gantt; building block.
 Use: Gantt: tasks/phases on a time axis (e.g. investment phases across a 5-year plan); shows sequential vs parallel work.
 Notes: A phase row expands and collapses with a caret `IconButton` S; the phase name is plain text, not a button (rule 6.2).
 Figma refresh (Dec 10): the phase header can take `sort` + `onSort`, `filter` ({ applied, onClick }) and `hint`, all off by default (DV-16); a bar is focusable and shows the kit Tooltip with its name and "start – end" on hover and focus, the other bars dim (DV-17); rows take the hover fill (DV-18); each phase and task row says its dates in hidden text, "Q1 2027 to Q2 2027", from the axis or `startLabel` / `endLabel` (DV-19).
+Screen readers (DV-20, owner Dec 16): each phase is a named group ("Planning, Q1 2027 to Q2 2027") and its open tasks a list ("2 tasks"), so the phase and task structure is heard, not only seen.
 The DS timeline / Gantt (owner Dec 10, DV-A1): Catalyst needs it for investments, so it is in the DS (rule 14.16 no longer lists it). Editing in the chart (dragging or resizing bars) is not built yet: open: editable timeline (owner Dec 10), to design in group 9.
 
 Core chart types. All share the states Default, Hover, Cooper, Loading, Empty (no data), No results and Error, each at the card's height (rule 10.10; `state`, `onRetry`, `onClearFilters`), and the props `title`, `subtitle`, `description` (screen-reader only), `size` (default | large), `valueTicks` (2–8 value-axis intervals, default 4), `view` / `onViewChange`, `onCooper`, `onEditWithCooper`, `actions`, `menuItems`, `movable` / `onMove` / `onMoveEnd` / `onDragEnd`, `bare`, `height` (escape hatch), `legendPosition` (2.0.7: `below` | `beside`; unset = the type's default, rule 10.5). Column, bar, grouped, stacked, line and area charts take `references = [{ value, label }]`: dashed `--color-border-strong` lines labelled at the end, in the legend and the table (rule 10.13). Give the same entity the same `color` on every chart of a screen (rule 10.12). Series take the categorical slots in order (keep it to 8: guidance; lines colour up to 12; stacks and slices fold into "Other", rule 10.7). Every core type has a kit component, radar included (`RadarChart`, Dec 14).
@@ -797,7 +798,7 @@ Use: One entity's context documents at the bottom of the content area: Cooper's 
 Don't: Pages with no entity (PageHeader pages: Home, libraries, lists); the map bar (→ `MapBar`).
 
 ### explore-bottom-sheet · `MapBar`
-Use: The Explore / Study map bar: map fields, zoom, last sync, map tools, the orb (B2, owner Dec 9). It reuses the bar shell. `ContextBar type="explore"` and `BottomSheet type="explore"` are deprecated aliases until 3.0.
+Use: The Explore / Study map bar: map fields, last sync, map tools, the orb (B2, owner Dec 9). No zoom slider (9-Z1, owner Dec 16): zoom with the map toolbar + / −; `ZoomSlider` is retired, kept for old screens until 3.0. It reuses the bar shell. `ContextBar type="explore"` and `BottomSheet type="explore"` are deprecated aliases until 3.0.
 
 ## Content States (pattern page)
 
@@ -883,8 +884,8 @@ Use: Layer category card with active count ("1/5 layers on").
 
 ### map-pin-teardrop · `MapPin`
 Use: Default location marker for one asset on an exact spot. Other pins on the page (`map-pin-dot`, `-square`, `-pole`, `-defect`, `-flow`) cover counts, clusters, readings, defects and direction.
-One Map pin entry (CN-6, owner Dec 14): five kinds in one page, each its own section: teardrop (`MapPin`), dot (`MapPinDot`), pole (`MapPinPole`), defect (`MapPinDefect`) and flow (`MapPinFlow`); the code names stay. The zoom slider is a part of the Map bar, not its own entry.
-Status: `MapPin` takes the five C1 words, `neutral` · `danger` · `warning` · `success` · `info` (`error` = old name for danger). Fills (G2 option B, Nov 25): neutral `--color-icon-map-pin-neutral` (#737373) and danger `--color-icon-map-pin-danger` (#e5001e) with white glyphs and counts; warning keeps its fill with a black glyph and count. The dot pin `MapPinDot` keeps a 24 px hit area by itself (`--size-target-min`; `scale` = the transform scale of a scaled preview, so the target stays 24 on screen; rule 3.9) and takes `danger` · `warning` · `neutral` (old-name aliases: `error` draws danger, `success` and `info` draw neutral; rule 1.1).
+One Map pin entry (CN-6, owner Dec 14): five kinds in one page, each its own section: teardrop (`MapPin`), dot (`MapPinDot`), pole (`MapPinPole`), defect (`MapPinDefect`) and flow (`MapPinFlow`); the code names stay. The zoom slider is retired (9-Z1, owner Dec 16).
+Status (CM-1, owner Dec 16): `MapPin` takes `neutral` · `warning` · `danger`, like the dot pin: an asset with no risk stays neutral, some risk is warning, high risk is danger (`error` = old name for danger; `success` and `info` draw neutral). Investment pins may add states once they are designed. Fills (G2 option B, Nov 25): neutral `--color-icon-map-pin-neutral` (#737373) and danger `--color-icon-map-pin-danger` (#e5001e) with white glyphs and counts; warning keeps its fill with a black glyph and count. The dot pin `MapPinDot` keeps a 24 px hit area by itself (`--size-target-min`; `scale` = the transform scale of a scaled preview, so the target stays 24 on screen; rule 3.9) and takes `danger` · `warning` · `neutral` (old-name aliases: `error` draws danger, `success` and `info` draw neutral; rule 1.1).
 
 ### map-status-risk
 Use: Planning-risk severity on a map asset (icon + %).

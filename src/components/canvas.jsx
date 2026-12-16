@@ -381,7 +381,7 @@ function SidebarNodeCard({ title = '{card-title}', description, cooper, dragData
 // selected / defaultSelected / onSelectedChange (Figma Selected), dimmed (Figma Out of hover), opened (Figma Opened),
 // label (accessible name), state selected|opened|out-of-hover (forced, gallery).
 function MapPin({ status: st = 'neutral', icon, selected, defaultSelected = false, onSelectedChange, dimmed, opened, label = 'Asset', state, className, ...rest }) {
-  const status = st === 'danger' ? 'error' : st; // C1 status word
+  const status = st === 'danger' ? 'error' : st === 'success' || st === 'info' ? 'neutral' : st; // C1 word; CM-1 (owner Dec 16): asset pins are neutral · warning · danger only, success / info draw neutral (old names)
   const [sel, setSel] = useCanvasValue(selected, defaultSelected, onSelectedChange);
   const isSel = sel || state === 'selected';
   return (
@@ -709,7 +709,7 @@ function sankeyLayout(columns, nodes, links, W, H) {
     const list = nodes.filter(x => x.column === c.id);
     const isSource = list.some(x => x.type === 'source');
     const sizes = list.map(x => x.type === 'source' ? Math.max(60, (outflow[x.id] || 1)) : x.type === 'measure' ? 16 : 32);
-    const gap = isSource ? 12 : list[0] && list[0].type === 'measure' ? 4 : 12;
+    const gap = isSource ? 12 : list[0] && list[0].type === 'measure' ? 8 : 12; // 9-S2 B (owner Dec 16, to try): measure nodes on a 24 pitch (16 + 8) so their 24 targets don't overlap (WCAG 2.5.8; was 4)
     let total = sizes.reduce((a, b) => a + b, 0) + gap * Math.max(list.length - 1, 0);
     let scale = 1;
     if (isSource) { const avail = H - 120; const raw = sizes.reduce((a, b) => a + b, 0); scale = Math.min(1, (avail - gap * (list.length - 1)) / raw) * (avail / Math.max(raw, 1) > 1 ? Math.min(avail / raw, 2.5) : 1); total = sizes.reduce((a, b) => a + b * scale, 0) + gap * (list.length - 1); }
@@ -768,7 +768,9 @@ function TimelinePhase({ title, subtitle, badge, color = 1, start = 0, end = 1, 
   const pct = x => `${(x / slots) * 100}%`;
   const grid = <span className="ifs-timeline-chart__grid" style={{ '--groups': groups }}>{Array.from({ length: groups }, (_, i) => <i key={i} />)}</span>;
   return (
-    <div data-state={state} className={IFS.cx('ifs-timeline-phase', open && 'ifs-timeline-phase--open', className)} style={{ '--bar': bar }} {...rest}>
+    // DV-20 (owner Dec 16): each phase is a named group and its tasks a list, so a screen reader hears which tasks belong to which phase
+    <div data-state={state} className={IFS.cx('ifs-timeline-phase', open && 'ifs-timeline-phase--open', className)} style={{ '--bar': bar }}
+      role="group" aria-label={[name(title), said(pr)].filter(Boolean).join(', ') || undefined} {...rest}>
       <div className="ifs-timeline-phase__row">
         <div className="ifs-timeline-phase__cell">
           <div className="ifs-timeline-phase__text">
@@ -787,8 +789,8 @@ function TimelinePhase({ title, subtitle, badge, color = 1, start = 0, end = 1, 
         {pr && <span className="ifs-sr-only">{said(pr)}</span>}
         <div className="ifs-timeline-phase__track">{grid}<TimelineBar className="ifs-timeline-phase__bar" left={pct(start)} width={pct(end - start)} name={name(title)} range={pr} shown={shown(pr)} said={said(pr)} /></div>
       </div>
-      {open && tasks.map((t, i) => (
-        <div key={i} className="ifs-timeline-phase__task">
+      {open && tasks.length > 0 && <div className="ifs-timeline-phase__tasks" role="list" aria-label={`${tasks.length} ${tasks.length === 1 ? 'task' : 'tasks'}`}>{tasks.map((t, i) => (
+        <div key={i} className="ifs-timeline-phase__task" role="listitem">
           <div className="ifs-timeline-phase__cell ifs-timeline-phase__cell--task">
             <span className="ifs-timeline-phase__task-name">
               <IFS.Icon name="corner-down-right-arrow" size={12} className="ifs-timeline-phase__arrow" /><i className="ifs-timeline-phase__dot" />
@@ -801,7 +803,7 @@ function TimelinePhase({ title, subtitle, badge, color = 1, start = 0, end = 1, 
               range={range(t, t.start, t.end)} shown={shown(range(t, t.start, t.end))} said={said(range(t, t.start, t.end))} />
           </div>
         </div>
-      ))}
+      ))}</div>}
     </div>
   );
 }

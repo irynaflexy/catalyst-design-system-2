@@ -166,8 +166,7 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
   filter:var(--shadow-map-pin-filter)}
 .ifs-map-pin--error{--pin:var(--color-icon-map-pin-danger);--pin-border:var(--color-icon-map-pin-danger)} /* G2 option B (Nov 25) */
 .ifs-map-pin--warning{--pin:var(--color-icon-warning);--pin-border:var(--color-icon-warning)}
-.ifs-map-pin--success{--pin:var(--color-icon-success);--pin-border:var(--color-icon-success)} /* C1: the five status words */
-.ifs-map-pin--info{--pin:var(--color-background-info-strong);--pin-border:var(--color-background-info-strong)}
+/* CM-1 (owner Dec 16): no success or info teardrop: an asset pin is neutral (no risk), warning or danger; the old words draw neutral (canvas.jsx) */
 /* Teardrop = 23px circle + tail, white fill, status stroke OUTSIDE. */
 .ifs-map-pin__shape{position:absolute;left:1px;top:1.5px;width:23px;height:23px;box-sizing:border-box;background:var(--color-background-accent-white-strong); /* ltr: map pin art */
   border-radius:50% 50% 0 50%;transform:rotate(45deg);box-shadow:0 0 0 var(--pin-bw) var(--pin-border)}
@@ -289,6 +288,7 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-timeline-phase{display:flex;flex-direction:column;box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft)}
 .ifs-timeline-phase:last-child{box-shadow:none}
 .ifs-timeline-phase--open{background:var(--color-surface-secondary)}
+.ifs-timeline-phase__tasks{display:contents} /* DV-20: the list wrapper adds no box */
 .ifs-timeline-phase__row,.ifs-timeline-phase__task{display:flex;align-items:stretch;padding:var(--space-50) 0}
 .ifs-timeline-phase__task{box-shadow:inset 0 var(--border-width-default) 0 var(--color-border-soft)}
 .ifs-timeline-phase__cell{display:flex;align-items:center;justify-content:space-between;gap:var(--space-100);flex:none;width:var(--phase-col);box-sizing:border-box;
@@ -333,5 +333,5 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-node-card--solid .ifs-node-card__grip,.ifs-node-card--solid .ifs-node-card__grip:hover{color:var(--color-text-on-solid-soft)}
 /* G2 map pins, option B (Nov 25): warning keeps its fill with a black glyph; neutral and danger take darker fills (above) so white glyphs pass 4.5:1.
    Success takes the black glyph too (Nov 26 audit H7: white on green is 2.48:1) */
-.ifs-map-pin--warning .ifs-icon,.ifs-map-pin--success .ifs-icon{color:var(--color-icon-inverse)}
+.ifs-map-pin--warning .ifs-icon{color:var(--color-icon-inverse)}
 @media (forced-colors:active){.ifs-sankey__node--off{filter:none;opacity:.4}} /* High Contrast: filters do not show on system colours, so it fades, as the other charts do (charts.css) */
