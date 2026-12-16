@@ -103,4 +103,43 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#library`, `#
 - P-11 can be closed for (a) and (c); (b) becomes the ActivityPanel focus finding above.
 - Add the two Light contrast findings (kit) to the accessibility section.
 
-Fix the 7 items now?
+## Decided (Dec 16)
+
+Built as the design and the rules say (the kit and `guide/rules.md` win over Figma; Figma decides behaviour where the rules are silent).
+
+**P-5 · Restore and Duplicate · Resolved (design).** The flow note says both make a new Strategy framework in Draft from the selected version; Restore is "a new draft fork, not an in-place rollback". Kept: Restore asks first, then makes the new draft; the original history is unchanged.
+
+**P-6 · Rename message · Resolved (kit).** Rename changes only the version's name (flow note), so the message is the kit's "A version with this name already exists", not "A framework …". Field red, ✓ disabled with the message as tooltip, as the flow shows.
+
+**P-7 · Compare for an investment · Backlog.** Not designed; the panel says so in a toast. Moved to Backlog in the scope changes.
+
+**P-8 · Title ▾ · Resolved (rule 12.1).** The flow (older) draws a menu under ▾ (Activity, Duplicate, Rename); rule 12.1 (owner Dec 9) says ▾ opens the Activity panel. Built as the rule. The gallery's framework map still opens a menu: for the DS team.
+
+**P-9 · Timeline page · Resolved (scope).** The scope asks for "one Timeline page with two presets"; built as the Activity tab inside an investment with Version history | Approval chain. Kept.
+
+**P-11 · Accessibility · Closed.** (a) The version ⋯ is in the tab order and shows on focus; (c) times are `<time>` with the date tooltip on focus. (b) is the ActivityPanel focus finding below (kit).
+
+**P-12 · Reminder timing · Moved to Workflow.** Push and reminders belong to the approval chain people act on (`ApprovalChainTable`); the Activity panel's chain is display-only (rule 14.9).
+
+**P-13 · Opening a version on the Timeline page · Fixed.** It asked "Open Version 2?" first. Opening changes nothing, so it now opens straight away (rule 8.24), as the flow shows.
+
+**P-14 · Rename Undo · Fixed.** The toast's Undo only said "Rename undone". It now puts the old name back on that version.
+
+## Skipped: needs a component change
+
+Component changes are on hold this round (Dec 16). Logged, not worked around: P-1 (empty Version history shows "No results for “”"), P-2 (approval stages as groups in `ApprovalChain`; the Timeline page stacks headings by hand in a "Not in DS" box), P-3 (no replaced-reviewer look in `ApprovalChain`), P-4 (`ApprovalChain` default actions say Reject; the prototype passes `actions: false`), P-10 (search only inside `ActivityPanel`), and the kit findings below (panel focus on open, Sankey contrast in Light, Sankey tab stops, SideNav label contrast in Light).
+
+## Figma check (Dec 16)
+
+Flows (Activity log: entry point, tabs, card states, Compare, Duplicate, Restore, Rename, search, approval progress, push user, empty state) and the components Activity chart (marker, connector, activity-organism) and Version history timeline (legacy).
+
+- Matches the kit: entry from a library row ⋯ and from the record header; the panel with Version history | Approval chain; the switch only when the record has both; Cooper search filtering the list, no-results with suggestions; version cards (last person, time, Current badge), the caret opening the version's activity log (Comment, Action, Auto-action); Compare against the current version; Duplicate and Restore as a new Draft framework; inline rename with ✕ / ✓ and the duplicate-name error; approval states (none yet, in progress, rejected with comment, all approved); "No approval chain yet".
+- Figma vs kit (the kit wins, noted): the flow draws **Push** on an awaiting reviewer and a **"Shape →"** button on a rejected one inside the Activity panel. Rule 14.9 keeps this chain display-only; Push lives in `ApprovalChainTable` (Workflow pattern). Not built here.
+- Figma vs kit: the flow's title ▾ opens a menu; rule 12.1 opens the panel (P-8).
+- The Activity chart component (activity-organism) is the kit's `Timeline` / `TimelineItem`; the Version history timeline is marked legacy in Figma and is the kit's `VersionEntry` rebuilt on that base.
+
+## Fixed from the Alloy check (Dec 16)
+
+All seven "To fix" items above: Indicator types `success` / `warning` / `neutral`; "3 pts" for the risk coverage change; Sankey headers in sentence case ("Current", "Best in class"; the kit's own OBJ. / MOD. / MEAS. abbreviations stay); Oxford comma in the library description; money and ratios formatted at render with `IFS.format`; sample comments without "Please"; the "Not in DS" title has `t-label-l-medium`.
+
+Checked again Dec 16: axe (WCAG 2.2 A + AA) 0 issues on `#library`, `#framework-fy27~activity`, `#framework-fy27/v3`, `#compare-fy27`, `#timeline`, `#timeline~approvals`, `#framework-new~activity`, `#framework-cost~activity` in Dark; in Light only the two known kit findings (SideNav label on `#library`, Sankey violet source on `#compare-fy27`); 375 wide with no sideways page scroll. Flows: row ⋯ › Activity, expand a version, rename with the duplicate-name error, rename + Undo, Restore confirm, search. `node tools/color-lint.mjs` and `node tools/check-direction.mjs` clean.
