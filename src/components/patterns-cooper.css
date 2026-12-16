@@ -180,8 +180,11 @@ button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-chat-panel__speech{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 var(--space-inset) calc(2 * var(--space-section));
   font:var(--font-heading-h1-medium);letter-spacing:var(--font-heading-h1-medium-tracking);color:var(--color-text)}
 .ifs-chat-panel__bottom{position:absolute;inset-inline-start:0;inset-inline-end:0;bottom:0;padding:var(--space-inset);
-  background:linear-gradient(180deg,transparent,var(--color-cooper-insight-strong) var(--size-16)) /* blur overlay (GRADIENT_LINEAR + blur 80) */;
-  backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft))}
+}
+/* owner Dec 16 (input area B): no band behind the input (in Light the band read as a wider white strip over the copper glow); the glass runs to the
+   bottom edge and the messages fade out over 16 just above the input bar instead (a mask on the scroll area, alpha only) */
+.ifs-chat-panel__scroll{-webkit-mask-image:linear-gradient(to bottom,black calc(100% - var(--chat-bottom-h, var(--size-72)) - var(--size-16)),transparent calc(100% - var(--chat-bottom-h, var(--size-72))));
+  mask-image:linear-gradient(to bottom,black calc(100% - var(--chat-bottom-h, var(--size-72)) - var(--size-16)),transparent calc(100% - var(--chat-bottom-h, var(--size-72))))}
 .ifs-cooper-limits{margin:0;margin-block-start:var(--space-200);text-align:center;color:var(--color-text-soft);font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking) /* rule 8.66: Body/S, text-soft */}
 .ifs-chat-panel__drop{position:absolute;inset:calc(2 * (var(--space-inset) - var(--space-100)) + var(--size-control-s)) 0 0 /* H1: starts right below the chat header (its padding + an S control), follows density */;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-200);
   font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-soft);pointer-events:none}
