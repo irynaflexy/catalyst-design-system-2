@@ -72,11 +72,12 @@ function DisplaySettings({ open, onClose }) {
   </IFS.Modal>;
 }
 
+const T = (h, m, dayOffset = 0) => { const t = new Date(); t.setDate(t.getDate() + dayOffset); t.setHours(h, m, 0, 0); return t; }; // made-up times, today
 const NOTIF_TABS = ['All', 'My work', 'Mentions', 'Collaboration', 'Follows'].map(l => ({ value: l, label: l }));
 const NOTIFS = [
-  { id: 'n1', category: 'My work', avatar: { initials: 'JC', name: 'Jordan Cole' }, title: 'Jordan Cole changed the cost range', details: '$2.0M → $2.6M (+30%)', meta: 'INV-4108 · North substation upgrade', time: '11:20' },
-  { id: 'n2', category: 'Mentions', avatar: { initials: 'SP', name: 'Sam Patel' }, title: 'Sam Patel mentioned you', details: '“Can you check the Q3 failure rate before Friday?”', meta: 'RSK-0212 · Pump station risk review', time: '9:40' },
-  { id: 'n3', category: 'Follows', avatar: { type: 'cooper' }, title: 'Cooper revised the schedule', details: 'In service Mar 2028 → Jun 2028 (+3 months)', meta: 'INV-4113 · River crossing cable renewal', time: 'Tue', read: true },
+  { id: 'n1', category: 'My work', avatar: { initials: 'JC', name: 'Jordan Cole' }, title: 'Jordan Cole changed the cost range', details: '$2.0M → $2.6M (+30%)', meta: 'INV-4108 · North substation upgrade', time: IFS.format.time(T(11, 20)) },
+  { id: 'n2', category: 'Mentions', avatar: { initials: 'SP', name: 'Sam Patel' }, title: 'Sam Patel mentioned you', details: '“Can you check the Q3 failure rate before Friday?”', meta: 'RSK-0212 · Pump station risk review', time: IFS.format.time(T(9, 40)) },
+  { id: 'n3', category: 'Follows', avatar: { type: 'cooper' }, title: 'Cooper revised the schedule', details: 'In service Mar 2028 → Jun 2028 (+3 months)', meta: 'INV-4113 · River crossing cable renewal', time: IFS.format.date(T(9, 0, -1), { style: 'short' }), read: true },
 ];
 function Tray({ open, onOpenChange, anchor }) {
   const [tab, setTab] = useState('All');
@@ -85,7 +86,7 @@ function Tray({ open, onOpenChange, anchor }) {
   const shown = NOTIFS.filter(n => tab === 'All' || n.category === tab);
   return <IFS.NotificationTray open={open} onOpenChange={onOpenChange} anchor={anchor} tabs={NOTIF_TABS} tab={tab} onTabChange={setTab}
     onFilter={() => toast('Tray filters aren’t in the DS yet')} hasUnread={NOTIFS.some(n => !isRead(n))} onMarkAllRead={() => setRead(NOTIFS.map(n => n.id))}
-    empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions and follows show up here." />}>
+    empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions, and follows show up here." />}>
     {shown.map(n => <IFS.Card kind="notification" key={n.id} avatar={n.avatar} title={n.title} details={n.details} meta={n.meta} time={n.time}
       read={isRead(n)} tag={tab === 'All' ? n.category : undefined} onClick={() => { setRead(r => [...r, n.id]); toast(`Opening ${n.meta.split(' · ')[0]}`); }} />)}
   </IFS.NotificationTray>;
@@ -102,7 +103,7 @@ function useShellChrome(stage) {
   const [seen, setSeen] = useState(false);
   const [bell, setBell] = useState(null);
   const navBar = <IFS.NavBar stages={STAGES} value={stage} onChange={navStage}
-    onSearch={() => toast('Global search opens here', { description: 'It is its own pattern: Global search.' })}
+    onSearch={() => toast('Global search opens here', { description: 'It’s its own pattern: Global search.' })}
     onSettings={() => setSettings(true)}
     onNotifications={e => { setBell(e.currentTarget); setTray(o => !o); setSeen(true); }}
     hasNotifications={!seen} notificationsOpen={tray} avatar={<UserAvatar />} />;
@@ -149,10 +150,10 @@ function ScreenList({ height }) {
   return <>
     <IFS.AppShell height={height} title="Strategy frameworks" module="Value" navBar={navBar}
       sideNav={<IFS.SideNav title="Value" items={VALUE_NAV} value={nav} defaultExpanded={['vm']} onSelect={id => { setNav(id); if (id !== 'sf') toast('This page isn’t part of this prototype'); }} />}
-      cooper={{ showPrompts: !trayOpen /* P-9: hide the floating prompts while the tray is open */, prompts: ['Which framework changed most?', 'Summarise the FY28 draft'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
+      cooper={{ showPrompts: !trayOpen /* P-9: hide the floating prompts while the tray is open */, prompts: ['Which framework changed most?', 'Summarize the FY28 draft'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
       <div className="pg pg--wide">
         <IFS.DataTable variant="standard" rows={rows} onRowsChange={setRows} filterTabs={FW_TABS} columns={columns}
-          pageTop={{ title: 'Strategy frameworks', description: 'Published, draft and archived strategy frameworks',
+          pageTop={{ title: 'Strategy frameworks', description: 'Published, draft, and archived strategy frameworks',
             actions: <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => toast('Create strategy framework')}>Create</IFS.Button> }}
           search={{ placeholder: 'Search strategy frameworks' }}
           onOpen={r => toast(`Opening ${r.name}`)} />
@@ -173,10 +174,10 @@ const PLAN_TREE = [
     items: [{ id: 'ah1', label: 'All transformer investments' }, { id: 'ah2', label: 'My investments' }] },
 ];
 const INVESTMENTS = [
-  { id: 'INV-4108', name: 'North substation upgrade', status: { type: 'neutral', label: 'Draft' }, spend: '$2.6M', start: 'Jul 2027' },
-  { id: 'INV-4113', name: 'River crossing cable renewal', status: { type: 'info', label: 'In review' }, spend: '$4.1M', start: 'Jan 2028' },
-  { id: 'INV-4120', name: 'Feeder 12 reconductoring', status: { type: 'success', label: 'Approved' }, spend: '$1.2M', start: 'Mar 2027' },
-  { id: 'INV-4131', name: 'Hillside switchgear replacement', status: { type: 'warning', label: 'Needs revision' }, spend: '$3.4M', start: 'Oct 2027' },
+  { id: 'INV-4108', name: 'North substation upgrade', status: { type: 'neutral', label: 'Draft' }, spend: 2600000, start: '2027-07-01' },
+  { id: 'INV-4113', name: 'River crossing cable renewal', status: { type: 'info', label: 'In review' }, spend: 4100000, start: '2028-01-01' },
+  { id: 'INV-4120', name: 'Feeder 12 reconductoring', status: { type: 'success', label: 'Approved' }, spend: 1200000, start: '2027-03-01' },
+  { id: 'INV-4131', name: 'Hillside switchgear replacement', status: { type: 'warning', label: 'Needs revision' }, spend: 3400000, start: '2027-10-01' },
 ];
 function ScreenPlan({ height }) {
   const { navBar, overlays, trayOpen } = useShellChrome('plan');
@@ -196,7 +197,8 @@ function ScreenPlan({ height }) {
             ? <IFS.Table rowHeight={52} onRowClick={r => (r.id === 'INV-4108' ? go('record') : toast(`Opening ${r.name}`))}
                 columns={[{ key: 'name', title: 'Investment', width: '1fr' }, { key: 'id', title: 'ID', width: 120 },
                   { key: 'status', title: 'Status', type: 'custom', width: 160, render: r => <IFS.Indicator type={r.status.type} size="s">{r.status.label}</IFS.Indicator> },
-                  { key: 'spend', title: 'Total spend', type: 'number', width: 120 }, { key: 'start', title: 'Start', width: 120 }]}
+                  { key: 'spend', title: 'Total spend', type: 'custom', align: 'end', width: 120, render: r => IFS.format.money(r.spend) },
+                  { key: 'start', title: 'Start', type: 'custom', width: 120, render: r => IFS.format.date(r.start, { style: 'month' }) }]}
                 rows={INVESTMENTS} />
             : <IFS.RegionState cause="empty-container" heading="Scenarios" body="This view isn’t part of this prototype." />}
           <p className="t-body-m-regular soft">Open “North substation upgrade” to go inside the record.</p>
@@ -210,8 +212,8 @@ function ScreenPlan({ height }) {
 /* ---------- Inside one investment: EntityHeader, context bar, panels ---------- */
 const REC_NAV = [{ id: 'overview', label: 'Overview' }, { id: 'alternatives', label: 'Alternatives' }, { id: 'spend', label: 'Spend forecast' }, { id: 'value', label: 'Value' }, { id: 'risk', label: 'Risk' }];
 const VERSIONS = [
-  { id: 'v3', title: 'Version 3', current: true, description: 'Cost range updated', author: { initials: 'JC', name: 'Jordan Cole' }, time: 'Today, 11:20',
-    activity: [{ id: 'a1', name: 'Jordan Cole', avatar: { initials: 'JC' }, type: 'action', text: 'changed the cost range to $2.0M – $2.6M', time: '11:20' }] },
+  { id: 'v3', title: 'Version 3', current: true, description: 'Cost range updated', author: { initials: 'JC', name: 'Jordan Cole' }, time: `Today, ${IFS.format.time(T(11, 20))}`,
+    activity: [{ id: 'a1', name: 'Jordan Cole', avatar: { initials: 'JC' }, type: 'action', text: 'changed the cost range to $2.0M – $2.6M', time: IFS.format.time(T(11, 20)) }] },
   { id: 'v2', title: 'Version 2', description: 'Scope widened to 6 feeders', author: { initials: 'SP', name: 'Sam Patel' }, time: 'Dec 9',
     activity: [{ id: 'a2', name: 'Sam Patel', avatar: { initials: 'SP' }, type: 'comment', text: 'Added two feeders after the field survey.', time: 'Dec 9' }] },
   { id: 'v1', title: 'Version 1', description: 'Created', author: { initials: 'AR', name: 'Alex Rivera' }, time: 'Nov 30', activity: [] },
@@ -230,7 +232,7 @@ function ScreenRecord({ height }) {
     actions={<>
       <IFS.Button type="secondary" size="s" iconLeft="system-info-hint" aria-pressed={panel} onClick={() => { setActivity(false); setPanel(o => !o); }}>System confidence</IFS.Button>
     </>}
-    primaryAction={<IFS.Button type="primary" size="s" onClick={() => toast('Submitted for review')}>Submit for review</IFS.Button>} />;
+    primaryAction={<IFS.Button type="primary" size="s" onClick={() => toast('Sent for approval')}>Send for approval</IFS.Button>} />;
   const pushPanel = panel ? <IFS.Panel title="System confidence" onClose={() => setPanel(false)} showEvidence={false}>
     <IFS.Stack gap="stack">
       <p className="t-body-m-regular soft">A push panel: you work with it and the page together, so the page shrinks and reflows (rule 3.18).</p>
