@@ -524,7 +524,7 @@ Not clickable (owner Dec 10, CD-U3): the row has no Pressed state; Figma's Press
 Use: An assigned person / owner. The badge follows `type` by default: "Assigned" / "Owner" (CD-12). With `onClick` the open action is one button stretched over the card, Edit its sibling (CD-11). `draggable` and / or `onMove` / `onMoveEnd` make the handle a "Move {name}" button with the keyboard move (Space, arrows, Space, Esc; announced; CD-10).
 
 ### source-card · `SourceCard`
-Use: Evidence/source behind a Cooper answer. `date` sits at the end of the head row in soft text (CD-16); `content="image"` shows `src` with required `alt` (CD-17; a map thumbnail comes with the phase 2 Explore panels).
+Use: Evidence/source behind a Cooper answer. The source name is a Tertiary S `LinkButton` (2.1.1, 12-C B): pass `href` and it opens the document in a new tab with the external icon; a long name ends in an ellipsis (full name in the tooltip). `onOpen` without `href` keeps a Tertiary S Button, only for a source that opens on this screen. `date` sits at the end of the head row in soft text (CD-16); `content="image"` shows `src` with required `alt` (CD-17; a map thumbnail comes with the phase 2 Explore panels).
 
 ### sidebar-node-card · `SidebarNodeCard`
 Use: Draggable node in a side list, dropped onto the canvas. A specific component (Figma lists it under Specific; CD-19, Dec 10). `onAdd` (CD-9): Enter, Space or a click places the node without dragging and announces "{title} added to the canvas" (`addedMessage` to change or silence it).

@@ -48,8 +48,8 @@ export default IFS_GALLERY;
 
   /* ---------------- components ---------------- */
   IFS_GALLERY.push({ name: 'SourceCard', figma: 'source-card (1440:5362)', render: () => <IFS.Stack gap="400">
-    <Row label="file · quote · badge (Default)"><div style={{ width: 354 }}><SourceCard {...FLAGGED_DOCS[0]} onOpen={noop} /></div></Row>
-    <Row label="file · text · badge (Variant2)"><div style={{ width: 354 }}><SourceCard {...DECISIONS[0]} onOpen={noop} /></div></Row>
+    <Row label="file · quote · badge (Default)"><div style={{ width: 354 }}><SourceCard {...FLAGGED_DOCS[0]} href="#" /></div></Row>
+    <Row label="file · text · badge (Variant2)"><div style={{ width: 354 }}><SourceCard {...DECISIONS[0]} href="#" /></div></Row>
     <Row label="user · quote (Variant3)"><div style={{ width: 354 }}><SourceCard {...CONSIDERED[0]} /></div></Row>
     <Row label="label only · quote (State=Default)"><div style={{ width: 354 }}><SourceCard {...FLAGGED_SYSTEMS[0]} /></div></Row>
     <Row label="loading"><div style={{ width: 354 }}><SourceCard loading /></div></Row>

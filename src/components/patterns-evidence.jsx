@@ -15,8 +15,10 @@ function useCtl(value, def, onChange) {
 // of the set: "Property 1=Default" (file + quote + badge, 12:192928), "Variant2" (file + plain text + badge, 12:192934),
 // "Variant3" (user + quote, 31:74319) and a second "source card" set "State=Default" (label + quote, 31:74840).
 // One piece of evidence behind a Cooper value: where it came from, what it says, and what it supports.
-// Props: type file|user (Figma Type) — file: `title` on a Tertiary S button (icon, default system-file; null = label only),
-//   onOpen opens the source; user: `user` = Avatar props ({ name, initials, type }) + name (Heading/H3/medium).
+// Props: type file|user (Figma Type) — file: `title` on a Tertiary S LinkButton (12-C B, owner Dec 16: opening a source is a move to
+//   it, so `href` = the document, opened in a new tab with the external icon; icon default system-file, null = label only). A long name
+//   ends in an ellipsis inside the card (full name in the tooltip). onOpen without href keeps a Tertiary S Button, only for a source that
+//   opens on this screen; user: `user` = Avatar props ({ name, initials, type }) + name (Heading/H3/medium).
 // content quote|text (Figma Content: quote = left rule + inset, text = plain paragraph), children = the excerpt,
 // badge = label (or { label, icon }) of the claim it supports (badge-atom black S, info colour, system-access-point),
 // loading (Figma Loading=True skeleton).
@@ -24,7 +26,7 @@ function useCtl(value, def, onChange) {
 // content="image" (CD-17): src + alt (required; the image is the evidence), children = an optional caption under it. A map thumbnail waits
 // for the phase 2 Explore panels.
 let srcAltWarned = false;
-function SourceCard({ type = 'file', title, icon = 'system-file', onOpen, user, content = 'quote', children, badge, date, src, alt, loading, className, ...rest }) {
+function SourceCard({ type = 'file', title, icon = 'system-file', href, onOpen, user, content = 'quote', children, badge, date, src, alt, loading, className, ...rest }) {
   if (loading) {
     return (
       <div className={cx('ifs-source-card', 'ifs-source-card--loading', className)} aria-busy="true" {...rest}>
@@ -42,7 +44,9 @@ function SourceCard({ type = 'file', title, icon = 'system-file', onOpen, user, 
         {type === 'user' && user ? <>
           <IFS.Avatar size="s" type="auto" tooltip={false} {...user} />
           <span className="ifs-source-card__name">{user.name}</span>
-        </> : <IFS.Button type="tertiary" size="s" iconLeft={icon || undefined} onClick={onOpen} title={typeof title === 'string' ? title : undefined}>{title}</IFS.Button>}
+        </> : href
+          ? <IFS.LinkButton href={href} external type="tertiary" size="s" iconLeft={icon || undefined} onClick={onOpen} title={typeof title === 'string' ? title : undefined}>{title}</IFS.LinkButton>
+          : <IFS.Button type="tertiary" size="s" iconLeft={icon || undefined} onClick={onOpen} title={typeof title === 'string' ? title : undefined}>{title}</IFS.Button>}
         {date != null && <span className="ifs-source-card__date">{date instanceof Date && IFS.format ? IFS.format.date(date) : date}</span>}
       </div>
       {content === 'image' && src && <img className="ifs-source-card__image" src={src} alt={alt || ''} />}

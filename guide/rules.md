@@ -669,7 +669,7 @@ So a 4-letter button ("Save") can need 3 times the room; check short labels, tab
 - Status dots: size 8 / 6 / 4 (Badge's `indicator` dot: retired, owner Dec 10, 6-H: an `Indicator` next to the badge; the prop is deprecated until 3.0).
 - Catalyst voice-check glossary: brought in as the word list (rule 8.43, words.md); what's left is a product-owner pass on the 30 definitions marked `confirmed: false`.
 - Map: details panel in two columns or stacked; Build → map preview entry; the folded Study rail looks poor.
-- Sizes not yet on tokens: table filter popover (240), risk pill heights, ApprovalChainPanel collapsed rail (84 vs 48), fixed heights (Cooper compact chat 360, history 400).
+- Sizes not yet on tokens: table filter popover (240), risk pill heights, fixed heights (Cooper compact chat 360, history 400).
 - Links that render as buttons (rule 14.1): table rows and cards: component review. (`NavItem`, the tree rows, `NavBarItem` and `Crumb` render `<a href>` when given `href` since 2.0.12, 4-A.)
 - Auto-reminder interval "N days" (Collaboration rule 8, Approval chain rule 8): a Figma placeholder; per tenant, not decided.
 - Data viz: the legend control in the widget builder's chart editor is phase 2. Light red and green sequential ramps (rule 10.8): new steps to approve.
