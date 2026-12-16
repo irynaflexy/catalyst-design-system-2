@@ -143,3 +143,18 @@ Flows (Activity log: entry point, tabs, card states, Compare, Duplicate, Restore
 All seven "To fix" items above: Indicator types `success` / `warning` / `neutral`; "3 pts" for the risk coverage change; Sankey headers in sentence case ("Current", "Best in class"; the kit's own OBJ. / MOD. / MEAS. abbreviations stay); Oxford comma in the library description; money and ratios formatted at render with `IFS.format`; sample comments without "Please"; the "Not in DS" title has `t-label-l-medium`.
 
 Checked again Dec 16: axe (WCAG 2.2 A + AA) 0 issues on `#library`, `#framework-fy27~activity`, `#framework-fy27/v3`, `#compare-fy27`, `#timeline`, `#timeline~approvals`, `#framework-new~activity`, `#framework-cost~activity` in Dark; in Light only the two known kit findings (SideNav label on `#library`, Sankey violet source on `#compare-fy27`); 375 wide with no sideways page scroll. Flows: row ⋯ › Activity, expand a version, rename with the duplicate-name error, rename + Undo, Restore confirm, search. `node tools/color-lint.mjs` and `node tools/check-direction.mjs` clean.
+
+## Kit vs the DS components (Dec 16, second look)
+
+Compared the panel with the DS branch components Approval chain timeline, Version history timeline and Activity chart (activity-organism).
+
+**P-15 · Awaiting reviewer showed "Requested <date>" · Fixed.** The approval chain anatomy shows the date only once the approver has decided; awaiting and not-started steps have none. The long "Requested Dec 14, 2026" also made the name wrap. Removed from the sample data in the panel and on the Timeline page.
+
+Same as the DS (fine): avatar, name, position, date at the end, the comment box under a decided step, no buttons in history (`actions: false`), the line between steps (the activity-organism connector), the version card with the change note and its activity rows (person or Cooper, type badge, role, text).
+
+Kit differs from the DS (component, skipped, for the DS team):
+- **P-16 · ApprovalChain rejected marker.** DS: a red ×; kit: a red !. "!" reads as an error or warning, × as declined.
+- **P-17 · ApprovalChain not-started marker.** DS: a dashed outline circle; kit: a filled grey circle with a minus.
+- **P-18 · VersionEntry expand marker.** DS: a small dark caret (16) with no outline; kit: 24 with an outline, heavier than the cards it leads.
+- **P-19 · Activity rows, long names.** DS keeps name, type badge and time on one line; in the kit's 380 panel a two-word name wraps under the badge ("Sam / Kowalski").
+- Time in activity rows: DS draws "3:42 PM · May 1"; the kit shows relative time with the exact time in the tooltip (DD-15, decided). Kept.

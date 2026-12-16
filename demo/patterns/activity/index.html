@@ -122,6 +122,7 @@ const genVersions = (by, n) => Array.from({ length: n }, (_, i) => {
     author: by, time: rel(dt), dateTime: dt,
     activity: [{ id: `g${k}a`, name: by.name, avatar: by, type: 'action', role: 'Strategy lead', text: k === 1 ? 'Created this version.' : 'Saved a new version.', time: rel(dt), dateTime: dt }] };
 });
+// The date shows once the approver has decided (approval chain anatomy); awaiting and not started have none.
 const appr = (key, who, position, state, date, comment) => ({ key, state, name: P[who].name, position, avatar: P[who], date, comment });
 const APPROVED = [
   appr('jl', 'jl', 'Asset planning', 'success', IFS.format.date(daysAgo(3))),
@@ -130,7 +131,7 @@ const APPROVED = [
 ];
 const PENDING = [
   appr('jl', 'jl', 'Asset planning', 'success', IFS.format.date(daysAgo(2))),
-  appr('mo', 'mo', 'Finance lead', 'awaiting', `Requested ${IFS.format.date(daysAgo(2))}`),
+  appr('mo', 'mo', 'Finance lead', 'awaiting'),
   appr('sk', 'sk', 'Planning engineer', 'rejected', IFS.format.date(daysAgo(1)), 'The capex split needs the updated FY28 figures.'),
   appr('dw', 'dw', 'Operations lead', 'empty'),
 ];
@@ -297,7 +298,7 @@ const INV_VERSIONS = [
 ];
 const INV_STAGES = [
   { id: 'tech', label: 'Technical review', steps: [appr('jl', 'jl', 'Asset planning', 'success', IFS.format.date(daysAgo(2))), appr('dw', 'dw', 'Operations lead', 'success', IFS.format.date(daysAgo(2)))] },
-  { id: 'fin', label: 'Financial review', steps: [appr('mo', 'mo', 'Finance lead', 'rejected', IFS.format.date(daysAgo(1)), 'Add the FY29 cost breakdown before I can approve.'), appr('pn', 'pn', 'Strategy lead', 'awaiting', `Requested ${IFS.format.date(daysAgo(1))}`)] },
+  { id: 'fin', label: 'Financial review', steps: [appr('mo', 'mo', 'Finance lead', 'rejected', IFS.format.date(daysAgo(1)), 'Add the FY29 cost breakdown before I can approve.'), appr('pn', 'pn', 'Strategy lead', 'awaiting')] },
   { id: 'exec', label: 'Executive review', steps: [appr('ig', 'ig', 'Executive sponsor', 'empty')] },
 ];
 function TimelinePage({ h, nav, openActivity }) {
