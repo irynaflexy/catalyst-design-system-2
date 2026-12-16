@@ -126,7 +126,7 @@
   padding-block:var(--space-300) var(--space-100);padding-inline:var(--space-200) var(--space-100);
   border-radius:var(--radius-control)}
 .ifs-nav-subtitle__label{flex:1;min-width:0;margin:0;color:var(--color-text-group-title);
-  font:var(--font-list-group-title);letter-spacing:var(--font-list-group-title-tracking);text-transform:uppercase}
+  font:var(--font-list-group-title);letter-spacing:var(--font-list-group-title-tracking)} /* sentence case, no capitals (proposal Dec 16, rule 2.9) */
 /* Owner Dec 10, evening: no divider between side nav groups (supersedes 3-E3's divider for the side nav; menus and select lists keep theirs).
    The group title's own 12 above is the only separation. */
 

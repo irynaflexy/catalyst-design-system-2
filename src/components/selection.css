@@ -315,7 +315,7 @@
    12 bold capitals, tracking +0.3, --color-text-group-title (Dark = text softer, 7.19:1; Light core 450, 4.74:1); extra space above, not hoverable.
    A divider sits before every group title but the first (Menu and Select add it). */
 :is(.ifs-menu__title,.ifs-select__list-title){padding:var(--space-200) var(--space-200) var(--space-50);color:var(--color-text-group-title);
-  font:var(--font-list-group-title);letter-spacing:var(--font-list-group-title-tracking);text-transform:uppercase;pointer-events:none}
+  font:var(--font-list-group-title);letter-spacing:var(--font-list-group-title-tracking);pointer-events:none} /* sentence case, no capitals (proposal Dec 16, rule 2.9) */
 :is(.ifs-menu__title,.ifs-select__list-title):first-child{padding-block-start:var(--space-100)}
 .ifs-menu__divider{flex:none;height:var(--border-width-default);margin:var(--space-100) 0;background:var(--color-border-soft)}
 .ifs-menu__wrap{display:flex;flex-direction:column}
