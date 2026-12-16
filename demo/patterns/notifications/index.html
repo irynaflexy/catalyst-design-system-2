@@ -35,6 +35,9 @@ function initialTheme() { if (/light/.test(location.hash)) return 'light'; try {
 IFS.setTheme(initialTheme());
 const themeNow = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 
+// When each update happened and which product area its item sits in: used by the tray's sort & filter.
+const META = { g: [0, 'Build'], g2: [0, 'Build'], g3: [0, 'Build'], c: [0, 'Plan'], c1: [0, 'Plan'], c2: [0, 'Plan'], c3: [0, 'Plan'],
+  n2: [-3, 'Explore'], n3: [-9, 'Plan'], n4: [-1, 'Explore'], n5: [-40, 'Plan'] };
 const TABS = ['All', 'My work', 'Mentions', 'Collaboration', 'Follows'].map(l => ({ value: l, label: l }));
 const START = [
   { id: 'g', category: 'My work', avatar: { initials: 'JC', name: 'Jordan Cole' }, title: 'Jordan Cole changed the cost range', details: '$2.0M → $2.6M (+30%)', meta: 'INV-4108 · North substation upgrade', time: IFS.format.time(T(11, 20)),
@@ -54,23 +57,104 @@ const START = [
   { id: 'n5', category: 'Follows', avatar: { initials: 'RB', name: 'Robin Baker' }, title: 'Robin Baker deleted INV-4097', details: 'Removed from the plan', meta: 'INV-4097 · Depot roof renewal', time: IFS.format.date(T(9, 0, -1), { style: 'short' }), read: true, unavailable: true },
 ];
 
+const AREAS = ['Build', 'Explore', 'Plan', 'Value'];
+const DATES = [{ value: '30', label: 'Last 30 days' }, { value: 'all', label: 'All time' }, { value: 'week', label: 'This week' }, { value: 'today', label: 'Today' }];
+const SORTS = [{ value: 'newest', label: 'Newest first' }, { value: 'oldest', label: 'Oldest first' }, { value: 'unread', label: 'Unread first' }];
+const itemOf = n => n.meta.split(' · ')[0];
+const nameOf = n => (n.avatar && n.avatar.name) || 'Cooper';
+const daysAgo = n => (META[n.id] || [0])[0];
+const areaOf = n => (META[n.id] || [0, 'Plan'])[1];
+const DEFAULT_FILTERS = {}; // defaults (Newest first, Last 30 days, every area, item, person, read or unread) hold no value, so they don't count as filters
+const activeCount = f => (f.sort && f.sort !== 'newest' ? 1 : 0) + (f.date && f.date !== '30' ? 1 : 0) + ((f.areas || []).length ? 1 : 0)
+  + ((f.items || []).length ? 1 : 0) + ((f.from || []).length ? 1 : 0) + (f.read && f.read !== 'any' ? 1 : 0);
+
+// Sort & filter (one button, one popover, two parts: sort, then filters that combine with AND). Built from kit parts:
+// FilterPanel kind="fields" (instant apply, Clear all) with Select, Chip, DatePicker and MultiSelect inside.
+// The tray's FilterButton gives no anchor, so the popover is placed under it by hand and drawn inside the tray (a click in it is not an outside click).
+function SortFilter({ at, filters, setFilters, onClose, all }) {
+  const ref = React.useRef();
+  useEffect(() => {
+    const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
+    const out = e => { if (ref.current && !ref.current.contains(e.target) && !at.btn.contains(e.target) && !e.target.closest('[role="listbox"],[role="dialog"].ifs-popover,.ifs-calendar')) onClose(); };
+    document.addEventListener('keydown', esc, true); document.addEventListener('mousedown', out);
+    return () => { document.removeEventListener('keydown', esc, true); document.removeEventListener('mousedown', out); };
+  }, []);
+  const groups = {};
+  all.forEach(n => { const k = itemOf(n); if (!/^[A-Z]+-\d+/.test(k)) return; const type = k.startsWith('INV') ? 'Investments' : 'Risks'; (groups[type] = groups[type] || new Set()).add(k + ' · ' + n.meta.split(' · ').slice(1).join(' · ').split(' · ')[0]); });
+  const itemOptions = Object.entries(groups).flatMap(([t, set]) => [{ title: t }, ...[...set].map(v => ({ value: v.split(' · ')[0], label: v }))]);
+  const people = [...new Set(all.map(nameOf))].sort();
+  return ReactDOM.createPortal(<div ref={ref} style={{ position: 'fixed', insetBlockStart: at.top, insetInlineEnd: at.end, zIndex: 'var(--z-index-popover)' /* placed under the tray's filter button */ }}>
+    <IFS.FilterPanel kind="fields" title="Sort & filter" width={320} value={filters} onChange={setFilters}
+      onClearAll={() => setFilters(DEFAULT_FILTERS)}>
+      {(d, set) => <IFS.Stack gap="stack">
+        <IFS.Select label="Sort by" options={SORTS} value={d.sort || 'newest'} onChange={v => set('sort', v === 'newest' ? undefined : v)} clearable={false} />
+        <IFS.Stack gap="100">
+          <span className="t-label-m-medium">Date</span>
+          <IFS.Inline gap="100" wrap role="group" aria-label="Date">
+            {DATES.map(o => <IFS.Chip key={o.value} selected={!d.period && (d.date || '30') === o.value} onChange={() => { set('period', undefined); set('date', o.value === '30' ? undefined : o.value); }}>{o.label}</IFS.Chip>)}
+          </IFS.Inline>
+          <IFS.DatePicker range label="Custom period" value={d.period || null} onChange={v => { set('date', undefined); set('period', v || undefined); }} />
+        </IFS.Stack>
+        <IFS.Stack gap="100">
+          <span className="t-label-m-medium">Product area</span>
+          <IFS.Inline gap="100" wrap role="group" aria-label="Product area">
+            <IFS.Chip selected={!(d.areas || []).length} onChange={() => set('areas', undefined)}>Any area</IFS.Chip>
+            {AREAS.map(a => <IFS.Chip key={a} selected={(d.areas || []).includes(a)}
+              onChange={on => { const next = on ? [...(d.areas || []), a] : (d.areas || []).filter(x => x !== a); set('areas', next.length ? next : undefined); }}>{a}</IFS.Chip>)}
+          </IFS.Inline>
+        </IFS.Stack>
+        <IFS.MultiSelect searchable label="Work items" options={itemOptions} value={d.items || []} onChange={v => set('items', v.length ? v : undefined)} description="Empty means all work items" />
+        <IFS.Select label="Read status" options={[{ value: 'any', label: 'Read and unread' }, { value: 'unread', label: 'Unread' }, { value: 'read', label: 'Read' }]}
+          value={d.read || 'any'} onChange={v => set('read', v === 'any' ? undefined : v)} clearable={false} />
+        <IFS.MultiSelect searchable label="From" options={people} value={d.from || []} onChange={v => set('from', v.length ? v : undefined)} description="Empty means anyone" />
+      </IFS.Stack>}
+    </IFS.FilterPanel>
+  </div>, at.host);
+}
+
 function Tray({ open, onOpenChange, anchor, items, readMap, setReadMap }) {
   const [tab, setTab] = useState('All');
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const [panel, setPanel] = useState(null); // where the sort & filter popover sits
+  useEffect(() => { if (!open) setPanel(null); }, [open]);
   const isRead = n => (readMap[n.id] !== undefined ? readMap[n.id] : !!n.read);
   const setRead = list => setReadMap(m => { const x = { ...m }; list.forEach(n => { x[n.id] = true; }); return x; });
-  const flat = items.flatMap(n => [n, ...(n.group || [])]);
-  const shown = items.filter(n => tab === 'All' || n.category === tab);
+  const f = filters;
+  const inDate = n => { const a = -daysAgo(n); if (f.period && f.period.start) { const day = T(12, 0, daysAgo(n)); return day >= f.period.start && day <= T(23, 59, 0) && (!f.period.end || day <= new Date(f.period.end.getTime() + 864e5)); }
+    return !f.date ? a <= 30 : f.date === 'all' ? true : f.date === 'today' ? a === 0 : f.date === 'week' ? a < 7 : a <= 30; };
+  const match = n => inDate(n) && (!(f.areas || []).length || f.areas.includes(areaOf(n))) && (!(f.items || []).length || f.items.includes(itemOf(n)))
+    && (!(f.from || []).length || f.from.includes(nameOf(n))) && (!f.read || f.read === 'any' || (f.read === 'unread' ? !isRead(n) : isRead(n)));
+  // A group shows when at least one of its updates matches; expanded, it lists only the matching ones.
+  const filtered = items.filter(n => tab === 'All' || n.category === tab).map(n => {
+    if (!n.group) return match(n) ? n : null;
+    const g = n.group.filter(match); return g.length ? { ...n, group: g } : null;
+  }).filter(Boolean);
+  const when = n => -daysAgo(n);
+  const shown = [...filtered].sort((a, b) => f.sort === 'oldest' ? when(b) - when(a) : f.sort === 'unread' ? (isRead(a) - isRead(b)) || (when(a) - when(b)) : when(a) - when(b));
   const inView = shown.flatMap(n => [n, ...(n.group || [])]);
+  const all = items.flatMap(n => [n, ...(n.group || [])]);
+  const count = activeCount(f);
   const card = n => ({ key: n.id, avatar: n.avatar, title: n.title, details: n.details, meta: n.meta, time: n.time, read: isRead(n), unavailable: n.unavailable,
-    tag: tab === 'All' ? n.category : undefined, onClick: () => { setRead([n]); IFS.toast({ title: `Opening ${n.meta.split(' · ')[0]}` }); } });
-  return <IFS.NotificationTray open={open} onOpenChange={onOpenChange} anchor={anchor} tabs={TABS} tab={tab} onTabChange={setTab}
-    onFilter={() => IFS.toast({ title: 'Tray filters aren’t in the DS yet' })}
-    hasUnread={inView.some(n => !isRead(n))} onMarkAllRead={() => setRead(inView)}
-    empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions, and follows show up here." />}>
-    {shown.map(n => n.group
-      ? <IFS.Card kind="notification" {...card(n)} summary={n.summary} group={n.group.map(card)} onGroupRead={() => setRead([n, ...n.group])} />
-      : <IFS.Card kind="notification" {...card(n)} />)}
-  </IFS.NotificationTray>;
+    tag: tab === 'All' ? n.category : undefined, onClick: () => { setRead([n]); IFS.toast({ title: `Opening ${itemOf(n)}` }); } });
+  const openFilter = e => {
+    const btn = e.currentTarget; if (panel) { setPanel(null); return; }
+    const host = btn.closest('[role="dialog"]') || document.body; const r = btn.getBoundingClientRect();
+    setPanel({ btn, host, top: r.bottom + 4 /* the popover gap */, end: window.innerWidth - r.right });
+  };
+  const endText = f.date === 'all' ? 'That’s everything.' : f.period ? 'That’s everything in this period.' : 'That’s everything from the last 30 days.';
+  return <>
+    <IFS.NotificationTray open={open} onOpenChange={onOpenChange} anchor={anchor} tabs={TABS} tab={tab} onTabChange={setTab}
+      onFilter={openFilter} filtersApplied={count > 0} endText={endText}
+      hasUnread={inView.some(n => !isRead(n))} onMarkAllRead={() => setRead(inView)}
+      empty={count > 0
+        ? <IFS.RegionState cause="no-results" icon={null} heading="No notifications match these filters" body="Change the filters or clear them." primaryAction={{ label: 'Clear all', onClick: () => setFilters(DEFAULT_FILTERS), type: 'secondary' }} />
+        : <IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions, and follows show up here." />}>
+      {shown.map(n => n.group
+        ? <IFS.Card kind="notification" {...card(n)} summary={n.summary} group={n.group.map(card)} onGroupRead={() => setRead([n, ...n.group])} />
+        : <IFS.Card kind="notification" {...card(n)} />)}
+    </IFS.NotificationTray>
+    {open && panel && <SortFilter at={panel} filters={filters} setFilters={setFilters} onClose={() => setPanel(null)} all={all} />}
+  </>;
 }
 
 function DisplaySettings({ open, onClose }) {
@@ -97,6 +181,7 @@ function App() {
   const [blocked, setBlocked] = useState(false);  // error: stays until resolved
   const [oldVersion, setOldVersion] = useState(false); // info: a condition of the page
   const [deferred, setDeferred] = useState(false);
+  const trayRef = React.useRef(false); trayRef.current = tray;
   const openTray = el => { setBell(el || document.querySelector('.ifs-navbar [aria-label^="Notifications"]')); setTray(true); setFresh(false); };
   let seq = React.useRef(0);
 
@@ -105,6 +190,8 @@ function App() {
     const id = 'live' + (++seq.current);
     const n = { id, category: 'Collaboration', avatar: { initials: 'TK', name: 'Taylor Kim' }, title: 'Taylor Kim approved “North substation upgrade”', details: 'All 3 gates are approved. It moves to Plan.', meta: 'INV-4108 · Approvals', time: 'Now' };
     setItems(l => [n, ...l]);
+    // P-7: no toast while the tray is open: the card simply lands on top, unread, and the bell keeps no dot.
+    if (trayRef.current) return;
     setFresh(true);
     IFS.toast({ title: n.title, avatar: n.avatar, secondaryAction: { label: 'View', onClick: () => openTray() } });
   };
@@ -151,7 +238,7 @@ function App() {
             <IFS.Inline gap="200" wrap>
               <IFS.Button type="secondary" size="m" onClick={() => IFS.toast({ title: 'Changes saved' })}>Save changes</IFS.Button>
               <IFS.Button type="secondary" size="m" onClick={defer} disabled={deferred} disabledReason="Already deferred to FY29">Defer to FY29 (Undo)</IFS.Button>
-              <IFS.Button type="secondary" size="m" onClick={someoneApproves}>Someone approves it</IFS.Button>
+              <IFS.Button type="secondary" size="m" onClick={() => setTimeout(someoneApproves, 3000)}>Someone approves it in 3 s</IFS.Button>
               <IFS.Button type="secondary" size="m" onClick={uploadFails}>An upload fails</IFS.Button>
               <IFS.Button type="secondary" size="m" onClick={syncWarns}>A sync is late</IFS.Button>
             </IFS.Inline>
@@ -167,8 +254,7 @@ function App() {
             <div className="ifs-grid">
               <div className="nids t-body-m-regular ifs-span-4">Not in DS: progress toast for a long job (for example an optimization: what is running, how far, Cancel; rule 8.23 asks for it after 10 s).</div>
               <div className="nids t-body-m-regular ifs-span-4">Not in DS: a limit on how many toasts show at once (several errors can fill the screen edge).</div>
-              <div className="nids t-body-m-regular ifs-span-4">Not in DS: what the tray’s filter button opens (the button is there, nothing behind it).</div>
-            </div>
+                          </div>
           </IFS.Stack>
         </IFS.Stack>
       </div>
