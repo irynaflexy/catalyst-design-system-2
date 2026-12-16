@@ -257,6 +257,8 @@ Where Figma has a raw, unbound number or colour and the kit uses the nearest tok
 | `patterns-collaboration.jsx` · `CollaboratorCursor` cooper | the round Cooper orb (Avatar XXS) with the mark on top, on the user 9 pill | owner Dec 16 (C): Figma's pale art strip under the white name measured 1.06:1 at its lightest |
 | `theme-light.css` · `--color-text-danger` | danger 700 in Light (Figma danger 600) | 12-X3 B (owner Dec 16): red text kept 4.5:1 on hovered and pressed cards |
 | `theme-light.css` · diverging data-viz 1 and 2 | one band deeper in Light (azure / rose / green / red 4 and 3) | 12-X4 B (owner Dec 16): the minor bins were under 3:1 on a light card |
+| `patterns-trace.css` · IssueSolution, IssueListItem hover and press | fill steps: hover neutral, pressed neutral-strong (list rows neutral-soft / neutral); recommended stays copper (cooper background) | 12-X5 B (owner Dec 16): Figma had no pressed state; the card set greyed the recommended card |
+| `patterns-widget-builder.css` · ResizeHandle | `--color-border-strong` (Figma white 500) | 12-X6 C (owner Dec 16): white had no Light value |
 | `patterns-documents.css` · `.ifs-pin-pole__label` | no `text-shadow` | 9-P2 D (owner Dec 16): the Figma glow is removed in both themes; the outline carries the label (Light outline white) |
 | `patterns-cooper.css` · `.ifs-msg-input--multi .ifs-msg-input__field` | `padding:var(--size-14) var(--space-400) var(--space-150)` | 14 (final check TK-24) |
 | `patterns-cooper.css` · `.ifs-cooper-msg__reasoning ul` | `padding-inline:var(--size-18) 0` | 18 (final check TK-24) |

@@ -60,7 +60,7 @@
 .ifs-widget-card > .ifs-preview-widget{flex:none}
 
 /* ---------- resize-handle (key 190c6106…) ---------- */
-.ifs-resize-handle{position:relative;display:inline-block;width:var(--size-22);height:var(--size-64);color:var(--white-500)}
+.ifs-resize-handle{position:relative;display:inline-block;width:var(--size-22);height:var(--size-64);color:var(--color-border-strong)} /* 12-X6 C (owner Dec 16): a line role for the line (was --white-500, no Light value) */
 .ifs-resize-handle__bar{position:absolute;left:var(--size-10);top:0;width:var(--size-3);height:100%;border-radius:var(--radius-pill);background:currentColor} /* ltr: resize handle art */
 .ifs-resize-handle__arrow{position:absolute;top:calc(50% - var(--size-6))}
 .ifs-resize-handle__arrow--left{left:-3px} /* ltr: resize handle art */
