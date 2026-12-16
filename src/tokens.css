@@ -370,6 +370,10 @@
 --layout-table-col-primary-min:15rem;--layout-table-col-primary-max:30rem;--layout-table-col-short-min:7.5rem;--layout-table-col-short-max:12.5rem;
 --layout-table-col-user-min:10rem;--layout-table-col-user-max:15rem;--layout-table-col-number-min:6rem;--layout-table-col-number-max:10rem;
 --layout-table-col-date:8.5rem;--layout-table-col-check:2.75rem;--layout-table-col-action:3rem;
+/* F-12 A (owner Dec 16): the room the header buttons take, added to a column's width (its type width, or a width set as a number or a length)
+   so a short title ("Cost", "Last modified") is not cut by its own buttons: sort = the 16 sort icon + the 8 gap (24), filter = the ghost
+   IconButton S + the 8 gap (32 at the default density); both 56. Not added to the primary (name) column, which keeps its 240 floor (rule 3.22). */
+--layout-table-col-sort-room:calc(var(--size-16) + var(--space-200));--layout-table-col-filter-room:calc(var(--size-control-s) + var(--space-200));
 /* Minimum width of flexible table columns (160). For now only when the user's text size is larger than the default
    (0 at 16px, so tables look as designed); from 18px up it is the full 10rem and the table scrolls sideways. */
 --layout-table-col-flex-min:clamp(0px, (1rem - 16px) * 100, 10rem);

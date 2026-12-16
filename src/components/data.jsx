@@ -574,6 +574,7 @@ function renderCell(col, row) {
 //   DD-10 a column with no `width` takes its width from its type (rule 3.22, the --layout-table-col-* tokens): number 96–160, user /
 //     user-description 160–240, date (type or kind "date") 136, badge / status / check 120–200; the primary (name) column fills the rest,
 //     at least 240 (also with a width: '1fr', a number or a length; owner Dec 15, K5); other text columns stay flexible.
+//   F-12 A (owner Dec 16): sortable adds --layout-table-col-sort-room (24) and filter --layout-table-col-filter-room (32) to every other column's width.
 //   DD-13 loading (+ loadingRows, default 5): skeleton cells shaped by the column type, aria-busy (DataTable passes its loading here).
 //   DD-14 column `hint` (text): a 16 system-question-hint after the title, a button named "About {title}", the text in the kit Tooltip.
 // The filter button's name (audit round 4 H3): plain text only, never "[object Object]" from an element title.
@@ -626,25 +627,30 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
   const primaryKey = (columns.find(c => c.primary) || columns.find(c => !c.type || ['text', 'description', 'custom'].includes(c.type)) || {}).key;
   // Columns keep a minimum width (Nov 19, reflow / 400% zoom): flexible columns never squash below --layout-table-col-short-min;
   // when the card is narrower than the columns need, the table scrolls sideways inside its card instead. Fixed widths are in rem.
-  const flexCol = fr => `minmax(max(var(--layout-table-col-short-min), var(--layout-table-col-flex-min)), ${fr})`; // 120, or 160 when the user enlarges text
+  // F-12 A (owner Dec 16): a column with header buttons is wider by the room they take (--layout-table-col-sort-room 24, -filter-room 32),
+  // so its title shows in full; the primary (name) column keeps its own floor.
+  const roomOf = c => [c.sortable && 'var(--layout-table-col-sort-room)', c.filter && 'var(--layout-table-col-filter-room)'].filter(Boolean).join(' + ');
+  const plus = (v, r) => (r ? `calc(${v} + ${r})` : v);
+  const flexCol = (fr, r) => `minmax(${plus('max(var(--layout-table-col-short-min), var(--layout-table-col-flex-min))', r)}, ${fr})`; // 120, or 160 when the user enlarges text
   const byType = c => { // DD-10
-    const t = c.type === 'date' || c.kind === 'date' ? 'date' : c.type;
+    const t = c.type === 'date' || c.kind === 'date' ? 'date' : c.type, r = roomOf(c);
     if (c.key === primaryKey) return 'minmax(max(var(--layout-table-col-primary-min), var(--layout-table-col-flex-min)), 1fr)';
-    if (t === 'number') return 'minmax(var(--layout-table-col-number-min), var(--layout-table-col-number-max))';
-    if (t === 'user' || t === 'user-description') return 'minmax(var(--layout-table-col-user-min), var(--layout-table-col-user-max))';
-    if (t === 'date') return 'var(--layout-table-col-date)';
-    if (t === 'badge' || t === 'status' || t === 'check') return 'minmax(var(--layout-table-col-short-min), var(--layout-table-col-short-max))';
-    return flexCol('1fr');
+    if (t === 'number') return `minmax(${plus('var(--layout-table-col-number-min)', r)}, ${plus('var(--layout-table-col-number-max)', r)})`;
+    if (t === 'user' || t === 'user-description') return `minmax(${plus('var(--layout-table-col-user-min)', r)}, ${plus('var(--layout-table-col-user-max)', r)})`;
+    if (t === 'date') return plus('var(--layout-table-col-date)', r);
+    if (t === 'badge' || t === 'status' || t === 'check') return `minmax(${plus('var(--layout-table-col-short-min)', r)}, ${plus('var(--layout-table-col-short-max)', r)})`;
+    return flexCol('1fr', r);
   };
   // The primary (name) column never goes below --layout-table-col-primary-min (240), whatever its width; the table scrolls sideways
   // instead (owner Dec 15, K5; rule 3.22). Rows are separate grids, so the floor is in this shared template, not on a cell.
   const PRIMARY_MIN = 'max(var(--layout-table-col-primary-min), var(--layout-table-col-flex-min))';
   const colOf = c => {
-    const w = String(c.width).trim(), primary = c.key === primaryKey;
+    const w = String(c.width).trim(), primary = c.key === primaryKey, r = primary ? '' : roomOf(c);
     if (c.width == null) return byType(c);
-    if (typeof c.width === 'number') { const fixed = `calc(${c.width / 16}rem * var(--layout-density-scale))`; return primary ? `max(${fixed}, ${PRIMARY_MIN})` : fixed; }
-    if (/^\d*\.?\d+fr$/.test(w)) return primary ? `minmax(${PRIMARY_MIN}, ${w})` : flexCol(w);
+    if (typeof c.width === 'number') { const fixed = `calc(${c.width / 16}rem * var(--layout-density-scale))`; return primary ? `max(${fixed}, ${PRIMARY_MIN})` : plus(fixed, r); }
+    if (/^\d*\.?\d+fr$/.test(w)) return primary ? `minmax(${PRIMARY_MIN}, ${w})` : flexCol(w, r);
     if (primary && /^(auto|\d*\.?\d+(rem|em|px|%))$/.test(w)) return `minmax(${PRIMARY_MIN}, ${w})`; // a max below the floor is ignored
+    if (/^\d*\.?\d+(rem|em|px)$/.test(w)) return plus(w, r); // F-12 A: a set length gets the header buttons' room too
     return c.width;
   };
   const cols = columns.map(colOf).join(' ');

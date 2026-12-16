@@ -216,6 +216,7 @@ From the pattern pull requests' PROBLEMS.md lists, decided on the Dec 16 proposa
 | Notification tray filter (F-6 A; `NotificationTray filter`) | the filter button only | the filter opens in the kit Popover under the button (4 below, end edges lined up), over the tabs | draw the tray with the filter open |
 | Search result row (F-7 A; `SearchCard`, `SearchModal` items) | search-card holds one line | a two-line result: type icon, name + ID, the detail line under it (Body/S), status at the end | add a two-line result variant to search-card |
 | Inline search modal (F-8 A; `SearchModal inline`) | a framed 462 box | fills its container, no frame, fill or glass (the Popover around it is the surface) | draw the global search results as groups in the popover, no inner frame |
+| Table column widths (F-12 A; `Table`, `DataTable`) | short columns at their content width (Cost 104, date 136); the sort and filter buttons cut the title | a column with header buttons is wider by their room: sort 24, filter 32 (`--layout-table-col-sort-room`, `-filter-room`) | widen the header-button columns in the table examples |
 
 ## Figma clean-up list (archive at the Figma clean-up)
 
