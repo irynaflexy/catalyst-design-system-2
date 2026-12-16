@@ -287,11 +287,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
   const onKeyDown = e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (flat.length) setActive(a => (a + (e.key === 'ArrowDown' ? 1 : -1) + flat.length) % flat.length); return; }
     if (e.key === 'Enter' && flat[active]) { e.preventDefault(); openRecord(flat[active], e.metaKey || e.ctrlKey); return; }
-    if (e.key === 'Tab' && !e.altKey && (q.trim() || recentRows.length) && !(res.state === 'done' && !list.length)) { // Tab / Shift+Tab: next or previous type (handover 1, 7)
-      const keys = ['all', ...visibleTypes.map(t => t.key)]; const i = keys.indexOf(type);
-      const next = keys[(i + (e.shiftKey ? -1 : 1) + keys.length) % keys.length];
-      e.preventDefault(); pickType(next); return;
-    }
+    // Tab moves focus as usual (owner Dec 16, WCAG 2.1.1): the type is picked with a chip, a click or a prefix (asset:, inv:), not with Tab.
     if (e.altKey && (e.key === 'f' || e.code === 'KeyF')) { e.preventDefault(); setShowFilters(s => !s); return; }
     if (e.altKey && /^Digit[123]$/.test(e.code)) { e.preventDefault(); setMatch(MATCH[+e.code.slice(-1) - 1].value); return; }
     if (e.key === 'Escape') { // Esc clears the text, then the filters, then closes and returns focus to the search button
@@ -392,7 +388,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
 
           <div className="gs__keys t-body-m-regular" id="gs-keys">
             <span><IFS.Hotkey>↑↓</IFS.Hotkey> Move</span><span><IFS.Hotkey>Enter</IFS.Hotkey> Open</span><span><IFS.Hotkey>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘Enter' : 'Ctrl+Enter'}</IFS.Hotkey> New tab</span>
-            <span><IFS.Hotkey>Tab</IFS.Hotkey> Type</span><span><IFS.Hotkey>Alt+F</IFS.Hotkey> Sort and filter</span><span><IFS.Hotkey>Esc</IFS.Hotkey> Clear, then close</span>
+            <span><IFS.Hotkey>Alt+F</IFS.Hotkey> Sort and filter</span><span><IFS.Hotkey>Esc</IFS.Hotkey> Clear, then close</span>
           </div>
         </IFS.Stack>
       </IFS.Popover>
