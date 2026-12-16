@@ -331,7 +331,7 @@
    brightness only, so their text stays readable). Change the three together (T4-15). */
 --color-data-viz-dim-filter:brightness(0.45) saturate(0.7);
 --color-border-connector:var(--palette-core-450);--color-border-connector-on:var(--palette-core-500);--color-border-connector-dimmed:var(--palette-core-300); /* 9-L1 C (owner Dec 16): canvas links: rest = the lowest step that passes 3:1 on the canvas (3.63), highlighted one step stronger (4.36), the others while one is highlighted two steps lower (2.04, below 3:1 on purpose) */
---color-data-viz-band-amount:40%;--color-data-viz-band-amount-on:70%;--color-data-viz-band-amount-off:15%; /* 9-S1 D (owner Dec 16): Sankey bands at rest (Light 30%), on hover, and the others while one is hovered; under 3:1 by design: the values are written and the flows table gives them to screen readers (WCAG 1.4.11) */
+--color-data-viz-band-amount:40%;--color-data-viz-band-amount-on:60%;--color-data-viz-band-amount-off:15%; /* 9-S1 D (owner Dec 16): Sankey bands at rest (Light 30%), on hover, and the others while one is hovered; under 3:1 by design: the values are written and the flows table gives them to screen readers (WCAG 1.4.11) */
 --color-data-viz-dim-amount:45%; /* the share of its own colour a dimmed DataVizBar or MapPinDot fill keeps (= the brightness above) */
 --color-data-viz-dim-mix:var(--palette-core-0); /* what the rest of it is: black (as --color-background-accent-black-strong) */
 /* Item 7 (Nov 25): the smallest a grouped bar and the gap between groups may get before the plot scrolls sideways (chart geometry, px, rule 11.3) */
