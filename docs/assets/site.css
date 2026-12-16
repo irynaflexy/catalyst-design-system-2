@@ -123,6 +123,8 @@ body:not(.d-ready) .d-content { visibility: hidden; animation: d-show 0s linear 
 
 /* Sections */
 .d-section { display: flex; flex-direction: column; gap: var(--space-500); }
+/* Section dividers (owner Dec 16; Layout and space first, the other foundation pages may follow): a line where one main section ends and the next begins */
+[data-page="layout"] .d-content > .d-section + .d-section { border-block-start: var(--border-width-default) solid var(--color-border-soft); padding-block-start: var(--space-1000); }
 /* Dec 7 ramp at Spacious: page title Display M 40 · section H1 32 · sub-section H3 22 · body M 16/24 · lead Body L 18/26 */
 .d-section > h2, .d-section__head > h2, .d-release__head > h2 { font: var(--font-heading-h1-medium); letter-spacing: var(--font-heading-h1-medium-tracking); }
 .d-section h3:not([data-sample] h3, .d-stage h3) { font: var(--font-heading-h3-medium); letter-spacing: var(--font-heading-h3-medium-tracking); } /* Dec 11: not headings drawn by the kit inside a live example */
