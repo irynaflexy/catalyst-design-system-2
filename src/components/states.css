@@ -86,7 +86,7 @@
 .ifs-fta__sphere{position:absolute;left:-0.06875rem;top:0;width:var(--size-36) !important;height:var(--size-32) !important;overflow:visible; /* ltr: icon art offset */
   filter:var(--shadow-cooper-fab-filter)}
 .ifs-fta:disabled .ifs-fta__sphere{filter:grayscale(1) /* LUMINOSITY blend in Figma */}
-.ifs-fta__mark{position:absolute;left:var(--size-8);top:var(--size-8)} /* ltr: icon art offset */
+.ifs-fta__mark{position:absolute;left:var(--size-8);top:var(--size-8);color:var(--color-text-on-solid) /* owner Dec 16: the dots stay white on the orb in both themes (Light had turned them black) */} /* ltr: icon art offset */
 .ifs-fta__dot{position:absolute;left:var(--size-24);top:0} /* ltr: icon art offset */
 .ifs-fta:focus-visible,.ifs-fta[data-state=focus]{outline:none;--ring:var(--focus-ring)}
 
