@@ -378,6 +378,7 @@
 --color-data-viz-actual-zone:var(--palette-black-alpha-3);
 /* D5 in Light (owner Dec 10, F2 C): a dimmed mark keeps 55% of its own colour and the rest is the card, solid: the look of opacity .55 on
    the card, but nothing see-through, so gridlines never show through (replaces the brightness 1.6 / saturate .5 proposal) */
+--color-border-connector:var(--palette-core-550);--color-border-connector-on:var(--palette-core-500);--color-border-connector-dimmed:var(--palette-core-750); /* 9-L1 C (owner Dec 16): 3.01, 3.54, 1.44 on the canvas */
 --color-data-viz-band-amount:30%; /* 9-S1 D (owner Dec 16) */
 --color-data-viz-dim-amount:55%; /* owner Dec 10, F2 C: the share of its own colour a dimmed mark keeps */
 --color-data-viz-dim-mix:var(--palette-core-900); /* the card colour, solid: a white 40 card on the lavender 100 page reads #f7f7fb; core 900 is the nearest step a filter can reach (a grey) */

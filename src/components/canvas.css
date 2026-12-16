@@ -201,8 +201,10 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-canvas__overlay{position:absolute;inset:0;pointer-events:none;cursor:default}
 .ifs-canvas__overlay>*{pointer-events:auto}
 .ifs-canvas-connector{position:absolute;overflow:visible;pointer-events:none}
-.ifs-canvas-connector path{fill:none;stroke:var(--color-border);stroke-width:var(--border-width-default);vector-effect:non-scaling-stroke}
-.ifs-canvas-connector--on path{stroke:var(--color-border-strong)}
+.ifs-canvas-connector path{fill:none;stroke:var(--color-border-connector);stroke-width:var(--border-width-default);vector-effect:non-scaling-stroke}
+.ifs-canvas-connector--on path{stroke:var(--color-border-connector-on)}
+/* 9-L1 C (owner Dec 16): while a path is highlighted, the other links step back */
+.ifs-canvas:has(.ifs-canvas-connector--on) .ifs-canvas-connector:not(.ifs-canvas-connector--on) path{stroke:var(--color-border-connector-dimmed)}
 
 /* ---------- move-and-drop-background (4509:30446) ---------- */
 .ifs-drop-zone{display:flex;align-items:center;justify-content:center;gap:var(--space-150);box-sizing:border-box;min-height:var(--size-80);
