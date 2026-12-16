@@ -69,6 +69,7 @@
 .ifs-cpanel__search{flex:none;padding:var(--space-inset)}
 .ifs-cpanel__list{display:flex;flex-direction:column}
 .ifs-cpanel__empty{padding:var(--space-inset)}
-/* G2 (Nov 25): white meta on the pin; the Cooper pin moves to cooper 600 so its white text passes */
-.ifs-cpin__time,.ifs-cpin__replies{color:var(--color-text-on-solid)}
+/* G2 (Nov 25): the Cooper pin moves to cooper 600 so its white text passes.
+   11-P1 B (owner Dec 16): the preview text follows the pin's fill: all white on the solid unread and Cooper pins; the text roles on the read glass */
+.ifs-cpin:is(.ifs-cpin--unread,.ifs-cpin--cooper) :is(.ifs-cpin__name,.ifs-cpin__text,.ifs-cpin__time,.ifs-cpin__replies){color:var(--color-text-on-solid)}
 .ifs-cpin--cooper{--pin-fill:var(--color-cooper-background-stronger)}
