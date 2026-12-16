@@ -79,11 +79,11 @@ const P = {
 };
 
 const FRAMEWORKS = [
-  { id: 'f1', name: 'Value framework 2026', status: { type: 'green', label: 'Active' }, modified: d('2026-01-15'), models: 14, measures: 52, by: P.sk },
-  { id: 'f2', name: 'Value framework 2027 draft', status: { type: 'orange', label: 'Pending approval', count: '3/7' }, modified: d('2026-01-10'), models: 12, measures: 47, by: P.ar },
-  { id: 'f3', name: 'Cost focus 2027', status: { type: 'gray', label: 'Draft' }, stage: 'Input', modified: d('2025-12-18'), models: 12, measures: 42, by: P.ar },
-  { id: 'f4', name: 'Resilience update', status: { type: 'gray', label: 'Draft' }, stage: 'Shape', modified: d('2025-12-05'), models: 13, measures: 49, by: P.jl },
-  { id: 'f5', name: 'Decarbonisation targets', status: { type: 'gray', label: 'Draft' }, stage: 'Review', modified: d('2025-11-22'), models: 15, measures: 40, by: P.ar },
+  { id: 'f1', name: 'Value framework 2026', status: { type: 'success', label: 'Active' }, modified: d('2026-01-15'), models: 14, measures: 52, by: P.sk },
+  { id: 'f2', name: 'Value framework 2027 draft', status: { type: 'warning', label: 'Pending approval', count: '3/7' }, modified: d('2026-01-10'), models: 12, measures: 47, by: P.ar },
+  { id: 'f3', name: 'Cost focus 2027', status: { type: 'neutral', label: 'Draft' }, stage: 'Input', modified: d('2025-12-18'), models: 12, measures: 42, by: P.ar },
+  { id: 'f4', name: 'Resilience update', status: { type: 'neutral', label: 'Draft' }, stage: 'Shape', modified: d('2025-12-05'), models: 13, measures: 49, by: P.jl },
+  { id: 'f5', name: 'Decarbonization targets', status: { type: 'neutral', label: 'Draft' }, stage: 'Review', modified: d('2025-11-22'), models: 15, measures: 40, by: P.ar },
   { id: 'f6', name: 'Value framework 2025', status: { type: 'archive', label: 'Archived' }, modified: d('2025-10-02'), models: 11, measures: 39, by: P.mo },
   { id: 'f7', name: 'Compliance baseline', status: { type: 'archive', label: 'Archived' }, modified: d('2025-04-18'), models: 5, measures: 18, by: P.mo },
   { id: 'f8', name: 'Value framework 2024 with an unusually long name that needs to be cut in the table', status: { type: 'archive', label: 'Archived' }, modified: d('2024-11-10'), models: 2, measures: null, by: P.mo },
@@ -91,18 +91,18 @@ const FRAMEWORKS = [
 
 const IDEA_NAMES = ['North substation transformer replacement', 'Lakeside backup tie to feeder 5', 'Hill road feeder hardening program', 'South feeder replacement, circuit 17',
   'Elm street underground cable renewal', 'West corridor protection relay upgrade', 'Battery storage to defer a feeder upgrade', 'Recloser swap-outs on feeders 2 and 7',
-  'Flood protection at the river crossing', 'Lateral undergrounding study', 'Harbour road pole line rebuild', 'Pump station motor refurbishment',
+  'Flood protection at the river crossing', 'Lateral undergrounding study', 'Harbor road pole line rebuild', 'Pump station motor refurbishment',
   'Water main lining, zone 4', 'Control room network refresh', 'Depot roof replacement', 'Fleet charging bays, phase 1', 'Bridge deck resurfacing',
   'Reservoir inlet screen upgrade', 'Meter replacement wave 3', 'Vegetation clearance, east lines', 'Cable joint renewal, ring main', 'Treatment plant UV upgrade'];
-const STATUSES = [{ type: 'blue', label: 'New' }, { type: 'purple', label: 'Shaping' }, { type: 'orange', label: 'Under review', count: '1/4' }, { type: 'gray', label: 'Deferred' }, { type: 'archive', label: 'Rejected' }];
+const STATUSES = [{ type: 'info', label: 'New' }, { type: 'accent', label: 'Shaping' }, { type: 'warning', label: 'Under review', count: '1/4' }, { type: 'neutral', label: 'Deferred' }, { type: 'archive', label: 'Rejected' }];
 const TERMS = ['Short', 'Mid', 'Long'];
 const IDEAS = IDEA_NAMES.map((name, i) => {
   const s = i % 7 === 0 ? 0 : (i % 5 === 0 ? 2 : i % 9 === 0 ? 3 : i % 11 === 0 ? 4 : 1);
   const start = 29 + (i % 6); const len = [3, 6, 12][i % 3];
   return { id: `i${i + 1}`, name, program: i % 4 === 0, pinned: i === 0 || i === 5, status: STATUSES[s], horizon: `FY${start}–FY${start + len}`, hz: [start, start + len],
     term: TERMS[i % 3], modified: i % 8 === 7 ? null : ago(i * 6 + 2), keywords: [name.split(' ')[0], i % 2 ? 'Feeder' : 'Renewal'],
-    collab: i === 1 ? { label: 'View reply', avatar: { initials: 'JL', type: 'purple' }, kind: 'Replied', who: 'J. Lee', request: { name: 'Jordan Lee', role: 'Asset planning', time: '2h ago', text: '“Added the outage history you asked for.”', meta: 'IDEA-0102 · replied' } }
-      : i === 3 ? { label: 'Provide asset health', avatar: { initials: 'MO', type: 'green' }, kind: 'Input required', who: 'M. Okafor', count: 2, request: { name: 'Morgan Okafor', role: 'Engineering review', time: '1h ago', text: '“Focus on the risk of deferring by a year.”', meta: 'IDEA-0104 · sent for review' } }
+    collab: i === 1 ? { label: 'View reply', avatar: { initials: 'JL', type: 'purple' }, kind: 'Replied', who: 'J. Lee', request: { name: 'Jordan Lee', role: 'Asset planning', time: IFS.format.relative(new Date(Date.now() - 2 * 36e5)), text: '“Added the outage history you asked for.”', meta: 'IDEA-0102 · replied' } }
+      : i === 3 ? { label: 'Provide asset health', avatar: { initials: 'MO', type: 'green' }, kind: 'Input required', who: 'M. Okafor', count: 2, request: { name: 'Morgan Okafor', role: 'Engineering review', time: IFS.format.relative(new Date(Date.now() - 36e5)), text: '“Focus on the risk of deferring by a year.”', meta: 'IDEA-0104 · sent for review' } }
       : undefined };
 }).map(r => ({ ...r, icon: r.program ? 'chat-folder' : undefined }));
 
@@ -143,7 +143,7 @@ function ScreenLibrary({ height, onSettings }) {
     cooper={{ prompts: ['Which frameworks wait on my approval?', 'What changed since the last version?'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
     <div className="ifs-page ifs-page--wide">
       <DataTable variant="standard" rows={rows} onRowsChange={setRows} defaultSort={{ key: 'modified', dir: 'desc' }}
-        pageTop={{ title: 'Value frameworks', description: 'Published, archived and draft value frameworks',
+        pageTop={{ title: 'Value frameworks', description: 'Published, archived, and draft value frameworks',
           actions: <Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => toast('Create value framework')}>Create</Button> }}
         filterTabs={{ variant: 'tabs', items: [{ value: 'all', label: 'All' }, ...['Active', 'Pending approval', 'Draft', 'Archived'].map(s => ({ value: s, label: s, match: r => r.status.label === s }))] }}
         search={{ placeholder: 'Search value frameworks', suggestions: ['Which frameworks wait on my approval?', 'Drafts not changed in 30 days'], noResults: ['Value framework 2026', 'Cost focus 2027'] }}
@@ -205,19 +205,19 @@ const DEPS = [['South feeder replacement, circuit 13', 'Timing', 42, 3.9, 7.5], 
   ['South feeder replacement, circuit 16', 'Program', 89, 5.7, 12.0], ['South feeder replacement, circuit 12', 'Value', 68, 4.2, 8.7],
   ['South feeder replacement, circuit 18', 'Timing', 24, 1.8, 4.3], ['North substation transformer replacement', 'Program', 57, 6.4, 11.2],
   ['Hill road feeder hardening program', 'Value', 35, 3.1, 5.4], ['Elm street underground cable renewal', 'Program', 73, 2.7, 4.9],
-  ['West corridor protection relay upgrade', 'Timing', 15, 0.9, 2.2], ['Harbour road pole line rebuild', 'Value', 50, 1.2, 3.0]]
+  ['West corridor protection relay upgrade', 'Timing', 15, 0.9, 2.2], ['Harbor road pole line rebuild', 'Value', 50, 1.2, 3.0]]
   .map(([name, type, progress, cost, value], i) => ({ id: `d${i}`, name, code: `INV-2026-${String(410 + i * 3).padStart(4, '0')}`, type, progress, cost, value }));
 const SEV = [['Critical', 'red', 'var(--color-text-danger)'], ['Moderate', 'orange', 'var(--color-text-warning)'], ['Healthy', 'green', 'var(--color-text-success)']];
 const ASSETS = Array.from({ length: 11 }, (_, i) => { const s = SEV[Math.min(2, Math.floor(i / 4))]; return { id: `a${i}`, name: `Pole ${i + 1}`, segment: 'East substation to recloser 1', sev: s, score: 70 - i * 5 }; });
 const PROGRAM = [
-  { id: 'p1', name: 'Feeder renewal program', kind: 'Program', spend: 18.4, start: d('2027-04-01'), status: { type: 'purple', label: 'Shaping' }, children: [
-    { id: 'p1a', name: 'Circuit 12 cable renewal', kind: 'Project', spend: 4.2, start: d('2027-04-01'), status: { type: 'purple', label: 'Shaping' } },
-    { id: 'p1b', name: 'Circuit 13 cable renewal', kind: 'Project', spend: 6.1, start: d('2027-09-01'), status: { type: 'blue', label: 'New' } },
-    { id: 'p1c', name: 'Circuit 15 pole rebuild', kind: 'Project', spend: 8.1, start: d('2028-02-01'), status: { type: 'blue', label: 'New' } }] },
-  { id: 'p2', name: 'Substation protection program', kind: 'Program', spend: 7.6, start: d('2027-01-15'), status: { type: 'orange', label: 'Under review' }, children: [
-    { id: 'p2a', name: 'Relay upgrade, east', kind: 'Project', spend: 3.4, start: d('2027-01-15'), status: { type: 'orange', label: 'Under review' } },
-    { id: 'p2b', name: 'Relay upgrade, west', kind: 'Project', spend: 4.2, start: d('2027-06-01'), status: { type: 'orange', label: 'Under review' } }] },
-  { id: 'p3', name: 'Depot roof replacement', kind: 'Project', spend: 1.1, start: d('2027-03-01'), status: { type: 'gray', label: 'Deferred' } },
+  { id: 'p1', name: 'Feeder renewal program', kind: 'Program', spend: 18.4, start: d('2027-04-01'), status: { type: 'accent', label: 'Shaping' }, children: [
+    { id: 'p1a', name: 'Circuit 12 cable renewal', kind: 'Project', spend: 4.2, start: d('2027-04-01'), status: { type: 'accent', label: 'Shaping' } },
+    { id: 'p1b', name: 'Circuit 13 cable renewal', kind: 'Project', spend: 6.1, start: d('2027-09-01'), status: { type: 'info', label: 'New' } },
+    { id: 'p1c', name: 'Circuit 15 pole rebuild', kind: 'Project', spend: 8.1, start: d('2028-02-01'), status: { type: 'info', label: 'New' } }] },
+  { id: 'p2', name: 'Substation protection program', kind: 'Program', spend: 7.6, start: d('2027-01-15'), status: { type: 'warning', label: 'Under review' }, children: [
+    { id: 'p2a', name: 'Relay upgrade, east', kind: 'Project', spend: 3.4, start: d('2027-01-15'), status: { type: 'warning', label: 'Under review' } },
+    { id: 'p2b', name: 'Relay upgrade, west', kind: 'Project', spend: 4.2, start: d('2027-06-01'), status: { type: 'warning', label: 'Under review' } }] },
+  { id: 'p3', name: 'Depot roof replacement', kind: 'Project', spend: 1.1, start: d('2027-03-01'), status: { type: 'neutral', label: 'Deferred' } },
 ];
 function ScreenInvestment({ height, onSettings }) {
   const { AppShell, EntityHeader, StageProgress, Indicator, Badge, Button, IconButton, ContextBar, DataTable, Table, Tabs, ProgressBar, Inline, Stack, Icon } = IFS;
@@ -231,9 +231,9 @@ function ScreenInvestment({ height, onSettings }) {
   return <AppShell height={height} title="South feeder replacement" module="Plan"
     navBar={navBar('plan', onSettings)}
     header={<EntityHeader title="South feeder replacement" id="INV-2026-0418" onBack={() => toast('Back to Investments')} backLabel="Back to Investments" onTitleMenu={() => toast('Investment activity')}
-      status={<Indicator type="purple" size="xs">Refining</Indicator>}
+      status={<Indicator type="accent" size="xs">Refining</Indicator>}
       center={<StageProgress current={2} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} />}
-      actions={<Button type="secondary" size="s" onClick={() => toast('Dismissed')}>Dismiss</Button>}
+      actions={<Button type="secondary" size="s" onClick={() => toast('Investment dismissed')}>Dismiss investment</Button>}
       primaryAction={<Button type="primary" size="s" onClick={() => go('approvals')}>Send for approval</Button>} />}
     bottom={<ContextBar documents={{ label: '6 documents', icon: 'system-file', onClick: () => toast('Documents are their own pattern') }} onUpload={() => toast('Upload')}
       prompts={['Explain the dependencies', 'Which assets are most at risk?']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
@@ -272,10 +272,10 @@ function ScreenInvestment({ height, onSettings }) {
           <p className="t-body-m-regular muted">People change planned amounts here, cell by cell.</p></Stack></div>
         <div className="not-in-ds" role="note">
           <strong className="t-label-l-medium">Not in DS: editable table</strong>
-          <span className="t-body-m-regular">Decided Dec 14 (DD-12, Carbon behaviour): a cell turns into its field on Enter or double-click, Enter or leaving the cell saves, Esc cancels, no ✓ / ✕ in the cell, arrow keys move between cells. The kit has no editable cell, no keyboard cell navigation and no cell value status yet.</span>
+          <span className="t-body-m-regular">A cell turns into its field on Enter or double-click, Enter or leaving the cell saves, Esc cancels, no ✓ / ✕ in the cell, arrow keys move between cells. The kit has no editable cell, no keyboard cell navigation and no cell value status yet.</span>
         </div>
-        <Table rows={[{ id: 'b1', line: 'Capital', y27: '$1.2M', y28: '$3.4M', y29: '$2.1M' }, { id: 'b2', line: 'Operating', y27: '$0.2M', y28: '$0.3M', y29: '$0.3M' }]} rowHeight={48}
-          columns={[{ key: 'line', title: 'Budget line', width: '1fr' }, { key: 'y27', title: 'FY27', type: 'number' }, { key: 'y28', title: 'FY28', type: 'number' }, { key: 'y29', title: 'FY29', type: 'number' }]} />
+        <Table rows={[{ id: 'b1', line: 'Capital', y27: 1.2e6, y28: 3.4e6, y29: 2.1e6 }, { id: 'b2', line: 'Operating', y27: 0.2e6, y28: 0.3e6, y29: 0.3e6 }]} rowHeight={48}
+          columns={[{ key: 'line', title: 'Budget line', width: '1fr' }, ...['y27', 'y28', 'y29'].map(k => ({ key: k, title: 'FY' + k.slice(1), type: 'custom', align: 'end', render: r => IFS.format.money(r[k]) }))]} />
       </Stack>}
       {tab === 'general' && <IFS.RegionState cause="empty-container" heading="General" body="This view isn’t part of this prototype." />}
     </div>
@@ -298,10 +298,10 @@ function ScreenApprovals({ height, onSettings }) {
   return <AppShell height={height} title="Value framework 2027 draft" module="Value"
     navBar={navBar('value', onSettings)}
     header={<EntityHeader title="Value framework 2027 draft" onBack={() => go('library')} backLabel="Back to Value frameworks" onTitleMenu={() => toast('Framework activity')}
-      status={<Indicator type="orange" size="xs">Pending approval</Indicator>}
+      status={<Indicator type="warning" size="xs">Pending approval</Indicator>}
       primaryAction={<Button type="primary" size="s" onClick={() => toast('Approved', { primaryAction: { label: 'Undo', onClick: () => {} } })}>Approve</Button>} />}
     bottom={<ContextBar documents={{ label: '3 documents', icon: 'system-file', onClick: () => toast('Documents are their own pattern') }}
-      prompts={['Who is holding this up?', 'Summarise the notes']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
+      prompts={['Who is holding this up?', 'Summarize the notes']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
     <div className="ifs-page">
       <Stack gap="100">
         <h2 className="t-heading-h3-medium" style={{ margin: 0 }}>Approvals</h2>

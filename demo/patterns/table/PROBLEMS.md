@@ -103,4 +103,12 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#library`, `#
 ### PROBLEMS.md notes
 - Says axe found nothing on the five screens; this run finds the CollaborationBadge label on `#ideas` (both themes) and the side-nav label contrast in Light on `#library` and `#states` (both kit).
 
-Fix the 8 items now?
+### Fixed Dec 16
+- Status Indicators use the status words (success, warning, neutral, info, danger; accent for Shaping and Refining); avatar colours keep their hue names (they are Avatar types, not statuses)
+- "Summarize the notes", "Decarbonization targets", "Harbor road…"
+- Request times through `IFS.format.relative` ("2 hours ago")
+- Oxford comma in the library description
+- Header button "Dismiss" → "Dismiss investment" (toast "Investment dismissed")
+- Internal decision id removed from the Budget note on screen
+- Budget amounts are numbers, formatted with `IFS.format.money` and end-aligned
+- axe on all five screens in Dark, and #library and #ideas in Light: only the kit's SideNav label contrast in Light (known)
