@@ -71,7 +71,7 @@
 --color-text-badge-info:var(--palette-info-800); /* 7-B1 B (owner Dec 10): one step darker than --color-text-info */
 --color-text-warning:var(--palette-warning-800); /* warning 700 is 4.0 on the modal (D4) */
 --color-text-on-solid:var(--palette-core-1000);
---color-text-on-solid-soft:var(--palette-core-850);
+--color-text-on-solid-soft:var(--palette-core-900); /* 9-C2 B (owner Dec 16): the same as Dark */
 --color-text-on-solid-dark:var(--palette-core-0);
 --color-text-on-solid-softer:var(--palette-core-750);
 /* Icons (same steps as text; status icons need 3:1) */

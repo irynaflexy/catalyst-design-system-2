@@ -70,7 +70,7 @@
 --color-text-badge-info:var(--palette-info-300); /* = --color-text-info: Dark info already passes on every row state */
 --color-text-warning:var(--palette-warning-500);
 --color-text-on-solid:var(--palette-core-1000);
---color-text-on-solid-soft:var(--palette-core-850); /* Dec 3: solid (was white 85%; rule 1.4). 4.24 on the green solid node card (white 85 was 4.80): decision F2, Dec 3 audit */
+--color-text-on-solid-soft:var(--palette-core-900); /* 9-C2 B (owner Dec 16, with NC-COL E fix 2): core 900 in both themes, lowest 5.51 on the indigo node (core 850 was 4.24 on the old green node) */
 --color-text-on-solid-dark:var(--palette-core-0);
 /* Icons (same steps as text) */
 --color-icon:var(--palette-core-1000);
@@ -163,6 +163,10 @@
 --color-background-accent-dark-green-strong:var(--palette-success-700);
 --color-background-accent-dark-red-strong:var(--palette-danger-850);
 --color-background-accent-dark-pink-strong:var(--palette-rose-700);
+/* NC-COL E fix 2 (owner Dec 16): node types are categories, so their fills are the data viz families in palette order, top of the hierarchy first,
+   the darkest step (1) in both themes (= the Light chart slots 1, 3, 5, 7, 9). White title, core 900 caption and the tag pass on every one (lowest: tag 4.75 on indigo) */
+--color-background-node-framework:var(--palette-data-viz-violet-1);--color-background-node-goal:var(--palette-data-viz-indigo-1);--color-background-node-objective:var(--palette-data-viz-azure-1);
+--color-background-node-measure:var(--palette-data-viz-teal-1);--color-background-node-model:var(--palette-data-viz-terracotta-1);
 --color-background-neutral-stronger:var(--palette-core-1000);
 --color-background-neutral-stronger-hover:var(--palette-white-alpha-75); /* S2 / K9 (Nov 24): was 85, too close to default; every white ladder (primary, checkbox, radio, chip, switch on, select check) is 100 → 75 → 60 */
 --color-background-neutral-stronger-pressed:var(--palette-white-alpha-60);

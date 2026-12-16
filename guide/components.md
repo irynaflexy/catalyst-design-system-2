@@ -525,6 +525,8 @@ Use: Draggable node in a side list, dropped onto the canvas. A specific componen
 ### node-card · `NodeCard`
 Use: The node on the framework/map canvas — the named exception that earns its own component because of canvas behaviour (drag/connect, map-tied selection).
 
+Colours (owner Dec 16): node types are categories, not statuses, so solid nodes take the data viz families in palette order, top of the hierarchy first: Framework violet, Goal indigo, Objective azure, Measure teal, Model terracotta (`--color-background-node-*`, the darkest step in both themes; NC-COL E fix 2). Every word on a solid node reads the on-solid roles, with or without a ring, and the tag and count sit on `--color-background-accent-white-soft` (9-N1 B); the caption is `--color-text-on-solid-soft`, core 900 in both themes (9-C2 B). The drag handle is `--color-icon-soft` on neutral nodes and `--color-text-on-solid-soft` on solid nodes (9-N3 C).
+
 Structure (2.0.7, final audit M4): selecting is one `aria-pressed` button stretched over the card (`.ifs-node-card__main`, named "{type}, {title}", e.g. "Strategic objective, Grid reliability"; CD-6, Dec 10); Open, Delete, the checkbox and edit buttons are its siblings. The skeleton is `role="img"`.
 Move (CD-7): with `draggable`, `onMove` or `onMoveEnd` the handle is a "Move {title}" button: Space picks the node up, arrows move it one step, Space drops, Esc cancels, each announced. Pressed (CD-8): a solid node keeps its type fill and its edge steps up to `--color-border` (`state="pressed"` in the gallery).
 

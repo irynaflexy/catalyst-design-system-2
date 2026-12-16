@@ -69,11 +69,12 @@
 /* Solid types: dark colour fill, --color-border-soft stroke, on-solid text, --blur-10. */
 .ifs-node-card--solid{--nc-stroke:var(--color-border-soft);--nc-title:var(--color-text-on-solid);--nc-caption:var(--color-text-on-solid-soft);
   backdrop-filter:blur(var(--blur-10));-webkit-backdrop-filter:blur(var(--blur-10))}
-.ifs-node-card--strategic-objective{--nc-fill:var(--color-background-accent-dark-blue-strong)}
-.ifs-node-card--value-model{--nc-fill:var(--color-background-accent-dark-purple-strong)}
-.ifs-node-card--measure{--nc-fill:var(--color-background-accent-dark-green-strong)}
-.ifs-node-card--enterprise-goal{--nc-fill:var(--color-background-accent-dark-pink-strong)}
-.ifs-node-card--value-framework{--nc-fill:var(--color-background-accent-dark-red-strong)}
+/* NC-COL E fix 2 (owner Dec 16): data viz families in palette order, not status colours (a green Measure read as success, a red Framework as error) */
+.ifs-node-card--strategic-objective{--nc-fill:var(--color-background-node-objective)}
+.ifs-node-card--value-model{--nc-fill:var(--color-background-node-model)}
+.ifs-node-card--measure{--nc-fill:var(--color-background-node-measure)}
+.ifs-node-card--enterprise-goal{--nc-fill:var(--color-background-node-goal)}
+.ifs-node-card--value-framework{--nc-fill:var(--color-background-node-framework)}
 .ifs-node-card--document{width:230px;min-height:var(--size-60);align-items:center}
 .ifs-node-card--user{width:280px;min-height:5.375rem}
 /* Hover / drag: Figma adds a 20% linear gradient (#000 → #666) over the fill. */
@@ -321,7 +322,7 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-timeline-phase:hover .ifs-timeline-phase__arrow,.ifs-timeline-phase[data-state=hover] .ifs-timeline-phase__arrow{display:none}
 .ifs-timeline-phase:hover .ifs-timeline-phase__dot,.ifs-timeline-phase[data-state=hover] .ifs-timeline-phase__dot{display:inline-block}
 .ifs-timeline-phase__when{flex:none;color:var(--color-text-softer);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
-/* G2 #19 (Nov 25): a selected or focused solid node card keeps its core 850 caption (--color-text-on-solid-soft, was white 85 until Dec 3) */
+/* G2 #19 (Nov 25): a selected or focused solid node card keeps its soft caption (core 900 since 9-C2 B, Dec 16) (--color-text-on-solid-soft, was white 85 until Dec 3) */
 .ifs-node-card--solid:is(.ifs-node-card--ring-select,.ifs-node-card--ring-cooper,:focus-visible,[data-state=focus]){--nc-caption:var(--color-text-on-solid-soft)}
 /* G2 (Nov 25): the solid card's counter is the tag's chip, so counter and tag look the same (fill and ink: 9-N1 B below) */
 .ifs-node-card--solid .ifs-node-card__counter{background:var(--color-background-neutral-soft);color:var(--color-text)}
