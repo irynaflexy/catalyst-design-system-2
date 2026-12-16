@@ -10,7 +10,11 @@
 - **P-2 · Avatar as a trigger · Resolved with P-1.** With no menu there is no aria-expanded to carry: the kit Avatar with onClick is a real button named "User settings". No component change needed.
 - **P-3 · Record page, panels · Resolved (owner Dec 16).** One right panel at a time: opening a panel closes the one that is open (Activity closes System confidence and back). A Drawer doesn't count: it can open over a right panel.
 
-- **P-12 · Nav bar end · Settings (gear) and User settings overlap.** The gear opens a Display settings dialog (theme, density, shortcuts); the same options now live in User settings › Display and accessibility, and the Figma nav bar shows no gear. · Options: A) the gear opens system settings (admin), Display moves to User settings only; B) remove the gear; C) keep both. · Suggestion: A. Open question.
+- **P-12 · Nav bar end · Settings (gear) and User settings overlap.** The gear opens a Display settings dialog (theme, density, shortcuts); the same options now live in User settings › Display and accessibility, and the Figma nav bar shows no gear. · Options: A) the gear opens system settings (admin), Display moves to User settings only; B) remove the gear; C) keep both. · Skipped this round (owner Dec 16): any option needs a NavBar component change, and component changes are on hold. The gear stays as it is.
+
+## Skipped: needs a component change
+
+Component changes are on hold this round (owner Dec 16). Items that can only be fixed in a component are skipped, not worked around: P-7, P-10, P-12.
 
 ## Scope items not built
 
