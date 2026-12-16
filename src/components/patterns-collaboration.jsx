@@ -37,8 +37,8 @@ function CollaboratorCursor({ user = 1, name, x, y, wander, label, turn, classNa
       style={placed ? { transform: `translate(${x || 0}px, ${y || 0}px)`, ...(turn ? { '--cursor-turn': `${turn}deg` } : null), ...style } : style}>
       <IFS.Icon name="cursor-pointer" size={16} className="ifs-cursor__pointer" />
       <span className="ifs-cursor__pill">
-        {cooper && <IFS.Icon name="cooper-visual-icon" variant="rectangle" size={18} className="ifs-cursor__visual" />}
-        {cooper && <IFS.Icon name="cooper-system-icon" variant="Default" size={10} className="ifs-cursor__cooper" />}
+        {cooper && (/* owner Dec 16 (C): the round Cooper orb with its mark on top, as everywhere else; Figma's pale art strip failed the white name */
+          <span className="ifs-cursor__orb"><IFS.Avatar type="cooper" size="xxs" tooltip={false} aria-hidden="true" /><IFS.Icon name="cooper-system-icon" variant="Default" size={10} className="ifs-cursor__cooper" /></span>)}
         <span className="ifs-cursor__name">{cooper ? (name || 'Cooper') : name}</span>
       </span>
     </span>
