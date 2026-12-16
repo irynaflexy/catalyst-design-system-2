@@ -1,4 +1,4 @@
-/* Catalyst docs site chrome. Built on the kit's own tokens (kit/ifs-ds.css) only: no raw colours here.
+/* Alloy docs site chrome. Built on the kit's own tokens (kit/ifs-ds.css) only: no raw colours here.
    Layout widths are plain rem (layout geometry, not design tokens). Logical properties throughout (start / end). */
 
 :root:not([data-theme="light"]) { color-scheme: dark; }

@@ -1,6 +1,6 @@
 # Figma and the kit: where they differ
 
-The coded kit and the prototypes built on it are the source of truth (direction, Nov 30); the Figma file "Catalyst Design System 2.0" is a reference. This is the one record of where Figma and the kit differ, to pull up for a future audit or the Figma pass (rule 11.1). The code carries no markers for these; add a row here instead.
+The coded kit and the prototypes built on it are the source of truth (direction, Nov 30); the Figma file "Alloy Design System 2.0" is a reference. This is the one record of where Figma and the kit differ, to pull up for a future audit or the Figma pass (rule 11.1). The code carries no markers for these; add a row here instead.
 
 Columns: where in the kit · what Figma has · what the kit does · why or what to do in Figma.
 
