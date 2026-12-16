@@ -19,6 +19,13 @@ h1, h2, h3, h4 { margin: 0; }
 :where(.d-top, .d-nav, .d-main, .d-search) { font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
 :where(.d-stage, .d-dd__stage, .d-hero__stage, .d-showcase__stage, [data-sample], .d-level__stage, .d-levels, .d-comp__thumb, [data-chart], [data-t], .d-ic-stage, .d-mo-stage, .d-mo-box__stage, .d-mo-dist, .d-mo-arrive, .d-mo-skel, .d-ct-stage, .d-ct-col, .d-ct-cooper, .d-ct-limits, .d-ix-stage, .d-ix-ladder) { font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
 :where([data-theme]) { color: var(--color-text); }
+/* Font size (owner Dec 15): its own pick, apart from Spacing (the kit's density). Small / Medium / Large = the type ramp of Compact /
+   Comfortable / Spacious (tokens.css); spacing, control heights and table rows stay with data-density. Two attributes outrank the
+   kit's one, and the semantic --font-* styles resolve on the same element, so they follow. shell.js sets data-font-size wherever it
+   sets the site density. */
+[data-density][data-font-size="small"] { --font-size-s: 0.6875rem/0.875rem; --font-size-m: 0.75rem/1rem; --font-size-l: 0.875rem/1.25rem; --font-size-h3: 1rem/1.5rem; --font-size-h2: 1.25rem/1.75rem; --font-size-h1: 1.5rem/2rem; --font-size-display-s: 1.75rem/2.25rem; --font-size-display-m: 2rem/2.5rem; --font-size-display-l: 2.5rem/3rem; }
+[data-density][data-font-size="medium"] { --font-size-s: 0.75rem/1rem; --font-size-m: 0.875rem/1.25rem; --font-size-l: 1rem/1.5rem; --font-size-h3: 1.25rem/1.75rem; --font-size-h2: 1.5rem/2rem; --font-size-h1: 1.75rem/2.25rem; --font-size-display-s: 2rem/2.5rem; --font-size-display-m: 2.25rem/2.75rem; --font-size-display-l: 2.75rem/3.25rem; }
+[data-density][data-font-size="large"] { --font-size-s: 0.875rem/1.25rem; --font-size-m: 1rem/1.5rem; --font-size-l: 1.125rem/1.625rem; --font-size-h3: 1.375rem/1.75rem; --font-size-h2: 1.625rem/2rem; --font-size-h1: 2rem/2.5rem; --font-size-display-s: 2.25rem/2.75rem; --font-size-display-m: 2.5rem/3rem; --font-size-display-l: 3rem/3.5rem; }
 /* Light: the draft makes the page transparent so its gradient shows; sticky bars take the overlay glass so content never shows through */
 :root[data-theme="light"] :is(.d-filter, .d-tx-controls) { background: var(--color-surface-overlay); backdrop-filter: blur(var(--blur-glass)); -webkit-backdrop-filter: blur(var(--blur-glass)); }
 /* A Dark container inside a Light page (dark-scope.css restates the roles): the Light draft's component rules are set back to the
