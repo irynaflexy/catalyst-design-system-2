@@ -323,8 +323,14 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-timeline-phase__when{flex:none;color:var(--color-text-softer);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
 /* G2 #19 (Nov 25): a selected or focused solid node card keeps its core 850 caption (--color-text-on-solid-soft, was white 85 until Dec 3) */
 .ifs-node-card--solid:is(.ifs-node-card--ring-select,.ifs-node-card--ring-cooper,:focus-visible,[data-state=focus]){--nc-caption:var(--color-text-on-solid-soft)}
-/* G2 (Nov 25): the solid card's counter is the tag's chip (10% white, white text), so counter and tag look the same */
+/* G2 (Nov 25): the solid card's counter is the tag's chip, so counter and tag look the same (fill and ink: 9-N1 B below) */
 .ifs-node-card--solid .ifs-node-card__counter{background:var(--color-background-neutral-soft);color:var(--color-text)}
+/* 9-N1 B (owner Dec 16): solid fills are the same in both themes, so every word on them reads the on-solid roles, with or without a ring (Light --color-text was near-black on the fill) */
+.ifs-node-card--solid:is(.ifs-node-card--ring-select,.ifs-node-card--ring-cooper,:focus-visible,[data-state=focus]){--nc-title:var(--color-text-on-solid)}
+.ifs-node-card--solid :is(.ifs-badge,.ifs-node-card__counter){background:var(--color-background-accent-white-soft);color:var(--color-text-on-solid)}
+/* 9-N3 C (owner Dec 16): the drag handle reaches 3:1 on every node: --color-icon-soft on neutral nodes, --color-text-on-solid-soft on solid nodes */
+.ifs-node-card__grip,.ifs-node-card__grip:hover{color:var(--color-icon-soft)}
+.ifs-node-card--solid .ifs-node-card__grip,.ifs-node-card--solid .ifs-node-card__grip:hover{color:var(--color-text-on-solid-soft)}
 /* G2 map pins, option B (Nov 25): warning keeps its fill with a black glyph; neutral and danger take darker fills (above) so white glyphs pass 4.5:1.
    Success takes the black glyph too (Nov 26 audit H7: white on green is 2.48:1) */
 .ifs-map-pin--warning .ifs-icon,.ifs-map-pin--success .ifs-icon{color:var(--color-icon-inverse)}
