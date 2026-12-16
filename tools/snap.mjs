@@ -18,7 +18,7 @@ import { spawn, execSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(ROOT, '.context/changes');
+const OUT = process.env.SNAP_OUT ? resolve(process.env.SNAP_OUT) : join(ROOT, '.context/changes'); // SNAP_OUT: somewhere else (checks)
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const WIDTH = 1440, HEIGHT = 900;
 const prUrl = num => { // PRs live in the upstream repo (origin)
@@ -74,6 +74,7 @@ async function shoot(c, file) {
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: WIDTH, height: HEIGHT, deviceScaleFactor: 2, mobile: false });
     await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }); // still animations
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `try { localStorage.${theme === 'light' ? "setItem('catalyst-docs-theme', 'light')" : "removeItem('catalyst-docs-theme')"} } catch (e) {}` });
+    if (process.env.SNAP_STORAGE) await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `try { Object.entries(${process.env.SNAP_STORAGE}).forEach(([k, v]) => localStorage.setItem(k, v)) } catch (e) {}` }); // e.g. '{"catalyst-docs-density":"compact"}'
     const loaded = cdp.once('Page.loadEventFired');
     await cdp.send('Page.navigate', { url: `http://127.0.0.1:${srv.address().port}/${page.replace(/^\/+/, '')}` });
     await Promise.race([loaded, new Promise(r => setTimeout(r, 15000).unref())]);
