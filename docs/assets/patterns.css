@@ -1,3 +1,5 @@
+/* Live examples drawn at a fixed Figma width (owner Dec 16): never wider than their frame. The headers and tables are responsive, so they reflow instead of being cut off; the same cap the app shell example already has. */
+.d-pattern-live > div[style*="width:"] { max-inline-size: 100%; }
 /* Pattern pages (Dec 15): the Open full screen button (a kit secondary button), and a live example shown full screen. */
 .d-full-btn { margin-inline-start: auto; }
 .d-head .d-eyebrow .d-anchor { color: inherit; }
