@@ -27,6 +27,10 @@
 
 **P-7 · Truncation modes · Only "end" is shown.** Rule 12 of the pattern makes truncation a per-tenant setting (end, middle, start, wrap, segment). The prototype shows end only; the pattern team may want one table per mode on the pattern page.
 
+## Skipped: needs a component change
+
+Component changes are on hold this round (Dec 16). Logged, not worked around: P-1 (editable table), P-2 (DataTable props), P-3 (name column min with type widths; the prototype keeps explicit widths), P-4 (header titles cut by their buttons), P-5 (empty state), P-6 (currency column kind), P-10 (row buttons named per row), P-11 (table titles as headings), P-12 (Cooper prompts over a push panel). P-7 (truncation modes) stays as end only for now.
+
 ## 2. Figma vs kit
 
 **P-8 · Figma "Table cell: System settings" (DS file, Data display).** Draws extra cells for settings tables: text, chips, approval chain, badges, status, strength, counter, link, switch, dropdown; each with Default, Hover, Selected, Info open, Edit and Lock states, and a value status (Set here, Pending, Overridden, Rejected, Revoked, Expired) plus an "above limit" warning. Its Edit state shows ✓ / ✕ buttons in the cell, which DD-12 rules out. Kit wins (no ✓ / ✕). None of these cells is in the kit; they belong with P-1.
@@ -45,11 +49,11 @@ axe-core (WCAG 2.2 A + AA) found nothing on the five screens. Not checked by han
 
 ## 4. Open questions
 
-**P-13 · Density.** Scope says "Show all three densities". Density is a user setting (Display settings), so the prototype switches it there, live. Should the pattern page show the three side by side instead?
+**P-13 · Density · Resolved (owner Dec 16).** Density stays a user setting, switched live in Display settings (the gear); the pattern page doesn't show three tables side by side.
 
-**P-14 · Narrow.** Below 600 the table scrolls sideways (rule 3.22), but the name column stays at its minimum, so names show a few letters. Is a wider minimum for the name column on narrow screens wanted, or is "columns fold under the row" (Backlog) the answer?
+**P-14 · Narrow · Resolved (Dec 16).** As the Table base rules in the DS file say (the name column fills the rest, at least 240; the table scrolls sideways without losing the header) and rule 3.22 (owner Dec 15, K5): measured at 600 and 375, the name column keeps 240 and the table scrolls sideways. Columns folding under the row stays in Backlog.
 
-**P-15 · Batch actions and Undo.** Archive from the batch bar uses a toast with Undo (rule 14.12). Delete several at once is not in the prototype: confirm (Modal) or Undo? A note in the Figma DS file says a confirmation for a removal that Undo could reverse slows every removal and gets clicked through, which suggests Undo.
+**P-15 · Batch delete · Resolved (owner Dec 16): Undo, no confirmation.** Delete in the batch bar removes the rows at once; the toast says how many were deleted and offers Undo (rule 14.12).
 
 ## Alloy check (Dec 15, kit 2.1.1)
 
