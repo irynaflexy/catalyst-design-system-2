@@ -18,7 +18,7 @@ function useCmValue(value, defaultValue, onChange) {
 
 // Figma: comment-pin-organism (260:47160) — key 6c7355bd…; Patterns copy 12:30494.
 // The canvas anchor of a thread. Teardrop pill (sharp bottom-left corner = the anchor point) holding up to three Avatar M.
-// Props: type unread|read|cooper (Figma Type: blue / elevation-1 + blur / Cooper accent), avatars = [Avatar props] (1–3:
+// 4+ authors: the first three faces, then a "+N" chip (11-B A, owner Dec 16). Props: type unread|read|cooper (Figma Type: blue / elevation-1 + blur / Cooper accent), avatars = [Avatar props] (1–3:
 // Figma show-2nd-avatar / show-3rd-avatar), count (number shown on one Inactive avatar instead of authors — the screens'
 // roll-up pin on a collapsed node), preview = { name, time, text, replies } (Figma State=Hover card: hover/focus shows it,
 // a preview only), state hover (forced, gallery), onClick (opens the thread), label (accessible name).
@@ -27,7 +27,8 @@ function CommentPin({ type = 'unread', avatars = [], count, preview, state, onCl
   const [hover, setHover] = React.useState(false);
   const open = !!preview && (state === 'hover' || hover);
   const list = count != null ? [{ type: 'inactive', initials: String(count) }] : avatars.slice(0, 3).map(cmAvatar);
-  const who = list.map(a => a.name || a.label).filter(Boolean).join(', ');
+  const extra = count == null ? Math.max(0, avatars.length - 3) : 0; // 11-B (owner Dec 16): three faces, then "+N" for the rest
+  const who = list.map(a => a.name || a.label).filter(Boolean).join(', ') + (extra ? `, and ${extra} more` : '');
   const name = label || (count != null ? `${count} comments` : preview ? `Comment by ${preview.name}` : who ? `Comment by ${who}` : 'Comment');
   return (
     <button type="button" aria-label={name} onClick={onClick}
@@ -35,6 +36,7 @@ function CommentPin({ type = 'unread', avatars = [], count, preview, state, onCl
       className={cmCx('ifs-cpin', `ifs-cpin--${type}`, open && 'ifs-cpin--open', className)} style={style} {...rest}>
       <span className="ifs-cpin__avatars">
         {list.map((a, i) => <IFS.Avatar key={i} size="m" tooltip={false} {...a} /> /* the pin opens its own preview on hover */)}
+        {extra > 0 && <span className="ifs-avatar-group__more ifs-avatar--m ifs-cpin__more" aria-hidden="true">+{extra}</span> /* named in the pin's label */}
       </span>
       {open && (
         <span className="ifs-cpin__body">

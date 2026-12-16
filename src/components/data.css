@@ -51,7 +51,7 @@
 .ifs-avatar--m{--av:var(--size-32);--av-status:var(--size-10)}
 .ifs-avatar--l{--av:var(--size-40);--av-status:var(--size-12)}
 .ifs-avatar--xl{--av:var(--size-56);--av-status:var(--size-16)}
-.ifs-avatar__base{--ring:0 0 0 0 transparent;--edge:0 0 0 0 transparent;position:relative;display:flex;align-items:center;justify-content:center;
+.ifs-avatar__base{--ring:0 0 0 0 transparent;--edge:0 0 0 0 transparent;position:relative;isolation:isolate /* owner Dec 16: keeps the sheen (::after, z-index 1) inside its own face; without it one face's sheen painted over the next face in a stack and the faces looked see-through */;display:flex;align-items:center;justify-content:center;
   width:100%;height:100%;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:var(--radius-pill);overflow:hidden;
   background:var(--av-fill,var(--color-collaboration-user-16));color:var(--av-text,var(--color-text-on-solid));box-shadow:var(--ring),var(--edge);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);text-transform:uppercase /* initials and abbreviations are capitals */} /* Label/M/medium, capitals for initials (M avatar, 32) */

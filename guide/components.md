@@ -840,7 +840,7 @@ Use: Input + current-user avatar; used inline on the canvas next to an anchor.
 Use: Molecule + stacked thread indicators; used at anchored threads with history.
 
 ### comment-pin-organism · `CommentPin`
-Use: Canvas anchor for a thread, attached to an entity; hover = preview only, click opens the thread.
+Use: Canvas anchor for a thread, attached to an entity; hover = preview only, click opens the thread. 4+ authors: three faces, then a "+N" disc (11-B, owner Dec 16). Preview text white on the unread and Cooper pins (11-P1 B).
 
 ### comment-popover-organism · `CommentThread`
 Use: Full thread opened in place from a pin: header (ID, ⋯, resolve ✓, ✕), replies, input docked at the bottom.

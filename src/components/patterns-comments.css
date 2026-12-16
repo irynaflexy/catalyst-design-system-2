@@ -13,6 +13,7 @@
 .ifs-cpin:focus-visible{box-shadow:var(--focus-ring),0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-cpin__avatars{display:flex;align-items:center}
 .ifs-cpin__avatars > * + *{margin-inline-start:calc(-1 * var(--space-200))}
+.ifs-cpin__more{--avatar-group-ring:var(--pin-fill);background:var(--color-surface-primary);color:var(--color-text)} /* 11-B (owner Dec 16): the AvatarGroup "+N" chip as a solid surface disc, ringed in the pin's colour, so "+N" passes on every pin (the soft neutral fill measured 3.36 on the Light blue pin) */
 .ifs-cpin--open{width:21.6875rem;padding:var(--space-300);border-radius:var(--size-20) var(--size-20) var(--size-20) var(--radius-mark) /* the open comment pin: 20 round corners and a 2 mark corner (shape) */;z-index:1}
 .ifs-cpin--open .ifs-cpin__avatars{gap:var(--space-150)}
 .ifs-cpin--open .ifs-cpin__avatars > * + *{margin-inline-start:0}
