@@ -89,4 +89,8 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#editable`, `
 ### PROBLEMS.md notes
 - P-6 / P-7 / P-8 still stand. The "checked: axe found nothing on four screens" line matches this run (now five screens, both themes).
 
-Fix the 5 items now?
+### Fixed Dec 16
+- Status words: Draft `neutral`, Active `success`, Refining `info` (an in-progress status; accent is not a status, rule 1.2). The same choice is used in Table and Canvas so it is decided once.
+- Benefit-cost ratio "2.5x" → "2.5" (rule 8.27)
+- Oxford comma in the overview line
+- Stat values are numbers formatted at render with `IFS.format.money` / `number`
