@@ -112,6 +112,8 @@
 
 .ifs-node-card__text{display:flex;flex-direction:column;justify-content:center;gap:var(--space-200);flex:1;min-width:0;align-self:stretch}
 .ifs-node-card__text>.ifs-badge{align-self:flex-start}
+/* PAD B (owner Dec 16): the title and caption start 4 in (--space-100), so they don't sit closer to the edge than the tag's word (the tag has its own inside space); card padding stays --space-200 */
+.ifs-node-card :is(.ifs-node-card__title,.ifs-node-card__caption){padding-inline-start:var(--space-100)}
 .ifs-node-card__lines{display:flex;flex-direction:column;gap:var(--space-100);min-width:0}
 .ifs-node-card__title{color:var(--nc-title);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ifs-node-card__caption,.ifs-node-card__role{color:var(--nc-caption);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -204,10 +206,10 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 
 /* ---------- move-and-drop-background (4509:30446) ---------- */
 .ifs-drop-zone{display:flex;align-items:center;justify-content:center;gap:var(--space-150);box-sizing:border-box;min-height:var(--size-80);
-  border-radius:var(--radius-control);background:var(--color-background-accent-purple-soft);
-  outline:var(--border-width-default) dashed var(--color-border-accent-purple);outline-offset:calc(-1 * var(--border-width-default));color:var(--color-text-accent-purple);
+  border-radius:var(--radius-control);background:var(--color-background-neutral-softer) /* 9-D1 B (owner Dec 16): neutral, not purple (no brand meaning) */;
+  outline:var(--border-width-default) dashed var(--color-border);outline-offset:calc(-1 * var(--border-width-default));color:var(--color-text-soft);
   font:var(--font-label-l-medium);letter-spacing:var(--font-label-l-medium-tracking) /* Label/L/medium */;transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
-.ifs-drop-zone[data-over]{background:var(--color-background-accent-purple)}
+.ifs-drop-zone[data-over]{background:var(--color-background-neutral);outline-color:var(--color-border-strong);color:var(--color-text)} /* 9-D1 B: dragged over steps up fill, line and label (label 10.8+ on page and card) */
 
 /* ---------- sankey-atom (1853:12325) / sankey-header (2698:64494) / sankey-organism (4457:53304) ---------- */ /* stubs and source bars stay px (diagram geometry); the parts that hold text scale */
 .ifs-sankey-node{--stub:var(--color-border);display:inline-flex;align-items:center;gap:var(--space-150);cursor:default;outline:none}

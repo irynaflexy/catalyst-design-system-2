@@ -432,6 +432,8 @@ Don't: Document-flow pages — those use the 12-column grid.
 ### move-and-drop-background · `DropZone`
 Use: Dashboard edit mode: widgets become draggable tiles and the background shows the dashed drop zone.
 
+Look (9-D1 B, owner Dec 16): neutral, not purple. At rest `--color-background-neutral-softer`, dashed `--color-border`, label `--color-text-soft`; dragged over `--color-background-neutral`, dashed `--color-border-strong`, label `--color-text`.
+
 ## Data Display
 
 Place `content-card-organism`, `stat-card-organism` and `table-card-organism`. Status, table and activity sets go atom → molecule → organism; place organisms and molecules.
