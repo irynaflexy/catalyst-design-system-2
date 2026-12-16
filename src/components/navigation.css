@@ -360,6 +360,9 @@
 .ifs-app-shell--nav-overlay .ifs-app-shell__side > :not(.ifs-sidenav--collapsed){position:absolute;inset-block:0;inset-inline-start:0;
   box-shadow:inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft),var(--elevation-floating-shadow)} /* C1 level 2: over the content, no scrim */
 :where([dir="rtl"]) .ifs-app-shell--nav-overlay .ifs-app-shell__side > :not(.ifs-sidenav--collapsed){box-shadow:inset var(--border-width-default) 0 0 var(--color-border-soft),var(--elevation-floating-shadow)} /* rtl: one-side border mirrors */
+/* F-1 A (owner Dec 16): the expanded side nav over the content takes the floating glass, as an over panel (A13, rule 4.2): --color-surface-elevation-1
+   + --blur-glass, so the page under it blurs instead of reading through. Light restates the fill (theme-light.css); reduced transparency swaps the solid twin. */
+.ifs-app-shell--nav-overlay .ifs-app-shell__side > .ifs-sidenav:not(.ifs-sidenav--collapsed){background:var(--color-surface-elevation-1);backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
 /* Push panel with no room (below md): a rail; it expands over the content, which keeps a rail's width free */
 .ifs-app-shell--panel-rail .ifs-app-shell__content{margin-inline-end:var(--layout-region-rail)}
 .ifs-app-shell--panel-rail .ifs-app-shell__panel{position:absolute;inset-block:0;inset-inline-end:0;z-index:2;box-shadow:var(--elevation-floating-shadow)} /* C1 level 2; the panel draws its own edge */

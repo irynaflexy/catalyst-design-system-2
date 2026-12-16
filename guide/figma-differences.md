@@ -203,6 +203,14 @@ The "Others" flags in `prototypes/phase1-prep/figma-spec-check-dec9/FLAGS.md`.
 | Pie and donut legend (DV-U4b; `PieChart`, also `donut`) | the list beside the chart with each slice's value | names only (the % sits on the slice); a slice too small for its label shows its % in its row; an amount (not a share) shows in every row | drop the values from the legend rows of share donuts |
 | Table tabs during a search (NV-U3b; `DataTable`) | tabs at 0 disabled when a search finds nothing; 0 tabs hidden | every tab visible and clickable with its count, 0 included; a 0 tab opens the "No results" state | show 0 tabs enabled in the search examples |
 
+## Flexy's component proposals built in 2.1.1 (owner Dec 16)
+
+From the pattern pull requests' PROBLEMS.md lists, decided on the Dec 16 proposals page.
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| Side nav expanded over the content below 1024 (F-1 A; `AppShell`, `SideNav`) | the side nav fill only (Light: none, on the page) | the floating glass, as an over panel: `--color-surface-elevation-1` (Light `--color-surface-elevation-2`) + `--blur-glass` | draw the expanded-over state with the glass and blur |
+
 ## Figma clean-up list (archive at the Figma clean-up)
 
 Hidden or leftover layers and variants the kit doesn't build. They are not parts of the component; archive them at the Figma clean-up (BUILD-2.0.12 A13, owner Dec 9).

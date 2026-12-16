@@ -451,6 +451,9 @@
 [data-theme="light"] :is(.ifs-navbar,.ifs-sidenav,.ifs-context-bar),[data-theme="light"] .ifs-page-header::before{background:transparent}
 /* The side nav title (sticky) follows its side nav: no white fill behind the title and the collapse button (owner Dec 10, evening) */
 [data-theme="light"] .ifs-sidenav__title{background:transparent}
+/* F-1 A (owner Dec 16): the side nav expanded over the content below 1024 floats, so it takes the Light floating glass (white 85, --color-surface-elevation-2,
+   as an overlay panel) with the blur (navigation.css); at rest beside the content it keeps the page background (rule above) */
+[data-theme="light"] .ifs-app-shell--nav-overlay .ifs-app-shell__side > .ifs-sidenav:not(.ifs-sidenav--collapsed){background:var(--color-surface-elevation-2)}
 /* Panels: a push panel sits on the page level (page background + its edge line, like the chrome and Dark); an overlay panel floats: white 85%
    glass (--color-surface-elevation-2), blur and the floating shadow, mirroring Dark's black 85% floating drawer. Reduced transparency swaps
    elevation-2 for its solid twin (block above). On a base map the Drawer takes the map glass instead (3-C3, owner Dec 8; foundations/layout.css). */
