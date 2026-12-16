@@ -146,3 +146,5 @@ button.ifs-vbar{cursor:pointer}
    map); warning keeps its fill with a black count */
 .ifs-pin-dot--warning :is(.ifs-pin-dot__fill,.ifs-pin-dot__text){color:var(--color-icon-inverse)}
 .ifs-pin-dot--dimmed.ifs-pin-dot--warning :is(.ifs-pin-dot__fill,.ifs-pin-dot__text){color:var(--color-text)} /* A11Y M1: the dimmed warning fill takes the text role (Dark: white on the darkened fill, black was 1.6:1; Light: dark on the faded fill) */
+/* 9-P1 B (owner Dec 16): grey and red pin fills are the same in both themes and tuned for white, so the count and the teardrop glyph read --color-text-on-solid (Light --color-text was near-black; L danger count 4.03). Dimmed dots keep --color-text. */
+.ifs-pin-dot:not(.ifs-pin-dot--warning):not(.ifs-pin-dot--dimmed) .ifs-pin-dot__fill,.ifs-map-pin:is(.ifs-map-pin--neutral,.ifs-map-pin--error) .ifs-map-pin__circle{color:var(--color-text-on-solid)}
