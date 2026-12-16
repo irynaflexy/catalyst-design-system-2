@@ -910,7 +910,8 @@ function PageTop(props) {
 // Bar, sidebar, header and panel stay put; only content scrolls.
 // Props: navBar, sideNav, header (nodes), panel (node, e.g. <Panel>; right of the content, below the header), bottom (node,
 // the ContextBar of a page inside one entity, or the MapBar), cooper (4-E2, owner Dec 9: on a page with no entity, no bar; { prompts, onPrompt,
-// showPrompts, onCooper, cooperIndicator } floats the orb and prompts at the bottom end and pads the content; ignored when `bottom` is set), children (content), height (default 100vh), panelMode, onPanelClose, skipLabel (the skip link's text, G4),
+// showPrompts, onCooper, cooperIndicator } floats the orb and prompts at the bottom end and pads the content; ignored when `bottom` is set; F-15 A, owner Dec 16:
+// the prompts hide while a push panel is open, the orb stays, as screens already hide them while the notification tray is open), children (content), height (default 100vh), panelMode, onPanelClose, skipLabel (the skip link's text, G4),
 // title + module + product (rule 9.27, WCAG 2.4.2): set the browser tab title "{title} – {module} – {product}" while the shell is shown; product defaults to "IFS Copperleaf", a second product passes its own name
 // (title = the page's own name; module omitted on a module's landing page); the old title comes back on unmount.
 // Panel mode (decided Nov 19, guide/rules.md 3.18): set by the panel's JOB, not the screen.
@@ -1038,7 +1039,8 @@ function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bot
         {header && <div ref={headRef} className="ifs-app-shell__header">{header}</div>}
         <div className="ifs-app-shell__body">
           <main id={mainId} tabIndex={-1} className="ifs-app-shell__content">{children}</main>
-          {cooper && !bottom && (React.isValidElement(cooper) ? cooper : <IFS.CooperFloat {...(cooper === true ? {} : cooper)} />)}
+          {cooper && !bottom && (React.isValidElement(cooper) ? cooper : <IFS.CooperFloat {...(cooper === true ? {} : cooper)}
+            {...(panel && (pushing || (pushRail && panelOpen)) ? { showPrompts: false } : null) /* F-15 A: a push panel is open: the prompts hide, the orb stays */} />)}
           {pex.mounted && <div ref={panelRef} className={IFS.cx('ifs-app-shell__panel', pushing && 'ifs-app-shell__panel--push', pex.leaving && 'is-leaving')}
             onAnimationEnd={e => { if (e.target === e.currentTarget) redraw(); }}>{panel ? side : lastPanel.current}</div>}
         </div>

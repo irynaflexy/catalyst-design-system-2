@@ -938,7 +938,7 @@ Notes: `InvestmentValueImpact` below 320 px of card width shows its distribution
 ## Layout (code only, not Figma components)
 
 ### AppShell · `AppShell`
-Use: The product shell: nav bar, side nav, page header, content, optional panel, `bottom` (the ContextBar inside an entity, or the MapBar) or `cooper` (the floating orb on a page with no entity, 4-E2) (rule 3.20). `panelMode` push | over (rule 3.18). Renders the "Skip to content" link as the first tab stop (`skipLabel`, rule 9.16). `title` + `module` set the browser tab title "{title} – {module} – IFS Copperleaf" (rule 9.27).
+Use: The product shell: nav bar, side nav, page header, content, optional panel, `bottom` (the ContextBar inside an entity, or the MapBar) or `cooper` (the floating orb on a page with no entity, 4-E2; while a push panel is open its prompts hide and the orb stays, 2.1.1, F-15 A owner Dec 16) (rule 3.20). `panelMode` push | over (rule 3.18). Renders the "Skip to content" link as the first tab stop (`skipLabel`, rule 9.16). `title` + `module` set the browser tab title "{title} – {module} – IFS Copperleaf" (rule 9.27).
 
 ### Stack and Inline · `Stack`, `Inline`
 Use: Layout spacing between things in a screen (rule 3.12). Layout helpers, not components (B10, owner Dec 9): documented in Foundations › Spacing.
