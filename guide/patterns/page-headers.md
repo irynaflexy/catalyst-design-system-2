@@ -30,7 +30,7 @@ Each header live inside the app frame, with **Open full screen**.
 
 | Page | Header |
 |---|---|
-| Broad pages: libraries, lists, landing pages, User settings | `PageHeader` |
+| Broad pages: libraries, lists, landing pages, Settings | `PageHeader` |
 | Inside one record: an idea, investment, plan, framework | `EntityHeader` |
 | The Explore map | `EntityHeader variant="map"` |
 

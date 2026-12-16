@@ -30,7 +30,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 //                 #plan (Plan folder tree in the side nav, PageHeader, a table of investments)
 //                 #record (inside one investment: EntityHeader with StageProgress, breadcrumb, the entity's own side nav, context bar, push + over panels)
 //                 #map (Explore: map header, map bar, an over panel)
-//                 #settings (User settings: opened from the avatar; Profile and Display & accessibility)
+//                 #settings (Settings: opened from the avatar; Profile and Display & accessibility)
 // Add ~w760 (or any width, e.g. ~w600) to the hash to see the shell in a narrower frame: #record~w760.
 // All names and numbers are made up.
 const { useState, useEffect } = React;
@@ -92,9 +92,9 @@ function Tray({ open, onOpenChange, anchor }) {
   </IFS.NotificationTray>;
 }
 
-// The avatar opens the User settings page (owner Dec 16, P-1): no menu. With onClick the kit Avatar is a real button.
+// The avatar opens the Settings page (owner Dec 16, P-1): no menu. With onClick the kit Avatar is a real button.
 function UserAvatar() {
-  return <IFS.Avatar size="m" initials={USER.initials} name={USER.name} label="User settings" onClick={() => go('settings')} />;
+  return <IFS.Avatar size="m" initials={USER.initials} name={USER.name} onClick={() => go('settings')} />;
 }
 
 function useShellChrome(stage) {
@@ -305,7 +305,7 @@ function ScreenMap({ height }) {
 }
 
 
-/* ---------- User settings: opened from the avatar ---------- */
+/* ---------- Settings: opened from the avatar ---------- */
 const SETTINGS_NAV = [{ id: 'profile', label: 'Profile' }, { id: 'language', label: 'Language and locale' }, { id: 'display', label: 'Display and accessibility' },
   { id: 'notifications', label: 'Notifications' }, { id: 'cooper', label: 'Cooper' }, { id: 'security', label: 'Security and sessions' }];
 function DisplayForm() {
@@ -326,8 +326,8 @@ function ScreenSettings({ height }) {
   const [page, setPage] = useState('profile');
   const item = SETTINGS_NAV.find(n => n.id === page);
   return <>
-    <IFS.AppShell height={height} title={item.label} module="User settings" navBar={navBar}
-      sideNav={<IFS.SideNav title="User settings" items={SETTINGS_NAV} value={page} onSelect={setPage} />}
+    <IFS.AppShell height={height} title={item.label} module="Settings" navBar={navBar}
+      sideNav={<IFS.SideNav title="Settings" items={SETTINGS_NAV} value={page} onSelect={setPage} />}
       cooper={{ showPrompts: !trayOpen /* P-9: hide the floating prompts while the tray is open */, prompts: ['What needs attention?', 'What changed recently?'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
       <div className="pg">
         <IFS.Stack gap="page-gap">

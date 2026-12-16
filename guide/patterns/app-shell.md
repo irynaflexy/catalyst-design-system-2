@@ -19,7 +19,7 @@ The whole screen, live, with **Open full screen**. The numbers match the parts b
 ## 3. Parts
 
 1. **Nav bar** (`NavBar`). 48 high, full width, on top. The logo, the stages (Home, Value, Explore, Build, Plan, Results) with one current, then search, settings, notifications and the avatar (rule 12.8).
-2. **Avatar** (`Avatar` with `onClick`). Opens the User settings page. It has no menu (rule 12.9).
+2. **Avatar** (`Avatar` with `onClick`). Opens the Settings page. It has no menu (rule 12.9).
 3. **Side nav** (`SideNav`). 240 wide on the start side. The pages of where you are: a stage's sections, the Plan folder tree, or one record's own pages. Shown only when there is more than one page to move between (rule 14.19).
 4. **Header**. `PageHeader` on a broad page, `EntityHeader` inside one record, `EntityHeader variant="map"` on the map. See Page headers.
 5. **Content**. The page on the grid, inside the page container (rule 3.15).
@@ -35,12 +35,12 @@ The whole screen, live, with **Open full screen**. The numbers match the parts b
 | A folder page in Plan (`#plan`) | The folder tree (`icons`, `size="s"`) | `PageHeader` with tabs and search | Floating Cooper |
 | Inside one record (`#record`) | The record's own pages, in place of the stage's | `EntityHeader` | `ContextBar` |
 | The map (`#map`) | Folded to its rail | `EntityHeader variant="map"` | `MapBar` |
-| User settings (`#settings`) | The settings pages | `PageHeader` | Floating Cooper |
+| Settings (`#settings`) | The settings pages | `PageHeader` | Floating Cooper |
 
 ## 5. How it works
 
 1. **Change stage.** Select a stage in the nav bar. The side nav, header and content change to that stage. Below 800 the stages move into a menu (rule 12.7).
-2. **Open User settings.** Select the avatar. The User settings page opens with Profile selected. No stage is current.
+2. **Open Settings.** Select the avatar. The Settings page opens with Profile selected. No stage is current.
 3. **Change display settings.** Select the gear. A dialog with theme, density and keyboard shortcuts opens. Changes show at once; Cancel puts them back, Save keeps them.
 4. **Go inside a record.** Open a row. The record's side nav replaces the stage's, the `EntityHeader` shows Back, and the `ContextBar` appears.
 5. **Open a right panel.** Select System confidence (push) or the title menu (Activity, over). Opening one closes the other.
@@ -63,20 +63,20 @@ The whole screen, live, with **Open full screen**. The numbers match the parts b
 
 ## 8. Accessibility
 
-- **Keyboard path:** Skip to content, the stages, search, settings, notifications, User settings (the avatar), then the side nav and the page.
+- **Keyboard path:** Skip to content, the stages, search, settings, notifications, the avatar, then the side nav and the page.
 - **Landmarks:** header (nav bar), nav (side nav), main (content). The browser tab title reads "Page – Section – IFS Copperleaf" (rule 9.27).
-- **Screen readers:** the avatar is a button named "User settings". The bell says when there is something new.
+- **Screen readers:** the avatar is a button with the person's name ("Alex Rivera"); it opens Settings. The bell says when there is something new.
 - **Esc** closes over panels, the expanded rail and the tray; focus goes back to what opened them (rule 9.6).
 - **Shortcuts:** "/" opens search; people can turn single-key shortcuts off in Display settings (rule 9.18).
 
 ## 9. Writing
 
-- The avatar's name is "User settings".
+- The page the avatar opens is "Settings", not "Settings" (rule 8.9: no "user" in UI text).
 - Settings pages are named for what they hold: Profile, Language and locale, Display and accessibility, Notifications, Cooper, Security and sessions.
 
 ## 10. Do and don't
 
-- **Do** open User settings from the avatar. **Don't** add a menu to the avatar: settings live on one page.
+- **Do** open Settings from the avatar. **Don't** add a menu to the avatar: settings live on one page.
 - **Do** keep one right panel open. **Don't** stack a push and an over panel: it isn't clear what Esc closes.
 - **Do** replace the stage's side nav inside a record. **Don't** show two side navs.
 - **Do** hide the floating Cooper prompts while the tray is open. **Don't** let the tray cover them.

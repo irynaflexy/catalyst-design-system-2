@@ -6,11 +6,11 @@
 
 ## Owner flags
 
-- **P-1 · Avatar (nav bar end) · Resolved (owner Dec 16).** No account menu: the avatar is a button that opens the User settings page (side nav: Profile, Language and locale, Display and accessibility, Notifications, Cooper, Security and sessions). Built as `#settings`; Profile and Display and accessibility are filled in, the other pages show an empty state.
-- **P-2 · Avatar as a trigger · Resolved with P-1.** With no menu there is no aria-expanded to carry: the kit Avatar with onClick is a real button named "User settings". No component change needed.
+- **P-1 · Avatar (nav bar end) · Resolved (owner Dec 16).** No account menu: the avatar is a button that opens the Settings page (side nav: Profile, Language and locale, Display and accessibility, Notifications, Cooper, Security and sessions). Built as `#settings`; Profile and Display and accessibility are filled in, the other pages show an empty state.
+- **P-2 · Avatar as a trigger · Resolved with P-1.** With no menu there is no aria-expanded to carry: the kit Avatar with onClick is a real button named "Settings". No component change needed.
 - **P-3 · Record page, panels · Resolved (owner Dec 16).** One right panel at a time: opening a panel closes the one that is open (Activity closes System confidence and back). A Drawer doesn't count: it can open over a right panel.
 
-- **P-12 · Nav bar end · Settings (gear) and User settings · Resolved (owner Dec 16): keep as is.** The gear stays and opens Display settings; User settings opens from the avatar. Both are already in use.
+- **P-12 · Nav bar end · Settings (gear) and the Settings page · Resolved (owner Dec 16): keep as is.** The gear stays and opens Display settings; the Settings page opens from the avatar. Both are already in use.
 
 ## Skipped: needs a component change
 
@@ -33,19 +33,19 @@ Component changes are on hold this round (owner Dec 16). Items that can only be 
 ## Accessibility
 
 - axe (WCAG 2.2 A + AA) on `#list`, `#plan`, `#record`, `#map`, `#settings`, each in Dark and Light, and `#list`, `#record`, `#settings` at 320 wide: nothing found except one kit finding (SideNav section labels in Light, below).
-- Keyboard: Skip to content, then the stages, search, settings, notifications, User settings, then the side nav and the page. Enter on the avatar opens User settings; the tab title changes to "Profile – User settings – IFS Copperleaf".
+- Keyboard: Skip to content, then the stages, search, settings, notifications, the avatar (Alex Rivera), then the side nav and the page. Enter on the avatar opens Settings; the tab title changes to "Profile – Settings – IFS Copperleaf".
 - Not checked: a full screen reader pass, Windows high contrast.
 
 ## Alloy check (Dec 16)
 
 ```
 Alloy check · app-shell (demo/patterns/app-shell/index.html) · 2026-12-16
-Ready to share: yes, with 1 open word question
+Ready to share: yes
 
 1 Tokens         0 to fix · 4 layout sizes (fine)
 2 Components     0 to fix · 0 gaps (the account menu gap closed with P-1)
 3 Accessibility  0 to fix (axe on 5 screens, Dark and Light, plus 320 + keyboard)
-4 Content        0 to fix · 1 open question
+4 Content        0 to fix
 ```
 
 ### Fixed since Dec 15
@@ -54,10 +54,10 @@ Ready to share: yes, with 1 open word question
 - Oxford commas in the tray empty state and the list description
 - "It is" → "It’s" in the search toast
 - Times are date-times formatted with `IFS.format.time` / `date`; spend and start are numbers and dates formatted with `IFS.format.money` / `date`, spend end-aligned
-- The avatar is a plain kit button named "User settings" (P-1, P-2)
+- The avatar is a plain kit button with the person's name (P-1, P-2)
 
-### Open question
-- "User settings" (avatar name, page and side nav title): words.md says "people", not "user", in UI text. The product's designs and the README call the page "User settings". Options: keep it, or "Your settings" / "Settings". Owner to decide.
+### Word decision
+- Resolved (owner Dec 16): the page is "Settings", not "Settings" (rule 8.9). The avatar keeps the kit's default name, the person's name, so it doesn't clash with the gear ("Settings").
 
 ### Layout sizes (fine)
 - Table column widths and `rowHeight={52}`; map pin positions; the `~wNNN` frame width.
