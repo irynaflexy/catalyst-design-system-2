@@ -283,6 +283,19 @@
     h(SettingsDialog),
     reviewAllowed ? h(ReviewSwitch) : null, h('span', { className: 'd-version' }, h(IFS.Badge, { color: 'white', size: 's' }, KIT_VERSION)));
   ReactDOM.createRoot(top).render(h(IFS.NavBar, { stages, value: SECTION, logo, actions, collapseBelow: 1180 }));
+
+  /* Rule cards (owner Dec 16): each <li> of a <ul class="d-rulelist"> (<a>Rule n</a> then the rule text) shows as the kit's content
+     card, stacked: the rule link is the title, the text (with its code and links) the description. The plain list stays in the HTML
+     for search and for anyone without scripts. */
+  document.querySelectorAll('ul.d-rulelist > li').forEach(li => {
+    const a = li.firstElementChild;
+    if (!a || a.tagName !== 'A' || !IFS.Card) return;
+    const rest = li.cloneNode(true); rest.firstElementChild.remove();
+    li.classList.add('d-rulelist__item');
+    ReactDOM.createRoot(li).render(h(IFS.Card, {
+      title: h('a', { href: a.getAttribute('href') }, a.textContent.trim()),
+      description: h('span', { dangerouslySetInnerHTML: { __html: rest.innerHTML.trim() } }) }));
+  });
   document.addEventListener('keydown', e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); openSearch(); }
