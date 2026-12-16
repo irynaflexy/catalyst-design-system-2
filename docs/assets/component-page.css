@@ -33,8 +33,9 @@
 .cp-play--picked .cp-play__stage .g-row { justify-content: center; } /* the picker above names the row */
 .cp-play__select { inline-size: 18rem; max-inline-size: 100%; } /* layout width of the row picker */
 .cp-play__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-300) var(--space-500); }
-.cp-play__code { display: flex; align-items: center; gap: var(--space-200); min-inline-size: 0; padding-block: var(--space-100); padding-inline: var(--space-400) var(--space-100); border-radius: var(--radius-control); background: var(--color-surface-raised); }
-.cp-play__code code { overflow-x: auto; white-space: nowrap; font: var(--font-code-s-regular); color: var(--color-text-soft); background: none; padding: 0; }
+/* Code box (owner Dec 16): always full width, the copy button at the end, so it sits in the same place on every page */
+.cp-play__code { flex: 1 1 100%; display: flex; align-items: center; gap: var(--space-200); min-inline-size: 0; padding-block: var(--space-100); padding-inline: var(--space-400) var(--space-100); border-radius: var(--radius-control); background: var(--color-surface-raised); }
+.cp-play__code code { flex: 1; min-inline-size: 0; overflow-x: auto; white-space: nowrap; font: var(--font-code-s-regular); color: var(--color-text-soft); background: none; padding: 0; }
 .cp-play__log { min-block-size: 1lh; color: var(--color-text-softer); }
 .cp-play__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200) var(--space-500); }
 .cp-small-link { color: var(--color-text-soft); font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
