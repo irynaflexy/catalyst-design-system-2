@@ -210,7 +210,9 @@
 .ifs-chip__indicator--success{background:var(--color-icon-success)}
 .ifs-chip__indicator--info{background:var(--color-icon-info)}
 .ifs-segmented__indicator{position:relative} /* SO-1: the same dot in a segment, after its label and counter */
-.ifs-chip__count{font-variant-numeric:var(--font-numeric)} /* KF-2 (owner Dec 16): a chip's count is plain text beside the label, in the label colour, no pill (was the selection-counter pill) */
+.ifs-chip__count{font-variant-numeric:var(--font-numeric);color:var(--color-text-soft)} /* KF-2 C (owner Dec 16): a chip's count is plain text beside the label, one step quieter than the label, no pill (was the selection-counter pill). Filter and suggestion chips. */
+.ifs-chip.is-selected .ifs-chip__count{color:var(--color-text-soft-inverse)} /* lowest: selected on hover, Dark 4.80, Light 5.12 */
+.ifs-chip:disabled .ifs-chip__count{color:inherit}
 .ifs-chip__remove{display:inline-flex;border-radius:var(--radius-pill);cursor:pointer}
 /* ChipRow (B5, owner Dec 9): one line, by use. Quick filters (default): the row scrolls sideways, no scrollbar, a --space-600 fade on the side
    that has more (data-fade, set by the kit; the mask uses currentColor, which is opaque, so no colour value), never "+N".

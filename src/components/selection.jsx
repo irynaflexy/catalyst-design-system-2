@@ -616,7 +616,7 @@ function SegmentedControl({ options = [], value, defaultValue, onChange, size = 
 
 // Figma: chips (832:235895)
 // Props: children = label, selected/defaultSelected/onChange(selected) (Figma Select=True|False), iconLeft, iconRight (icon names),
-// indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma show-counter; drawn as plain text beside the label in the label colour, no pill: KF-2, owner Dec 16), onRemove (input chips: the ✕, default
+// indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma show-counter; drawn as plain text beside the label, one step quieter than the label, no pill: KF-2 C, owner Dec 16), onRemove (input chips: the ✕, default
 // system-close; Delete/Backspace also removes; its name is "Remove {label}", SO-5), disabled, state hover|pressed|focus.
 // kind (C-3, owner Dec 8: chips that behave differently are told apart):
 //   selection (default): a filter value that toggles on and off (aria-pressed);

@@ -57,7 +57,7 @@
 --color-text-focus:var(--palette-info-300);
 --color-text-accent-purple:var(--palette-purple-400); /* Dec 3 (owner, Y): purple 400 #9c85f9, 4.66 on a hovered card in a card (purple 450 was 4.39 there; C4: #8366f7 was 3.56) */
 --color-text-inverse:var(--palette-core-0); /* the label on light fills: the primary button, light chart slots, light chips (not reserved: read across the kit; TD-5, Dec 1) */
---color-text-soft-inverse:var(--palette-core-300); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-text-soft-inverse:var(--palette-core-300); /* the Chip count on a selected chip (KF-2 C, owner Dec 16); first kit use of this Figma role (TK-27) */
 --color-text-softer-inverse:var(--palette-core-550); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-text-disabled-inverse:var(--palette-core-750);
 --color-text-info:var(--palette-info-300);

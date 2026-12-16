@@ -60,7 +60,7 @@
 --color-text-focus:var(--palette-info-700); /* info 600 is 4.34 on a hovered row in a modal */
 --color-text-accent-purple:var(--palette-purple-600); /* #6952c6 */
 --color-text-inverse:var(--palette-core-1000); /* label on dark fills (the primary button, selected chip) */
---color-text-soft-inverse:var(--palette-core-750); /* reserved; = Dark soft */
+--color-text-soft-inverse:var(--palette-core-850); /* the Chip count on a selected chip (KF-2 C, owner Dec 16): core 850, one step lighter than Dark soft so it passes on the selected hover fill (core 750 was 4.50) */
 --color-text-softer-inverse:var(--palette-core-600); /* reserved; = Dark softer */
 --color-text-disabled-inverse:var(--palette-core-300); /* = Dark disabled */
 --color-text-info:var(--palette-info-700);
