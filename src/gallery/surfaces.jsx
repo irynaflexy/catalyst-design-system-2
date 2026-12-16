@@ -50,7 +50,13 @@ export default IFS_GALLERY;
     <Row label="someone else’s event (avatar)"><ToastNotification avatar={{ initials: 'MC', name: 'Mia Chen' }} title="Mia Chen approved Substation 12 rebuild" /></Row>
     <Row label="status warning"><ToastNotification status="warning" title="Item can’t be added here" /></Row>
     <Row label="status error"><ToastNotification status="error" title="Upload failed" primaryAction={{ label: 'Try again' }} /></Row>
+    <Row label="progress + onCancel (F-5 B)"><ToastNotification title="Re-scoring 1,621 investments…" progress={{ value: 40 }} onCancel={() => {}} onClose={() => {}} /></Row>
+    <Row label="progress valueText"><ToastNotification title="Importing spend forecasts…" progress={{ value: 42, valueText: '520 of 1,240' }} onCancel={() => {}} onClose={() => {}} /></Row>
     <Live><Button type="primary" onClick={() => IFS.toast({ title: 'Investment archived', primaryAction: { label: 'Undo' } })}>Show toast</Button></Live>
+    <Live><Button type="secondary" onClick={() => ['Couldn’t save the spend forecast', 'Couldn’t save the cost range', 'Value model is out of date', 'Couldn’t save the risk notes', 'Two alternatives have no timing']
+      .forEach((title, i) => IFS.toast({ status: i === 2 || i === 4 ? 'warning' : 'error', title }))}>Show 5 toasts (3 show, “+2 more”, F-4 A)</Button></Live>
+    <Live><Button type="secondary" onClick={() => { let v = 0; const id = IFS.toast({ title: 'Re-scoring 1,621 investments…', progress: { value: 0 }, onCancel: () => clearInterval(t) });
+      const t = setInterval(() => { v += 10; if (v >= 100) { clearInterval(t); IFS.toast.dismiss(id); IFS.toast({ title: '1,621 investments re-scored' }); } else IFS.toast.update(id, { progress: { value: v } }); }, 600); }}>Start a progress toast (F-5 B)</Button></Live>
   </> });
 
   IFS_GALLERY.push({ name: 'Modal', figma: 'modal-organism (4169:208596) + overlay-background (338:21403)', render: () => <SurfDemoModal /> });

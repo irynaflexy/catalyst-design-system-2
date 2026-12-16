@@ -466,7 +466,7 @@ function DocumentsFeedback({ controller: c, top }) {
     let armed = false;
     const t = setTimeout(() => { armed = true; }, 0);
     const next = e => {
-      if (!armed || (ref.current && ref.current.contains(e.target)) || (e.target.closest && e.target.closest('.ifs-modal'))) return;
+      if (!armed || (ref.current && ref.current.contains(e.target)) || (e.target.closest && e.target.closest('.ifs-modal, .ifs-snackbar-stack__more'))) return; // F-4 A: opening the folded toasts is not a next action
       alerts.forEach(a => c.dismiss(a.id));
     };
     document.addEventListener('pointerdown', next, true); document.addEventListener('keydown', next, true);

@@ -299,11 +299,17 @@ function Alert(props) {
 // secondaryAction / primaryAction = { label, onClick } (both Secondary S since Dec 10: a notification never adds a Primary, rule 14.2;
 // add iconLeft, e.g. Undo → 'arrow-back-up'),
 // onClose (the close icon-button, "Dismiss"; showClose=false hides it). children = one body line, only when it helps (owner Dec 10: e.g. why an upload was refused; was title only); it starts under the title.
+// Progress toast (F-5 B, owner Dec 16; rule 8.23: what is running and how far): title = what is running ("Re-scoring 1,621 investments…"),
+// progress = { value 0–100, valueText (e.g. "520 of 1,240", replaces the %), indeterminate } draws the kit ProgressBar under the text
+// (its accessible name is the title; announced politely at 25 / 50 / 75 / 100 %), onCancel adds a Secondary S "Cancel" (cancelLabel) before
+// any other action. Through IFS.toast it stays until the job ends (the page closes it or shows the result toast) or the user closes it;
+// IFS.toast.update(id, { progress }) moves the bar.
 // Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The ToastNotification has no live role of its own (G5): the
 // message reaches screen readers through IFS.announce (the always-present live regions, rule 9.19), so it is never read twice or missed.
-function ToastNotification({ title, children, avatar, status: s, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest }) {
+function ToastNotification({ title, children, avatar, status: s, secondaryAction, primaryAction, progress, onCancel, cancelLabel = 'Cancel', onClose, showClose = true, className, ...rest }) {
   const status = s === 'danger' ? 'error' : s; // C1 status word
   const icon = (status === 'warning' || status === 'error') && SURF_STATUS_ICON[status];
+  const p = progress == null ? null : typeof progress === 'number' ? { value: progress } : progress;
   return (
     <div className={IFS.cx('ifs-snackbar', icon && `ifs-snackbar--${status}`, className)} {...rest}>
       {avatar && <span className="ifs-snackbar__lead"><IFS.Avatar size="m" {...avatar} /></span>}
@@ -314,7 +320,12 @@ function ToastNotification({ title, children, avatar, status: s, secondaryAction
           {children != null && <div className="ifs-snackbar__desc">{children}</div>}
         </div>
       </div>
-      {(secondaryAction || primaryAction) && <div className="ifs-snackbar__actions">
+      {p && <div className="ifs-snackbar__progress">
+        <IFS.ProgressBar value={p.value} indeterminate={p.indeterminate} valueText={p.valueText} showValue={p.valueText == null}
+          label={textOf(title) || 'Progress'} announce={p.announce !== false} />
+      </div>}
+      {(secondaryAction || primaryAction || onCancel) && <div className="ifs-snackbar__actions">
+        {onCancel && <IFS.Button type="secondary" size="s" onClick={onCancel}>{cancelLabel}</IFS.Button>}
         {secondaryAction && <IFS.Button type="secondary" size="s" iconLeft={secondaryAction.iconLeft} disabled={secondaryAction.disabled} disabledReason={secondaryAction.disabledReason} onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button>}
         {primaryAction && <IFS.Button type="secondary" size="s" iconLeft={primaryAction.iconLeft} disabled={primaryAction.disabled} disabledReason={primaryAction.disabledReason} onClick={primaryAction.onClick}>{primaryAction.label}</IFS.Button>}
       </div>}
@@ -349,7 +360,9 @@ function surfDismissToast(id) {
   surfToasts.list = surfToasts.list.map(t => (t.id === id ? { ...t, leaving: true } : t)); surfToastEmit();
   setTimeout(() => { surfToasts.list = surfToasts.list.filter(t => t.id !== id); surfToastEmit(); }, IFS.motionMs('--motion-duration-50', 50));
 }
-const hasAction = t => !!(t.primaryAction || t.secondaryAction);
+// A progress toast (F-5 B) is not an action toast: Cancel never makes it close on the next command or replace an Undo toast
+const isProgress = t => t.progress != null;
+const hasAction = t => !isProgress(t) && !!(t.primaryAction || t.secondaryAction);
 // A command elsewhere closes every action toast that is past its minimum and not held.
 const toastCommandSubs = new Set();
 function surfToastCommand() { [...toastCommandSubs].forEach(f => f()); }
@@ -419,12 +432,14 @@ function useToastTiming({ action, duration, onClose, order, restart, stay }) {
 }
 function SurfToastItem({ t }) {
   const close = () => surfDismissToast(t.id);
-  const hold = useToastTiming({ action: hasAction(t), duration: t.duration, onClose: close, order: t.order, restart: t.restart, stay: t.status === 'warning' || t.status === 'error' || t.status === 'danger' });
+  const hold = useToastTiming({ action: hasAction(t), duration: t.duration, onClose: close, order: t.order, restart: t.restart,
+    stay: t.status === 'warning' || t.status === 'error' || t.status === 'danger' || isProgress(t) }); // F-5 B: a progress toast stays while the job runs
   const wrap = a => a && { ...a, onClick: e => { a.onClick && a.onClick(e); close(); } };
-  const { id, order, duration, description, leaving, announce, restart, ...props } = t;
+  const { id, order, duration, description, leaving, announce, restart, onCancel, ...props } = t;
   return (
     <div className={leaving ? 'is-leaving' : undefined} {...hold}>
-      <ToastNotification {...props} primaryAction={wrap(t.primaryAction)} secondaryAction={wrap(t.secondaryAction)} onClose={close}>{description}</ToastNotification>
+      <ToastNotification {...props} primaryAction={wrap(t.primaryAction)} secondaryAction={wrap(t.secondaryAction)}
+        onCancel={onCancel && (e => { onCancel(e); close(); })} onClose={close}>{description}</ToastNotification>
     </div>
   );
 }
@@ -438,6 +453,38 @@ function floatTop() {
   return Math.round(b);
 }
 IFS.floatTop = floatTop;
+// F-4 A (owner Dec 16): at most 3 toasts show; older ones fold into a "+n more" item at the bottom of the stack (a Tertiary S button,
+// aria-expanded; its name says what it holds: "+2 more notifications"). Pressing it shows them all ("Show fewer" folds them again), announced
+// politely. It counts every toast in the one stack (IFS.toast and patterns' own, Documents feedback), newest = the latest to arrive;
+// a toast that holds keyboard focus is never folded away. Folded toasts keep their timing (an info toast can close while folded).
+const TOAST_MAX = 3;
+function foldToastStack(host) {
+  const seen = new WeakMap(); let seq = 0, expanded = false, busy = false;
+  const box = document.createElement('div'); box.className = 'ifs-snackbar-stack__more'; box.hidden = true; host.appendChild(box);
+  const root = ReactDOM.createRoot(box);
+  const toggle = n => { expanded = !expanded; update(); if (IFS.announce) IFS.announce(expanded ? `Showing all ${n} notifications` : `${n - TOAST_MAX} ${n - TOAST_MAX === 1 ? 'notification' : 'notifications'} folded`); };
+  const update = () => {
+    if (busy) return; busy = true;
+    const toasts = [...host.querySelectorAll('.ifs-snackbar')].filter(el => !el.closest('.is-leaving') && !box.contains(el));
+    toasts.slice().reverse().forEach(el => { if (!seen.has(el)) seen.set(el, ++seq); }); // several at once: the stack is newest on top, so the lowest is oldest
+    toasts.sort((a, b) => seen.get(b) - seen.get(a)); // newest first
+    if (toasts.length <= TOAST_MAX) expanded = false;
+    const a = document.activeElement;
+    toasts.forEach((el, i) => {
+      let t = el; while (t.parentElement && t.parentElement !== host && getComputedStyle(t.parentElement).display !== 'contents') t = t.parentElement;
+      t.toggleAttribute('data-ifs-folded', !expanded && i >= TOAST_MAX && !(a && t.contains(a)));
+    });
+    const extra = toasts.length - TOAST_MAX;
+    host.classList.toggle('is-expanded', expanded);
+    box.hidden = extra <= 0;
+    if (host.lastElementChild !== box && !box.contains(a)) host.appendChild(box); // the item stays last (in the Tab order too)
+    root.render(extra > 0 ? <IFS.Button type="tertiary" size="s" iconRight={expanded ? 'arrow-chevron-up' : 'arrow-chevron-down'} aria-expanded={expanded}
+      onClick={() => toggle(toasts.length)}>{expanded ? 'Show fewer' : `+${extra} more`}<span className="ifs-sr-only">{extra === 1 && !expanded ? ' notification' : ' notifications'}</span></IFS.Button> : null);
+    busy = false;
+  };
+  const mine = r => box.contains(r.target) || (r.target === host && (r.type === 'attributes' || [...r.addedNodes, ...r.removedNodes].every(n => n === box))); // its own changes
+  new MutationObserver(recs => { if (!recs.every(mine)) update(); }).observe(host, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+}
 // C3: ONE stack element for every message (toasts, Documents feedback, live notifications), so two can never overlap.
 // IFS.snackbarHost() returns it; patterns render into it with a portal. Its top is measured each time a message arrives.
 function snackbarHost() {
@@ -446,6 +493,7 @@ function snackbarHost() {
     surfToasts.host = document.createElement('div');
     surfToasts.host.className = 'ifs-snackbar-stack';
     document.body.appendChild(surfToasts.host);
+    foldToastStack(surfToasts.host);
   }
   return surfToasts.host;
 }
@@ -499,6 +547,8 @@ function surfToast(opts) {
   return id;
 }
 surfToast.dismiss = surfDismissToast;
+// update(id, patch): change a toast that is showing, e.g. a progress toast's { progress } (F-5 B); not announced again.
+surfToast.update = (id, patch) => { if (!surfToasts.list.some(t => t.id === id)) return; surfToasts.list = surfToasts.list.map(t => (t.id === id ? { ...t, ...patch } : t)); surfToastEmit(); };
 surfToast.command = surfToastCommand;
 // Hook form: const show = useToast(); show({ title: 'Saved' })
 function useToast() { return surfToast; }

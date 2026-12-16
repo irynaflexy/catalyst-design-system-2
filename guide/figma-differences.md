@@ -211,6 +211,8 @@ From the pattern pull requests' PROBLEMS.md lists, decided on the Dec 16 proposa
 |---|---|---|---|
 | Side nav expanded over the content below 1024 (F-1 A; `AppShell`, `SideNav`) | the side nav fill only (Light: none, on the page) | the floating glass, as an over panel: `--color-surface-elevation-1` (Light `--color-surface-elevation-2`) + `--blur-glass` | draw the expanded-over state with the glass and blur |
 | Breadcrumb trail (F-3 B; `Breadcrumb`) | the trail in a box (fill + soft edge) | no fill or edge, folded or not; the "…" stays a ghost S button | drop the box from breadcrumb-organism |
+| Toast stack (F-4 A; `IFS.toast`, the one stack) | no limit | at most 3 show; older ones fold into a "+n more" Tertiary S item at the bottom, which shows them all | draw the folded stack with "+n more" |
+| Progress toast (F-5 B; `ToastNotification progress onCancel`) | none | title (what is running), the kit `ProgressBar` with its %, Secondary S Cancel | add a progress variant to snackbar-organism |
 
 ## Figma clean-up list (archive at the Figma clean-up)
 
