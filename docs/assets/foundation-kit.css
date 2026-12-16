@@ -30,7 +30,7 @@
 .fk-use-inline { display: none; color: var(--color-text-soft); font: var(--font-body-s-regular); }
 .fk-code { font: var(--font-code-s-regular); color: var(--color-text); white-space: nowrap; }
 .fk-ex { display: flex; align-items: center; gap: var(--space-200); flex-wrap: wrap; min-inline-size: 0; }
-.fk-sw { display: inline-block; flex: none; inline-size: var(--size-24); block-size: var(--size-24); border-radius: var(--radius-control); }
+.fk-sw { display: inline-block; flex: none; inline-size: var(--size-24); block-size: var(--size-24); border-radius: var(--radius-control); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); } /* owner Dec 16: a soft edge, so a swatch the colour of the page still shows */
 
 /* Do / don't with a Dark half and a Light half, edge to edge */
 .fk-split .d-dd__stage { padding: 0; align-items: stretch; justify-content: stretch; }

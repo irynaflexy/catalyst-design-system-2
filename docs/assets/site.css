@@ -158,6 +158,8 @@ body:not(.d-ready) .d-content { visibility: hidden; animation: d-show 0s linear 
 .d-chip-sw { position: relative; block-size: var(--size-control-xl); border-radius: var(--radius-mark); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
 .d-chip-sw--alpha { background-image: linear-gradient(90deg, var(--color-surface-page) 50%, var(--color-surface-primary-inverse) 50%); }
 .d-chip-sw > i { position: absolute; inset: 0; border-radius: inherit; }
+/* owner Dec 16: the edge on the colour itself (the fill covered the swatch's own edge), so a swatch the colour of the page still shows */
+.d-chip-sw > i, .d-sw > i { box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
 .d-ramp__labels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-50); font: var(--font-body-s-regular); color: var(--color-text-softer); text-align: center; }
 .d-ramp__labels span { overflow: hidden; text-overflow: clip; white-space: nowrap; }
 .d-families { display: flex; flex-direction: column; gap: var(--space-600); }
