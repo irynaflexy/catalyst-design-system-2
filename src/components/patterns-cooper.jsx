@@ -321,7 +321,7 @@ function ChatCollapsedBar({ type = 'voice', value, defaultValue = '', onChange, 
 
 // Cooper's limits (rule 8.66, decided Nov 26; benchmark A1): one standing Body/S line in text-soft under the chat input, always shown,
 // never dismissible. Not a pattern of its own: ChatPanel draws it (limitsNote; false hides it only where another surface already says it).
-const COOPER_LIMITS = 'Cooper can make mistakes. Check the sources before you decide.';
+const COOPER_LIMITS = 'Cooper can make mistakes. Check the sources.';
 function CooperLimitsNote({ children = COOPER_LIMITS, className, ...rest }) {
   return <p className={IFS.cx('ifs-cooper-limits', className)} {...rest}>{children}</p>;
 }

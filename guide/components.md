@@ -861,7 +861,7 @@ Use: Cooper chat size S — the default when chat opens; quick exchanges.
 Use: Cooper chat size M — enlarged from S for longer threads.
 
 ### chat-full-panel-organism · `ChatFullPanel`
-Use: Cooper chat size L — full workspace with folders and history. `ChatCompactPanel` and `ChatFullPanel` draw Cooper's limits line under the input, not the small collapsed bar (decided Nov 26; "Cooper can make mistakes. Check the sources before you decide.", `CooperLimitsNote`, rule 8.66; `limitsNote` false hides it only where another surface says it).
+Use: Cooper chat size L — full workspace with folders and history. `ChatCompactPanel` and `ChatFullPanel` draw Cooper's limits line under the input, not the small collapsed bar (decided Nov 26; "Cooper can make mistakes. Check the sources.", `CooperLimitsNote`, rule 8.66; `limitsNote` false hides it only where another surface says it).
 
 ### agent-bottom-sheet
 Use: Bottom sheet while Cooper is analysing.
