@@ -29,18 +29,18 @@
 
 
 /* ---------- CommentDrawerCard — comment-drawer-card (1231:170874) ----------
-   380 wide, padding 12/16, gap 8. Hover: --color-background-neutral-soft. Selected: padding 4/8 around an 8px-radius box
-   (--color-background-neutral-soft, --color-border-soft inside, padding 8). Focus: focus ring. */
-.ifs-cdcard{position:relative;box-sizing:border-box;padding:0;cursor:pointer;outline:none;color:var(--color-text)}
+   Figma: a list row (hover neutral soft; selected = an inner bordered box). Kit since 11-C (owner Dec 16): a card with the notification
+   card's fill and steps, a gap between cards; selected = the selected edge on the card, text in place. Focus: focus ring. */
+.ifs-cdcard{position:relative;box-sizing:border-box;padding:0;cursor:pointer;outline:none;color:var(--color-text);
+  border-radius:var(--radius-control);background:var(--color-surface-notification)} /* 11-C (owner Dec 16): each thread is a card with the notification card's look */
 .ifs-cdcard__box{display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-inset) var(--space-inset)}
-.ifs-cdcard:hover,.ifs-cdcard[data-state=hover],.ifs-cdcard--menu{background:var(--color-state-hover)} /* rule 7.1: hover 8, pressed 5 */
-.ifs-cdcard:active{background:var(--color-state-pressed)}
-.ifs-cdcard--selected,.ifs-cdcard--selected:hover{background:none;padding:var(--space-100) var(--space-200)}
-.ifs-cdcard--selected .ifs-cdcard__box{padding:var(--space-200);border-radius:var(--radius-card);
-  background:var(--color-background-neutral-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
-.ifs-cdcard__open{position:absolute;inset:0;z-index:0;margin:0;padding:0;border:0;border-radius:var(--radius-card);background:none;cursor:pointer;outline:none}
+.ifs-cdcard:hover,.ifs-cdcard[data-state=hover],.ifs-cdcard--menu{background:var(--color-surface-notification-hover)}
+.ifs-cdcard:active{background:var(--color-surface-notification-pressed)}
+/* Selected (the thread open beside the drawer): the card keeps its place and gets the selected edge; the text doesn't move (11-C) */
+.ifs-cdcard--selected .ifs-cdcard__box{border-radius:var(--radius-control);box-shadow:inset 0 0 0 var(--border-width-selected) var(--color-border-strong)}
+.ifs-cdcard__open{position:absolute;inset:0;z-index:0;margin:0;padding:0;border:0;border-radius:var(--radius-control);background:none;cursor:pointer;outline:none}
 .ifs-cdcard__buttons{position:relative;z-index:1} /* ⋯ and Resolve sit above the open button */
-.ifs-cdcard:has(> .ifs-cdcard__open:focus-visible),.ifs-cdcard[data-state=focus]{border-radius:var(--radius-card);box-shadow:var(--focus-ring-inset)}
+.ifs-cdcard:has(> .ifs-cdcard__open:focus-visible),.ifs-cdcard[data-state=focus]{box-shadow:var(--focus-ring)}
 .ifs-cdcard__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200);height:var(--size-32)}
 .ifs-cdcard__avatars{display:flex;align-items:center}
 .ifs-cdcard__avatars > * + *{margin-inline-start:calc(-1 * var(--space-200))}
@@ -66,12 +66,12 @@
 .ifs-ccallout > .ifs-thread{max-height:inherit}
 
 /* ---------- CommentsPanel (Drawer) ---------- */
-.ifs-cpanel{height:100%}
+.ifs-cpanel{height:100%;background:var(--color-surface-notification-tray)} /* 11-C (owner Dec 16): the notification tray's surface (Light lavender, so the white cards show; Dark the same level-2 glass) */
 .ifs-cpanel .ifs-drawer__content{gap:0;padding:0} /* full-bleed list: the comment rows carry their own padding */
 .ifs-cpanel .ifs-segmented{width:100%;box-sizing:border-box}
 .ifs-cpanel .ifs-segmented > *{flex:1 1 0}
 .ifs-cpanel__search{flex:none;padding:var(--space-inset)}
-.ifs-cpanel__list{display:flex;flex-direction:column}
+.ifs-cpanel__list{display:flex;flex-direction:column;gap:var(--space-200);padding:0 var(--space-inset) var(--space-inset)} /* 11-C: cards with a gap, inside the drawer's inset */
 .ifs-cpanel__empty{padding:var(--space-inset)}
 /* G2 (Nov 25): the Cooper pin moves to cooper 600 so its white text passes.
    11-P1 B (owner Dec 16): the preview text follows the pin's fill: all white on the solid unread and Cooper pins; the text roles on the read glass */
