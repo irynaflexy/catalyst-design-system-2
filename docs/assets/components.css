@@ -26,10 +26,10 @@ details.d-code-more[open] > summary { margin-block-end: var(--space-300); }
 .d-code-wrap > [data-copy-code] { position: absolute; inset-block-start: var(--space-200); inset-inline-end: var(--space-200); }
 .d-code-wrap pre.d-code { max-block-size: 28rem; overflow: auto; white-space: pre; overflow-wrap: normal; padding-inline-end: var(--space-1000); }
 .d-kitnotes { display: flex; flex-direction: column; gap: var(--space-200); color: var(--color-text-soft); }
-.d-kitnotes p { max-inline-size: none; overflow-wrap: anywhere; }
+.d-kitnotes p { overflow-wrap: anywhere; } /* the reading column, like every p (owner Dec 15; was max-inline-size: none) */
 .d-table--props td:first-child, .d-table--props td:nth-child(2) { white-space: nowrap; }
 .d-table--props td:nth-child(2) code { white-space: normal; overflow-wrap: anywhere; }
-.d-rulelist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-200); }
+.d-rulelist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-200); max-inline-size: var(--font-measure); }
 .d-rulelist li { display: flex; gap: var(--space-300); color: var(--color-text-soft); }
 .d-rulelist li > a:first-child { flex: none; min-inline-size: 4.5rem; color: var(--color-text-softer); }
 .d-tokgroup { display: flex; flex-direction: column; gap: var(--space-200); }
@@ -140,7 +140,7 @@ details.d-code-more[open] > summary { margin-block-end: var(--space-300); }
 .d-anatomy { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--space-300); margin: 0; padding: 0; list-style: none; }
 .d-anatomy li { display: flex; flex-direction: column; gap: var(--space-100); padding: var(--space-400); border-radius: var(--radius-card); background: var(--color-surface-raised); }
 .d-anatomy li span { color: var(--color-text-soft); }
-.d-steps { margin: 0; padding-inline-start: var(--space-600); display: flex; flex-direction: column; gap: var(--space-300); color: var(--color-text-soft); }
+.d-steps { margin: 0; padding-inline-start: var(--space-600); display: flex; flex-direction: column; gap: var(--space-300); color: var(--color-text-soft); max-inline-size: var(--font-measure); }
 .d-steps li::marker { color: var(--color-text-softer); font-variant-numeric: var(--font-numeric); }
 .d-inprogress { display: flex; gap: var(--space-300); align-items: flex-start; padding: var(--space-400); border-radius: var(--radius-card); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); color: var(--color-text-soft); }
 
