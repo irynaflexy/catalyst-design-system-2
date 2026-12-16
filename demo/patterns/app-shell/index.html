@@ -110,7 +110,7 @@ function useShellChrome(stage) {
     <DisplaySettings open={settings} onClose={() => setSettings(false)} />
     <Tray open={tray} onOpenChange={setTray} anchor={bell} />
   </>;
-  return { navBar, overlays };
+  return { navBar, overlays, trayOpen: tray };
 }
 
 /* ---------- Value › Strategy frameworks: a broad page ---------- */
@@ -137,7 +137,7 @@ const FW_TABS = { variant: 'tabs', items: [
   { value: 'archived', label: 'Archived', match: r => r.status.label === 'Archived' },
 ] };
 function ScreenList({ height }) {
-  const { navBar, overlays } = useShellChrome('value');
+  const { navBar, overlays, trayOpen } = useShellChrome('value');
   const [rows, setRows] = useState(FRAMEWORKS);
   const [nav, setNav] = useState('sf');
   const columns = [
@@ -149,7 +149,7 @@ function ScreenList({ height }) {
   return <>
     <IFS.AppShell height={height} title="Strategy frameworks" module="Value" navBar={navBar}
       sideNav={<IFS.SideNav title="Value" items={VALUE_NAV} value={nav} defaultExpanded={['vm']} onSelect={id => { setNav(id); if (id !== 'sf') toast('This page isn’t part of this prototype'); }} />}
-      cooper={{ prompts: ['Which framework changed most?', 'Summarise the FY28 draft'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
+      cooper={{ showPrompts: !trayOpen /* P-9: hide the floating prompts while the tray is open */, prompts: ['Which framework changed most?', 'Summarise the FY28 draft'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
       <div className="pg pg--wide">
         <IFS.DataTable variant="standard" rows={rows} onRowsChange={setRows} filterTabs={FW_TABS} columns={columns}
           pageTop={{ title: 'Strategy frameworks', description: 'Published, draft and archived strategy frameworks',
@@ -179,13 +179,13 @@ const INVESTMENTS = [
   { id: 'INV-4131', name: 'Hillside switchgear replacement', status: { type: 'warning', label: 'Needs revision' }, spend: '$3.4M', start: 'Oct 2027' },
 ];
 function ScreenPlan({ height }) {
-  const { navBar, overlays } = useShellChrome('plan');
+  const { navBar, overlays, trayOpen } = useShellChrome('plan');
   const [node, setNode] = useState('el-d');
   const [tab, setTab] = useState('investments');
   return <>
     <IFS.AppShell height={height} title="Electrical distribution" module="Plan" navBar={navBar}
       sideNav={<IFS.SideNav title="Plan" icons size="s" items={PLAN_TREE} value={node} defaultExpanded={['all', 'el']} onSelect={id => { setNode(id); if (id !== 'el-d') toast('This portfolio isn’t part of this prototype'); }} />}
-      cooper={{ prompts: ['What is over budget in FY28?', 'Which investments slipped?'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
+      cooper={{ showPrompts: !trayOpen /* P-9: hide the floating prompts while the tray is open */, prompts: ['What is over budget in FY28?', 'Which investments slipped?'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
       <div className="pg pg--wide">
         <IFS.Stack gap="page-gap">
           <IFS.PageHeader title="Electrical distribution" description="Investments planned for FY27–FY31"
@@ -217,7 +217,7 @@ const VERSIONS = [
   { id: 'v1', title: 'Version 1', description: 'Created', author: { initials: 'AR', name: 'Alex Rivera' }, time: 'Nov 30', activity: [] },
 ];
 function ScreenRecord({ height }) {
-  const { navBar, overlays } = useShellChrome('plan');
+  const { navBar, overlays, trayOpen } = useShellChrome('plan');
   const [page, setPage] = useState('overview');
   const [panel, setPanel] = useState(false);
   const [activity, setActivity] = useState(false);
@@ -273,7 +273,7 @@ const PINS = [
 ];
 const RISK = { danger: 'High risk', warning: 'Medium risk', neutral: 'Low risk' };
 function ScreenMap({ height }) {
-  const { navBar, overlays } = useShellChrome('explore');
+  const { navBar, overlays, trayOpen } = useShellChrome('explore');
   const [view, setView] = useState({ x: 0, y: 40, zoom: 1 });
   const [picked, setPicked] = useState(null);
   const [panelOpen, setPanelOpen] = useState(true);
@@ -320,13 +320,13 @@ function DisplayForm() {
   </IFS.Stack>;
 }
 function ScreenSettings({ height }) {
-  const { navBar, overlays } = useShellChrome(null);
+  const { navBar, overlays, trayOpen } = useShellChrome(null);
   const [page, setPage] = useState('profile');
   const item = SETTINGS_NAV.find(n => n.id === page);
   return <>
     <IFS.AppShell height={height} title={item.label} module="User settings" navBar={navBar}
       sideNav={<IFS.SideNav title="User settings" items={SETTINGS_NAV} value={page} onSelect={setPage} />}
-      cooper={{ prompts: ['What needs attention?', 'What changed recently?'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
+      cooper={{ showPrompts: !trayOpen /* P-9: hide the floating prompts while the tray is open */, prompts: ['What needs attention?', 'What changed recently?'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
       <div className="pg">
         <IFS.Stack gap="page-gap">
           <IFS.PageHeader title={item.label} />

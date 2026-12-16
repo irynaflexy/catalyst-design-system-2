@@ -10,11 +10,11 @@
 - **P-2 · Avatar as a trigger · Resolved with P-1.** With no menu there is no aria-expanded to carry: the kit Avatar with onClick is a real button named "User settings". No component change needed.
 - **P-3 · Record page, panels · Resolved (owner Dec 16).** One right panel at a time: opening a panel closes the one that is open (Activity closes System confidence and back). A Drawer doesn't count: it can open over a right panel.
 
-- **P-12 · Nav bar end · Settings (gear) and User settings overlap.** The gear opens a Display settings dialog (theme, density, shortcuts); the same options now live in User settings › Display and accessibility, and the Figma nav bar shows no gear. · Options: A) the gear opens system settings (admin), Display moves to User settings only; B) remove the gear; C) keep both. · Skipped this round (owner Dec 16): any option needs a NavBar component change, and component changes are on hold. The gear stays as it is.
+- **P-12 · Nav bar end · Settings (gear) and User settings · Resolved (owner Dec 16): keep as is.** The gear stays and opens Display settings; User settings opens from the avatar. Both are already in use.
 
 ## Skipped: needs a component change
 
-Component changes are on hold this round (owner Dec 16). Items that can only be fixed in a component are skipped, not worked around: P-7, P-10, P-12.
+Component changes are on hold this round (owner Dec 16). Items that can only be fixed in a component are skipped, not worked around: P-7, P-10.
 
 ## Scope items not built
 
@@ -26,7 +26,7 @@ Component changes are on hold this round (owner Dec 16). Items that can only be 
 
 - **P-7 · EntityHeader at 1440 with the side nav open · StageProgress folds into "Progress: show steps".** The header is under 1100 wide. · Most people on a laptop never see the steps. · Options: A) fold the record side nav by default on records; B) lower the fold point; C) accept. · Suggestion: ask the owner.
 - **P-8 · Stat cards with the push panel open · They wrap 3 + 1.** · Fine, but the push panel squeezes the grid. · Suggestion: accept; note for page templates.
-- **P-9 · Notification tray vs Cooper floating prompts · The tray covers the Cooper prompts.** · Suggestion: hide the floating prompts while a right overlay is open.
+- **P-9 · Notification tray vs Cooper floating prompts · Resolved (Dec 16).** The floating prompts hide while the tray is open (AppShell `cooper.showPrompts`); the orb stays. Pattern-level, no component change.
 - **P-10 · Breadcrumb in the record · draws a bordered box when it folds.** · Looks heavier than the header. · Suggestion: check with the kit team.
 - **P-11 · Global search · the nav bar's search button only shows a toast here.** The full pattern is in `../global-search/`.
 
