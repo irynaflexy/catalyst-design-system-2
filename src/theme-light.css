@@ -2,8 +2,9 @@
    Base: the Figma Light mode ("2. Colours semantic"), mapped onto the kit's colour roles. Every role points to an EXISTING palette step
    (foundations/palette.css) or an existing alpha primitive (surface backgrounds and state fills only, rules 1.4 / 7.1). No new step.
    Turn it on with IFS.setTheme('light') (data-theme="light" on <html>, or on any container). Roles that read other roles and the composite
-   tokens (focus ring, elevation, shadows) are restated so they re-resolve inside a Light container. The six diverging data-viz roles keep
-   their Dark values by inheritance (restating them would override [data-diverging="red-green"]; they already suit a light card).
+   tokens (focus ring, elevation, shadows) are restated so they re-resolve inside a Light container. The diverging data-viz roles keep
+   their Dark values by inheritance, except the two palest steps of each side (12-X4 B, owner Dec 16: one band deeper in Light so they pass 3:1),
+   restated at the end of this file for both diverging pairs.
    Loaded after every component stylesheet (components/index.js), so the Light component rules at the end win over the Dark defaults.
    Decisions: rule 1.5 (Light theme) in guide/rules.md. */
 [data-theme="light"]{
@@ -67,8 +68,8 @@
 --color-text-info:var(--palette-info-700);
 --color-text-link:currentColor; /* restated */
 --color-text-success:var(--palette-success-800); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 4.05 -> 6.93 (Dec 3 draft: success-700) */
---color-text-danger:var(--palette-danger-600); /* #c81b23 */
---color-text-badge-danger:var(--palette-danger-700); /* 7-B1 B (owner Dec 10): one step darker than --color-text-danger, for the badge on hovered and pressed rows */
+--color-text-danger:var(--palette-danger-700); /* 12-X3 B (owner Dec 16): one step stronger (was danger 600), so red text keeps 4.5:1 on hovered and pressed cards */
+--color-text-badge-danger:var(--palette-danger-700); /* 7-B1 B (owner Dec 10); since 12-X3 B (Dec 16) the same step as --color-text-danger in Light */
 --color-text-badge-info:var(--palette-info-800); /* 7-B1 B (owner Dec 10): one step darker than --color-text-info */
 --color-text-warning:var(--palette-warning-800); /* warning 700 is 4.0 on the modal (D4) */
 --color-text-on-solid:var(--palette-core-1000);
@@ -469,3 +470,11 @@
 /* Panel items (LIGHT-ITEMS D, owner Dec 14): in Light, notification cards and version history cards stand out by a slight shadow (--elevation-1),
    no outline; fills stay --color-surface-notification (white 60 / 75 / 50). The keyboard ring (data.css, activity.css) still replaces it on focus. Dark unchanged. */
 [data-theme="light"] :is(.ifs-notification,.ifs-version__card){box-shadow:var(--elevation-1)}
+
+/* 12-X4 B (owner Dec 16): in Light the minor and moderate diverging steps go one band deeper (existing steps), so the minor bins pass 3:1 on a light card.
+   Restated for the red-green pair too, so [data-diverging="red-green"] still wins inside a Light container. */
+[data-theme="light"]{--color-data-viz-diverging-negative-1:var(--palette-data-viz-azure-4);--color-data-viz-diverging-negative-2:var(--palette-data-viz-azure-3);
+  --color-data-viz-diverging-positive-1:var(--palette-data-viz-rose-4);--color-data-viz-diverging-positive-2:var(--palette-data-viz-rose-3)}
+[data-theme="light"][data-diverging="red-green"],[data-diverging="red-green"] [data-theme="light"],[data-theme="light"] [data-diverging="red-green"]{
+  --color-data-viz-diverging-negative-1:var(--palette-data-viz-green-4);--color-data-viz-diverging-negative-2:var(--palette-data-viz-green-3);
+  --color-data-viz-diverging-positive-1:var(--palette-data-viz-red-4);--color-data-viz-diverging-positive-2:var(--palette-data-viz-red-3)}
