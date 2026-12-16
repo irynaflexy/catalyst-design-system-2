@@ -309,6 +309,16 @@
     h(SettingsDialog),
     reviewAllowed ? h(ReviewSwitch) : null, h('span', { className: 'd-version' }, h(IFS.Badge, { color: 'white', size: 's' }, KIT_VERSION)));
   ReactDOM.createRoot(top).render(h(IFS.NavBar, { stages, value: SECTION, logo, actions, collapseBelow: 1180 }));
+
+  /* Link cards (owner Dec 15): a <ul class="d-cards"> of <li><a href>Title</a><span>Description</span></li> shows each item as the
+     kit's content card (Card, kind content: title, description, arrow-right, href opens the page), three across. The plain list
+     stays in the HTML for search and for anyone without scripts; each item keeps its list semantics. */
+  document.querySelectorAll('ul.d-cards > li').forEach(li => {
+    const a = li.querySelector('a'), d = li.querySelector(':scope > span');
+    if (!a || !IFS.Card) return;
+    li.classList.add('d-cards__item');
+    ReactDOM.createRoot(li).render(h(IFS.Card, { title: a.textContent.trim(), description: d ? d.textContent.trim() : undefined, href: a.getAttribute('href'), iconRight: 'arrow-right' }));
+  });
   document.addEventListener('keydown', e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); openSearch(); }
