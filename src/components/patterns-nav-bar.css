@@ -161,6 +161,10 @@
 .ifs-notification-tray .ifs-drawer__content{gap:var(--space-stack)}
 /* The category tabs (owner Dec 10): one line that scrolls sideways when the tabs don't fit, as the quick-filter ChipRow (.ifs-chip-row--scroll:
    no scrollbar, the fade on the side that has more); never wrapped or squeezed. When they fit, they share the width. */
+/* F-6 A (owner Dec 16): the filter opens in the kit Popover under the filter button (4 below, end edges lined up: .ifs-popover-anchor). A FilterPanel
+   is its own level 2 surface (glass, edge, header), so the popover around it draws nothing of its own */
+.ifs-notification-tray__filter--panel.ifs-popover{min-width:0;max-height:none;overflow:visible;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.ifs-notification-tray__filter--panel > .ifs-popover__content{padding:0;overflow:visible}
 .ifs-notification-tray__tabs{display:flex;min-width:0}
 .ifs-notification-tray__tabs .ifs-segmented--full{width:max-content;min-width:100%}
 .ifs-notification-tray__tabs .ifs-segmented--full .ifs-segmented__item{flex:1 0 auto;white-space:nowrap}

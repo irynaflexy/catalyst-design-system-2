@@ -295,9 +295,13 @@ function SideNavTree({ tree = [], sections = [], ...rest }) {
 // Empty (dev-notes 5-0-19, 5-1-20): pass empty, one line and a link to settings; each category has its own message.
 // Props: open / defaultOpen / onOpenChange (Esc closes; the bell toggles it), title, tabs ([{ value, label }]), tab / defaultTab / onTabChange,
 // onMarkAllRead, hasUnread (default true), onFilter, filtersApplied, endText, empty (node), children (the cards), height, inline, className, style,
+// filter (F-6 A, owner Dec 16): a node, usually IFS.FilterPanel; the filter button opens it in the kit Popover anchored under the button
+// (--space-100 below it, end edges lined up). A FilterPanel is its own level 2 surface, so the popover adds no second frame. A click inside
+// it never closes the tray; Esc closes the popover first and focus goes back to the filter button. filterOpen / onFilterOpenChange control it;
+// onFilter still fires on the button.
 // anchor (the bell: an element or a ref; a click on it is not an outside click, so the bell can toggle the tray).
 function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notifications', tabs, tab, defaultTab, onTabChange, onMarkAllRead, hasUnread = true,
-  markAllLabel = 'Mark all as read', onFilter, filtersApplied, endText = 'That’s everything from the last 30 days.', empty, children, height, inline,
+  markAllLabel = 'Mark all as read', onFilter, filtersApplied, filter, filterOpen, onFilterOpenChange, endText = 'That’s everything from the last 30 days.', empty, children, height, inline,
   anchor, className, style }) {
   const items = React.Children.toArray(children);
   const tabsRef = React.useRef(null);
@@ -318,7 +322,11 @@ function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notificati
   }, [current]);
   const actions = <>
     {onMarkAllRead && items.length > 0 && <IFS.Button type="tertiary" size="s" disabled={!hasUnread} disabledReason={false} /* AC-U6, rule 9.10: a plain use (owner Dec 10): nothing in view is unread, which the cards show */ onClick={onMarkAllRead}>{markAllLabel}</IFS.Button>}
-    {onFilter && <IFS.FilterButton hasNew={filtersApplied} onClick={onFilter} />}
+    {filter != null
+      ? <IFS.Popover trigger={<IFS.FilterButton hasNew={filtersApplied} onClick={onFilter} />} align="end" showClose={false}
+          open={filterOpen} onOpenChange={onFilterOpenChange} width={React.isValidElement(filter) && filter.type === IFS.FilterPanel ? 'auto' : undefined}
+          className={IFS.cx('ifs-notification-tray__filter', React.isValidElement(filter) && filter.type === IFS.FilterPanel && 'ifs-notification-tray__filter--panel')}>{filter}</IFS.Popover>
+      : onFilter && <IFS.FilterButton hasNew={filtersApplied} onClick={onFilter} />}
   </>;
   return (
     <IFS.Drawer open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange} inline={inline} height={height} title={title}

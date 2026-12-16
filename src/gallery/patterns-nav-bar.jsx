@@ -42,7 +42,10 @@ export default IFS_GALLERY;
     const shown = NOTIFS.filter(n => tab === 'All' || n.category === tab);
     return (
       <div style={{ height: 760, display: 'flex' }}>
-        <IFS.NotificationTray inline tabs={NOTIF_TABS} tab={tab} onTabChange={setTab} onFilter={() => toast('Filters')}
+        <IFS.NotificationTray inline tabs={NOTIF_TABS} tab={tab} onTabChange={setTab}
+          filter={/* F-6 A: opens in the kit Popover under the filter button */ <IFS.FilterPanel kind="categories" title="Sort & filter" groups={[
+            { id: 'sort', label: 'Sort by', kind: 'sort', multiple: false, defaultValue: 'newest', options: [{ value: 'newest', label: 'Newest' }, { value: 'oldest', label: 'Oldest' }] },
+            { id: 'type', label: 'Type', options: [{ value: 'mentions', label: 'Mentions' }, { value: 'approvals', label: 'Approvals' }, { value: 'updates', label: 'Updates' }] }]} />}
           hasUnread={all.some(n => !isRead(n))} onMarkAllRead={() => setReadIds(all.map(n => n.id))}
           empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions and follows show up here." />}>
           {shown.map(n => n.group
