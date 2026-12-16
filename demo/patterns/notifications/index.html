@@ -28,6 +28,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 //  - inline notification: about this page and it blocks you or must not be missed (info, warning, error; never success)
 //  - tray: the bell opens it; updates only, newest first, unread dots, Mark all as read, category tabs, groups
 // One screen (an investment page). "Try the messages" fires each kind. All names and numbers are made up.
+const T = (h, m, dayOffset = 0) => { const t = new Date(); t.setDate(t.getDate() + dayOffset); t.setHours(h, m, 0, 0); return t; }; // made-up times, today
 const { useState, useEffect } = React;
 const STAGES = ['Home', 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l => ({ value: l.toLowerCase(), label: l }));
 function initialTheme() { if (/light/.test(location.hash)) return 'light'; try { return localStorage.getItem('pattern-theme') || 'dark'; } catch (e) { return 'dark'; } }
@@ -36,21 +37,21 @@ const themeNow = () => (document.documentElement.getAttribute('data-theme') === 
 
 const TABS = ['All', 'My work', 'Mentions', 'Collaboration', 'Follows'].map(l => ({ value: l, label: l }));
 const START = [
-  { id: 'g', category: 'My work', avatar: { initials: 'JC', name: 'Jordan Cole' }, title: 'Jordan Cole changed the cost range', details: '$2.0M → $2.6M (+30%)', meta: 'INV-4108 · North substation upgrade', time: '11:20',
+  { id: 'g', category: 'My work', avatar: { initials: 'JC', name: 'Jordan Cole' }, title: 'Jordan Cole changed the cost range', details: '$2.0M → $2.6M (+30%)', meta: 'INV-4108 · North substation upgrade', time: IFS.format.time(T(11, 20)),
     group: [
-      { id: 'g2', category: 'My work', avatar: { initials: 'SP', name: 'Sam Patel' }, title: 'Sam Patel updated the scope', details: '4 feeders → 6 feeders', meta: 'INV-4108 · Overview · Scope', time: '10:43' },
-      { id: 'g3', category: 'My work', avatar: { initials: 'ML', name: 'Morgan Lee' }, title: 'Morgan Lee moved the in-service date', details: 'Mar 2029 → Jun 2029 (+3 months)', meta: 'INV-4108 · Timing', time: '8:45' },
+      { id: 'g2', category: 'My work', avatar: { initials: 'SP', name: 'Sam Patel' }, title: 'Sam Patel updated the scope', details: '4 feeders → 6 feeders', meta: 'INV-4108 · Overview · Scope', time: IFS.format.time(T(10, 43)) },
+      { id: 'g3', category: 'My work', avatar: { initials: 'ML', name: 'Morgan Lee' }, title: 'Morgan Lee moved the in-service date', details: 'Mar 2029 → Jun 2029 (+3 months)', meta: 'INV-4108 · Timing', time: IFS.format.time(T(8, 45)) },
     ] },
-  { id: 'c', category: 'My work', summary: 'Cost, timing and scope changed', details: '3 updates on River crossing cable renewal', meta: 'INV-4113 · River crossing cable renewal', time: '10:52',
+  { id: 'c', category: 'My work', summary: 'Cost, timing, and scope changed', details: '3 updates on River crossing cable renewal', meta: 'INV-4113 · River crossing cable renewal', time: IFS.format.time(T(10, 52)),
     group: [
-      { id: 'c1', category: 'My work', avatar: { initials: 'RB', name: 'Robin Baker' }, title: 'Robin Baker raised the cost estimate', details: '$3.7M → $4.1M (+11%)', meta: 'INV-4113 · Cost', time: '10:52' },
-      { id: 'c2', category: 'My work', avatar: { initials: 'SP', name: 'Sam Patel' }, title: 'Sam Patel moved the start date', details: 'Q4 2027 → Q1 2028', meta: 'INV-4113 · Timing', time: '10:30' },
-      { id: 'c3', category: 'My work', avatar: { type: 'cooper' }, title: 'Cooper updated the scope', details: 'Added 2 river crossings', meta: 'INV-4113 · Scope', time: '9:58' },
+      { id: 'c1', category: 'My work', avatar: { initials: 'RB', name: 'Robin Baker' }, title: 'Robin Baker raised the cost estimate', details: '$3.7M → $4.1M (+11%)', meta: 'INV-4113 · Cost', time: IFS.format.time(T(10, 52)) },
+      { id: 'c2', category: 'My work', avatar: { initials: 'SP', name: 'Sam Patel' }, title: 'Sam Patel moved the start date', details: 'Q4 2027 → Q1 2028', meta: 'INV-4113 · Timing', time: IFS.format.time(T(10, 30)) },
+      { id: 'c3', category: 'My work', avatar: { type: 'cooper' }, title: 'Cooper updated the scope', details: 'Added 2 river crossings', meta: 'INV-4113 · Scope', time: IFS.format.time(T(9, 58)) },
     ] },
-  { id: 'n2', category: 'Mentions', avatar: { initials: 'TK', name: 'Taylor Kim' }, title: 'Taylor Kim mentioned you', details: '“Can you check the Q3 failure rate before Friday?”', meta: 'RSK-0212 · Pump station risk review', time: '9:40' },
-  { id: 'n3', category: 'Collaboration', avatar: { initials: 'ML', name: 'Morgan Lee' }, title: 'Morgan Lee approved the cost estimate', details: 'Step 2 of 3 · Finance review passed', meta: 'INV-4120 · Feeder 12 reconductoring', time: '8:45', read: true },
-  { id: 'n4', category: 'Follows', avatar: { type: 'cooper' }, title: 'Cooper found 4 new risks', details: 'New matches for your followed search “feeder overload”', meta: 'Followed search · Risks', time: '14:30', read: true },
-  { id: 'n5', category: 'Follows', avatar: { initials: 'RB', name: 'Robin Baker' }, title: 'Robin Baker deleted INV-4097', details: 'Removed from the plan', meta: 'INV-4097 · Depot roof renewal', time: 'Tue', read: true, unavailable: true },
+  { id: 'n2', category: 'Mentions', avatar: { initials: 'TK', name: 'Taylor Kim' }, title: 'Taylor Kim mentioned you', details: '“Can you check the Q3 failure rate before Friday?”', meta: 'RSK-0212 · Pump station risk review', time: IFS.format.time(T(9, 40)) },
+  { id: 'n3', category: 'Collaboration', avatar: { initials: 'ML', name: 'Morgan Lee' }, title: 'Morgan Lee approved the cost estimate', details: 'Step 2 of 3 · Finance review passed', meta: 'INV-4120 · Feeder 12 reconductoring', time: IFS.format.time(T(8, 45)), read: true },
+  { id: 'n4', category: 'Follows', avatar: { type: 'cooper' }, title: 'Cooper found 4 new risks', details: 'New matches for your followed search “feeder overload”', meta: 'Followed search · Risks', time: IFS.format.time(T(14, 30)), read: true },
+  { id: 'n5', category: 'Follows', avatar: { initials: 'RB', name: 'Robin Baker' }, title: 'Robin Baker deleted INV-4097', details: 'Removed from the plan', meta: 'INV-4097 · Depot roof renewal', time: IFS.format.date(T(9, 0, -1), { style: 'short' }), read: true, unavailable: true },
 ];
 
 function Tray({ open, onOpenChange, anchor, items, readMap, setReadMap }) {
@@ -65,7 +66,7 @@ function Tray({ open, onOpenChange, anchor, items, readMap, setReadMap }) {
   return <IFS.NotificationTray open={open} onOpenChange={onOpenChange} anchor={anchor} tabs={TABS} tab={tab} onTabChange={setTab}
     onFilter={() => IFS.toast({ title: 'Tray filters aren’t in the DS yet' })}
     hasUnread={inView.some(n => !isRead(n))} onMarkAllRead={() => setRead(inView)}
-    empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions and follows show up here." />}>
+    empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions, and follows show up here." />}>
     {shown.map(n => n.group
       ? <IFS.Card kind="notification" {...card(n)} summary={n.summary} group={n.group.map(card)} onGroupRead={() => setRead([n, ...n.group])} />
       : <IFS.Card kind="notification" {...card(n)} />)}
@@ -102,7 +103,7 @@ function App() {
   // Something done by someone else while you're in the app: a live toast with their avatar, and the same item in the tray.
   const someoneApproves = () => {
     const id = 'live' + (++seq.current);
-    const n = { id, category: 'Collaboration', avatar: { initials: 'TK', name: 'Taylor Kim' }, title: 'Taylor Kim approved North substation upgrade', details: 'All 3 gates are approved. It moves to Plan.', meta: 'INV-4108 · Approvals', time: 'Now' };
+    const n = { id, category: 'Collaboration', avatar: { initials: 'TK', name: 'Taylor Kim' }, title: 'Taylor Kim approved “North substation upgrade”', details: 'All 3 gates are approved. It moves to Plan.', meta: 'INV-4108 · Approvals', time: 'Now' };
     setItems(l => [n, ...l]);
     setFresh(true);
     IFS.toast({ title: n.title, avatar: n.avatar, secondaryAction: { label: 'View', onClick: () => openTray() } });
@@ -111,13 +112,13 @@ function App() {
     setDeferred(true);
     IFS.toast({ title: 'Investment deferred to FY29', secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setDeferred(false); IFS.toast({ title: 'Deferral undone' }); } } });
   };
-  const uploadFails = () => IFS.toast({ status: 'error', title: 'Site survey.pdf wasn’t uploaded', description: 'The file is over 25 MB.', secondaryAction: { label: 'Try again', onClick: () => IFS.toast({ title: 'Site survey.pdf uploaded' }) } });
+  const uploadFails = () => IFS.toast({ status: 'error', title: '“Site survey.pdf” wasn’t uploaded', description: 'The file is over 25 MB.', secondaryAction: { label: 'Try again', onClick: () => IFS.toast({ title: 'Site survey.pdf uploaded' }) } });
   const syncWarns = () => IFS.toast({ status: 'warning', title: 'Asset data is 2 days old', description: 'The nightly sync didn’t finish.' });
 
   const header = <IFS.EntityHeader title="North substation upgrade" id="INV-4108" onTitleMenu={() => IFS.toast({ title: 'Activity' })}
     status={<IFS.Indicator size="xs" type={deferred ? 'warning' : 'neutral'}>{deferred ? 'Deferred' : 'Draft'}</IFS.Indicator>}
     actions={<IFS.Button type="secondary" size="s" onClick={defer} disabled={deferred} disabledReason="Already deferred to FY29">Defer to FY29</IFS.Button>}
-    primaryAction={<IFS.Button type="primary" size="s" onClick={() => (blocked ? IFS.toast({ title: 'Fix the problem at the top first' }) : setBlocked(true))}>Submit for review</IFS.Button>} />;
+    primaryAction={<IFS.Button type="primary" size="s" onClick={() => (blocked ? IFS.toast({ title: 'Fix the problem at the top first' }) : setBlocked(true))}>Send for approval</IFS.Button>} />;
 
   return <>
     <IFS.AppShell height={vh} title="North substation upgrade" module="Plan"
@@ -135,7 +136,7 @@ function App() {
           {/* Inline notifications: at the top of the page content, full width, about this page only. Not closable while the condition holds. */}
           {oldVersion && <IFS.InlineNotification type="info" title="You’re viewing version 2" closable={false} action="Restore version"
             onAction={() => { setOldVersion(false); IFS.toast({ title: 'Version 2 restored as a new draft' }); }}>Changes are read-only. Restore this version to edit it.</IFS.InlineNotification>}
-          {blocked && <IFS.InlineNotification type="error" title="This investment can’t be submitted yet" closable={false} action="Add a value model"
+          {blocked && <IFS.InlineNotification type="error" title="This investment can’t be sent for approval yet" closable={false} action="Add a value model"
             onAction={() => { setBlocked(false); IFS.toast({ title: 'Value model added' }); }}>It has no value model, so reviewers can’t score it. Add one, then submit again.</IFS.InlineNotification>}
           {overCap && <IFS.InlineNotification type="warning" title="FY29 spend is over the cap" closable={false} action="Lower FY29 spend"
             onAction={() => { setOverCap(false); IFS.toast({ title: 'FY29 spend lowered to $0.9M' }); }}>The investment is $0.3M over the FY29 cap. Lower the FY29 spend or ask for a higher cap.</IFS.InlineNotification>}
@@ -157,7 +158,7 @@ function App() {
             <IFS.Inline gap="200" wrap>
               <IFS.Button type="tertiary" size="m" onClick={() => setOldVersion(v => !v)}>{oldVersion ? 'Back to the current version' : 'View an old version'}</IFS.Button>
               <IFS.Button type="tertiary" size="m" onClick={() => setOverCap(v => !v)}>{overCap ? 'Fix the FY29 spend' : 'Go over the FY29 cap'}</IFS.Button>
-              <IFS.Button type="tertiary" size="m" onClick={() => setBlocked(v => !v)}>{blocked ? 'Clear the submit error' : 'Show a submit error'}</IFS.Button>
+              <IFS.Button type="tertiary" size="m" onClick={() => setBlocked(v => !v)}>{blocked ? 'Clear the approval error' : 'Show an approval error'}</IFS.Button>
             </IFS.Inline>
           </IFS.Stack>
 

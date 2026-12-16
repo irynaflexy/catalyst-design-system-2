@@ -23,7 +23,7 @@
 ## Kit behaviour seen while building
 
 - **P-7 · Toast over the tray · A new toast sits on top of the tray's first card** (both at the top end). · Suggestion: while the tray is open, put toasts at its side or skip the toast (the tray shows the item).
-- **P-8 · Disabled header button while deferred · "Defer to FY29" is disabled after deferring** with no reason shown. · Suggestion: content check; the status already says Deferred.
+- **P-8 · Disabled "Defer to FY29" · Resolved.** Both buttons pass `disabledReason="Already deferred to FY29"`, so a reason shows.
 
 ## Accessibility
 
@@ -72,4 +72,9 @@ All three are shown correctly as dashed "Not in DS" boxes (`ifs-grid` / `ifs-spa
 ### PROBLEMS.md notes
 - P-8 is out of date: both "Defer to FY29" buttons now pass `disabledReason="Already deferred to FY29"` (lines 119, 152), so a reason is shown.
 
-Fix the 4 items now?
+### Fixed Dec 16
+- "Submit for review" → "Send for approval" (and the error "can’t be sent for approval yet")
+- Times are date-times through `IFS.format.time` / `date`
+- Oxford commas in the Cooper group and the tray empty state
+- Record and file names in messages in curly quotes
+- axe on the first screen and `#light`: nothing found
