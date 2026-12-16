@@ -50,7 +50,7 @@
 
 /* ---------- variants, sizes, states: one row per item, the visual beside its words ---------- */
 .cp-rows { display: flex; flex-direction: column; border-radius: var(--radius-card); border: var(--border-width-default) solid var(--color-border-soft); overflow: hidden; }
-.cp-row { display: grid; grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr); align-items: stretch; }
+.cp-row { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(15rem, 1fr); align-items: stretch; } /* example 50 : text 50 (owner Dec 16; was the example capped at 18rem, about 25 : 75 on a wide screen) */
 /* Dec 11: wide rows (spec rowsWide: true) for tables, panels and trays: the picture takes the full width, its name and line below. */
 .cp-rows--wide .cp-row { grid-template-columns: minmax(0, 1fr); }
 .cp-rows--wide .cp-row__visual { justify-content: flex-start; overflow-x: auto; }
@@ -121,7 +121,7 @@
 :root[data-theme="light"] .cp-shot__pic img[data-theme-img="light"] { display: block; }
 
 /* ---------- how to choose ---------- */
-.cp-compare td.cp-compare__visual { inline-size: 14rem; }
+.cp-compare td.cp-compare__visual { inline-size: auto; } /* even columns (site.css, owner Dec 16; was 14rem) */
 .cp-compare td.cp-compare__visual > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200); }
 .cp-compare td { vertical-align: middle; color: var(--color-text-soft); }
 .cp-compare td:nth-child(2) :is(a, b) { font: var(--font-label-l-medium); letter-spacing: var(--font-label-l-medium-tracking); white-space: nowrap; }
