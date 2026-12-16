@@ -19,6 +19,11 @@ Decided Nov 25, 2026 (G7). One page: what each kind of release may change, how l
 | 2.0.16 | Dec 11 | The owner's Dec 11 answers: Dark lines back to their Dec 3 steps (no line at rest below core 200), one state set for clickable cards, chart labels that fit or move to the legend and take white or black by the mark colour, Light cards white 60 with darker chart colours (8-C1 E) on a plain lavender page, side nav spacing |
 | 2.0.17 | Dec 11 | The owner's Dec 11 evening answers: Light table card white 30, a whole example Form and a Label component, required examples on every field, Chip kinds, Badge for categories, the prototype and check skills, and the docs site's public / review split |
 | 2.1.0 | Dec 14 | The owner's Dec 14 round (below); the first release judged by this policy (SemVer from here; KP2, decided Nov 30) |
+| 2.1.1 | Dec 15 | The owner's Dec 15 answers: elevation one step down, CooperChip open look and dialog semantics, Cooper and mic icons balanced, comment fields in the text field style, Cooper entry details, kit fixes K1, K3, K5, K8. Numbered 2.1.1 by the owner's choice (Dec 15), although it holds decided visual changes |
+
+## 2.1.1 (Dec 15)
+
+The owner's Dec 15 decisions (full list: README › 2.1.1). Numbered as a patch by the owner's choice; under this policy the visual changes would make it a minor.
 
 ## 2.1.0 (Dec 14)
 

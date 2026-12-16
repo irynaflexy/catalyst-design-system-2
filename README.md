@@ -5,20 +5,20 @@
 > match the design, and to make prototypes. Don't load it in a product or ship its code: build in your own stack and
 > match what it shows.
 
-The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts from the IFS Design System Figma library (`atgUmwcA1AE5sjFoWBT7ar`); where a decision differs, the kit wins, new components come only when decided, and each difference is recorded in [guide/figma-differences.md](guide/figma-differences.md) (rule 11.5). With user-selectable density and a type and spacing scale set against best-in-class design systems. Current version: **2.0.17**. Releases follow [guide/release.md](guide/release.md) (SemVer from 2.1.0).
+The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts from the IFS Design System Figma library (`atgUmwcA1AE5sjFoWBT7ar`); where a decision differs, the kit wins, new components come only when decided, and each difference is recorded in [guide/figma-differences.md](guide/figma-differences.md) (rule 11.5). With user-selectable density and a type and spacing scale set against best-in-class design systems. Current version: **2.1.1**. Releases follow [guide/release.md](guide/release.md) (SemVer from 2.1.0).
 
 ## Use it (as a reference and for prototypes)
 
 | What | Where |
 |---|---|
 | Prototype bundle (exposes `window.IFS` and `window.Catalyst`) | `dist/ifs-ds.js`, `dist/ifs-ds.css` |
-| Over the CDN, pinned (a prototype that must not change) | `https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.1.0/dist/ifs-ds.js` (and `.css`) |
+| Over the CDN, pinned (a prototype that must not change) | `https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.1.1/dist/ifs-ds.js` (and `.css`) |
 | Over the CDN, latest build (GitHub Pages on `main`; prototypes only, it changes with every merge) | `https://shinyc01.github.io/catalyst-design-system-2/dist/ifs-ds.js` (and `.css`) |
 | Prototype starter | `template.html` |
 | Storybook (every component, density switch in the toolbar) | https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/ |
 | Demo: six Catalyst screens, Display settings behind the gear icon | https://shinyc01.github.io/catalyst-design-system-2/demo/ |
 
-**Start here (2.1.0).** 1. Read [guide/rules.md](guide/rules.md), then [guide/components.md](guide/components.md) and [guide/words.md](guide/words.md): they say what each screen should do. 2. For the exact look, see each component in Storybook and its props, sizes and states in [dist/api.md](dist/api.md); every value is a token in [dist/tokens.txt](dist/tokens.txt). 3. To make a clickable prototype, copy `template.html` (pin the tag URL above if it must not change; [guide/release.md](guide/release.md)).
+**Start here (2.1.1).** 1. Read [guide/rules.md](guide/rules.md), then [guide/components.md](guide/components.md) and [guide/words.md](guide/words.md): they say what each screen should do. 2. For the exact look, see each component in Storybook and its props, sizes and states in [dist/api.md](dist/api.md); every value is a token in [dist/tokens.txt](dist/tokens.txt). 3. To make a clickable prototype, copy `template.html` (pin the tag URL above if it must not change; [guide/release.md](guide/release.md)).
 
 Every component is `IFS.<Name>` (for example `IFS.Button`, `IFS.DataTable`); `IFS.format` formats numbers, money and dates; `IFS.Stack` / `IFS.Inline` lay out screens.
 
@@ -219,6 +219,15 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Accessibility (post-build axe sweep): `CommentComposer` `aria-multiline`; `Combobox` keeps `aria-controls` valid while "Searching…"; an unnamed `Avatar` is `aria-hidden`; dimmed `DataVizBar` values and `MapPinDot` counts stay readable; `ExploreHeader` rises to the popover layer, so its lists are never drawn under the next element (A11Y L8); `PeerBenchmark` is a `dl`; `DocumentRow` names its rows; `BottomSheet` explore has no "{label}" default.
     - Stroke widths in components read the roles `--border-width-selected` (2) and `--border-width-emphasis` (4).
     - Audit round 4 (Nov 26 night): `--color-state-current` → `--color-state-selected` and `--color-state-hover-strong` → `--color-state-strong-hover` (rule 11.6; new in 2.0.7, so no alias), nested under `color.state` in tokens.json; the deprecated element-* state names point at the state tokens. The selected segment keeps its 40% outline on hover and press; the remaining cards, rows, options and toggles follow rule 7.1 (hover, pressed); hairlines read `--border-width-default`. The current nav-tree row keeps its focus ring; table filter buttons are named from plain text (`filterLabel`); a counted `SegmentedControl` warns when it has no name; the full Cooper panel and `HomeRowCard` reflow at 320; the keyboard-active option gets the inset ring; `NodeCard`'s button covers the card; a `FileCard` without `onClick` is no Tab stop; the gallery back buttons name their destination.
+- **2.1.1** (Dec 15): the owner's Dec 15 answers (numbered 2.1.1 by the owner's choice).
+  - **Changed**
+    - Every elevation level one shadow step down: level 2 = elevation-1, level 3 = elevation-2 (EL-1).
+    - `CooperChip` open: a thin inside copper line, no gap, a Cooper exception to the fill-only open look (10-B H); pressed looks like rest (10-A B); the label sits at the end (10-X1 C). It opens a window: `aria-haspopup="dialog"` + `aria-expanded`, not `aria-pressed`.
+    - Cooper and mic icons balanced (Cooper drawn at 14 with padding, mic larger and centred); the comment field buttons one 4 gap (CM-U2 B + D).
+    - `CommentComposer` and the comment edit box take the text field style; pill ends only for AI inputs (11-M1 F).
+    - Empty Cooper chat prompts size M (AC-U1 B); the Cooper orb without its circle (ORB-1); 8-G1: the gauge's empty part stays `--color-border-soft`.
+  - **Fixed**
+    - Kit fixes K1, K3, K5, K8; the Cooper prompt shadow is no longer cut off (K10).
 - **2.1.0** (Dec 14): the owner's Dec 14 round; the first release under SemVer (`guide/release.md`).
   - **Added**
     - `RadarChart`; BarChart `track` + `target`; StackedColumnChart `plan`, `percent` and `horizontal`; one `Card` with `kind` (content, stat, home-row, file, version, notification); `HomeRowList` (Home priorities layout 3); `Search cooper`; `ChatHistoryCard kind` (chat, search, reminder).
