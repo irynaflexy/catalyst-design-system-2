@@ -27,3 +27,5 @@
 body[data-overview="components"] .d-comp-grid--compact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-400); }
 @media (max-width: 1023px) { body[data-overview="components"] .d-comp-grid--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 599px) { body[data-overview="components"] .d-comp-grid--compact { grid-template-columns: minmax(0, 1fr); } }
+/* owner Dec 16: in Light the card and the picture are both white 60, so the picture vanished; a light ink tint sets it apart, as the second shade does in Dark */
+:root[data-theme="light"] .ov-pic { background: var(--color-surface-tertiary); }
