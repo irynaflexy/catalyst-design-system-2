@@ -34,12 +34,26 @@ function usePtDismiss(ref, open, close, ignore) {
 // Figma: search-card (205664d0d5dfd2acdd85ee23fe6e02618941b691) — one row of the smart-search suggestion list.
 // Props: type suggest|user-query (user-query = the typed text in primary + the suggested completion in tertiary),
 // children = suggestion text, query (user-query: the typed part), active (keyboard highlight = Figma hover), state hover (gallery), onClick.
-function SearchCard({ type = 'suggest', query, children, active, state, className, ...rest }) {
+// Two-line result (F-7 A, owner Dec 16; global search): description = the second line (Body/S, text soft: place, type, owner), code = the
+// record's ID after the name on line 1 (text softer), icon = a 16 type icon at the start, status = a node at the end (an Indicator XS).
+// Each line ends in an ellipsis on its own, so the name is never squeezed by the detail.
+function SearchCard({ type = 'suggest', query, children, description, code, icon, status, active, state, className, ...rest }) {
   let lead = null; let tail = children;
   if (type === 'user-query') {
     const s = String(children || ''); const q = String(query || '');
     if (q && s.toLowerCase().startsWith(q.toLowerCase())) { lead = s.slice(0, q.length); tail = s.slice(q.length); } else { lead = q; }
   }
+  if (description != null || code != null || icon || status != null) return (
+    <button type="button" role="option" aria-selected={!!active} data-state={state || (active ? 'hover' : undefined)}
+      className={ptCx('ifs-search-card', 'ifs-search-card--result', description != null && 'ifs-search-card--two-line', className)} {...rest}>
+      {icon && <IFS.Icon name={icon} size={16} className="ifs-search-card__icon" />}
+      <span className="ifs-search-card__lines">
+        <span className="ifs-search-card__line">{children}{code != null && <> <span className="ifs-search-card__code">{code}</span></>}</span>
+        {description != null && <span className="ifs-search-card__line ifs-search-card__desc">{description}</span>}
+      </span>
+      {status != null && <span className="ifs-search-card__status">{status}</span>}
+    </button>
+  );
   return (
     <button type="button" role="option" aria-selected={!!active} data-state={state || (active ? 'hover' : undefined)}
       className={ptCx('ifs-search-card', className)} {...rest}>
@@ -53,8 +67,10 @@ function SearchCard({ type = 'suggest', query, children, active, state, classNam
 
 // ───────────────────────────── search-modal ─────────────────────────────
 // Figma: search-modal (d983e4df9bce16881c039833e232fa5916931330) — the suggestion list under the smart search.
-// Props: title (default "Suggested questions"), items = strings or { label, type, query }, activeIndex, onSelect(label, index),
-// maxHeight (Figma scroll bar 248), inline (static position — gallery), id (listbox id for aria-controls).
+// Props: title (default "Suggested questions"), items = strings or { label, type, query } or results { label, code, description, icon, status }
+// (the two-line result row, F-7 A, owner Dec 16), activeIndex, onSelect(label, index), maxHeight (Figma scroll bar 248), id (listbox id for aria-controls),
+// inline (F-8 A, owner Dec 16): in flow, filling its container with no frame, fill or glass of its own, e.g. the result groups of a global search
+// inside a Popover (was a 462 framed box, so screens took the frame off from outside). Without inline it is the framed list under Search cooper.
 function SearchModal({ title = 'Suggested questions', items = [], activeIndex = -1, onSelect, maxHeight = 248, inline, id, className, style }) {
   return (
     <div className={ptCx('ifs-search-modal', inline && 'ifs-search-modal--inline', className)} style={style}>
@@ -63,7 +79,7 @@ function SearchModal({ title = 'Suggested questions', items = [], activeIndex = 
         <div className="ifs-search-modal__list" role="listbox" id={id} aria-label={title || 'Suggestions'} style={{ maxHeight: IFS.remOf(maxHeight) }}>
           {items.map((it, i) => {
             const o = typeof it === 'string' ? { label: it } : it;
-            return <SearchCard key={i} type={o.type} query={o.query} active={i === activeIndex}
+            return <SearchCard key={i} type={o.type} query={o.query} code={o.code} description={o.description} icon={o.icon} status={o.status} active={i === activeIndex}
               onMouseDown={e => e.preventDefault()} onClick={() => onSelect && onSelect(o.label, i)}>{o.label}</SearchCard>;
           })}
         </div>

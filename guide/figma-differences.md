@@ -214,6 +214,8 @@ From the pattern pull requests' PROBLEMS.md lists, decided on the Dec 16 proposa
 | Toast stack (F-4 A; `IFS.toast`, the one stack) | no limit | at most 3 show; older ones fold into a "+n more" Tertiary S item at the bottom, which shows them all | draw the folded stack with "+n more" |
 | Progress toast (F-5 B; `ToastNotification progress onCancel`) | none | title (what is running), the kit `ProgressBar` with its %, Secondary S Cancel | add a progress variant to snackbar-organism |
 | Notification tray filter (F-6 A; `NotificationTray filter`) | the filter button only | the filter opens in the kit Popover under the button (4 below, end edges lined up), over the tabs | draw the tray with the filter open |
+| Search result row (F-7 A; `SearchCard`, `SearchModal` items) | search-card holds one line | a two-line result: type icon, name + ID, the detail line under it (Body/S), status at the end | add a two-line result variant to search-card |
+| Inline search modal (F-8 A; `SearchModal inline`) | a framed 462 box | fills its container, no frame, fill or glass (the Popover around it is the surface) | draw the global search results as groups in the popover, no inner frame |
 
 ## Figma clean-up list (archive at the Figma clean-up)
 

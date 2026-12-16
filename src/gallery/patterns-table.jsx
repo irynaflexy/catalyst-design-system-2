@@ -60,8 +60,17 @@ export default IFS_GALLERY;
 
   IFS_GALLERY.push({ name: 'SearchModal', figma: 'search-modal [patterns] (95:21781)', render: () => (
     <IFS.Inline gap="600" align="start" wrap style={grid}>
-      <Cell title="suggestions" w={462}><SearchModal inline items={QUESTIONS} /></Cell>
-      <Cell title="active (keyboard)" w={462}><SearchModal inline items={QUESTIONS.slice(0, 3)} activeIndex={1} /></Cell>
+      <Cell title="suggestions" w={462}><SearchModal items={QUESTIONS} /></Cell>
+      <Cell title="active (keyboard)" w={462}><SearchModal items={QUESTIONS.slice(0, 3)} activeIndex={1} /></Cell>
+      <Cell title="inline: fills its container, no frame; two-line results (F-8 A, F-7 A)" w={600}>
+        <IFS.Popover inline aria-label="Search results" width="100%" showClose={false}>
+          <SearchModal inline title="Investments" items={[
+            { label: 'North Substation upgrade', code: 'INV-4108', description: 'Electrical distribution · Owner: Jordan Park', icon: 'system-file', status: <IFS.Indicator size="xs" type="neutral">Draft</IFS.Indicator> },
+            { label: 'Substation transformer renewal program, north and east districts', code: 'INV-2283', description: 'Electrical transmission · Owner: Ivy Okafor', icon: 'system-file', status: <IFS.Indicator size="xs" type="info">In review</IFS.Indicator> }]} activeIndex={0} />
+          <SearchModal inline title="Assets" items={[
+            { label: 'Harbor substation T-102', code: 'SUB-2213', description: 'Asset · Substation · Harbor district', icon: 'map', status: <IFS.Indicator size="xs" type="danger">Poor</IFS.Indicator> }]} />
+        </IFS.Popover>
+      </Cell>
     </IFS.Inline>
   ) });
 

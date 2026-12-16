@@ -313,6 +313,9 @@ Filter (owner Dec 10, NV-19): the filter button sits beside `Search cooper`, nev
 Notes: Keep it visually distinct from column filters.
 2.0.11: "Listening" and "Stopped listening" are said (IF-10); `recording` keeps the listening look with a trailing "…" while words arrive (IF-11). `Search` takes `resultCount` (said politely, IF-9).
 
+### search-modal + search-card · `SearchModal`, `SearchCard`
+Use: The list under `Search cooper` (suggestions), and the result groups of a global search. `inline` (2.1.1, F-8 A owner Dec 16): in flow, filling its container with no frame, fill or glass of its own, so the groups sit straight in the `Popover` that holds them (was a 462 framed box that screens restyled from outside, rule 11). Two-line result row (2.1.1, F-7 A owner Dec 16): an item `{ label, code, description, icon, status }` (or `SearchCard` with those props): a 16 type icon, the name with its ID after it in `--color-text-softer`, the detail line under it (Body/S, `--color-text-soft`: place, type, owner), the status (`Indicator` XS) at the end; each line ends in its own ellipsis, so the detail never squeezes the name; the row grows from the m height to fit both lines.
+
 ## Navigation
 
 Family note: Atoms are items; organisms are the containers with slots.
