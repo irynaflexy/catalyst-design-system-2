@@ -240,19 +240,18 @@ legend.ifs-field__label{padding:0;float:none}
    removed and the danger outline alone marks the field. Field, Select (M–XL; the quiet variant has no line), Combobox, MultiSelect, DatePicker, RangeField,
    RoleSelect, and the comment composer and edit box (activity.css, 11-M1 F Dec 15). Search and Search cooper (SR-8, owner Dec 9) read the same --line colours but draw them as a full 1 px inside edge with no fill and
    no bottom line (after this block). The Cooper message input keeps its --color-border-strong outline. Check Safari and Firefox before release. */
-:is(.ifs-field__control,.ifs-select__field,.ifs-search,.ifs-range-field,.ifs-select--xl .ifs-select__trigger,.ifs-role-select__trigger,.ifs-smart-search__field){
+:is(.ifs-field__control,.ifs-select__field,.ifs-search,.ifs-range-field,.ifs-select--xl .ifs-select__trigger,.ifs-smart-search__field){
   --line:var(--color-border-input-strong);
   box-shadow:var(--ring,0 0 0 0 transparent);background-image:linear-gradient(var(--line),var(--line));background-repeat:no-repeat;
   background-size:100% var(--border-width-default);background-position:center bottom}
-:is(.ifs-field__control,.ifs-select__field,.ifs-search,.ifs-range-field,.ifs-select--xl .ifs-select__trigger,.ifs-role-select__trigger,.ifs-smart-search__field):hover,
+:is(.ifs-field__control,.ifs-select__field,.ifs-search,.ifs-range-field,.ifs-select--xl .ifs-select__trigger,.ifs-smart-search__field):hover,
 .ifs-field[data-state=hover] .ifs-field__control,.ifs-select__trigger:hover .ifs-select__field,.ifs-select__trigger[data-state=hover] .ifs-select__field{--line:var(--color-border-input-strong-hover)}
 /* Active (Dec 3, owner): while you are in a field (focused, typing, or its list open) the line brightens to core 600
    (--color-border-input-focus, the TextArea typing edge), so you can tell which field you are on; the focus ring stays as it is. */
 :is(.ifs-field__control,.ifs-search,.ifs-range-field,.ifs-smart-search__field):focus-within,
 .ifs-field:is([data-state=focus],[data-state=typing]) .ifs-field__control,.ifs-search[data-state=focus],.ifs-smart-search[data-state=focus] .ifs-smart-search__field,
 .ifs-select__trigger:is(:focus-within,.is-open,[data-state=open],[data-state=focus]) .ifs-select__field,
-.ifs-select--xl .ifs-select__trigger:is(:focus-within,.is-open,[data-state=open],[data-state=focus]),
-.ifs-role-select__trigger:is(:focus-within,.is-open){--line:var(--color-border-input-focus)}
+.ifs-select--xl .ifs-select__trigger:is(:focus-within,.is-open,[data-state=open],[data-state=focus]){--line:var(--color-border-input-focus)}
 :is(.ifs-search,.ifs-smart-search .ifs-smart-search__field){background-color:transparent;background-image:none;
   box-shadow:var(--ring,0 0 0 0 transparent),inset 0 0 0 var(--border-width-default) var(--line)} /* SR-8 (owner Dec 9): Search and Search cooper draw a full 1 px inside edge in the --line colours (rest strong, hover strong-hover, active focus, disabled input-disabled), no fill, no bottom line; the ring sits on top (rule 7.3) */
 .ifs-select--xl .ifs-select__trigger .ifs-select__field{background-image:none} /* XL: the line is on the outer trigger */

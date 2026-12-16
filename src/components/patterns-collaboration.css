@@ -64,17 +64,17 @@
 
 /* ---- RoleSelect: single-select-atom M drawn 24 tall (p 10/8 → 4/8), list = single-select-list-molecule ---- */
 .ifs-role-select{position:relative;flex:none}
-.ifs-role-select__trigger{--f:var(--color-background-input);--b:var(--color-border-input);--ring:0 0 0 0 transparent;
-  display:flex;align-items:center;gap:var(--space-100);box-sizing:border-box;height:var(--size-control-s);min-width:4.6875rem;padding:0 var(--space-200);
-  border-radius:var(--radius-control);background:var(--f);box-shadow:var(--ring),inset 0 0 0 var(--border-width-default) var(--b);color:var(--color-text);
-  font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);cursor:pointer;outline:none;user-select:none;transition:background-color var(--motion-duration-50) var(--motion-ease-standard)} /* Body/M/regular */
+.ifs-role-select__trigger{--f:transparent;--ring:0 0 0 0 transparent;
+  display:flex;align-items:center;gap:var(--space-100);box-sizing:border-box;height:var(--size-control-s);padding:0 var(--space-150);
+  border-radius:var(--radius-control);background:var(--f);box-shadow:var(--ring);color:var(--color-text-soft);
+  font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);cursor:pointer;outline:none;user-select:none;transition:background-color var(--motion-duration-50) var(--motion-ease-standard)} /* 11-A B (owner Dec 16): the quiet Select look in a person row, no fill, no underline; Label/M/medium soft */
 .ifs-role-select__value{flex:1 1 auto}
 .ifs-role-select__trigger .ifs-icon{color:var(--color-icon-soft)}
-.ifs-role-select__trigger:hover{--f:var(--color-background-input);--b:var(--color-border-input-hover)}
+.ifs-role-select__trigger:hover{--f:var(--color-state-hover)}
 .ifs-role-select__trigger:hover .ifs-icon,.ifs-role-select__trigger.is-open .ifs-icon{color:var(--color-icon)}
-.ifs-role-select__trigger.is-open{--f:var(--color-background-input);--b:var(--color-border-input-focus)}
+.ifs-role-select__trigger.is-open{--f:var(--color-state-control-open)} /* the open fill, as the quiet Select (3-D) */
 .ifs-role-select__trigger:focus-visible{--ring:var(--focus-ring)}
-.ifs-role-select__trigger.is-disabled{--f:var(--color-background-neutral-softer);--b:var(--color-border-input-disabled);color:var(--color-text-disabled);cursor:not-allowed}
+.ifs-role-select__trigger.is-disabled{--f:transparent;color:var(--color-text-disabled);cursor:not-allowed}
 .ifs-role-select__list,.ifs-role-filter__list{position:absolute;top:calc(100% + var(--space-100));inset-inline-end:0;z-index:var(--z-index-popover);
   display:flex;flex-direction:column;box-sizing:border-box;width:10rem;padding:var(--space-100);border-radius:var(--radius-floating);
   background:var(--color-surface-elevation-1) /* SP6 (Nov 30): level 2 is the dark glass */;box-shadow:var(--elevation-floating) /* C1 level 2 */;
