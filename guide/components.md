@@ -425,6 +425,8 @@ Motion: slides in from its edge over 200; slides back out in 100; reduced motion
 
 ### canvas-background · `CanvasBackground`
 Use: The infinite, pannable, zoomable ground plane for map-first and node-graph views (Value framework, Explore map).
+
+Links (`CanvasConnector`, 9-L1 C, owner Dec 16): at rest `--color-border-connector` (the lowest step that passes 3:1 on the canvas), highlighted `--color-border-connector-on` (one step stronger); while a path is highlighted the others take `--color-border-connector-dimmed` (two steps lower, below 3:1 on purpose).
 `baseMap` dark | light | imagery (G3): what the map image is, so map glass picks black 40 (matches the theme) or black 85 (doesn't); an `image` with no `baseMap` is undeclared and takes the safe black 85 (rule 4.2).
 `summary` (SF-6, Dec 10): a short text of what the canvas shows ("12 nodes in 3 columns, 2 with errors"), visually hidden and the canvas's description (WCAG 1.1.1).
 Don't: Document-flow pages — those use the 12-column grid.
