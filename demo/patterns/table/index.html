@@ -94,7 +94,7 @@ const IDEA_NAMES = ['North substation transformer replacement', 'Lakeside backup
   'Flood protection at the river crossing', 'Lateral undergrounding study', 'Harbor road pole line rebuild', 'Pump station motor refurbishment',
   'Water main lining, zone 4', 'Control room network refresh', 'Depot roof replacement', 'Fleet charging bays, phase 1', 'Bridge deck resurfacing',
   'Reservoir inlet screen upgrade', 'Meter replacement wave 3', 'Vegetation clearance, east lines', 'Cable joint renewal, ring main', 'Treatment plant UV upgrade'];
-const STATUSES = [{ type: 'info', label: 'New' }, { type: 'accent', label: 'Shaping' }, { type: 'warning', label: 'Under review', count: '1/4' }, { type: 'neutral', label: 'Deferred' }, { type: 'archive', label: 'Rejected' }];
+const STATUSES = [{ type: 'info', label: 'New' }, { type: 'info', label: 'Shaping' }, { type: 'warning', label: 'Under review', count: '1/4' }, { type: 'neutral', label: 'Deferred' }, { type: 'archive', label: 'Rejected' }];
 const TERMS = ['Short', 'Mid', 'Long'];
 const IDEAS = IDEA_NAMES.map((name, i) => {
   const s = i % 7 === 0 ? 0 : (i % 5 === 0 ? 2 : i % 9 === 0 ? 3 : i % 11 === 0 ? 4 : 1);
@@ -215,8 +215,8 @@ const DEPS = [['South feeder replacement, circuit 13', 'Timing', 42, 3.9, 7.5], 
 const SEV = [['Critical', 'red', 'var(--color-text-danger)'], ['Moderate', 'orange', 'var(--color-text-warning)'], ['Healthy', 'green', 'var(--color-text-success)']];
 const ASSETS = Array.from({ length: 11 }, (_, i) => { const s = SEV[Math.min(2, Math.floor(i / 4))]; return { id: `a${i}`, name: `Pole ${i + 1}`, segment: 'East substation to recloser 1', sev: s, score: 70 - i * 5 }; });
 const PROGRAM = [
-  { id: 'p1', name: 'Feeder renewal program', kind: 'Program', spend: 18.4, start: d('2027-04-01'), status: { type: 'accent', label: 'Shaping' }, children: [
-    { id: 'p1a', name: 'Circuit 12 cable renewal', kind: 'Project', spend: 4.2, start: d('2027-04-01'), status: { type: 'accent', label: 'Shaping' } },
+  { id: 'p1', name: 'Feeder renewal program', kind: 'Program', spend: 18.4, start: d('2027-04-01'), status: { type: 'info', label: 'Shaping' }, children: [
+    { id: 'p1a', name: 'Circuit 12 cable renewal', kind: 'Project', spend: 4.2, start: d('2027-04-01'), status: { type: 'info', label: 'Shaping' } },
     { id: 'p1b', name: 'Circuit 13 cable renewal', kind: 'Project', spend: 6.1, start: d('2027-09-01'), status: { type: 'info', label: 'New' } },
     { id: 'p1c', name: 'Circuit 15 pole rebuild', kind: 'Project', spend: 8.1, start: d('2028-02-01'), status: { type: 'info', label: 'New' } }] },
   { id: 'p2', name: 'Substation protection program', kind: 'Program', spend: 7.6, start: d('2027-01-15'), status: { type: 'warning', label: 'Under review' }, children: [
@@ -236,7 +236,7 @@ function ScreenInvestment({ height, onSettings }) {
   return <AppShell height={height} title="South feeder replacement" module="Plan"
     navBar={navBar('plan', onSettings)}
     header={<EntityHeader title="South feeder replacement" id="INV-2026-0418" onBack={() => toast('Back to Investments')} backLabel="Back to Investments" onTitleMenu={() => toast('Investment activity')}
-      status={<Indicator type="accent" size="xs">Refining</Indicator>}
+      status={<Indicator type="info" size="xs">Refining</Indicator>}
       center={<StageProgress current={2} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} />}
       actions={<Button type="secondary" size="s" onClick={() => toast('Investment dismissed')}>Dismiss investment</Button>}
       primaryAction={<Button type="primary" size="s" onClick={() => go('approvals')}>Send for approval</Button>} />}

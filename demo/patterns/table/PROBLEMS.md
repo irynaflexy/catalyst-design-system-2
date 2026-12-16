@@ -110,7 +110,7 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#library`, `#
 - Says axe found nothing on the five screens; this run finds the CollaborationBadge label on `#ideas` (both themes) and the side-nav label contrast in Light on `#library` and `#states` (both kit).
 
 ### Fixed Dec 16
-- Status Indicators use the status words (success, warning, neutral, info, danger; accent for Shaping and Refining); avatar colours keep their hue names (they are Avatar types, not statuses)
+- Status Indicators use the status words (success, warning, neutral, info, danger; info for Shaping and Refining, the in-progress statuses (accent is not a status, rule 1.2; same choice as Documents and Canvas)); avatar colours keep their hue names (they are Avatar types, not statuses)
 - "Summarize the notes", "Decarbonization targets", "Harbor road…"
 - Request times through `IFS.format.relative` ("2 hours ago")
 - Oxford comma in the library description
