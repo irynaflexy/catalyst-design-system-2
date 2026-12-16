@@ -27,7 +27,6 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .gs__bar{display:flex;align-items:center;gap:var(--space-200);min-width:0}
 .gs__bar > :first-child{flex:1 1 auto;min-width:0}
 .gs__line{display:flex;align-items:center;gap:var(--space-200);flex-wrap:wrap}
-.gs__scroll-in{padding:var(--border-width-default)} /* the result groups draw their edge outside their box (a 1px ring); this keeps the scroll area from cutting it off */
 .gs__group-end{padding-inline:var(--space-200)}
 .gs__keys{display:flex;flex-wrap:wrap;gap:var(--space-300);color:var(--color-text-softer)}
 .gs__keys span{display:inline-flex;align-items:center;gap:var(--space-100)}
@@ -346,7 +345,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
             <IFS.ChipRow label="Narrow with">{narrow.map(o => <IFS.Chip key={o.label} kind="suggestion" counter={o.count} onClick={() => applyNarrow(o)}>{o.label}</IFS.Chip>)}</IFS.ChipRow></div>}
 
           <IFS.ScrollArea maxHeight={560 /* Figma: the popup grows to 804 at most, then the list scrolls; bar, chips and hints stay */}>
-            <IFS.Stack gap="stack" className="gs__scroll-in">
+            <IFS.Stack gap="stack">
               {/* empty field: your searches + recently opened (handover 1, 9, 10) */}
               {!q.trim() && type === 'all' && searches.length > 0 && <IFS.Stack gap="200">
                 <div className="gs__line"><span className="t-label-m-medium">Your searches</span>
@@ -371,9 +370,9 @@ function GlobalSearch({ open, onClose, returnTo }) {
               {sections.map((s, si) => {
                 const start = idx; idx += s.rows.length;
                 return <IFS.Stack gap="100" key={si}>
-                  <IFS.SearchModal inline title={s.title} style={{ width: '100%' /* P-9: inline SearchModal is fixed at 462 wide and its end edge was cut off; the style prop makes it fill the results column */ }} maxHeight={10000 /* the outer ScrollArea scrolls */} activeIndex={active - start}
+                  <IFS.SearchModal inline title={s.title} style={{ width: '100%', boxShadow: 'none', background: 'transparent', backdropFilter: 'none', WebkitBackdropFilter: 'none' /* P-9, owner Dec 16: as in the flow design, groups sit straight in the popup with no box of their own; the kit's inline SearchModal is a fixed-width framed box, so its own style prop takes the width, frame, fill and glass off */ }} maxHeight={10000 /* the outer ScrollArea scrolls */} activeIndex={active - start}
                     items={s.rows.map(r => ({ label: <Row r={r} q={q.trim() ? resultQ : ''} /> }))} onSelect={(l, i) => openRecord(s.rows[i])} />
-                  {s.more > 3 && <div className="gs__group-end"><IFS.Button type="tertiary" size="s" iconRight="arrow-right" onClick={() => pickType(s.type.key)}>{`Show all ${s.more} ${s.type.label.toLowerCase()}`}</IFS.Button></div>}
+                  {s.more > 3 && <div className="gs__group-end"><IFS.Button type="ghost" size="s" iconRight="arrow-right" onClick={() => pickType(s.type.key)}>{`Show all ${s.more} ${s.type.label.toLowerCase()}`}</IFS.Button></div>}
                   {s.all && list.length > shown && <LoadMore onMore={() => setShown(x => x + 10)} />}
                 </IFS.Stack>;
               })}

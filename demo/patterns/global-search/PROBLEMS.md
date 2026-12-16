@@ -19,13 +19,13 @@
 - **P-6 · Keyboard-selected vs hovered row** should look different (Figma). SearchModal uses the same highlight for both.
 - **P-7 · Match highlight** in Figma is text primary + semibold. The prototype follows the kit (matched part in text colour, rest soft, no bold, rule 2.8). Figma vs kit: the kit wins.
 - **P-8 · Popup height** Figma grows to 804 then scrolls; the kit has no token for it. The prototype uses a 560 scroll area (layout value in a comment) so it fits 900 high screens.
-- **P-9 · SearchModal has a fixed width and its own border,** so groups sit as boxes inside the popover (box in box) and don't fill it. · Dec 16: its fixed width (462) was wider than the results column, so its end border was cut off. The prototype passes `style={{ width: '100%' }}` (the component's own `style` prop) so it fills the column; the box in box stays. Suggestion for the kit: `inline` fills its container.
+- **P-9 · SearchModal inline · Resolved in the pattern (owner Dec 16: follow the designs).** The kit's inline SearchModal is a 462-wide box with its own frame, so each result group sat as a box in the popup, cut off at the end. As in the flow design, the groups now sit straight in the popup: the prototype passes `style` (width 100%, no frame, fill or glass blur). This styles a kit component from outside, so it goes to the DS team as a proposal: an inline SearchModal with no frame that fills its container.
 - **P-10 · Sort options** Figma has Relevance, Name A–Z, Last edited, Created date; the prototype leaves Created date out (no data).
 - **P-11 · Search is not AI.** A Cooper short answer above results is an open question in Figma; not built. Ask Cooper is always the last row.
 
 ## Skipped: needs a component change
 
-Component changes are on hold this round (Dec 16). Logged, not worked around: P-2 (two-line result row), P-3 (option ids for aria-activedescendant), P-4 (a GlobalSearch component), P-5 (a chip that re-runs and removes), P-6 (selected vs hovered row), P-9 (SearchModal border: box in box), P-12 (selected chip counter contrast).
+Component changes are on hold this round (Dec 16). Logged, not worked around: P-2 (two-line result row), P-3 (option ids for aria-activedescendant), P-4 (a GlobalSearch component), P-5 (a chip that re-runs and removes), P-6 (selected vs hovered row), P-12 (selected chip counter contrast).
 
 ## Kit behaviour seen while building
 
