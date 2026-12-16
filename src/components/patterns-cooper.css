@@ -59,6 +59,17 @@
 .ifs-voice-input__side--end{justify-content:flex-end;gap:0}
 .ifs-voice-input__wave{flex:none;display:flex;justify-content:center;color:var(--color-cooper-logo)}
 .ifs-voice-input__wave .ifs-icon{width:9.5625rem !important;height:var(--size-24) !important}
+/* 10-X2 B (owner Dec 16): the dots paint the wrapper's --color-cooper-logo (they were fixed white, gone on the Light glass), and while listening
+   they light up and dim at staggered times and speeds so the wave looks alive (the icon's own dot opacities still give its shape) */
+.ifs-voice-input__wave circle{fill:currentColor}
+.ifs-voice-input--listening .ifs-voice-input__wave circle{animation:ifs-voice-dot var(--motion-loop-pulse) var(--motion-ease-standard) infinite alternate}
+.ifs-voice-input--listening .ifs-voice-input__wave circle:nth-child(2n){animation-delay:calc(var(--motion-loop-pulse) * -0.35)}
+.ifs-voice-input--listening .ifs-voice-input__wave circle:nth-child(3n){animation-duration:calc(var(--motion-loop-pulse) * 0.7);animation-delay:calc(var(--motion-loop-pulse) * -0.6)}
+.ifs-voice-input--listening .ifs-voice-input__wave circle:nth-child(5n){animation-duration:calc(var(--motion-loop-pulse) * 1.3);animation-delay:calc(var(--motion-loop-pulse) * -0.15)}
+.ifs-voice-input--listening .ifs-voice-input__wave circle:nth-child(7n+1){animation-duration:calc(var(--motion-loop-pulse) * 0.85);animation-delay:calc(var(--motion-loop-pulse) * -0.8)}
+.ifs-voice-input--listening .ifs-voice-input__wave circle:nth-child(11n+4){animation-duration:calc(var(--motion-loop-pulse) * 1.15);animation-delay:calc(var(--motion-loop-pulse) * -0.5)}
+@keyframes ifs-voice-dot{from{opacity:1}to{opacity:.3}}
+@media (prefers-reduced-motion: reduce){.ifs-voice-input--listening .ifs-voice-input__wave circle{animation:none}}
 
 /* ---------- speaking-control-molecule ---------- */
 .ifs-speaking{display:inline-flex;align-items:center;gap:var(--space-50);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-soft)}
@@ -202,14 +213,11 @@ button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 /* folder-item / chat-history-card / chat-reminder-card / search-chat-history-card share the row look */
 .ifs-hrow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--space-150);width:100%;min-height:var(--size-32);padding:var(--space-100) var(--space-200);
   border-radius:var(--radius-control);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-soft);cursor:pointer;position:relative}
-.ifs-hrow--active,.ifs-hrow--selected{background-color:var(--color-state-selected);color:var(--color-text)} /* rule 7.1: current 5, hover 8, pressed 5 */
-.ifs-hrow:hover,.ifs-hrow[data-state=hover]{background-color:var(--color-state-hover);color:var(--color-text)}
-.ifs-hrow:active{background-color:var(--color-state-pressed)}
-/* Q1 (Nov 30; final check A11Y H5 and M-13): the current and the selected history row get the second cue, a 1 px start-edge line
-   (copied from the nav item, which dropped it in 4-N1, owner Dec 4; whether these rows drop it too is open); it stays on hover and press. Forced colours: Highlight, like the current nav item. */
-.ifs-hrow--active,.ifs-hrow--selected{background-image:linear-gradient(var(--color-border-strong),var(--color-border-strong));
-  background-repeat:no-repeat;background-size:var(--border-width-default) 100%;background-position:0 0}
-:is(.ifs-hrow--active,.ifs-hrow--selected):dir(rtl){background-position:100% 0}
+.ifs-hrow--active,.ifs-hrow--selected{background-color:var(--color-state-nav-current);color:var(--color-text)}
+.ifs-hrow:hover,.ifs-hrow[data-state=hover]{background-color:var(--color-state-nav-hover);color:var(--color-text)}
+.ifs-hrow:active{background-color:var(--color-state-nav-pressed)}
+/* CO-A2 B (owner Dec 16): history rows are nav rows: the side nav's state roles (current, hover, pressed) and no start-edge line, as every nav row since 4-N1.
+   The second cue is the full-colour title (rest rows are --color-text-soft). Forced colours: Highlight, like the current nav item. */
 @media (forced-colors: active){:is(.ifs-hrow--active,.ifs-hrow--selected){background-color:Highlight;background-image:none;color:HighlightText;forced-color-adjust:none}}
 .ifs-hrow:focus-visible{box-shadow:var(--focus-ring)}
 /* The row's main action is one real button stretched over the row; ⋯ and the rename actions are its siblings, above it (no button inside a

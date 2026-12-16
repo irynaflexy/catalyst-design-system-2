@@ -139,7 +139,7 @@ function TextMessageInput({ value, defaultValue = '', onChange, onSend, analyzin
 // onAttach, onKeyboard (switch to text), onStop.
 function VoiceMessageInput({ state = 'default', onAttach, onKeyboard, onStop, className, ...rest }) {
   return (
-    <div className={IFS.cx('ifs-voice-input', className)} {...rest}>
+    <div className={IFS.cx('ifs-voice-input', state === 'speaking' && 'ifs-voice-input--listening', className)} {...rest}>
       <span className="ifs-voice-input__side"><Btn icon="system-plus" label="Add attachment" onClick={onAttach} /></span>
       <span className="ifs-voice-input__wave" aria-label={state === 'speaking' ? 'Listening' : 'Voice input'} role="img">
         <IFS.Icon name="voice-input-animation" variant={state === 'speaking' ? 'True' : 'False'} size={24} />
