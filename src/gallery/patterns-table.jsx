@@ -346,6 +346,8 @@ export default IFS_GALLERY;
     const cols = ideaCols(() => {}).slice(0, 4);
     return (
       <IFS.Stack gap="600" style={{ width: 1100 }}>
+        <Cell title="Empty: RegionState props, the header controls hide (F-13 A)" w={1100}><DataTable defaultRows={[]} columns={cols} selectable
+          empty={{ cause: 'first-run', heading: 'No ideas yet', body: 'Add an idea to start shaping it into an investment.', primaryAction: { label: 'Create idea', icon: 'system-pencil-plus', type: 'secondary', onClick: () => {} } }} /></Cell>
         <Cell title="Loading (skeleton rows inside the table)" w={1100}><DataTable variant="ranked" defaultRows={IDEAS.slice(0, 3)} columns={cols} filterTabs={ideaTabs} search={{ placeholder: 'Search ideas' }} loading /></Cell>
         <Cell title="Search → Searching… → results / No results for “…” (type a query and press Enter, for example “zzz”)" w={1100}>
           <DataTable variant="ranked" defaultRows={IDEAS.slice(0, 5)} columns={cols} filterTabs={ideaTabs} search={{ placeholder: 'Search ideas', suggestions: QUESTIONS, noResults: ['Cedar Park', 'Birchwood', 'Northgate Full Replacement'] }} />

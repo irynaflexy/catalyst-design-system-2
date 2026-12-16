@@ -217,6 +217,7 @@ From the pattern pull requests' PROBLEMS.md lists, decided on the Dec 16 proposa
 | Search result row (F-7 A; `SearchCard`, `SearchModal` items) | search-card holds one line | a two-line result: type icon, name + ID, the detail line under it (Body/S), status at the end | add a two-line result variant to search-card |
 | Inline search modal (F-8 A; `SearchModal inline`) | a framed 462 box | fills its container, no frame, fill or glass (the Popover around it is the surface) | draw the global search results as groups in the popover, no inner frame |
 | Table column widths (F-12 A; `Table`, `DataTable`) | short columns at their content width (Cost 104, date 136); the sort and filter buttons cut the title | a column with header buttons is wider by their room: sort 24, filter 32 (`--layout-table-col-sort-room`, `-filter-room`) | widen the header-button columns in the table examples |
+| Empty table (F-13 A; `DataTable empty`) | a heading only; the column filter buttons stay | the full region state (heading, body, action); with no rows the header's sort, filter and select-all hide | redraw the empty table: header labels only, the region state with its action |
 
 ## Figma clean-up list (archive at the Figma clean-up)
 

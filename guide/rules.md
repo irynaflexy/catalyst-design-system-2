@@ -382,7 +382,7 @@ This section is writing guidance for screens, as in other large design systems (
 8.19 Warnings: the risk, its consequence, the way out ("Weighting is no longer balanced. …" + "Rebalance weights").
 8.20 Success: past tense, object first, 2–5 words ("Investment saved", "3 investments moved to Plan"). Add a description only if it says something new. Offer Undo instead of a confirmation for reversible actions. Don't toast what the screen already shows.
 8.21 Information: neutral information is said only when it changes what the person does next, and where it applies: a field description (rule 8.47), a status on the object, or, when a condition of the page you're viewing limits what you can do, an info `InlineNotification` at the top of the page content (rule 8.52; info added Dec 9, A17, rule 14.12).
-8.22 Empty states: the heading states the situation, the body the next step, the button does it:
+8.22 Empty states: the heading states the situation, the body the next step, the button does it (an empty table too: `DataTable empty` takes these parts, and its header controls hide while it has no rows; F-13 A, owner Dec 16):
 
 | Cause | Heading | Body | Button |
 |---|---|---|---|

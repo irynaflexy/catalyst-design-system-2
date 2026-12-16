@@ -604,6 +604,10 @@ const ptDayMs = 864e5;
 //   loading (skeleton rows), error + onRetry (V-DATATABLE B, owner Dec 14: the region error state, size section, heading, body and Try again,
 //   in the table area, as the charts do; never an empty table; errorTitle / errorText rename it), toolbarOutside (library pages: tabs + search sit above the card),
 //   pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).
+//   empty (F-13 A, owner Dec 16): RegionState props for a table with no rows (not a search or filter with no match): { cause (default
+//     empty-container; first-run for a table nothing was ever made in), heading, body, primaryAction, secondaryAction, icon, suggestions },
+//     so it says what to do next (rule 8.22); emptyText is the heading alone. With no rows the column headers drop their sort and filter
+//     buttons and the select-all box (nothing to sort, filter or select); a filter or search with no match keeps them.
 //   Row selection + batch actions (DD-A5, owner Dec 10; the Carbon / Cloudscape / Polaris pattern), an optional variant, off by default:
 //     selectable adds a leading checkbox column: the header checkbox selects every row shown (indeterminate while only some are selected);
 //     each row's checkbox is named "Select {name}". selected (array of row ids) + onSelectionChange(ids), or defaultSelected (uncontrolled).
@@ -613,7 +617,7 @@ const ptDayMs = 864e5;
 //     Selected rows take the selected fill (--color-state-selected, rule 7.1). Ids not in the rows are ignored.
 function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort,
   filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false,
-  headerAction, fixedHeight, maxHeight = 600, progressive, loading, error, onRetry, errorTitle, errorText, toolbarOutside, pageTop, emptyText,
+  headerAction, fixedHeight, maxHeight = 600, progressive, loading, error, onRetry, errorTitle, errorText, toolbarOutside, pageTop, emptyText, empty,
   selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], className, style }) {
   const [data, setData] = usePtValue(rows, defaultRows, onRowsChange);
   const [selectedRaw, setSelected] = usePtValue(selectedProp, defaultSelected, onSelectionChange);
@@ -808,6 +812,8 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
       </span>
     );
   };
+  // F-13 A: the table shows its empty state (no rows, and not a search or filter with no match): the header controls hide
+  const isEmpty = !noFilterMatch && ordered.length === 0 && !((applied || anyFilter) && filtered.length > 0);
   const tableCols = shownCols.map(c => {
     const fk = filterKind(c);
     const sortable = c.sortable !== false && (kindOf(c) === 'date' || kindOf(c) === 'number');
@@ -819,6 +825,7 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
       setOpenFilter(o => (o && o.key === c.key ? null : { key: c.key, /* ltr: column filter placed from getBoundingClientRect */ left: Math.min(b.left - w.left - 12, w.width - 244), top: b.bottom - w.top + 8 }));
     } };
     if (c.name && ranked) { out.title = <span className="ifs-data-table__name-th">{c.title}</span>; if (out.filterLabel == null && typeof c.title === 'string') out.filterLabel = c.title; }
+    if (isEmpty) { out.sortable = false; delete out.filter; } // F-13 A: nothing to sort or filter
     return out;
   });
   const hasActions = !!(onPreview || rowActions || follow);
@@ -925,14 +932,15 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
     onSuggestion={l => runSearch(l)} />;
   else body = (
     <div className="ifs-data-table__table" ref={tableRef}>
-      <IFS.Table columns={selectCol ? [selectCol, ...tableCols] : tableCols} rows={rowsShown} rowKey={rowKey} sort={sort} onSortChange={onSortChange} selectedId={previewId}
+      <IFS.Table columns={selectCol ? [isEmpty ? { ...selectCol, title: '' } : selectCol, ...tableCols] : tableCols} rows={rowsShown} rowKey={rowKey} sort={sort} onSortChange={onSortChange} selectedId={previewId}
         rowProps={drag || selCount ? r => ({ className: ptCx(drag && r[rowKey] === drag.id && 'ifs-data-table__row--dragged', selSet.has(r[rowKey]) && 'ifs-data-table__row--checked') }) : undefined}
         onRowClick={onOpen ? r => { if (editing) return; clearTimeout(clickTimer.current); clickTimer.current = setTimeout(() => onOpen(r), 220); } : undefined} />
       {noFilterMatch && <div className="ifs-data-table__empty"><IFS.RegionState cause="no-results" heading="No matches for these filters" body="Try a different term, or clear filters to see everything."
         primaryAction={{ label: 'Clear filters', type: 'secondary', onClick: clearFilters }} /></div>}
       {!noFilterMatch && ordered.length === 0 && (applied || anyFilter) && filtered.length > 0
         ? <div className="ifs-data-table__empty"><IFS.RegionState cause="no-results" heading={applied ? `No results for “${applied}”` : 'No results'} body="Try another tab." /></div> /* NV-U3b: a 0 tab during a search or filter */
-        : !noFilterMatch && ordered.length === 0 && <div className="ifs-data-table__empty"><IFS.RegionState cause="empty-container" heading={emptyText || 'No items yet'} /></div>}
+        : !noFilterMatch && ordered.length === 0 && <div className="ifs-data-table__empty"><IFS.RegionState cause="empty-container" {...empty}
+            heading={(empty && empty.heading) || emptyText || 'No items yet'} /></div>}
       {progressive && visible < ordered.length && <div ref={sentinel}>{loadingMore && <IFS.InlineLoading>Loading more…</IFS.InlineLoading>}</div>}
     </div>
   );
