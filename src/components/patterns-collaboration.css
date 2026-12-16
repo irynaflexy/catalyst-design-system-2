@@ -10,6 +10,7 @@
 .ifs-cursor--dark .ifs-cursor__pill{color:var(--color-text-inverse)}
 .ifs-cursor--cooper .ifs-cursor__pill{gap:var(--space-100);padding-inline-start:var(--space-50)}
 .ifs-cursor__orb{position:relative;display:inline-flex;flex:none}
+.ifs-cursor__orb .ifs-avatar__base{--edge:0 0 0 0 transparent} /* owner Dec 16: no outline round the orb on the pill */
 .ifs-cursor__cooper{position:absolute;inset:0;margin:auto;color:var(--color-text-on-solid)} /* the Cooper mark centred on the orb */
 .ifs-cursor--placed{position:absolute;left:0;top:0;transition:transform var(--motion-duration-100) var(--motion-ease-standard),opacity var(--motion-duration-200) var(--motion-ease-standard);will-change:transform} /* ltr: canvas coordinates. MP1 (Nov 30): a real position follows each presence update in 100 ms (short smoothing, under ~260 ms lag); reduced motion jumps (motion.css) */
 .ifs-cursor--wander{transition-duration:1.4s,var(--motion-duration-200);transition-timing-function:cubic-bezier(.45,.05,.35,1)} /* MP1: demo only (LiveCursors simulate): the made-up wander glides 1.4 s on its own curve, the one exception in rule 5.1 */
