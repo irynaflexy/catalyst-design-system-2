@@ -658,9 +658,9 @@ function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collap
 // center (node, centred between left and right: e.g. StageProgress), actions (node, right side: e.g. Cooper chip, Share, primary button).
 // The blur sits on a ::before layer, so fixed popovers/modals opened from header actions aren't trapped by it.
 // Narrow widths (Nov 19, measured on the header itself):
-//   1100+   one row as drawn: title · id · status · views | StageProgress | actions · primary.
-//   1100+   StageProgress stays in the bar (centred when there is room, else between the title side and the buttons).
-//   < 1100  (or when it can't fit at all) StageProgress leaves the bar and opens in a
+//   1196+   one row as drawn: title · id · status · views | StageProgress | actions · primary (F-2 B, owner Dec 16: was 1100).
+//   1196+   StageProgress stays in the bar when it fits (centred when there is room, else between the title side and the buttons).
+//   < 1196  (or when it can't fit at all) StageProgress leaves the bar and opens in a
 //           popover from the status (hover shows, click pins; a "Progress" button when there is no status). Decided Nov 19:
 //           no separate row for it.
 //   < 720   (or whenever one row doesn't fit even without StageProgress) two rows. Row 1: back, title (truncates, never hidden).
@@ -689,7 +689,7 @@ function ThinHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
   const [size, setSize] = React.useState('wide');
   const [tipOpen, setTipOpen] = React.useState(false);
   const pinned = React.useRef(false), hovering = React.useRef(false); // hover shows the steps; a click pins them open
-  // StageProgress also leaves the bar when the title side or the actions would not fit beside it (not only below 1100):
+  // StageProgress also leaves the bar when the title side or the actions would not fit beside it (not only below 1196):
   // while wide, the width the bar needs is measured and remembered (needWide).
   const needWide = React.useRef(0), needRow = React.useRef(0); // widths needed for one row with / without StageProgress
   const [centered, setCentered] = React.useState(true);
@@ -697,7 +697,7 @@ function ThinHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
     const el = ref.current; if (!el) return undefined;
     const read = () => {
       const w = el.getBoundingClientRect().width;
-      // fold widths from the tokens (--layout-bp-header-steps 1100, --layout-bp-header-rows 720; rem, so they follow the user's text size)
+      // fold widths from the tokens (--layout-bp-header-steps 1196, --layout-bp-header-rows 720; rem, so they follow the user's text size)
       setSize(w >= Math.max(headerLen(el, '--layout-bp-header-steps'), needWide.current) ? 'wide' : w >= Math.max(headerLen(el, '--layout-bp-header-rows'), needRow.current) ? 'mid' : 'narrow');
       setCentered(true);
     };
@@ -722,7 +722,7 @@ function ThinHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
     const mid = bar.querySelector('.ifs-page-header__center');
     const L = rowNeed(bar.querySelector('.ifs-page-header__left')), R = rowNeed(bar.querySelector('.ifs-page-header__right'));
     const C = (mid ? mid.scrollWidth : 0) + 2 * gap + pad;
-    // StageProgress stays in the bar from 1100 up. Centred when both sides fit around it; otherwise it simply sits between
+    // StageProgress stays in the bar from 1196 up when it fits. Centred when both sides fit around it; otherwise it simply sits between
     // the title side and the buttons. Only when even that doesn't fit does it go under the status.
     needWide.current = Math.ceil(L + R + C);
     const w = el.getBoundingClientRect().width;

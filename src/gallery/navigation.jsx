@@ -181,7 +181,7 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'EntityHeader: narrow widths', figma: 'Nov 19 rule: StageProgress opens from the status once it no longer fits; below 720 two rows: title + id, then status, views, other actions, primary last', render: () => {
     const steps = <IFS.StageProgress current={3} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} />;
     const acts = <><IFS.CommentButton size="s" /><IFS.Button type="secondary" size="s">Approval chain</IFS.Button></>;
-    return <>{[1300, 1000, 640, 360].map(w => <Row key={w} label={`${w}px`} top><div style={{ width: w }}>
+    return <>{[1300, 1200, 1000, 640, 360].map(w => <Row key={w} label={`${w}px`} top><div style={{ width: w }}>
       <EntityHeader title="Copy of Q1 2026 Enterprise Strategy Framework" id="FW-1042" onTitleMenu={() => {}} status={<IFS.Indicator size="xs" type="warning">Pending approval</IFS.Indicator>}
         views={<IFS.SegmentedControl size="s" defaultValue="o" aria-label="View" options={[{ value: 'o', iconLeft: 'overview', ariaLabel: 'Overview' }, { value: 'n', iconLeft: 'node-map', ariaLabel: 'Node map' }]} />}
         center={steps} actions={acts} primaryAction={<IFS.Button type="primary" size="s">Approve</IFS.Button>} /></div></Row>)}</>;

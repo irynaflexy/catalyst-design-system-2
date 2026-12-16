@@ -299,7 +299,7 @@
 .ifs-page-header__left{flex:1 1 auto}
 .ifs-page-header__text{flex:0 1 auto} /* the title area doesn't stretch, so the view switch sits right after it (left-aligned) */
 .ifs-page-header__right{min-width:0;flex-wrap:wrap}
-/* Below 1100: StageProgress opens from the status */
+/* Below 1196 (--layout-bp-header-steps) or when it doesn't fit: StageProgress opens from the status */
 .ifs-page-header__status{display:inline-flex;flex:none}
 .ifs-page-header__status-btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--size-target-min) /* rule 3.9 */;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:var(--radius-control)}
 .ifs-page-header__status-btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
