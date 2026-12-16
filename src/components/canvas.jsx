@@ -681,6 +681,14 @@ function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClic
       </div>
       {showFit && <ValueMapButton type="input" className="ifs-sankey__fit" onFit={onFit} />}
       </div>
+      {/* 9-S1 (owner Dec 16, DV-12): the flows as a table for screen readers (from → to → value); the bands are drawn under 3:1 by design */}
+      <table className="ifs-sr-only">
+        <caption>{(rest['aria-label'] ? rest['aria-label'] + ': ' : '') + 'flows'}</caption>
+        <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Value</th></tr></thead>
+        <tbody>{links.map((l, i) => { const nm = id => { const n = nodes.find(x => x.id === id); if (!n) return id; const c = columns.find(x => x.id === n.column);
+          return n.type === 'source' ? `${c ? c.label + ', ' : ''}${n.period || n.label}` : n.label; };
+          return <tr key={i}><td>{nm(l.source)}</td><td>{nm(l.target)}</td><td>{l.value}</td></tr>; })}</tbody>
+      </table>
     </div>
   );
 }

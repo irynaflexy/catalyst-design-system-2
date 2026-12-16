@@ -258,9 +258,9 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-sankey__plot{position:relative}
 .ifs-sankey__source:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-sankey__bands{position:absolute;left:0;top:0} /* ltr: sankey geometry */
-.ifs-sankey__band{opacity:.25;transition:opacity var(--motion-duration-50) var(--motion-ease-standard)}
-.ifs-sankey__band--on{opacity:.5}
-.ifs-sankey__band--off{opacity:.08}
+.ifs-sankey__band{opacity:var(--color-data-viz-band-amount);transition:opacity var(--motion-duration-50) var(--motion-ease-standard)}
+.ifs-sankey__band--on{opacity:var(--color-data-viz-band-amount-on)}
+.ifs-sankey__band--off{opacity:var(--color-data-viz-band-amount-off)}
 .ifs-sankey__node,.ifs-sankey__summary,.ifs-sankey__source{position:absolute}
 .ifs-sankey__node{transition:filter var(--motion-duration-50) var(--motion-ease-standard)}
 .ifs-sankey__node--off{filter:var(--color-data-viz-dim-filter)} /* Dec 3 (owner): dims like every other chart (rule 10.6, D5), never transparent; was opacity .4 */

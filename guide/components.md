@@ -682,6 +682,7 @@ Use: Sankey canvas body; building block of `sankey-organism`.
 
 ### sankey-organism · `Sankey`
 Use: Flow: how a total splits through stages (budget allocation, value decomposition, goal → objective → model lineage); band width = value.
+Bands (9-S1 D, owner Dec 16): see-through at `--color-data-viz-band-amount` (Dark 40%, Light 30%); the hovered path `--color-data-viz-band-amount-on` (70%), the others `--color-data-viz-band-amount-off` (15%). Bands stay under 3:1 by design: every value is written on the nodes, and a hidden flows table (from → to → value) gives them to screen readers (DV-12).
 Figma refresh (Dec 10): `compact` (the 24-high strip, Figma Expanded=False) and the zoom ruler under the strip (`ruler`; NV-14); column names in `--color-text-soft` (NV-15: at least 4.5:1 on page, card and card in card, Dark and Light); focus highlights a path as hover does and a source block is a tab stop (DV-10); with `onNodeClick` nodes are buttons, Enter / Space (DV-11); with more than one source block a period legend under the strip (each source's colour and `period`; DV-13); the body scrolls when the content is taller than `height`, strip and Fit stay put (DV-14); `node.disabled` is passed on (DV-15).
 
 ### timiline-phase-molecule · `TimelinePhase`
