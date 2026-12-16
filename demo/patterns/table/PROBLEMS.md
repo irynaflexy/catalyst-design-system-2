@@ -27,6 +27,8 @@
 
 **P-7 · Truncation modes · Only "end" is shown.** Rule 12 of the pattern makes truncation a per-tenant setting (end, middle, start, wrap, segment). The prototype shows end only; the pattern team may want one table per mode on the pattern page.
 
+**P-16 · Columns drawer · Removed (owner Dec 16).** The table configuration button (filter-settings icon next to the search) and its Columns drawer are not in the product designs (Strategy Framework handover, Value frameworks library), and the icon reads as a second filter. Both tables drop `configurable`. Scope change for the DS team: "Column show/hide and reorder (Columns drawer)" moves from Now to Backlog.
+
 ## Skipped: needs a component change
 
 Component changes are on hold this round (Dec 16). Logged, not worked around: P-1 (editable table), P-2 (DataTable props), P-3 (name column min with type widths; the prototype keeps explicit widths), P-4 (header titles cut by their buttons), P-5 (empty state), P-6 (currency column kind), P-10 (row buttons named per row), P-11 (table titles as headings), P-12 (Cooper prompts over a push panel). P-7 (truncation modes) stays as end only for now.

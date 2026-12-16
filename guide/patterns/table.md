@@ -25,13 +25,12 @@ Live at real size inside the app frame, with **Open full screen**.
 5. **Rows**. One cell per column. The name column fills the rest and is at least 240; numbers and money are end-aligned with their header.
 6. **Row actions**. Preview, ⋯ menu, follow, on the end of the row.
 7. **Batch bar**. Shows when rows are selected: Export, Archive, Delete, each with Undo.
-8. **Columns drawer**. Show, hide and reorder columns, with Cooper suggestions.
 
 ## 4. Kinds
 
 | Kind | Where | What it adds |
 |---|---|---|
-| Library table | Value › Value frameworks (`#library`) | Tabs with counts, Cooper search, column filters, rename, ⋯ menu, selection and batch bar, Columns drawer |
+| Library table | Value › Value frameworks (`#library`) | Tabs with counts, Cooper search, column filters, rename, ⋯ menu, selection and batch bar |
 | Ranked table | Build › Idea Pad (`#ideas`) | Pins, drag to re-rank (and keyboard), collaboration badges, preview in a push panel, rows load as you scroll |
 | Static tables in a record | Plan › one investment (`#investment`) | Fixed-height 600 cards with Show more; expandable rows one level deep |
 | Grouped table | Approvals (`#approvals`) | Groups open, folded or locked |
@@ -80,6 +79,6 @@ Live at real size inside the app frame, with **Open full screen**.
 
 ## 12. Related and later
 
-**Related:** Global search, Activity. Components: `DataTable`, `Table`, `TableToolbar`, `ColumnFilter`, `ColumnSettings`, `RecordPreview`.
+**Related:** Global search, Activity. Components: `DataTable`, `Table`, `TableToolbar`, `ColumnFilter`, `RecordPreview`.
 
-**Later (Backlog):** column resize, a pinned first column, a totals row, export to CSV or Excel, virtual scrolling, saved views, columns folding under the row on narrow screens.
+**Later (Backlog):** the Columns drawer (show, hide and reorder columns), column resize, a pinned first column, a totals row, export to CSV or Excel, virtual scrolling, saved views, columns folding under the row on narrow screens.
