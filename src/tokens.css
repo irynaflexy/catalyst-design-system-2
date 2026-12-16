@@ -241,6 +241,7 @@
 --color-overlay-screen-strong:var(--palette-black-alpha-60);
 /* Shadow colours (Figma shadow/*; the shadows themselves are the --elevation-* tokens) */
 --color-shadow-elevation-1:var(--palette-black-alpha-25);
+--color-shadow-comment-pin-face:var(--palette-black-alpha-15); /* owner Dec 16: the soft shadow that lifts each face off a comment pin, both themes */
 --color-shadow-elevation-2:var(--palette-black-alpha-25);
 --color-shadow-elevation-3:var(--palette-black-alpha-35);
 --color-shadow-floating:var(--palette-black-alpha-25);
