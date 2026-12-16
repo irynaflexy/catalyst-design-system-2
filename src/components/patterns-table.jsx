@@ -393,18 +393,15 @@ function FilterPanelBase({ kind = 'simple', title = 'Filter', options = [], grou
 }
 
 // ───────────────────────────── Collaboration badge ─────────────────────────────
-// Collaboration column cell: badge-atom (Color=White, M, show-avatar) that opens the request; a read-only tooltip-organism shows
+// Collaboration column cell: a collaborator chip (Chip kind="collaborator", 11-D owner Dec 16; Figma: badge-atom White M show-avatar) that opens the request; a read-only tooltip-organism shows
 // who asked what and when. Props: label (names the expected action, e.g. "View reply"), avatar = Avatar props,
 // request = { name, role, time, text, meta } (tooltip content; newest request), count (>1 requests → counter), onOpen.
 function CollaborationBadge({ label, avatar, request, count, onOpen, className }) {
+  const who = request && request.name ? `${label} from ${request.name}` : label; // rule 9.21: the visible words first, then who
   const badge = (
-    <button type="button" className={ptCx('ifs-collab-badge', className)} onClick={e => { e.stopPropagation(); onOpen && onOpen(e); }}
-      aria-label={(() => { // rule 9.21: the visible words first, then who (audit run 2 L7: "View reply from Mia Chen")
-        const who = request && request.name ? `${label} from ${request.name}` : label;
-        return count > 1 ? IFS.format.plural(count, { one: `${who} (# request)`, other: `${who} (# requests)` }) : who; })()}>
-      <IFS.Badge color="white" size="m" avatar={avatar}>{label}</IFS.Badge>
-      {count > 1 && <IFS.Counter>{count}</IFS.Counter>}
-    </button>
+    <IFS.Chip kind="collaborator" avatar={avatar} counter={count > 1 ? count : undefined} className={ptCx('ifs-collab-badge', className)}
+      onClick={e => { e.stopPropagation(); onOpen && onOpen(e); }}
+      aria-label={count > 1 ? IFS.format.plural(count, { one: `${who} (# request)`, other: `${who} (# requests)` }) : who}>{label}</IFS.Chip>
   );
   if (!request) return badge;
   return (

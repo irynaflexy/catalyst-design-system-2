@@ -623,10 +623,13 @@ function SegmentedControl({ options = [], value, defaultValue, onChange, size = 
 //   input: a value someone chose (the Global Search type pill, Search scope; applied filters never show as chips, SR-4): the selected fill plus the ✕ (Figma removable chip); it never
 //     toggles and has no aria-pressed; its only action is remove (the ✕, Delete or Backspace, onRemove);
 //   suggestion (2.0.11, SO-4; Figma Usage: a suggestion "runs once"): no on state, no aria-pressed, no ✕; it only calls onClick.
+//   collaborator (11-D, owner Dec 16): a request from a person that opens something (the table's Collaboration column): an XS avatar
+//     at the start (avatar = Avatar props), a soft neutral fill and no outline so it doesn't read as a filter chip; like suggestion it only calls onClick.
 // A selection chip with onRemove is deprecated (until 3.0): it warns once and behaves as input. Never mix kinds in one group.
 let chipWarnedRemove = false, chipWarnedSelRemove = false;
-function Chip({ children, kind: kindProp = 'selection', selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, onRemove: onRemoveProp, disabled, state, className, onClick, onKeyDown, ...rest }) {
-  const suggestion = kindProp === 'suggestion';
+function Chip({ children, kind: kindProp = 'selection', selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, avatar, onRemove: onRemoveProp, disabled, state, className, onClick, onKeyDown, ...rest }) {
+  const collaborator = kindProp === 'collaborator';
+  const suggestion = kindProp === 'suggestion' || collaborator; // a collaborator chip runs once, as a suggestion does
   const input = kindProp === 'input' || (kindProp === 'selection' && !!onRemoveProp);
   const onRemove = suggestion ? undefined : onRemoveProp;
   useEffect(() => {
@@ -640,10 +643,11 @@ function Chip({ children, kind: kindProp = 'selection', selected, defaultSelecte
   const name = typeof children === 'string' || typeof children === 'number' ? String(children) : rest['aria-label'];
   return (
     <button type="button" aria-pressed={suggestion || input ? undefined : sel} disabled={disabled} data-state={state}
-      className={cx('ifs-chip', sel && 'is-selected', suggestion && 'ifs-chip--suggestion', input && 'ifs-chip--input', className)}
+      className={cx('ifs-chip', sel && 'is-selected', suggestion && !collaborator && 'ifs-chip--suggestion', collaborator && 'ifs-chip--collaborator', input && 'ifs-chip--input', className)}
       onClick={e => { onClick && onClick(e); if (!e.defaultPrevented && !suggestion && !input) setSel(!sel); }}
       onKeyDown={e => { onKeyDown && onKeyDown(e); if (onRemove && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); onRemove(); } }} {...rest}>
       {indicator && <span className={cx('ifs-chip__indicator', `ifs-chip__indicator--${indicator}`)} />}
+      {collaborator && avatar && <IFS.Avatar size="xs" tooltip={false} {...avatar} />}
       {iconLeft && <IFS.Icon name={iconLeft} size={12} />}
       {children != null && <span>{children}</span>}
       {counter != null && <span className="ifs-chip__count">{counter}</span>}

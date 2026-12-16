@@ -104,11 +104,7 @@
 .ifs-range-field__stepper:hover{color:var(--color-icon)}
 
 /* ================= Collaboration badge + read-only tooltip ================= */
-.ifs-collab-badge{all:unset;display:inline-flex;align-items:center;gap:var(--space-100);cursor:pointer;border-radius:var(--radius-pill)}
-.ifs-collab-badge .ifs-badge{cursor:pointer;transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
-.ifs-collab-badge:hover .ifs-badge{background:var(--color-state-strong-hover)} /* rule 7.1: rest 10, hover 20 (strong hover) */
-.ifs-collab-badge:active .ifs-badge{background:var(--color-state-pressed)}
-.ifs-collab-badge:focus-visible{box-shadow:var(--focus-ring)}
+/* .ifs-collab-badge: now a collaborator chip (selection.css, 11-D owner Dec 16); no styles of its own */
 .ifs-collab-tip{display:flex;flex-direction:column;gap:var(--space-200);width:15rem;text-align:start;white-space:normal}
 .ifs-collab-tip__head{display:flex;align-items:flex-start;gap:var(--space-200)}
 .ifs-collab-tip__who{display:flex;flex-direction:column;flex:1;min-width:0}

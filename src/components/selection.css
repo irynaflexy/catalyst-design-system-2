@@ -197,6 +197,11 @@
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard);
 }
 .ifs-chip .ifs-icon{color:var(--ic)}
+/* Collaborator chip (11-D, owner Dec 16): a person's request you open; soft neutral fill, no outline (filter chips are outlined), the avatar hugs the start */
+.ifs-chip--collaborator{--fill:var(--color-background-neutral-soft);--stroke:inset 0 0 0 0 transparent;padding-inline-start:var(--space-50)}
+.ifs-chip--collaborator .ifs-avatar{margin-inline-end:var(--space-50)}
+.ifs-chip.ifs-chip--collaborator:is(:hover,[data-state=hover]){--fill:var(--color-background-neutral-soft);--stroke:inset 0 0 0 0 transparent;background-image:linear-gradient(var(--color-state-hover),var(--color-state-hover))}
+.ifs-chip.ifs-chip--collaborator:is(:active,[data-state=pressed]){--fill:var(--color-background-neutral-soft);--stroke:inset 0 0 0 0 transparent;color:var(--color-text);background-image:linear-gradient(var(--color-state-pressed),var(--color-state-pressed))}
 .ifs-chip:hover,.ifs-chip[data-state=hover]{--fill:var(--color-state-hover);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
 .ifs-chip:active,.ifs-chip[data-state=pressed]{--fill:var(--color-state-pressed);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-soft);color:var(--color-text-soft);--ic:var(--color-icon-soft)}
 .ifs-chip:disabled{cursor:not-allowed;--fill:transparent;--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-softer);color:var(--color-text-disabled);--ic:var(--color-icon-disabled)}
