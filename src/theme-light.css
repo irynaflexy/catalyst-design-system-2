@@ -1,4 +1,4 @@
-/* Catalyst DS 2.0 — Light theme (L01; owner Dec 4, frozen as the Light base; Dec 7 solid Light lines; Dec 8 warning light 600).
+/* Alloy DS 2.0 — Light theme (L01; owner Dec 4, frozen as the Light base; Dec 7 solid Light lines; Dec 8 warning light 600).
    Base: the Figma Light mode ("2. Colours semantic"), mapped onto the kit's colour roles. Every role points to an EXISTING palette step
    (foundations/palette.css) or an existing alpha primitive (surface backgrounds and state fills only, rules 1.4 / 7.1). No new step.
    Turn it on with IFS.setTheme('light') (data-theme="light" on <html>, or on any container). Roles that read other roles and the composite

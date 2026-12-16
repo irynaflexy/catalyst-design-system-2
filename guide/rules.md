@@ -1,4 +1,4 @@
-# Catalyst Design System 2.1.0 — rules
+# Alloy Design System 2.1.0 — rules
 
 The one rulebook. Each rule is stated once; other files point here by number (e.g. "rule 3.9").
 Values are Spacious / Comfortable / Compact unless a rule says otherwise. Comfortable is the default.

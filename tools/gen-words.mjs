@@ -15,7 +15,7 @@ const cell = s => String(s || '').replace(/\|/g, '\\|');
 const list = a => (a && a.length ? a.map(cell).join(', ') : '—');
 
 const md = [
-  `# Catalyst Design System ${w.version} — word list`,
+  `# Alloy Design System ${w.version} — word list`,
   '',
   `Generated from \`words.json\` by \`tools/gen-words.mjs\` (${w.updated}); edit the JSON, not this file. Rules: [rules.md](rules.md) section 8 (rule 8.9 is the summary, rule 8.43 how to use this list).`,
   '',
