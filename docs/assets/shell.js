@@ -59,6 +59,27 @@
   function markExamples(scope) {
     if (scope.matches && scope.matches(EXAMPLES) && !scope.hasAttribute('data-density')) scope.setAttribute('data-density', siteDensity);
     if (scope.querySelectorAll) scope.querySelectorAll(EXAMPLES).forEach(el => { if (!el.hasAttribute('data-density')) el.setAttribute('data-density', siteDensity); });
+    if (scope.matches && scope.matches(EXAMPLES) && !scope.hasAttribute('data-font-size')) markFont(scope);
+    if (scope.querySelectorAll) scope.querySelectorAll(EXAMPLES).forEach(el => { if (!el.hasAttribute('data-font-size')) markFont(el); });
+  }
+  /* Font size (owner Dec 15): density used to set text size and spacing together; now text size is its own pick. Small / Medium /
+     Large take the type ramp of Compact / Comfortable / Spacious (site.css, [data-font-size]) and leave spacing, control heights
+     and table rows to Spacing (the kit's density). It goes wherever the site density goes; a container with its own density
+     (data-own, a page's density switch) keeps the kit's own type for that density. First visit after the split: the old
+     density pick decides, so nobody's text changes size. */
+  const FONT_KEY = 'catalyst-docs-font-size';
+  const FONT_SIZES = ['small', 'medium', 'large'];
+  const FONT_FOR = { compact: 'small', comfortable: 'medium', spacious: 'large' };
+  function getFontSize() { try { const v = localStorage.getItem(FONT_KEY); return FONT_SIZES.includes(v) ? v : FONT_FOR[siteDensity]; } catch (e) { return 'medium'; } }
+  let siteFont = getFontSize();
+  function markFont(el) { if (el && el.hasAttribute('data-density') && !el.hasAttribute('data-own')) el.setAttribute('data-font-size', siteFont); }
+  function applyFont() { markFont(document.documentElement); document.querySelectorAll('[data-density]').forEach(markFont); }
+  function setSiteFont(f) {
+    siteFont = f;
+    applyFont();
+    try { localStorage.setItem(FONT_KEY, f); } catch (e) {}
+    window.dispatchEvent(new CustomEvent('docs-font-size', { detail: f }));
+    window.dispatchEvent(new CustomEvent('docs-density', { detail: siteDensity })); // listeners re-measure after a size change
   }
   function setSiteDensity(d) {
     siteDensity = d;
@@ -67,11 +88,13 @@
     document.querySelectorAll(EXAMPLES).forEach(el => el.setAttribute('data-density', d));
     document.querySelectorAll('[data-density]').forEach(el => { if (el !== document.documentElement) el.setAttribute('data-density', d); });
     try { localStorage.setItem(DENSITY_KEY, d); } catch (e) {}
+    applyFont();
     window.dispatchEvent(new CustomEvent('docs-density', { detail: d }));
   }
   document.documentElement.setAttribute('data-density', siteDensity);
   ['d-top', 'd-nav', 'main'].forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute('data-density', siteDensity); });
   markExamples(document);
+  applyFont();
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) markExamples(n); }))).observe(document.body, { childList: true, subtree: true });
 
   /* ---------- Site map ---------- */
@@ -251,20 +274,21 @@
         h('div', { className: 'd-search__foot d-softer' }, '↑ ↓ to move · Enter to open · Esc to close')));
   }
   const searchHost = document.createElement('div');
-  searchHost.setAttribute('data-density', siteDensity);
+  searchHost.setAttribute('data-density', siteDensity); markFont(searchHost);
   document.body.appendChild(searchHost);
   const searchRoot = ReactDOM.createRoot(searchHost);
   let lastFocus = null;
   function openSearch() { lastFocus = document.activeElement; searchRoot.render(h(SearchDialog, { onClose: closeSearch })); document.body.classList.add('d-search-open'); }
   function closeSearch() { searchRoot.render(null); document.body.classList.remove('d-search-open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   /* The bar: IFS.NavBar with the site sections as its stages (links) and the site's controls in its actions slot.
-     Theme and density sit behind one Settings button that opens a dialog (owner Dec 11), at every width; changes apply as you pick.
+     Theme, font size and spacing (density) sit behind one Settings button that opens a dialog (owner Dec 11), at every width; changes apply as you pick.
      The dialog is portalled to <body>: the bar's blur makes it the containing block for anything fixed inside it. */
   function SettingsDialog() {
     const [open, setOpen] = React.useState(false);
-    const [t, setT] = React.useState(getTheme()), [d, setD] = React.useState(siteDensity);
+    const [t, setT] = React.useState(getTheme()), [d, setD] = React.useState(siteDensity), [f, setF] = React.useState(siteFont);
     React.useEffect(() => { const f = e => setT(e.detail); window.addEventListener('docs-theme', f); return () => window.removeEventListener('docs-theme', f); }, []);
     React.useEffect(() => { const f = e => setD(e.detail); window.addEventListener('docs-density', f); return () => window.removeEventListener('docs-density', f); }, []);
+    React.useEffect(() => { const g = e => setF(e.detail); window.addEventListener('docs-font-size', g); return () => window.removeEventListener('docs-font-size', g); }, []);
     const row = (id, label, ctl) => h('div', { className: 'd-settings__row' }, h('p', { className: 'd-settings__label', id }, label), ctl);
     return h(React.Fragment, null,
       h(IFS.IconButton, { icon: 'system-settings', label: 'Display settings', size: 's', 'aria-haspopup': 'dialog', onClick: () => setOpen(true) }),
@@ -272,7 +296,9 @@
         h('div', { className: 'd-settings' },
           row('d-set-theme', 'Theme', h(IFS.SegmentedControl, { value: t, narrowSelect: false, 'aria-labelledby': 'd-set-theme', onChange: v => { setT(v); setTheme(v); },
             options: [{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }] })),
-          row('d-set-density', 'Density', h(IFS.SegmentedControl, { value: d, narrowSelect: false, 'aria-labelledby': 'd-set-density', onChange: v => { setD(v); setSiteDensity(v); },
+          row('d-set-font', 'Font size', h(IFS.SegmentedControl, { value: f, narrowSelect: false, 'aria-labelledby': 'd-set-font', onChange: v => { setF(v); setSiteFont(v); },
+            options: [{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }, { value: 'large', label: 'Large' }] })),
+          row('d-set-density', 'Spacing', h(IFS.SegmentedControl, { value: d, narrowSelect: false, 'aria-labelledby': 'd-set-density', onChange: v => { setD(v); setSiteDensity(v); },
             options: [{ value: 'compact', label: 'Compact' }, { value: 'comfortable', label: 'Comfortable' }, { value: 'spacious', label: 'Spacious' }] })))), document.body));
   }
   const stages = NAV.filter(s => s.id !== 'home').map(s => ({ value: s.id, label: s.title, href: ROOT + s.href }))
