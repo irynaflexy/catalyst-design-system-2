@@ -82,6 +82,10 @@ body:not(.d-ready) .d-content { visibility: hidden; animation: d-show 0s linear 
 .d-nav { position: sticky; inset-block-start: var(--layout-global-header-height); align-self: start; z-index: calc(var(--z-index-sticky) - 1);
   display: flex; inline-size: var(--layout-region-sidenav); block-size: calc(100vh - var(--layout-global-header-height)); }
 .d-nav:has(> .ifs-sidenav--collapsed) { inline-size: var(--layout-region-rail); }
+/* The expand button stays where the collapse button was (owner Dec 15). Expanded, the sticky title sits inside .ifs-sidenav__menu,
+   which keeps it below the side nav's 12 top padding, so its button is 20 from the top; collapsed, the title is a direct child and
+   its -12 margin lifted the button to 8. Same place in both states: */
+.d-nav .ifs-sidenav--collapsed .ifs-sidenav__title { margin-block-start: 0; }
 /* The bar's actions slot: theme and density from md up, the settings menu below; the version badge from sm up */
 .d-top .d-wide, .d-top .d-version { display: inline-flex; }
 .d-top .d-narrow { display: none; }
