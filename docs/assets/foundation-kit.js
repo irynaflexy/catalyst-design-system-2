@@ -88,7 +88,7 @@
     return h('div', { className: 'fk-t' + (themes ? '' : ' fk-t--one') }, h('div', { className: 'd-table-wrap' }, h('table', { className: 'd-table' },
       h('colgroup', null, cols.map(([th]) => h('col', { key: th || 's', className: 'fk-c-theme' })), h('col', { className: 'fk-c-name' }), h('col', null)),
       h('thead', null, h('tr', null,
-        cols.map(([th, label]) => h('th', { key: th || 's', scope: 'col', 'data-theme': th || undefined, className: th ? 'fk-cell' : 'fk-cell fk-cell--site' }, label)),
+        cols.map(([th, label]) => h('th', { key: th || 's', scope: 'col', className: th ? 'fk-cell' : 'fk-cell fk-cell--site' }, label)),
         h('th', { scope: 'col', className: 'fk-name-cell' }, nameTitle), h('th', { scope: 'col', className: 'fk-use' }, useTitle))),
       h('tbody', null, rows.map(r => h('tr', { key: r.key || r.name, id: r.id, className: r.id ? 'fk-target' : undefined },
         cols.map(([th]) => h('td', { key: th || 's', 'data-theme': th || undefined, 'data-density': r.density || undefined, 'data-own': r.density || undefined,
