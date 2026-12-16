@@ -184,6 +184,8 @@ const docLabel = n => IFS.format.plural(n, { one: '# document', other: '# docume
 let docSeq = 0;
 const newId = () => `doc-${Date.now().toString(36)}-${++docSeq}`;
 const listFormats = f => { const u = f.map(x => x.toUpperCase()); return u.length > 1 ? `${u.slice(0, -1).join(', ')} and ${u[u.length - 1]}` : u[0]; };
+// F-18 A (owner Dec 16): the limits shown before upload: "PDF, DOCX, XLSX, PPTX, TXT or CSV, up to 25 MB" (from formats and maxSize)
+const limitsOf = (f, max) => { const u = f.map(x => x.toUpperCase()); return `${u.length > 1 ? `${u.slice(0, -1).join(', ')} or ${u[u.length - 1]}` : u[0]}, up to ${fmtSize(max)}`; };
 
 // useDocuments — the state and rules behind the pattern. Pass the returned controller to the components below.
 // Options: documents / defaultDocuments / onDocumentsChange (rows: { id, name, date (Date or "Jan 15, 2026"), size, status done|uploading|error, file }),
@@ -192,7 +194,8 @@ const listFormats = f => { const u = f.map(x => x.toUpperCase()); return u.lengt
 // required (Cooper context required: progress bar until coverage 100), coverage (0–100; default 25 per usable document — inferred),
 // onOpen(doc) (default: opens the file in a new window), onDownload(doc), onRemove(doc), searchThreshold (default 10).
 // Returns: { docs, count, uploading, editable, required, coverage, open, setOpen, addFiles, remove, retry, openDoc, download,
-//   feedback, dismiss, dragItems, dragSource(file), failNext / setFailNext, searchThreshold, formats, maxSize }.
+//   feedback, dismiss, dragItems, dragSource(file), failNext / setFailNext, searchThreshold, formats, maxSize, limits (F-18 A: the formats and size
+//   limit as one line, shown in the Upload tooltip and the drop overlay before anything is picked) }.
 function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, editable = true, formats = DOC_FORMATS, maxSize = 25 * 1048576,
   uploadMs = 1200, shouldFail, required = false, coverage, onOpen, onDownload, onRemove, searchThreshold = 10 } = {}) {
   const [docs, setDocsRaw] = useCtl(documents, () => defaultDocuments.map(d => ({ status: 'done', id: d.id || newId(), ...d })), onDocumentsChange);
@@ -293,7 +296,7 @@ function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, edi
   });
 
   return { docs: sorted, count, uploading, editable, required, coverage: cov, open, setOpen, addFiles, remove, retry, openDoc, download,
-    feedback, dismiss, dragItems, setDragItems, dragSource, failNext, setFailNext, searchThreshold, formats, maxSize };
+    feedback, dismiss, dragItems, setDragItems, dragSource, failNext, setFailNext, searchThreshold, formats, maxSize, limits: limitsOf(formats, maxSize) };
 }
 
 // Pattern: DocumentRow — one document in the list: FileCard (middle-truncated name with tooltip) + a ⋮ Menu or a Download button.
@@ -352,6 +355,7 @@ function DocumentsPopover({ documents = [], count, editable = true, onClose, onO
 // Props: controller (useDocuments()), popoverOffset (px from the bar's left edge, default 12), title (default "Cooper’s context").
 function DocumentsContext({ controller: c, popoverOffset = 12, title = "Cooper’s context", className }) {
   const input = React.useRef(null);
+  const limitsId = 'ifs-docs-limits-' + React.useId().replace(/:/g, '');
   const root = React.useRef(null);
   const pop = React.useRef(null);
   const [pos, setPos] = React.useState(null);
@@ -399,7 +403,10 @@ function DocumentsContext({ controller: c, popoverOffset = 12, title = "Cooper�
             aria-expanded={c.open} aria-haspopup="dialog" onClick={() => c.setOpen(!c.open)}>{docLabel(c.count)}</IFS.Button>
         )}
         {c.editable && <>
-          <IFS.IconButton type="tertiary" size="m" icon="system-upload" label="Upload documents" onClick={() => input.current && input.current.click()} />
+          {/* F-18 A (owner Dec 16): the limits in the tooltip (grey on the bar, as the ContextBar's own upload) and in the button's description */}
+          <IFS.IconButton type="tertiary" size="m" icon="system-upload" label="Upload documents" tooltip={`Upload documents · ${c.limits}`} tooltipColor="grey"
+            aria-describedby={limitsId} onClick={() => input.current && input.current.click()} />
+          <span id={limitsId} hidden>{c.limits}</span>
           <input ref={input} className="ifs-docs-context__file" type="file" multiple tabIndex={-1} aria-hidden="true"
             accept={c.formats.map(f => `.${f}`).join(',')} onChange={e => { c.addFiles(e.target.files); e.target.value = ''; }} />
         </>}
@@ -440,7 +447,9 @@ function DocumentsDropArea({ controller: c, children, className, style, ...rest 
   return (
     <div ref={ref} className={cx('ifs-docs-drop', className)} style={style} {...handlers} {...rest}>
       {children}
-      {over && <IFS.DropZone className="ifs-docs-drop__overlay" aria-hidden="true" />}
+      {over && <IFS.DropZone className="ifs-docs-drop__overlay" aria-hidden="true" /* F-18 A (owner Dec 16): what can be dropped, before the drop */>
+        <span className="ifs-docs-drop__text"><span className="ifs-docs-drop__title">Drop files to upload</span><span className="ifs-docs-drop__limits">{c.limits}</span></span>
+      </IFS.DropZone>}
       {over && pt && c.dragItems && (
         <div className="ifs-docs-drop__ghosts" style={{ /* ltr: drop ghosts follow the pointer */ left: pt.x - 72, top: pt.y - 48 }} aria-hidden="true">
           {c.dragItems.slice(0, 6).map(f => <IFS.NodeCard key={f.name} type="document" title={f.name.replace(/\.[^.]+$/, '')} caption={ext(f.name).toUpperCase()} stackIcons={false} />)}

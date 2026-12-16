@@ -131,6 +131,9 @@ button.ifs-vbar{cursor:pointer}
 /* Drop area: the content region; the purple dashed overlay (move-and-drop-background, change-position-overlay) while files are dragged over it. */
 .ifs-docs-drop{position:relative;min-height:0}
 .ifs-docs-drop__overlay{position:absolute;inset:0;z-index:var(--z-index-floating);min-height:0;border-radius:0;pointer-events:none}
+.ifs-docs-drop__text{display:flex;flex-direction:column;align-items:center;gap:var(--space-100);text-align:center} /* F-18 A: title + the limits line */
+.ifs-docs-drop__title{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);color:var(--color-text)}
+.ifs-docs-drop__limits{font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking);color:var(--color-text-soft)}
 .ifs-docs-drop__ghosts{position:absolute;z-index:var(--z-index-floating);display:grid;grid-template-columns:repeat(2,auto);gap:var(--space-200);pointer-events:none}
 .ifs-docs-drop__ghosts .ifs-node-card{width:230px}
 
