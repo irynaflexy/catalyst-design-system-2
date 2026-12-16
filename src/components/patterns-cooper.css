@@ -25,13 +25,15 @@
 .ifs-chat-header .ifs-icon-button--active:active{--fill:var(--color-state-pressed)} /* pressed 5 beats the hover above (T4-2) */
 
 /* ---------- user-message-molecule ---------- */
-.ifs-user-msg{display:flex;justify-content:flex-end;align-items:flex-start;gap:var(--space-100);padding-block:0 var(--space-200);padding-inline:var(--space-700) 0}
-.ifs-user-msg__actions{display:flex;gap:var(--space-50);padding:var(--space-100) 0;opacity:0;transition:opacity var(--motion-duration-50) var(--motion-ease-standard)}
+/* CO-U3 B (owner Dec 16, like Claude Code): the bubble never changes on hover; the sent time, Copy and Edit show in a row under it on hover or focus.
+   The row keeps its space so nothing jumps; G3: no padding under it, and it tucks 8 into the space between messages (bubble to the next message 36). */
+.ifs-user-msg{display:flex;flex-direction:column;align-items:flex-end;padding-block:0;padding-inline:var(--space-700) 0;margin-block-end:calc(-1 * var(--space-100))}
+.ifs-user-msg__actions{display:flex;align-items:center;gap:var(--space-50);opacity:0;transition:opacity var(--motion-duration-50) var(--motion-ease-standard)}
+.ifs-user-msg__time{margin-inline-end:var(--space-50);font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking);color:var(--color-text-soft);font-variant-numeric:var(--font-numeric)}
 .ifs-user-msg:hover .ifs-user-msg__actions,.ifs-user-msg:focus-within .ifs-user-msg__actions,.ifs-user-msg[data-state=hover] .ifs-user-msg__actions{opacity:1}
 .ifs-user-msg__bubble{box-sizing:border-box;padding:var(--space-150) var(--space-300);background:var(--color-background-accent-white-soft);
   border-radius:var(--radius-control);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text);white-space:pre-wrap;overflow-wrap:anywhere}
 .ifs-user-msg__bubble--inline{border-radius:var(--radius-pill)}
-.ifs-user-msg:hover .ifs-user-msg__bubble,.ifs-user-msg[data-state=hover] .ifs-user-msg__bubble{background:var(--color-background-accent-white)}
 .ifs-user-msg__edit{flex:1;display:flex;flex-direction:column;border-radius:var(--radius-control);
   background:var(--color-background-input)}
 .ifs-user-msg__edit:focus-within{box-shadow:var(--focus-ring)} /* S1 */
@@ -86,9 +88,11 @@
 
 /* ---------- chat-card-molecule ---------- */
 .ifs-chat-card{display:flex;flex-direction:column;gap:var(--space-150);box-sizing:border-box;width:100%;padding:var(--space-inset);
-  border-radius:var(--radius-card);background:var(--color-background-accent-black);color:var(--color-text);text-align:start;border:0;font:inherit}
+  border-radius:var(--radius-card);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft);color:var(--color-text);text-align:start;border:0;font:inherit}
+/* 10-F2 / 10-X3 C (owner Dec 16): the ContentCard look, raised fill + thin card edge; a clickable card steps fill and edge up on hover and press, as ContentCard */
 button.ifs-chat-card{cursor:pointer}
-button.ifs-chat-card:hover{background:var(--color-background-accent-white-soft)}
+button.ifs-chat-card:hover{background:var(--color-surface-raised-hover);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover)}
+button.ifs-chat-card:active{background:var(--color-surface-raised-pressed);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border)}
 button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-chat-card__top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-150)}
 .ifs-chat-card__title{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}

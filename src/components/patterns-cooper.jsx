@@ -50,8 +50,11 @@ function ChatHeader({ title = 'New chat', size = 'full', newChat, onNewChat, onH
 // Figma: user-message-molecule (24d3417689866a2cd7c3af335c0d617a276587e1) — "user-message-bubble" (12:263541).
 // Props: children = message text, size inline|multi (default: inline for short one-line text — Figma Size=Inline is a pill,
 // >1 line is --radius-control 4), onEdit(text) (shows edit on hover; Figma State=editing has Cancel / Save), onCopy (copy on hover),
-// editing / defaultEditing / onEditingChange, state hover (gallery).
-function UserMessage({ children, size, onEdit, onCopy, editing, defaultEditing = false, onEditingChange, state, className, ...rest }) {
+// editing / defaultEditing / onEditingChange, state hover (gallery), time (the sent time, shown with Copy and Edit under the bubble on hover; CooperChat stamps it).
+// the sent time shown under a user message (CO-U3 B): the viewer's locale, hour and minute
+const sentAt = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+function UserMessage({ children, size, time, onEdit, onCopy, editing, defaultEditing = false, onEditingChange, state, className, ...rest }) {
   const text = typeof children === 'string' ? children : '';
   const [isEditing, setEditing] = useCtl(editing, defaultEditing, onEditingChange);
   const [draft, setDraft] = React.useState(text);
@@ -76,11 +79,12 @@ function UserMessage({ children, size, onEdit, onCopy, editing, defaultEditing =
   );
   return (
     <div className={IFS.cx('ifs-user-msg', className)} data-state={state} {...rest}>
+      <div className={IFS.cx('ifs-user-msg__bubble', inline && 'ifs-user-msg__bubble--inline')}>{children}</div>
       <div className="ifs-user-msg__actions">
+        {time && <span className="ifs-user-msg__time">{time}</span>}
         <Btn icon={copied ? 'system-check' : 'copy'} label={copied ? 'Copied' : 'Copy'} size="s" onClick={copy} />
         {onEdit && <Btn icon="system-edit-rename" label="Edit" size="s" onClick={() => { setDraft(text); setEditing(true); }} />}
       </div>
-      <div className={IFS.cx('ifs-user-msg__bubble', inline && 'ifs-user-msg__bubble--inline')}>{children}</div>
     </div>
   );
 }
@@ -828,7 +832,7 @@ function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultM
     if (!q && !att.length) return;
     const uid = 'u' + Date.now(), cid = 'c' + Date.now();
     const userText = q || att.map(f => f.name).join(', ');
-    setMsgs([...msgsRef.current, { id: uid, role: 'user', text: userText }, { id: cid, role: 'cooper', status: 'analyzing', q: userText, step: { n: 1, total: 3, label: 'Reading your question' } }]);
+    setMsgs([...msgsRef.current, { id: uid, role: 'user', text: userText, time: sentAt() }, { id: cid, role: 'cooper', status: 'analyzing', q: userText, step: { n: 1, total: 3, label: 'Reading your question' } }]);
     setFiles([]); setInput('');
     if (sz === 'bar' || sz === 'closed') setSz('compact');
     later(() => run(cid, userText), 0);
@@ -841,7 +845,7 @@ function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultM
   const edit = (uid, text) => {
     const i = msgsRef.current.findIndex(m => m.id === uid);
     const cid = 'c' + Date.now();
-    setMsgs([...msgsRef.current.slice(0, i), { id: uid, role: 'user', text }, { id: cid, role: 'cooper', status: 'analyzing', q: text, step: { n: 1, total: 3, label: 'Reading your question' } }]);
+    setMsgs([...msgsRef.current.slice(0, i), { id: uid, role: 'user', text, time: sentAt() }, { id: cid, role: 'cooper', status: 'analyzing', q: text, step: { n: 1, total: 3, label: 'Reading your question' } }]);
     later(() => run(cid, text), 0);
   };
   if (apiRef) apiRef.current = { send: q => send(q, []), setSize: setSz };
@@ -850,7 +854,7 @@ function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultM
   const attach = () => addFiles([{ name: `Board directive ${files.length + 1}.pdf`, size: 248000 }]);
 
   const conversation = msgs.length ? msgs.map(m => m.role === 'user'
-    ? <UserMessage key={m.id} onEdit={busy ? undefined : t => edit(m.id, t)}>{m.text}</UserMessage>
+    ? <UserMessage key={m.id} time={m.time} onEdit={busy ? undefined : t => edit(m.id, t)}>{m.text}</UserMessage>
     : (({ role, q, ...msg }) => <CooperMessage key={m.id} {...msg} onFollowUp={q => send(q, [])} onOption={q => send(q, [])} onRetry={() => retry(m.id)} onRegenerate={() => retry(m.id)} />)(m) /* role and q are chat data, not DOM attributes (audit final A11Y M6) */) : null;
 
   const drag = e => {
