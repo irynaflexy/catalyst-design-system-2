@@ -17,6 +17,7 @@
 --color-surface-tertiary:var(--palette-white-alpha-15);
 --color-surface-nested:var(--color-surface-secondary); /* owner Dec 4: anything inside a card (table rows, a card in a card). Dark = the card veil again (white 5 stacks a step lighter); Light = the in-card tint */
 --color-surface-overlay:var(--palette-black-alpha-85);
+--color-overlay-node-dimmed:var(--palette-black-alpha-70); /* 9-N4 C (owner Dec 16): the veil on a node out of focus, one step lighter than the overlay so the node still shows */
 --color-surface-map-glass:var(--palette-black-alpha-40); /* G3 (Nov 25): glass on a map that matches the theme (dark map in Dark); a mismatched map (light street, imagery) uses --color-surface-overlay */
 --color-surface-primary-inverse:var(--palette-core-1000);
 --color-surface-overlay-inverse:var(--palette-white-alpha-85);
@@ -343,7 +344,7 @@
 --color-border-chart-gap:var(--palette-core-60); /* the gap stroke between pie and donut slices */
 --color-border-on-overlay:var(--palette-core-200); /* field edge on an overlay surface (compare dropdown). Owner Dec 11: core 200, the soft line's step (rule 1.4: no line at rest below core 200; was core 120, then core 300 on Dec 10) */
 --color-border-soft-hover:var(--palette-core-400); /* owner Dec 10 (F3): two steps above the soft line at rest, so a hover edge shows (was core-200, the same as rest). Owner Dec 11: stays core 400, seen live against 200 and 300 */
---color-border-pin-label:var(--palette-slate-700);--color-shadow-label:var(--palette-black-alpha-70); /* text outline and glow on map pin labels */
+--color-border-pin-label:var(--palette-slate-700); /* text outline on map pin labels (9-P2 D, owner Dec 16: the outline alone, no glow; Light: white) */
 --color-text-on-solid-softer:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* tertiary text on a solid fill */
 --color-shadow-soft:var(--palette-black-alpha-15);--color-shadow-softer:var(--palette-black-alpha-4);--color-shadow-cursor:var(--palette-black-alpha-16);
 --color-shadow-pin:var(--palette-slate-950-alpha-20); /* map and document pins */
@@ -439,7 +440,6 @@
 --shadow-pin-xs:0 0 5px 0 var(--color-shadow-pin); /* the XS dot pin */
 --shadow-pin-glow:0 0 10px var(--color-shadow-soft),0 0 4px var(--color-shadow-soft); /* the pole dot */
 --shadow-pin-glow-selected:0 0 10px var(--color-shadow-soft);
---shadow-pin-label:0 0 4px var(--color-shadow-label); /* the pin pole label glow (final check TK-7, Nov 30: was written in patterns-documents.css) */
 --shadow-map-pin-filter:drop-shadow(0 0 3.6px var(--color-shadow-floating)); /* Figma DROP_SHADOW 7.2 */
 --shadow-map-pin-opened-filter:drop-shadow(0 0 5px var(--color-shadow-floating));
 --shadow-cursor:0 1px 4px var(--color-shadow-cursor); /* the collaborator cursor label */

@@ -100,7 +100,7 @@
 .ifs-node-card--ring-select,.ifs-node-card--ring-cooper,.ifs-node-card:focus-visible,.ifs-node-card[data-state=focus],.ifs-node-card:has(> .ifs-node-card__main:focus-visible){--nc-title:var(--color-text);--nc-caption:var(--color-text-softer)}
 /* Out of focus: --color-surface-elevation-1 overlay. Disabled: --color-overlay-screen-strong, no stroke. */
 .ifs-node-card--out::before,.ifs-node-card--disabled::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2}
-.ifs-node-card--out::before{background:var(--color-surface-elevation-1)}
+.ifs-node-card--out::before{background:var(--color-overlay-node-dimmed)} /* 9-N4 C (owner Dec 16): lighter, the node still shows */
 .ifs-node-card--disabled{--nc-stroke:transparent!important;cursor:not-allowed;--nc-title:var(--color-text-on-solid-soft)}
 .ifs-node-card--disabled::before{background:var(--color-overlay-screen-strong)}
 .ifs-node-card--disabled:not(.ifs-node-card--solid){--nc-title:var(--color-text)}

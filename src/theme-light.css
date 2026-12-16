@@ -23,6 +23,7 @@
 --color-surface-secondary:var(--palette-white-alpha-60); /* owner Dec 11: every Light card white 60 (white 40 from Dec 10; tried 30 and 50), so the Light chart colours pass 3:1 on the card */
 --color-surface-tertiary:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: black-alpha-5) */
 --color-surface-overlay:var(--palette-white-alpha-85); /* Figma Light: @white/alpha-85 (Dec 3 draft: white-alpha-90) */
+--color-overlay-node-dimmed:var(--palette-white-alpha-75); /* 9-N4 C (owner Dec 16) */
 --color-surface-map-glass:var(--color-surface-overlay); /* Figma Light: @color/surface/overlay (Dec 3 draft: white-alpha-40) */
 --color-surface-primary-inverse:var(--palette-purple-950); /* Figma Light: @brand/purple/950 (Dec 3 draft: core-60) */
 --color-surface-overlay-inverse:var(--palette-black-alpha-85); /* Dark white 85 */
@@ -132,7 +133,7 @@
 --color-border-chart-gap:var(--palette-core-1000); /* slice gap = the white chart card */
 --color-border-on-overlay:var(--palette-core-850);
 --color-border-soft-hover:var(--palette-core-750); /* owner Dec 10: Light lines one step darker (was core-850; too faint on the lavender page) */
---color-border-pin-label:var(--palette-slate-700); /* map label outline */
+--color-border-pin-label:var(--palette-core-1000); /* 9-P2 D (owner Dec 16): dark text in a white outline on a light map */
 /* Focus and rings */
 --color-focus-inner:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: core-900) */
 --color-focus-outer:var(--palette-info-600); /* #0f63d9: 5.0 on the page gap, 4.4+ on every surface (Dark info 400) */
@@ -226,7 +227,6 @@
 --color-shadow-map-highlight-cooper:var(--palette-cooper-500-alpha-40);
 --color-shadow-map-highlight-evaluated:var(--palette-info-500-alpha-40);
 --color-shadow-map-highlight-grey:var(--palette-core-330-alpha-40);
---color-shadow-label:var(--palette-black-alpha-70); /* map labels */
 --color-shadow-soft:var(--palette-black-alpha-15);
 --color-shadow-softer:var(--palette-black-alpha-4);
 --color-shadow-cursor:var(--palette-black-alpha-16);
@@ -422,7 +422,6 @@
 --shadow-pin-xs:0 0 5px 0 var(--color-shadow-pin);
 --shadow-pin-glow:0 0 10px var(--color-shadow-soft),0 0 4px var(--color-shadow-soft);
 --shadow-pin-glow-selected:0 0 10px var(--color-shadow-soft);
---shadow-pin-label:0 0 4px var(--color-shadow-label);
 --shadow-map-pin-filter:drop-shadow(0 0 3.6px var(--color-shadow-floating));
 --shadow-map-pin-opened-filter:drop-shadow(0 0 5px var(--color-shadow-floating));
 --shadow-cursor:0 1px 4px var(--color-shadow-cursor);

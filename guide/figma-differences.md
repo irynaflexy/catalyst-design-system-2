@@ -251,7 +251,7 @@ Where Figma has a raw, unbound number or colour and the kit uses the nearest tok
 | `patterns-comments.css` · `.ifs-cdcard__comment` | `gap:var(--space-150)` |  |
 | `patterns-comments.css` · `.ifs-cdcard__where` | `gap:var(--space-150)` |  |
 | `patterns-documents.css` · `.ifs-pin-pole__label` | `-webkit-text-stroke:var(--border-width-selected) var(--color-border-pin-label)` | 1px OUTSIDE text stroke |
-| `patterns-documents.css` · `.ifs-pin-pole__label` | `text-shadow:var(--shadow-pin-label)` (`0 0 4px` `--color-shadow-label`) | the label glow; a shadow token since the final check (TK-7, Nov 30) |
+| `patterns-documents.css` · `.ifs-pin-pole__label` | no `text-shadow` | 9-P2 D (owner Dec 16): the Figma glow is removed in both themes; the outline carries the label (Light outline white) |
 | `patterns-cooper.css` · `.ifs-msg-input--multi .ifs-msg-input__field` | `padding:var(--size-14) var(--space-400) var(--space-150)` | 14 (final check TK-24) |
 | `patterns-cooper.css` · `.ifs-cooper-msg__reasoning ul` | `padding-inline:var(--size-18) 0` | 18 (final check TK-24) |
 | `patterns-cooper.css` · `.ifs-chat-bar--multi .ifs-chat-bar__field` | `padding:var(--space-300) var(--size-14) 0` | 14 (final check TK-24) |
