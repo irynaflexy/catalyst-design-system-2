@@ -1,4 +1,4 @@
-/* Shared shell for the Catalyst docs site: top bar (brand, the seven sections, search, review switch), the
+/* Shared shell for the Alloy docs site: top bar (brand, the seven sections, search, review switch), the
    section's own side nav (every planned page; pages not built yet show "Later", never a broken link),
    "On this page", copy buttons, site search (Pagefind; "/" or Ctrl/Cmd K) and small helpers.
    Rendered with the kit itself (window.IFS + React) where the kit has a component. */
@@ -267,7 +267,7 @@
           res && !items.length ? h('p', { className: 'd-soft' }, `No results for “${q.trim()}”. `, h('a', { href: tokenHref }, 'Try the token explorer')) :
           h('ul', { className: 'd-search__list', role: 'listbox', 'aria-label': 'Results' },
             items.map((it, i) => h('li', { key: it.url, role: 'option', 'aria-selected': i === active, className: 'd-search__item' + (i === active ? ' is-active' : ''), onMouseEnter: () => setActive(i) },
-              h('a', { href: it.url, tabIndex: -1 }, h('b', null, (it.meta.title || '').replace(/ – Catalyst Design System$/, '')),
+              h('a', { href: it.url, tabIndex: -1 }, h('b', null, (it.meta.title || '').replace(/ – Alloy Design System$/, '')),
                 h('span', { dangerouslySetInnerHTML: { __html: it.excerpt } })))),
             q.trim() ? h('li', { className: 'd-search__item d-search__item--tokens' + (active === items.length ? ' is-active' : ''), role: 'option', 'aria-selected': active === items.length },
               h('a', { href: tokenHref, tabIndex: -1 }, h('b', null, `Search tokens for “${q.trim()}”`), h('span', null, 'Opens the token explorer'))) : null)),
