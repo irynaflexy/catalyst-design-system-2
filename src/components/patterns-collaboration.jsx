@@ -140,14 +140,23 @@ function LiveCursors({ users = [], simulate = true, positions, interval = 1400, 
 // ───────────────────────────── CollaboratorsButton ─────────────────────────────
 // Pattern component: the "who's in" indicator in the page header — button Tertiary S, users-group icon, "accepted/invited".
 // Props: accepted, invited (both include the owner: owner only = 1/1), plus Button props (onClick…).
-function CollaboratorsButton({ accepted = 1, invited = 1, className, ...rest }) {
-  return (
+// online (11-E B, owner Dec 16): people in the file now; shown as faces (AvatarGroup XS, up to 3, then "+N") before the button.
+// Hover a face for its name; "+N" opens the list of the rest.
+function CollaboratorsButton({ accepted = 1, invited = 1, online, className, ...rest }) {
+  const button = (
     <IFS.Button type="tertiary" size="s" iconLeft="users-group" className={ccx('ifs-collab-button', className)}
       /* rule 8.35: "3/5" only as the compact count inside the button; screen readers hear "3 of 5 collaborators joined"
          (audit run 2 B-12, decided Nov 26), from hidden text, so the name is the button's own content */ {...rest}>
       <span aria-hidden="true">{`${accepted}/${invited}`}</span>
       <span className="ifs-sr-only">{IFS.format.plural(invited, { one: `${accepted} of # collaborator joined`, other: `${accepted} of # collaborators joined` })}</span>
     </IFS.Button>
+  );
+  if (!online || !online.length) return button;
+  return (
+    <span className="ifs-collab-presence">
+      <IFS.AvatarGroup people={online} size="xs" max={3} label="In this file now" />
+      {button}
+    </span>
   );
 }
 
