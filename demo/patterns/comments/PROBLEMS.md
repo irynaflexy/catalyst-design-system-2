@@ -39,6 +39,7 @@ These are about how the pattern behaves or what it builds for launch, so the pat
 
 - **CM-U3 · An inline Cooper suggestion in the comment field now?** Suggested: Not now.
 - **G11-A · Which comment parts to build?** Suggested: Now: CM-4 delete thread (confirm, toast with Undo), CM-5 full-width edit box with @ at its start, CM-6 pin stack (3 most recent, newest on top), CM-7 a resolved thread's pin leaves the canvas. Later: CM-1 start a comment at a point on the canvas, CM-2 real dictation.
+- **11-P1 · What makes a thread a Cooper thread (the copper pin)?** The pin has three looks: blue = unread, glass = read, copper = Cooper. Nothing defines a Cooper thread: Cooper can reply inside a thread people started, be added to a thread, or leave a comment on a change it made itself, and nothing says whether a read Cooper thread stays copper or turns to glass. Please define when a pin is copper. The three looks stay in the kit as they are until then (owner, Dec 16). Suggested starting points: (1) colour means read state only (blue unread, glass read), and Cooper shows through its avatar in the pin; or (2) copper only when Cooper started the thread, glass once read.
 
 ## Alloy check (Dec 15, kit 2.1.1)
 
