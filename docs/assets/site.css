@@ -1,4 +1,4 @@
-/* Catalyst docs site chrome. Built on the kit's own tokens (kit/ifs-ds.css) only: no raw colours here.
+/* Alloy docs site chrome. Built on the kit's own tokens (kit/ifs-ds.css) only: no raw colours here.
    Layout widths are plain rem (layout geometry, not design tokens). Logical properties throughout (start / end). */
 
 :root:not([data-theme="light"]) { color-scheme: dark; }
@@ -9,7 +9,7 @@ a { color: var(--color-text-link); text-underline-offset: 0.2em; }
 a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-control); }
 code, .mono { font: var(--font-code-s-regular); letter-spacing: var(--font-code-s-regular-tracking); }
 p code, li code { white-space: nowrap; }
-p { margin: 0; max-width: var(--font-measure); }
+p { margin: 0; max-width: var(--font-measure); } /* every reading text stops at the same measure: p, lists, steps, rule lists (owner Dec 15) */
 h1, h2, h3, h4 { margin: 0; }
 
 /* Density and theme (Dec 7). The site's own chrome and reading text run at the kit's Spacious density (data-density on the
@@ -19,6 +19,13 @@ h1, h2, h3, h4 { margin: 0; }
 :where(.d-top, .d-nav, .d-main, .d-search) { font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
 :where(.d-stage, .d-dd__stage, .d-hero__stage, .d-showcase__stage, [data-sample], .d-level__stage, .d-levels, .d-comp__thumb, [data-chart], [data-t], .d-ic-stage, .d-mo-stage, .d-mo-box__stage, .d-mo-dist, .d-mo-arrive, .d-mo-skel, .d-ct-stage, .d-ct-col, .d-ct-cooper, .d-ct-limits, .d-ix-stage, .d-ix-ladder) { font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
 :where([data-theme]) { color: var(--color-text); }
+/* Font size (owner Dec 15): its own pick, apart from Spacing (the kit's density). Small / Medium / Large = the type ramp of Compact /
+   Comfortable / Spacious (tokens.css); spacing, control heights and table rows stay with data-density. Two attributes outrank the
+   kit's one, and the semantic --font-* styles resolve on the same element, so they follow. shell.js sets data-font-size wherever it
+   sets the site density. */
+[data-density][data-font-size="small"] { --font-size-s: 0.6875rem/0.875rem; --font-size-m: 0.75rem/1rem; --font-size-l: 0.875rem/1.25rem; --font-size-h3: 1rem/1.5rem; --font-size-h2: 1.25rem/1.75rem; --font-size-h1: 1.5rem/2rem; --font-size-display-s: 1.75rem/2.25rem; --font-size-display-m: 2rem/2.5rem; --font-size-display-l: 2.5rem/3rem; }
+[data-density][data-font-size="medium"] { --font-size-s: 0.75rem/1rem; --font-size-m: 0.875rem/1.25rem; --font-size-l: 1rem/1.5rem; --font-size-h3: 1.25rem/1.75rem; --font-size-h2: 1.5rem/2rem; --font-size-h1: 1.75rem/2.25rem; --font-size-display-s: 2rem/2.5rem; --font-size-display-m: 2.25rem/2.75rem; --font-size-display-l: 2.75rem/3.25rem; }
+[data-density][data-font-size="large"] { --font-size-s: 0.875rem/1.25rem; --font-size-m: 1rem/1.5rem; --font-size-l: 1.125rem/1.625rem; --font-size-h3: 1.375rem/1.75rem; --font-size-h2: 1.625rem/2rem; --font-size-h1: 2rem/2.5rem; --font-size-display-s: 2.25rem/2.75rem; --font-size-display-m: 2.5rem/3rem; --font-size-display-l: 3rem/3.5rem; }
 /* Light: the draft makes the page transparent so its gradient shows; sticky bars take the overlay glass so content never shows through */
 :root[data-theme="light"] :is(.d-filter, .d-tx-controls) { background: var(--color-surface-overlay); backdrop-filter: blur(var(--blur-glass)); -webkit-backdrop-filter: blur(var(--blur-glass)); }
 /* A Dark container inside a Light page (dark-scope.css restates the roles): the Light draft's component rules are set back to the
@@ -82,6 +89,10 @@ body:not(.d-ready) .d-content { visibility: hidden; animation: d-show 0s linear 
 .d-nav { position: sticky; inset-block-start: var(--layout-global-header-height); align-self: start; z-index: calc(var(--z-index-sticky) - 1);
   display: flex; inline-size: var(--layout-region-sidenav); block-size: calc(100vh - var(--layout-global-header-height)); }
 .d-nav:has(> .ifs-sidenav--collapsed) { inline-size: var(--layout-region-rail); }
+/* The expand button stays where the collapse button was (owner Dec 15). Expanded, the sticky title sits inside .ifs-sidenav__menu,
+   which keeps it below the side nav's 12 top padding, so its button is 20 from the top; collapsed, the title is a direct child and
+   its -12 margin lifted the button to 8. Same place in both states: */
+.d-nav .ifs-sidenav--collapsed .ifs-sidenav__title { margin-block-start: 0; }
 /* The bar's actions slot: theme and density from md up, the settings menu below; the version badge from sm up */
 .d-top .d-wide, .d-top .d-version { display: inline-flex; }
 .d-top .d-narrow { display: none; }
@@ -123,6 +134,8 @@ body:not(.d-ready) .d-content { visibility: hidden; animation: d-show 0s linear 
 
 /* Sections */
 .d-section { display: flex; flex-direction: column; gap: var(--space-500); }
+/* Section dividers (owner Dec 16; Layout and space first, the other foundation pages may follow): a line where one main section ends and the next begins */
+[data-page="layout"] .d-content > .d-section + .d-section { border-block-start: var(--border-width-default) solid var(--color-border-soft); padding-block-start: var(--space-1000); }
 /* Dec 7 ramp at Spacious: page title Display M 40 · section H1 32 · sub-section H3 22 · body M 16/24 · lead Body L 18/26 */
 .d-section > h2, .d-section__head > h2, .d-release__head > h2 { font: var(--font-heading-h1-medium); letter-spacing: var(--font-heading-h1-medium-tracking); }
 .d-section h3:not([data-sample] h3, .d-stage h3) { font: var(--font-heading-h3-medium); letter-spacing: var(--font-heading-h3-medium-tracking); } /* Dec 11: not headings drawn by the kit inside a live example */
@@ -145,6 +158,8 @@ body:not(.d-ready) .d-content { visibility: hidden; animation: d-show 0s linear 
 .d-chip-sw { position: relative; block-size: var(--size-control-xl); border-radius: var(--radius-mark); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
 .d-chip-sw--alpha { background-image: linear-gradient(90deg, var(--color-surface-page) 50%, var(--color-surface-primary-inverse) 50%); }
 .d-chip-sw > i { position: absolute; inset: 0; border-radius: inherit; }
+/* owner Dec 16: the edge on the colour itself (the fill covered the swatch's own edge), so a swatch the colour of the page still shows */
+.d-chip-sw > i, .d-sw > i { box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
 .d-ramp__labels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-50); font: var(--font-body-s-regular); color: var(--color-text-softer); text-align: center; }
 .d-ramp__labels span { overflow: hidden; text-overflow: clip; white-space: nowrap; }
 .d-families { display: flex; flex-direction: column; gap: var(--space-600); }
@@ -163,6 +178,10 @@ details.d-more[open] > summary { margin-block-end: var(--space-500); }
 /* Tables */
 .d-table-wrap { overflow-x: auto; border-radius: var(--radius-card); border: var(--border-width-default) solid var(--color-border-soft); } /* a border, not an inset shadow: the header fill never covers the outline (owner Dec 11) */
 table.d-table { inline-size: 100%; border-collapse: collapse; font: var(--font-body-m-regular); }
+/* Even columns (owner Dec 16): a two-column table (When / Use, Term / Meaning…) splits 50 / 50 instead of sizing each column by its
+   content, and the component comparison tables split evenly whatever their column count. Props, token and data tables keep their own
+   widths (they have three or more columns of very different lengths). */
+table.d-table:has(> * > tr:first-child > :nth-child(2):last-child), table.d-table.cp-compare { table-layout: fixed; }
 .d-table th { text-align: start; font: var(--font-label-m-medium); color: var(--color-text-soft); padding: var(--space-300) var(--space-400); background: var(--color-surface-raised); white-space: nowrap; }
 :root[data-theme="light"] .d-table th { background: var(--palette-white-alpha-30); } /* owner Dec 11: a light header in Light (white 30), the outline still shows */
 .d-table td { padding: var(--space-300) var(--space-400); vertical-align: middle; box-shadow: inset 0 var(--border-width-default) 0 var(--color-border-soft); }
@@ -186,8 +205,10 @@ table.d-table { inline-size: 100%; border-collapse: collapse; font: var(--font-b
 
 /* Do / Don't (research: live kit render on a framed surface, a 4px top bar with icon + word under it) */
 .d-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-400); margin-block-start: var(--space-200); }
-.d-dd { display: flex; flex-direction: column; border-radius: var(--radius-card); overflow: hidden; background: var(--color-surface-raised); }
-.d-dd__stage { min-block-size: 9rem; display: flex; align-items: center; justify-content: center; padding: var(--space-600); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); border-start-start-radius: var(--radius-card); border-start-end-radius: var(--radius-card); }
+.d-dd { position: relative; display: flex; flex-direction: column; border-radius: var(--radius-card); overflow: hidden; background: var(--color-surface-raised); }
+/* owner Dec 16: one outline around the whole do / don't card, drawn above its picture (a picture's own fill, like the Dark and Light halves, covered the card edge) */
+.d-dd::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); pointer-events: none; }
+.d-dd__stage { min-block-size: 9rem; display: flex; align-items: center; justify-content: center; padding: var(--space-600); background: var(--color-surface-page); border-start-start-radius: var(--radius-card); border-start-end-radius: var(--radius-card); }
 .d-dd__label { display: flex; flex-direction: column; gap: var(--space-100); padding: var(--space-300) var(--space-400) var(--space-400); border-block-start: var(--border-width-400) solid; }
 .d-dd--do .d-dd__label { border-color: var(--color-border-success); }
 .d-dd--dont .d-dd__label { border-color: var(--color-border-danger); }
@@ -221,10 +242,16 @@ pre.d-code b { color: var(--color-text); font-weight: var(--font-weight-medium);
 @media (max-width: 719px) { .d-gs__values { grid-template-columns: minmax(0, 1fr); } }
 .d-gs__go { padding-block-start: var(--space-300); }
 .d-gs__go .ifs-button { text-decoration: none; }
-.d-gs__links { display: flex; flex-direction: column; gap: var(--space-400); margin: 0; padding: var(--space-300) 0 0; list-style: none; }
+.d-gs__links { display: flex; flex-direction: column; gap: var(--space-400); margin: 0; padding: var(--space-300) 0 0; list-style: none; max-inline-size: var(--font-measure); }
 .d-gs__links li { display: flex; flex-direction: column; gap: var(--space-50); }
 .d-gs__links a { display: inline-flex; align-items: center; gap: var(--space-100); font: var(--font-label-l-medium); }
 .d-gs__links li > span { color: var(--color-text-softer); }
+/* Link cards (owner Dec 15; shell.js draws each item as the kit's content card): three across, one column below 1024 */
+.d-cards { list-style: none; margin: 0; padding: var(--space-300) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-400); }
+.d-cards > li { display: flex; flex-direction: column; gap: var(--space-50); min-inline-size: 0; }
+.d-cards > li > span { color: var(--color-text-softer); }
+.d-cards__item > * { flex: 1; }
+@media (max-width: 1023px) { .d-cards { grid-template-columns: minmax(0, 1fr); } }
 .d-gs-head { padding-block-end: var(--space-800); }
 .d-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--space-300); }
 .d-card { display: flex; flex-direction: column; gap: var(--space-200); padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); color: var(--color-text); text-decoration: none; }

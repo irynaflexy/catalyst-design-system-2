@@ -1,4 +1,4 @@
-/* Shared shell for the Catalyst docs site: top bar (brand, the seven sections, search, review switch), the
+/* Shared shell for the Alloy docs site: top bar (brand, the seven sections, search, review switch), the
    section's own side nav (every planned page; pages not built yet show "Later", never a broken link),
    "On this page", copy buttons, site search (Pagefind; "/" or Ctrl/Cmd K) and small helpers.
    Rendered with the kit itself (window.IFS + React) where the kit has a component. */
@@ -59,6 +59,27 @@
   function markExamples(scope) {
     if (scope.matches && scope.matches(EXAMPLES) && !scope.hasAttribute('data-density')) scope.setAttribute('data-density', siteDensity);
     if (scope.querySelectorAll) scope.querySelectorAll(EXAMPLES).forEach(el => { if (!el.hasAttribute('data-density')) el.setAttribute('data-density', siteDensity); });
+    if (scope.matches && scope.matches(EXAMPLES) && !scope.hasAttribute('data-font-size')) markFont(scope);
+    if (scope.querySelectorAll) scope.querySelectorAll(EXAMPLES).forEach(el => { if (!el.hasAttribute('data-font-size')) markFont(el); });
+  }
+  /* Font size (owner Dec 15): density used to set text size and spacing together; now text size is its own pick. Small / Medium /
+     Large take the type ramp of Compact / Comfortable / Spacious (site.css, [data-font-size]) and leave spacing, control heights
+     and table rows to Spacing (the kit's density). It goes wherever the site density goes; a container with its own density
+     (data-own, a page's density switch) keeps the kit's own type for that density. First visit after the split: the old
+     density pick decides, so nobody's text changes size. */
+  const FONT_KEY = 'catalyst-docs-font-size';
+  const FONT_SIZES = ['small', 'medium', 'large'];
+  const FONT_FOR = { compact: 'small', comfortable: 'medium', spacious: 'large' };
+  function getFontSize() { try { const v = localStorage.getItem(FONT_KEY); return FONT_SIZES.includes(v) ? v : FONT_FOR[siteDensity]; } catch (e) { return 'medium'; } }
+  let siteFont = getFontSize();
+  function markFont(el) { if (el && el.hasAttribute('data-density') && !el.hasAttribute('data-own')) el.setAttribute('data-font-size', siteFont); }
+  function applyFont() { markFont(document.documentElement); document.querySelectorAll('[data-density]').forEach(markFont); }
+  function setSiteFont(f) {
+    siteFont = f;
+    applyFont();
+    try { localStorage.setItem(FONT_KEY, f); } catch (e) {}
+    window.dispatchEvent(new CustomEvent('docs-font-size', { detail: f }));
+    window.dispatchEvent(new CustomEvent('docs-density', { detail: siteDensity })); // listeners re-measure after a size change
   }
   function setSiteDensity(d) {
     siteDensity = d;
@@ -67,11 +88,13 @@
     document.querySelectorAll(EXAMPLES).forEach(el => el.setAttribute('data-density', d));
     document.querySelectorAll('[data-density]').forEach(el => { if (el !== document.documentElement) el.setAttribute('data-density', d); });
     try { localStorage.setItem(DENSITY_KEY, d); } catch (e) {}
+    applyFont();
     window.dispatchEvent(new CustomEvent('docs-density', { detail: d }));
   }
   document.documentElement.setAttribute('data-density', siteDensity);
   ['d-top', 'd-nav', 'main'].forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute('data-density', siteDensity); });
   markExamples(document);
+  applyFont();
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) markExamples(n); }))).observe(document.body, { childList: true, subtree: true });
 
   /* ---------- Site map ---------- */
@@ -244,27 +267,28 @@
           res && !items.length ? h('p', { className: 'd-soft' }, `No results for “${q.trim()}”. `, h('a', { href: tokenHref }, 'Try the token explorer')) :
           h('ul', { className: 'd-search__list', role: 'listbox', 'aria-label': 'Results' },
             items.map((it, i) => h('li', { key: it.url, role: 'option', 'aria-selected': i === active, className: 'd-search__item' + (i === active ? ' is-active' : ''), onMouseEnter: () => setActive(i) },
-              h('a', { href: it.url, tabIndex: -1 }, h('b', null, (it.meta.title || '').replace(/ – Catalyst Design System$/, '')),
+              h('a', { href: it.url, tabIndex: -1 }, h('b', null, (it.meta.title || '').replace(/ – Alloy Design System$/, '')),
                 h('span', { dangerouslySetInnerHTML: { __html: it.excerpt } })))),
             q.trim() ? h('li', { className: 'd-search__item d-search__item--tokens' + (active === items.length ? ' is-active' : ''), role: 'option', 'aria-selected': active === items.length },
               h('a', { href: tokenHref, tabIndex: -1 }, h('b', null, `Search tokens for “${q.trim()}”`), h('span', null, 'Opens the token explorer'))) : null)),
         h('div', { className: 'd-search__foot d-softer' }, '↑ ↓ to move · Enter to open · Esc to close')));
   }
   const searchHost = document.createElement('div');
-  searchHost.setAttribute('data-density', siteDensity);
+  searchHost.setAttribute('data-density', siteDensity); markFont(searchHost);
   document.body.appendChild(searchHost);
   const searchRoot = ReactDOM.createRoot(searchHost);
   let lastFocus = null;
   function openSearch() { lastFocus = document.activeElement; searchRoot.render(h(SearchDialog, { onClose: closeSearch })); document.body.classList.add('d-search-open'); }
   function closeSearch() { searchRoot.render(null); document.body.classList.remove('d-search-open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   /* The bar: IFS.NavBar with the site sections as its stages (links) and the site's controls in its actions slot.
-     Theme and density sit behind one Settings button that opens a dialog (owner Dec 11), at every width; changes apply as you pick.
+     Theme, font size and spacing (density) sit behind one Settings button that opens a dialog (owner Dec 11), at every width; changes apply as you pick.
      The dialog is portalled to <body>: the bar's blur makes it the containing block for anything fixed inside it. */
   function SettingsDialog() {
     const [open, setOpen] = React.useState(false);
-    const [t, setT] = React.useState(getTheme()), [d, setD] = React.useState(siteDensity);
+    const [t, setT] = React.useState(getTheme()), [d, setD] = React.useState(siteDensity), [f, setF] = React.useState(siteFont);
     React.useEffect(() => { const f = e => setT(e.detail); window.addEventListener('docs-theme', f); return () => window.removeEventListener('docs-theme', f); }, []);
     React.useEffect(() => { const f = e => setD(e.detail); window.addEventListener('docs-density', f); return () => window.removeEventListener('docs-density', f); }, []);
+    React.useEffect(() => { const g = e => setF(e.detail); window.addEventListener('docs-font-size', g); return () => window.removeEventListener('docs-font-size', g); }, []);
     const row = (id, label, ctl) => h('div', { className: 'd-settings__row' }, h('p', { className: 'd-settings__label', id }, label), ctl);
     return h(React.Fragment, null,
       h(IFS.IconButton, { icon: 'system-settings', label: 'Display settings', size: 's', 'aria-haspopup': 'dialog', onClick: () => setOpen(true) }),
@@ -272,7 +296,9 @@
         h('div', { className: 'd-settings' },
           row('d-set-theme', 'Theme', h(IFS.SegmentedControl, { value: t, narrowSelect: false, 'aria-labelledby': 'd-set-theme', onChange: v => { setT(v); setTheme(v); },
             options: [{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }] })),
-          row('d-set-density', 'Density', h(IFS.SegmentedControl, { value: d, narrowSelect: false, 'aria-labelledby': 'd-set-density', onChange: v => { setD(v); setSiteDensity(v); },
+          row('d-set-font', 'Font size', h(IFS.SegmentedControl, { value: f, narrowSelect: false, 'aria-labelledby': 'd-set-font', onChange: v => { setF(v); setSiteFont(v); },
+            options: [{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }, { value: 'large', label: 'Large' }] })),
+          row('d-set-density', 'Spacing', h(IFS.SegmentedControl, { value: d, narrowSelect: false, 'aria-labelledby': 'd-set-density', onChange: v => { setD(v); setSiteDensity(v); },
             options: [{ value: 'compact', label: 'Compact' }, { value: 'comfortable', label: 'Comfortable' }, { value: 'spacious', label: 'Spacious' }] })))), document.body));
   }
   const stages = NAV.filter(s => s.id !== 'home').map(s => ({ value: s.id, label: s.title, href: ROOT + s.href }))
@@ -283,6 +309,16 @@
     h(SettingsDialog),
     reviewAllowed ? h(ReviewSwitch) : null, h('span', { className: 'd-version' }, h(IFS.Badge, { color: 'white', size: 's' }, KIT_VERSION)));
   ReactDOM.createRoot(top).render(h(IFS.NavBar, { stages, value: SECTION, logo, actions, collapseBelow: 1180 }));
+
+  /* Link cards (owner Dec 15): a <ul class="d-cards"> of <li><a href>Title</a><span>Description</span></li> shows each item as the
+     kit's content card (Card, kind content: title, description, arrow-right, href opens the page), three across. The plain list
+     stays in the HTML for search and for anyone without scripts; each item keeps its list semantics. */
+  document.querySelectorAll('ul.d-cards > li').forEach(li => {
+    const a = li.querySelector('a'), d = li.querySelector(':scope > span');
+    if (!a || !IFS.Card) return;
+    li.classList.add('d-cards__item');
+    ReactDOM.createRoot(li).render(h(IFS.Card, { title: a.textContent.trim(), description: d ? d.textContent.trim() : undefined, href: a.getAttribute('href'), iconRight: 'arrow-right' }));
+  });
   document.addEventListener('keydown', e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); openSearch(); }
@@ -359,6 +395,19 @@
 
   // Foundation pages: replace their per-page GitHub-issues feedback link with the launch wording (the form is on the roadmap).
   document.querySelectorAll('.d-foot a[href$="/issues"]').forEach(a => { const d = document.createElement('div'); d.textContent = 'Feedback on this page: message the design system team. A feedback form is on the roadmap.'; a.parentElement.replaceWith(d); });
+
+  /* Rule cards (owner Dec 16): each <li> of a <ul class="d-rulelist"> (<a>Rule n</a> then the rule text) shows as the kit's content
+     card, stacked: the rule link is the title, the text (with its code and links) the description. The plain list stays in the HTML
+     for search and for anyone without scripts. */
+  document.querySelectorAll('ul.d-rulelist > li').forEach(li => {
+    const a = li.firstElementChild;
+    if (!a || a.tagName !== 'A' || !IFS.Card) return;
+    const rest = li.cloneNode(true); rest.firstElementChild.remove();
+    li.classList.add('d-rulelist__item');
+    ReactDOM.createRoot(li).render(h(IFS.Card, {
+      title: h('a', { href: a.getAttribute('href') }, a.textContent.trim()),
+      description: h('span', { dangerouslySetInnerHTML: { __html: rest.innerHTML.trim() } }) }));
+  });
 
   window.DOCS = { h, ROOT, PAGE, SECTION, RULES_URL, KIT_URL, FIGMA_URL, NAV, T, byName, mountCopy, CopyButton, rgba: relLum, over, contrast, tokenWords, useAnnounceCount,
     STATUS, buildToc, getTheme, setTheme, status: () => h(IFS.Indicator, { type: STATUS.type, size: 's' }, STATUS.label), reviewOn, IS_LOCAL, openSearch,

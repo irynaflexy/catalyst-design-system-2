@@ -22,7 +22,7 @@
   const ThemeTable = ({ rows, useTitle = 'Use for', NameCell = Name }) => h('div', { className: 'd-table-wrap' }, h('table', { className: 'd-table' },
     h('colgroup', null, h('col', { className: 'fk-c-theme' }), h('col', { className: 'fk-c-theme' }), h('col', { className: 'fk-c-name' }), h('col', null)),
     h('thead', null, h('tr', null,
-      THEMES.map(([th, label]) => h('th', { key: th, scope: 'col', 'data-theme': th, className: 'fk-cell' }, label)),
+      THEMES.map(([th, label]) => h('th', { key: th, scope: 'col', className: 'fk-cell' }, label)),
       h('th', { scope: 'col', className: 'fk-name-cell' }, 'Name'), h('th', { scope: 'col', className: 'fk-use' }, useTitle))),
     h('tbody', null, rows.map(r => h('tr', { key: r.key || r.name, id: r.id, className: r.id ? 'fk-target' : undefined },
       THEMES.map(([th]) => h('td', { key: th, 'data-theme': th, className: 'fk-cell', style: r.cell ? r.cell(th) : undefined },
@@ -114,7 +114,7 @@
   /* ---------- Charts: a real kit chart on the Dark page and on the Light page ---------- */
   const CHART = [{ label: 'Renewal', value: 4.2 }, { label: 'Growth', value: 2.1 }, { label: 'Compliance', value: 0.8 }];
   const ChartPair = () => h('div', { className: 'd-table-wrap' }, h('table', { className: 'd-table' },
-    h('thead', null, h('tr', null, THEMES.map(([th, label]) => h('th', { key: th, scope: 'col', 'data-theme': th, className: 'fk-cell' }, label)))),
+    h('thead', null, h('tr', null, THEMES.map(([th, label]) => h('th', { key: th, scope: 'col', className: 'fk-cell' }, label)))),
     h('tbody', null, h('tr', null, THEMES.map(([th]) => h('td', { key: th, 'data-theme': th, className: 'fk-cell fk-chart' },
       h('div', { ref: inert }, h(IFS.PieChart, { donut: true, bare: true, legendValue: 'none', title: 'Spend by type', height: 104, legendPosition: 'below', valueLabel: 'Spend ($M)', data: CHART }))))))));
 

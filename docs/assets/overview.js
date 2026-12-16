@@ -13,7 +13,6 @@
       IconButton: () => h(React.Fragment, null, h(I.IconButton, { icon: 'system-search', label: 'Search' }), h(I.IconButton, { icon: 'system-settings', label: 'Settings', type: 'secondary' })),
       SplitButton: () => h(I.SplitButton, { size: 'm', items: [{ label: 'Save as draft' }] }, 'Save'),
       MenuButton: () => h(I.Menu, { label: 'Actions', trigger: h(I.Button, { type: 'secondary', iconRight: 'arrow-chevron-down' }, 'Actions'), items: [{ label: 'Edit' }] }), // the button-plus-menu pairing (no IFS.MenuButton)
-      CircularMenu: () => h('div', { style: { position: 'relative', inlineSize: '12rem', blockSize: '9rem' } }, h('div', { style: { position: 'absolute', insetInlineStart: '50%', insetBlockStart: '50%' } }, h(I.CircularMenu, { actions: [{ direction: 'top', label: 'Edit' }, { direction: 'right', label: 'Copy' }, { direction: 'bottom', label: 'Delete' }, { direction: 'left', label: 'Link' }], onSelect: n, onClose: n }))),
       TextField: () => w('14rem', h(I.TextField, { label: 'Investment name', defaultValue: 'Substation 12 refurb' })),
       NumberField: () => w('10rem', h(I.NumberField, { label: 'Budget', format: 'currency', currency: 'USD', defaultValue: 1200000 })),
       TextArea: () => w('11rem', h(I.TextArea, { label: 'Business case', defaultValue: 'Replace two transformers before peak load.', rows: 2 })),
@@ -35,13 +34,41 @@
       RequiredNote: () => h(I.RequiredNote),
       Search: () => w('14rem', h(I.Search, { placeholder: 'Search investments' })),
       SmartSearch: () => w('16rem', h(I.Search, { cooper: true, placeholder: 'Ask or search' })),
+      // Owner Dec 16: the pages without a spec file (Card, RadarChart, HomeRowList) get their picture here too.
+      Card: () => w('16rem', h(I.Card, { title: 'Substation 12 rebuild', description: 'Capital · FY27' })),
+      RadarChart: () => w('18rem', h(I.RadarChart, { title: 'Options', data: ['Cost', 'Risk', 'Value', 'Effort', 'Time'].map((label, i) => ({ label, a: [4, 2, 5, 3, 4][i], b: [3, 4, 3, 4, 2][i] })), series: [{ key: 'a', label: 'Rebuild' }, { key: 'b', label: 'Repair' }], max: 5 })),
+      HomeRowList: () => w('20rem', h(I.HomeRowList, { items: [{ id: 1, title: 'Substation 12 rebuild', badge: 'Approval', metrics: [{ value: '$1.2M', label: 'Cost' }] }, { id: 2, title: 'Feeder upgrade', metrics: [{ value: '$480K', label: 'Cost' }] }, { id: 3, title: 'Fleet renewal', metrics: [{ value: '$2.1M', label: 'Cost' }] }] })),
+    };
+    /* Owner Dec 16: every card gets a picture. The hand-made ones above first; any other card shows its own page's "Try it" example
+       (S.try.render in data/pages/<page>.js), loaded when the card comes near and one at a time (each spec sets window.CATALYST_PAGE). */
+    const specUrl = li => { const a = li.querySelector('.d-comp__link'); const m = a && (a.getAttribute('href') || '').match(/^([a-z0-9-]+)\.html$/); return m ? `../data/pages/${m[1]}.js` : null; };
+    let queue = Promise.resolve();
+    const loadSpec = url => (queue = queue.then(() => new Promise(done => {
+      delete window.CATALYST_PAGE;
+      const sc = document.createElement('script'); sc.src = url;
+      const t = setTimeout(() => done(null), 5000); // a missing or slow spec never holds up the cards after it
+      sc.onload = () => { clearTimeout(t); const S = window.CATALYST_PAGE; delete window.CATALYST_PAGE; done(S); };
+      sc.onerror = () => { clearTimeout(t); done(null); };
+      document.head.append(sc);
+    })));
+    const pictureFor = el => {
+      if (PIC[el.dataset.name]) return Promise.resolve(PIC[el.dataset.name]);
+      const url = specUrl(el.closest('.d-comp'));
+      return url ? loadSpec(url).then(S => (S && S.try && S.try.render ? () => S.try.render() : null)) : Promise.resolve(null);
     };
     const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const el = e.target;
-      const slot = el.querySelector('.ov-pic__one'); ReactDOM.createRoot(slot).render(h(Boundary, null, h(PIC[el.dataset.name])));
-      setTimeout(() => { const box = el.getBoundingClientRect(), r = slot.getBoundingClientRect(); if (r.width && r.height) slot.style.transform = `scale(${Math.min(1, (box.width - 32) / r.width, (box.height - 24) / r.height)})`; }, 300);
+      const slot = el.querySelector('.ov-pic__one'); pictureFor(el).then(Pic => { if (!Pic) { el.remove(); return; }
+        // Owner Dec 16: draw it hidden, fit it to the card, then fade it in, so it never shows at full size first and then shrinks.
+        slot.style.opacity = '0';
+        ReactDOM.createRoot(slot).render(h(Boundary, null, h(Pic)));
+        const fit = () => { const box = el.getBoundingClientRect(); if (slot.offsetWidth < 4) slot.style.inlineSize = `${box.width - 32}px`; /* full-width examples need a width to fill */ const w = slot.offsetWidth, ht = slot.offsetHeight; /* unscaled size */ if (w && ht) slot.style.transform = `scale(${Math.min(1, (box.width - 32) / w, (box.height - 24) / ht)})`; };
+        let tries = 0;
+        const show = () => { if (slot.offsetWidth < 1 && slot.offsetHeight < 1 && ++tries < 30) { requestAnimationFrame(show); return; } fit(); slot.style.opacity = ''; slot.classList.add('ov-pic__one--in'); setTimeout(fit, 400); /* charts settle their size a moment later */ };
+        requestAnimationFrame(() => requestAnimationFrame(show)); });
     }), { rootMargin: '400px' });
-    document.querySelectorAll('.d-comp').forEach(li => { if (!PIC[li.dataset.name]) return; const pic = document.createElement('div'); pic.className = 'ov-pic ov-pic--center'; pic.dataset.name = li.dataset.name; pic.setAttribute('aria-hidden', 'true'); pic.inert = true;
-      pic.innerHTML = '<div class="ov-pic__one" data-sample></div>'; li.querySelector('.d-comp__link').prepend(pic); io.observe(pic); });
+    document.querySelectorAll('.d-comp').forEach(li => { if (!PIC[li.dataset.name] && !specUrl(li)) return; const pic = document.createElement('div'); pic.className = 'ov-pic ov-pic--center'; pic.dataset.name = li.dataset.name; pic.setAttribute('aria-hidden', 'true'); pic.inert = true;
+      pic.innerHTML = '<div class="ov-pic__one" data-sample></div>'; li.querySelector('.d-comp__link').prepend(pic); io.observe(pic);
+      pic.addEventListener('click', e => { if (!e.isTrusted) e.preventDefault(); }); /* a sample that clicks itself in code (RoleFilter) must not open the card's link; a real click still does */ });
   }
 
   const cat = n => `var(--color-data-viz-categorical-${n})`;

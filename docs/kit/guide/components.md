@@ -1,4 +1,4 @@
-# Catalyst Design System 2.1.0 — components and patterns
+# Alloy Design System 2.1.0 — components and patterns
 
 The catalogue: which component to use for what, then how the patterns work. Rules live in [rules.md](rules.md) and are referenced by number, not repeated. Full props: [`dist/api.md`](../dist/api.md). Figma keys, node ids, variant axes and review items: [figma.json](figma.json).
 
