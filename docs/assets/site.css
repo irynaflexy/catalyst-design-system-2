@@ -186,8 +186,10 @@ table.d-table { inline-size: 100%; border-collapse: collapse; font: var(--font-b
 
 /* Do / Don't (research: live kit render on a framed surface, a 4px top bar with icon + word under it) */
 .d-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-400); margin-block-start: var(--space-200); }
-.d-dd { display: flex; flex-direction: column; border-radius: var(--radius-card); overflow: hidden; background: var(--color-surface-raised); }
-.d-dd__stage { min-block-size: 9rem; display: flex; align-items: center; justify-content: center; padding: var(--space-600); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); border-start-start-radius: var(--radius-card); border-start-end-radius: var(--radius-card); }
+.d-dd { position: relative; display: flex; flex-direction: column; border-radius: var(--radius-card); overflow: hidden; background: var(--color-surface-raised); }
+/* owner Dec 16: one outline around the whole do / don't card, drawn above its picture (a picture's own fill, like the Dark and Light halves, covered the card edge) */
+.d-dd::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); pointer-events: none; }
+.d-dd__stage { min-block-size: 9rem; display: flex; align-items: center; justify-content: center; padding: var(--space-600); background: var(--color-surface-page); border-start-start-radius: var(--radius-card); border-start-end-radius: var(--radius-card); }
 .d-dd__label { display: flex; flex-direction: column; gap: var(--space-100); padding: var(--space-300) var(--space-400) var(--space-400); border-block-start: var(--border-width-400) solid; }
 .d-dd--do .d-dd__label { border-color: var(--color-border-success); }
 .d-dd--dont .d-dd__label { border-color: var(--color-border-danger); }
