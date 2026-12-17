@@ -103,6 +103,7 @@ Built from the Patterns "Chat" flows and the DS Cooper page. The kit and the rul
 - History times through `IFS.format.relative` (older ones through `IFS.format.date`).
 - Toasts: "Objective added", "Owner assigned", "Inputs refreshed".
 - Chat line: "Objective added. Undo it from the message at the top of the screen."
+- Head-start bug: the Cooper windows sat at the bottom of the page's scrolling content, so on a short screen the chat was cut off under the context bar and jumped when the page grew or scrolled. The page now scrolls inside a frame that stays the size of the visible area, and the windows are placed in that frame.
 - Also: "3 frameworks · 1 draft" → "3 frameworks, 1 draft" (no middle dot).
 
 ### New kit finding

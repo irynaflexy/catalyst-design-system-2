@@ -15,7 +15,10 @@
 /* Layout-only CSS for this prototype. Tokens only; logical properties only. */
 html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);color:var(--color-text)}
 .app{position:relative;inline-size:100%;block-size:100%;overflow:hidden}
-.page-host{position:relative;min-block-size:100%} /* the positioned host the Cooper windows need; the page itself is the kit's .ifs-page (rule 3.15) */
+/* The Cooper windows are placed in .page-frame, which stays the size of the visible content area. The page scrolls inside it
+   (.page-scroll is the kit's .ifs-page, rule 3.15), so the chat stays put while the page scrolls or grows. */
+.page-frame{position:relative;block-size:100%}
+.page-scroll{box-sizing:border-box;block-size:100%;overflow:auto}
 .cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--layout-page-gap);align-items:start}
 /* layout breakpoint: stack the two columns */ @media (max-width: 900px){.cols{grid-template-columns:minmax(0,1fr)}}
 .nids{box-sizing:border-box;border:var(--border-width-default) dashed var(--color-border-strong);border-radius:var(--radius-control);padding:var(--space-200);color:var(--color-text-soft)}
@@ -191,7 +194,7 @@ function RecordScreen({ suggestions, onSettings }) {
       bottom={<ContextBar prompts={suggestions ? PROMPTS : []} showPrompts={suggestions && c.size === 'closed' && !recsOpen} showCooper={c.size === 'closed' && !recsOpen}
         onPrompt={p => c.ask(p)} onCooper={() => { c.setMode('voice'); c.setSize('bar'); }}
         documents={{ label: '6 documents', icon: 'system-file', onClick: () => notHere('The documents list') }} onUpload={() => notHere('Upload')} />}>
-      <div className="page-host ifs-page">
+      <div className="page-frame"><div className="ifs-page page-scroll">
         <div className="cols">
           <Stack gap="400">
             <Card title="Problem statement" description="Why this framework needs the investment. Cooper can draft it from the linked documents."
@@ -211,6 +214,7 @@ function RecordScreen({ suggestions, onSettings }) {
             <Nids>“Jump to latest” in a long chat, and a screen-reader announcement of each new message</Nids>
             <Nids>resume or start over a recommendations walkthrough</Nids>
           </Stack>
+        </div>
         </div>
         {recsOpen && recs.length > 0 && <div className="cooper-host"><div className="ifs-cooper-float ifs-cooper-fade" style={{ insetBlockStart: 'var(--space-200)', insetInlineEnd: 'var(--space-200)', maxBlockSize: 'calc(100% - 2 * var(--space-200))', display: 'flex' }}>
           <CooperRecommendations recommendations={recs} onRecommendationsChange={setRecs} onApply={apply} onDecline={rec => c.keepRecommendation(rec, 'You declined it.')}
@@ -235,11 +239,12 @@ function HomeScreen({ suggestions, onSettings }) {
   return (
     <AppShell title="Home" navBar={<Nav value="home" onSettings={onSettings} />}
       cooper={{ prompts: suggestions ? prompts : [], showPrompts: suggestions && c.size === 'closed', onPrompt: p => c.ask(p), onCooper: () => { c.setMode('voice'); c.setSize('bar'); } }}>
-      <div className="page-host ifs-page">
+      <div className="page-frame"><div className="ifs-page page-scroll">
         <PageHeader title="Good morning, Alex" description="3 frameworks, 1 draft waiting for you"
           actions={<Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => notHere('Create')}>Create</Button>} />
         <Table title="Frameworks" columns={[{ key: 'name', title: 'Framework' }, { key: 'status', title: 'Status', type: 'status' }, { key: 'updated', title: 'Last updated' }]}
           rows={rows} onRowClick={r => { if (r.id === 'a') location.hash = '#record'; else notHere('That framework'); }} />
+        </div>
         <div className="cooper-host">{c.chat}</div>
       </div>
     </AppShell>
