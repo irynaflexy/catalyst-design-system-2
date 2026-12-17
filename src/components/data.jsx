@@ -336,6 +336,7 @@ function ApprovalStatus({ type = 'empty', ...props }) {
 // Card kind="stat" (CN-5, owner Dec 14). IFS.StatCard is a deprecated alias until 3.0 (same props; warns once per page load).
 // Props: size m|s (default m, rule 2.6, Nov 25: M everywhere and the only size on dashboards and in the widget builder, there with the description inline; s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case
 // Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. "3 %"; show-trend), trendDirection up|down,
+// trendTone good|bad (colours the trend by what it means, not by its direction: over a cost cap is bad, less risk is good; none = no judgement, the quiet grey),
 // badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading, edge (default true; false = no edge, CARD-CONTENT),
 // compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;
 // without `from` only the `to` column shows). Screen readers (CD-5, WCAG 1.4.1): the trend is read "Up 3 %" / "Down 3 %" and the compare
@@ -355,7 +356,7 @@ function StatCardRow({ rows = 1, cards = [], children, className, ...rest }) {
     </div>
   );
 }
-function StatCardOne({ size = 'm', title, value, description, descriptionPosition = 'below', trend, trendDirection = 'up', badge, compare, loading, edge = true, children, className, ...rest }) {
+function StatCardOne({ size = 'm', title, value, description, descriptionPosition = 'below', trend, trendDirection = 'up', trendTone, badge, compare, loading, edge = true, children, className, ...rest }) {
   const m = size === 'm';
   return (
     <div className={IFS.cx('ifs-stat-card', `ifs-stat-card--${size}`, !compare && descriptionPosition === 'inline' && 'ifs-stat-card--inline', compare && 'ifs-stat-card--compare', loading && 'ifs-stat-card--loading', !edge && 'ifs-card--no-edge', className)} aria-busy={loading || undefined} {...rest}>
@@ -363,8 +364,9 @@ function StatCardOne({ size = 'm', title, value, description, descriptionPositio
         <div className="ifs-stat-card__top">
           {loading ? <span className="ifs-skeleton-bar ifs-sk" style={{ flex: 1, height: 'var(--size-14)' }} /> : <span className="ifs-stat-card__title">{title}</span>}
           {trend != null && (
-            <span className={IFS.cx('ifs-stat-card__trend', trendDirection === 'down' && 'ifs-stat-card__trend--down')}>
+            <span className={IFS.cx('ifs-stat-card__trend', trendDirection === 'down' && 'ifs-stat-card__trend--down', (trendTone === 'good' || trendTone === 'bad') && `ifs-stat-card__trend--${trendTone}`)}>
               <IFS.Icon name="arrow-caret-up-filled" size={12} /><span className="ifs-sr-only">{trendDirection === 'down' ? 'Down ' : 'Up '}</span>{trend}
+              {(trendTone === 'good' || trendTone === 'bad') && <span className="ifs-sr-only">{trendTone === 'good' ? ', favorable' : ', unfavorable'}</span>}
             </span>
           )}
           {badge && !loading && <Badge color="red" size="s" {...badge} />}

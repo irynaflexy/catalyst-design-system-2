@@ -214,6 +214,11 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-stat-card__trend{display:inline-flex;align-items:center;gap:var(--space-50);flex:none;color:var(--color-text-softer);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
 .ifs-stat-card__trend .ifs-icon{color:var(--color-icon-softer)}
 .ifs-stat-card__trend--down .ifs-icon{transform:rotate(180deg)}
+/* trendTone: good or bad, whatever the direction */
+.ifs-stat-card__trend--good{color:var(--color-text-success)}
+.ifs-stat-card__trend--good .ifs-icon{color:var(--color-icon-success)}
+.ifs-stat-card__trend--bad{color:var(--color-text-danger)}
+.ifs-stat-card__trend--bad .ifs-icon{color:var(--color-icon-danger)}
 .ifs-stat-card__value-row{display:flex;align-items:baseline;gap:var(--space-100)}
 .ifs-stat-card__value{flex:none;color:var(--color-text);font-variant-numeric:var(--font-numeric)}
 .ifs-stat-card--m .ifs-stat-card__value{font:var(--font-heading-h2-medium);letter-spacing:var(--font-heading-h2-medium-tracking)} /* Heading/H2 (review, Nov 18: H1 felt too big) */
