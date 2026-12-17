@@ -80,11 +80,11 @@ const FILES = {
     { name: 'Lidar scan, river crossing.pdf', size: 61000000 }],
 };
 const SITUATIONS = {
-  editable: { label: 'Editable, 12 documents', status: ['purple', 'Refining'], stage: 2, docs: DOCS, editable: true, required: false },
-  required: { label: 'New, context required', status: ['gray', 'Draft'], stage: 0, docs: [], editable: true, required: true },
-  optional: { label: 'New, context optional', status: ['gray', 'Draft'], stage: 0, docs: [], editable: true, required: false },
-  active: { label: 'Active (read-only)', status: ['green', 'Active'], stage: 3, docs: DOCS.slice(0, 7), editable: false, required: false },
-  viewer: { label: 'Viewer access (read-only)', status: ['purple', 'Refining'], stage: 2, docs: DOCS.slice(0, 5), editable: false, required: false, viewer: true },
+  editable: { label: 'Editable, 12 documents', status: ['info', 'Refining'], stage: 2, docs: DOCS, editable: true, required: false },
+  required: { label: 'New, context required', status: ['neutral', 'Draft'], stage: 0, docs: [], editable: true, required: true },
+  optional: { label: 'New, context optional', status: ['neutral', 'Draft'], stage: 0, docs: [], editable: true, required: false },
+  active: { label: 'Active (read-only)', status: ['success', 'Active'], stage: 3, docs: DOCS.slice(0, 7), editable: false, required: false },
+  viewer: { label: 'Viewer access (read-only)', status: ['info', 'Refining'], stage: 2, docs: DOCS.slice(0, 5), editable: false, required: false, viewer: true },
 };
 
 function RecordPage({ id, height, onSettings }) {
@@ -132,18 +132,18 @@ function RecordPage({ id, height, onSettings }) {
         </div>}
         <Stack gap="100">
           <h2 className="t-heading-h2-medium" style={{ margin: 0 }}>Investment overview</h2>
-          <p className="t-body-m-regular muted">Summary, key numbers and progress. Documents live in the bar at the bottom.</p>
+          <p className="t-body-m-regular muted">Summary, key numbers, and progress. Documents live in the bar at the bottom.</p>
         </Stack>
         <Card kind="stat" cards={[
-          { title: 'Estimated cost', value: '$4.2M', description: 'Expected delivery cost' },
-          { title: 'Benefit-cost ratio', value: '2.5x', description: 'Benefit per $1 spent' },
-          { title: 'Customers affected', value: '9,400', description: 'On the seven feeders' },
-          { title: 'Baseline risk', value: '$12.6M', description: 'Before the work' },
+          { title: 'Estimated cost', value: IFS.format.money(4.2e6), description: 'Expected delivery cost' },
+          { title: 'Benefit-cost ratio', value: IFS.format.number(2.5), description: 'Benefit per $1 spent' },
+          { title: 'Customers affected', value: IFS.format.number(9400), description: 'On the seven feeders' },
+          { title: 'Baseline risk', value: IFS.format.money(12.6e6), description: 'Before the work' },
         ]} />
         <div className="cards">
           <Card kind="content" title="The need" description="Seven ageing feeders serve the lakeside area. Fault frequency is up three times in two years, with two long outages this year." />
           <Card kind="content" title="Recommended alternative" description="Replace the cable on circuits 12 to 18 over two seasons, starting April 2027." meta="$4.2M" />
-          <Card kind="content" title="Schedule" description="Design in Q1 2027, crews from April, energised by December 2028." />
+          <Card kind="content" title="Schedule" description="Design in Q1 2027, crews from April, energized by December 2028." />
           <Card kind="content" title="Open questions" description="Confirm the crew plan with the contractor and the outage windows with operations." />
         </div>
       </div>

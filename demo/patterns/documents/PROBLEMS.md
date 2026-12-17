@@ -23,9 +23,13 @@
 
 **P-5 · Coverage bar formula (scope: to confirm with product).** The kit infers 25% per usable document, so 4 documents = 100%. Confirm with product; the bar's label ("0%") is the only text, so also confirm what Cooper needs ("3 more documents", or which kinds).
 
+## Skipped: needs a component change
+
+Component changes are on hold this round (Dec 16). Logged, not worked around: P-1 (Processing row state), P-2 (limits before upload), P-4 (a "create a new version" line in a read-only popover), P-7 (row spacing in the popover), P-9 and P-9b (where the popover sits, and its placement when the page is scaled). P-5 (coverage formula) is a product question for the DS team.
+
 ## 2. Figma vs kit
 
-**P-6 · Figma Documents section (Patterns file).** List type (read-only / editable), number of documents (1, 7, 8, 10+ with search), search (hover, opened, search, no results, close), add attachments (start upload, drag and drop, loading, uploaded, dismiss pop-up, upload more), document list (hover, opened, click, remove), empty states (context required / optional), long name, unsupported format, file too large and network failure: all match the kit. Figma draws no processing state, no viewer role and no limits before upload (P-1 to P-3). Figma's investment page cards use content cards with top and bottom slots; the prototype uses kit `Card` content cards.
+**P-6 · Figma Documents section (Patterns file), checked again Dec 16 with the flow, the Popover and the File card.** Number of documents, add attachments, search, delete, empty states, long name and error states match the kit; the Popover (title, counter, ✕, pinned search, scrolling list, 320 wide) and the File card rows (icon, name, date, actions) match too. Earlier notes: List type (read-only / editable), number of documents (1, 7, 8, 10+ with search), search (hover, opened, search, no results, close), add attachments (start upload, drag and drop, loading, uploaded, dismiss pop-up, upload more), document list (hover, opened, click, remove), empty states (context required / optional), long name, unsupported format, file too large and network failure: all match the kit. Figma draws no processing state, no viewer role and no limits before upload (P-1 to P-3). Figma's investment page cards use content cards with top and bottom slots; the prototype uses kit `Card` content cards.
 
 ## 3. Accessibility
 
@@ -38,6 +42,8 @@ Checked: axe-core (WCAG 2.2 A + AA) found nothing on four screens; the popover o
 ## 4. Open questions
 
 **P-9 · Where the popover sits.** It opens 4 above the context bar at the start, over the page content. On a page with a side nav it may cover the nav's bottom rows; fine as a popover, but check on canvas pages with tools at the bottom start.
+
+**P-9b · Popover placement breaks when the page is scaled (Dec 16).** `DocumentsContext` portals the popover with `position: fixed` and computes `bottom` from `window.innerHeight − bar.top + 4`. In a normal browser the gap is 4 at every size (measured at 1440×900, 1180×1000, 1000×1300). When the page is shown scaled (zoom, or a preview that scales the page, as in the Claude artifact viewer), the popover lands far from the bar or over it. Suggestion for the kit: anchor the popover to the bar itself (for example `position: absolute; bottom: 100%` inside the bar, or a Popover with `trigger`), not window maths. Skipped: component change.
 
 **P-10 · Prototype controls.** The controls card at the top of the page is a prototype aid only (switch record, trigger rejections and failures); it is not part of the pattern.
 
@@ -89,4 +95,10 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#editable`, `
 ### PROBLEMS.md notes
 - P-6 / P-7 / P-8 still stand. The "checked: axe found nothing on four screens" line matches this run (now five screens, both themes).
 
-Fix the 5 items now?
+### Fixed Dec 16
+- Status words: Draft `neutral`, Active `success`, Refining `info` (an in-progress status; accent is not a status, rule 1.2). The same choice is used in Table and Canvas so it is decided once.
+- Benefit-cost ratio "2.5x" → "2.5" (rule 8.27)
+- Oxford comma in the overview line
+- Stat values are numbers formatted at render with `IFS.format.money` / `number`
+
+- "energised" → "energized" (US spelling, rule 8.9)
