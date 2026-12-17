@@ -248,6 +248,7 @@
 .ifs-navbar__logo{display:flex;align-items:center;flex:0 1 auto;min-width:0;height:1.875rem;color:var(--color-text)}
 .ifs-navbar__logo{text-decoration:none;border-radius:var(--radius-control)} /* owner Dec 16: the logo is a link to Home */
 .ifs-navbar__logo:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+button.ifs-navbar__logo{margin:0;padding:0;border:0;background:none;font:inherit;cursor:pointer}
 /* Final check A11Y H8 (Nov 30; WCAG 1.4.10, 2.5.8): in a narrow window (below about 355) the wordmark shrinks (it keeps its proportions), so
    the collapsed stage menu never runs into the action buttons; at full width it never shrinks */
 .ifs-navbar__logo > .ifs-logo{flex:0 1 auto;min-width:0;max-width:100%}

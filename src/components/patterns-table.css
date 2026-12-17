@@ -65,6 +65,7 @@
 .ifs-search-card__line{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .ifs-search-card__code{color:var(--color-text-softer)}
 .ifs-search-card__desc{color:var(--color-text-softer) /* owner Dec 16: one step quieter */;font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular: both lines medium, never smaller than the hints under the list (owner Dec 16) */
+.ifs-search-card:is(:hover,:active,[data-state]) :is(.ifs-search-card__desc,.ifs-search-card__code){color:var(--color-text-soft)} /* on a hovered or arrow-active row the quiet text steps up to soft, as in menus (4.14 → 4.90 over light content behind the glass; audit M1) */
 .ifs-search-card--result + .ifs-search-card--result{margin-block-start:var(--space-50)} /* a small gap between result rows (owner Dec 16) */
 .ifs-search-card__status{flex:none;display:inline-flex}
 

@@ -589,7 +589,7 @@ function NavBarItem({ active, disabled, href, state, children, className, ...res
 // Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false; omit = by width),
 // collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default "Stages"),
 // logo (node; defaults to IFS.Logo), logoHref / onLogo (owner Dec 16: the logo is a link to Home, rule 14.1; with no logoHref it selects the
-// first stage, Home, like its tab; onLogo(event) replaces that; the link is named “Home”), onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell
+// first stage, Home, like its tab; onLogo(event) replaces that; named “IFS Copperleaf, Home”; a button when there is no address), onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell
 // takes the open look, --color-state-control-open, with aria-haspopup=dialog + aria-expanded; owner Dec 10),
 // user = { initials, name } or avatar (node), actions (node: replaces the default search/settings/bell buttons).
 const DEFAULT_STAGES = ['Home' /* owner Dec 10 (W-3): was 'Command' */, 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l => ({ value: l.toLowerCase(), label: l }));
@@ -620,9 +620,15 @@ function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collap
   return (
     <header ref={ref} className={IFS.cx('ifs-navbar', isCollapsed && 'ifs-navbar--collapsed', className)} {...rest}>
       <div className="ifs-navbar__left">
-        <a className="ifs-navbar__logo" href={logoHref || (stages[0] && stages[0].href) || '#'} aria-label={(stages[0] && stages[0].label) || 'Home'}
-          onClick={e => { if (onLogo) return onLogo(e); if (!logoHref && !(stages[0] && stages[0].href)) { e.preventDefault(); stages[0] && setCurrent(stages[0].value); } }}>
-          {logo || (IFS.Logo ? <IFS.Logo height={30} /> : <span className="ifs-navbar__logo-fallback">IFS Copperleaf</span>)}</a>
+        {(() => { // owner Dec 16: the logo goes Home. Named "IFS Copperleaf, Home" so the name holds the logo's visible text (2.5.3, audit M5);
+          // a real link with logoHref or a stage href, else a button that selects the first stage (no href="#")
+          const home = stages[0]; const href = logoHref || (home && home.href);
+          const art = logo || (IFS.Logo ? <IFS.Logo height={30} /> : <span className="ifs-navbar__logo-fallback">IFS Copperleaf</span>);
+          const name = `IFS Copperleaf, ${(home && home.label) || 'Home'}`;
+          return href
+            ? <a className="ifs-navbar__logo" href={href} aria-label={name} onClick={onLogo}>{art}</a>
+            : <button type="button" className="ifs-navbar__logo" aria-label={name} onClick={e => { if (onLogo) onLogo(e); else if (home) setCurrent(home.value); }}>{art}</button>;
+        })()}
         <nav aria-label="Stages">
           {isCollapsed
             ? <IFS.Menu align="start" label={menuLabel} open={menuOpen} defaultOpen={defaultMenuOpen} onOpenChange={onMenuOpenChange}
