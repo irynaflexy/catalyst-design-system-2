@@ -1204,6 +1204,10 @@ Props:
   note = short text after the title ("Opens when Executive is approved"); end = node at the row's end (default: the row count);
   headerPerGroup = the column header sits under each open group instead of once at the top (sectioned table, e.g. approval stages),
   sort / defaultSort = { key, dir: 'asc'|'desc' }, onSortChange, selectedId / onRowClick (row hover + selected),
+  rowHref(row) → address (CO-11, owner Dec 17): a row that opens a record page is a real link: an <a href> in the name cell, named by the
+    row's name and stretched over the row, so a left click opens it and a right click gives the browser's link menu. Controls and editable
+    cells sit above it and keep their own clicks; in an editable grid the link is not a tab stop (Enter on a read-only cell follows it).
+    onRowClick(row, event) still runs on the link's click (a screen can preventDefault to route itself). In-page actions keep onRowClick.
   title (show-table-name), tabs (show-segmanted-control), search (right side of the bar). Without title/tabs/search it renders the bare table.
   rowHeight = content-row min height in px (default 60, Figma content-row-molecule),
   rowProps(row) → { className, style, ...attributes } merged onto that content row (drag states, data-* hooks).
@@ -1230,7 +1234,7 @@ F-11 B (owner Dec 16): editable (column) = true or { kind text|number|money|sele
   to the row's ends, Ctrl+Home / End to the first / last cell); entering edit mode is announced; Enter on a cell that can't be edited
   opens the row (onRowClick). Clicks in an editable cell never open the row. Non-editable cells are aria-readonly.
 The filter button's name (audit round 4 H3): plain text only, never "[object Object]" from an element title.
-`function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup, sort, defaultSort = null, onSortChange, selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5, expandable, childrenKey = 'children', expanded: expandedProp, defaultExpanded = [], onExpandedChange, expandLabel, stickyHeader, maxHeight, rowHeader = true, onCellEdit, className, ...rest })`
+`function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup, sort, defaultSort = null, onSortChange, selectedId, onRowClick, rowHref, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5, expandable, childrenKey = 'children', expanded: expandedProp, defaultExpanded = [], onExpandedChange, expandLabel, stickyHeader, maxHeight, rowHeader = true, onCellEdit, className, ...rest })`
 
 ### NotificationCard
 **Tier:** Component
@@ -1280,6 +1284,14 @@ segment slides from start to end, looping; reduced motion: a still partial bar; 
 fill --color-icon-danger, helper --color-text-danger). No success state: a toast says it finished. With none of these the bar is as before.
 announce (DV-1, opt-in): see useProgressAnnounce. The track is --color-border, shared with ProgressRing (owner Dec 10, 6-R1 E).
 `function ProgressBar({ value = 0, label = 'Progress', showValue, title, valueText, helper, indeterminate, status, announce, className, ...rest })`
+
+### DetailList
+**Tier:** Component
+DetailList (CO-16 A2, owner Dec 17; kit-only): read-only details as label / value rows, a <dl>. Under 600 wide (the component's own
+width, a container query) each label sits over its value; from 600 up two columns: the label column fits the longest label (at most 40%),
+then --space-400, then the values. Labels Label/M/medium --color-text-soft, values Body/M/regular --color-text.
+Props: items [{ label, value, key }] (value: text or a node; null / '' shows "—", No value), className, ...rest on the root.
+`function DetailList({ items = [], className, ...rest })`
 
 ## extras
 
@@ -2787,7 +2799,7 @@ J-1 (owner Dec 14): this is IFS.Search cooper. SmartSearch is a deprecated alias
 ───────────────────────────── search-modal ─────────────────────────────
 Figma: search-modal (d983e4df9bce16881c039833e232fa5916931330) — the suggestion list under the smart search.
 Props: title (default "Suggested questions"), items = strings or { label, type, query } or results { label, code, description, icon, status }
-(the two-line result row, F-7 A, owner Dec 16), activeIndex, onSelect(label, index), maxHeight (Figma scroll bar 248), id (listbox id for aria-controls),
+(the two-line result row, F-7 A, owner Dec 16; href: the row is a real link, CO-11), activeIndex, onSelect(label, index, event), maxHeight (Figma scroll bar 248), id (listbox id for aria-controls),
 inline (F-8 A, owner Dec 16): in flow, filling its container with no frame, fill or glass of its own, e.g. the result groups of a global search
 inside a Popover (was a 462 framed box, so screens took the frame off from outside). Without inline it is the framed list under Search cooper.
 `function SearchModal({ title = 'Suggested questions', items = [], activeIndex = -1, onSelect, maxHeight = 248, inline, id, className, style })`
@@ -2802,7 +2814,9 @@ children = suggestion text, query (user-query: the typed part), active (keyboard
 Two-line result (F-7 A, owner Dec 16; global search): description = the second line (Body/M, text softer; owner Dec 16: both lines medium: place, type, owner), code = the
 record's ID after the name on line 1 (text softer), icon = a 16 type icon at the start, status = a node at the end (an Indicator XS).
 Each line ends in an ellipsis on its own, so the name is never squeezed by the detail.
-`function SearchCard({ type = 'suggest', query, children, description, code, icon, status, active, state, className, ...rest })`
+href (CO-11, owner Dec 17): a result that opens a record page is a real link (<a role="option" href>): a left click opens it, a right click
+gives the browser's link menu; onClick still runs (a screen can preventDefault on a plain click to route itself).
+`function SearchCard({ type = 'suggest', query, children, description, code, icon, status, active, state, href, className, ...rest })`
 
 ### FollowButton
 **Tier:** Component
@@ -2903,7 +2917,8 @@ Props:
     sort is a temporary override ↓ → ↑ → off, rows drag to re-rank, pinned rows stay on top.
   defaultSort { key, dir }, filterTabs { variant: 'segmented'|'tabs', items: [{ value, label, match(row) }], defaultValue },
   search { placeholder, suggestions, noResults (suggestion labels), match(row, query), delay } — Cooper search over the rows,
-  onOpen(row) (row click), onPreview(row) + previewId (eye button on hover, "Preview {name}"), rowActions(row) → Menu items (⋯ "More actions for {name}", K6),
+  onOpen(row) (row click), rowHref(row) → address (CO-11, owner Dec 17: rows that open a record page are real links, Table rowHref; onOpen
+  still runs on the link click; double-click rename sits under the link, so offer Rename in rowActions), onPreview(row) + previewId (eye button on hover, "Preview {name}"), rowActions(row) → Menu items (⋯ "More actions for {name}", K6),
   follow (show icon-button-following in the actions column), onRename(row, name) (double-click the name; must be unique),
   collaboration: handled by columns with render → CollaborationBadge.
   editable (column, F-11 B, owner Dec 16) = Table's editable cells (Enter or double-click edits, Enter or blur saves, Esc cancels); the saved
@@ -2928,7 +2943,7 @@ Props:
     changes), batchActions [{ label, icon, onClick(ids, { clear }), danger, primary }] as kit Buttons S (Secondary; at most one primary:
     true is Primary, rule 14.2; danger ones last, rule 14.9) and Cancel (clears the selection; so does Esc in the bar).
     Selected rows take the selected fill (--color-state-selected, rule 7.1). Ids not in the rows are ignored.
-`function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort, filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false, headerAction, fixedHeight, maxHeight = 600, progressive, loading, error, onRetry, errorTitle, errorText, toolbarOutside, pageTop, emptyText, empty, selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], onCellEdit, expandable, childrenKey, expanded: expandedProp, defaultExpanded, onExpandedChange, expandLabel, stickyHeader, groupBy, groupInfo, groupOrder, headerPerGroup, rowHeight, className, style })`
+`function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort, filterTabs, search, onOpen, rowHref, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false, headerAction, fixedHeight, maxHeight = 600, progressive, loading, error, onRetry, errorTitle, errorText, toolbarOutside, pageTop, emptyText, empty, selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], onCellEdit, expandable, childrenKey, expanded: expandedProp, defaultExpanded, onExpandedChange, expandLabel, stickyHeader, groupBy, groupInfo, groupOrder, headerPerGroup, rowHeight, className, style })`
 
 ## patterns-trace
 
@@ -3461,6 +3476,15 @@ host that tracks hover itself (listen={false}) when the pointer is on the bubble
 FB-6 (Figma refresh Dec 9): while shown, the anchored bubble adds its id to the anchor's aria-describedby (removed when it hides), except
 when its text is the anchor's accessible name already; describe={false} turns this off (IconButton: the tooltip is its label).
 `function Tooltip(props)`
+
+### Truncate
+**Tier:** Component
+Truncate (CO-10 A, owner Dec 17): the one shared truncation: one line, "…" (.t-truncate), and while the text is cut the kit Tooltip shows
+the full text on hover and on keyboard focus. Only for titles, names, labels and cells: never truncate a number, a status or an error
+(rule 2.12). Props: children (text), as (default 'span'), focusable (default true: a cut text that is not inside a control takes focus so
+the tooltip is reachable by keyboard; pass false inside a button or link), active (show the tooltip now, e.g. while the host control has
+keyboard focus), className, ...rest.
+`function Truncate({ children, as: Tag = 'span', focusable = true, active, className, ...rest })`
 
 ### InlineNotification
 **Tier:** Component

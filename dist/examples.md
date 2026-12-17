@@ -1038,6 +1038,9 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <div style={{ height: 24 }} />
     <Table columns={columns.slice(0, 3)} rows={rows.slice(0, 3)} rowHeight={60}
       rowProps={r => (r.id === 2 ? { className: 'g-dim', style: { opacity: 0.4 }, 'data-row-id': r.id } : { 'data-row-id': r.id })} />
+    <div style={{ height: 24 }} />
+    {/* CO-11 (owner Dec 17): rowHref, each row is a real link to its record page (right click: the browser's link menu) */}
+    <Table aria-label="Rows as links" columns={columns.slice(0, 3)} rows={rows.slice(0, 3)} rowHref={r => `#record-${r.id}`} onRowClick={(r, e) => e.preventDefault()} />
   </> });
 ```
 
@@ -1074,6 +1077,14 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <Row label="indeterminate"><div style={{ width: 360 }}><ProgressBar indeterminate title="Preparing the export" helper="This can take a few minutes." /></div></Row>
     <Row label='status="error"'><div style={{ width: 360 }}><ProgressBar value={42} status="error" title="Importing investments" valueText="520 of 1,240" helper="The import stopped: the file has a row with no ID. Fix row 521 and try again." /></div></Row>
   </> });
+```
+
+### DetailList
+```jsx
+  IFS_GALLERY.push({ name: 'DetailList', figma: 'none (kit-only: read-only details, CO-16 A2)', render: () => {
+    const DL = [{ label: 'Owner', value: 'Aubrey Larkin' }, { label: 'Stage', value: 'Plan · Short term planning' }, { label: 'Total cost', value: '$4.2M' }, { label: 'Location', value: 'North district, feeder 14' }, { label: 'Due', value: null }];
+    return <>{[600, 380].map(w => <Row key={w} label={`${w} wide`} style={{ alignItems: 'flex-start' }}><div style={{ width: w }}><IFS.DetailList items={DL} /></div></Row>)}</>;
+  } });
 ```
 
 ### Hotkey
