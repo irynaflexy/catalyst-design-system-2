@@ -18,7 +18,7 @@ The whole screen, live, with **Open full screen**. The numbers match the parts b
 
 ## 3. Parts
 
-1. **Nav bar** (`NavBar`). 48 high, full width, on top. The logo, the stages (Home, Value, Explore, Build, Plan, Results) with one current, then search, settings, notifications and the avatar (rule 12.8).
+1. **Nav bar** (`NavBar`). 48 high, full width, on top. The logo, the stages (Home, Value, Explore, Build, Plan, Results) with one current, then search, settings, notifications and the avatar (see Nav bar utilities in section 5).
 2. **Avatar** (`Avatar` with `onClick`). Opens the Settings page. It has no menu.
 3. **Side nav** (`SideNav`). 240 wide on the start side. The pages of where you are: a stage's sections, the Plan folder tree, or one record's own pages. Shown only when there is more than one page to move between (rule 14.19).
 4. **Header**. `PageHeader` on a broad page, `EntityHeader` inside one record, `EntityHeader variant="map"` on the map. See Page headers.

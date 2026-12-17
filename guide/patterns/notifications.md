@@ -87,4 +87,4 @@ Not written yet. The tray is 440 wide (`--layout-region-panel`); its tabs scroll
 
 **Related:** Nav bar and app shell, Activity. Components: `NotificationTray`, `Card kind="notification"`, `InlineNotification`, `FilterPanel`, `NavBar`.
 
-**Later (Backlog):** the notification preferences page, an app-wide banner, a progress toast for long jobs, a limit on how many toasts show at once.
+**Later (Backlog):** the notification preferences page, an app-wide banner. (The progress toast and the 3-toast limit are in the kit since 2.1.1: F-5, F-4.)

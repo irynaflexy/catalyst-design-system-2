@@ -34,7 +34,8 @@ Live at real size inside the app frame, with **Open full screen**.
 | Ranked table | Build › Idea Pad (`#ideas`) | Pins, drag to re-rank (and keyboard), collaboration badges, preview in a push panel, rows load as you scroll |
 | Static tables in a record | Plan › one investment (`#investment`) | Fixed-height 600 cards with Show more; expandable rows one level deep |
 | Grouped table | Approvals (`#approvals`) | Groups open, folded or locked |
-| Editable table | Budget tab | Not in the kit yet (decided Dec 14: no ✓ / ✕ in the cell) |
+| Editable table | Budget tab | `editable` columns (2.1.1, F-11; DD-12: no ✓ / ✕ in the cell) |
+| Currency column | Budget, Cost, Value | `kind: 'currency'` (2.1.1, F-14) |
 
 ## 5. How it works
 

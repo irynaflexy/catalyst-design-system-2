@@ -24,7 +24,7 @@ Live at real size under the nav bar, with **Open full screen**.
 4. **Match** (`Select`, quiet). Any field, Name or ID code.
 5. **Results** (`SearchModal`). All types: top 3 per type with "Show all n". One type: every result, loading as you scroll, and "View all in …" in the header.
 6. **Your searches and Recently opened**. The empty field shows the last 5 queries and the last 6 opened items.
-7. **Ask Cooper**. Always the last row.
+7. **Ask Cooper**. Removed for now (owner Dec 16: the row sat cut off under the list); it comes back as the last row once its place is decided.
 8. **Keyboard hints** at the bottom.
 
 ## 4. Kinds
@@ -74,7 +74,7 @@ Below 600 the field covers the whole nav bar while search is open. A narrow layo
 
 ## 10. Do and don't
 
-- **Do** keep Ask Cooper as the last row. **Don't** put an AI answer above real results.
+- **Do** keep Ask Cooper as the last row when it comes back. **Don't** put an AI answer above real results.
 - **Do** keep earlier results on screen while a refined query runs. **Don't** clear the list or show "Searching…".
 - **Do** let Tab move focus. **Don't** use Tab to switch types.
 - **Do** offer "Widen the search" only for options that find something. **Don't** send no-results to Explore.

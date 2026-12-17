@@ -23,7 +23,7 @@ Live at real size inside the app frame, with **Open full screen**.
 
 ## 3. Parts
 
-1. **Entry points.** The title ▾ in `EntityHeader` (always opens the Activity panel, rule 12.1) and the row ⋯ menu in a library `DataTable` (Activity, Compare, Duplicate, Rename).
+1. **Entry points.** The title ▾ in `EntityHeader` (opens the title menu, Activity first; Activity opens the panel, rule 12.1, F-28) and the row ⋯ menu in a library `DataTable` (Activity, Compare, Duplicate, Rename).
 2. **Activity panel** (`ActivityPanel`, `layout="overlay"`). Header "Activity" and ✕, the view switch, the Cooper search, then the list. One right panel at a time (rule 12.8).
 3. **View switch** (`SegmentedControl` M: Version history | Approval chain). Only when the record has both: a record with no approval chain (a study) opens straight on Version history with no switch.
 4. **Cooper search** (`Search cooper`). Filters the list in place: by author, date, status or what changed. The result is the same list with fewer items, not a chat answer.
@@ -48,13 +48,13 @@ Live at real size inside the app frame, with **Open full screen**.
 2. **See what happened in a version.** The caret on the card opens its activity log, newest first.
 3. **Compare.** ⋯ › Compare: a non-current version is compared with the current one; the current version is compared with the one before it.
 4. **Duplicate.** ⋯ › Duplicate makes a new framework in Draft from that version: a new record, not a new version. The toast names it.
-5. **Restore.** ⋯ › Restore asks first ("Restore this version?"), then makes a new framework in Draft from that version that goes through approval again. The original history doesn't change; nothing is rolled back in place.
+5. **Restore.** ⋯ › Restore asks first ("Restore this version?"), then makes a new draft version of the same framework from that version, which goes through approval again (F-25). The original history doesn't change; nothing is rolled back in place.
 6. **Rename.** ⋯ › Rename (or double-click the title) turns the name into a field with ✕ and ✓. Enter or ✓ saves, Esc or ✕ cancels. A name that already exists keeps the field open: red field, ✓ disabled, and the message "A version with this name already exists". After saving, the toast offers Undo, which puts the old name back. Rename changes only the version's name, never the framework's.
 7. **Search.** Type or ask by voice in the panel's search; the list keeps only the matches. No match shows "No results for “query”" with suggested questions.
 
 ## 6. States
 
-- **No versions yet** (a new framework, `#framework-new`): the kit shows its search no-result text instead of an empty state (P-1, kit).
+- **No versions yet** (a new framework, `#framework-new`): the panel shows "No versions yet" with no search (K9, kit 2.1.1).
 - **No approval chain yet** (`#framework-cost`): "No approval chain yet", approvers appear after the framework is sent for approval.
 - **Approval chain:** no one has approved yet, in progress, rejected (with the reviewer's comment), all approved.
 - **Search:** results, and no results with suggested questions.

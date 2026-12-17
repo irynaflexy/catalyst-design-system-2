@@ -22,7 +22,7 @@ Each header live inside the app frame, with **Open full screen**.
 2. **Description** (`PageHeader`). One line on what the page holds.
 3. **Create** (`PageHeader`). One action that makes a new item.
 4. **Tabs and search** (`PageHeader`). Tabs with counters for the views of one list; the search for that list.
-5. **Back, ID, title menu and status** (`EntityHeader`). Back goes up one level; the title menu opens the record's Activity.
+5. **Back, ID, title menu and status** (`EntityHeader`). Back goes up one level; the title ▾ opens the title menu (Activity first, then Duplicate, Rename; rule 12.1, F-28).
 6. **Stage progress** (`EntityHeader`, `StageProgress`). Where the record is in its flow.
 7. **Actions** (`EntityHeader`). Secondary actions, then one primary action last.
 
@@ -53,7 +53,7 @@ Not written yet.
 
 - The title is the page's one H1.
 - Back has a name that says where it goes ("Back to Electrical distribution").
-- The title menu button is named for what it opens ("North substation upgrade activity").
+- The title menu button is named "{title} menu" ("North substation upgrade menu").
 
 ## 9. Writing
 

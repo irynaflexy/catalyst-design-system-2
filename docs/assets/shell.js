@@ -116,7 +116,7 @@
       { id: 'tokens', label: 'Token explorer', href: 'tokens.html', built: true, indent: true }, // Dec 7: moved here from its own Tokens section
     ] },
   ];
-  // Dec 15: grouped as in the pattern scope sent to Flexy; patterns without a page yet show as coming.
+  // Dec 15: grouped as in the pattern scope sent to the pattern team; patterns without a page yet show as coming.
   const PATTERNS = [
     { sub: 'Screen frame', items: [
       { id: 'app-shell', label: 'Nav bar and app shell', href: 'patterns/app-shell.html', built: true },
