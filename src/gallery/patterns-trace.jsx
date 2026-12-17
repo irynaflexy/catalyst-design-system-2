@@ -107,7 +107,7 @@ export default IFS_GALLERY;
     return (
       <IFS.Stack gap="300" ref={ref} className="ifs-scroll" style={{ flex: 1, minWidth: 0, overflow: 'auto', padding: 'var(--space-300)' }}>
         <div><h2 className="t-heading-h1-medium" style={{ margin: 0 }}>Executive summary</h2>
-          <p className="t-body-l-regular" style={{ color: 'var(--color-text-soft)', margin: 'var(--space-200) 0 0' }}>Applying this change increases Reliability influence by 18%, decreases Safety influence by 7%, and changes the value of 876 investments. 3 investments move into the top funding tier under the proposed framework; 2 safety initiatives drop out of it.</p></div>
+          <p className="t-body-l-regular" style={{ color: 'var(--color-text-soft)', margin: 'var(--space-200) 0 0' }}>Applying this change increases Reliability influence by 18%, decreases Safety influence by 7%, and changes the value of 876 investments. 3 investments move into the top planning group under the proposed framework; 2 safety initiatives drop out of it.</p></div>
         <IFS.Card kind="stat" cards={STATS} />
         <div style={{ flex: 'none' }}><IFS.Tabs items={[{ value: 'impact', label: 'Portfolio impact' }, { value: 'align', label: 'Strategic alignment' }]} defaultValue="impact" /></div>
         <IFS.InvestmentValueImpact style={{ flex: 'none' }} />
@@ -194,7 +194,7 @@ export default IFS_GALLERY;
   const BASE_SECTIONS = [
     { id: 'impact', title: 'Portfolio impact', badge: { label: '+4.8%', tone: 'success', icon: 'arrow-caret-up-filled' }, content: <>{P('Net portfolio value rises under the proposed framework, with a modest short-term trade-off across re-scored investments.')}<IFS.ReadinessFacts rows={[['Proposed value', '$2.24B ▴ 3.1%']]} /></> },
     { id: 'rescored', title: 'Investments re-scored', badge: '1,621', content: <>{P('1,621 investments were re-evaluated against the proposed objective weights.')}<IFS.ReadinessFacts rows={[['Gained', '357'], ['Lost', '519'], ['Unchanged', '745']]} /></> },
-    { id: 'tiers', title: 'Fundings-tier changes', badge: '38', content: <>{P('38 investments move between funding tiers as a result of re-scoring.')}<IFS.ReadinessFacts rows={[['Total', '876'], ['Gained', '52'], ['Lost', '31'], ['Significant shift', '12']]} /></> },
+    { id: 'tiers', title: 'Planning group changes', badge: '38', content: <>{P('38 investments move between planning groups as a result of re-scoring.')}<IFS.ReadinessFacts rows={[['Total', '876'], ['Gained', '52'], ['Lost', '31'], ['Significant shift', '12']]} /></> },
     { id: 'risks', title: 'Flagged risks', badge: { label: '1 resolved', tone: 'success' }, content: P('Wildfire risk is over-weighted: V2 pulls capital into ignition mitigation.') },
     { id: 'notes', title: 'Reviewer notes', count: 2, content: NOTES },
   ];
@@ -203,7 +203,7 @@ export default IFS_GALLERY;
   const CASES = {
     approved: { summary: { title: 'Ready to approve', text: 'All governance checks passed and the one flagged risk has been resolved. Net portfolio value rises 4.8% ($2.14B → $2.24B) with 1,621 investments re-scored.' },
       readiness: 100, checks: ['Objective weighting', 'Strategic alignment', 'Risk balance', 'Governance flags'].map(label => ({ label, end: 'Passed' })), sections: BASE_SECTIONS },
-    blocked: { summary: { title: 'Budget envelope exceeded', text: 'Proposed framework raises portfolio value to $2.24B, $140M above the approved FY26 capital envelope. 38 funding-tier changes fall outside pre-approved budget lines.' },
+    blocked: { summary: { title: 'Budget envelope exceeded', text: 'Proposed framework raises portfolio value to $2.24B, $140M above the approved FY26 capital envelope. 38 planning group changes fall outside pre-approved budget lines.' },
       readiness: 40, checks: [{ label: 'Objective weighting', end: 'Passed' }, { label: 'Strategic alignment', end: 'Passed' }, { label: 'Budget envelope', type: 'error', end: 'Exceeded' }, { label: 'Governance flags', end: 'Passed' }],
       sections: [BUDGET, ...BASE_SECTIONS] },
   };

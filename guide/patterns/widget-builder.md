@@ -38,11 +38,11 @@ Live at full size inside the app frame, with **Open full screen**.
 
 ## 5. How it works
 
-1. **Add a widget.** Widgets › Add puts the widget in a new row at the end; or drag its card onto the board, where an insert line shows the place and a drop zone opens after a moment. The toast "“Capital and opex by year” widget added" has Undo.
+1. **Add a widget.** Widgets › Add puts the widget in a new row at the end; or drag its card onto the board, where an insert line shows the place and a drop zone opens after a moment. The snackbar "“Capital and opex by year” widget added" has Undo.
 2. **Move a widget.** Drag it by the header, or ⋯ › Move left / right / up / down from the keyboard. A horizontal line between rows makes a new row; a vertical line next to a widget puts it in that row. A full row doesn't open ("Row is full: 3 widgets at most"; "Row is full: 2 widgets at most with a chart"). Esc cancels. The toast "“Yearly forecast” widget moved" has Undo.
 3. **Resize a widget.** Drag the edge below the header, or ⋯ › Resize S / M / L. Widths are 1/3, 1/2, 2/3 and 3/3; the last widget in a row fills it, and all widgets in a row are as tall as the tallest. Text is 1/3 to 3/3; a chart is never 1/3, alone it is always the full width; metrics are always the full width. Past a limit: "Minimum width reached" or "Maximum width reached".
-4. **Remove a widget.** ⋯ › Remove. No confirmation: the toast "“Yearly forecast” widget removed" has Undo, and the widget goes back to the drawer.
-5. **Change a widget with Cooper.** Edit with Cooper opens Cooper's chat on that widget. Ask for the change ("show capital and opex separately"); Cooper changes the widget on the board, says so in one line, and the toast "Cooper updated the “Yearly forecast” widget" has Undo, which puts the old widget back. If the ask isn't clear, Cooper asks what to change: the data, the chart type, or the period.
+4. **Remove a widget.** ⋯ › Remove. No confirmation: the snackbar "“Yearly forecast” widget removed" has Undo, and the widget goes back to the drawer.
+5. **Change a widget with Cooper.** Edit with Cooper opens Cooper's chat on that widget. Ask for the change ("show capital and opex separately"); Cooper changes the widget on the board, says so in one line, and the snackbar "Cooper updated the “Yearly forecast” widget" has Undo (WB-P8 A: the person asked for this view-only change, so Cooper applies it; rule 8.60); the widget shows the Cooper ring for 5 s (`WidgetFrame cooper`, WB-P15 A). Undo puts the old widget back. If the ask isn't clear, Cooper asks what to change: the data, the chart type, or the period.
 6. **Publish.** Publish makes the board read-only for everyone; Create draft makes it editable again.
 
 ## 6. States
@@ -70,7 +70,7 @@ Live at full size inside the app frame, with **Open full screen**.
 ## 9. Writing
 
 - Widget titles name what they show: "Yearly forecast", "Investment value by measure". Sentence case, no capitals.
-- Toast titles are 2–5 words, past tense, object first: "“Yearly forecast” widget removed", "Investment published"; anything else goes in the description.
+- Snackbars (the result of your own action, TOAST-P) are one line, past tense, object first: "“Yearly forecast” widget removed", "Investment published: the layout is read-only now".
 - Blocked drops say why: "Row is full: 3 widgets at most", "Metrics take the whole row".
 - Cooper's line after a change says what changed and where Undo is.
 - Numbers and money are formatted at render ("$6.5M", "1,284").
@@ -86,11 +86,11 @@ Live at full size inside the app frame, with **Open full screen**.
 ## 11. Rules
 
 - 10.2 (the chart card, moving from the header), 10.3 (card heights), 10.14 (never a chart inside another card)
-- 14.12 (toasts with Undo), 8.20 (toast titles), 8.60 (Cooper acts on a confirm; after acting, a line and a toast with Undo)
+- 14.12 (snackbars with Undo), 8.20 (snackbar text), 8.60 (Cooper acts on a confirm; a view-only change the person asked for is applied, then a chat line and a snackbar with Undo)
 - 9.6 (Esc closes drawers), 9.17 and 9.18 (focus and traps in drawers), 3.23 (reflow)
 - 2.6 (stat cards M), 2.9 (sentence case), 8.32 (numbers formatted at render), 8.40 (Oxford comma)
 
 ## 12. Related and later
 
-- **Related:** Activity, versions and Timeline (Revert a change after the toast is gone), Cooper interaction (the chat), Documents (Cooper's context), Canvas.
+- **Related:** Activity, versions and Timeline (Revert a change after the snackbar is gone), Cooper interaction (the chat), Documents (Cooper's context), Canvas.
 - **Later (Backlog):** manual widget settings, dashboard filters and time range, full-screen widget, drill-down, personal and shared dashboards (with the share dialog), export as PDF or PNG.

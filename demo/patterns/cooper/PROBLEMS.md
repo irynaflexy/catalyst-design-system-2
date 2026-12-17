@@ -86,7 +86,7 @@
   - Give CooperChat a `history` prop that renders the dock.
 
 
-## Decided (Dec 17, Flexy)
+## Decided (Dec 17, the pattern team)
 
 Built from the Patterns "Chat" flows and the DS Cooper page. The kit and the rules win where they differ from Figma.
 
@@ -180,3 +180,9 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#record`, `#h
 - P-1's suggested toast "Thanks — this helps Cooper improve" uses an em dash in a sentence (rule 8.40: em dash only for a missing value) → "Thanks, this helps Cooper improve" if it's adopted.
 - P-11 lists contrast of the Cooper button in Light as not checked: axe found no contrast failure on it in Light.
 
+
+## Settled by the owner's decisions (Dec 17, applied after the merge)
+
+- **P-15 · Settled (CP-P15 C, the owner's own option).** The floating Cooper chat (bar, floating window, sidebar) sits 16 (`--space-400`) from the window edge and 16 above the context bar, in the kit (this also fixes the 64 above the bar). The prototype's own corner override on `.cooper-host` is removed, so the kit's placement shows.
+- **P-4 toast part · Answered (TOAST-P).** Applying a recommendation and "Draft with Cooper" are the result of the person's own action: they show an `IFS.snackbar` with Undo at the bottom centre of the content area, so nothing covers the recommendations window. The chat line now says "Undo it from the message at the bottom of the screen."
+- **CM-COOP A (docs).** A thread stays the person's thread when Cooper replies; Cooper's reply shows Cooper's avatar inside it. Added to the guide page.

@@ -12,7 +12,7 @@ const reviewMetrics = [
   { title: 'Investments re-scored', value: '1,621' },
   { title: 'Net value change', value: '-3.1%', direction: 'down', tone: 'danger' },
   { title: 'Materially impacted', value: '225' },
-  { title: 'Funding-tier changes', value: '38' },
+  { title: 'Planning group changes', value: '38' },
 ];
 
 // Bar heights (px of a 200px / 250-unit plot) from the spec. The kit draws value/max × 192px, so value = px × 250 / 192.
@@ -52,8 +52,8 @@ const reviewSections = [
     content: <IFS.ReadinessFacts rows={[['Current value', '$2.14B'], ['Proposed value', '$2.24B'], ['Net change', '+4.8%', 'success']]} /> },
   { id: 'rescored', title: 'Investments re-scored', badge: '1,621',
     content: <IFS.ReadinessFacts rows={[['Gained', '357'], ['Lost', '519'], ['Unchanged', '745']]} /> },
-  { id: 'tiers', title: 'Fundings-tier changes', badge: '38',
-    content: <IFS.ReadinessFacts rows={[['Funding-tier changes', '38']]} /> },
+  { id: 'tiers', title: 'Planning group changes', badge: '38',
+    content: <IFS.ReadinessFacts rows={[['Planning group changes', '38']]} /> },
   { id: 'risks', title: 'Flagged risks', badge: { label: '1 resolved', tone: 'success' },
     content: <IFS.ReadinessFacts rows={[['Executing investment affected', 'Resolved', 'success']]} /> },
   { id: 'notes', title: 'Reviewer notes', count: 2,

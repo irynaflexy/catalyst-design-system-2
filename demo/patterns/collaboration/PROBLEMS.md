@@ -125,3 +125,13 @@ P-4 placeholder "Jordan Price" (kit default), P-7 a remembered setting to hide c
 - `node tools/color-lint.mjs` and `node tools/check-direction.mjs`: clean.
 - axe (WCAG 2.2 A + AA) on `#framework` (panel closed and open), `#library`, `#invite`, in Dark and Light, `#framework` at 375 and `#library` at 600: only the kit findings above (LiveCursors label, CollaborationBadge name; at 375 the folded StageProgress name, app-shell P-7). No sideways page scroll at 600 or 375.
 - Flows: open the panel, remind (toast, "Notified"), search "Ca" (one result), title menu ▾ (Activity, Follow), access menu on the first row (Dark and Light: on top of the next rows, solid).
+
+## Settled by the owner's decisions (Dec 17, applied after the merge)
+
+- **P-1 · Settled (CO-P1 A).** The invitee view is the read-only record with an info `InlineNotification` "Morgan Lee invited you to edit Fleet renewal framework", Accept (Secondary) and Decline (Tertiary, the kit's new `secondaryAction`). `#invite` uses it; the "Not in DS" box is gone. Accept and Decline show a snackbar.
+- **P-6 · Settled (CO-P6 A).** Cooper's cursor shows only while Cooper changes the canvas, and its tag says what it is doing ("Cooper · Adding a value model", kit `task`). On `#framework` the prompt "Add a value model for water use" shows it for a few seconds.
+- **P-13 · Settled (CO-P13).** After a reminder the row shows the bell as an icon-only button with "Notified" in its tooltip; the job role keeps its line. From the kit, no prototype change.
+- **P-14 · Settled (CO-P14).** `CollaboratorsMenu recordName="Network value framework"`: the remove dialog says "They lose access to Network value framework."
+- **P-11 · Answered (TOAST-P).** The reminder is the result of the person's own action: the kit shows it as a snackbar at the bottom of the content area, so it no longer covers the panel's search. Follow / Unfollow in the prototype are snackbars too.
+- **P-12, P-15 · Fixed in the kit** (the panel at 375, lifted access lists). The prototype's P-15 layout CSS still works and can go on the next pass.
+- **Share = copy link · Fine (owner Dec 17).**

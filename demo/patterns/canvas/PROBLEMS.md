@@ -112,7 +112,7 @@ Fix the 8 items now?
 ### Applied Dec 16 (kit 2.1.1)
 - F-28: the EntityHeader title ▾ is a `titleMenu` (Activity, Duplicate, Rename) instead of `onTitleMenu`. Resolved (kit 2.1.1, F-28, owner Dec 16).
 
-## Decided (Flexy, Dec 17)
+## Decided (the pattern team, Dec 17)
 
 Checked against the framework map flows and the DS canvas header, canvas background and node card. The kit and the rules win over the drawings; the flows decide behaviour. Component changes are on hold, so anything that needs one is listed under Skipped.
 
@@ -156,7 +156,7 @@ P-16 · Details panel · The flows put Details and Evidence chain as two tabs in
 
 P-17 · LiveCursors · Still `aria-label` on a `div` with no role (axe aria-prohibited-attr, serious; on `#framework` and `#build`, Dark and Light). Same as Dec 15.
 
-P-18 · NodeCard hover menu placement · The flows open a node's hover menu under the card, lined up with its start (Figma "node-action", 5 px below the card, on every hover screen); the kit opens it beside the card, where it covers the link to the next column and is cut at the canvas edge. · The menu sits where the design doesn't put it. · Proposal branch `flexy/proposal-node-menu-below` (one line in canvas.css: `top: calc(100% + var(--space-100)); inset-inline-start: 0`). Until it is taken, the prototype places the menu the same way in its own layout CSS, and the hovered node is lifted so its menu stays above the next node. · Take the proposal.
+P-18 · NodeCard hover menu placement · The flows open a node's hover menu under the card, lined up with its start (Figma "node-action", 5 px below the card, on every hover screen); the kit opens it beside the card, where it covers the link to the next column and is cut at the canvas edge. · The menu sits where the design doesn't put it. · A proposal branch (node menu below) (one line in canvas.css: `top: calc(100% + var(--space-100)); inset-inline-start: 0`). Until it is taken, the prototype places the menu the same way in its own layout CSS, and the hovered node is lifted so its menu stays above the next node. · Take the proposal.
 
 P-19 · CanvasBackground · Focusing a node under the push panel scrolls the canvas element (`scrollLeft` 48), so nodes slide out from under the column strip. The prototype puts the scroll back on every scroll event; the kit's own pan then keeps the node in view. · Strip and nodes disagree. · `overflow: clip` on the canvas, or reset the scroll in the kit. · Kit fix.
 
@@ -173,3 +173,14 @@ Read: the DS canvas header, canvas background and node card component pages, and
 - `node tools/color-lint.mjs` and `node tools/check-direction.mjs`: clean.
 - axe on `#framework`, `#build`, `#flow`, `#schedule`, `#new` in Dark and Light, `#framework@600` and `#schedule@375`: 0 issues except the LiveCursors kit finding (P-17). No sideways page scroll.
 - Flows: drag to pan, wheel to scroll, Ctrl + wheel to zoom, the strip following; open a column from its level node; hover and focus light the path; select → details panel → Isolate path → Exit isolation (focus back on the node); recommendation chip; Build details with the evidence drawer; Add phase with both fields empty shows both errors and focuses Name; Table view shows Cost as money.
+
+## Settled by the owner's decisions (Dec 17, applied after the merge)
+
+- **P-15 · Settled (CV-P15 C refined).** Every column that folds (more than one node) has one toggle on its heading, in the same place: Expand while closed, Collapse while open, with the Expand all / Collapse all icons. Kit `CanvasColumn expanded` / `onExpandedChange`; the prototype passes them on `#framework` (not in Build, where every column stays open). The level node's own Expand and Collapse all / Expand all stay.
+- **P-16 · Settled (CV-P16 B).** The kit's way stays: Details in the node panel, the evidence button opens `EvidenceChainDrawer` beside it. The flows' Details / Evidence tabs aren't used. The prototype already worked this way; no change.
+- **P-18 · Settled (CV-P18).** The kit opens the node menu under the card, aligned to its start. The prototype's own CSS override is removed.
+- **P-12 · Settled (SCOPE).** The formula builder is out of the design system for now (Catalyst-specific). "Open formula" is gone from the value model's hover menu (value models now have Isolate path only); one line in the guide page says so.
+- **P-8 · Answered (SCOPE).** Gantt bulk edits, copy and paste and dragging bars are wanted; the pattern team adds them after Forms. The formula row goes with the formula builder (out). Left as is here.
+- **Comments on the canvas · Built (CM-P12, SCOPE).** The comment button switches comment mode: on `#framework` `CanvasBackground commentMode` (comment cursor, click or Enter on a node places a pin, Esc leaves); on `#schedule` and `#flow` the page area is a `CommentLayer`, so comments act the same as on the canvas.
+- **Toasts → snackbars (TOAST-P).** Results of the person's own action (deleted with Undo, added, stays in its column, dates changed, duplicated) are `IFS.snackbar`; notes about the prototype and Cooper's message stay toasts.
+- **P-19, P-20, P-21 · Fixed in the kit** (overflow clip on the canvas, chained pointer handlers, vertical ToolGroup tooltips beside). The prototype's P-19 / P-20 workarounds still work and can go when the pattern team next touches the file.

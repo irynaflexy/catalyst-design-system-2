@@ -46,7 +46,7 @@ export default IFS_GALLERY;
       <ReadinessFacts rows={[['Current', '$2.14B'], ['Proposed', '$2.24B'], ['Change', '+4.8%', 'success']]} /> },
     { id: 'rescored', title: 'Investments re-scored', badge: '1,621', content:
       <ReadinessFacts rows={[['Gained', '357'], ['Lost', '519'], ['Unchanged', '745']]} /> },
-    { id: 'tiers', title: 'Fundings-tier changes', badge: '38', content:
+    { id: 'tiers', title: 'Planning group changes', badge: '38', content:
       <ReadinessFacts rows={[['Gained', '52'], ['Lost', '31'], ['Significant shift', '12']]} /> },
     { id: 'risks', title: 'Flagged risks', badge: { label: '1 resolved', tone: 'success' }, content:
       <P>One executing investment was affected by the new weighting. The flag was reviewed and resolved by the framework owner.</P> },
@@ -55,7 +55,7 @@ export default IFS_GALLERY;
       : <P>No reviewer notes yet.</P> },
   ];
   const SUMMARY_READY = { title: 'Ready to approve', text: 'All governance checks passed and the one flagged risk has been resolved. Net portfolio value rises 4.8% ($2.14B → $2.24B) with 1,621 investments re-scored.' };
-  const SUMMARY_BLOCKED = { title: 'Budget envelope exceeded', text: 'Proposed framework raises portfolio value to $2.24B, $140M above the approved FY26 capital envelope. 38 funding-tier changes fall outside pre-approved budget lines.' };
+  const SUMMARY_BLOCKED = { title: 'Budget envelope exceeded', text: 'Proposed framework raises portfolio value to $2.24B, $140M above the approved FY26 capital envelope. 38 planning group changes fall outside pre-approved budget lines.' };
 
   const LONG_NOTE = 'The 12–18 month action window is being treated as a key reason to move this idea forward, but the current evidence does not fully support that level of urgency yet. I understand the reliability risk is increasing and the affected feeders are becoming harder to defer, but we should not let this move into approval as if the timing is already confirmed.';
   const REVIEWER_CHAIN = [
@@ -161,7 +161,7 @@ export default IFS_GALLERY;
           <h2 className="t-heading-h1-medium" style={{ margin: 0, color: 'var(--color-text)' }}>Executive summary</h2>
           <p className="t-body-m-regular" style={{ margin: 0, color: 'var(--color-text-softer)' }}>
             Applying this change <span style={{ color: 'var(--color-text)' }}>increases Reliability influence by 18%, decreases Safety influence by 7%</span>, and changes the value of <span style={{ color: 'var(--color-text)' }}>876 investments</span>.<br />
-            3 investments move into the top funding tier under the proposed framework; 2 safety initiatives drop out of it.</p>
+            3 investments move into the top planning group under the proposed framework; 2 safety initiatives drop out of it.</p>
         </IFS.Stack>
         <Card kind="stat" cards={STATS} />
         <div><IFS.Tabs value={tab} onChange={setTab} items={[{ value: 'impact', label: 'Portfolio impact' }, { value: 'alignment', label: 'Strategic alignment' }]} /></div>

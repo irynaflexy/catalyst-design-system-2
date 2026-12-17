@@ -118,8 +118,9 @@ function Dashboard({ empty, onSettings }) {
   const chat = useRef(null);
   const [cooper, setCooper] = useState('closed');
   const [draft, setDraft] = useState(true);
-  // Edit with Cooper (flow "Edit widget"): Cooper's chat opens on the widget, Cooper changes the widget on the board,
-  // and a toast with Undo says what changed. Undo puts the old widget back (rule 8.60: the user stays in control).
+  // Edit with Cooper (flow "Edit widget"; WB-P8 A, owner Dec 17): the person asked for this exact view-only change, so Cooper applies it,
+  // says so in one chat line, and a snackbar offers Undo (rule 8.60). The widget Cooper changed shows the Cooper ring for 5 s
+  // (WidgetFrame cooper, WB-P15 A). Undo puts the old widget back.
   const pending = useRef(null);
   const editWithCooper = (id, title) => () => {
     pending.current = { id, title };
@@ -129,8 +130,8 @@ function Dashboard({ empty, onSettings }) {
   const applyEdit = (id, title) => {
     const edit = EDITS[id]; if (!edit) return;
     let before;
-    setWidgets(w => { before = w[id]; return { ...w, [id]: { ...w[id], title: edit.title || w[id].title, render: edit.render } }; });
-    IFS.toast({ title: `Cooper updated the “${title}” widget`, secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => setWidgets(w => ({ ...w, [id]: before })) } });
+    setWidgets(w => { before = w[id]; return { ...w, [id]: { ...w[id], title: edit.title || w[id].title, render: edit.render, cooper: Date.now() } }; });
+    IFS.snackbar({ message: `Cooper updated the “${title}” widget`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => setWidgets(w => ({ ...w, [id]: before })) } });
   };
   const withCooper = w => Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v.kind === 'metrics' ? v : { ...v, onEditWithCooper: editWithCooper(k, v.title) }]));
   const [widgets, setWidgets] = useState(() => withCooper(empty ? {} : BASE));
@@ -147,7 +148,7 @@ function Dashboard({ empty, onSettings }) {
     const prev = { layout, catalog };
     define(it);
     setLayout(E.move(layout, it.id, { type: 'new', sec: 'page', before: null })); setCatalog(c => c.filter(x => x.id !== it.id));
-    IFS.toast({ title: `“${it.title}” widget added`, secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setLayout(prev.layout); setCatalog(prev.catalog); } } });
+    IFS.snackbar({ message: `“${it.title}” widget added`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setLayout(prev.layout); setCatalog(prev.catalog); } } });
   };
   const grab = (it, e) => {
     const sx = e.clientX, sy = e.clientY;
@@ -165,12 +166,12 @@ function Dashboard({ empty, onSettings }) {
     if (placed) {
       const prevCatalog = catalog;
       setCatalog(c => c.filter(x => x.id !== id));
-      IFS.toast({ title: `“${it.title}” widget added`, secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setLayout(l => E.remove(l, id)); setCatalog(prevCatalog); } } });
+      IFS.snackbar({ message: `“${it.title}” widget added`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setLayout(l => E.remove(l, id)); setCatalog(prevCatalog); } } });
     } else setDrawer(true);
   };
   const onRemove = id => { const w = CATALOG.find(x => x.id === id); if (w) setCatalog(c => (c.some(x => x.id === id) ? c : [...c, w])); };
   const isEmpty = layout.sections[0].rows.length === 0;
-  const publish = () => { setDraft(false); setDrawer(false); IFS.toast({ title: 'Investment published', description: 'The layout is read-only now.' }); };
+  const publish = () => { setDraft(false); setDrawer(false); IFS.snackbar({ message: 'Investment published: the layout is read-only now' }); };
 
   return (<>
     <AppShell title="Investment overview" module="Build"
@@ -180,7 +181,7 @@ function Dashboard({ empty, onSettings }) {
       header={<EntityHeader title="Northern overhead line renewal" id="INV-27-0315" onBack={() => notHere('The investments list')} backLabel="Back to Investments"
         status={<Indicator type={draft ? 'neutral' : 'success'} size="xs">{draft ? 'Draft' : 'Active'}</Indicator>}
         primaryAction={draft ? <Button type="primary" size="s" onClick={publish}>Publish</Button>
-          : <Button type="secondary" size="s" onClick={() => { setDraft(true); IFS.toast({ title: 'Draft created', description: 'You can change the layout.' }); }}>Create draft</Button>} />}
+          : <Button type="secondary" size="s" onClick={() => { setDraft(true); IFS.snackbar({ message: 'Draft created: you can change the layout' }); }}>Create draft</Button>} />}
       bottom={<ContextBar documents={{ label: '8 documents', icon: 'system-file', onClick: () => notHere('The documents list') }} onUpload={draft ? () => notHere('Upload') : undefined}
         prompts={['Suggest a chart for the risk drivers', 'What’s missing from this overview?']} showPrompts={cooper === 'closed'} showCooper={cooper === 'closed'}
         onPrompt={p => chat.current && chat.current.send(p)} onCooper={() => setCooper('bar')} />}>
@@ -194,7 +195,7 @@ function Dashboard({ empty, onSettings }) {
             {draft && !isEmpty && <Button type="secondary" size="m" iconLeft="chart" onClick={() => setDrawer(true)}>Widgets</Button>}
           </div>
           {!draft && <InlineNotification type="info" title="This investment is active" closable={false} action="Create draft"
-            onAction={() => { setDraft(true); IFS.toast({ title: 'Draft created', description: 'You can change the layout.' }); }}>You can change the layout only in a draft.</InlineNotification>}
+            onAction={() => { setDraft(true); IFS.snackbar({ message: 'Draft created: you can change the layout' }); }}>You can change the layout only in a draft.</InlineNotification>}
           {isEmpty
             ? <RegionState cause="first-run" size="full" heading="Build this overview from widgets" body="Add charts, tables, and notes. You can move and resize them later."
                 primaryAction={draft ? { label: 'Add widgets', onClick: () => setDrawer(true) } : undefined} />
@@ -235,7 +236,7 @@ function Report({ onSettings }) {
         onSelect={id => { setSel(id); const el = document.querySelector(`[data-wb-section="${id}"]`); el && el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} />}
       header={<EntityHeader title="Weekly portfolio outcomes" id="Edition 9" onBack={() => notHere('The reports list')} backLabel="Back to Reports"
         status={<Indicator type={draft ? 'neutral' : 'success'} size="xs">{draft ? 'Draft' : 'Published'}</Indicator>}
-        primaryAction={draft ? <Button type="primary" size="s" onClick={() => { setDraft(false); IFS.toast({ title: 'Report published', description: 'The layout is read-only now.' }); }}>Publish</Button>
+        primaryAction={draft ? <Button type="primary" size="s" onClick={() => { setDraft(false); IFS.snackbar({ message: 'Report published: the layout is read-only now' }); }}>Publish</Button>
           : <Button type="secondary" size="s" onClick={() => setDraft(true)}>Create draft</Button>} />}
       bottom={<ContextBar documents={{ label: '3 documents', icon: 'system-file', onClick: () => notHere('The documents list') }} prompts={['What needs my review?', 'What changed this edition?']} onPrompt={() => notHere('Cooper on this screen')} onCooper={() => notHere('Cooper on this screen')} />}>
       <div className="page">

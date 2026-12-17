@@ -38,11 +38,12 @@ The whole screen live, with **Open full screen** and **Open prototype**.
 ## 5. How it works
 
 1. **Ask.** Click the orb (or Ctrl+. / ⌘.): the bar opens listening. Type or speak, or pick a prompt: the chat opens as a floating window and the answer streams in.
-2. **Resize.** "Expand to sidebar" docks the chat at the end of the page; "Collapse to floating window" brings it back; ✕ closes it to the orb.
+2. **Resize.** "Expand to sidebar" docks the chat at the end of the page; "Collapse to floating window" brings it back; ✕ closes it to the orb. The bar, the floating window and the sidebar sit 16 (`--space-400`) from the window edge and 16 above the context bar (CP-P15 C, owner Dec 17), so the chat stands out from the page content.
 3. **History.** The history button opens the dock beside the chat. Open a chat to read it again; pin, rename, move to a folder or delete (deleted chats go to Trash for 30 days).
-4. **Recommendations.** Click the CooperChip: the chat closes and the recommendations window opens (the two are never open together). Go through them one by one. The named button applies the change; a toast "Objective added" offers Undo for 10 seconds (rule 14.12).
-5. **What happened is kept.** Every recommendation stays as a chat in the Recommendations smart folder, with one line on what happened: added, declined, or undone. If a chat is open, the same line goes into it (rule 8.60).
-6. **Cooper in a field.** "Draft with Cooper" writes into the field word by word; a toast offers Undo when it finishes, and the button becomes "Redraft with Cooper".
+4. **Recommendations.** Click the CooperChip: the chat closes and the recommendations window opens (the two are never open together). Go through them one by one. The named button applies the change; a snackbar "Objective added" offers Undo at the bottom of the content area (TOAST-P, rule 14.12).
+5. **Cooper in a comment thread.** When Cooper replies in someone's thread, the thread stays that person's thread; Cooper's reply shows Cooper's avatar inside it (CM-COOP A, owner Dec 17). See Comments.
+6. **What happened is kept.** Every recommendation stays as a chat in the Recommendations smart folder, with one line on what happened: added, declined, or undone. If a chat is open, the same line goes into it (rule 8.60).
+7. **Cooper in a field.** "Draft with Cooper" writes into the field word by word; a snackbar offers Undo when it finishes, and the button becomes "Redraft with Cooper".
 
 ## 6. States
 
@@ -68,7 +69,7 @@ The whole screen live, with **Open full screen** and **Open prototype**.
 
 - Prompts are real questions people ask ("What hasn't been updated in a while?"), never "Ask anything about…" (rule 8.46).
 - Buttons name the change ("Add objective", "Assign owner"), never OK or Apply.
-- Toasts after a change: past tense, object first ("Objective added"). The chat line says the result and where Undo is.
+- Snackbars after a change: past tense, object first ("Objective added"). The chat line says the result and where Undo is.
 - History times are relative ("2 hours ago", "yesterday"), older ones are dates (rule 8.30).
 
 ## 10. Do and don't

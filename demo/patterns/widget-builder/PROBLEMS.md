@@ -180,3 +180,10 @@ Flows (Widgets modal with search, hover, drag and add; widget actions: resize S/
 
 Checked Dec 17: axe (WCAG 2.2 A + AA) 0 issues on `#dashboard`, `#report`, `#empty` in Dark and Light, `#dashboard` at 600 and `#report` at 375, no sideways page scroll. Flows: Widgets › Add (toast with Undo), Esc closes the drawer, Edit with Cooper (change + Undo), Publish (read-only, no handles). `node tools/color-lint.mjs` and `node tools/check-direction.mjs` clean.
 
+
+## Settled by the owner's decisions (Dec 17, applied after the merge)
+
+- **P-8 · Settled (WB-P8 A).** Edit with Cooper applies the view-only change the person asked for, says so in one chat line, and offers Undo; rule 8.60 has the line. The result is now an `IFS.snackbar` with Undo (TOAST-P).
+- **P-15 · Settled (WB-P15 A).** The widget Cooper changed shows the Cooper ring for 5 s: the prototype sets `cooper` on that widget; `WidgetBoard` now passes a widget's `cooper` on to `WidgetFrame` (small kit change with this merge).
+- **P-14 · Answered (TOAST-P).** Results of the person's own action (added, removed, moved, Cooper's change, published, draft created) are snackbars with the kit's one timing; after it closes, Undo stays in Activity › Revert.
+- **P-13 · Share = copy link · Fine (owner Dec 17).**

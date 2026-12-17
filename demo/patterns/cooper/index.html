@@ -23,9 +23,8 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 /* layout breakpoint: stack the two columns */ @media (max-width: 900px){.cols{grid-template-columns:minmax(0,1fr)}}
 .nids{box-sizing:border-box;border:var(--border-width-default) dashed var(--color-border-strong);border-radius:var(--radius-control);padding:var(--space-200);color:var(--color-text-soft)}
 .muted{color:var(--color-text-soft)}
-/* The Cooper chat sits in the bottom-end corner of the content area, one --space-200 from the context bar and the window edge,
-   as in the Patterns "Chat" flows (bar, floating window and sidebar all keep that corner). */
-.cooper-host{position:absolute;inset:0;pointer-events:none;--float-bottom:0px;--layout-float-inset:var(--space-200);--cooper-compact-bottom:var(--space-200);--cooper-compact-end:var(--space-200)}
+/* The Cooper chat's corner comes from the kit: 16 (--space-400) from the window edge and 16 above the context bar (CP-P15 C, owner Dec 17). */
+.cooper-host{position:absolute;inset:0;pointer-events:none}
 .cooper-host > *{pointer-events:auto}
 </style>
 </head>
@@ -34,7 +33,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 <script type="text/babel" data-presets="react">
 /* Cooper pattern: entry points, chat sizes, streaming with steps, stop/retry, sources, follow-ups, history,
    the recommendations walkthrough, confirm before acting, and Cooper writing into a field. Kit components only; sample data is made up.
-   Dec 17 (Flexy): Alloy fixes; every recommendation is kept as a chat in the Recommendations smart folder with what happened to it
+   Dec 17 (the pattern team): Alloy fixes; every recommendation is kept as a chat in the Recommendations smart folder with what happened to it
    (applied, declined, undone). See PROBLEMS.md "Decided". */
 const { useState, useRef, useEffect } = React;
 
@@ -168,8 +167,8 @@ function RecordScreen({ suggestions, onSettings }) {
     const prevRecs = recs;
     if (rec.id === 'r1') setObjectives(o => [...o, { id: 'o5', name: 'Use water responsibly', measures: 2, owner: 'Alex Rivera', updated: new Date(2026, 11, 15), cooper: true }]);
     if (rec.id === 'r2') setObjectives(o => o.map(x => x.id === 'o3' ? { ...x, owner: 'Alex Rivera', updated: new Date(2026, 11, 15), cooper: true } : x));
-    c.keepRecommendation(rec, `${rec.done}. Undo it from the message at the top of the screen.`);
-    IFS.toast({ title: rec.done, secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setObjectives(before); setRecs(prevRecs); c.keepRecommendation(rec, `${rec.done}, then undone.`); IFS.announce('Change undone'); } } });
+    c.keepRecommendation(rec, `${rec.done}. Undo it from the message at the bottom of the screen.`);
+    IFS.snackbar({ message: rec.done, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setObjectives(before); setRecs(prevRecs); c.keepRecommendation(rec, `${rec.done}, then undone.`); IFS.announce('Change undone'); } } }); // the result of the person's own action (TOAST-P)
   };
   const draft = () => {
     const before = problem;
@@ -180,7 +179,7 @@ function RecordScreen({ suggestions, onSettings }) {
       n += 3; setProblem(words.slice(0, n).join(' '));
       if (n >= words.length) {
         clearInterval(timer.current); setWriting(false);
-        IFS.toast({ title: 'Cooper drafted the problem statement', secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setProblem(before); setMark(false); } } });
+        IFS.snackbar({ message: 'Cooper drafted the problem statement', action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setProblem(before); setMark(false); } } });
       }
     }, 120);
   };

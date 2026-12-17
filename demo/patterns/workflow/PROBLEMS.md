@@ -184,3 +184,9 @@ Flows (System confidence: segmented control states and empty states, question ca
 
 Checked Dec 17: axe (WCAG 2.2 A + AA) 0 issues on `#shape`, `#review`, `#reviewer`, `#reviewer~blocked`, `#owner`, `#side` in Dark and on four of them in Light; at 600 and 375 the page scrolls sideways (Tabs finding above). Flows: Trace report solution and Undo, Send for approval with open items, Approve with its confirm, owner notes and the publish gate. `node tools/color-lint.mjs` and `node tools/check-direction.mjs` clean.
 
+
+## Settled by the owner's decisions (Dec 17, applied after the merge)
+
+- **P-1 · Settled (WF-P1, owner's own option close to A).** System confidence, Trace report and Readiness evaluation are one kit component, `ReadinessPanel`, with variants `check` (author, was System confidence), `change` (author, after a change, was Trace report) and `review` (reviewer, was Readiness evaluation). The title names the entity: here "Framework readiness". One word for a finding: a question, with a severity blocking / warning / gap. The Evidence chain stays its own surface; its zones are Low / Medium / High confidence. The prototype uses `ReadinessPanel` on every screen and in `#side`; the old names warn in the kit until 3.0.
+- **P-7 · Answered (TOAST-P).** Results of the person's own action (approved, revisions requested, change undone, reminder sent, sent for approval, published, duplicated) are `IFS.snackbar` with the kit's one timing; notes about the prototype stay toasts.
+- **WF-P1b · Done.** Separate pattern pages: `guide/patterns/readiness-panel.md` and `guide/patterns/evidence-chain.md`; `workflow.md` keeps the flow and links to both.

@@ -100,7 +100,7 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#map`, `#map~
 
 Fix the 5 items now?
 
-## Decided (Flexy, Dec 17)
+## Decided (the pattern team, Dec 17)
 
 Checked against the Comments flows (Open and states, Map interaction, Add my comment, Comment focus for Action required, Question and Info, Resolve, More button, Mention, Comment actions) and the DS comment components (input, pin, content card, drawer card, popover). The kit and the rules win over the drawings; the flows decide behaviour. Component changes are on hold.
 
@@ -147,3 +147,10 @@ Read: the Comments flows (all sections and dev notes) and the DS comments page (
 - `node tools/color-lint.mjs` and `node tools/check-direction.mjs`: clean.
 - axe on `#map`, `#map~comment-12` (panel and callout open), `#record`, in Dark and Light, `#map` at 600 and `#record` at 375: 0 issues; no sideways scroll.
 - Flows: roll-up pin opens its column and filters the panel; a row moves the camera and opens the callout; Comments mode by C, Enter on a node opens the composer on it (focus in the field), @mention picks a person and posts with "Morgan Lee notified"; a click on the empty canvas places a draft; resolving #12 shows #11 with Undo.
+
+## Settled by the owner's decisions (Dec 17, applied after the merge)
+
+- **P-1 · Settled (SCOPE: in scope).** Comments outside the canvas act the same as on it: comment mode, click a spot, a pin is placed there, the same thread and panel. `#record` now uses the kit's `CommentLayer` (the comment button switches comment mode and opens the panel; a click or Enter on a focused item opens the composer there; the new thread's pin stays on that spot). The "Not in DS" box is gone.
+- **P-12 · Settled (CM-P12).** The kit has comment mode: `CanvasBackground commentMode` on a canvas, `CommentLayer` on any other page area, with `commentCursor()`. `#map` still draws its own Comments mode (built before the kit had it); moving it to `commentMode` is for the pattern team's next pass.
+- **P-11 · Fixed in the kit.** Cooper's avatar shows once on a Cooper thread's card. CM-COOP A: a thread stays the person's thread when Cooper replies, with Cooper's avatar on the reply (guide page).
+- **Toasts → snackbars (TOAST-P).** Resolve (with Undo, and which comment shows next), reopen and "{name} notified" are the result of the person's own action: `IFS.snackbar`. Notes about the prototype stay toasts.

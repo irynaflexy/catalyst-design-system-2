@@ -10,7 +10,7 @@
 
 Use it on a record that several people work on: a framework, a model, an investment. The collaborators button sits in the record's `EntityHeader`, next to comments; live cursors show on a canvas (the framework map).
 
-Don't use it to send something for approval: approvers come from the approval chain (Workflow pattern), and the counter never counts them. Don't use it for a share link or for asking for access: both are later (section 12).
+Don't use it to send something for approval: approvers come from the approval chain (Workflow pattern), and the counter never counts them. Don't use it for asking for access: that is later (section 12). Sharing is a copy link (owner Dec 17: fine).
 
 ## 2. The pattern
 
@@ -22,10 +22,10 @@ Live at real size inside the app frame, with **Open full screen**: the framework
 2. **Collaborators panel** (`CollaboratorsPanel`, 320 wide). Search "Invite by name or role", the role filter, then three groups: People with access (the owner first), Awaiting, Suggested by Cooper.
 3. **Person row** (`CollaboratorRow`). Avatar (dashed while the invite is open; the online dot when the person is in the record now), name and job role, then one control: Owner, the access select, or + to invite.
 4. **Access select** (`RoleSelect`). Editor, Viewer, a divider, Remove.
-5. **Reminder** (the bell on an Awaiting row). Sends the invite again; then shows "Notified" for 24 hours.
+5. **Reminder** (the bell on an Awaiting row). Sends the invite again; then, for 24 hours, the row shows the bell as an icon-only button with "Notified" in its tooltip and accessible name, and the job role keeps its one line (CO-P13, from the kit).
 6. **Invite and edit modal** (`InviteCollaboratorModal`). The person, their access, and the brief by Cooper, which the owner can edit before it goes. Opening an Awaiting row opens the same modal to edit the brief (Save).
-7. **Remove modal** (`RemoveCollaboratorModal`). "Remove this collaborator?" with the person and what they lose.
-8. **Live cursors** (`LiveCursors`). The cursors of the others who are online, Cooper's too; someone off the visible area is parked at its edge, pointing to where they are.
+7. **Remove modal** (`RemoveCollaboratorModal`). "Remove this collaborator?" with the person and what they lose: "They lose access to {record}." (`CollaboratorsMenu recordName`, CO-P14).
+8. **Live cursors** (`LiveCursors`). The cursors of the others who are online; someone off the visible area is parked at its edge, pointing to where they are. Cooper's cursor shows only while Cooper changes the canvas, and its tag says what it is doing: "Cooper · Adding a value model" (`task`, CO-P6).
 9. **Collaboration badge** (`CollaborationBadge`, in a library table cell). What waits for you on that record: a reply, a review, an invite to accept.
 10. **Follow** (the title menu ▾ on the record, "Follow" / "Unfollow"). Updates on the record go to your notifications.
 
@@ -36,7 +36,7 @@ Live at real size inside the app frame, with **Open full screen**: the framework
 | Owner | Everything: invite, change access, remind, remove, edit a brief |
 | Editor | The panel, read-only: who is in and who is online |
 | Viewer | The panel, read-only; the record is read-only with the view-only notice (rule 14.12) |
-| Invited, not yet accepted | The invite: who invited them, the access, Cooper's brief, Accept and Decline (`#invite`, not in the DS yet) |
+| Invited, not yet accepted | The record, read-only, with an info `InlineNotification` "{Name} invited you to edit {record}": Accept (Secondary) and Decline (Tertiary, `secondaryAction`) (`#invite`, CO-P1) |
 
 ## 5. How it works
 
@@ -44,10 +44,11 @@ Live at real size inside the app frame, with **Open full screen**: the framework
 2. **Invite a suggestion.** People Cooper suggests are in their own group; the same + and modal.
 3. **No one found.** An empty state with suggestions that fill the search.
 4. **Edit a brief.** Open an Awaiting row: the same modal with Save. With no change, Save just closes.
-5. **Remind.** The bell on an Awaiting row sends the invite again: toast "Reminder sent", "You can send another in 24 hours.", and the row shows "Notified". The bell shows only 24 hours after the last invite or reminder. A reminder reuses the invite and its brief and doesn't change the counter.
+5. **Remind.** The bell on an Awaiting row sends the invite again: snackbar "Reminder sent. You can send another in 24 hours.", and the row shows the Notified bell. The bell shows only 24 hours after the last invite or reminder. A reminder reuses the invite and its brief and doesn't change the counter.
 6. **Change access.** Editor or Viewer in the access select, at once.
 7. **Remove.** Remove in the access select, then confirm in the modal. The person leaves the panel and the counter goes down.
-8. **Follow.** "Follow" in the record's title menu; the toast says updates go to your notifications.
+8. **Follow.** "Follow" in the record's title menu; the snackbar says updates go to your notifications.
+9. **Accept or decline (invitee).** The read-only record shows the invite as an info message. Accept: the message goes and the person can edit. Decline: back to the list. Both say so in a snackbar.
 
 Every event (invited, accepted, declined, reminded, removed, access changed) goes to the notifications of the people it's about and to the record's Activity log.
 
@@ -75,7 +76,7 @@ Every event (invited, accepted, declined, reminded, removed, access changed) goe
 
 - One verb for the flow: **Invite** (words.md); the modal's button is "Invite", the edit mode's is "Save".
 - Groups: "People with access", "Awaiting", "Suggested by Cooper"; sentence case.
-- Toasts: "Reminder sent" with "You can send another in 24 hours."; results of your own action are past tense (rule 8.20).
+- Snackbars (the result of your own action, TOAST-P): "Reminder sent. You can send another in 24 hours."; past tense (rule 8.20).
 - Cooper's brief is labelled "Brief by Cooper" (rule 8.69).
 - The search placeholder is an example value, never a hint (rule 8.46).
 
@@ -94,4 +95,4 @@ Every event (invited, accepted, declined, reminded, removed, access changed) goe
 
 Related: Comments (the comment button sits next to the collaborators button), Notifications (where the events go), Activity (the log), Workflow (approvers, not collaborators), Canvas (where cursors show).
 
-Later (Backlog): richer presence (busy, away), an "Editing now" ring on avatars, share or copy a link, request access, leave a record, invite several people at once.
+Later (Backlog): richer presence (busy, away), an "Editing now" ring on avatars, request access, leave a record, invite several people at once.

@@ -327,7 +327,7 @@ const WIDTH_CSS = {
 // (Move, Resize S/M/L, Share, Remove), snackbar with Undo (TOAST-P). A dashboard is one untitled section; a report has many titled sections.
 // Props:
 //   value / defaultValue / onChange(layout) — layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] }
-//   widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare } }
+//   widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare, cooper } } (cooper: passed to WidgetFrame, the WB-P15 ring)
 //     render gets { state } and returns the widget body; `bare` = body brings its own padding (kit charts).
 //     kind 'metrics' renders render() without a frame (a stat-cards block: 3/3, no handle, not draggable).
 //   editable (Draft; default true: handles, ⋮⋮ and menus). During every drag both show at once: the raised ghost card follows
@@ -649,7 +649,7 @@ function WidgetBoard({ value, defaultValue, onChange, widgets, editable = true, 
       <div key={id} data-wb-cell={id} className={cx('wb-cell', isSrc && 'wb-cell--source')} style={st}
         onPointerEnter={() => !drag && !rz && setHover(id)} onPointerLeave={() => setHover(h => (h === id ? null : h))}>
         {<WidgetFrame title={w.title} state={state} bare={w.bare} menu={editable && !drag && !rz ? menuFor(id) : undefined}
-            grabProps={editable ? grab(id) : undefined} onEditWithCooper={w.onEditWithCooper}>{w.render({ state })}</WidgetFrame>}
+            grabProps={editable ? grab(id) : undefined} onEditWithCooper={w.onEditWithCooper} cooper={w.cooper}>{w.render({ state })}</WidgetFrame>}
       </div>
     );
   };

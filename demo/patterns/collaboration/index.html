@@ -26,7 +26,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 <script type="text/babel" data-presets="react">
 /* Collaboration pattern head start (Dec 15). Screens (hash): #framework (Value: the owner on a framework canvas: collaborators button and
    panel, invite / remove, Editor / Viewer, reminders, live cursors with Cooper), #library (Value: the frameworks list with who is in and a
-   collaboration badge per row), #invite (the invitee's side: Not in DS). Kit components only; own markup is layout. Sample data is made up. */
+   collaboration badge per row), #invite (the invitee's side: the read-only record with an info message, Accept / Decline; CO-P1). Kit components only; own markup is layout. Sample data is made up. */
 
 function initialTheme() {
   const q = (location.search + location.hash).match(/[?&~]theme=(dark|light)|~(dark|light)/);
@@ -35,7 +35,8 @@ function initialTheme() {
 }
 IFS.setTheme(initialTheme());
 const currentTheme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-const say = (title, more) => IFS.toast({ title, ...more });
+const say = (title, more) => IFS.toast({ title, ...more }); // notes about this prototype
+const snack = (message, action) => IFS.snackbar({ message, action }); // the result of the person's own action (TOAST-P, Dec 17)
 const ROUTES = ['framework', 'library', 'invite'];
 const routeOf = () => { const r = location.hash.slice(1).split(/[~?]/)[0]; return ROUTES.includes(r) ? r : 'framework'; };
 const go = r => { location.hash = r; };
@@ -89,9 +90,9 @@ function Shell({ title, header, bottom, children, height, user = ME }) {
     <DisplaySettings open={settings} onClose={() => setSettings(false)} />
   </>;
 }
-function Bottom({ prompts }) {
+function Bottom({ prompts, onPrompt }) {
   const docs = IFS.useDocuments({ defaultDocuments: [{ id: 'd1', name: 'Board strategy 2027.pdf', date: 'Nov 3, 2026' }] });
-  return <IFS.ContextBar left={<IFS.DocumentsContext controller={docs} />} prompts={prompts} onPrompt={p => say(`Asked Cooper: ${p}`)} onCooper={() => say('Cooper is its own pattern')} />;
+  return <IFS.ContextBar left={<IFS.DocumentsContext controller={docs} />} prompts={prompts} onPrompt={p => (onPrompt && onPrompt(p)) || say(`Asked Cooper: ${p}`)} onCooper={() => say('Cooper is its own pattern')} />;
 }
 
 // ---------- a small framework map (the same data as the Canvas prototype) ----------
@@ -127,6 +128,12 @@ function FrameworkScreen({ height }) {
   const [open, setOpen] = React.useState(false);
   const [following, setFollowing] = React.useState(false);
   const [cursors, setCursors] = React.useState(true);
+  // CO-P6 A (owner Dec 17): Cooper's cursor shows only while Cooper changes the canvas, and its tag says what it is doing
+  const [cooperTask, setCooperTask] = React.useState(null);
+  const cooperTimer = React.useRef(null);
+  React.useEffect(() => () => clearTimeout(cooperTimer.current), []);
+  const askCooper = p => { if (p !== 'Add a value model for water use') return false;
+    setCooperTask('Adding a value model'); clearTimeout(cooperTimer.current); cooperTimer.current = setTimeout(() => setCooperTask(null), 6000); return true; };
   const host = React.useRef(null); const colW = useColW(host);
   const online = collab.members.filter(m => m.online && m.id !== ME.id).map(m => ({ id: m.id, name: m.name, avatar: m.avatar }));
   return <Shell height={height} title="Network value framework"
@@ -135,20 +142,20 @@ function FrameworkScreen({ height }) {
         titleMenu={[{ label: 'Activity', onClick: () => say('Activity is its own pattern') },
           // Follow lives in the title menu, not as a button of its own (api.md: FollowButton only inside other components; P-5)
           { label: following ? 'Unfollow' : 'Follow', onClick: () => { const f = !following; setFollowing(f);
-            say(f ? 'Following Network value framework' : 'Stopped following Network value framework', { description: f ? 'You get its updates in your notifications.' : undefined }); } }]}
+            snack(f ? 'Following Network value framework: its updates go to your notifications' : 'Stopped following Network value framework'); } }]}
         status={<IFS.Indicator type="neutral" size="xs">Draft</IFS.Indicator>}
         center={<IFS.StageProgress current={1} steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} />}
         actions={<>
-          <IFS.CollaboratorsMenu controller={collab} open={open} onOpenChange={setOpen} />
+          <IFS.CollaboratorsMenu controller={collab} open={open} onOpenChange={setOpen} recordName="Network value framework" /* CO-P14 */ />
           <IFS.CommentButton onClick={() => say('Comments: see the Comments prototype', { primaryAction: { label: 'Open Comments prototype', onClick: () => { location.href = '../comments/index.html'; } } })} />
         </>}
         primaryAction={<IFS.Button type="primary" size="s" onClick={() => say('Review is the Workflow pattern')}>Review</IFS.Button>} />
       <div data-strip><IFS.CanvasColumns columns={COLS} /></div>
     </>}
-    bottom={<Bottom prompts={['Who hasn’t answered yet?', 'Suggest reviewers for this framework']} />}>
+    bottom={<Bottom prompts={['Who hasn’t answered yet?', 'Add a value model for water use']} onPrompt={askCooper} />}>
     <div ref={host} className="ifs-slots" style={{ position: 'relative', height: '100%' }}>
       <IFS.CanvasBackground aria-label="Framework canvas" summary={`${NODES.length} nodes. ${online.length} people online.`} style={{ position: 'absolute', inset: 0 }}
-        overlay={cursors ? <IFS.LiveCursors users={[...online, { id: 'cooper', name: 'Cooper', cooper: true }]} /> : null}>
+        overlay={cursors ? <IFS.LiveCursors users={[...online, { id: 'cooper', name: 'Cooper', cooper: true, task: cooperTask || undefined }]} /> : null}>
         <MapCanvas colW={colW} />
       </IFS.CanvasBackground>
       <div className="ifs-slot-tools-bottom">
@@ -194,16 +201,18 @@ function LibraryScreen({ height }) {
 // ---------- screen 3: the invitee's side ----------
 function InviteScreen({ height }) {
   const me = { ...SK, avatar: SK.avatar };
+  const [accepted, setAccepted] = React.useState(false);
   return <Shell height={height} title="Fleet renewal framework" user={me}
     header={<IFS.EntityHeader title="Fleet renewal framework" id="VF-0298" onBack={() => go('library')} backLabel="Back to Value frameworks"
       titleMenu={[{ label: 'Activity', onClick: () => say('Activity is its own pattern') }]}
       status={<IFS.Indicator type="neutral" size="xs">Draft</IFS.Indicator>} />}>
     <div className="ifs-page">
       <IFS.Stack gap="page-gap">
-        <p className="t-body-m-regular soft">Morgan Lee invited you as an editor, 2 days ago. You reach this page from the invitation notification, the reminder email or the Collaboration badge in the list.</p>
-        <div className="not-in-ds t-body-m-regular" style={{ minHeight: 'var(--size-80)' }}>
-          Not in DS: the invitee’s Accept / Decline view (who invited you, the role, Cooper’s brief, Accept and Decline, and what happens after each).
-        </div>
+        {/* CO-P1 A (owner Dec 17): the invitee sees the record read-only, with an info message: Accept (Secondary) and Decline (Tertiary) */}
+        {!accepted && <IFS.InlineNotification type="info" closable={false} title="Morgan Lee invited you to edit Fleet renewal framework"
+          action="Accept" onAction={() => { setAccepted(true); snack('You joined Fleet renewal framework as an editor'); }}
+          secondaryAction={{ label: 'Decline', onClick: () => { snack('Invitation declined'); go('library'); } }}>You can view it now. Accept to edit it.</IFS.InlineNotification>}
+        <p className="t-body-m-regular soft">You reach this page from the invitation notification, the reminder email or the Collaboration badge in the list.</p>
       </IFS.Stack>
     </div>
   </Shell>;

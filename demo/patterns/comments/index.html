@@ -32,7 +32,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 /* Comments pattern head start (Dec 15). Screens (hash): #map (Value: comments on the framework canvas; #map~comment-12 opens a thread from a
    copied link), #record (Plan: an investment record, comments outside the canvas). Kit components only; own markup is layout.
    Built on the kit's own pattern example (src/gallery/patterns-comments.jsx). Sample data is made up.
-   Dec 17 (Flexy): the map follows the Comments flows and the Canvas pattern (level overview with roll-up pins, the strip and camera
+   Dec 17 (the pattern team): the map follows the Comments flows and the Canvas pattern (level overview with roll-up pins, the strip and camera
    follow the canvas, a row or pin moves the camera to its node); Enter on a node starts a comment in Comments mode. See PROBLEMS.md. */
 
 function initialTheme() {
@@ -42,7 +42,9 @@ function initialTheme() {
 }
 IFS.setTheme(initialTheme());
 const currentTheme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-const say = (title, more) => IFS.toast({ title, ...more });
+const say = (title, more) => IFS.toast({ title, ...more }); // notes about this prototype
+const snack = (message, action) => IFS.snackbar({ message, action }); // the result of the person's own action (TOAST-P, Dec 17)
+const undo = onClick => ({ label: 'Undo', iconLeft: 'arrow-back-up', onClick });
 const ROUTES = ['map', 'record'];
 const routeOf = () => { const r = location.hash.slice(1).split(/[~?]/)[0]; return ROUTES.includes(r) ? r : 'map'; };
 const go = r => { location.hash = r; };
@@ -174,7 +176,7 @@ function notifyMentions(before, after) {
   const old = new Set(before.map(x => x.id));
   after.filter(x => !old.has(x.id)).forEach(x => {
     const named = PEOPLE.filter(p => (x.mentions || []).includes(p.name) || (x.text || '').includes('@' + p.name));
-    if (named.length) say(`${named.map(p => p.name).join(' and ')} notified`, { description: 'They get it in their notifications.' });
+    if (named.length) snack(`${named.map(p => p.name).join(' and ')} notified`);
   });
 }
 
@@ -237,9 +239,8 @@ function MapScreen({ height }) {
   // Resolving the open thread shows the next unresolved one (Figma note), and says so
   const resolve = t => { const nextId = st.resolve(t.id); const next = threads.find(x => x.id === nextId);
     if (openId === t.id) { if (next) focusOn(next); else setOpenId(null); }
-    say(`Comment ${t.number} resolved`, { description: openId === t.id && next ? `Showing comment ${next.number}.` : undefined,
-      secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => st.unresolve(t.id) } }); };
-  const unresolve = t => { st.unresolve(t.id); say(`Comment ${t.number} reopened`); };
+    snack(openId === t.id && next ? `Comment ${t.number} resolved, showing ${next.number}` : `Comment ${t.number} resolved`, undo(() => st.unresolve(t.id))); };
+  const unresolve = t => { st.unresolve(t.id); snack(`Comment ${t.number} reopened`); };
   const copyLink = t => { const url = `${location.href.split('#')[0]}#map~comment-${t.number.slice(1)}`; try { navigator.clipboard && navigator.clipboard.writeText(url); } catch (e) { /* prototype */ } };
   // C toggles Comments mode (IFS.shortcutAllowed: not in a text field, shortcuts on); Esc drops a draft, then closes the callout.
   React.useEffect(() => {
@@ -354,7 +355,9 @@ function MapScreen({ height }) {
   </Shell>;
 }
 
-// ---------- screen 2: an investment record (comments outside the canvas: to confirm) ----------
+// ---------- screen 2: an investment record (comments outside the canvas: in scope, SCOPE owner Dec 17) ----------
+// Comments act the same on every screen: the comment button switches comment mode, a click on a spot of the page (or Enter on a
+// focused item) places a pin there (kit CommentLayer), and the thread works as on the canvas.
 const REC_THREADS = [
   { id: 'r3', number: '#3', place: 'Spend forecast', node: 'spend', type: 'question', unread: true, comments: [c('a', 'Morgan Lee', H, 'Why does 2028 jump by $2M?')] },
   { id: 'r2', number: '#2', place: 'Overview', node: 'overview', type: 'info', comments: [c('a', 'Priya Nair', D, 'Scope now includes the two spare transformers.')] },
@@ -365,29 +368,42 @@ function RecordScreen({ height }) {
   const [panel, setPanel] = React.useState(true);
   const [openId, setOpenId] = React.useState(null);
   const [tab, setTab] = React.useState('overview');
+  const [commenting, setCommenting] = React.useState(false);
+  const [draft, setDraft] = React.useState(null);       // { x, y } in the layer, where the new pin goes
   const thread = st.threads.find(t => t.id === openId);
+  const TAB_LABEL = { overview: 'Overview', spend: 'Spend forecast', risk: 'Risk' };
+  const send = text => {
+    const t = st.add({ place: TAB_LABEL[tab], node: tab, x: draft.x, y: draft.y, type: 'info', comments: [{ id: 'a', name: ME.name, ...ago(0), text, avatar: ME.avatar, you: true }] });
+    notifyMentions([], [{ id: 'new', text }]); setDraft(null); return t; // no snackbar: the new pin and the panel row show it (rule 8.20)
+  };
+  const pins = st.threads.filter(t => t.x != null && t.node === tab && !t.resolved && t.id !== openId).map(t => { const f = t.comments[0];
+    return { id: t.id, x: t.x, y: t.y, type: t.unread ? 'unread' : 'read', avatars: [{ name: f.name, ...f.avatar }], label: `Comment ${t.number} by ${f.name} on ${t.place}`,
+      preview: { name: f.name, time: f.time, text: f.text }, onClick: () => { setOpenId(t.id); st.open(t.id); } }; });
   const docs = IFS.useDocuments({ defaultDocuments: [{ id: 'd1', name: 'Feeder survey 2026.pdf', date: 'Sep 2, 2026' }] });
   return <Shell stage="plan" height={height} title="North feeder upgrade" module="Plan"
     header={<IFS.EntityHeader title="North feeder upgrade" id="INV-2041" onBack={() => say('Back to the plan (not part of this prototype)')} backLabel="Back to the plan"
       status={<IFS.Indicator type="neutral" size="xs">Refining</IFS.Indicator>}
       actions={<><IFS.CollaboratorsButton accepted={3} invited={5} onClick={() => say('Collaborators: see the Collaboration prototype', { secondaryAction: { label: 'Open Collaboration prototype', onClick: () => { location.href = '../collaboration/index.html'; } } })} />
-        <IFS.CommentButton hasNew={st.threads.some(t => t.unread && !t.resolved)} aria-pressed={panel} onClick={() => setPanel(!panel)} /></>}
+        <IFS.CommentButton hasNew={st.threads.some(t => t.unread && !t.resolved)} aria-pressed={commenting} onClick={() => { if (commenting) { setCommenting(false); setDraft(null); } else { setCommenting(true); setPanel(true); } }} /></>}
       primaryAction={<IFS.Button type="primary" size="s" onClick={() => say('Approval is the Workflow pattern')}>Send for approval</IFS.Button>} />}
     panel={panel ? <IFS.CommentsPanel threads={st.threads} selectedId={openId} currentUser={ME} onOpen={t => { setOpenId(t.id); st.open(t.id); setTab(t.node); }}
-      onResolve={t => { st.resolve(t.id); say(`Comment ${t.number} resolved`, { secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => st.unresolve(t.id) } }); }}
-      onUnresolve={t => { st.unresolve(t.id); say(`Comment ${t.number} reopened`); }} onClose={() => setPanel(false)} /> : null}
+      onResolve={t => { st.resolve(t.id); snack(`Comment ${t.number} resolved`, undo(() => st.unresolve(t.id))); }}
+      onUnresolve={t => { st.unresolve(t.id); snack(`Comment ${t.number} reopened`); }} onClose={() => setPanel(false)} /> : null}
     bottom={<IFS.ContextBar left={<IFS.DocumentsContext controller={docs} />} prompts={['Summarize the comments', 'What changed this week?']} onPrompt={p => say(`Asked Cooper: ${p}`)} onCooper={() => say('Cooper is its own pattern')} />}>
-    <div className="ifs-page">
+    <IFS.CommentLayer active={commenting} onActiveChange={v => { setCommenting(v); if (!v) setDraft(null); }} pins={pins} style={{ minHeight: '100%' }}
+      onPlace={({ x, y }) => { setOpenId(null); setDraft({ x, y }); setCommenting(false); }}><div className="ifs-page">
       <IFS.Stack gap="page-gap">
         <IFS.Tabs aria-label="Investment views" value={tab} onChange={setTab} items={[{ value: 'overview', label: 'Overview' }, { value: 'spend', label: 'Spend forecast' }, { value: 'risk', label: 'Risk', count: 2 }]} />
         <IFS.Card kind="stat" cards={[{ title: 'Total spend', value: IFS.format.money(14.8e6) }, { title: 'Value', value: IFS.format.number(41200) }, { title: 'In service', value: 'Jun 2029' }]} />
         {thread && <IFS.CommentCallout thread={thread} currentUser={ME} people={PEOPLE} onCommentsChange={cm => { notifyMentions(thread.comments, cm); st.setComments(thread.id, cm); }}
           onResolve={() => st.resolve(thread.id)} onUnresolve={() => st.unresolve(thread.id)} onClose={() => setOpenId(null)} />}
-        <div className="not-in-ds t-body-m-regular" style={{ minHeight: 'var(--size-80)' }}>
-          Not in DS: anchoring a comment to a record section, a field or a table row (a pin or marker outside the canvas, and where its thread opens). Scope: Now, to confirm.
-        </div>
       </IFS.Stack>
     </div>
+    {draft && <IFS.Inline gap="200" align="center" style={{ position: 'absolute', left: draft.x /* ltr: CommentLayer gives px from its top-left corner */, top: draft.y, transform: 'translateY(-50%)', width: 'var(--layout-modal-width-m)', maxWidth: '90%', zIndex: 'var(--z-index-popover)' }}>
+      <IFS.Icon name="cursor-comment" size={32} />
+      <IFS.CommentComposer autoFocus avatar={{ name: ME.name, ...ME.avatar }} mentionables={PEOPLE} onSubmit={send} style={{ flex: 1 }} aria-label={`Comment on ${TAB_LABEL[tab]}`} />
+    </IFS.Inline>}
+    </IFS.CommentLayer>
   </Shell>;
 }
 

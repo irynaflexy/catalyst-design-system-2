@@ -21,16 +21,17 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 ## 3. Parts
 
 1. **Page header.** `EntityHeader`: back, title with its menu (Activity, Duplicate, Rename), id, status, the Node map / Capital flow switch, `StageProgress`, then the actions: `CooperChip` "1 recommendation", `CollaboratorsButton`, `CommentButton`, Select, and in Build Add nodes. Review is the primary button.
-2. **Column strip** (`CanvasColumns`). One heading per column, in sentence case, with the zoom ruler. It moves with the canvas: zoomed in, it shows only the columns on screen, each over its nodes, and a column cut by the edge keeps its name in the middle of the part you see.
+2. **Column strip** (`CanvasColumns`). One heading per column, in sentence case, with the zoom ruler. Every column that folds (more than one node) has one toggle on its heading, always in the same place: Expand while closed, Collapse while open, with the Expand all / Collapse all icons (`CanvasColumn expanded` / `onExpandedChange`, CV-P15 C, owner Dec 17). It moves with the canvas: zoomed in, it shows only the columns on screen, each over its nodes, and a column cut by the edge keeps its name in the middle of the part you see.
 3. **Canvas** (`CanvasBackground`). The dotted ground; drag to pan, Ctrl or ⌘ with the wheel to zoom.
-4. **Nodes** (`NodeCard`). One type per column. A closed column shows one level node with its count; sub-objectives sit under their objective. Hover or focus opens the node's menu (`NodeHoverActions`) under the card, lined up with its start: Expand on a level node, Isolate path on objectives and measures, Isolate path and Open formula on value models. Goals, the framework and sub-objectives have no menu; hover lights their path.
+4. **Nodes** (`NodeCard`). One type per column. A closed column shows one level node with its count; sub-objectives sit under their objective. Hover or focus opens the node's menu (`NodeHoverActions`) under the card, lined up with its start: Expand on a level node, Isolate path on objectives, value models and measures. Goals, the framework and sub-objectives have no menu; hover lights their path.
 5. **Connectors** (`CanvasConnector`). Links come from the structure; nobody draws them. The path of the hovered, focused or selected node is highlighted.
 6. **Map tools** (`.ifs-slot-tools-bottom`). `ValueMapButton` (Collapse all, Expand all, Fit) and zoom in / out (`ToolGroup`).
-7. **Details panel** (`Panel`, the right slot). The selected node: type, description, Isolate path, Rename, Delete, and the nodes it comes from and feeds. The evidence button opens `EvidenceChainDrawer`.
+7. **Details panel** (`Panel`, the right slot). The selected node: type, description, Isolate path, Rename, Delete, and the nodes it comes from and feeds. The evidence button opens `EvidenceChainDrawer` beside it; there are no Details / Evidence tabs (CV-P16 B, owner Dec 17).
 8. **Add nodes panel** (Build, `Panel` with `SidebarNodeCard`s). Drag a node into its column, or press Enter to add it there; `DropZone` shows where it lands, `AddNodeButton` adds a new one by name.
 9. **Selection bar** (`FloatingBar`, top slot). With Select on: the number of checked nodes and Delete.
 10. **Exit isolation** (`.ifs-slot-exit`). While a path is isolated.
 11. **Others on the canvas.** `LiveCursors`, `CommentPin`, the `CooperChip` under a node, and `ContextBar` with documents and prompts at the bottom.
+12. **Comment mode.** `CommentButton` switches it: on the canvas `CanvasBackground commentMode` (the comment cursor, a click or Enter on a node places a pin, Esc leaves; CM-P12); on the schedule and capital flow pages `CommentLayer` does the same (comments act the same on every screen, SCOPE, owner Dec 17).
 
 ## 4. Kinds
 
@@ -44,13 +45,13 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 
 ## 5. How it works
 
-1. **Overview.** The map opens with one node per column and its count, fitted to the screen (never past 100%). Select a level node, or its Expand action, to open that column; Expand all opens everything, Collapse all goes back; each time the map is fitted again. Drag to pan, Ctrl or ⌘ with the wheel to zoom; the strip follows.
+1. **Overview.** The map opens with one node per column and its count, fitted to the screen (never past 100%). Select a level node, its Expand action, or the toggle on the column heading to open that column; the same toggle closes it again; Expand all opens everything, Collapse all goes back; each time the map is fitted again. Drag to pan, Ctrl or ⌘ with the wheel to zoom; the strip follows.
 2. **Follow a path.** Point at a node, or move focus to it: its path lights up and the rest dims.
 3. **Select a node.** The details panel opens on the right. Its lists select the linked nodes. ✕ closes it, and so does a click on the empty canvas.
 4. **Isolate a path.** Isolate path (the menu under the node, or the panel) hides everything off the path, and the camera pulls back to show the whole path. Exit isolation puts the map and the camera back where they were, and returns focus to the node.
 5. **Add a node (Build).** Drag a card from Add nodes into its column, or press Enter on it; or type a name in the add button under a column. A node dropped in the wrong column says where it goes. The new node is linked from the selected node in the column before, or the first one.
 6. **Reorder.** Drag a node up or down in its column, or pick it up with its handle (Space), move with the arrows, drop with Space. A node never changes column.
-7. **Rename or delete.** From the details panel; delete several with Select. Deleting shows a toast with Undo, no confirmation.
+7. **Rename or delete.** From the details panel; delete several with Select. Deleting shows a snackbar with Undo, no confirmation.
 8. **Recommendation.** "1 recommendation" in the header opens Value models, zooms into that section and selects the node Cooper has a suggestion for. Accepting or declining is the Cooper pattern.
 9. **Change a phase (schedule).** ⋯ on a phase, or the calendar button in the table view, opens a form with the name and a date range. Missing fields show their errors on submit and focus goes to the first one. Add phase works the same way. Delete has Undo.
 
@@ -84,7 +85,7 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 
 - Column names: Enterprise goals, Value framework, Strategic objectives, Value models, Measures.
 - Level node: the column name and its count, no "(5)".
-- Toasts: "{Node} deleted" with Undo; "{Node} stays in {Column}"; "{Node} added".
+- Snackbars (the result of the person's own action, TOAST-P): "{Node} deleted" with Undo; "{Node} stays in {Column}: …"; "{Node} added".
 - Phase form errors: "Enter a name for the phase", "Enter a start and end date".
 
 ## 10. Do and don't
@@ -104,4 +105,6 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 
 Related: Map, Workflow (Review, readiness, evidence), Cooper (recommendations), Comments, Collaboration, Documents, Activity.
 
-Later (Backlog in the scope): drawing connections by hand, marquee select, undo / redo history (Ctrl+Z), grouping nodes, copy and paste, dragging TimelineChart bars to change dates. Not needed: minimap, alignment guides and snapping, free layout.
+Later (Backlog in the scope): drawing connections by hand, marquee select, undo / redo history (Ctrl+Z), grouping nodes. Gantt bulk edits, copy and paste and dragging TimelineChart bars are wanted (owner Dec 17) and come from the pattern team after Forms. Not needed: minimap, alignment guides and snapping, free layout.
+
+Out of the design system: the formula builder ("Open formula" on value models) is Catalyst-specific and not part of the DS for now (SCOPE, owner Dec 17).

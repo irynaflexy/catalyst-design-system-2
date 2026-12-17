@@ -23,9 +23,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-100)}
 .float-end{position:absolute;z-index:var(--z-index-floating);top:var(--layout-float-inset);inset-inline-end:var(--layout-float-inset);pointer-events:none}
 .float-end > *{pointer-events:auto}
-/* Framework flows: a node's hover menu opens under the card, lined up with its start (the kit opens it beside the card).
-   Until the kit takes it (proposal branch flexy/proposal-node-menu-below, PROBLEMS.md P-18), the prototype places it here. */
-.framework-canvas .ifs-node-card__menu{top:calc(100% + var(--space-100));inset-inline-start:0}
+/* The node's hover menu opens under the card, lined up with its start: the kit does it now (CV-P18, owner Dec 17; was a layout override here). */
 /* Camera moves the screen makes (fit, isolate, exit, go to a node) glide; dragging and wheel zoom stay direct. The strip glides with it. */
 .framework-canvas.is-flying .ifs-canvas__world{transition:transform var(--motion-duration-300) var(--motion-ease-standard)}
 .strip-flying .ifs-canvas-column{transition:flex-basis var(--motion-duration-300) var(--motion-ease-standard),margin-left var(--motion-duration-300) var(--motion-ease-standard) /* ltr: the strip is LTR like the canvas */}
@@ -37,7 +35,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 /* Canvas pattern head start (Dec 15). Screens (hash): #framework (Value: framework map), #flow (Value: capital flow, Sankey),
    #build (Build: framework editing with sidebar nodes), #schedule (Plan: investment schedule, TimelineChart), #new (empty framework).
    Kit components only; own markup is layout. Sample data is made up.
-   Dec 17 (Flexy): the map follows the framework flows: it opens as a level overview (one node per column, with its count), hover or focus
+   Dec 17 (the pattern team): the map follows the framework flows: it opens as a level overview (one node per column, with its count), hover or focus
    highlights a node's path, Isolate path hides the rest with "Exit isolation", selecting a node opens its details panel, and the
    recommendation sits in the header. See PROBLEMS.md "Decided". */
 
@@ -49,7 +47,9 @@ function initialTheme() {
 }
 IFS.setTheme(initialTheme());
 const currentTheme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-const say = (title, more) => IFS.toast({ title, ...more });
+const say = (title, more) => IFS.toast({ title, ...more }); // notes about this prototype and Cooper's messages
+const snack = (message, action) => IFS.snackbar({ message, action }); // the result of the person's own action (TOAST-P, Dec 17)
+const undo = onClick => ({ label: 'Undo', iconLeft: 'arrow-back-up', onClick });
 
 // ---------- routes ----------
 const ROUTES = ['framework', 'flow', 'build', 'schedule', 'new'];
@@ -192,7 +192,7 @@ function FrameworkHeader({ title = 'Network value framework', id = 'VF-0312', vi
   return <>
     <IFS.EntityHeader title={title} id={id} onBack={() => say('Back to Value frameworks (not part of this prototype)')} backLabel="Back to Value frameworks"
       titleMenu={[{ label: 'Activity', onClick: () => say('Framework activity is its own pattern') } /* F-28 B: the title menu, Activity first */,
-        { label: 'Duplicate', onClick: () => say(`“${title}” duplicated`) }, { label: 'Rename', onClick: () => say('Renaming isn’t part of this prototype') }]}
+        { label: 'Duplicate', onClick: () => snack(`“${title}” duplicated`) }, { label: 'Rename', onClick: () => say('Renaming isn’t part of this prototype') }]}
       status={<IFS.Indicator type="neutral" size="xs">Draft</IFS.Indicator>}
       views={<IFS.SegmentedControl size="s" value={view} aria-label="View" onChange={onView} iconOnly options={[
         { value: 'framework', iconLeft: 'node-map', label: 'Node map' }, { value: 'flow', iconLeft: 'capital-flow', label: 'Capital flow' }]} />}
@@ -207,11 +207,13 @@ function FrameworkHeader({ title = 'Network value framework', id = 'VF-0312', vi
 // the canvas (navigation.css), so the offset is physical.
 // Each heading covers only the part of its column that is on screen, so its name stays in the middle of what you see, also when the
 // column is cut by the edge of the canvas; a column off screen has no heading.
-function MovingColumns({ view, colW, width, flying }) {
+function MovingColumns({ view, colW, width, flying, open = [], foldable = [], onToggleColumn }) {
   const cw = colW * view.zoom, W = width || Infinity;
-  const parts = COLS.map((c, i) => { const l = view.x + i * cw; return { c, l: Math.max(0, l), r: Math.min(W, l + cw) }; }).filter(p => p.r - p.l >= 56); // a sliver at an edge gets no heading: the kit heading has a minimum width and would push the others off their columns
+  const parts = COLS.map((c, i) => { const l = view.x + i * cw; return { c, idx: i, l: Math.max(0, l), r: Math.min(W, l + cw) }; }).filter(p => p.r - p.l >= 56); // a sliver at an edge gets no heading: the kit heading has a minimum width and would push the others off their columns
   return <IFS.CanvasColumns className={flying ? 'strip-flying' : undefined}>{parts.map((p, i) => <IFS.CanvasColumn key={p.c}
-    style={{ flex: `0 0 ${p.r - p.l}px`, ...(i === 0 ? { marginLeft: p.l /* ltr: canvas coordinates don't mirror */ } : {}) }}>{p.c}</IFS.CanvasColumn>)}
+    style={{ flex: `0 0 ${p.r - p.l}px`, ...(i === 0 ? { marginLeft: p.l /* ltr: canvas coordinates don't mirror */ } : {}) }}
+    /* CV-P15 C refined (owner Dec 17): every column that folds has ONE toggle on its heading (kit: Expand while closed, Collapse while open) */
+    {...(onToggleColumn && foldable.includes(p.idx) ? { expanded: open.includes(p.idx), onExpandedChange: () => onToggleColumn(p.idx) } : {})}>{p.c}</IFS.CanvasColumn>)}
   </IFS.CanvasColumns>;
 }
 
@@ -246,6 +248,8 @@ function FrameworkScreen({ route, height }) {
   const [panelOpen, setPanelOpen] = React.useState(editing);
   const [evidence, setEvidence] = React.useState(false);
   const [rec, setRec] = React.useState(false);
+  const [commenting, setCommenting] = React.useState(false); // CM-P12: comment mode on the canvas (the comment button switches it)
+  const [pins, setPins] = React.useState([]);                 // pins placed in comment mode, in world px
   const colW = COL_W;
   const [view, setView] = React.useState({ x: 0, y: 0, zoom: 1 });
   const [aim, setAim] = React.useState(null);          // { id, zoom }: the camera moves to this node after the next layout
@@ -333,8 +337,8 @@ function FrameworkScreen({ route, height }) {
     const before = { nodes, edges };
     setNodes(nodes.filter(n => !goneIds.includes(n.id))); setEdges(edges.filter(([a, b]) => !goneIds.includes(a) && !goneIds.includes(b)));
     setSelected(null); setChecked([]); if (goneIds.includes(isolated)) setIsolated(null);
-    say(ids.length === 1 ? `${byId[ids[0]].title} deleted` : `${ids.length} nodes deleted`,
-      { secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setNodes(before.nodes); setEdges(before.edges); } } });
+    snack(ids.length === 1 ? `${byId[ids[0]].title} deleted` : `${ids.length} nodes deleted`,
+      undo(() => { setNodes(before.nodes); setEdges(before.edges); }));
   };
   const addNode = (col, title, extra) => {
     const id = 'n' + Date.now();
@@ -368,15 +372,15 @@ function FrameworkScreen({ route, height }) {
     const p = worldPoint(e); const col = Math.max(0, Math.min(COLS.length - 1, Math.floor(p.x / colW)));
     if (data.startsWith('node:')) {
       const n = byId[data.slice(5)]; if (!n) return;
-      if (col !== n.col) { say(`${TYPE_LABEL[typeOf(n)]}s stay in ${COLS[n.col]}`, { description: 'Drag up or down to change the order.' }); return; }
+      if (col !== n.col) { snack(`${TYPE_LABEL[typeOf(n)]}s stay in ${COLS[n.col]}: drag up or down to change the order`); return; }
       const peers = nodes.filter(x => x.col === n.col && (x.parent || null) === (n.parent || null) && pos[x.id]);
       const target = peers.findIndex(x => pos[x.id].y + pos[x.id].h / 2 > p.y); const i = peers.indexOf(n);
       moveRow(n.id, (target < 0 ? peers.length - 1 : target > i ? target - 1 : target) - i);
       return;
     }
     const lib = LIBRARY.find(l => l.id === data); if (!lib) return;
-    if (col !== lib.col) { say(`${lib.title} goes in ${COLS[lib.col]}`); return; }
-    addNode(lib.col, lib.title, { caption: lib.description.split(' · ')[1] }); say(`${lib.title} added`);
+    if (col !== lib.col) { snack(`${lib.title} goes in ${COLS[lib.col]}`); return; }
+    addNode(lib.col, lib.title, { caption: lib.description.split(' · ')[1] }); snack(`${lib.title} added`);
   };
 
   // Keyboard: arrows move focus between nodes (up / down in a column, start / end along the links)
@@ -408,7 +412,7 @@ function FrameworkScreen({ route, height }) {
   const headerActions = <>
     <IFS.CooperChip selected={rec} onClick={showRecommendation}>1 recommendation</IFS.CooperChip>
     <IFS.CollaboratorsButton accepted={3} invited={4} onClick={() => say('Collaborators: see the Collaboration prototype', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../collaboration/index.html'; } } })} />
-    <IFS.CommentButton hasNew onClick={() => say('Comments: see the Comments prototype', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } })} />
+    <IFS.CommentButton hasNew aria-pressed={commenting} onClick={() => setCommenting(!commenting)} />
     <IFS.Button type="tertiary" size="s" iconLeft="system-check" aria-pressed={checkMode} onClick={() => { setCheckMode(!checkMode); setChecked([]); setSelected(null); }}>{checkMode ? 'Done selecting' : 'Select'}</IFS.Button>
     {editing && <IFS.Button type="tertiary" size="s" iconLeft="system-plus" aria-pressed={panelOpen} onClick={() => { setSelected(null); setPanelOpen(!panelOpen); }}>Add nodes</IFS.Button>}
   </>;
@@ -466,14 +470,14 @@ function FrameworkScreen({ route, height }) {
       cooper: n.id === 'm5',
       editing: renaming === n.id, onRename: t => { setNodes(ns => ns.map(x => x.id === n.id ? { ...x, title: t } : x)); setRenaming(null); }, onCancelEdit: () => setRenaming(null),
       draggable: editing, onDragStart: e => { e.dataTransfer && e.dataTransfer.setData('text/plain', 'node:' + n.id); }, onDragEnd: () => setDragCol(null),
-      onMoveEnd: editing ? ({ col, row, cancelled }) => { if (cancelled) return; if (col) say(`${n.title} stays in ${COLS[n.col]}`, { description: 'Use the up and down arrows to change the order.' }); moveRow(n.id, row); } : undefined,
-      // Hover menus as in the flows: objectives and measures Isolate path, value models Isolate path + Open formula; goals, the
-      // framework and sub-objectives have none (hover only lights the path)
-      hoverActions: type === 'value-model' ? { type: 'submodel', onAction: id => id === 'open-formula' ? say('The formula builder isn’t part of this prototype') : isolate(n.id) }
-        : type === 'strategic-objective' || type === 'measure' ? { type: 'isolate-path', onAction: () => isolate(n.id) } : undefined };
+      onMoveEnd: editing ? ({ col, row, cancelled }) => { if (cancelled) return; if (col) snack(`${n.title} stays in ${COLS[n.col]}: use the up and down arrows to change the order`); moveRow(n.id, row); } : undefined,
+      // Hover menus: objectives, value models and measures Isolate path; goals, the framework and sub-objectives have none (hover only
+      // lights the path). The flows' "Open formula" on value models is gone: the formula builder is out of the design system (SCOPE, owner Dec 17).
+      hoverActions: type === 'value-model' || type === 'strategic-objective' || type === 'measure' ? { type: 'isolate-path', onAction: () => isolate(n.id) } : undefined };
   };
   return <Shell route={route} height={height} title="Network value framework" module={editing ? 'Build' : 'Value'}
-    header={<FrameworkHeader view="framework" onView={v => v === 'flow' && go('flow')} actions={headerActions} strip={<MovingColumns view={view} colW={colW} width={canvasW} flying={flying} />} />}
+    header={<FrameworkHeader view="framework" onView={v => v === 'flow' && go('flow')} actions={headerActions} strip={<MovingColumns view={view} colW={colW} width={canvasW} flying={flying} open={open} foldable={editing ? [] : COLS.map((_, c) => c).filter(c => nodes.filter(n => n.col === c && !n.parent).length > 1)}
+      onToggleColumn={c => { if (open.includes(c)) { setOpen(o => o.filter(x => x !== c)); setSelected(null); } else openColumn(c); }} />} />}
     panel={details || addPanel} panelMode="push" onPanelClose={() => { if (details) setSelected(null); else setPanelOpen(false); }}
     bottom={<Bottom prompts={['Walk me through this framework', 'Which objectives have no measures?']} />}>
     <div className={IFS.cx('ifs-slots', 'framework-canvas', flying && 'is-flying', bar && 'has-top', isolated && 'has-exit')} ref={host} style={{ position: 'relative', height: '100%' }}
@@ -486,12 +490,18 @@ function FrameworkScreen({ route, height }) {
         if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 4 && t.classList && (t.classList.contains('ifs-canvas') || t.classList.contains('ifs-canvas__world'))) setSelected(null); }}>
       <IFS.CanvasBackground apiRef={api} view={view} onViewChange={setView} minZoom={0.4} maxZoom={1.6} aria-label="Framework canvas" summary={summary}
         style={{ position: 'absolute', inset: 0 }}
+        commentMode={commenting} onCommentModeChange={setCommenting}
+        onCommentPlace={({ x, y, target }) => { setPins(l => [...l, { id: 'c' + Date.now(), x, y }]); setCommenting(false);
+          say('The new thread opens in the Comments pattern', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } }); }}
         overlay={<>
           {!loading && <IFS.LiveCursors users={[{ id: 'jt', name: 'Jamie Tan', avatar: { type: 'green' } }, { id: 'sk', name: 'Sam Kowalski', avatar: { type: 'blue' } }, { id: 'co', name: 'Cooper', cooper: true }]} />}
           {pinNode && <IFS.CommentPin type="unread" avatars={[{ name: 'Jamie Tan', initials: 'JT', type: 'green' }]}
             preview={{ name: 'Jamie Tan', time: '2 hours ago', text: 'Should the cost model use the new failure rates?', replies: '1 reply' }}
             label="Comment by Jamie Tan on Cost of failure model" style={{ position: 'absolute', left: pinNode.x /* ltr: canvas coordinates don't mirror */, top: pinNode.y, transform: 'translateY(-100%)' }}
             onClick={() => say('Threads open in the Comments pattern', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } })} />}
+          {pins.map(p => { const at = S(p.x, p.y); return <IFS.CommentPin key={p.id} type="read" avatars={[{ name: 'Alex Rivera', initials: 'AR', type: 'light-purple' }]} label="Your new comment"
+            style={{ position: 'absolute', left: at.x /* ltr: canvas coordinates don't mirror */, top: at.y, transform: 'translateY(-100%)' }}
+            onClick={() => say('Threads open in the Comments pattern', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } })} />; })}
           {cooperNode && <div style={{ position: 'absolute', left: cooperNode.x /* ltr: canvas coordinates don't mirror */, top: cooperNode.y, transform: 'translate(-100%, -100%)' }}>
             <IFS.CooperChip selected={rec} onClick={showRecommendation}>1 recommendation</IFS.CooperChip></div>}
         </>}>
@@ -513,7 +523,7 @@ function FrameworkScreen({ route, height }) {
             </div>;
           })}
         {!loading && editing && !isolated && COLS.map((_, c) => c >= 2 && <div key={'add' + c} style={{ left: c * colW + (colW - NW) / 2 /* ltr: canvas coordinates don't mirror */, top: colBottom[c] + (dragCol === c ? 88 : 8), width: NW }}>
-          <IFS.AddNodeButton label={`Add to ${COLS[c]}`} onAdd={t => { addNode(c, t); say(`${t} added`); }} /></div>)}
+          <IFS.AddNodeButton label={`Add to ${COLS[c]}`} onAdd={t => { addNode(c, t); snack(`${t} added`); }} /></div>)}
       </IFS.CanvasBackground>
       {isolated && <div className="ifs-slot-exit"><IFS.Button type="secondary" size="m" iconLeft="arrow-left" onClick={exitIsolation}>Exit isolation</IFS.Button></div>}
       <div className="ifs-slot-tools-bottom"><IFS.Inline gap="200" align="end">
@@ -551,10 +561,21 @@ const SK = {
     ['o1', 'n1', 3], ['o1', 'n5', 2], ['o2', 'n2', 3], ['o3', 'n3', 3], ['o4', 'n4', 2],
     ['n1', 'e1', 2], ['n1', 'e2', 1], ['n2', 'e3', 3], ['n3', 'e4', 3], ['n4', 'e5', 2], ['n5', 'e6', 1], ['n5', 'e2', 1]].map(([source, target, value]) => ({ source, target, value })),
 };
+// Comments outside the canvas act the same (SCOPE, owner Dec 17): comment mode, click a spot, a pin is placed there (kit CommentLayer)
+function useCommentMode() {
+  const [active, setActive] = React.useState(false);
+  const [pins, setPins] = React.useState([]);
+  const layer = { active, onActiveChange: setActive, pins, onPlace: ({ x, y }) => { setActive(false);
+    setPins(l => [...l, { id: 'c' + Date.now(), x, y, type: 'read', avatars: [{ name: 'Alex Rivera', initials: 'AR', type: 'light-purple' }], label: 'Your new comment',
+      onClick: () => say('Threads open in the Comments pattern', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } }) }]);
+    say('The new thread opens in the Comments pattern', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } }); } };
+  return { active, setActive, layer };
+}
 const SK_NAME = Object.fromEntries(SK.nodes.map(n => [n.id, n.label]));
 function FlowScreen({ height }) {
   const [mode, setMode] = React.useState('chart');
   const [picked, setPicked] = React.useState(null);
+  const cm = useCommentMode();
   const box = React.useRef(null);
   const [h, setH] = React.useState(480);
   React.useLayoutEffect(() => { const el = box.current; if (!el) return undefined; const m = () => setH(Math.max(320, el.clientHeight - 120)); m();
@@ -568,11 +589,11 @@ function FlowScreen({ height }) {
           { value: 'framework', iconLeft: 'node-map', label: 'Node map' }, { value: 'flow', iconLeft: 'capital-flow', label: 'Capital flow' }]} />}
         center={<IFS.StageProgress current={1} steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} />}
         actions={<><IFS.CollaboratorsButton accepted={3} invited={4} onClick={() => say('Collaborators: see the Collaboration prototype', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../collaboration/index.html'; } } })} />
-          <IFS.CommentButton onClick={() => say('Comments: see the Comments prototype', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } })} /></>}
+          <IFS.CommentButton aria-pressed={cm.active} onClick={() => cm.setActive(!cm.active)} /></>}
         primaryAction={<IFS.Button type="primary" size="s" onClick={() => say('Review is the Workflow pattern')}>Review</IFS.Button>} />
     </>}
     bottom={<Bottom prompts={['Why did Environmental grow?', 'Compare FY26 and FY27']} />}>
-    <div ref={box} className="col" style={{ padding: 'var(--space-300) var(--layout-page-margin)', boxSizing: 'border-box', gap: 'var(--space-300)' }}>
+    <IFS.CommentLayer {...cm.layer} style={{ height: '100%' }}><div ref={box} className="col" style={{ padding: 'var(--space-300) var(--layout-page-margin)', boxSizing: 'border-box', gap: 'var(--space-300)' }}>
       <IFS.Inline gap="300" align="center" style={{ justifyContent: 'space-between' }}>
         <h2 className="t-heading-h4-semibold" style={{ margin: 0 }}>Value flow, FY26 to FY27</h2>
         <IFS.SegmentedControl size="s" value={mode} onChange={setMode} aria-label="Show as" options={[{ value: 'chart', label: 'Chart', iconLeft: 'capital-flow' }, { value: 'table', label: 'Table', iconLeft: 'system-table' }]} />
@@ -580,7 +601,7 @@ function FlowScreen({ height }) {
       {mode === 'chart'
         ? <IFS.Sankey {...SK} height={h} onNodeClick={n => setPicked(n)} />
         : <IFS.Table columns={[{ key: 'from', title: 'From', sortable: true }, { key: 'to', title: 'To', sortable: true }, { key: 'share', title: 'Share of value', type: 'number', sortable: true }]} rows={rows} stickyHeader maxHeight={h} />}
-    </div>
+    </div></IFS.CommentLayer>
     <IFS.Drawer open={!!picked} onOpenChange={o => !o && setPicked(null)} title={picked ? picked.label : ''}>
       {picked && <IFS.Stack gap="stack">
         <IFS.ReadinessFacts rows={[['Column', (SK.columns.find(c => c.id === picked.column) || {}).label || ''], ['FY26', picked.from || IFS.format.empty()], ['FY27', picked.to || IFS.format.empty()], ['Change', picked.change || IFS.format.empty()]]} />
@@ -604,6 +625,7 @@ const PHASES0 = [
 ];
 function ScheduleScreen({ height }) {
   const [phases, setPhases] = React.useState(PHASES0);
+  const cm = useCommentMode();
   const [mode, setMode] = React.useState('gantt');
   const [menu, setMenu] = React.useState(null);      // { id, anchor }
   const [form, setForm] = React.useState(null);      // { id?, title, range }
@@ -626,20 +648,20 @@ function ScheduleScreen({ height }) {
     }
     if (form.id) setPhases(ps => ps.map(p => p.id === form.id ? { ...p, title: form.title, start: r.start, end: r.end } : p));
     else setPhases(ps => [...ps, { id: 'p' + Date.now(), title: form.title, subtitle: 'Internal', color: 9, start: r.start, end: r.end, cost: null, tasks: [] }]);
-    say(form.id ? `${form.title} dates changed` : `${form.title} added`); close();
+    snack(form.id ? `${form.title} dates changed` : `${form.title} added`); close();
   };
   const del = id => { const before = phases; const p = phases.find(x => x.id === id); setPhases(phases.filter(x => x.id !== id));
-    say(`${p.title} deleted`, { secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => setPhases(before) } }); };
+    snack(`${p.title} deleted`, undo(() => setPhases(before))); };
   const docs = IFS.useDocuments({ defaultDocuments: [{ id: 'd1', name: 'Feeder survey 2026.pdf', date: 'Sep 2, 2026' }] });
   return <Shell route="schedule" height={height} title="North feeder upgrade" module="Plan"
     header={<IFS.EntityHeader title="North feeder upgrade" id="INV-2041" onBack={() => say('Back to the plan (not part of this prototype)')} backLabel="Back to the plan"
       status={<IFS.Indicator type="neutral" size="xs">Refining</IFS.Indicator>}
       center={<IFS.StageProgress current={2} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} />}
       actions={<><IFS.CollaboratorsButton accepted={3} invited={5} onClick={() => say('Collaborators: see the Collaboration prototype', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../collaboration/index.html'; } } })} />
-        <IFS.CommentButton onClick={() => say('Comments: see the Comments prototype', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } })} /></>}
+        <IFS.CommentButton aria-pressed={cm.active} onClick={() => cm.setActive(!cm.active)} /></>}
       primaryAction={<IFS.Button type="primary" size="s" onClick={() => say('Approval is the Workflow pattern')}>Send for approval</IFS.Button>} />}
     bottom={<IFS.ContextBar left={<IFS.DocumentsContext controller={docs} />} prompts={['Can Civil works start earlier?', 'What does the delay cost?']} onPrompt={p => say(`Asked Cooper: ${p}`)} onCooper={() => say('Cooper is its own pattern')} />}>
-    <div className="ifs-page ifs-page--wide">
+    <IFS.CommentLayer {...cm.layer}><div className="ifs-page ifs-page--wide">
       <IFS.Stack gap="page-gap">
         <IFS.Inline gap="300" align="end" style={{ justifyContent: 'space-between' }}>
           <div><h2 className="t-heading-h3-medium" style={{ margin: 0 }}>Cost and schedule</h2>
@@ -659,7 +681,7 @@ function ScheduleScreen({ height }) {
                   { icon: 'system-trash-delete', label: `Delete ${p.title}`, onClick: () => del(p.id) }] }))} />}
         <div className="not-in-ds t-body-m-regular">Not in DS: milestones on the bars, cost per period under the bars, a totals row, and a Year / Quarter / Month scale for the Gantt.</div>
       </IFS.Stack>
-    </div>
+    </div></IFS.CommentLayer>
     {menu && <IFS.Menu open anchor={menu.anchor} onOpenChange={o => !o && setMenu(null)} label="Phase actions" items={[
       { label: 'Change dates', icon: 'system-calendar-date', onClick: () => { const p = phases.find(x => x.id === menu.id); setForm({ id: p.id, title: p.title, range: { start: p.start, end: p.end } }); } },
       { label: 'Delete phase', icon: 'system-trash-delete', destructive: true, onClick: () => del(menu.id) }]} />}
@@ -698,7 +720,7 @@ function NewScreen({ height }) {
           </div></div>}>
         {goals.map((g, i) => <div key={g} style={{ left: (colW - NW) / 2 /* ltr: canvas coordinates don't mirror */, top: TOP + i * (NH + GAP), width: NW }}><IFS.NodeCard type="enterprise-goal" title={g} style={{ minHeight: NH }} /></div>)}
         <div style={{ left: (colW - NW) / 2 /* ltr: canvas coordinates don't mirror */, top: TOP + goals.length * (NH + GAP), width: NW }}>
-          <IFS.AddNodeButton label="Add to Enterprise goals" onAdd={t => { setGoals(l => [...l, t]); say(`${t} added`); }} /></div>
+          <IFS.AddNodeButton label="Add to Enterprise goals" onAdd={t => { setGoals(l => [...l, t]); snack(`${t} added`); }} /></div>
       </IFS.CanvasBackground>
     </div>
   </Shell>;
