@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612151907">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612151907">
+<link rel="stylesheet" href="../assets/light.css?v=202612170333">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170333">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612151907">
-<link rel="stylesheet" href="../assets/components.css?v=202612151907">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612151907">
+<link rel="stylesheet" href="../assets/site.css?v=202612170333">
+<link rel="stylesheet" href="../assets/components.css?v=202612170333">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612170333">
 </head>
 <body data-root="../" data-page="inline-notification" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
     <h1>Inline notification</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 11, 2026 (kit 2.1.0)</span><span><code>IFS.InlineNotification</code></span><span>Figma: alert-organism; renamed InlineNotification. IFS.Alert is a deprecated alias until 3.0.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.InlineNotification</code></span><span>Figma: alert-organism; renamed InlineNotification. IFS.Alert is a deprecated alias until 3.0.</span></div>
     <p class="d-lead">A message about this region that really needs your attention while you view it: info, a warning or an error. It sits inline at the full width of its region.</p>
     <div id="review-slot" data-component="InlineNotification"></div>
   </header>
@@ -93,8 +93,8 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>error</code></td><td>info|warning|error (info added, success = Figma variant only, screens never use it, <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>)</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Body text, the status icon (16) ALWAYS shows (6-A: error and warning must not differ by colour alone, WCAG 1.4.1); showIcon is deprecated until 3.0 (accepted and ignored)</td></tr><tr><td><code>showIcon /* deprecated (owner Dec 10, 6-A)</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>the icon always shows */</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>action</code></td><td><span class="d-softer">—</span></td><td>button label (Secondary S, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, absent = show-button off)</td></tr><tr><td><code>onAction</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td>shows the close icon-button; Figma show-close-icon</td></tr><tr><td><code>closable</code></td><td><code>true</code></td><td>false to hide it.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.InlineNotification</code></summary><div class="d-kitnotes"><p>Figma: alert-organism (1440:5440); renamed InlineNotification. IFS.Alert is a deprecated alias until 3.0.</p><p>A message about this region that needs your attention while you view it (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>); it sits inline at the full width of its region.</p><p>Props: type info|warning|error (info added, success = Figma variant only, screens never use it, <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>), title, children = Body text,</p><p>the status icon (16) ALWAYS shows (6-A: error and warning must not differ by colour alone, WCAG 1.4.1); showIcon is</p><p>deprecated until 3.0 (accepted and ignored), action = button label (Secondary S, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, absent = show-button off), onAction, onClose (shows the close</p><p>icon-button; Figma show-close-icon), closable=false to hide it. Look K (J's tint and faint line + a soft glow outside) and the aligned layout; the status icon is 16 (owner 12</p><p>looked too small). The classes stay.ifs-alert*.</p><pre class="d-code"><code>function InlineNotification({ type: t = 'error', title, children, showIcon, action, onAction, onClose, closable = true, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>error</code></td><td>info|warning|error (info added, success = Figma variant only, screens never use it, <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>)</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Body text, the status icon (16) ALWAYS shows (6-A: error and warning must not differ by colour alone, WCAG 1.4.1); showIcon is deprecated until 3.0 (accepted and ignored)</td></tr><tr><td><code>showIcon /* deprecated (owner Dec 10, 6-A)</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>the icon always shows */</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>action</code></td><td><span class="d-softer">—</span></td><td>button label (Secondary S, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, absent = show-button off)</td></tr><tr><td><code>onAction</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>closable</code></td><td><code>false /* owner Dec 15</code></td><td>(default false: no ✕, <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>: it stays until resolved) shows the close icon-button (Figma show-close-icon)</td></tr><tr><td><code>K3 */</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.InlineNotification</code></summary><div class="d-kitnotes"><p>Figma: alert-organism (1440:5440); renamed InlineNotification. IFS.Alert is a deprecated alias until 3.0.</p><p>A message about this region that needs your attention while you view it (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>); it sits inline at the full width of its region.</p><p>Props: type info|warning|error (info added, success = Figma variant only, screens never use it, <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>), title, children = Body text,</p><p>the status icon (16) ALWAYS shows (6-A: error and warning must not differ by colour alone, WCAG 1.4.1); showIcon is</p><p>deprecated until 3.0 (accepted and ignored), action = button label (Secondary S, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, absent = show-button off), onAction,</p><p>closable (default false: no ✕, <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>: it stays until resolved) shows the close icon-button (Figma show-close-icon), onClose. Look K (J's tint and faint line + a soft glow outside) and the aligned layout; the status icon is 16 (owner 12</p><p>looked too small). The classes stay.ifs-alert*.</p><pre class="d-code"><code>function InlineNotification({ type: t = 'error', title, children, showIcon, action, onAction, onClose, closable = false, className, ...rest })</code></pre></div></details>
   </section>
 
 
@@ -113,22 +113,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612151907"></script>
-<script src="../data/components.js?v=202612151907"></script>
+<script src="../data/tokens.js?v=202612170333"></script>
+<script src="../data/components.js?v=202612170333"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612151907"></script>
-<script src="../assets/shell.js?v=202612151907"></script>
-<script src="../assets/gallery.js?v=202612151907"></script>
-<script src="../assets/curated.js?v=202612151907"></script>
-<script src="../assets/components.js?v=202612151907"></script>
+<script src="../assets/decided-icons.js?v=202612170333"></script>
+<script src="../assets/shell.js?v=202612170333"></script>
+<script src="../assets/gallery.js?v=202612170333"></script>
+<script src="../assets/curated.js?v=202612170333"></script>
+<script src="../assets/components.js?v=202612170333"></script>
 <script src="../assets/../data/pages/inline-notification.js"></script>
-<script src="../assets/component-page.js?v=202612151907"></script>
+<script src="../assets/component-page.js?v=202612170333"></script>
 </body>
 </html>

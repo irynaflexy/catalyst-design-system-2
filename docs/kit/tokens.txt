@@ -5,6 +5,7 @@
 --color-surface-tertiary: var(--palette-white-alpha-15)
 --color-surface-nested: var(--color-surface-secondary)
 --color-surface-overlay: var(--palette-black-alpha-85) | prefers-reduced-transparency: reduce: var(--color-surface-primary)
+--color-overlay-node-dimmed: var(--palette-black-alpha-70)
 --color-surface-map-glass: var(--palette-black-alpha-40) | prefers-reduced-transparency: reduce: var(--color-surface-primary)
 --color-surface-primary-inverse: var(--palette-core-1000)
 --color-surface-overlay-inverse: var(--palette-white-alpha-85)
@@ -51,7 +52,7 @@
 --color-text-badge-info: var(--palette-info-300)
 --color-text-warning: var(--palette-warning-500)
 --color-text-on-solid: var(--palette-core-1000)
---color-text-on-solid-soft: var(--palette-core-850)
+--color-text-on-solid-soft: var(--palette-core-900)
 --color-text-on-solid-dark: var(--palette-core-0)
 --color-icon: var(--palette-core-1000)
 --color-icon-soft: var(--palette-core-750)
@@ -133,6 +134,11 @@
 --color-background-accent-dark-green-strong: var(--palette-success-700)
 --color-background-accent-dark-red-strong: var(--palette-danger-850)
 --color-background-accent-dark-pink-strong: var(--palette-rose-700)
+--color-background-node-framework: var(--palette-data-viz-violet-1)
+--color-background-node-goal: var(--palette-data-viz-indigo-1)
+--color-background-node-objective: var(--palette-data-viz-azure-1)
+--color-background-node-measure: var(--palette-data-viz-teal-1)
+--color-background-node-model: var(--palette-data-viz-terracotta-1)
 --color-background-neutral-stronger: var(--palette-core-1000)
 --color-background-neutral-stronger-hover: var(--palette-white-alpha-75)
 --color-background-neutral-stronger-pressed: var(--palette-white-alpha-60)
@@ -196,6 +202,7 @@
 --color-overlay-screen: var(--palette-black-alpha-60)
 --color-overlay-screen-strong: var(--palette-black-alpha-60)
 --color-shadow-elevation-1: var(--palette-black-alpha-25)
+--color-shadow-comment-pin-face: var(--palette-black-alpha-15)
 --color-shadow-elevation-2: var(--palette-black-alpha-25)
 --color-shadow-elevation-3: var(--palette-black-alpha-35)
 --color-shadow-floating: var(--palette-black-alpha-25)
@@ -206,6 +213,7 @@
 --color-shadow-map-highlight-evaluated: var(--palette-info-500-alpha-40)
 --color-shadow-map-highlight-grey: var(--palette-core-330-alpha-40)
 --color-cooper-text: var(--palette-cooper-450)
+--color-cooper-text-strong: var(--palette-cooper-300)
 --color-cooper-icon: var(--palette-cooper-500)
 --color-cooper-border: var(--palette-cooper-500)
 --color-cooper-background-strong: var(--palette-cooper-500)
@@ -220,6 +228,13 @@
 --color-cooper-background: var(--palette-cooper-500-alpha-25)
 --color-cooper-glow-center: var(--palette-cooper-500-alpha-20)
 --color-cooper-glow-edge: var(--palette-black-alpha-20)
+--color-cooper-orb-light: var(--palette-white-alpha-55)
+--color-cooper-orb-light-purple: var(--palette-purple-500-alpha-48)
+--color-cooper-orb-light-copper: var(--palette-cooper-500-alpha-40)
+--color-cooper-aurora-copper: var(--palette-cooper-500-alpha-40)
+--color-cooper-aurora-purple: var(--palette-purple-500-alpha-48)
+--color-cooper-aurora-copper-soft: var(--palette-cooper-500-alpha-20)
+--color-cooper-aurora-purple-soft: var(--palette-purple-500-alpha-25)
 --color-cooper-speaking-center: var(--palette-purple-500-alpha-48)
 --color-cooper-speaking-edge: var(--palette-black-alpha-24)
 --color-cooper-button-fill: var(--palette-black-alpha-60)
@@ -363,6 +378,12 @@
 --color-data-viz-baseline: var(--palette-core-300)
 --color-data-viz-actual-zone: var(--palette-white-alpha-5)
 --color-data-viz-dim-filter: brightness(0.45) saturate(0.7)
+--color-border-connector: var(--palette-core-450)
+--color-border-connector-on: var(--palette-core-500)
+--color-border-connector-dimmed: var(--palette-core-300)
+--color-data-viz-band-amount: 40%
+--color-data-viz-band-amount-on: 60%
+--color-data-viz-band-amount-off: 15%
 --color-data-viz-dim-amount: 45%
 --color-data-viz-dim-mix: var(--palette-core-0)
 --size-data-viz-bar-min: 4px
@@ -379,7 +400,6 @@
 --color-border-on-overlay: var(--palette-core-200)
 --color-border-soft-hover: var(--palette-core-400)
 --color-border-pin-label: var(--palette-slate-700)
---color-shadow-label: var(--palette-black-alpha-70)
 --color-text-on-solid-softer: var(--palette-core-750)
 --color-shadow-soft: var(--palette-black-alpha-15)
 --color-shadow-softer: var(--palette-black-alpha-4)
@@ -404,6 +424,8 @@
 --layout-table-col-date: 8.5rem
 --layout-table-col-check: 2.75rem
 --layout-table-col-action: 3rem
+--layout-table-col-sort-room: calc(var(--size-16) + var(--space-200))
+--layout-table-col-filter-room: calc(var(--size-control-s) + var(--space-200))
 --layout-table-col-flex-min: clamp(0px, (1rem - 16px) * 100, 10rem)
 --layout-global-header-height: 3rem
 --layout-sidebar-width: 15rem
@@ -464,9 +486,9 @@
 --elevation-raised: none
 --elevation-floating: 0 0 0 var(--border-width-default) var(--color-border-floating),var(--elevation-floating-shadow)
 --elevation-modal: 0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-modal-shadow)
---elevation-floating-shadow: var(--elevation-2)
---elevation-modal-shadow: var(--elevation-3)
---elevation-floating-filter: drop-shadow(0 8px 12px var(--color-shadow-elevation-2))
+--elevation-floating-shadow: var(--elevation-1)
+--elevation-modal-shadow: var(--elevation-2)
+--elevation-floating-filter: drop-shadow(0 4px 8px var(--color-shadow-elevation-1))
 --shadow-map-highlight-resolved: inset 0 0 12px 7px var(--color-shadow-map-highlight-resolved)
 --shadow-notification-danger: 0 2px 10px -2px var(--palette-danger-500-alpha-40)
 --shadow-notification-warning: 0 2px 10px -2px var(--palette-warning-500-alpha-40)
@@ -482,7 +504,6 @@
 --shadow-pin-xs: 0 0 5px 0 var(--color-shadow-pin)
 --shadow-pin-glow: 0 0 10px var(--color-shadow-soft),0 0 4px var(--color-shadow-soft)
 --shadow-pin-glow-selected: 0 0 10px var(--color-shadow-soft)
---shadow-pin-label: 0 0 4px var(--color-shadow-label)
 --shadow-map-pin-filter: drop-shadow(0 0 3.6px var(--color-shadow-floating))
 --shadow-map-pin-opened-filter: drop-shadow(0 0 5px var(--color-shadow-floating))
 --shadow-cursor: 0 1px 4px var(--color-shadow-cursor)
@@ -531,7 +552,7 @@
 --layout-region-panel-max: 50cqw
 --layout-region-sidenav: var(--layout-sidebar-width)
 --layout-region-rail: var(--layout-rail-width)
---layout-bp-header-steps: 68.75rem
+--layout-bp-header-steps: 74.75rem
 --layout-bp-header-rows: 45rem
 --layout-header-title-mid: 15rem
 --layout-header-title-min: 10rem

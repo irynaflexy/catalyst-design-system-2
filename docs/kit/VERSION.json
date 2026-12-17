@@ -1,7 +1,7 @@
 {
-  "packageVersion": "2.1.0",
-  "commit": "e39e3fe",
-  "branch": "claude/2.0.16",
+  "packageVersion": "2.1.1",
+  "commit": "99ec99c",
+  "branch": "claude/2.1.1",
   "react": "18.3.1",
-  "synced": "2026-12-15T01:10:03.773Z"
+  "synced": "2026-12-17T03:33:19.142Z"
 }

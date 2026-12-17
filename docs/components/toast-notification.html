@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612151907">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612151907">
+<link rel="stylesheet" href="../assets/light.css?v=202612170333">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170333">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612151907">
-<link rel="stylesheet" href="../assets/components.css?v=202612151907">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612151907">
+<link rel="stylesheet" href="../assets/site.css?v=202612170333">
+<link rel="stylesheet" href="../assets/components.css?v=202612170333">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612170333">
 </head>
 <body data-root="../" data-page="toast-notification" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
     <h1>Toast notification</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 11, 2026 (kit 2.1.0)</span><span><code>IFS.ToastNotification</code></span><span>Figma: snackbar-organism; renamed ToastNotification. IFS.Snackbar is a deprecated alias until 3.0.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.ToastNotification</code></span><span>Figma: snackbar-organism; renamed ToastNotification. IFS.Snackbar is a deprecated alias until 3.0.</span></div>
     <p class="d-lead">The toast notification: the result of the person’s own action, or something done elsewhere or by someone else.</p>
     <div id="review-slot" data-component="ToastNotification"></div>
   </header>
@@ -81,7 +81,7 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="card.html">Card</a></li><li><a href="inline-notification.html">InlineNotification</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-9-19">9.19</a> Status messages</li><li><a href="../kit/guide/rules.html#r-14-12">14.12</a> Notifications: two components</li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="card.html">Card</a></li><li><a href="progress-bar.html">ProgressBar</a></li><li><a href="inline-notification.html">InlineNotification</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-9-19">9.19</a> Status messages</li><li><a href="../kit/guide/rules.html#r-14-12">14.12</a> Notifications: two components</li></ul></div></div>
   </section>
   </div>
 
@@ -93,8 +93,8 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>Label/M/medium; no place or time</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>one body line, only when it helps (was title only); it starts under the title.</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props (someone else's event, size m, 32)</td></tr><tr><td><code>status</code></td><td><span class="d-softer">—</span></td><td>warning|error (the status icon, 16, before the text, default none, no bar or glow: option A, muted)</td></tr><tr><td><code>secondaryAction</code></td><td><span class="d-softer">—</span></td><td>= { label, onClick } (both Secondary S since a notification never adds a Primary, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, add iconLeft, e.g. Undo → 'arrow-back-up')</td></tr><tr><td><code>primaryAction</code></td><td><span class="d-softer">—</span></td><td>{ label, onClick } (both Secondary S since a notification never adds a Primary, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, add iconLeft, e.g. Undo → 'arrow-back-up')</td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td>(the close icon-button, &quot;Dismiss&quot;, showClose=false hides it). children = one body line, only when it helps (was title only); it starts under the title.</td></tr><tr><td><code>showClose</code></td><td><code>true</code></td><td>false hides it</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ToastNotification</code></summary><div class="d-kitnotes"><p>Figma: snackbar-organism (3795:29459); renamed ToastNotification. IFS.Snackbar is a deprecated alias until 3.0.</p><p>The toast notification: the result of your own action (a title, e.g. &quot;Optimization completed&quot;, an optional action</p><p>such as Undo) or something done elsewhere or by someone else (avatar + title, when it closes by itself it stays in the tray as a NotificationCard).</p><p>Props: title (Label/M/medium, no place or time), avatar = Avatar props (someone else's event, size m, 32),</p><p>status warning|error (the status icon, 16, before the text, default none, no bar or glow: option A, muted),</p><p>secondaryAction / primaryAction = { label, onClick } (both Secondary S since a notification never adds a Primary, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>;</p><p>add iconLeft, e.g. Undo → 'arrow-back-up'),</p><p>onClose (the close icon-button, &quot;Dismiss&quot;, showClose=false hides it). children = one body line, only when it helps (was title only); it starts under the title.</p><p>Use IFS.toast({...same props, duration}) to show one top-end (timing: <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>). The ToastNotification has no live role of its own: the</p><p>message reaches screen readers through IFS.announce (the always-present live regions, <a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>), so it is never read twice or missed.</p><pre class="d-code"><code>function ToastNotification({ title, children, avatar, status: s, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>Label/M/medium; no place or time</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>one body line, only when it helps (was title only); it starts under the title.</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props (someone else's event, size m, 32)</td></tr><tr><td><code>status</code></td><td><span class="d-softer">—</span></td><td>warning|error (the status icon, 16, before the text, default none, no bar or glow: option A, muted)</td></tr><tr><td><code>secondaryAction</code></td><td><span class="d-softer">—</span></td><td>= { label, onClick } (both Secondary S since a notification never adds a Primary, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, add iconLeft, e.g. Undo → 'arrow-back-up')</td></tr><tr><td><code>primaryAction</code></td><td><span class="d-softer">—</span></td><td>{ label, onClick } (both Secondary S since a notification never adds a Primary, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, add iconLeft, e.g. Undo → 'arrow-back-up')</td></tr><tr><td><code>progress</code></td><td><span class="d-softer">—</span></td><td>{ value 0–100, valueText (e.g. &quot;520 of 1,240&quot;, replaces the %), indeterminate } draws the kit ProgressBar under the text (its accessible name is the title, announced politely at 25 / 50 / 75 / 100 %)</td></tr><tr><td><code>onCancel</code></td><td><span class="d-softer">—</span></td><td>adds a Secondary S &quot;Cancel&quot; (cancelLabel) before any other action.</td></tr><tr><td><code>cancelLabel</code></td><td><code>Cancel</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td>(the close icon-button, &quot;Dismiss&quot;, showClose=false hides it). children = one body line, only when it helps (was title only); it starts under the title.</td></tr><tr><td><code>showClose</code></td><td><code>true</code></td><td>false hides it</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ToastNotification</code></summary><div class="d-kitnotes"><p>Figma: snackbar-organism (3795:29459); renamed ToastNotification. IFS.Snackbar is a deprecated alias until 3.0.</p><p>The toast notification: the result of your own action (a title, e.g. &quot;Optimization completed&quot;, an optional action</p><p>such as Undo) or something done elsewhere or by someone else (avatar + title, when it closes by itself it stays in the tray as a NotificationCard).</p><p>Props: title (Label/M/medium, no place or time), avatar = Avatar props (someone else's event, size m, 32),</p><p>status warning|error (the status icon, 16, before the text, default none, no bar or glow: option A, muted),</p><p>secondaryAction / primaryAction = { label, onClick } (both Secondary S since a notification never adds a Primary, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>;</p><p>add iconLeft, e.g. Undo → 'arrow-back-up'),</p><p>onClose (the close icon-button, &quot;Dismiss&quot;, showClose=false hides it). children = one body line, only when it helps (was title only); it starts under the title.</p><p>Progress toast (F-5 B, <a href="../kit/guide/rules.html#r-8-23">rule 8.23</a>: what is running and how far): title = what is running (&quot;Re-scoring 1,621 investments…&quot;),</p><p>progress = { value 0–100, valueText (e.g. &quot;520 of 1,240&quot;, replaces the %), indeterminate } draws the kit ProgressBar under the text</p><p>(its accessible name is the title, announced politely at 25 / 50 / 75 / 100 %), onCancel adds a Secondary S &quot;Cancel&quot; (cancelLabel) before</p><p>any other action. Through IFS.toast it stays until the job ends (the page closes it or shows the result toast) or the user closes it;</p><p>IFS.toast.update(id, { progress }) moves the bar.</p><p>Use IFS.toast({...same props, duration}) to show one top-end (timing: <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>). The ToastNotification has no live role of its own: the</p><p>message reaches screen readers through IFS.announce (the always-present live regions, <a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>), so it is never read twice or missed.</p><pre class="d-code"><code>function ToastNotification({ title, children, avatar, status: s, secondaryAction, primaryAction, progress, onCancel, cancelLabel = 'Cancel', onClose, showClose = true, className, ...rest })</code></pre></div></details>
   </section>
 
 
@@ -113,22 +113,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612151907"></script>
-<script src="../data/components.js?v=202612151907"></script>
+<script src="../data/tokens.js?v=202612170333"></script>
+<script src="../data/components.js?v=202612170333"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612151907"></script>
-<script src="../assets/shell.js?v=202612151907"></script>
-<script src="../assets/gallery.js?v=202612151907"></script>
-<script src="../assets/curated.js?v=202612151907"></script>
-<script src="../assets/components.js?v=202612151907"></script>
+<script src="../assets/decided-icons.js?v=202612170333"></script>
+<script src="../assets/shell.js?v=202612170333"></script>
+<script src="../assets/gallery.js?v=202612170333"></script>
+<script src="../assets/curated.js?v=202612170333"></script>
+<script src="../assets/components.js?v=202612170333"></script>
 <script src="../assets/../data/pages/toast-notification.js"></script>
-<script src="../assets/component-page.js?v=202612151907"></script>
+<script src="../assets/component-page.js?v=202612170333"></script>
 </body>
 </html>

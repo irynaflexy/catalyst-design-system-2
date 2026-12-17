@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612151907">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612151907">
+<link rel="stylesheet" href="../assets/light.css?v=202612170333">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170333">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612151907">
-<link rel="stylesheet" href="../assets/components.css?v=202612151907">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612151907">
+<link rel="stylesheet" href="../assets/site.css?v=202612170333">
+<link rel="stylesheet" href="../assets/components.css?v=202612170333">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612170333">
 </head>
 <body data-root="../" data-page="menu" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">4 · Containers and overlays</a></div>
     <h1>Menu</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.1.0)</span><span><code>IFS.Menu</code></span><span>Figma: single-select-list-molecule (445715ff…</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.Menu</code></span><span>Figma: single-select-list-molecule (445715ff…</span></div>
     <p class="d-lead">The shared list that Select, MultiSelect, Combobox and menu buttons open: items, groups, dividers, checks and keyboard. It is not placed on its own; use it through one of those.</p>
     <div id="review-slot" data-component="Menu"></div>
   </header>
@@ -55,7 +55,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Small anchored list, picker or mini-form; not Tooltip, Drawer.</li><li>The one shared list: the items, groups, dividers, checks and keys that menu buttons (<a href="menu.html">Menu</a> with a <code>trigger</code> or <code>more</code>), <a href="select.html">Select</a>, <a href="multi-select.html">MultiSelect</a> and <a href="combobox.html">Combobox</a> open; it sits with <a href="popover.html">Popover</a> among the containers and overlays. Rules 14.9 (the list), 9.7 (keys), 3.8 (offsets). Figma: <code>single-select-list-molecule</code> and <code>-atom</code> (Selection).</li><li>The option popup. Group headers only when the list mixes kinds or sources (Recent / Suggested / Results).</li><li>One option row in a single-select popup: the shared Menu list row (see <code>menu · Menu</code> under Surfaces).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Options (3-E, 3-E4, 3-E5): 1 line, or 2 lines with a <code>description</code> (pick by content, size <code>l</code> for descriptions); text in <code>--color-text</code> at rest, on hover and when picked; only the row fill marks hover (<code>--color-state-menu-hover</code>: Dark white 20, Light the normal hover) and only the check marks the pick, on the first line of a 2-line row; descriptions <code>--color-text-soft</code>, unchanged on hover.</li><li>Groups (3-E, 3-E2): <code>{ title }</code> draws a list group title (12 bold capitals, tracking +0.3, <code>--color-text-group-title</code>: Dark #999, Light core 450, extra space above, not hoverable) and the list adds a divider before every group title but the first.</li><li>Trigger: gets <code>aria-haspopup=&quot;menu&quot;</code> and <code>aria-expanded</code>; its open look is the menu trigger open look (buttons).</li><li>Overflow icon (DD-U6): <code>more</code> draws the horizontal ⋯ (<code>system-dots-horizont</code>), as every kit overflow; Figma's vertical ⋮ swaps to ⋯ in the Figma pass.</li><li>Code: the shared Menu list (the full entry is <code>menu · Menu</code> under Surfaces): <a href="select.html">Select</a>, <a href="multi-select.html">MultiSelect</a> and <a href="combobox.html">Combobox</a> open it as their option list, menu buttons as a command menu anchored to a trigger (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>, sizes and the 4 offset <a href="../kit/guide/rules.html#r-3-8">rule 3.8</a>). Motion: the list opens with a 2 drop in 100 and fades out in 50 (<a href="../kit/guide/rules.html#r-5-1">rule 5.1</a>). Items take an icon, shortcut, description (a 2-line option), danger, disabled with a reason, a selected check, dividers, group titles and submenus; <a href="select.html">Select</a> options take <code>description</code> and <code>{ title }</code> groups too. Pattern helpers such as SplitButton are built on it.</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Small anchored list, picker or mini-form; not Tooltip, Drawer.</li><li>The one shared list: the items, groups, dividers, checks and keys that menu buttons (<a href="menu.html">Menu</a> with a <code>trigger</code> or <code>more</code>), <a href="select.html">Select</a>, <a href="multi-select.html">MultiSelect</a> and <a href="combobox.html">Combobox</a> open; it sits with <a href="popover.html">Popover</a> among the containers and overlays. Rules 14.9 (the list), 9.7 (keys), 3.8 (offsets). Figma: <code>single-select-list-molecule</code> and <code>-atom</code> (Selection).</li><li>The option popup. Group headers only when the list mixes kinds or sources (Recent / Suggested / Results).</li><li>One option row in a single-select popup: the shared Menu list row (see <code>menu · Menu</code> under Surfaces).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Options (3-E, 3-E4, 3-E5): 1 line, or 2 lines with a <code>description</code> (pick by content, size <code>l</code> for descriptions); text in <code>--color-text</code> at rest, on hover and when picked; only the row fill marks hover (<code>--color-state-menu-hover</code>: Dark white 20, Light the normal hover) and only the check marks the pick, on the first line of a 2-line row; descriptions <code>--color-text-soft</code>, unchanged on hover.</li><li>Groups (3-E, 3-E2): <code>{ title }</code> draws a list group title (12 bold capitals, tracking +0.3, <code>--color-text-group-title</code>: Dark #999, Light core 400, extra space above, not hoverable) and the list adds a divider before every group title but the first.</li><li>Trigger: gets <code>aria-haspopup=&quot;menu&quot;</code> and <code>aria-expanded</code>; its open look is the menu trigger open look (buttons).</li><li>Overflow icon (DD-U6): <code>more</code> draws the horizontal ⋯ (<code>system-dots-horizont</code>), as every kit overflow; Figma's vertical ⋮ swaps to ⋯ in the Figma pass.</li><li>Code: the shared Menu list (the full entry is <code>menu · Menu</code> under Surfaces): <a href="select.html">Select</a>, <a href="multi-select.html">MultiSelect</a> and <a href="combobox.html">Combobox</a> open it as their option list, menu buttons as a command menu anchored to a trigger (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>, sizes and the 4 offset <a href="../kit/guide/rules.html#r-3-8">rule 3.8</a>). Motion: the list opens with a 2 drop in 100 and fades out in 50 (<a href="../kit/guide/rules.html#r-5-1">rule 5.1</a>). Items take an icon, shortcut, description (a 2-line option), danger, disabled with a reason, a selected check, dividers, group titles and submenus; <a href="select.html">Select</a> options take <code>description</code> and <code>{ title }</code> groups too. Pattern helpers such as SplitButton are built on it.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -117,22 +117,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612151907"></script>
-<script src="../data/components.js?v=202612151907"></script>
+<script src="../data/tokens.js?v=202612170333"></script>
+<script src="../data/components.js?v=202612170333"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612151907"></script>
-<script src="../assets/shell.js?v=202612151907"></script>
-<script src="../assets/gallery.js?v=202612151907"></script>
-<script src="../assets/curated.js?v=202612151907"></script>
-<script src="../assets/components.js?v=202612151907"></script>
+<script src="../assets/decided-icons.js?v=202612170333"></script>
+<script src="../assets/shell.js?v=202612170333"></script>
+<script src="../assets/gallery.js?v=202612170333"></script>
+<script src="../assets/curated.js?v=202612170333"></script>
+<script src="../assets/components.js?v=202612170333"></script>
 <script src="../assets/../data/pages/menu.js"></script>
-<script src="../assets/component-page.js?v=202612151907"></script>
+<script src="../assets/component-page.js?v=202612170333"></script>
 </body>
 </html>

@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612151907">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612151907">
+<link rel="stylesheet" href="../assets/light.css?v=202612170333">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170333">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612151907">
-<link rel="stylesheet" href="../assets/components.css?v=202612151907">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612151907">
+<link rel="stylesheet" href="../assets/site.css?v=202612170333">
+<link rel="stylesheet" href="../assets/components.css?v=202612170333">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612170333">
 </head>
 <body data-root="../" data-page="user-message" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#cooper">9 · Cooper (AI)</a></div>
     <h1>User message</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.UserMessage</code></span><span>Figma: user-message-molecule (24d3417689866a2cd7c3af335c0d617a276587e1) — &quot;user-message-bubble&quot;.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.UserMessage</code></span><span>Figma: user-message-molecule (24d3417689866a2cd7c3af335c0d617a276587e1) — &quot;user-message-bubble&quot;.</span></div>
     <p class="d-lead">A message the person sent to Cooper.</p>
     <div id="review-slot" data-component="UserMessage"></div>
   </header>
@@ -92,8 +92,8 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>message text</td></tr><tr><td><code>size</code></td><td><span class="d-softer">—</span></td><td>inline|multi (default: inline for short one-line text — Figma Size=Inline is a pill, &gt;1 line is --radius-control 4)</td></tr><tr><td><code>onEdit</code></td><td><span class="d-softer">—</span></td><td>(text) (shows edit on hover, Figma State=editing has Cancel / Save)</td></tr><tr><td><code>onCopy</code></td><td><span class="d-softer">—</span></td><td>copy on hover</td></tr><tr><td><code>editing</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultEditing</code></td><td><code>false</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onEditingChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.UserMessage</code></summary><div class="d-kitnotes"><p>Figma: user-message-molecule (24d3417689866a2cd7c3af335c0d617a276587e1) — &quot;user-message-bubble&quot; (12:263541).</p><p>Props: children = message text, size inline|multi (default: inline for short one-line text — Figma Size=Inline is a pill,</p><p>&gt;1 line is --radius-control 4), onEdit(text) (shows edit on hover, Figma State=editing has Cancel / Save), onCopy (copy on hover),</p><p>editing / defaultEditing / onEditingChange, state hover (gallery).</p><pre class="d-code"><code>function UserMessage({ children, size, onEdit, onCopy, editing, defaultEditing = false, onEditingChange, state, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>message text</td></tr><tr><td><code>size</code></td><td><span class="d-softer">—</span></td><td>inline|multi (default: inline for short one-line text — Figma Size=Inline is a pill, &gt;1 line is --radius-control 4)</td></tr><tr><td><code>time</code></td><td><span class="d-softer">—</span></td><td>(the sent time, shown with Copy and Edit under the bubble on hover, CooperChat stamps it). the sent time shown under a user message (CO-U3 B): the viewer's locale, hour and minute</td></tr><tr><td><code>onEdit</code></td><td><span class="d-softer">—</span></td><td>(text) (shows edit on hover, Figma State=editing has Cancel / Save)</td></tr><tr><td><code>onCopy</code></td><td><span class="d-softer">—</span></td><td>copy on hover</td></tr><tr><td><code>editing</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultEditing</code></td><td><code>false</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onEditingChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.UserMessage</code></summary><div class="d-kitnotes"><p>Figma: user-message-molecule (24d3417689866a2cd7c3af335c0d617a276587e1) — &quot;user-message-bubble&quot; (12:263541).</p><p>Props: children = message text, size inline|multi (default: inline for short one-line text — Figma Size=Inline is a pill,</p><p>&gt;1 line is --radius-control 4), onEdit(text) (shows edit on hover, Figma State=editing has Cancel / Save), onCopy (copy on hover),</p><p>editing / defaultEditing / onEditingChange, state hover (gallery), time (the sent time, shown with Copy and Edit under the bubble on hover, CooperChat stamps it).</p><p>the sent time shown under a user message (CO-U3 B): the viewer's locale, hour and minute</p><pre class="d-code"><code>function UserMessage({ children, size, time, onEdit, onCopy, editing, defaultEditing = false, onEditingChange, state, className, ...rest })</code></pre></div></details>
   </section>
 
 
@@ -112,22 +112,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612151907"></script>
-<script src="../data/components.js?v=202612151907"></script>
+<script src="../data/tokens.js?v=202612170333"></script>
+<script src="../data/components.js?v=202612170333"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612151907"></script>
-<script src="../assets/shell.js?v=202612151907"></script>
-<script src="../assets/gallery.js?v=202612151907"></script>
-<script src="../assets/curated.js?v=202612151907"></script>
-<script src="../assets/components.js?v=202612151907"></script>
+<script src="../assets/decided-icons.js?v=202612170333"></script>
+<script src="../assets/shell.js?v=202612170333"></script>
+<script src="../assets/gallery.js?v=202612170333"></script>
+<script src="../assets/curated.js?v=202612170333"></script>
+<script src="../assets/components.js?v=202612170333"></script>
 <script src="../assets/../data/pages/user-message.js"></script>
-<script src="../assets/component-page.js?v=202612151907"></script>
+<script src="../assets/component-page.js?v=202612170333"></script>
 </body>
 </html>

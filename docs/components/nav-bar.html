@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612151907">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612151907">
+<link rel="stylesheet" href="../assets/light.css?v=202612170333">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170333">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612151907">
-<link rel="stylesheet" href="../assets/components.css?v=202612151907">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612151907">
+<link rel="stylesheet" href="../assets/site.css?v=202612170333">
+<link rel="stylesheet" href="../assets/components.css?v=202612170333">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612170333">
 </head>
 <body data-root="../" data-page="nav-bar" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">3 · Navigation</a></div>
     <h1>Nav bar</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.NavBar</code></span><span>Figma: global-header / nav-bar-organism Type=Default</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.NavBar</code></span><span>Figma: global-header / nav-bar-organism Type=Default</span></div>
     <p class="d-lead">Level 1 navigation between product stages; one on every screen (Nav bar pattern).</p>
     <div id="review-slot" data-component="NavBar"></div>
   </header>
@@ -55,7 +55,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Stages / a stage's sections or one entity's own pages (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>); not Tabs.</li><li>Level 1 navigation between product stages; one on every screen (Nav bar pattern).</li></ul></div></div>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Stages / a stage's sections or one entity's own pages (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>); not Tabs.</li><li>Level 1 navigation between product stages; one on every screen (Nav bar pattern). The logo is a link to Home (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>): <code>logoHref</code>, or with none it selects the first stage like its tab; <code>onLogo</code> replaces that; it is named “Home”.</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -102,8 +102,8 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>stages</code></td><td><code>DEFAULT_STAGES</code></td><td>[{ value, label, disabled, href }] (href: the stage tab is a link, 4-A)</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>collapsed</code></td><td><span class="d-softer">—</span></td><td>force true/false; omit = by width</td></tr><tr><td><code>collapseBelow</code></td><td><code>800</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>menuOpen</code></td><td><span class="d-softer">—</span></td><td>the collapsed list</td></tr><tr><td><code>defaultMenuOpen</code></td><td><code>false</code></td><td>the collapsed list</td></tr><tr><td><code>onMenuOpenChange</code></td><td><span class="d-softer">—</span></td><td>the collapsed list</td></tr><tr><td><code>menuLabel</code></td><td><code>Stages</code></td><td>default &quot;Stages&quot;</td></tr><tr><td><code>logo</code></td><td><span class="d-softer">—</span></td><td>node; defaults to IFS.Logo</td></tr><tr><td><code>onSearch</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onSettings</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onNotifications</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>hasNotifications</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>notificationsOpen</code></td><td><span class="d-softer">—</span></td><td>the tray is open: the bell takes the open look, --color-state-control-open, with aria-haspopup=dialog + aria-expanded; owner Dec 10</td></tr><tr><td><code>user</code></td><td><span class="d-softer">—</span></td><td>{ initials, name } or avatar (node)</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>node</td></tr><tr><td><code>actions</code></td><td><span class="d-softer">—</span></td><td>node: replaces the default search/settings/bell buttons</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.NavBar</code></summary><div class="d-kitnotes"><p>Stage values: home | value | explore | build | plan | results. The first stage is &quot;Home&quot; (was &quot;Command&quot;); 'command' stays accepted as an alias of 'home'.</p><p>Figma: global-header (69:3736) / nav-bar-organism (3412:29453) Type=Default, Collapsed (12:2340) and Collapsed opened (12:2352).</p><p>One bar. It collapses by its own width: below collapseBelow (px,</p><p>default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton ghost S, was secondary) that</p><p>opens a Menu of the stages with a check on the current one. The stage value is the same in both looks.</p><p>Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false, omit = by width),</p><p>collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default &quot;Stages&quot;),</p><p>logo (node, defaults to IFS.Logo), onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell</p><p>takes the open look, --color-state-control-open, with aria-haspopup=dialog + aria-expanded; owner),</p><p>user = { initials, name } or avatar (node), actions (node: replaces the default search/settings/bell buttons).</p><pre class="d-code"><code>function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collapsed, collapseBelow = 800, menuOpen, defaultMenuOpen = false, onMenuOpenChange, menuLabel = 'Stages', logo, onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen, user, avatar, actions, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>stages</code></td><td><code>DEFAULT_STAGES</code></td><td>[{ value, label, disabled, href }] (href: the stage tab is a link, 4-A)</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>collapsed</code></td><td><span class="d-softer">—</span></td><td>force true/false; omit = by width</td></tr><tr><td><code>collapseBelow</code></td><td><code>800</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>menuOpen</code></td><td><span class="d-softer">—</span></td><td>the collapsed list</td></tr><tr><td><code>defaultMenuOpen</code></td><td><code>false</code></td><td>the collapsed list</td></tr><tr><td><code>onMenuOpenChange</code></td><td><span class="d-softer">—</span></td><td>the collapsed list</td></tr><tr><td><code>menuLabel</code></td><td><code>Stages</code></td><td>default &quot;Stages&quot;</td></tr><tr><td><code>logo</code></td><td><span class="d-softer">—</span></td><td>node; defaults to IFS.Logo</td></tr><tr><td><code>logoHref</code></td><td><span class="d-softer">—</span></td><td>(<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>, with no logoHref it selects the first stage, Home, like its tab, onLogo(event) replaces that, the link is named “Home”)</td></tr><tr><td><code>onLogo</code></td><td><span class="d-softer">—</span></td><td>(<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>, with no logoHref it selects the first stage, Home, like its tab, onLogo(event) replaces that, the link is named “Home”)</td></tr><tr><td><code>onSearch</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onSettings</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onNotifications</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>hasNotifications</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>notificationsOpen</code></td><td><span class="d-softer">—</span></td><td>the tray is open: the bell takes the open look, --color-state-control-open, with aria-haspopup=dialog + aria-expanded; owner Dec 10</td></tr><tr><td><code>user</code></td><td><span class="d-softer">—</span></td><td>{ initials, name } or avatar (node)</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>node</td></tr><tr><td><code>actions</code></td><td><span class="d-softer">—</span></td><td>node: replaces the default search/settings/bell buttons</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.NavBar</code></summary><div class="d-kitnotes"><p>Stage values: home | value | explore | build | plan | results. The first stage is &quot;Home&quot; (was &quot;Command&quot;); 'command' stays accepted as an alias of 'home'.</p><p>Figma: global-header (69:3736) / nav-bar-organism (3412:29453) Type=Default, Collapsed (12:2340) and Collapsed opened (12:2352).</p><p>One bar. It collapses by its own width: below collapseBelow (px,</p><p>default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton ghost S, was secondary) that</p><p>opens a Menu of the stages with a check on the current one. The stage value is the same in both looks.</p><p>Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false, omit = by width),</p><p>collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default &quot;Stages&quot;),</p><p>logo (node, defaults to IFS.Logo), logoHref / onLogo (owner the logo is a link to Home, <a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>; with no logoHref it selects the</p><p>first stage, Home, like its tab; onLogo(event) replaces that; the link is named “Home”), onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell</p><p>takes the open look, --color-state-control-open, with aria-haspopup=dialog + aria-expanded; owner),</p><p>user = { initials, name } or avatar (node), actions (node: replaces the default search/settings/bell buttons).</p><pre class="d-code"><code>function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collapsed, collapseBelow = 800, menuOpen, defaultMenuOpen = false, onMenuOpenChange, menuLabel = 'Stages', logo, logoHref, onLogo, onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen, user, avatar, actions, className, ...rest })</code></pre></div></details>
   </section>
 
 
@@ -116,28 +116,28 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false, omit = by width),</li><li>takes the open look, --color-state-control-open, with aria-haspopup=dialog + aria-expanded; owner),</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false, omit = by width),</li><li>first stage, Home, like its tab; onLogo(event) replaces that; the link is named “Home”), onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell</li><li>takes the open look, --color-state-control-open, with aria-haspopup=dialog + aria-expanded; owner),</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612151907"></script>
-<script src="../data/components.js?v=202612151907"></script>
+<script src="../data/tokens.js?v=202612170333"></script>
+<script src="../data/components.js?v=202612170333"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612151907"></script>
-<script src="../assets/shell.js?v=202612151907"></script>
-<script src="../assets/gallery.js?v=202612151907"></script>
-<script src="../assets/curated.js?v=202612151907"></script>
-<script src="../assets/components.js?v=202612151907"></script>
+<script src="../assets/decided-icons.js?v=202612170333"></script>
+<script src="../assets/shell.js?v=202612170333"></script>
+<script src="../assets/gallery.js?v=202612170333"></script>
+<script src="../assets/curated.js?v=202612170333"></script>
+<script src="../assets/components.js?v=202612170333"></script>
 <script src="../assets/../data/pages/nav-bar.js"></script>
-<script src="../assets/component-page.js?v=202612151907"></script>
+<script src="../assets/component-page.js?v=202612170333"></script>
 </body>
 </html>

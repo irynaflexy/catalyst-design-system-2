@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612151907">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612151907">
+<link rel="stylesheet" href="../assets/light.css?v=202612170333">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170333">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612151907">
-<link rel="stylesheet" href="../assets/components.css?v=202612151907">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612151907">
+<link rel="stylesheet" href="../assets/site.css?v=202612170333">
+<link rel="stylesheet" href="../assets/components.css?v=202612170333">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612170333">
 </head>
 <body data-root="../" data-page="source-card" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#workflows">11 · Workflow</a></div>
     <h1>Source card</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.SourceCard</code></span><span>Figma: source-card (fafdbabda4e12538ef46da239997daad283c2291</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.SourceCard</code></span><span>Figma: source-card (fafdbabda4e12538ef46da239997daad283c2291</span></div>
     <p class="d-lead">Evidence/source behind a Cooper answer.</p>
     <div id="review-slot" data-component="SourceCard"></div>
   </header>
@@ -55,7 +55,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Evidence/source behind a Cooper answer. <code>date</code> sits at the end of the head row in soft text; <code>content=&quot;image&quot;</code> shows <code>src</code> with required <code>alt</code> (a map thumbnail comes with the phase 2 Explore panels).</li></ul></div></div>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Evidence/source behind a Cooper answer. <b>Order:</b> the finding first (<code>finding</code>, what the source led to, e.g. “Aging asset risk increasing”: Label/M/medium, <code>--color-text</code>), then the excerpt in <code>--color-text-soft</code>, then the source last, its name and icons soft at rest (<code>--color-text-soft</code>, <code>--color-icon-soft</code>). The finding is a title, not a badge: no blue, it isn’t a link. <code>badge</code> is the old name of <code>finding</code> (until 3.0). The source name is a Tertiary S <a href="link-button.html">LinkButton</a> (2.1.1, 12-C B): pass <code>href</code> and it opens the document in a new tab with the external icon; a long name ends in an ellipsis (full name in the tooltip). <code>onOpen</code> without <code>href</code> keeps a Tertiary S Button, only for a source that opens on this screen. <code>date</code> sits at the end of the source row in soft text; <code>content=&quot;image&quot;</code> shows <code>src</code> with required <code>alt</code> (a map thumbnail comes with the phase 2 Explore panels).</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -80,7 +80,7 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="link-button.html">LinkButton</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
   </section>
   </div>
 
@@ -92,8 +92,8 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>file</code></td><td>file|user (Figma Type) — file: <code>title</code> on a Tertiary S button (icon, default system-file, null = label only)</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>icon</code></td><td><code>system-file</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onOpen</code></td><td><span class="d-softer">—</span></td><td>opens the source</td></tr><tr><td><code>user</code></td><td><span class="d-softer">—</span></td><td><code>user</code> = Avatar props ({ name, initials, type }) + name (Heading/H3/medium). content quote|text (Figma Content: quote = left rule + inset, text = plain paragraph)</td></tr><tr><td><code>content</code></td><td><code>quote</code></td><td>quote|text (Figma Content: quote = left rule + inset, text = plain paragraph)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>the excerpt</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>label (or { label, icon }) of the claim it supports (badge-atom black S, info colour, system-access-point)</td></tr><tr><td><code>date</code></td><td><span class="d-softer">—</span></td><td>(Figma refresh): when the source is from, at the end of the head row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)</td></tr><tr><td><code>src</code></td><td><span class="d-softer">—</span></td><td>+ alt (required, the image is the evidence)</td></tr><tr><td><code>alt</code></td><td><span class="d-softer">—</span></td><td>required; the image is the evidence</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>(Figma Loading=True skeleton). date (Figma refresh): when the source is from, at the end of the head row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.SourceCard</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: source-card (fafdbabda4e12538ef46da239997daad283c2291, IFS DS 1440:5362). The Patterns file instances older copies</p><p>of the set: &quot;Property 1=Default&quot; (file + quote + badge, 12:192928), &quot;Variant2&quot; (file + plain text + badge, 12:192934),</p><p>&quot;Variant3&quot; (user + quote, 31:74319) and a second &quot;source card&quot; set &quot;State=Default&quot; (label + quote, 31:74840).</p><p>One piece of evidence behind a Cooper value: where it came from, what it says, and what it supports.</p><p>Props: type file|user (Figma Type) — file: <code>title</code> on a Tertiary S button (icon, default system-file, null = label only),</p><p>onOpen opens the source; user: <code>user</code> = Avatar props ({ name, initials, type }) + name (Heading/H3/medium).</p><p>content quote|text (Figma Content: quote = left rule + inset, text = plain paragraph), children = the excerpt,</p><p>badge = label (or { label, icon }) of the claim it supports (badge-atom black S, info colour, system-access-point),</p><p>loading (Figma Loading=True skeleton).</p><p>date (Figma refresh): when the source is from, at the end of the head row in soft text (a Date goes through IFS.format.date).</p><p>content=&quot;image&quot;: src + alt (required, the image is the evidence), children = an optional caption under it. A map thumbnail waits</p><p>for the phase 2 Explore panels.</p><pre class="d-code"><code>function SourceCard({ type = 'file', title, icon = 'system-file', onOpen, user, content = 'quote', children, badge, date, src, alt, loading, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>file</code></td><td>file|user (Figma Type) — file: <code>title</code> on a Tertiary S LinkButton (12-C B, so <code>href</code> = the document, opened in a new tab with the external icon, icon default system-file, null = label only).</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>icon</code></td><td><code>system-file</code></td><td>default system-file</td></tr><tr><td><code>href</code></td><td><span class="d-softer">—</span></td><td>keeps a Tertiary S Button, only for a source that opens on this screen</td></tr><tr><td><code>onOpen</code></td><td><span class="d-softer">—</span></td><td>without href keeps a Tertiary S Button, only for a source that opens on this screen</td></tr><tr><td><code>user</code></td><td><span class="d-softer">—</span></td><td><code>user</code> = Avatar props ({ name, initials, type }) + name (Heading/H3/medium). content quote|text (Figma Content: quote = left rule + inset, text = plain paragraph)</td></tr><tr><td><code>content</code></td><td><code>quote</code></td><td>quote|text (Figma Content: quote = left rule + inset, text = plain paragraph)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>the excerpt</td></tr><tr><td><code>finding</code></td><td><span class="d-softer">—</span></td><td>what the source led to: the card's title, Label/M/medium, first; then the excerpt in soft text; then the source (file button or person, + date) last, its name and icons soft at rest. <code>badge</code> is the old name of finding (string or { label }), kept until 3.0; Figma's info badge with system-access-point is gone (a finding is not a link, so no blue). loading (Figma Loading=True skeleton).</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>with system-access-point is gone (a finding is not a link, so no blue). loading (Figma Loading=True skeleton). date (Figma refresh): when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)</td></tr><tr><td><code>date</code></td><td><span class="d-softer">—</span></td><td>(Figma refresh): when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)</td></tr><tr><td><code>src</code></td><td><span class="d-softer">—</span></td><td>+ alt (required, the image is the evidence)</td></tr><tr><td><code>alt</code></td><td><span class="d-softer">—</span></td><td>required; the image is the evidence</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>(Figma Loading=True skeleton). date (Figma refresh): when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.SourceCard</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: source-card (fafdbabda4e12538ef46da239997daad283c2291, IFS DS 1440:5362). The Patterns file instances older copies</p><p>of the set: &quot;Property 1=Default&quot; (file + quote + badge, 12:192928), &quot;Variant2&quot; (file + plain text + badge, 12:192934),</p><p>&quot;Variant3&quot; (user + quote, 31:74319) and a second &quot;source card&quot; set &quot;State=Default&quot; (label + quote, 31:74840).</p><p>One piece of evidence behind a Cooper value: where it came from, what it says, and what it supports.</p><p>Props: type file|user (Figma Type) — file: <code>title</code> on a Tertiary S LinkButton (12-C B, owner opening a source is a move to</p><p>it, so <code>href</code> = the document, opened in a new tab with the external icon; icon default system-file, null = label only). A long name</p><p>ends in an ellipsis inside the card (full name in the tooltip). onOpen without href keeps a Tertiary S Button, only for a source that</p><p>opens on this screen; user: <code>user</code> = Avatar props ({ name, initials, type }) + name (Heading/H3/medium).</p><p>content quote|text (Figma Content: quote = left rule + inset, text = plain paragraph), children = the excerpt,</p><p>finding = what the source led to: the card's title, Label/M/medium, first; then the excerpt in soft text; then the</p><p>source (file button or person, + date) last, its name and icons soft at rest. <code>badge</code> is the old name of finding (string or { label }),</p><p>kept until 3.0; Figma's info badge with system-access-point is gone (a finding is not a link, so no blue).</p><p>loading (Figma Loading=True skeleton).</p><p>date (Figma refresh): when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date).</p><p>content=&quot;image&quot;: src + alt (required, the image is the evidence), children = an optional caption under it. A map thumbnail waits</p><p>for the phase 2 Explore panels.</p><pre class="d-code"><code>function SourceCard({ type = 'file', title, icon = 'system-file', href, onOpen, user, content = 'quote', children, finding, badge, date, src, alt, loading, className, ...rest })</code></pre></div></details>
   </section>
 
 
@@ -106,28 +106,28 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>of the set: &quot;Property 1=Default&quot; (file + quote + badge, 12:192928), &quot;Variant2&quot; (file + plain text + badge, 12:192934),</li><li>&quot;Variant3&quot; (user + quote, 31:74319) and a second &quot;source card&quot; set &quot;State=Default&quot; (label + quote, 31:74840).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>of the set: &quot;Property 1=Default&quot; (file + quote + badge, 12:192928), &quot;Variant2&quot; (file + plain text + badge, 12:192934),</li><li>&quot;Variant3&quot; (user + quote, 31:74319) and a second &quot;source card&quot; set &quot;State=Default&quot; (label + quote, 31:74840).</li><li>it, so <code>href</code> = the document, opened in a new tab with the external icon; icon default system-file, null = label only). A long name</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612151907"></script>
-<script src="../data/components.js?v=202612151907"></script>
+<script src="../data/tokens.js?v=202612170333"></script>
+<script src="../data/components.js?v=202612170333"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612151907"></script>
-<script src="../assets/shell.js?v=202612151907"></script>
-<script src="../assets/gallery.js?v=202612151907"></script>
-<script src="../assets/curated.js?v=202612151907"></script>
-<script src="../assets/components.js?v=202612151907"></script>
+<script src="../assets/decided-icons.js?v=202612170333"></script>
+<script src="../assets/shell.js?v=202612170333"></script>
+<script src="../assets/gallery.js?v=202612170333"></script>
+<script src="../assets/curated.js?v=202612170333"></script>
+<script src="../assets/components.js?v=202612170333"></script>
 <script src="../assets/../data/pages/source-card.js"></script>
-<script src="../assets/component-page.js?v=202612151907"></script>
+<script src="../assets/component-page.js?v=202612170333"></script>
 </body>
 </html>

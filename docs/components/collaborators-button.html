@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612151907">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612151907">
+<link rel="stylesheet" href="../assets/light.css?v=202612170333">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170333">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612151907">
-<link rel="stylesheet" href="../assets/components.css?v=202612151907">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612151907">
+<link rel="stylesheet" href="../assets/site.css?v=202612170333">
+<link rel="stylesheet" href="../assets/components.css?v=202612170333">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612170333">
 </head>
 <body data-root="../" data-page="collaborators-button" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#pattern-parts">10 · Collaboration and comments</a></div>
     <h1>Collaborators button</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.CollaboratorsButton</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.CollaboratorsButton</code></span></div>
     <p class="d-lead">The collaborators button in a header: faces and a count.</p>
     <div id="review-slot" data-component="CollaboratorsButton"></div>
   </header>
@@ -113,8 +113,8 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>accepted</code></td><td><code>1</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>invited</code></td><td><code>1</code></td><td>(both include owner only = 1/1), plus Button props (onClick…).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.CollaboratorsButton</code></summary><div class="d-kitnotes"><p>───────────────────────────── CollaboratorsButton ─────────────────────────────</p><p>Pattern component: the &quot;who's in&quot; indicator in the page header — button Tertiary S, users-group icon, &quot;accepted/invited&quot;.</p><p>Props: accepted, invited (both include owner only = 1/1), plus Button props (onClick…).</p><pre class="d-code"><code>function CollaboratorsButton({ accepted = 1, invited = 1, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>accepted</code></td><td><code>1</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>invited</code></td><td><code>1</code></td><td>(both include owner only = 1/1), plus Button props (onClick…). online (11-E B): people in the file now; shown as faces (AvatarGroup XS, up to 3, then &quot;+N&quot;) before the button.</td></tr><tr><td><code>online</code></td><td><span class="d-softer">—</span></td><td>(11-E B): people in the file now; shown as faces (AvatarGroup XS, up to 3, then &quot;+N&quot;) before the button.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.CollaboratorsButton</code></summary><div class="d-kitnotes"><p>───────────────────────────── CollaboratorsButton ─────────────────────────────</p><p>Pattern component: the &quot;who's in&quot; indicator in the page header — button Tertiary S, users-group icon, &quot;accepted/invited&quot;.</p><p>Props: accepted, invited (both include owner only = 1/1), plus Button props (onClick…).</p><p>online (11-E B): people in the file now; shown as faces (AvatarGroup XS, up to 3, then &quot;+N&quot;) before the button.</p><p>Hover a face for its name; &quot;+N&quot; opens the list of the rest.</p><pre class="d-code"><code>function CollaboratorsButton({ accepted = 1, invited = 1, online, className, ...rest })</code></pre></div></details>
   </section>
 
 
@@ -133,23 +133,23 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612151907"></script>
-<script src="../data/components.js?v=202612151907"></script>
+<script src="../data/tokens.js?v=202612170333"></script>
+<script src="../data/components.js?v=202612170333"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612151907"></script>
-<script src="../assets/shell.js?v=202612151907"></script>
-<script src="../assets/gallery.js?v=202612151907"></script>
-<script src="../assets/curated.js?v=202612151907"></script>
-<script src="../assets/components.js?v=202612151907"></script>
+<script src="../assets/decided-icons.js?v=202612170333"></script>
+<script src="../assets/shell.js?v=202612170333"></script>
+<script src="../assets/gallery.js?v=202612170333"></script>
+<script src="../assets/curated.js?v=202612170333"></script>
+<script src="../assets/components.js?v=202612170333"></script>
 <script src="../assets/../data/pages/collaborators-button.js"></script>
-<script src="../assets/button-family.js?v=202612151907"></script>
-<script src="../assets/component-page.js?v=202612151907"></script>
+<script src="../assets/button-family.js?v=202612170333"></script>
+<script src="../assets/component-page.js?v=202612170333"></script>
 </body>
 </html>

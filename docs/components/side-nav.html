@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612151907">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612151907">
+<link rel="stylesheet" href="../assets/light.css?v=202612170333">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170333">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612151907">
-<link rel="stylesheet" href="../assets/components.css?v=202612151907">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612151907">
+<link rel="stylesheet" href="../assets/site.css?v=202612170333">
+<link rel="stylesheet" href="../assets/components.css?v=202612170333">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612170333">
 </head>
 <body data-root="../" data-page="side-nav" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">3 · Navigation</a></div>
     <h1>Side nav</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.SideNav</code></span><span>Figma: navigation-panel-organism — the Level-2 sidebar (sidebar-pattern 4482:99996 is this filled in).</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.SideNav</code></span><span>Figma: navigation-panel-organism — the Level-2 sidebar (sidebar-pattern 4482:99996 is this filled in).</span></div>
     <p class="d-lead">Level 2 navigation (what it lists and when it shows: <a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>).</p>
     <div id="review-slot" data-component="SideNav"></div>
   </header>
@@ -55,7 +55,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Stages / a stage's sections or one entity's own pages (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>); not Tabs.</li><li>Level 2 navigation (what it lists and when it shows: <a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>). One sidebar for all levels; only the list changes. Only its header (level title + collapse) is sticky when the list scrolls (built NV-4). Exactly one item is current. Folding: <a href="../kit/guide/rules.html#r-3-19">rule 3.19</a>.</li><li>The ready-made L2 sidebar (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>); each stage or entity supplies its own page list.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Build: <a href="side-nav.html">SideNav</a> is the shell (title, collapse, sections with <a href="side-nav.html#nav-subtitle">NavSubtitle</a>, the Content slot); its rows are a <a href="tree.html">Tree</a> with no icons, 40 high (<code>size=&quot;m&quot;</code>, <code>--size-nav-row</code>). Items: <code>{ id, label, href, children, disabled, cooper, action }</code>; a row with <code>children</code> is a group (with <code>href</code> its label opens the page and only the caret opens it, without, the whole row opens it); <code>{ type: 'section', label, action, items }</code> is a titled section. The Plan folder tree is <code>SideNav icons size=&quot;s&quot;</code>. <code>type: 'submenu'</code> items and <a href="tree.html#side-nav-tree">SideNavTree</a> are deprecated until 3.0 (they warn once). <code>hasNew</code> (NV-U2) puts a dot on the collapsed rail's expand button for the rare case that a page inside changed; no default use.</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Stages / a stage's sections or one entity's own pages (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>); not Tabs.</li><li>Level 2 navigation (what it lists and when it shows: <a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>). One sidebar for all levels; only the list changes. Only its header (level title + collapse) is sticky when the list scrolls (built NV-4). Exactly one item is current. Folding: <a href="../kit/guide/rules.html#r-3-19">rule 3.19</a>. Expanded over the content (below md, 2.1.1, F-1 A owner): the floating glass as an over panel, <code>--color-surface-elevation-1</code> (Light <code>--color-surface-elevation-2</code>, white 85) + <code>--blur-glass</code>, so the page under it blurs instead of reading through (Light was fully see-through: nav text 2.30:1 over table text). Measured over a busy table: nav rows 12.6 Dark / 8.3 Light, the group title 7.1 / 5.6.</li><li>The ready-made L2 sidebar (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>); each stage or entity supplies its own page list.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Build: <a href="side-nav.html">SideNav</a> is the shell (title, collapse, sections with <a href="side-nav.html#nav-subtitle">NavSubtitle</a>, the Content slot); its rows are a <a href="tree.html">Tree</a> with no icons, 40 high (<code>size=&quot;m&quot;</code>, <code>--size-nav-row</code>). Items: <code>{ id, label, href, children, disabled, cooper, action }</code>; a row with <code>children</code> is a group (with <code>href</code> its label opens the page and only the caret opens it, without, the whole row opens it); <code>{ type: 'section', label, action, items }</code> is a titled section. The Plan folder tree is <code>SideNav icons size=&quot;s&quot;</code>. <code>type: 'submenu'</code> items and <a href="tree.html#side-nav-tree">SideNavTree</a> are deprecated until 3.0 (they warn once). <code>hasNew</code> (NV-U2) puts a dot on the collapsed rail's expand button for the rare case that a page inside changed; no default use.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -127,22 +127,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612151907"></script>
-<script src="../data/components.js?v=202612151907"></script>
+<script src="../data/tokens.js?v=202612170333"></script>
+<script src="../data/components.js?v=202612170333"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612151907"></script>
-<script src="../assets/shell.js?v=202612151907"></script>
-<script src="../assets/gallery.js?v=202612151907"></script>
-<script src="../assets/curated.js?v=202612151907"></script>
-<script src="../assets/components.js?v=202612151907"></script>
+<script src="../assets/decided-icons.js?v=202612170333"></script>
+<script src="../assets/shell.js?v=202612170333"></script>
+<script src="../assets/gallery.js?v=202612170333"></script>
+<script src="../assets/curated.js?v=202612170333"></script>
+<script src="../assets/components.js?v=202612170333"></script>
 <script src="../assets/../data/pages/side-nav.js"></script>
-<script src="../assets/component-page.js?v=202612151907"></script>
+<script src="../assets/component-page.js?v=202612170333"></script>
 </body>
 </html>

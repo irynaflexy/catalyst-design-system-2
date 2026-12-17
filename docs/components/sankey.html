@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612151907">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612151907">
+<link rel="stylesheet" href="../assets/light.css?v=202612170333">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170333">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612151907">
-<link rel="stylesheet" href="../assets/components.css?v=202612151907">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612151907">
+<link rel="stylesheet" href="../assets/site.css?v=202612170333">
+<link rel="stylesheet" href="../assets/components.css?v=202612170333">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612170333">
 </head>
 <body data-root="../" data-page="sankey" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">8 · Canvas and map</a></div>
     <h1>Sankey</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.Sankey</code></span><span>Figma: sankey-organism = column strip</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.Sankey</code></span><span>Figma: sankey-organism = column strip</span></div>
     <p class="d-lead">Flows between stages, drawn as bands between nodes.</p>
     <div id="review-slot" data-component="Sankey"></div>
   </header>
@@ -55,7 +55,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Flow: how a total splits through stages (budget allocation, value decomposition, goal → objective → model lineage); band width = value.</li><li>Column header for the Sankey canvas view.</li><li>Sankey canvas body; building block of <code>sankey-organism</code>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Figma refresh: <code>compact</code> (the 24-high strip, Figma Expanded=False) and the zoom ruler under the strip (<code>ruler</code>); column names in <code>--color-text-soft</code> (NV-15: at least 4.5:1 on page, card and card in card, Dark and Light); focus highlights a path as hover does and a source block is a tab stop; with <code>onNodeClick</code> nodes are buttons, Enter / Space; with more than one source block a period legend under the strip (each source's colour and <code>period</code>); the body scrolls when the content is taller than <code>height</code>, strip and Fit stay put; <code>node.disabled</code> is passed on.</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Flow: how a total splits through stages (budget allocation, value decomposition, goal → objective → model lineage); band width = value.</li><li>Column header for the Sankey canvas view.</li><li>Sankey canvas body; building block of <code>sankey-organism</code>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Bands (9-S1 D): see-through at <code>--color-data-viz-band-amount</code> (Dark 40%, Light 30%); the hovered path <code>--color-data-viz-band-amount-on</code> (60%), the others <code>--color-data-viz-band-amount-off</code> (15%). Bands stay under 3:1 by design: every value is written on the nodes, and a hidden flows table (from → to → value) gives them to screen readers.</li><li>Figma refresh: <code>compact</code> (the 24-high strip, Figma Expanded=False) and the zoom ruler under the strip (<code>ruler</code>); column names in <code>--color-text-soft</code> (NV-15: at least 4.5:1 on page, card and card in card, Dark and Light); focus highlights a path as hover does and a source block is a tab stop; with <code>onNodeClick</code> nodes are buttons, Enter / Space; with more than one source block a period legend under the strip (each source's colour and <code>period</code>); the body scrolls when the content is taller than <code>height</code>, strip and Fit stay put; <code>node.disabled</code> is passed on.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -118,22 +118,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612151907"></script>
-<script src="../data/components.js?v=202612151907"></script>
+<script src="../data/tokens.js?v=202612170333"></script>
+<script src="../data/components.js?v=202612170333"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612151907"></script>
-<script src="../assets/shell.js?v=202612151907"></script>
-<script src="../assets/gallery.js?v=202612151907"></script>
-<script src="../assets/curated.js?v=202612151907"></script>
-<script src="../assets/components.js?v=202612151907"></script>
+<script src="../assets/decided-icons.js?v=202612170333"></script>
+<script src="../assets/shell.js?v=202612170333"></script>
+<script src="../assets/gallery.js?v=202612170333"></script>
+<script src="../assets/curated.js?v=202612170333"></script>
+<script src="../assets/components.js?v=202612170333"></script>
 <script src="../assets/../data/pages/sankey.js"></script>
-<script src="../assets/component-page.js?v=202612151907"></script>
+<script src="../assets/component-page.js?v=202612170333"></script>
 </body>
 </html>

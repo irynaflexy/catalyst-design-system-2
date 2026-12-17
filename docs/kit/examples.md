@@ -88,12 +88,22 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ### ApprovalChain
 ```jsx
   IFS_GALLERY.push({ name: 'ApprovalChain', figma: 'approval-chain-timeline (1440:6174) (legacy) — built on activity-organism', render: () => <>
-    <Row label="interactive">
+    <Row label="interactive (actions turned on; Ari Lane replaced Lee Chen)">
       <Col w={432}>
         <ApprovalChain defaultSteps={[
           { state: 'success', name: 'Rowan Fischer', position: 'Investment owner', avatar: { initials: 'AL', type: 'purple' }, date: 'May 9', comment: 'Looks good to me.' },
-          { state: 'awaiting', name: 'Ari Lane', position: 'Finance lead', avatar: { initials: 'ZK', type: 'light-purple' } },
+          { state: 'awaiting', name: 'Ari Lane', position: 'Finance lead', avatar: { initials: 'ZK', type: 'light-purple' }, actions: true, replaced: { name: 'Lee Chen', avatar: { initials: 'LC', type: 'orange' } } },
           { state: 'empty', name: 'Parker Diaz', position: 'Portfolio manager', avatar: { initials: 'IG', type: 'blue' } },
+        ]} />
+      </Col>
+    </Row>
+    <Row label="stages (F-22 B): one group row per stage, an approved stage starts folded">
+      <Col w={432}>
+        <ApprovalChain stages={[
+          { id: 'tech', label: 'Technical review', steps: [{ state: 'success', name: 'Rowan Fischer', position: 'Asset engineer', avatar: { initials: 'AL', type: 'purple' }, date: 'May 9' }] },
+          { id: 'fin', label: 'Finance', steps: [
+            { state: 'awaiting', name: 'Ari Lane', position: 'Finance lead', avatar: { initials: 'ZK', type: 'light-purple' } },
+            { state: 'empty', name: 'Parker Diaz', position: 'Portfolio manager', avatar: { initials: 'IG', type: 'blue' } }] },
         ]} />
       </Col>
     </Row>
@@ -1020,6 +1030,12 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       { key: 'c', title: 'Counter', render: r => <IFS.Icon name="system-dots-horizont" size={16} /> }]}
       rows={[{ id: 1, a: 'Text', b: { name: 'Sam Okoro', description: 'Neighbouring asset manager', type: 'blue' } }]} />
     <div style={{ height: 24 }} />
+    {/* F-14 A: kind "currency" (IFS.format.money, end-aligned, tabular); format passes its options */}
+    <Table columns={[{ key: 'line', title: 'Line item', width: '1fr' }, { key: 'fy27', title: 'FY27', kind: 'currency', sortable: true }, { key: 'fy28', title: 'FY28 (full)', kind: 'currency', format: { compact: false } }]}
+      rows={[{ id: 1, line: 'Transformer T-101 replacement', fy27: 420000, fy28: 380000 }, { id: 2, line: 'Second incoming line', fy27: 610000, fy28: null }, { id: 3, line: 'Protection relays', fy27: 90000, fy28: 1250000 }]} />
+    <div style={{ height: 24 }} />
+    <EditableTableDemo />
+    <div style={{ height: 24 }} />
     <Table columns={columns.slice(0, 3)} rows={rows.slice(0, 3)} rowHeight={60}
       rowProps={r => (r.id === 2 ? { className: 'g-dim', style: { opacity: 0.4 }, 'data-row-id': r.id } : { 'data-row-id': r.id })} />
   </> });
@@ -1908,6 +1924,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <P900 title="Approval chain"><ActivityPanel layout="static" defaultVersions={Q1_VERSIONS} approvals={PENDING} defaultView="approvals" /></P900>
       <P900 title="Approval chain: filtered “Show me everyone who approved”"><ActivityPanel layout="static" defaultVersions={Q1_VERSIONS} approvals={PENDING} defaultView="approvals" defaultQuery="Show me everyone who approved" /></P900>
       <P900 title="Approval chain: empty"><ActivityPanel layout="static" defaultVersions={genVersions(P.singh, 1)} approvals={[]} defaultView="approvals" /></P900>
+      <P900 title="No versions yet: empty state, no search (K9, owner Dec 15)"><ActivityPanel layout="static" defaultVersions={[]} /></P900>
       <P900 title="Only version history (no approval chain)"><ActivityPanel layout="static" defaultVersions={Q1_VERSIONS} /></P900>
     </div>;
   } });
@@ -2594,8 +2611,8 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ### SourceCard
 ```jsx
   IFS_GALLERY.push({ name: 'SourceCard', figma: 'source-card (1440:5362)', render: () => <IFS.Stack gap="400">
-    <Row label="file · quote · badge (Default)"><div style={{ width: 354 }}><SourceCard {...FLAGGED_DOCS[0]} onOpen={noop} /></div></Row>
-    <Row label="file · text · badge (Variant2)"><div style={{ width: 354 }}><SourceCard {...DECISIONS[0]} onOpen={noop} /></div></Row>
+    <Row label="file · finding · quote (Default; Q2: finding first, source last)"><div style={{ width: 354 }}><SourceCard {...FLAGGED_DOCS[0]} href="#" /></div></Row>
+    <Row label="file · finding · text (Variant2)"><div style={{ width: 354 }}><SourceCard {...DECISIONS[0]} href="#" /></div></Row>
     <Row label="user · quote (Variant3)"><div style={{ width: 354 }}><SourceCard {...CONSIDERED[0]} /></div></Row>
     <Row label="label only · quote (State=Default)"><div style={{ width: 354 }}><SourceCard {...FLAGGED_SYSTEMS[0]} /></div></Row>
     <Row label="loading"><div style={{ width: 354 }}><SourceCard loading /></div></Row>
@@ -2722,7 +2739,10 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     const shown = NOTIFS.filter(n => tab === 'All' || n.category === tab);
     return (
       <div style={{ height: 760, display: 'flex' }}>
-        <IFS.NotificationTray inline tabs={NOTIF_TABS} tab={tab} onTabChange={setTab} onFilter={() => toast('Filters')}
+        <IFS.NotificationTray inline tabs={NOTIF_TABS} tab={tab} onTabChange={setTab}
+          filter={/* F-6 A: opens in the kit Popover under the filter button */ <IFS.FilterPanel kind="categories" title="Sort & filter" groups={[
+            { id: 'sort', label: 'Sort by', kind: 'sort', multiple: false, defaultValue: 'newest', options: [{ value: 'newest', label: 'Newest' }, { value: 'oldest', label: 'Oldest' }] },
+            { id: 'type', label: 'Type', options: [{ value: 'mentions', label: 'Mentions' }, { value: 'approvals', label: 'Approvals' }, { value: 'updates', label: 'Updates' }] }]} />}
           hasUnread={all.some(n => !isRead(n))} onMarkAllRead={() => setReadIds(all.map(n => n.id))}
           empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions and follows show up here." />}>
           {shown.map(n => n.group
@@ -2738,8 +2758,17 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ```jsx
   IFS_GALLERY.push({ name: 'SearchModal', figma: 'search-modal [patterns] (95:21781)', render: () => (
     <IFS.Inline gap="600" align="start" wrap style={grid}>
-      <Cell title="suggestions" w={462}><SearchModal inline items={QUESTIONS} /></Cell>
-      <Cell title="active (keyboard)" w={462}><SearchModal inline items={QUESTIONS.slice(0, 3)} activeIndex={1} /></Cell>
+      <Cell title="suggestions" w={462}><SearchModal items={QUESTIONS} /></Cell>
+      <Cell title="active (keyboard)" w={462}><SearchModal items={QUESTIONS.slice(0, 3)} activeIndex={1} /></Cell>
+      <Cell title="inline: fills its container, no frame; two-line results (F-8 A, F-7 A)" w={600}>
+        <IFS.Popover inline aria-label="Search results" width="100%" showClose={false}>
+          <SearchModal inline title="Investments" items={[
+            { label: 'North Substation upgrade', code: 'INV-4108', description: 'Electrical distribution · Owner: Jordan Park', icon: 'system-file', status: <IFS.Indicator size="xs" type="neutral">Draft</IFS.Indicator> },
+            { label: 'Substation transformer renewal program, north and east districts', code: 'INV-2283', description: 'Electrical transmission · Owner: Noor Haddad', icon: 'system-file', status: <IFS.Indicator size="xs" type="info">In review</IFS.Indicator> }]} activeIndex={0} />
+          <SearchModal inline title="Assets" items={[
+            { label: 'Harbor substation T-102', code: 'SUB-2213', description: 'Asset · Substation · Harbor district', icon: 'map', status: <IFS.Indicator size="xs" type="danger">Poor</IFS.Indicator> }]} />
+        </IFS.Popover>
+      </Cell>
     </IFS.Inline>
   ) });
 ```
@@ -3378,7 +3407,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <InlineNotification type="warning" closable={false} title="This plan is out of date" action="Re-run optimization">Unit costs changed after the last optimization. Re-run it before you review.</InlineNotification>
         <InlineNotification type="error" closable={false} title="Couldn’t load the spend forecast" action="Try again">The chart shows last week’s numbers. Check your connection and try again.</InlineNotification>
       </Region></Row>
-      <Live><Region>{shown ? <InlineNotification type="warning" title="Unsaved changes" onClose={() => setShown(false)}>Save the draft before you leave this page.</InlineNotification> : <Button onClick={() => setShown(true)}>Show it again</Button>}</Region></Live>
+      <Live><Region>{shown ? <InlineNotification type="warning" title="Unsaved changes" closable onClose={() => setShown(false)}>Save the draft before you leave this page.</InlineNotification> : <Button onClick={() => setShown(true)}>Show it again</Button>}</Region></Live>
     </>;
   }
 ```
@@ -3391,7 +3420,13 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <Row label="someone else’s event (avatar)"><ToastNotification avatar={{ initials: 'MC', name: 'Mia Chen' }} title="Mia Chen approved Substation 12 rebuild" /></Row>
     <Row label="status warning"><ToastNotification status="warning" title="Item can’t be added here" /></Row>
     <Row label="status error"><ToastNotification status="error" title="Upload failed" primaryAction={{ label: 'Try again' }} /></Row>
+    <Row label="progress + onCancel (F-5 B)"><ToastNotification title="Re-scoring 1,621 investments…" progress={{ value: 40 }} onCancel={() => {}} onClose={() => {}} /></Row>
+    <Row label="progress valueText"><ToastNotification title="Importing spend forecasts…" progress={{ value: 42, valueText: '520 of 1,240' }} onCancel={() => {}} onClose={() => {}} /></Row>
     <Live><Button type="primary" onClick={() => IFS.toast({ title: 'Investment archived', primaryAction: { label: 'Undo' } })}>Show toast</Button></Live>
+    <Live><Button type="secondary" onClick={() => ['Couldn’t save the spend forecast', 'Couldn’t save the cost range', 'Value model is out of date', 'Couldn’t save the risk notes', 'Two alternatives have no timing']
+      .forEach((title, i) => IFS.toast({ status: i === 2 || i === 4 ? 'warning' : 'error', title }))}>Show 5 toasts (3 show, “+2 more”, F-4 A)</Button></Live>
+    <Live><Button type="secondary" onClick={() => { let v = 0; const id = IFS.toast({ title: 'Re-scoring 1,621 investments…', progress: { value: 0 }, onCancel: () => clearInterval(t) });
+      const t = setInterval(() => { v += 10; if (v >= 100) { clearInterval(t); IFS.toast.dismiss(id); IFS.toast({ title: '1,621 investments re-scored' }); } else IFS.toast.update(id, { progress: { value: v } }); }, 600); }}>Start a progress toast (F-5 B)</Button></Live>
   </> });
 ```
 

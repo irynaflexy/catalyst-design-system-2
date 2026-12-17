@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612151907">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612151907">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612151907">
+<link rel="stylesheet" href="../assets/light.css?v=202612170333">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170333">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170333">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612151907">
-<link rel="stylesheet" href="../assets/components.css?v=202612151907">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612151907">
+<link rel="stylesheet" href="../assets/site.css?v=202612170333">
+<link rel="stylesheet" href="../assets/components.css?v=202612170333">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612170333">
 </head>
 <body data-root="../" data-page="collaboration-badge" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#pattern-parts">10 · Collaboration and comments</a></div>
     <h1>Collaboration badge</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 14, 2026 (kit 2.1.0)</span><span><code>IFS.CollaborationBadge</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.CollaborationBadge</code></span><span>Figma: badge-atom White M show-avatar) that opens the request; a read-only tooltip-organism shows</span></div>
     <p class="d-lead">A request from a collaborator on a table row, which opens where it came from.</p>
     <div id="review-slot" data-component="CollaborationBadge"></div>
   </header>
@@ -89,7 +89,7 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>names the expected action, e.g. &quot;View reply&quot;</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props</td></tr><tr><td><code>request</code></td><td><span class="d-softer">—</span></td><td>{ name, role, time, text, meta } (tooltip content, newest request)</td></tr><tr><td><code>count</code></td><td><span class="d-softer">—</span></td><td>&gt;1 requests → counter</td></tr><tr><td><code>onOpen</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.CollaborationBadge</code></summary><div class="d-kitnotes"><p>───────────────────────────── Collaboration badge ─────────────────────────────</p><p>Collaboration column cell: badge-atom (Color=White, M, show-avatar) that opens the request; a read-only tooltip-organism shows</p><p>who asked what and when. Props: label (names the expected action, e.g. &quot;View reply&quot;), avatar = Avatar props,</p><p>request = { name, role, time, text, meta } (tooltip content, newest request), count (&gt;1 requests → counter), onOpen.</p><pre class="d-code"><code>function CollaborationBadge({ label, avatar, request, count, onOpen, className })</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.CollaborationBadge</code></summary><div class="d-kitnotes"><p>───────────────────────────── Collaboration badge ─────────────────────────────</p><p>Collaboration column cell: a collaborator chip (Chip kind=&quot;collaborator&quot;, 11-D owner, Figma: badge-atom White M show-avatar) that opens the request; a read-only tooltip-organism shows</p><p>who asked what and when. Props: label (names the expected action, e.g. &quot;View reply&quot;), avatar = Avatar props,</p><p>request = { name, role, time, text, meta } (tooltip content, newest request), count (&gt;1 requests → counter), onOpen.</p><pre class="d-code"><code>function CollaborationBadge({ label, avatar, request, count, onOpen, className })</code></pre></div></details>
   </section>
 
 
@@ -108,22 +108,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.0: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612151907"></script>
-<script src="../data/components.js?v=202612151907"></script>
+<script src="../data/tokens.js?v=202612170333"></script>
+<script src="../data/components.js?v=202612170333"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612151907"></script>
-<script src="../assets/shell.js?v=202612151907"></script>
-<script src="../assets/gallery.js?v=202612151907"></script>
-<script src="../assets/curated.js?v=202612151907"></script>
-<script src="../assets/components.js?v=202612151907"></script>
+<script src="../assets/decided-icons.js?v=202612170333"></script>
+<script src="../assets/shell.js?v=202612170333"></script>
+<script src="../assets/gallery.js?v=202612170333"></script>
+<script src="../assets/curated.js?v=202612170333"></script>
+<script src="../assets/components.js?v=202612170333"></script>
 <script src="../assets/../data/pages/collaboration-badge.js"></script>
-<script src="../assets/component-page.js?v=202612151907"></script>
+<script src="../assets/component-page.js?v=202612170333"></script>
 </body>
 </html>

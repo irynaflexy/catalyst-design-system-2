@@ -4,8 +4,9 @@
    Base: the Figma Light mode ("2. Colours semantic"), mapped onto the kit's colour roles. Every role points to an EXISTING palette step
    (foundations/palette.css) or an existing alpha primitive (surface backgrounds and state fills only, rules 1.4 / 7.1). No new step.
    Turn it on with IFS.setTheme('light') (data-theme="light" on <html>, or on any container). Roles that read other roles and the composite
-   tokens (focus ring, elevation, shadows) are restated so they re-resolve inside a Light container. The six diverging data-viz roles keep
-   their Dark values by inheritance (restating them would override [data-diverging="red-green"]; they already suit a light card).
+   tokens (focus ring, elevation, shadows) are restated so they re-resolve inside a Light container. The diverging data-viz roles keep
+   their Dark values by inheritance, except the two palest steps of each side (12-X4 B, owner Dec 16: one band deeper in Light so they pass 3:1),
+   restated at the end of this file for both diverging pairs.
    Loaded after every component stylesheet (components/index.js), so the Light component rules at the end win over the Dark defaults.
    Decisions: rule 1.5 (Light theme) in guide/rules.md. */
 [data-theme="light"]{
@@ -25,6 +26,7 @@
 --color-surface-secondary:var(--palette-white-alpha-60); /* owner Dec 11: every Light card white 60 (white 40 from Dec 10; tried 30 and 50), so the Light chart colours pass 3:1 on the card */
 --color-surface-tertiary:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: black-alpha-5) */
 --color-surface-overlay:var(--palette-white-alpha-85); /* Figma Light: @white/alpha-85 (Dec 3 draft: white-alpha-90) */
+--color-overlay-node-dimmed:var(--palette-white-alpha-75); /* 9-N4 C (owner Dec 16) */
 --color-surface-map-glass:var(--color-surface-overlay); /* Figma Light: @color/surface/overlay (Dec 3 draft: white-alpha-40) */
 --color-surface-primary-inverse:var(--palette-purple-950); /* Figma Light: @brand/purple/950 (Dec 3 draft: core-60) */
 --color-surface-overlay-inverse:var(--palette-black-alpha-85); /* Dark white 85 */
@@ -56,24 +58,24 @@
 --color-text-softer:var(--palette-core-300); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 4.42 to 3.89 -> 5.74; now the same as soft (no core step between 300 and 400) (Dec 3 draft: core-400) */
 --color-text-disabled:var(--palette-core-550); /* Figma Light: @core/550 (Dec 3 draft: core-600) */
 --color-text-completed:var(--palette-core-200); /* as soft */
---color-text-group-title:var(--palette-core-450); /* list group titles, Light only (owner Dec 8): lighter, core 450 #737373, 4.74:1 on white (the lightest passing step) */
+--color-text-group-title:var(--palette-core-400); /* list group titles, Light only: core 400 (owner Dec 16, KF-1 B; was core 450 from Dec 8, which fell to 4.25 on the Light side nav). Still a step lighter than soft text */
 --color-text-label:var(--color-text); /* 3-J (owner Dec 8): control labels in the main text colour; restated so it re-resolves */
 --color-text-placeholder:var(--color-text-softer); /* restated so it re-resolves */
 --color-text-focus:var(--palette-info-700); /* info 600 is 4.34 on a hovered row in a modal */
 --color-text-accent-purple:var(--palette-purple-600); /* #6952c6 */
 --color-text-inverse:var(--palette-core-1000); /* label on dark fills (the primary button, selected chip) */
---color-text-soft-inverse:var(--palette-core-750); /* reserved; = Dark soft */
+--color-text-soft-inverse:var(--palette-core-850); /* the Chip count on a selected chip (KF-2 C, owner Dec 16): core 850, one step lighter than Dark soft so it passes on the selected hover fill (core 750 was 4.50) */
 --color-text-softer-inverse:var(--palette-core-600); /* reserved; = Dark softer */
 --color-text-disabled-inverse:var(--palette-core-300); /* = Dark disabled */
 --color-text-info:var(--palette-info-700);
 --color-text-link:currentColor; /* restated */
 --color-text-success:var(--palette-success-800); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 4.05 -> 6.93 (Dec 3 draft: success-700) */
---color-text-danger:var(--palette-danger-600); /* #c81b23 */
---color-text-badge-danger:var(--palette-danger-700); /* 7-B1 B (owner Dec 10): one step darker than --color-text-danger, for the badge on hovered and pressed rows */
+--color-text-danger:var(--palette-danger-700); /* 12-X3 B (owner Dec 16): one step stronger (was danger 600), so red text keeps 4.5:1 on hovered and pressed cards */
+--color-text-badge-danger:var(--palette-danger-700); /* 7-B1 B (owner Dec 10); since 12-X3 B (Dec 16) the same step as --color-text-danger in Light */
 --color-text-badge-info:var(--palette-info-800); /* 7-B1 B (owner Dec 10): one step darker than --color-text-info */
 --color-text-warning:var(--palette-warning-800); /* warning 700 is 4.0 on the modal (D4) */
 --color-text-on-solid:var(--palette-core-1000);
---color-text-on-solid-soft:var(--palette-core-850);
+--color-text-on-solid-soft:var(--palette-core-900); /* 9-C2 B (owner Dec 16): the same as Dark */
 --color-text-on-solid-dark:var(--palette-core-0);
 --color-text-on-solid-softer:var(--palette-core-750);
 /* Icons (same steps as text; status icons need 3:1) */
@@ -134,7 +136,7 @@
 --color-border-chart-gap:var(--palette-core-1000); /* slice gap = the white chart card */
 --color-border-on-overlay:var(--palette-core-850);
 --color-border-soft-hover:var(--palette-core-750); /* owner Dec 10: Light lines one step darker (was core-850; too faint on the lavender page) */
---color-border-pin-label:var(--palette-slate-700); /* map label outline */
+--color-border-pin-label:var(--palette-core-1000); /* 9-P2 D (owner Dec 16): dark text in a white outline on a light map */
 /* Focus and rings */
 --color-focus-inner:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: core-900) */
 --color-focus-outer:var(--palette-info-600); /* #0f63d9: 5.0 on the page gap, 4.4+ on every surface (Dark info 400) */
@@ -205,7 +207,7 @@
 --color-background-track:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: black-alpha-15) */
 --color-background-accent-grey-strong:var(--palette-grey-1000);
 --color-background-accent-dark-amber-strong:var(--palette-warning-700);
---color-background-comment-pin:var(--palette-info-400); /* Figma Light: @system/info/400 (Dec 3 draft: info-600) */
+--color-background-comment-pin:var(--palette-info-600); /* 11-P1 B (owner Dec 16): info 600 as Dark, so the white preview text passes (Figma Light: info 400) */
 --color-background-skeleton:var(--color-background-neutral-soft); /* G6-5 B (owner Dec 10): both themes read --color-background-neutral-soft (Figma Light @white/alpha-10 was invisible on a white card, 1.00:1); restated so it re-resolves inside a Light container */
 --color-background-sheen:var(--palette-white-alpha-40); /* avatar rim */
 --color-background-sheen-from:var(--palette-black-alpha-20);
@@ -228,13 +230,12 @@
 --color-shadow-map-highlight-cooper:var(--palette-cooper-500-alpha-40);
 --color-shadow-map-highlight-evaluated:var(--palette-info-500-alpha-40);
 --color-shadow-map-highlight-grey:var(--palette-core-330-alpha-40);
---color-shadow-label:var(--palette-black-alpha-70); /* map labels */
 --color-shadow-soft:var(--palette-black-alpha-15);
 --color-shadow-softer:var(--palette-black-alpha-4);
 --color-shadow-cursor:var(--palette-black-alpha-16);
 --color-shadow-pin:var(--palette-slate-950-alpha-20);
 /* Cooper (copper darkens two steps for text, one for icons and edges) */
---color-cooper-text:var(--palette-cooper-700); /* cooper 600 is 3.9 on a hovered row in a modal (D4) */
+--color-cooper-text:var(--palette-cooper-700);--color-cooper-text-strong:var(--palette-cooper-700) /* 10-X1 C: Light already passes, same as --color-cooper-text */; /* cooper 600 is 3.9 on a hovered row in a modal (D4) */
 --color-cooper-icon:var(--palette-cooper-light-700); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 2.67 -> 4.01 (Dec 3 draft: cooper-600) */
 --color-cooper-border:var(--palette-cooper-light-700); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 2.67 -> 4.01 (Dec 3 draft: cooper-600) */
 --color-cooper-background-strong:var(--palette-cooper-500);
@@ -249,6 +250,9 @@
 --color-cooper-background:var(--palette-cooper-500-alpha-25);
 --color-cooper-glow-center:var(--palette-cooper-light-400-alpha-35); /* Figma Light: #e8a46f59 (Dec 3 draft: cooper-500-alpha-20) */
 --color-cooper-glow-edge:var(--palette-cooper-light-400-alpha-0); /* Figma Light: #e8a46f00 (Dec 3 draft: white-alpha-20) */
+/* owner Dec 16 (orb hover): the aurora is softer on the light page; the inner light is the same as Dark */
+--color-cooper-aurora-copper:var(--palette-cooper-500-alpha-20); --color-cooper-aurora-purple:var(--palette-purple-500-alpha-25);
+--color-cooper-aurora-copper-soft:var(--palette-cooper-500-alpha-10); --color-cooper-aurora-purple-soft:var(--palette-purple-500-alpha-10);
 --color-cooper-speaking-center:var(--palette-purple-500-alpha-25); /* Figma Light: #8366f747 (Dec 3 draft: purple-500-alpha-48) */
 --color-cooper-speaking-edge:var(--palette-purple-500-alpha-0); /* Figma Light: #8366f700 (Dec 3 draft: black-alpha-24) */
 --color-cooper-button-fill:var(--palette-white-alpha-85); /* Figma Light: #ffffffd9 (Dec 3 draft: white-alpha-60) */
@@ -264,7 +268,7 @@
 --color-cooper-highlight-purple:var(--palette-purple-500-alpha-15); /* Figma Light: #8366f72e (Dec 3 draft: purple-700-alpha-24) */
 --color-cooper-highlight-edge:var(--palette-purple-500-alpha-0); /* Figma Light: #8366f700 (Dec 3 draft: white-alpha-60) */
 --color-cooper-fab-rim:var(--palette-cooper-400); /* Figma Light: @brand/cooper/400 (Dec 3 draft: core-60) */
---color-cooper-fab-shadow:var(--palette-black-alpha-15); /* Figma Light: @black/alpha-15 (Dec 3 draft: purple-300) */
+--color-cooper-fab-shadow:var(--palette-purple-300); /* owner Dec 16: the orb rest glow is purple 300 in both themes (was Figma Light black 15) */
 --color-cooper-button-shade:var(--palette-core-1000); /* Figma Light: solid white base (owner Dec 4: buttons are solid; Figma fill white 85 at 60% layer = white 51%) (Dec 3 draft: white-alpha-40) */
 --color-cooper-button-fill-disabled:var(--palette-black-alpha-3);
 --color-cooper-art-light:var(--palette-core-1000); /* artwork */
@@ -380,6 +384,8 @@
 --color-data-viz-actual-zone:var(--palette-black-alpha-3);
 /* D5 in Light (owner Dec 10, F2 C): a dimmed mark keeps 55% of its own colour and the rest is the card, solid: the look of opacity .55 on
    the card, but nothing see-through, so gridlines never show through (replaces the brightness 1.6 / saturate .5 proposal) */
+--color-border-connector:var(--palette-core-550);--color-border-connector-on:var(--palette-core-500);--color-border-connector-dimmed:var(--palette-core-750); /* 9-L1 C (owner Dec 16): 3.01, 3.54, 1.44 on the canvas */
+--color-data-viz-band-amount:30%; /* 9-S1 D (owner Dec 16) */
 --color-data-viz-dim-amount:55%; /* owner Dec 10, F2 C: the share of its own colour a dimmed mark keeps */
 --color-data-viz-dim-mix:var(--palette-core-900); /* the card colour, solid: a white 40 card on the lavender 100 page reads #f7f7fb; core 900 is the nearest step a filter can reach (a grey) */
 --color-data-viz-dim-filter:contrast(0.3878) brightness(1.4182); /* = color-mix(in srgb, mark 55%, core 900), as one filter for SVG marks, legend swatches, Sankey, timeline
@@ -412,7 +418,7 @@
 --elevation-3:0 12px 16px -2px var(--color-shadow-elevation-3);
 --elevation-floating:0 0 0 var(--border-width-default) var(--color-border-floating),var(--elevation-floating-shadow);
 --elevation-modal:0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-modal-shadow);
---elevation-floating-filter:drop-shadow(0 8px 12px var(--color-shadow-elevation-2));
+--elevation-floating-filter:drop-shadow(0 4px 8px var(--color-shadow-elevation-1)); /* EL-1 Dec 15 */
 --shadow-map-highlight-resolved:inset 0 0 12px 7px var(--color-shadow-map-highlight-resolved);
 --shadow-map-highlight-critical:inset 0 0 12px 7px var(--color-shadow-map-highlight-critical);
 --shadow-map-highlight-moderate:inset 0 0 12px 7px var(--color-shadow-map-highlight-moderate);
@@ -424,14 +430,13 @@
 --shadow-pin-xs:0 0 5px 0 var(--color-shadow-pin);
 --shadow-pin-glow:0 0 10px var(--color-shadow-soft),0 0 4px var(--color-shadow-soft);
 --shadow-pin-glow-selected:0 0 10px var(--color-shadow-soft);
---shadow-pin-label:0 0 4px var(--color-shadow-label);
 --shadow-map-pin-filter:drop-shadow(0 0 3.6px var(--color-shadow-floating));
 --shadow-map-pin-opened-filter:drop-shadow(0 0 5px var(--color-shadow-floating));
 --shadow-cursor:0 1px 4px var(--color-shadow-cursor);
 --shadow-risk:0 4px 24px var(--color-shadow-softer);
 --shadow-cooper-fab:0 0 3.55px 0 var(--color-cooper-fab-shadow);
 --shadow-cooper-fab-filter:drop-shadow(0 0 1.8px var(--color-cooper-fab-shadow));
---elevation-floating-shadow:var(--elevation-2);--elevation-modal-shadow:var(--elevation-3);
+--elevation-floating-shadow:var(--elevation-1);--elevation-modal-shadow:var(--elevation-2); /* EL-1 Dec 15: one step down */
 }
 /* Map glass in Light (mirror of layout.css): a light base map matches the theme (map glass, white 40); dark maps and imagery are mismatched (overlay, white 90). */
 [data-theme="light"][data-base-map="light"],[data-theme="light"] [data-base-map="light"]{--map-glass:var(--color-surface-map-glass)}
@@ -448,6 +453,9 @@
 [data-theme="light"] :is(.ifs-navbar,.ifs-sidenav,.ifs-context-bar),[data-theme="light"] .ifs-page-header::before{background:transparent}
 /* The side nav title (sticky) follows its side nav: no white fill behind the title and the collapse button (owner Dec 10, evening) */
 [data-theme="light"] .ifs-sidenav__title{background:transparent}
+/* F-1 A (owner Dec 16): the side nav expanded over the content below 1024 floats, so it takes the Light floating glass (white 85, --color-surface-elevation-2,
+   as an overlay panel) with the blur (navigation.css); at rest beside the content it keeps the page background (rule above) */
+[data-theme="light"] .ifs-app-shell--nav-overlay .ifs-app-shell__side > .ifs-sidenav:not(.ifs-sidenav--collapsed){background:var(--color-surface-elevation-2)}
 /* Panels: a push panel sits on the page level (page background + its edge line, like the chrome and Dark); an overlay panel floats: white 85%
    glass (--color-surface-elevation-2), blur and the floating shadow, mirroring Dark's black 85% floating drawer. Reduced transparency swaps
    elevation-2 for its solid twin (block above). On a base map the Drawer takes the map glass instead (3-C3, owner Dec 8; foundations/layout.css). */
@@ -462,8 +470,16 @@
 [data-theme="light"] .ifs-notification-tray{background:var(--color-surface-notification-tray)}
 
 /* Avatars (7-V1 B, owner Dec 14): Light avatars use the Dark collaboration colours with white initials (--color-text-on-solid), so a person keeps one colour
-   in both themes. Scoped to .ifs-avatar only: cursors and other collaboration marks keep the Light family until 11-C1 is decided. */
-[data-theme="light"] .ifs-avatar{--color-collaboration-user-1:var(--palette-collaboration-user-1);--color-collaboration-user-2:var(--palette-collaboration-user-2);--color-collaboration-user-3:var(--palette-collaboration-user-3);--color-collaboration-user-4:var(--palette-collaboration-user-4);--color-collaboration-user-5:var(--palette-collaboration-user-5);--color-collaboration-user-6:var(--palette-collaboration-user-6);--color-collaboration-user-7:var(--palette-collaboration-user-7);--color-collaboration-user-8:var(--palette-collaboration-user-8);--color-collaboration-user-9:var(--palette-collaboration-user-9);--color-collaboration-user-10:var(--palette-collaboration-user-10);--color-collaboration-user-11:var(--palette-collaboration-user-11);--color-collaboration-user-12:var(--palette-collaboration-user-12);--color-collaboration-user-13:var(--palette-collaboration-user-13);--color-collaboration-user-14:var(--palette-collaboration-user-14);--color-collaboration-user-15:var(--palette-collaboration-user-15);--color-collaboration-user-16:var(--palette-core-0)}
+   in both themes. Cursors too (11-C1 B, owner Dec 16): white names on the same colours; other collaboration marks keep the Light family. */
+[data-theme="light"] :is(.ifs-avatar,.ifs-cursor){--color-collaboration-user-1:var(--palette-collaboration-user-1);--color-collaboration-user-2:var(--palette-collaboration-user-2);--color-collaboration-user-3:var(--palette-collaboration-user-3);--color-collaboration-user-4:var(--palette-collaboration-user-4);--color-collaboration-user-5:var(--palette-collaboration-user-5);--color-collaboration-user-6:var(--palette-collaboration-user-6);--color-collaboration-user-7:var(--palette-collaboration-user-7);--color-collaboration-user-8:var(--palette-collaboration-user-8);--color-collaboration-user-9:var(--palette-collaboration-user-9);--color-collaboration-user-10:var(--palette-collaboration-user-10);--color-collaboration-user-11:var(--palette-collaboration-user-11);--color-collaboration-user-12:var(--palette-collaboration-user-12);--color-collaboration-user-13:var(--palette-collaboration-user-13);--color-collaboration-user-14:var(--palette-collaboration-user-14);--color-collaboration-user-15:var(--palette-collaboration-user-15);--color-collaboration-user-16:var(--palette-core-0)}
 /* Panel items (LIGHT-ITEMS D, owner Dec 14): in Light, notification cards and version history cards stand out by a slight shadow (--elevation-1),
    no outline; fills stay --color-surface-notification (white 60 / 75 / 50). The keyboard ring (data.css, activity.css) still replaces it on focus. Dark unchanged. */
 [data-theme="light"] :is(.ifs-notification,.ifs-version__card){box-shadow:var(--elevation-1)}
+
+/* 12-X4 B (owner Dec 16): in Light the minor and moderate diverging steps go one band deeper (existing steps), so the minor bins pass 3:1 on a light card.
+   Restated for the red-green pair too, so [data-diverging="red-green"] still wins inside a Light container. */
+[data-theme="light"]{--color-data-viz-diverging-negative-1:var(--palette-data-viz-azure-4);--color-data-viz-diverging-negative-2:var(--palette-data-viz-azure-3);
+  --color-data-viz-diverging-positive-1:var(--palette-data-viz-rose-4);--color-data-viz-diverging-positive-2:var(--palette-data-viz-rose-3)}
+[data-theme="light"][data-diverging="red-green"],[data-diverging="red-green"] [data-theme="light"],[data-theme="light"] [data-diverging="red-green"]{
+  --color-data-viz-diverging-negative-1:var(--palette-data-viz-green-4);--color-data-viz-diverging-negative-2:var(--palette-data-viz-green-3);
+  --color-data-viz-diverging-positive-1:var(--palette-data-viz-red-4);--color-data-viz-diverging-positive-2:var(--palette-data-viz-red-3)}
