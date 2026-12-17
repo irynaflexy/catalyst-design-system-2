@@ -1,0 +1,4 @@
+import{I as a}from"./patterns-collaboration-CXixdhVr.js";import{I as n}from"./theme-light-BTFXaOp4.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=a.find(s=>s.name==="RoleFilter"),F={title:"Pattern helpers/Collaboration/RoleFilter",component:n.RoleFilter,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** icon-button + multiple-select-list-molecule [patterns] (12:11259)"}}}},e={name:"All variants & states",render:()=>i.render()};var t,r,o;e.parameters={...e.parameters,docs:{...(t=e.parameters)==null?void 0:t.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(o=(r=e.parameters)==null?void 0:r.docs)==null?void 0:o.source}}};const A=["AllVariants"];export{e as AllVariants,A as __namedExportsOrder,F as default};

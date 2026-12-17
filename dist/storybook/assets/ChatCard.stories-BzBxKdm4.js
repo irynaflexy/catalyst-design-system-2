@@ -1,4 +1,0 @@
-import{I as s}from"./patterns-cooper-C7G78Ua2.js";import{I as n}from"./theme-light-BaRMOSjU.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const m=s.find(o=>o.name==="ChatCard"),u={title:"More components/Cooper/ChatCard",component:n.ChatCard,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** chat-card-molecule [patterns] (67:120468)"}}}},r={name:"All variants & states",render:()=>m.render()};var t,a,e;r.parameters={...r.parameters,docs:{...(t=r.parameters)==null?void 0:t.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(e=(a=r.parameters)==null?void 0:a.docs)==null?void 0:e.source}}};const h=["AllVariants"];export{r as AllVariants,h as __namedExportsOrder,u as default};
