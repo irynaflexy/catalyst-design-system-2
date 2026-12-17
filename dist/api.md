@@ -246,10 +246,10 @@ Figma: user-card (1440:5059) — a specific card for a person on an item (assign
 Deprecated (USER-CARD, owner Dec 14; until 3.0, warns once): no Figma file, handover or pattern uses it. A row about one person is
 IFS.CollaboratorRow.
 Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label; default follows type: "Assigned" /
-"Owner", CD-12; null hides it), date (owner: under the badge), checked (show-checkmark-icon), onEdit (assigned: edit icon-button),
+"Owner", CD-12; null hides it), date (owner: under the badge), checked (show-checkmark-icon), onEdit (assigned: edit icon-button; none without it, CARD-USER fix, owner Dec 17),
 loading, state hover|drag|focus (gallery), onClick.
 CD-11 (Figma refresh Dec 9): with onClick the open action is one real button stretched over the card; Edit is its sibling, not inside it.
-CD-10: draggable (assigned; HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button ("Move {name}"): Space picks it up,
+CD-10: draggable (assigned; HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button (no handle without them, CARD-USER fix) ("Move {name}"): Space picks it up,
 arrows move, Space drops, Esc cancels, announced (IFS.useCardMove; onMove({ col, row }), onMoveEnd({ col, row, cancelled })).
 `function UserCard({ type = 'assigned', name, position, avatar, badge, date, checked, onEdit, loading, state, onClick, draggable, onMove, onMoveEnd, className, style, ...rest })`
 
@@ -1055,7 +1055,8 @@ and the full text shows as the native title tooltip while it is cut (a badge is 
 Figma: indicator-molecule (1074:180251) + status-indicator-atom (789:39211); one Indicator (G6-6 B, owner Dec 10): the dot alone, or
 the dot plus a label (children). IFS.StatusIndicator is a deprecated alias until 3.0.
 Props: type info|success|warning|danger|neutral (the status words, rule 1.1) or accent|disabled|cooper|archive|loading; the colour words
-orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3; the default is orange = warning), size s|xs, children = text,
+orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3; the default is orange = warning), size s (one size, CO-7 B,
+owner Dec 17; "xs" renders S, an alias until 3.0), children = text,
 buttonRight = icon name (Figma "button right": tertiary S icon-button), onButtonClick, buttonLabel.
 With no children (and not loading) it is the dot alone (8, the old StatusIndicator): give it `label` (read by screen readers, role img) unless a word next
 to it carries the meaning, then pass aria-hidden (rule 9.3: colour alone never carries meaning). stroke (Figma Stroke=True: a 1px
@@ -1114,7 +1115,7 @@ person data the collaborator row uses: name and title (the job role; no longer p
 is already written beside the avatar. No native title on clickable avatars.
 DD-3 B (owner Dec 14): the status goes into the accessible name ("Aubrey Larkin, online"); statusLabel renames the word (rule 11.8). Nothing
 changes on screen. 7-V2 B (owner Dec 14): a clickable avatar darkens on hover (--color-overlay-avatar-hover, data.css).
-`function Avatar({ initials, name, title: role, tooltip = true, type = 'black', src, size = 'm', status, statusLabel, state, onClick, label, className, ...rest })`
+`function Avatar({ initials, name, title: role, tooltip = true, type = 'black', src, size = 'm', status, statusLabel, state, onClick, label, tooltipProps, className, 'aria-haspopup': hasPopup, 'aria-expanded': expanded, 'data-state': triggerState, ...rest }) { // as a Menu trigger: these three go on the button itself (WCAG 4.1.2)`
 
 ### AvatarGroup
 **Tier:** Component
@@ -1129,7 +1130,8 @@ also the popover title). The group is role="group"; each visible avatar keeps it
 
 ### Card
 **Tier:** Component
-One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | version | notification. A thin wrapper: each kind renders
+One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | version | notification. edge (CARD-CONTENT, owner Dec 17;
+content and stat): true (default) draws the card edge, false none (items stacked in a list inside a panel, drawer, popover or tray). A thin wrapper: each kind renders
 the existing component with the same props, so the props are those of its old entry (ContentCard, StatCard, HomeRowList, FileCard,
 VersionCard, NotificationCard). kind="home-row" is the Home priorities list (HomeRowList: the top item large, the rest compact rows).
 There is no kind="user": UserCard is deprecated (people rows are CollaboratorRow). The old card names are deprecated aliases until 3.0
@@ -1143,7 +1145,7 @@ Figma: stat-card-organism (3643:35055)
 Card kind="stat" (CN-5, owner Dec 14). IFS.StatCard is a deprecated alias until 3.0 (same props; warns once per page load).
 Props: size m|s (default m, rule 2.6, Nov 25: M everywhere and the only size on dashboards and in the widget builder, there with the description inline; s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case
 Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. "3 %"; show-trend), trendDirection up|down,
-badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading,
+badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading, edge (default true; false = no edge, CARD-CONTENT),
 compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;
 without `from` only the `to` column shows). Screen readers (CD-5, WCAG 1.4.1): the trend is read "Up 3 %" / "Down 3 %" and the compare
 arrow as "to". The one stat card: it replaces QuickStatCard and CompareStatValue (2.0.3).
@@ -1175,8 +1177,10 @@ Move (CD-4): draggable makes the card a real drag source (HTML5 drag; onDragStar
 a keyboard move: the card is a tab stop, Space picks it up, the arrow keys move it one grid step (onMove({ col, row })), Space drops it
 (onMoveEnd({ col, row })), Esc cancels (onMoveEnd({ ..., cancelled: true })); every step is announced (rule 9.19; the chart card's move,
 rule 10.2). Where a card lands is the screen's job. A draggable card with onClick always uses the stretched target.
+Edge (CARD-CONTENT, owner Dec 17): edge (default true) = the card edge (today's look); edge={false} = no edge at rest, hover or pressed (a row-like
+item stacked in a list inside a panel, drawer, popover or tray: fill on hover, no box); selected, drag and the focus ring keep their marks.
 Card kind="content" (CN-5, owner Dec 14). IFS.ContentCard is a deprecated alias until 3.0 (same props; warns once per page load).
-`function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, style, className, ...rest })`
+`function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, edge = true, style, className, ...rest })`
 
 ### Table
 **Tier:** Component
@@ -1785,10 +1789,11 @@ opens a Menu of the stages with a check on the current one. The stage value is t
 Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false; omit = by width),
 collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default "Stages"),
 logo (node; defaults to IFS.Logo), logoHref / onLogo (owner Dec 16: the logo is a link to Home, rule 14.1; with no logoHref it selects the
-first stage, Home, like its tab; onLogo(event) replaces that; named “IFS Copperleaf, Home”; a button when there is no address), onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell
+first stage, Home, like its tab; onLogo(event) replaces that; named “IFS Copperleaf, Home”; a button when there is no address), onSearch, onSettings (M4, owner Dec 17: the settings gear is no longer in the bar; with no userMenu,
+onSettings becomes the "User settings" item of the initials menu), onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell
 takes the open look, --color-state-control-open, with aria-haspopup=dialog + aria-expanded; owner Dec 10),
-user = { initials, name } or avatar (node), actions (node: replaces the default search/settings/bell buttons).
-`function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collapsed, collapseBelow = 800, menuOpen, defaultMenuOpen = false, onMenuOpenChange, menuLabel = 'Stages', logo, logoHref, onLogo, onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen, user, avatar, actions, className, ...rest })`
+user = { initials, name } or avatar (node), userMenu = Menu items (the initials open a menu: User settings, then Sign out; absent = display only), actions (node: replaces the default search/bell buttons).
+`function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collapsed, collapseBelow = 800, menuOpen, defaultMenuOpen = false, onMenuOpenChange, menuLabel = 'Stages', logo, logoHref, onLogo, onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen, user, userMenu, avatar, actions, className, ...rest })`
 
 ### EntityHeader
 **Tier:** Component
@@ -1812,7 +1817,7 @@ PageHeader meant the thin header, now EntityHeader). The page intro on a library
   title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),
   then the actions on the right (Figma "Show button": button Secondary M "Create" with system-pencil-plus (rule 14.2; "Create ▾" with a Menu when the page creates more than one kind of thing));
   tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
-Props: title, description (one line; omit for a title-only page-top), eyebrow (Figma "cooper": true → "Cooper", or a string)
+Props: title, description (one line; M5, owner Dec 17: none by default, add one only when the page needs the context, e.g. the Home greeting), eyebrow (Figma "cooper": true → "Cooper", or a string)
 with the Cooper Insight mark, actions (node, e.g. <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>),
 tabs (IFS.Tabs props, or a node), search (IFS.Search cooper props, or a node), headingLevel (default 1).
 With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).
@@ -1827,7 +1832,7 @@ PageHeader meant the thin header, now EntityHeader). The page intro on a library
   title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),
   then the actions on the right (Figma "Show button": button Secondary M "Create" with system-pencil-plus (rule 14.2; "Create ▾" with a Menu when the page creates more than one kind of thing));
   tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
-Props: title, description (one line; omit for a title-only page-top), eyebrow (Figma "cooper": true → "Cooper", or a string)
+Props: title, description (one line; M5, owner Dec 17: none by default, add one only when the page needs the context, e.g. the Home greeting), eyebrow (Figma "cooper": true → "Cooper", or a string)
 with the Cooper Insight mark, actions (node, e.g. <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>),
 tabs (IFS.Tabs props, or a node), search (IFS.Search cooper props, or a node), headingLevel (default 1).
 With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).
@@ -2284,8 +2289,9 @@ state typing|multi|analyzing|pressed (gallery), autoFocus.
 **In handovers:** placed 51× (Value, Build) · usual: Property 1=Default (71%)
 Figma: voice-message-input-molecule (b66c51b2fbcf…) (Patterns 67:107207). Voice mode composer: + · dot-wave · keyboard.
 Props: state default|speaking|analyzing (Speaking animates the wave — Icon voice-input-animation variant True; Analyzing adds Stop),
-onAttach, onKeyboard (switch to text), onStop.
-`function VoiceMessageInput({ state = 'default', onAttach, onKeyboard, onStop, className, ...rest })`
+onAttach, onKeyboard (switch to text), onStop, attachments [{ id, name, meta }] + onRemoveAttachment(id) (V-VOICE B, owner Dec 17: the text
+input's attachments row above the wave, so an attached file stays in view and removable).
+`function VoiceMessageInput({ state = 'default', onAttach, onKeyboard, onStop, attachments = [], onRemoveAttachment, className, ...rest })`
 
 ### SpeakingControl
 **Tier:** Component
@@ -2451,7 +2457,7 @@ Recommendation group (Figma: Slot with Caption title + counter inside agent-wind
 **Tier:** Pattern helper
 Recommendation item — Figma "list-item" (68fd47d4cc84…, = capex-card in IFS DS) inside agent-window: caret + title; expanded shows
 description, impact table and an action (Explore). Props: title, description, impact rows, expanded / defaultExpanded / onExpandedChange,
-action = { label, onClick } (default Explore).
+action = { label, onClick } (default Explore). CARD-REC B (owner Dec 17): the card edge (--color-border-soft), as the chat cards in the same glass.
 `function RecommendationItem({ title, description, impact = [], expanded, defaultExpanded = false, onExpandedChange, action, className, ...rest })`
 
 ### RecommendationDetail
@@ -2910,7 +2916,7 @@ Props:
   maxHeight (fixed-height card, default 600 when `fixedHeight`) + Show more / Show less, progressive { pageSize } (single-table pages),
   loading (skeleton rows), error + onRetry (V-DATATABLE B, owner Dec 14: the region error state, size section, heading, body and Try again,
   in the table area, as the charts do; never an empty table; errorTitle / errorText rename it), toolbarOutside (library pages: tabs + search sit above the card),
-  pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).
+  pageTop { title, description (none by default; only when the page needs the context), eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).
   empty (F-13 A, owner Dec 16): RegionState props for a table with no rows (not a search or filter with no match): { cause (default
     empty-container; first-run for a table nothing was ever made in), heading, body, primaryAction, secondaryAction, icon, suggestions },
     so it says what to do next (rule 8.22); emptyText is the heading alone. With no rows the column headers drop their sort and filter
@@ -3035,6 +3041,7 @@ Props: type strategic-objectives | framework-coverage | portfolio | investment-v
 Figma: widget-card-organism (key 7e67813d92e4e29cec4c7b5b790211a2cdcf1531; Patterns copy 331:492745)
 One entry in the Widgets drawer: title, description, "+ Add" (Secondary S) and a preview.
 Figma Number=1…4 picks the preview (PreviewWidgetCard type); State=Drag is the card lifted under the cursor.
+CARD-WIDGET B (owner Dec 17): with onGrab (a card you can grab) it takes the card set: hover fill + hover edge, pressed fill (state hover|pressed in the gallery).
 Props: title, description, preview (PreviewWidgetCard type or a node), previewTitle, addLabel (default "Add"), onAdd,
 state default | drag, badge (Badge props; Figma badge-atom, hidden by default), onGrab(event) = pointer-down on the card
 (start a drag; the card body is the grab area — Figma shows the grab cursor over the preview).
@@ -3167,7 +3174,7 @@ Selected on top (2.0.11, SC-16, owner Dec 8): the list opens with the picks firs
 searchable (2.0.11, Figma multiple-combobox-organism 3375:17604, SC-14 to SC-17; owner Dec 8): a search input in the field. The tags show
 until you type; the query replaces them while typing and an empty query brings them back (the picks stay); ✕ clears the query first.
 The list opens on click or tap, typing, ↓ or Alt+↓, never on Tab (rule 14.26); Space or Enter toggles the active option and the list
-stays open; Backspace in an empty search removes the last pick (Undo toast); the result and picked counts are announced.
+stays open; Backspace in an empty search removes the last pick; the result and picked counts are announced.
 listTitle defaults to "Suggested", resultsTitle "Results" while typing, emptyTitle, filter(option, query).
 `function MultiSelect(props) { return <SelectBase {...props} multi={true} />; }`
 
@@ -3228,9 +3235,14 @@ A row of chips that stays on one line. By use (B5, owner Dec 9; rule 14.5):
   never clipped.
 Tables filter with their column filters by default; a chip filter row is only for a special table (or a map) that needs filters beyond its
 columns (rule 14.5). Never a row of applied filters: those live behind the filter button, which shows the dot (SR-4, owner Dec 9).
+Chips in a card (CO-9, owner Dec 17): two variants, the screen picks whichever fits the card's context and space:
+- overflow="wrap": the chips wrap onto more lines, nothing hidden (the card grows);
+- overflow="more": one line, same height: the chips that fit show, the rest go behind a "+N" chip whose Tooltip lists the hidden chips
+  (hover and keyboard focus). For chips that only show or run once; chips that must stay clickable use wrap.
 Props: children (Chip elements, each with a key), label (accessible name of the group, default "Filters"), fold (the "+N" mode, above),
-moreTitle (popover title, default "More filters"), moreLabel(n) (the +N chip's accessible name, default "n more filters").
-`function ChipRow({ children, label = 'Filters', fold = false, moreTitle = 'More filters', moreLabel = n => `${n} more filters`, className, style, ...rest })`
+overflow wrap | more (chips in a card, above), moreTitle (popover title, default "More filters"), moreLabel(n) (the +N chip's accessible
+name, default "n more filters"; "n more" with overflow="more").
+`function ChipRow({ children, label = 'Filters', fold = false, overflow, moreTitle = 'More filters', moreLabel: moreLabelProp, className, style, ...rest })`
 
 ### Calendar
 **Tier:** Component
@@ -3269,7 +3281,7 @@ A typeable field (the select-family field shell, clock icon) whose list suggests
 Props: value "HH:mm" (24-hour, or null) / defaultValue / onChange(value), label ("Time"), placeholder, size m (default) | l | xl,
 step (minutes between suggestions, default 15: :00 :15 :30 :45), min / max ("HH:mm"), hour12 (default: as the locale writes times, rule 8.30),
 format(value) (default IFS.format.time; with hour12 set, the locale's time in that clock), clearable, error, warning, disabled, required, description, listPosition, aria-label.
-The list: an AM / PM SegmentedControl on top (12-hour locales only; the 24-hour list has no switch), then the suggestions narrowed by what is
+The list: an AM / PM SegmentedControl on top (12-hour locales only; the 24-hour list has no switch) that changes the chosen time, then the suggestions narrowed by what is
 typed, with a check on the applied time. Keys: ↓ / ↑ move through the suggestions, Enter picks (or reads the typed time), Esc closes and keeps the typed time (TP-2), a / p switch the period.
 The accessible name adds the format (", hh:mm" or ", hh:mm AM or PM"); a time that cannot be read is explained under the field. Not for durations:
 use a NumberField with a unit.
