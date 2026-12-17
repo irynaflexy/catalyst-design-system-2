@@ -26,6 +26,9 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 /* Framework flows: a node's hover menu opens under the card, lined up with its start (the kit opens it beside the card).
    Until the kit takes it (proposal branch flexy/proposal-node-menu-below, PROBLEMS.md P-18), the prototype places it here. */
 .framework-canvas .ifs-node-card__menu{top:calc(100% + var(--space-100));inset-inline-start:0}
+/* Camera moves the screen makes (fit, isolate, exit, go to a node) glide; dragging and wheel zoom stay direct. The strip glides with it. */
+.framework-canvas.is-flying .ifs-canvas__world{transition:transform var(--motion-duration-300) var(--motion-ease-standard)}
+.strip-flying .ifs-canvas-column{transition:flex-basis var(--motion-duration-300) var(--motion-ease-standard),margin-left var(--motion-duration-300) var(--motion-ease-standard) /* ltr: the strip is LTR like the canvas */}
 </style>
 </head>
 <body>
@@ -204,10 +207,10 @@ function FrameworkHeader({ title = 'Network value framework', id = 'VF-0312', vi
 // the canvas (navigation.css), so the offset is physical.
 // Each heading covers only the part of its column that is on screen, so its name stays in the middle of what you see, also when the
 // column is cut by the edge of the canvas; a column off screen has no heading.
-function MovingColumns({ view, colW, width }) {
+function MovingColumns({ view, colW, width, flying }) {
   const cw = colW * view.zoom, W = width || Infinity;
-  const parts = COLS.map((c, i) => { const l = view.x + i * cw; return { c, l: Math.max(0, l), r: Math.min(W, l + cw) }; }).filter(p => p.r - p.l > 1);
-  return <IFS.CanvasColumns>{parts.map((p, i) => <IFS.CanvasColumn key={p.c}
+  const parts = COLS.map((c, i) => { const l = view.x + i * cw; return { c, l: Math.max(0, l), r: Math.min(W, l + cw) }; }).filter(p => p.r - p.l >= 56); // a sliver at an edge gets no heading: the kit heading has a minimum width and would push the others off their columns
+  return <IFS.CanvasColumns className={flying ? 'strip-flying' : undefined}>{parts.map((p, i) => <IFS.CanvasColumn key={p.c}
     style={{ flex: `0 0 ${p.r - p.l}px`, ...(i === 0 ? { marginLeft: p.l /* ltr: canvas coordinates don't mirror */ } : {}) }}>{p.c}</IFS.CanvasColumn>)}
   </IFS.CanvasColumns>;
 }
@@ -246,7 +249,10 @@ function FrameworkScreen({ route, height }) {
   const colW = COL_W;
   const [view, setView] = React.useState({ x: 0, y: 0, zoom: 1 });
   const [aim, setAim] = React.useState(null);          // { id, zoom }: the camera moves to this node after the next layout
-  const [canvasW, setCanvasW] = React.useState(0);     // the canvas's width on screen (narrower while a push panel is open)
+  const [canvasW, setCanvasW] = React.useState(0);
+  const [flying, setFlying] = React.useState(false);
+  const flyTimer = React.useRef(null);
+  const camera = v => { if (!api.current) return; setFlying(true); api.current.setView(v); clearTimeout(flyTimer.current); flyTimer.current = setTimeout(() => setFlying(false), 320); };     // the canvas's width on screen (narrower while a push panel is open)
   const host = React.useRef(null), api = React.useRef(null), down = React.useRef(null);
   React.useEffect(() => { const t = setTimeout(() => setLoading(false), 900); return () => clearTimeout(t); }, []);
   React.useEffect(() => { setPanelOpen(editing); setOpen(editing ? ALL_COLS : []); }, [editing]);
@@ -280,25 +286,34 @@ function FrameworkScreen({ route, height }) {
   // The camera (Figma flows): when columns open or close, or a path is isolated, the whole map is fitted to the screen; a node the
   // screen points at (recommendation, a link in the details panel, arrow keys) is brought into view.
   // Fit never zooms past 100%: a small map stays at its real size, centred (Figma overview). Zoom in and out stay free.
+  const fitted = React.useRef(false); // the camera shows a fitted map that nobody has moved since: refit when the canvas width changes
+  React.useEffect(() => { if (fitted.current) fit(); }, [canvasW]);
   const fit = () => {
     const el = host.current; if (!el || !api.current) return;
+    fitted.current = true;
     const w = colW * COLS.length, h = worldH, pad = 24;
     // Build stays at 100% so drag handles keep their 24 px target (WCAG 2.5.8); the map starts at the first column and pans from there
     const z = editing ? 1 : Math.max(0.4, Math.min(1, (el.clientWidth - pad * 2) / w, (el.clientHeight - pad * 2) / h));
-    api.current.setView({ zoom: z, x: Math.max(0, (el.clientWidth - w * z) / 2), y: Math.max(pad, (el.clientHeight - h * z) / 2) });
+    camera({ zoom: z, x: Math.max(0, (el.clientWidth - w * z) / 2), y: Math.max(pad, (el.clientHeight - h * z) / 2) });
   };
   const structure = open.join() + '|' + isolated + '|' + loading;
   const restoring = React.useRef(null);
-  React.useLayoutEffect(() => {
-    if (restoring.current && api.current) { api.current.setView(restoring.current); restoring.current = null; return; }
-    fit();
+  // Wait a frame so a panel that opens or closes in the same step has changed the canvas width first
+  React.useEffect(() => {
+    const t = setTimeout(() => {
+      if (restoring.current && api.current) { camera(restoring.current); restoring.current = null; return; }
+      fit();
+    }, 60);
+    return () => clearTimeout(t);
   }, [structure]);
   const centerOn = (id, zoom) => {
     const p = pos[id], el = host.current; if (!p || !el || !api.current) return;
-    const z = zoom || view.zoom;
-    api.current.setView({ zoom: z, x: el.clientWidth / 2 - (p.x + p.w / 2) * z, y: el.clientHeight / 2 - (p.y + p.h / 2) * z });
+    const z = zoom || view.zoom; fitted.current = false;
+    camera({ zoom: z, x: el.clientWidth / 2 - (p.x + p.w / 2) * z, y: el.clientHeight / 2 - (p.y + p.h / 2) * z });
   };
-  React.useEffect(() => { if (aim && pos[aim.id]) { centerOn(aim.id, aim.zoom); setAim(null); } }, [aim, structure, pos[aim && aim.id]]);
+  // Rule 13.10: when a panel opens or the map goes to a node, the node is centred in the space left; wait a frame for the panel
+  React.useEffect(() => { if (!aim || !pos[aim.id]) return undefined;
+    const t = setTimeout(() => { centerOn(aim.id, aim.zoom); setAim(null); }, 60); return () => clearTimeout(t); }, [aim, structure, pos[aim && aim.id]]);
   const inView = id => { const p = pos[id], el = host.current; if (!p || !el) return true;
     const x = view.x + p.x * view.zoom, y = view.y + p.y * view.zoom;
     return x >= 0 && y >= 0 && x + p.w * view.zoom <= el.clientWidth && y + p.h * view.zoom <= el.clientHeight; };
@@ -383,9 +398,10 @@ function FrameworkScreen({ route, height }) {
   const sel = selected && byId[selected];
   const S = (wx, wy) => ({ x: view.x + wx * view.zoom, y: view.y + wy * view.zoom });
   const pinNode = pos.m2 && !loading ? S(pos.m2.x + pos.m2.w - 12, pos.m2.y) : null;
-  const cooperNode = pos.m5 && !loading ? S(pos.m5.x, pos.m5.y + pos.m5.h + 6) : null;
+  // The recommendation marker sits above the node's end corner, so it never covers the node's menu, which opens under the card
+  const cooperNode = pos.m5 && !loading ? S(pos.m5.x + pos.m5.w, pos.m5.y - 4) : null;
   const showRecommendation = () => {
-    setIsolated(null); openColumn(3); setRec(true); setSelected('m5'); setAim({ id: 'm5', zoom: 1.3 }); focusNode('m5');
+    setIsolated(null); openColumn(3); setRec(true); setSelected('m5'); setAim({ id: 'm5', zoom: 1.3 });
     say('Cooper suggests linking Asset health model to Outage count', { description: 'Recommendations are the Cooper pattern.' });
   };
 
@@ -444,7 +460,8 @@ function FrameworkScreen({ route, height }) {
     if (n.level) return { type, title: n.title, counter: n.count, stackIcons: false, onSelectedChange: () => { openColumn(n.col); },
       hoverActions: { type: 'expand', onAction: () => openColumn(n.col) } };
     return { type, title: n.title, caption: n.caption,
-      stackIcons: editing, selected: selected === n.id, onSelectedChange: on => { if (!checkMode) { setSelected(on ? n.id : null); setEvidence(false); } },
+      stackIcons: editing, selected: selected === n.id, onSelectedChange: on => { if (checkMode) return; setEvidence(false); setSelected(on ? n.id : null);
+        if (on && (!selected || !inView(n.id))) setAim({ id: n.id, zoom: Math.max(view.zoom, 1) }); },
       checkbox: checkMode, checked: checked.includes(n.id), onCheckedChange: on => setChecked(l => on ? [...l, n.id] : l.filter(x => x !== n.id)),
       cooper: n.id === 'm5',
       editing: renaming === n.id, onRename: t => { setNodes(ns => ns.map(x => x.id === n.id ? { ...x, title: t } : x)); setRenaming(null); }, onCancelEdit: () => setRenaming(null),
@@ -456,14 +473,15 @@ function FrameworkScreen({ route, height }) {
         : type === 'strategic-objective' || type === 'measure' ? { type: 'isolate-path', onAction: () => isolate(n.id) } : undefined };
   };
   return <Shell route={route} height={height} title="Network value framework" module={editing ? 'Build' : 'Value'}
-    header={<FrameworkHeader view="framework" onView={v => v === 'flow' && go('flow')} actions={headerActions} strip={<MovingColumns view={view} colW={colW} width={canvasW} />} />}
+    header={<FrameworkHeader view="framework" onView={v => v === 'flow' && go('flow')} actions={headerActions} strip={<MovingColumns view={view} colW={colW} width={canvasW} flying={flying} />} />}
     panel={details || addPanel} panelMode="push" onPanelClose={() => { if (details) setSelected(null); else setPanelOpen(false); }}
     bottom={<Bottom prompts={['Walk me through this framework', 'Which objectives have no measures?']} />}>
-    <div className={IFS.cx('ifs-slots', 'framework-canvas', bar && 'has-top', isolated && 'has-exit')} ref={host} style={{ position: 'relative', height: '100%' }}
+    <div className={IFS.cx('ifs-slots', 'framework-canvas', flying && 'is-flying', bar && 'has-top', isolated && 'has-exit')} ref={host} style={{ position: 'relative', height: '100%' }}
       onDragOver={e => { e.preventDefault(); }} onDrop={e => { if (!e.defaultPrevented) onDrop(e); }} onKeyDown={onKeyDown}
       // A click on the empty canvas (not a drag to pan) clears the selection. Listened to on this wrapper: an onPointerDown passed to
       // CanvasBackground replaces the kit's own pan handler (PROBLEMS.md P-20), which is why the head start couldn't be dragged.
-      onPointerDownCapture={e => { down.current = { x: e.clientX, y: e.clientY }; }}
+      onPointerDownCapture={e => { down.current = { x: e.clientX, y: e.clientY }; fitted.current = false; }}
+      onWheelCapture={() => { fitted.current = false; }}
       onClick={e => { const d = down.current; const t = e.target;
         if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 4 && t.classList && (t.classList.contains('ifs-canvas') || t.classList.contains('ifs-canvas__world'))) setSelected(null); }}>
       <IFS.CanvasBackground apiRef={api} view={view} onViewChange={setView} minZoom={0.4} maxZoom={1.6} aria-label="Framework canvas" summary={summary}
@@ -474,7 +492,7 @@ function FrameworkScreen({ route, height }) {
             preview={{ name: 'Jamie Tan', time: '2 hours ago', text: 'Should the cost model use the new failure rates?', replies: '1 reply' }}
             label="Comment by Jamie Tan on Cost of failure model" style={{ position: 'absolute', left: pinNode.x /* ltr: canvas coordinates don't mirror */, top: pinNode.y, transform: 'translateY(-100%)' }}
             onClick={() => say('Threads open in the Comments pattern', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } })} />}
-          {cooperNode && <div style={{ position: 'absolute', left: cooperNode.x /* ltr: canvas coordinates don't mirror */, top: cooperNode.y }}>
+          {cooperNode && <div style={{ position: 'absolute', left: cooperNode.x /* ltr: canvas coordinates don't mirror */, top: cooperNode.y, transform: 'translate(-100%, -100%)' }}>
             <IFS.CooperChip selected={rec} onClick={showRecommendation}>1 recommendation</IFS.CooperChip></div>}
         </>}>
         {/* connectors first, nodes on top */}
@@ -489,7 +507,7 @@ function FrameworkScreen({ route, height }) {
           : shownNodes.filter(n => pos[n.id]).map(n => {
             const p = pos[n.id];
             return <div key={n.id} data-node-id={n.id} style={{ left: p.x /* ltr: canvas coordinates don't mirror */, top: p.y, width: p.w, zIndex: hovered === n.id ? 2 : undefined /* the menu under the card stays above the next node */ }}
-              onPointerEnter={() => setHovered(n.id)} onPointerLeave={() => setHovered(h => h === n.id ? null : h)}
+              onPointerEnter={e => { if (!e.buttons) setHovered(n.id); }} onPointerLeave={() => setHovered(h => h === n.id ? null : h)}
               onFocus={() => setHovered(n.id)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHovered(h => h === n.id ? null : h); }}>
               <IFS.NodeCard {...nodeProps(n)} style={{ minHeight: p.h }} outOfFocus={!!lit && !lit.has(n.id)} />
             </div>;
