@@ -291,7 +291,7 @@ Header (owner Dec 8; Fluent 2 / SAP / Ant pattern, research in figma-spec-check/
 
 ### time picker · `TimePicker`
 Use: A time of day in a form or filter (2.0.11, SO-22; Figma Time picker composition 15497:12972). Not for durations: use `NumberField` with a unit.
-Behaviour: typeable (any valid time; a pick is never forced); the list suggests round times (`step`, default 15) narrowed by what is typed, with a ✓ on the applied time; in 12-hour locales an AM / PM `SegmentedControl` sits on top of the list (a / p also switch it). The time shows as the locale writes it (rule 8.30); `value` is "HH:mm". The accessible name adds the format; a time that cannot be read is explained under the field.
+Behaviour: typeable (any valid time; a pick is never forced); the list suggests round times (`step`, default 15) narrowed by what is typed, with a ✓ on the applied time; in 12-hour locales an AM / PM `SegmentedControl` sits on top of the list (a / p also switch it). It is part of the time: switching it changes the chosen time at once (12:45 PM → 12:45 AM) and keeps the list open; with no time yet it sets the half of the day for the next pick. The time shows as the locale writes it (rule 8.30); `value` is "HH:mm". The accessible name adds the format; a time that cannot be read is explained under the field.
 Esc closes the list and keeps the typed time, applying it when it reads, as `DatePicker` does (TP-2).
 Props: `value` / `defaultValue` / `onChange`, `label` ("Time"), `size` m | l | xl, `step`, `min` / `max`, `hour12`, `format`, plus the field props.
 ## Search

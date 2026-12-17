@@ -1078,7 +1078,7 @@ function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = 
 // Props: value "HH:mm" (24-hour, or null) / defaultValue / onChange(value), label ("Time"), placeholder, size m (default) | l | xl,
 // step (minutes between suggestions, default 15: :00 :15 :30 :45), min / max ("HH:mm"), hour12 (default: as the locale writes times, rule 8.30),
 // format(value) (default IFS.format.time; with hour12 set, the locale's time in that clock), clearable, error, warning, disabled, required, description, listPosition, aria-label.
-// The list: an AM / PM SegmentedControl on top (12-hour locales only; the 24-hour list has no switch), then the suggestions narrowed by what is
+// The list: an AM / PM SegmentedControl on top (12-hour locales only; the 24-hour list has no switch) that changes the chosen time, then the suggestions narrowed by what is
 // typed, with a check on the applied time. Keys: ↓ / ↑ move through the suggestions, Enter picks (or reads the typed time), Esc closes and keeps the typed time (TP-2), a / p switch the period.
 // The accessible name adds the format (", hh:mm" or ", hh:mm AM or PM"); a time that cannot be read is explained under the field. Not for durations:
 // use a NumberField with a unit.
@@ -1147,9 +1147,23 @@ function TimePicker({ value, defaultValue = null, onChange, label = 'Time', plac
     return true;
   };
   const pick = o => { setVal(o.value); setQuery(null); setTypedErr(null); close(); inputRef.current && inputRef.current.focus(); };
+  // AM / PM is part of the time: it moves the chosen time, or a typed time with its minutes, to that half of the day (12:45 PM → 12:45 AM) and the
+  // list stays open. With no time yet, or only an hour typed, it sets the half of the list. A time outside min / max is shown with the field error.
+  const switchPeriod = p => {
+    setPeriod(p); dd.setActive(-1); setTypedErr(null);
+    const typed = query ? query.replace(/\s*[ap]\.?m?\.?\s*$/i, '') : null;
+    const t = val ? (tpMin(val) % 720) + (p === 'pm' ? 720 : 0) : 0;
+    const v = typed ? (digits.length > 2 ? tpParse(typed, { hour12, period: p }) : null) : val ? `${tpPad(Math.floor(t / 60))}:${tpPad(t % 60)}` : null;
+    if (v && out(v)) { setQuery(format(v)); setTypedErr(read(format(v)).msg); }
+    else if (v) { setQuery(null); if (v !== val) { setVal(v); IFS.announce && IFS.announce(format(v)); } } // the new time is said (rule 9.19)
+    else if (typed) setQuery(typed);
+    inputRef.current && inputRef.current.focus();
+  };
   useOutside(dd.isOpen, [rootRef, floatRef], () => { commit(); close(); });
   const onKeyDown = e => {
     const k = e.key;
+    // a / p with a chosen time switch it, instead of adding a letter after it
+    if (hour12 && val && query == null && /^[ap]$/i.test(k) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); switchPeriod(/p/i.test(k) ? 'pm' : 'am'); return; }
     if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!dd.isOpen) dd.open(); else dd.step(k === 'ArrowDown' ? 1 : -1); }
     else if (k === 'Enter') {
       e.preventDefault();
@@ -1185,7 +1199,7 @@ function TimePicker({ value, defaultValue = null, onChange, label = 'Time', plac
         <div className="ifs-timepicker__popover" onMouseDown={e => e.preventDefault()}>
           {hour12 && <SegmentedControl size="s" fullWidth aria-label="Period" value={listPeriod} narrowSelect={false}
             options={[{ value: 'am', label: 'AM' }, { value: 'pm', label: 'PM' }]}
-            onChange={p => { setPeriod(p); dd.setActive(-1); if (query != null) setQuery(query.replace(/\s*[ap]\.?m?\.?\s*$/i, '')); inputRef.current && inputRef.current.focus(); }} />}
+            onChange={switchPeriod} />}
           <OptionList id={listId} opts={opts} isSelected={o => o.value === val} active={dd.active} onPick={pick}
             listPosition={listPosition} listSize="s" listRef={listRef}
             empty={<div className="ifs-select__empty-state" role="status"><div className="ifs-select__empty-title">No suggested times</div></div>} />
