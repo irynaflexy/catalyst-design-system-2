@@ -81,3 +81,47 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#framework`, 
 - Doesn't mention the LiveCursors Light-theme contrast failure or the aria-label-on-div finding (both kit).
 
 Fix the 2 items now?
+
+## Figma check (Dec 17)
+
+Checked against the Collaboration flows in the Patterns file (Change role, Collaborator, States, Invite by name or role, Remove, Invite suggested, Push awaiting user, and their dev notes). The kit matches the flows: the "accepted/invited" counter with the owner counted (owner only = 1/1; approvers not counted), the three groups, the dashed Awaiting avatar, the online dot, search by name or role with the multi-select role filter, no results with suggestions, + on hover, the invite modal with the editable Cooper brief, an Awaiting row opening the same modal to edit the brief (Save), Editor / Viewer / Remove in the access select, the remove confirm, the bell on an Awaiting row, "Notified", and the 24 h limit. No empty panel (dev note: the owner is always in it): the kit has none.
+
+Built as the kit has it where Figma differs (Figma fixes, nothing to build):
+- Group titles in capitals ("IN PROJECT", "AWAITING", "SUGGESTED PEOPLE BY COOPER") → "People with access", "Awaiting", "Suggested by Cooper" (rule 2.9, words.md).
+- Invite modal titled "Add collaborator" with "Send invitation" → "Invite collaborator" with "Invite" (words.md: one verb, Invite; rule 8.10). The edit mode's title is "Edit collaborator" with Save.
+- Reminder toast as one line, "Reminder sent. You can push again in 24h." → title "Reminder sent", description "You can send another in 24 hours." (P-3, rule 8.20; "push" isn't in the word list).
+- Remove modal text "This action will revoke the collaborator's invite to the framework" → the kit's "They lose access." `CollaboratorsMenu` has no prop for the record's name, so the screen can't say "…to Network value framework" (kit suggestion below, P-14).
+- The toast spec in the flows (4 s) → rule 14.12 timing (5 s without an action).
+
+Not in the flows: live cursors, Follow, the library badge and the invitee's view (scope rows are Now; built from the kit as in the head start).
+
+## Fixed (Dec 17)
+
+- The 2 "To fix" items of the Dec 15 Alloy check: FollowButton is no longer a button of its own in the header; Follow / Unfollow is in the record's title menu ▾ (with Activity first, rule 12.1), as P-5 suggests. The Comments toast action is "Open Comments prototype" (rule 8.10).
+- Draft is a neutral `Indicator` (was gray), as in the other patterns.
+- Both record headers have the title menu ▾ with Activity first (the kit warned: an entity header with an ID needs it, rule 12.1).
+- P-5 closed: Follow lives in the title menu.
+
+## New kit findings (Dec 17, skipped: component)
+
+- **P-11 · Reminder toast over the panel.** The toast after a reminder sits on top of the panel's search and role filter, the next things people use; in the flows it sits above the panel. Suggestion: place toasts clear of an open popover (same family as the Widget builder and Cooper toast findings).
+- **P-12 · Panel cut off at 375.** The 320 popover lines its end up with the button, so at 375 its start is off screen (names cut, WCAG 1.4.10). Suggestion: keep the popover inside the viewport (shift it, or full width minus the margins below 600).
+- **P-13 · Name cut when "Notified" shows.** "Finance pa…": the Notified button takes the room of the job role. The flows keep the role whole. Suggestion: the icon-only bell with "Notified" in its tooltip, or let the role wrap.
+- **P-14 · Remove modal can't name the record.** `CollaboratorsMenu` takes only the controller, so the remove body stays "They lose access." Suggestion: a `recordName` (or `removeBody`) prop passed to `RemoveCollaboratorModal`.
+
+- **P-15 · Access menu under the next row, rows show through it.** Each `RoleSelect` makes its own stacking context (`position: relative; z-index: 1`), so an open list (z-index 300 inside it) is painted under the next row's select; and the list's glass (`backdrop-filter`) can't blur inside the panel's own glass, so the rows below show through. **Worked around in the prototype** (layout CSS, no kit change): the open select is lifted (`:has(.ifs-role-select__list)`) and the list in the panel uses `--color-surface-elevation-1-solid`. Suggestion for the kit: raise the select while it is open (or portal the list), and give lists that open inside a glass panel a solid surface.
+
+## Skipped (need component changes, on hold)
+
+P-4 placeholder "Jordan Price" (kit default), P-7 a remembered setting to hide cursors, P-8 online dot shape and "Send {name} a reminder", P-9 narrow list column (Table pattern), P-10 check.mjs allow-list; kit findings: LiveCursors `aria-label` on a div with no role, LiveCursors name pills in Light (contrast), CollaborationBadge name doesn't contain its visible text (WCAG 2.5.3), P-11 to P-14.
+
+## Open questions for the owner
+
+- **P-1 · The invitee's Accept / Decline view** (Now, not designed). It can be built from kit parts without a component change: an info `InlineNotification` at the top of the record ("Morgan Lee invited you as an editor" + Cooper's brief, Accept and Decline), over the read-only record, the same way rule 14.12 shows a view-only record. Build it like that, or keep the "Not in DS" box until it is designed?
+- **P-6 · Cooper's cursor.** It wanders like a person's. Show it only while Cooper is changing the canvas, with what it is doing in its name tag ("Cooper · drafting a model")?
+
+## Checks (Dec 17)
+
+- `node tools/color-lint.mjs` and `node tools/check-direction.mjs`: clean.
+- axe (WCAG 2.2 A + AA) on `#framework` (panel closed and open), `#library`, `#invite`, in Dark and Light, `#framework` at 375 and `#library` at 600: only the kit findings above (LiveCursors label, CollaborationBadge name; at 375 the folded StageProgress name, app-shell P-7). No sideways page scroll at 600 or 375.
+- Flows: open the panel, remind (toast, "Notified"), search "Ca" (one result), title menu ▾ (Activity, Follow), access menu on the first row (Dark and Light: on top of the next rows, solid).
