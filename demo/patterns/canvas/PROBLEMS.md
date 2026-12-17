@@ -111,3 +111,58 @@ Fix the 8 items now?
 
 ### Applied Dec 16 (kit 2.1.1)
 - F-28: the EntityHeader title ▾ is a `titleMenu` (Activity, Duplicate, Rename) instead of `onTitleMenu`. Resolved (kit 2.1.1, F-28, owner Dec 16).
+
+## Decided (Flexy, Dec 17)
+
+Checked against the framework map flows and the DS canvas header, canvas background and node card. The kit and the rules win over the drawings; the flows decide behaviour. Component changes are on hold, so anything that needs one is listed under Skipped.
+
+- **Level overview (from the flows).** The Value map opens as the level overview: one node per column with its count (`NodeCard` with `counter`, type of the column), and a column with one node shows that node (the framework). Selecting a level node, or its Expand hover action, opens the column. Expand all opens every column and every sub-node; Collapse all goes back to the overview. Build opens with every column open (editing). Difference from the drawings: the flows keep the level node as a hub beside its children; columns hold one node type each here, so the column's nodes take the level node's place, and one column closes again only with Collapse all (P-15).
+- **Hover and focus show the path (from the flows).** The node under the pointer, or with keyboard focus, highlights its path (connectors `highlighted`) and dims the rest (`outOfFocus`); with nothing hovered, the selected node's path stays lit. Focus does what hover does, so keyboard users get the same view.
+- **Isolate path hides the rest (from the flows).** Isolate path (hover action or the details panel) shows only the path; "Exit isolation" (secondary button, `.ifs-slot-exit`, with `.has-exit`) brings everything back and puts focus on the node. The FloatingBar is kept for checked nodes only.
+- **Selecting a node opens its details (from the flows).** One node selected opens the details `Panel` (push, the right slot): type and caption, a description, Isolate path, Rename and Delete, then Sub-objectives, Comes from and Feeds as buttons that select that node. The panel's evidence button opens `EvidenceChainDrawer`. One right panel at a time: in Build the details panel takes the Add nodes panel's place and gives it back on close.
+- **Recommendation in the header (from the DS canvas header).** `CooperChip` "1 recommendation" is first in the header actions, as drawn. It opens Value models, selects Asset health model and announces the suggestion; the chip under the node stays as the in-context marker. Accepting or declining is the Cooper pattern.
+- **Node colours.** The flows draw goals magenta, the framework red-brown, objectives blue, models violet, measures green. The kit's order (framework violet, goal indigo, objective azure, measure teal, model terracotta) was decided by the owner on Dec 16 (components.md, Node colours) and is kept.
+- **Column names** are in sentence case (rule 2.9), not capitals as drawn.
+- **P-4.** A node never changes column (columns are types; the flows never move one across). Pointer and keyboard moves reorder inside the column; a sideways move says "stays in Value models". Moving by slot instead of px needs a kit change (Skipped).
+- **P-8 and TL-E.** Now: add a phase, change its dates with a form (`DatePicker` range), delete with Undo. Bulk actions, copy and paste, the formula row, editing with Cooper and dragging bars stay Backlog, as the scope says (form first).
+- **P-11.** The first-run state stays centred on an empty canvas and goes away with the first node (already so in `#new`).
+- **P-12.** "Open formula" stays in the value model's hover menu (it is in the flows) and says the formula builder isn't part of this prototype. The formula builder isn't in the pattern scope: a question for the scope owner, not built.
+
+## Alloy fixes (Dec 17)
+
+All 8 "to fix" items from the Dec 15 check:
+- `/* ltr: canvas coordinates don't mirror */` on every physical `left` on the canvas (rule 11.4).
+- Indicator `gray` → `neutral` (two places).
+- Refining → `neutral`. One word for the stage status across patterns; blue stays for info (rule 1.1). Documents should follow.
+- `CollaboratorsButton` and `CommentButton` on `#flow` and `#schedule` now do what they do on `#framework`.
+- Add / change phase: every problem shows at its field on submit ("Enter a name for the phase", "Enter a start and end date") and focus goes to the first one (rule 14.21, WCAG 3.3.1).
+- Money as numbers, formatted at render: Sankey values with `IFS.format.money`, model change with `IFS.format.change(…, 'percent')`, the Cost column as `type: 'currency'`; missing values `IFS.format.empty()` (rules 8.25, 8.32).
+- No "Fitted to the view" toast.
+- "isn’t", and no rule number on screen.
+- Also: Undo toasts use `secondaryAction` with `arrow-back-up`, as in the other prototypes.
+
+## Skipped (need a component or tool change, on hold)
+
+P-1 connector contrast, P-2 sub-node targets, P-3 strip following pan and zoom (the flows confirm option a: zoomed in, the strip shows fewer, wider columns), P-4 move by slot, P-5 roving tabindex, P-6 TimelineChart costs, totals, scale and milestones, P-7 phase buttons, P-9 Sankey loading and mode, P-10 Sankey source labels, P-13 narrow strip, P-14 check.mjs allow-list.
+
+## Kit findings (Dec 17)
+
+P-15 · Level overview · The flows show each column's level node as a hub with its nodes beside it, and Collapse on that hub. `NodeCard` and the column layout have no hub or "collapse this column". · Users can't close one column again without Collapse all. · a) a level-node kind of `NodeCard` with expand / collapse and a layout helper; b) keep replacing the level node. · b for now; a when Canvas is next in the kit.
+
+P-16 · Details panel · The flows put Details and Evidence chain as two tabs inside the panel, with Rationale, Activity and Usage. The kit `Panel` has the evidence button, which opens `EvidenceChainDrawer` (Rationale and Peer benchmark). · Two ways to show the same thing. · Keep the kit: the evidence button and the drawer; Activity is its own pattern. · Kit as is; tell the design team.
+
+P-17 · LiveCursors · Still `aria-label` on a `div` with no role (axe aria-prohibited-attr, serious; on `#framework` and `#build`, Dark and Light). Same as Dec 15.
+
+P-18 · NodeCard hover actions · On the level overview, the hover menu ("Expand") overlaps the link to the next column at 1440. · Cosmetic. · Place the menu below the node when the gap is narrow.
+
+P-19 · CanvasBackground · Focusing a node under the push panel scrolls the canvas element (`scrollLeft` 48), so nodes slide out from under the column strip. The prototype puts the scroll back on every scroll event; the kit's own pan then keeps the node in view. · Strip and nodes disagree. · `overflow: clip` on the canvas, or reset the scroll in the kit. · Kit fix.
+
+## Figma check (Dec 17)
+
+Read: the DS canvas header, canvas background and node card component pages, and the framework map flows (Level overview; Enterprise goals, Strategic objectives, Value models, Measures and Value framework nodes; Base actions). Matches the kit and the prototype: column strip with ruler, dotted ground, Fit / Expand all / Collapse all, node card states (hover, select, Cooper, out of focus, edit, checkbox, loading, disabled, focus), hover actions (Isolate path; Isolate path and Open formula on value models), Cooper's context bar with prompts. The flows' Documents and Cooper steps (Base actions) belong to the Documents and Cooper patterns.
+
+## Checks (Dec 17)
+
+- `node tools/color-lint.mjs` and `node tools/check-direction.mjs`: clean.
+- axe on `#framework`, `#build`, `#flow`, `#schedule`, `#new` in Dark and Light, `#framework@600` and `#schedule@375`: 0 issues except the LiveCursors kit finding (P-17). No sideways page scroll.
+- Flows: open a column from its level node; hover and focus light the path; select → details panel → Isolate path → Exit isolation (focus back on the node); recommendation chip; Build details with the evidence drawer; Add phase with both fields empty shows both errors and focuses Name; Table view shows Cost as money.

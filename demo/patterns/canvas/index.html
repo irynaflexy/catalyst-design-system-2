@@ -20,6 +20,9 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
   border:var(--border-width-default) dashed var(--color-border-strong);border-radius:var(--radius-card);color:var(--color-text-soft)}
 .soft{color:var(--color-text-soft);margin:0}
 .side-list{display:flex;flex-direction:column;gap:var(--space-200)}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-100)}
+.float-end{position:absolute;z-index:var(--z-index-floating);top:var(--layout-float-inset);inset-inline-end:var(--layout-float-inset);pointer-events:none}
+.float-end > *{pointer-events:auto}
 </style>
 </head>
 <body>
@@ -27,7 +30,10 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 <script type="text/babel" data-presets="react">
 /* Canvas pattern head start (Dec 15). Screens (hash): #framework (Value: framework map), #flow (Value: capital flow, Sankey),
    #build (Build: framework editing with sidebar nodes), #schedule (Plan: investment schedule, TimelineChart), #new (empty framework).
-   Kit components only; own markup is layout. Sample data is made up. */
+   Kit components only; own markup is layout. Sample data is made up.
+   Dec 17 (Flexy): the map follows the framework flows: it opens as a level overview (one node per column, with its count), hover or focus
+   highlights a node's path, Isolate path hides the rest with "Exit isolation", selecting a node opens its details panel, and the
+   recommendation sits in the header. See PROBLEMS.md "Decided". */
 
 // ---------- theme (user setting; Dark default; ~light or ?theme=light in the address also works) ----------
 function initialTheme() {
@@ -82,6 +88,15 @@ const NODES0 = [
 const EDGES0 = [['g1', 'vf'], ['g2', 'vf'], ['g3', 'vf'], ['vf', 'rel'], ['vf', 'fin'], ['vf', 'env'], ['vf', 'saf'],
   ['rel', 'm1'], ['rel', 'm5'], ['fin', 'm2'], ['env', 'm3'], ['saf', 'm4'],
   ['m1', 'x1'], ['m1', 'x2'], ['m2', 'x3'], ['m3', 'x4'], ['m4', 'x5'], ['m5', 'x6'], ['m5', 'x2']];
+// Short descriptions for the details panel (made up)
+const DESC = {
+  g1: 'Keep the network safe and available, with fewer and shorter outages.', g2: 'Hold customer bills steady while the network is renewed.',
+  g3: 'Reach net zero emissions from operations by 2040.', vf: 'How this utility turns its goals into the value of each investment.',
+  rel: 'How much an investment cuts outages and the customer minutes they cost.', fin: 'Capital and running costs an investment saves or adds.',
+  env: 'Emissions and habitat effects of an investment.', saf: 'Risk of injury to the public and to crews.',
+  m1: 'Chance and length of outages before and after the work.', m2: 'Cost of an asset failing, with repair and penalties.',
+  m3: 'Emissions avoided over the asset’s life.', m4: 'Expected injury events near the asset.', m5: 'Condition of the asset and how fast it gets worse.',
+};
 // Library nodes for the Build sidebar (not on the canvas yet)
 const LIBRARY = [
   { id: 'lib-m1', col: 3, title: 'Wildfire risk model', description: 'Value model · v2' },
@@ -92,6 +107,33 @@ const LIBRARY = [
 ];
 // Canvas geometry (world px at zoom 1; layout geometry, not tokens): node width and the two row heights.
 const NW = 200, NH = 64, SH = 40, GAP = 24, SGAP = 8, TOP = 32;
+const ALL_COLS = COLS.map((_, c) => c);
+
+// What the canvas shows: a column that is closed shows one level node (its name and count, Figma "Level – Overview"); a column with
+// one node shows that node. Links follow: a link into a closed column goes to its level node.
+function visibleGraph(nodes, edges, open) {
+  const tops = c => nodes.filter(n => n.col === c && !n.parent);
+  const closed = c => !open.includes(c) && tops(c).length > 1;
+  const map = id => { const n = nodes.find(x => x.id === id); if (!n) return null; return closed(n.col) ? 'L' + n.col : id; };
+  const shown = [];
+  COLS.forEach((name, c) => {
+    if (closed(c)) shown.push({ id: 'L' + c, col: c, title: name, level: true, count: tops(c).length });
+    else nodes.filter(n => n.col === c).forEach(n => shown.push(n));
+  });
+  const seen = new Set(); const links = [];
+  [...edges, ...nodes.filter(n => n.parent).map(n => [n.parent, n.id, 'sub'])].forEach(([a, b, kind]) => {
+    if (kind === 'sub') { if (shown.some(n => n.id === b)) links.push([a, b, kind]); return; }
+    const x = map(a), y = map(b); if (!x || !y || x === y || seen.has(x + '>' + y)) return; seen.add(x + '>' + y); links.push([x, y]);
+  });
+  return { shown, links };
+}
+// Everything upstream and downstream of a node along the links
+function pathSet(id, links) {
+  if (!id) return null;
+  const set = new Set([id]);
+  const walk = (at, down) => links.forEach(([a, b]) => { const [from, to] = down ? [a, b] : [b, a]; if (from === at && !set.has(to)) { set.add(to); walk(to, down); } });
+  walk(id, true); walk(id, false); return set;
+}
 
 function layout(nodes, expanded, colW) {
   const pos = {}; const heights = [];
@@ -145,7 +187,7 @@ function FrameworkHeader({ title = 'Network value framework', id = 'VF-0312', vi
     <IFS.EntityHeader title={title} id={id} onBack={() => say('Back to Value frameworks (not part of this prototype)')} backLabel="Back to Value frameworks"
       titleMenu={[{ label: 'Activity', onClick: () => say('Framework activity is its own pattern') } /* F-28 B: the title menu, Activity first */,
         { label: 'Duplicate', onClick: () => say(`“${title}” duplicated`) }, { label: 'Rename', onClick: () => say('Renaming isn’t part of this prototype') }]}
-      status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
+      status={<IFS.Indicator type="neutral" size="xs">Draft</IFS.Indicator>}
       views={<IFS.SegmentedControl size="s" value={view} aria-label="View" onChange={onView} iconOnly options={[
         { value: 'framework', iconLeft: 'node-map', label: 'Node map' }, { value: 'flow', iconLeft: 'capital-flow', label: 'Capital flow' }]} />}
       center={<IFS.StageProgress current={1} steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} />}
@@ -162,68 +204,95 @@ function Bottom({ prompts }) {
 }
 
 // ---------- the framework canvas (Value: map; Build: editing) ----------
+const RATIONALE = [
+  { title: 'Sources', items: [
+    { key: 'bs', title: 'Board strategy 2027', children: '“Reliability stays the first priority for the next planning cycle.”', badge: 'Board direction' },
+    { key: 'ow', title: 'Objective weights', icon: null, children: 'Weights agreed with the planning group in October.' },
+  ] },
+  { title: 'Decisions', items: [{ key: 'dec', title: 'Framework review', content: 'text', children: 'Keep one model per objective until the new failure rates are in.', badge: 'Agreed' }] },
+];
+
 function FrameworkScreen({ route, height }) {
   const editing = route === 'build';
   const [nodes, setNodes] = React.useState(NODES0);
   const [edges, setEdges] = React.useState(EDGES0);
+  const [open, setOpen] = React.useState(editing ? ALL_COLS : []);   // columns shown in full; the Value map opens as the level overview
   const [expanded, setExpanded] = React.useState(['rel']);
   const [loading, setLoading] = React.useState(true);
   const [selected, setSelected] = React.useState(null);
+  const [hovered, setHovered] = React.useState(null);  // the node under the pointer or with focus: its path is highlighted
   const [checkMode, setCheckMode] = React.useState(false);
   const [checked, setChecked] = React.useState([]);
-  const [pathOf, setPathOf] = React.useState(null);   // the node whose path is isolated
+  const [isolated, setIsolated] = React.useState(null); // the node whose path is isolated (the rest is hidden)
   const [renaming, setRenaming] = React.useState(null);
-  const [dragCol, setDragCol] = React.useState(null); // the column a dragged node can land in
+  const [dragCol, setDragCol] = React.useState(null);  // the column a dragged node can land in
   const [panelOpen, setPanelOpen] = React.useState(editing);
+  const [evidence, setEvidence] = React.useState(false);
+  const [rec, setRec] = React.useState(false);
   const [colW, setColW] = React.useState(280);
   const [view, setView] = React.useState({ x: 0, y: 0, zoom: 1 });
-  const host = React.useRef(null), api = React.useRef(null), dragId = React.useRef(null);
+  const host = React.useRef(null), api = React.useRef(null);
   React.useEffect(() => { const t = setTimeout(() => setLoading(false), 900); return () => clearTimeout(t); }, []);
-  React.useEffect(() => { setPanelOpen(editing); }, [editing]);
+  React.useEffect(() => { setPanelOpen(editing); setOpen(editing ? ALL_COLS : []); }, [editing]);
   // The column strip divides the header's width equally; the canvas columns follow it at zoom 1 (layout geometry). The strip spans the
-  // whole content width even when a push panel narrows the canvas below it (see PROBLEMS.md).
+  // whole content width even when a push panel narrows the canvas below it (see PROBLEMS.md P-3).
   React.useLayoutEffect(() => {
     const el = host.current; if (!el) return undefined;
     const strip = () => document.querySelector('[data-strip] > *') || el;
     const m = () => setColW(Math.max(220, strip().getBoundingClientRect().width / COLS.length));
     m(); const ro = new ResizeObserver(m); ro.observe(el); ro.observe(strip()); return () => ro.disconnect();
   }, []);
-  const { pos, height: worldH, colBottom } = layout(nodes, expanded, colW);
+
+  // Kit finding (PROBLEMS.md P-19): focusing a node that sits under the push panel scrolls the canvas element itself, so the nodes
+  // slide out from under the column strip. The canvas pans with its view, never by scrolling, so the prototype puts the scroll back.
+  React.useEffect(() => {
+    const el = host.current && host.current.querySelector('.ifs-canvas'); if (!el) return undefined;
+    const back = () => { if (el.scrollLeft || el.scrollTop) { el.scrollLeft = 0; el.scrollTop = 0; } };
+    el.addEventListener('scroll', back); return () => el.removeEventListener('scroll', back);
+  }, []);
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const { shown: graphNodes, links } = visibleGraph(nodes, edges, open);
+  const isoSet = pathSet(isolated, links);
+  const shownNodes = isoSet ? graphNodes.filter(n => isoSet.has(n.id)) : graphNodes;
+  const { pos, height: worldH, colBottom } = layout(shownNodes, expanded, colW);
+  const shownById = Object.fromEntries(shownNodes.map(n => [n.id, n]));
+  const shownLinks = links.filter(([a, b]) => pos[a] && pos[b]);
+  // One path at a time is highlighted: the node under the pointer or with focus, else the selected one (Figma "path hover")
+  const lit = pathSet(hovered && pos[hovered] ? hovered : selected && pos[selected] ? selected : null, shownLinks);
   const typeOf = n => n.parent ? 'subnode' : COL_TYPE[n.col];
-  const allEdges = [...edges, ...nodes.filter(n => n.parent).map(n => [n.parent, n.id, 'sub'])];
-  // Path of a node: everything upstream and downstream along the links (rule: focus a path and dim the rest)
-  const path = React.useMemo(() => {
-    if (!pathOf) return null;
-    const set = new Set([pathOf]);
-    const walk = (id, dir) => allEdges.forEach(([a, b]) => { const [from, to] = dir ? [a, b] : [b, a]; if (from === id && !set.has(to)) { set.add(to); walk(to, dir); } });
-    walk(pathOf, true); walk(pathOf, false); return set;
-  }, [pathOf, edges, nodes]);
-  const visible = id => !!pos[id];
-  const fit = () => api.current && api.current.fit({ x: 0, y: 0, width: colW * COLS.length, height: worldH }, 24);
-  const toggle = id => setExpanded(e => e.includes(id) ? e.filter(x => x !== id) : [...e, id]);
   const hasSubs = id => nodes.some(n => n.parent === id);
+  const toggle = id => setExpanded(e => e.includes(id) ? e.filter(x => x !== id) : [...e, id]);
+  // After the structure changes, the map goes back to zoom 1 under the column strip, centred top to bottom (Figma overview)
+  const structure = open.join() + '|' + isolated + '|' + loading;
+  React.useLayoutEffect(() => {
+    const el = host.current; if (!el) return;
+    setView({ x: 0, zoom: 1, y: Math.max(0, (el.clientHeight - worldH) / 2) });
+  }, [structure]);
+  const fit = () => api.current && api.current.fit({ x: 0, y: 0, width: colW * COLS.length, height: worldH }, 24);
+  const openColumn = c => { setOpen(o => o.includes(c) ? o : [...o, c]); setHovered(null); };
+  const focusNode = id => setTimeout(() => { const el = host.current && host.current.querySelector(`[data-node-id="${id}"] .ifs-node-card__main`); el && el.focus({ preventScroll: true }); }, 50);
 
   const remove = ids => {
     const gone = nodes.filter(n => ids.includes(n.id) || ids.includes(n.parent));
     const goneIds = gone.map(n => n.id);
-    const keptEdges = edges.filter(([a, b]) => !goneIds.includes(a) && !goneIds.includes(b));
     const before = { nodes, edges };
-    setNodes(nodes.filter(n => !goneIds.includes(n.id))); setEdges(keptEdges);
-    setSelected(null); setChecked([]); if (goneIds.includes(pathOf)) setPathOf(null);
-    say(ids.length === 1 ? `${byId[ids[0]].title} deleted` : `${ids.length} nodes deleted`, { primaryAction: { label: 'Undo', onClick: () => { setNodes(before.nodes); setEdges(before.edges); } } });
+    setNodes(nodes.filter(n => !goneIds.includes(n.id))); setEdges(edges.filter(([a, b]) => !goneIds.includes(a) && !goneIds.includes(b)));
+    setSelected(null); setChecked([]); if (goneIds.includes(isolated)) setIsolated(null);
+    say(ids.length === 1 ? `${byId[ids[0]].title} deleted` : `${ids.length} nodes deleted`,
+      { secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setNodes(before.nodes); setEdges(before.edges); } } });
   };
   const addNode = (col, title, extra) => {
     const id = 'n' + Date.now();
     setNodes(ns => {
       const idx = ns.map(n => n.col).lastIndexOf(col);
-      const next = [...ns]; next.splice(idx + 1, 0, { id, col, title, caption: extra && extra.caption, ...(extra && extra.parent ? { parent: extra.parent } : {}) });
+      const next = [...ns]; next.splice(idx + 1, 0, { id, col, title, caption: extra && extra.caption });
       return next;
     });
     // Links come from structure: a new value model hangs off the selected objective (or the first), a new measure off the selected model
     const parentCol = col - 1;
-    const sel = selected && byId[selected] && byId[selected].col === parentCol && !byId[selected].parent ? selected : (nodes.find(n => n.col === parentCol && !n.parent) || {}).id;
-    if (sel && !(extra && extra.parent)) setEdges(e => [...e, [sel, id]]);
+    const from = selected && byId[selected] && byId[selected].col === parentCol && !byId[selected].parent ? selected : (nodes.find(n => n.col === parentCol && !n.parent) || {}).id;
+    if (from) setEdges(e => [...e, [from, id]]);
+    openColumn(col);
     return id;
   };
   // Reorder inside a column (rows); a node never leaves its column (columns only, no free layout)
@@ -265,26 +334,52 @@ function FrameworkScreen({ route, height }) {
     const dir = k === 'start' ? (rtl ? 'right' : 'left') : k === 'end' ? (rtl ? 'left' : 'right') : k;
     const cands = Object.entries(pos).filter(([o, p]) => o !== id && (dir === 'up' ? p.y < here.y && Math.abs(p.x - here.x) < colW / 2 : dir === 'down' ? p.y > here.y && Math.abs(p.x - here.x) < colW / 2
       : dir === 'left' ? p.x < here.x - colW / 2 : p.x > here.x + colW / 2));
-    const linked = cands.filter(([o]) => allEdges.some(([a, b]) => (a === id && b === o) || (b === id && a === o)));
+    const linked = cands.filter(([o]) => shownLinks.some(([a, b]) => (a === id && b === o) || (b === id && a === o)));
     const list = (dir === 'left' || dir === 'right') && linked.length ? linked : cands;
     const best = list.sort((a, b) => Math.hypot(a[1].x - here.x, a[1].y - here.y) - Math.hypot(b[1].x - here.x, b[1].y - here.y))[0];
-    if (best) { const el = host.current.querySelector(`[data-node-id="${best[0]}"] .ifs-node-card__main`); el && el.focus(); }
+    if (best) focusNode(best[0]);
   };
 
   const sel = selected && byId[selected];
   const S = (wx, wy) => ({ x: view.x + wx * view.zoom, y: view.y + wy * view.zoom });
   const pinNode = pos.m2 && !loading ? S(pos.m2.x + pos.m2.w - 12, pos.m2.y) : null;
   const cooperNode = pos.m5 && !loading ? S(pos.m5.x, pos.m5.y + pos.m5.h + 6) : null;
+  const showRecommendation = () => {
+    setIsolated(null); openColumn(3); setRec(true); setSelected('m5'); focusNode('m5');
+    say('Cooper suggests linking Asset health model to Outage count', { description: 'Recommendations are the Cooper pattern.' });
+  };
 
   const headerActions = <>
-    <IFS.CollaboratorsButton accepted={3} invited={4} onClick={() => say('Collaborators: see the Collaboration prototype', { primaryAction: { label: 'Open', onClick: () => { location.href = '../collaboration/index.html'; } } })} />
-    <IFS.CommentButton hasNew onClick={() => say('Comments: see the Comments prototype', { primaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } })} />
+    <IFS.CooperChip selected={rec} onClick={showRecommendation}>1 recommendation</IFS.CooperChip>
+    <IFS.CollaboratorsButton accepted={3} invited={4} onClick={() => say('Collaborators: see the Collaboration prototype', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../collaboration/index.html'; } } })} />
+    <IFS.CommentButton hasNew onClick={() => say('Comments: see the Comments prototype', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } })} />
     <IFS.Button type="tertiary" size="s" iconLeft="system-check" aria-pressed={checkMode} onClick={() => { setCheckMode(!checkMode); setChecked([]); setSelected(null); }}>{checkMode ? 'Done selecting' : 'Select'}</IFS.Button>
-    {editing && <IFS.Button type="tertiary" size="s" iconLeft="system-plus" aria-pressed={panelOpen} onClick={() => setPanelOpen(!panelOpen)}>Add nodes</IFS.Button>}
+    {editing && <IFS.Button type="tertiary" size="s" iconLeft="system-plus" aria-pressed={panelOpen} onClick={() => { setSelected(null); setPanelOpen(!panelOpen); }}>Add nodes</IFS.Button>}
   </>;
 
+  // The details panel (Figma "node details"): one right panel at a time, so it takes the Add nodes panel's place while a node is selected
+  const linkList = ids => <ul className="links">{ids.map(id => <li key={id}>
+    <IFS.Button type="tertiary" size="s" onClick={() => { setSelected(id); openColumn(byId[id].col); focusNode(id); }}>{byId[id].title}</IFS.Button></li>)}</ul>;
+  const feeds = sel ? edges.filter(([a]) => a === sel.id).map(([, b]) => b).filter(id => byId[id]) : [];
+  const fedBy = sel ? edges.filter(([, b]) => b === sel.id).map(([a]) => a).filter(id => byId[id]) : [];
+  const subsOf = sel ? nodes.filter(n => n.parent === sel.id).map(n => n.id) : [];
+  const details = sel && !checkMode ? <IFS.Panel title={sel.title} onClose={() => setSelected(null)} onEvidence={() => setEvidence(true)}>
+    <IFS.Stack gap="stack">
+      <p className="t-label-m-medium soft">{TYPE_LABEL[typeOf(sel)]}{sel.caption ? `, ${sel.caption}` : ''}</p>
+      <p className="t-body-m-regular" style={{ margin: 0 }}>{DESC[sel.id] || (sel.parent ? `Part of ${byId[sel.parent].title}.` : 'No description yet.')}</p>
+      <IFS.Inline gap="200">
+        <IFS.Button type="secondary" size="s" iconLeft="isolate-path" onClick={() => setIsolated(sel.id)}>Isolate path</IFS.Button>
+        <IFS.Button type="secondary" size="s" iconLeft="system-edit-rename" onClick={() => setRenaming(sel.id)}>Rename</IFS.Button>
+        <IFS.Button type="secondary" size="s" iconLeft="system-trash-delete" onClick={() => remove([sel.id])}>Delete</IFS.Button>
+      </IFS.Inline>
+      {subsOf.length > 0 && <IFS.Stack gap="200"><h3 className="t-label-m-medium soft" style={{ margin: 0 }}>Sub-objectives</h3>{linkList(subsOf)}</IFS.Stack>}
+      {fedBy.length > 0 && <IFS.Stack gap="200"><h3 className="t-label-m-medium soft" style={{ margin: 0 }}>Comes from</h3>{linkList(fedBy)}</IFS.Stack>}
+      {feeds.length > 0 && <IFS.Stack gap="200"><h3 className="t-label-m-medium soft" style={{ margin: 0 }}>Feeds</h3>{linkList(feeds)}</IFS.Stack>}
+    </IFS.Stack>
+  </IFS.Panel> : null;
+
   const libCols = [3, 4].map(c => ({ c, items: LIBRARY.filter(l => l.col === c && !nodes.some(n => n.title === l.title)) }));
-  const panel = editing && panelOpen ? <IFS.Panel title="Add nodes" onClose={() => setPanelOpen(false)} showEvidence={false}>
+  const addPanel = editing && panelOpen ? <IFS.Panel title="Add nodes" onClose={() => setPanelOpen(false)} showEvidence={false}>
     <IFS.Stack gap="stack">
       <p className="t-body-m-regular soft">Drag a node into its column, or select it to add it there.</p>
       {libCols.map(({ c, items }) => <IFS.Stack key={c} gap="200">
@@ -299,25 +394,30 @@ function FrameworkScreen({ route, height }) {
     </IFS.Stack>
   </IFS.Panel> : null;
 
-  // The selection bar (top slot): one node, or the checked nodes
-  const bar = checkMode && checked.length ? { category: 'Nodes', item: `${checked.length} ${checked.length === 1 ? 'node' : 'nodes'} selected`,
-      actions: <IFS.Button type="secondary" size="m" iconLeft="system-trash-delete" onClick={() => remove(checked)}>Delete</IFS.Button>, onClose: () => setChecked([]) }
-    : sel ? { category: TYPE_LABEL[typeOf(sel)], item: sel.title, onClose: () => setSelected(null),
-      actions: <IFS.Inline gap="200">
-        <IFS.Button type="secondary" size="m" iconLeft="isolate-path" onClick={() => setPathOf(pathOf === sel.id ? null : sel.id)}>{pathOf === sel.id ? 'Show all' : 'Isolate path'}</IFS.Button>
-        <IFS.Button type="secondary" size="m" iconLeft="system-edit-rename" onClick={() => setRenaming(sel.id)}>Rename</IFS.Button>
-        <IFS.Button type="secondary" size="m" iconLeft="system-trash-delete" onClick={() => remove([sel.id])}>Delete</IFS.Button>
-        <IFS.Button type="primary" size="m" onClick={() => say(`Opening ${sel.title} (not part of this prototype)`)}>Open</IFS.Button>
-      </IFS.Inline> }
-    : pathOf && byId[pathOf] ? { category: 'Path', item: byId[pathOf].title, onClose: () => setPathOf(null),
-      actions: <IFS.Button type="secondary" size="m" onClick={() => setPathOf(null)}>Show all</IFS.Button> } : null;
+  // The selection bar (top slot) is for checked nodes only; one node opens its details panel
+  const bar = checkMode && checked.length ? { item: `${checked.length} ${checked.length === 1 ? 'node' : 'nodes'} selected`,
+    actions: <IFS.Button type="secondary" size="m" iconLeft="system-trash-delete" onClick={() => remove(checked)}>Delete</IFS.Button>, onClose: () => setChecked([]) } : null;
 
-  const shown = nodes.filter(n => visible(n.id));
-  const summary = `${shown.length} nodes in ${COLS.length} columns${pathOf && byId[pathOf] ? `, path of ${byId[pathOf].title} isolated` : ''}.`;
+  const summary = `${shownNodes.filter(n => pos[n.id]).length} nodes in ${COLS.length} columns${isolated && byId[isolated] ? `, path of ${byId[isolated].title} isolated` : ''}${open.length < COLS.length && !isolated ? ', closed columns show their count' : ''}.`;
+  const nodeProps = n => {
+    const type = n.level ? COL_TYPE[n.col] : typeOf(n); const subs = !n.parent && !n.level && hasSubs(n.id);
+    if (n.level) return { type, title: n.title, counter: n.count, stackIcons: false, onSelectedChange: () => { openColumn(n.col); },
+      hoverActions: { type: 'expand', onAction: () => openColumn(n.col) } };
+    return { type, title: n.title, caption: n.caption, counter: subs && !expanded.includes(n.id) ? nodes.filter(s => s.parent === n.id).length : undefined,
+      stackIcons: editing, selected: selected === n.id, onSelectedChange: on => { if (!checkMode) { setSelected(on ? n.id : null); setEvidence(false); } },
+      checkbox: checkMode, checked: checked.includes(n.id), onCheckedChange: on => setChecked(l => on ? [...l, n.id] : l.filter(x => x !== n.id)),
+      cooper: n.id === 'm5',
+      editing: renaming === n.id, onRename: t => { setNodes(ns => ns.map(x => x.id === n.id ? { ...x, title: t } : x)); setRenaming(null); }, onCancelEdit: () => setRenaming(null),
+      draggable: editing, onDragStart: e => { e.dataTransfer && e.dataTransfer.setData('text/plain', 'node:' + n.id); }, onDragEnd: () => setDragCol(null),
+      onMoveEnd: editing ? ({ col, row, cancelled }) => { if (cancelled) return; if (col) say(`${n.title} stays in ${COLS[n.col]}`, { description: 'Use the up and down arrows to change the order.' }); moveRow(n.id, row); } : undefined,
+      hoverActions: subs ? { type: expanded.includes(n.id) ? 'collapse' : 'expand', onAction: () => toggle(n.id) }
+        : { type: type === 'value-model' ? 'submodel' : 'isolate-path', onAction: id => id === 'open-formula' ? say('The formula builder isn’t part of this prototype') : setIsolated(n.id) } };
+  };
   return <Shell route={route} height={height} title="Network value framework" module={editing ? 'Build' : 'Value'}
     header={<FrameworkHeader view="framework" onView={v => v === 'flow' && go('flow')} actions={headerActions} />}
-    panel={panel} panelMode="push" bottom={<Bottom prompts={['Walk me through this framework', 'Which objectives have no measures?']} />}>
-    <div className={IFS.cx('ifs-slots', bar && 'has-top')} ref={host} style={{ position: 'relative', height: '100%' }}
+    panel={details || addPanel} panelMode="push" onPanelClose={() => { if (details) setSelected(null); else setPanelOpen(false); }}
+    bottom={<Bottom prompts={['Walk me through this framework', 'Which objectives have no measures?']} />}>
+    <div className={IFS.cx('ifs-slots', bar && 'has-top', isolated && 'has-exit')} ref={host} style={{ position: 'relative', height: '100%' }}
       onDragOver={e => { e.preventDefault(); }} onDrop={e => { if (!e.defaultPrevented) onDrop(e); }} onKeyDown={onKeyDown}>
       <IFS.CanvasBackground apiRef={api} view={view} onViewChange={setView} minZoom={0.4} maxZoom={1.6} aria-label="Framework canvas" summary={summary}
         style={{ position: 'absolute', inset: 0 }}
@@ -326,49 +426,45 @@ function FrameworkScreen({ route, height }) {
           {!loading && <IFS.LiveCursors users={[{ id: 'jt', name: 'Jamie Tan', avatar: { type: 'green' } }, { id: 'sk', name: 'Sam Kowalski', avatar: { type: 'blue' } }, { id: 'co', name: 'Cooper', cooper: true }]} />}
           {pinNode && <IFS.CommentPin type="unread" avatars={[{ name: 'Jamie Tan', initials: 'JT', type: 'green' }]}
             preview={{ name: 'Jamie Tan', time: '2 hours ago', text: 'Should the cost model use the new failure rates?', replies: '1 reply' }}
-            label="Comment by Jamie Tan on Cost of failure model" style={{ position: 'absolute', left: pinNode.x, top: pinNode.y, transform: 'translateY(-100%)' }}
-            onClick={() => say('Threads open in the Comments pattern', { primaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } })} />}
-          {cooperNode && <div style={{ position: 'absolute', left: cooperNode.x, top: cooperNode.y }}>
-            <IFS.CooperChip onClick={() => say('Cooper suggests linking Asset health model to Outage count', { description: 'Recommendations are the Cooper pattern.' })}>1 recommendation</IFS.CooperChip></div>}
+            label="Comment by Jamie Tan on Cost of failure model" style={{ position: 'absolute', left: pinNode.x /* ltr: canvas coordinates don't mirror */, top: pinNode.y, transform: 'translateY(-100%)' }}
+            onClick={() => say('Threads open in the Comments pattern', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } })} />}
+          {cooperNode && <div style={{ position: 'absolute', left: cooperNode.x /* ltr: canvas coordinates don't mirror */, top: cooperNode.y }}>
+            <IFS.CooperChip selected={rec} onClick={showRecommendation}>1 recommendation</IFS.CooperChip></div>}
         </>}>
         {/* connectors first, nodes on top */}
-        {!loading && allEdges.filter(([a, b]) => visible(a) && visible(b)).map(([a, b, kind]) => {
+        {!loading && shownLinks.map(([a, b, kind]) => {
           const p = pos[a], q = pos[b];
           const from = kind === 'sub' ? { x: p.x + GAP / 2, y: p.y + p.h } : { x: p.x + p.w, y: p.y + p.h / 2 };
-          const on = (path && path.has(a) && path.has(b)) || (!path && selected && (a === selected || b === selected));
-          return <IFS.CanvasConnector key={a + '-' + b} from={from} to={{ x: q.x, y: q.y + q.h / 2 }} highlighted={!!on} />;
+          return <IFS.CanvasConnector key={a + '-' + b} from={from} to={{ x: q.x, y: q.y + q.h / 2 }} highlighted={!!lit && lit.has(a) && lit.has(b)} />;
         })}
-        {dragCol != null && <div style={{ left: dragCol * colW + (colW - NW) / 2, top: colBottom[dragCol] + 8, width: NW }}>
+        {dragCol != null && <div style={{ left: dragCol * colW + (colW - NW) / 2 /* ltr: canvas coordinates don't mirror */, top: colBottom[dragCol] + 8, width: NW }}>
           <IFS.DropZone text style={{ height: 'var(--size-64)' }} onDrop={(d, e) => onDrop(e)} /></div>}
-        {loading ? COLS.map((_, c) => [0, 1, 2].map(r => <div key={c + '-' + r} style={{ left: c * colW + (colW - NW) / 2, top: TOP + r * (NH + GAP), width: NW }}><IFS.NodeCard type="skeleton" /></div>))
-          : shown.map(n => {
-            const p = pos[n.id]; const type = typeOf(n); const subs = !n.parent && hasSubs(n.id);
-            return <div key={n.id} data-node-id={n.id} style={{ left: p.x, top: p.y, width: p.w }}>
-              <IFS.NodeCard type={type} title={n.title} caption={n.caption} counter={subs && !expanded.includes(n.id) ? nodes.filter(s => s.parent === n.id).length : undefined}
-                style={{ minHeight: p.h }} stackIcons={editing}
-                selected={selected === n.id} onSelectedChange={on => { if (!checkMode) setSelected(on ? n.id : null); }}
-                checkbox={checkMode} checked={checked.includes(n.id)} onCheckedChange={on => setChecked(l => on ? [...l, n.id] : l.filter(x => x !== n.id))}
-                cooper={n.id === 'm5'} outOfFocus={!!path && !path.has(n.id)}
-                editing={renaming === n.id} onRename={t => { setNodes(ns => ns.map(x => x.id === n.id ? { ...x, title: t } : x)); setRenaming(null); }} onCancelEdit={() => setRenaming(null)}
-                draggable={editing} onDragStart={e => { dragId.current = n.id; e.dataTransfer && e.dataTransfer.setData('text/plain', 'node:' + n.id); }} onDragEnd={() => setDragCol(null)}
-                onMoveEnd={editing ? ({ col, row, cancelled }) => { if (cancelled) return; if (col) say(`${n.title} stays in ${COLS[n.col]}`, { description: 'Use the up and down arrows to change the order.' }); moveRow(n.id, row); } : undefined}
-                hoverActions={subs ? { type: expanded.includes(n.id) ? 'collapse' : 'expand', onAction: () => toggle(n.id) }
-                  : { type: type === 'value-model' ? 'submodel' : 'isolate-path', onAction: id => id === 'open-formula' ? say('The formula builder is not in the DS (rule 14.16)') : setPathOf(pathOf === n.id ? null : n.id) }} />
+        {loading ? COLS.map((_, c) => <div key={c} style={{ left: c * colW + (colW - NW) / 2 /* ltr: canvas coordinates don't mirror */, top: TOP, width: NW }}><IFS.NodeCard type="skeleton" /></div>)
+          : shownNodes.filter(n => pos[n.id]).map(n => {
+            const p = pos[n.id];
+            return <div key={n.id} data-node-id={n.id} style={{ left: p.x /* ltr: canvas coordinates don't mirror */, top: p.y, width: p.w }}
+              onPointerEnter={() => setHovered(n.id)} onPointerLeave={() => setHovered(h => h === n.id ? null : h)}
+              onFocus={() => setHovered(n.id)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHovered(h => h === n.id ? null : h); }}>
+              <IFS.NodeCard {...nodeProps(n)} style={{ minHeight: p.h }} outOfFocus={!!lit && !lit.has(n.id)} />
             </div>;
           })}
-        {!loading && editing && COLS.map((_, c) => c >= 2 && <div key={'add' + c} style={{ left: c * colW + (colW - NW) / 2, top: colBottom[c] + (dragCol === c ? 88 : 8), width: NW }}>
+        {!loading && editing && !isolated && COLS.map((_, c) => c >= 2 && <div key={'add' + c} style={{ left: c * colW + (colW - NW) / 2 /* ltr: canvas coordinates don't mirror */, top: colBottom[c] + (dragCol === c ? 88 : 8), width: NW }}>
           <IFS.AddNodeButton label={`Add to ${COLS[c]}`} onAdd={t => { addNode(c, t); say(`${t} added`); }} /></div>)}
       </IFS.CanvasBackground>
+      {isolated && <div className="ifs-slot-exit"><IFS.Button type="secondary" size="m" iconLeft="arrow-left" onClick={() => { const id = isolated; setIsolated(null); focusNode(id); }}>Exit isolation</IFS.Button></div>}
       <div className="ifs-slot-tools-bottom"><IFS.Inline gap="200" align="end">
-        <IFS.ValueMapButton type="shape" onFit={fit} onExpand={() => setExpanded(nodes.filter(n => hasSubs(n.id)).map(n => n.id))} onCollapse={() => setExpanded([])} />
+        <IFS.ValueMapButton type="shape" onFit={fit} onExpand={() => { setOpen(ALL_COLS); setExpanded(nodes.filter(n => hasSubs(n.id)).map(n => n.id)); }}
+          onCollapse={() => { setOpen([]); setExpanded([]); setSelected(null); }} />
         <IFS.ToolGroup label="Zoom" items={[{ value: 'in', icon: 'system-plus', label: 'Zoom in', onClick: () => api.current.zoomBy(1.2) }, { value: 'out', icon: 'system-minus', label: 'Zoom out', onClick: () => api.current.zoomBy(1 / 1.2) }]} />
       </IFS.Inline></div>
-      {bar && <div className="ifs-slot-top"><IFS.FloatingBar inline categoryIcon={bar.category === 'Path' ? 'isolate-path' : 'node-map'} category={bar.category} item={bar.item} actions={bar.actions} onClose={bar.onClose} /></div>}
+      {bar && <div className="ifs-slot-top"><IFS.FloatingBar inline categoryIcon="node-map" category="Nodes" item={bar.item} actions={bar.actions} onClose={bar.onClose} /></div>}
+      {evidence && sel && <div className="float-end"><IFS.EvidenceChainDrawer open onOpenChange={v => !v && setEvidence(false)} value={87} rationale={RATIONALE} benchmark={null} /></div>}
     </div>
   </Shell>;
 }
 
 // ---------- capital flow (Sankey) ----------
+const $ = v => IFS.format.money(v);
 const SK = {
   columns: [
     { id: 'g', label: 'Periods' }, { id: 'o', label: 'Strategic objectives', header: { abbr: 'OBJ.', fromLabel: 'FY26', toLabel: 'FY27', from: '4', to: '4' } },
@@ -378,12 +474,14 @@ const SK = {
   nodes: [
     { id: 's1', column: 'g', type: 'source', color: 'violet', count: 4, label: 'FY26 framework', period: 'FY26' },
     { id: 's2', column: 'g', type: 'source', color: 'green', count: 4, label: 'FY27 framework', period: 'FY27' },
-    ...[['o1', 'Reliability', '$412M', '$446M'], ['o2', 'Financial', '$318M', '$301M'], ['o3', 'Environmental', '$140M', '$171M'], ['o4', 'Safety', '$96M', '$102M']]
-      .map(([id, label, from, to]) => ({ id, column: 'o', label, from, to })),
-    ...[['n1', 'Outage risk model', '$288M', '$310M', '7.6%'], ['n2', 'Cost of failure model', '$318M', '$301M', '5.3%'], ['n3', 'Carbon model', '$140M', '$171M', '22%'],
-      ['n4', 'Public safety model', '$96M', '$102M', '6.3%'], ['n5', 'Asset health model', '$124M', '$136M', '9.7%']].map(([id, label, from, to, change]) => ({ id, column: 'm', label, from, to, change })),
+    // Money is kept as numbers and formatted at render (rule 8.32); change = the percent change from FY26 to FY27
+    ...[['o1', 'Reliability', 412e6, 446e6], ['o2', 'Financial', 318e6, 301e6], ['o3', 'Environmental', 140e6, 171e6], ['o4', 'Safety', 96e6, 102e6]]
+      .map(([id, label, from, to]) => ({ id, column: 'o', label, from: $(from), to: $(to), fromV: from, toV: to })),
+    ...[['n1', 'Outage risk model', 288e6, 310e6], ['n2', 'Cost of failure model', 318e6, 301e6], ['n3', 'Carbon model', 140e6, 171e6],
+      ['n4', 'Public safety model', 96e6, 102e6], ['n5', 'Asset health model', 124e6, 136e6]]
+      .map(([id, label, from, to]) => ({ id, column: 'm', label, from: $(from), to: $(to), fromV: from, toV: to, change: IFS.format.change((to - from) / from * 100, 'percent') })),
     ...[['e1', 'Customer minutes'], ['e2', 'Outage count'], ['e3', 'Total capital cost'], ['e4', 'Emissions avoided'], ['e5', 'Injury risk'], ['e6', 'Health index']]
-      .map(([id, label]) => ({ id, column: 'me', type: 'measure', label, from: '$1.2B', to: '$1.3B' })),
+      .map(([id, label]) => ({ id, column: 'me', type: 'measure', label, from: $(1.2e9), to: $(1.3e9), fromV: 1.2e9, toV: 1.3e9 })),
   ],
   links: [['s1', 'o1', 3], ['s1', 'o2', 3], ['s1', 'o3', 1], ['s2', 'o1', 3], ['s2', 'o3', 2], ['s2', 'o4', 2],
     ['o1', 'n1', 3], ['o1', 'n5', 2], ['o2', 'n2', 3], ['o3', 'n3', 3], ['o4', 'n4', 2],
@@ -401,11 +499,12 @@ function FlowScreen({ height }) {
   return <Shell route="flow" height={height} title="Network value framework" module="Value"
     header={<>
       <IFS.EntityHeader title="Network value framework" id="VF-0312" onBack={() => go('framework')} backLabel="Back to Value frameworks"
-        status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
+        status={<IFS.Indicator type="neutral" size="xs">Draft</IFS.Indicator>}
         views={<IFS.SegmentedControl size="s" value="flow" aria-label="View" iconOnly onChange={v => v === 'framework' && go('framework')} options={[
           { value: 'framework', iconLeft: 'node-map', label: 'Node map' }, { value: 'flow', iconLeft: 'capital-flow', label: 'Capital flow' }]} />}
         center={<IFS.StageProgress current={1} steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} />}
-        actions={<><IFS.CollaboratorsButton accepted={3} invited={4} /><IFS.CommentButton /></>}
+        actions={<><IFS.CollaboratorsButton accepted={3} invited={4} onClick={() => say('Collaborators: see the Collaboration prototype', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../collaboration/index.html'; } } })} />
+          <IFS.CommentButton onClick={() => say('Comments: see the Comments prototype', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } })} /></>}
         primaryAction={<IFS.Button type="primary" size="s" onClick={() => say('Review is the Workflow pattern')}>Review</IFS.Button>} />
     </>}
     bottom={<Bottom prompts={['Why did Environmental grow?', 'Compare FY26 and FY27']} />}>
@@ -415,12 +514,12 @@ function FlowScreen({ height }) {
         <IFS.SegmentedControl size="s" value={mode} onChange={setMode} aria-label="Show as" options={[{ value: 'chart', label: 'Chart', iconLeft: 'capital-flow' }, { value: 'table', label: 'Table', iconLeft: 'system-table' }]} />
       </IFS.Inline>
       {mode === 'chart'
-        ? <IFS.Sankey {...SK} height={h} onNodeClick={n => setPicked(n)} onFit={() => say('Fitted to the view')} />
+        ? <IFS.Sankey {...SK} height={h} onNodeClick={n => setPicked(n)} />
         : <IFS.Table columns={[{ key: 'from', title: 'From', sortable: true }, { key: 'to', title: 'To', sortable: true }, { key: 'share', title: 'Share of value', type: 'number', sortable: true }]} rows={rows} stickyHeader maxHeight={h} />}
     </div>
     <IFS.Drawer open={!!picked} onOpenChange={o => !o && setPicked(null)} title={picked ? picked.label : ''}>
       {picked && <IFS.Stack gap="stack">
-        <IFS.ReadinessFacts rows={[['Column', (SK.columns.find(c => c.id === picked.column) || {}).label || ''], ['FY26', picked.from || '—'], ['FY27', picked.to || '—'], ['Change', picked.change || '—']]} />
+        <IFS.ReadinessFacts rows={[['Column', (SK.columns.find(c => c.id === picked.column) || {}).label || ''], ['FY26', picked.from || IFS.format.empty()], ['FY27', picked.to || IFS.format.empty()], ['Change', picked.change || IFS.format.empty()]]} />
         <p className="t-body-m-regular soft">Flows into and out of this node are highlighted in the chart.</p>
       </IFS.Stack>}
     </IFS.Drawer>
@@ -433,37 +532,47 @@ const GROUPS = YEARS.map(y => ({ label: String(y), slots: ['Q1', 'Q2', 'Q3', 'Q4
 const slotOf = (d, end) => { const q = (d.getFullYear() - YEARS[0]) * 4 + d.getMonth() / 3 + (end ? (d.getDate() / 31) / 3 : (d.getDate() - 1) / 93); return Math.max(0, Math.min(12, q)); };
 const dateOf = (slot, end) => { const y = YEARS[0] + Math.floor(slot / 4); const m = Math.floor((slot % 4) * 3); return end ? new Date(y, m, 0) : new Date(y, m, 1); };
 const PHASES0 = [
-  { id: 'p1', title: 'Design', subtitle: 'Internal', color: 1, start: new Date(2027, 3, 1), end: new Date(2027, 8, 30), cost: '$2.3M',
+  { id: 'p1', title: 'Design', subtitle: 'Internal', color: 1, start: new Date(2027, 3, 1), end: new Date(2027, 8, 30), cost: 2.3e6,
     tasks: [['Field survey', new Date(2027, 3, 1), new Date(2027, 4, 31)], ['Detailed engineering', new Date(2027, 5, 1), new Date(2027, 7, 31)], ['Permits', new Date(2027, 6, 1), new Date(2027, 8, 30)]] },
-  { id: 'p2', title: 'Civil works', subtitle: 'Contractor', color: 3, start: new Date(2027, 9, 1), end: new Date(2028, 2, 31), cost: '$3.4M', tasks: [] },
-  { id: 'p3', title: 'Feeder replacement', badge: '6 weeks behind', color: 5, start: new Date(2028, 0, 1), end: new Date(2028, 11, 31), cost: '$7.9M', tasks: [] },
-  { id: 'p4', title: 'Commissioning', subtitle: 'Internal', color: 7, start: new Date(2029, 0, 1), end: new Date(2029, 5, 30), cost: '$1.2M', tasks: [] },
+  { id: 'p2', title: 'Civil works', subtitle: 'Contractor', color: 3, start: new Date(2027, 9, 1), end: new Date(2028, 2, 31), cost: 3.4e6, tasks: [] },
+  { id: 'p3', title: 'Feeder replacement', badge: '6 weeks behind', color: 5, start: new Date(2028, 0, 1), end: new Date(2028, 11, 31), cost: 7.9e6, tasks: [] },
+  { id: 'p4', title: 'Commissioning', subtitle: 'Internal', color: 7, start: new Date(2029, 0, 1), end: new Date(2029, 5, 30), cost: 1.2e6, tasks: [] },
 ];
 function ScheduleScreen({ height }) {
   const [phases, setPhases] = React.useState(PHASES0);
   const [mode, setMode] = React.useState('gantt');
   const [menu, setMenu] = React.useState(null);      // { id, anchor }
   const [form, setForm] = React.useState(null);      // { id?, title, range }
-  const [titleError, setTitleError] = React.useState(null);
+  const [errors, setErrors] = React.useState({});     // field errors, shown on submit (rule 14.21)
+  const nameRef = React.useRef(null), datesRef = React.useRef(null);
   const chartPhases = phases.map(p => ({ id: p.id, title: p.title, subtitle: p.subtitle, badge: p.badge, color: p.color, start: slotOf(p.start), end: slotOf(p.end, true),
     defaultExpanded: p.id === 'p1', onMore: e => setMenu({ id: p.id, anchor: e.currentTarget }), onAdd: () => say('Adding a task works like adding a phase (not built here)'),
     tasks: p.tasks.map(([title, a, b]) => ({ title, label: IFS.format.dateRange(a, b), start: slotOf(a), end: slotOf(b, true) })) }));
+  const close = () => { setForm(null); setErrors({}); };
+  // Every problem shows at its field on submit, and focus goes to the first one (rule 14.4, 14.21; WCAG 3.3.1)
   const save = () => {
-    if (!form.title.trim()) { setTitleError('Enter a name for the phase'); return; }
     const r = form.range || {};
-    if (!r.start || !r.end) { setTitleError(null); say('Pick a start and an end date', { duration: 5000 }); return; }
+    const e = {};
+    if (!form.title.trim()) e.title = 'Enter a name for the phase';
+    if (!r.start || !r.end) e.range = 'Enter a start and end date';
+    setErrors(e);
+    if (e.title || e.range) {
+      setTimeout(() => { const box = (e.title ? nameRef : datesRef).current; const f = box && box.querySelector('input, button'); f && f.focus(); }, 0);
+      return;
+    }
     if (form.id) setPhases(ps => ps.map(p => p.id === form.id ? { ...p, title: form.title, start: r.start, end: r.end } : p));
-    else setPhases(ps => [...ps, { id: 'p' + Date.now(), title: form.title, subtitle: 'Internal', color: 9, start: r.start, end: r.end, cost: '—', tasks: [] }]);
-    say(form.id ? `${form.title} dates changed` : `${form.title} added`); setForm(null); setTitleError(null);
+    else setPhases(ps => [...ps, { id: 'p' + Date.now(), title: form.title, subtitle: 'Internal', color: 9, start: r.start, end: r.end, cost: null, tasks: [] }]);
+    say(form.id ? `${form.title} dates changed` : `${form.title} added`); close();
   };
   const del = id => { const before = phases; const p = phases.find(x => x.id === id); setPhases(phases.filter(x => x.id !== id));
-    say(`${p.title} deleted`, { primaryAction: { label: 'Undo', onClick: () => setPhases(before) } }); };
+    say(`${p.title} deleted`, { secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => setPhases(before) } }); };
   const docs = IFS.useDocuments({ defaultDocuments: [{ id: 'd1', name: 'Feeder survey 2026.pdf', date: 'Sep 2, 2026' }] });
   return <Shell route="schedule" height={height} title="North feeder upgrade" module="Plan"
     header={<IFS.EntityHeader title="North feeder upgrade" id="INV-2041" onBack={() => say('Back to the plan (not part of this prototype)')} backLabel="Back to the plan"
-      status={<IFS.Indicator type="info" size="xs">Refining</IFS.Indicator>}
+      status={<IFS.Indicator type="neutral" size="xs">Refining</IFS.Indicator>}
       center={<IFS.StageProgress current={2} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} />}
-      actions={<><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton /></>}
+      actions={<><IFS.CollaboratorsButton accepted={3} invited={5} onClick={() => say('Collaborators: see the Collaboration prototype', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../collaboration/index.html'; } } })} />
+        <IFS.CommentButton onClick={() => say('Comments: see the Comments prototype', { secondaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } })} /></>}
       primaryAction={<IFS.Button type="primary" size="s" onClick={() => say('Approval is the Workflow pattern')}>Send for approval</IFS.Button>} />}
     bottom={<IFS.ContextBar left={<IFS.DocumentsContext controller={docs} />} prompts={['Can Civil works start earlier?', 'What does the delay cost?']} onPrompt={p => say(`Asked Cooper: ${p}`)} onCooper={() => say('Cooper is its own pattern')} />}>
     <div className="ifs-page ifs-page--wide">
@@ -479,7 +588,7 @@ function ScheduleScreen({ height }) {
         {phases.some(p => p.badge) && <IFS.InlineNotification type="warning" title="Feeder replacement is 6 weeks behind" closable={false}>Its end date moves Commissioning unless the two phases overlap.</IFS.InlineNotification>}
         {mode === 'gantt'
           ? <IFS.TimelineChart groups={GROUPS} phases={chartPhases} title="Phase" onAddPhase={() => setForm({ title: '', range: null })} />
-          : <IFS.Table columns={[{ key: 'title', title: 'Phase' }, { key: 'start', title: 'Start', type: 'date' }, { key: 'end', title: 'End', type: 'date' }, { key: 'cost', title: 'Cost', type: 'number' },
+          : <IFS.Table columns={[{ key: 'title', title: 'Phase' }, { key: 'start', title: 'Start', type: 'date' }, { key: 'end', title: 'End', type: 'date' }, { key: 'cost', title: 'Cost', type: 'currency' },
               { key: 'act', title: 'Actions', type: 'action-icons' }]}
               rows={phases.map(p => ({ id: p.id, title: p.title, start: IFS.format.date(p.start), end: IFS.format.date(p.end), cost: p.cost,
                 act: [{ icon: 'system-calendar-date', label: `Change dates of ${p.title}`, onClick: () => setForm({ id: p.id, title: p.title, range: { start: p.start, end: p.end } }) },
@@ -490,13 +599,13 @@ function ScheduleScreen({ height }) {
     {menu && <IFS.Menu open anchor={menu.anchor} onOpenChange={o => !o && setMenu(null)} label="Phase actions" items={[
       { label: 'Change dates', icon: 'system-calendar-date', onClick: () => { const p = phases.find(x => x.id === menu.id); setForm({ id: p.id, title: p.title, range: { start: p.start, end: p.end } }); } },
       { label: 'Delete phase', icon: 'system-trash-delete', destructive: true, onClick: () => del(menu.id) }]} />}
-    <IFS.Modal open={!!form} onOpenChange={o => { if (!o) { setForm(null); setTitleError(null); } }} size="m" title={form && form.id ? 'Change phase dates' : 'Add phase'}
-      secondaryAction={{ label: 'Cancel', onClick: () => { setForm(null); setTitleError(null); } }} primaryAction={{ label: form && form.id ? 'Save dates' : 'Add phase', onClick: save }}>
+    <IFS.Modal open={!!form} onOpenChange={o => { if (!o) close(); }} size="m" title={form && form.id ? 'Change phase dates' : 'Add phase'}
+      secondaryAction={{ label: 'Cancel', onClick: close }} primaryAction={{ label: form && form.id ? 'Save dates' : 'Add phase', onClick: save }}>
       {form && <IFS.Stack gap="stack">
         <IFS.RequiredNote />
-        <IFS.TextField label="Name" required value={form.title} error={titleError} onChange={v => setForm(f => ({ ...f, title: v }))} />
-        <IFS.DatePicker label="Dates" required range value={form.range} min={new Date(2027, 0, 1)} max={new Date(2029, 11, 31)}
-          description="Between Jan 2027 and Dec 2029, the plan’s horizon." onChange={v => setForm(f => ({ ...f, range: v }))} />
+        <div ref={nameRef}><IFS.TextField label="Name" required value={form.title} error={errors.title} onChange={v => setForm(f => ({ ...f, title: v }))} /></div>
+        <div ref={datesRef}><IFS.DatePicker label="Dates" required range value={form.range} min={new Date(2027, 0, 1)} max={new Date(2029, 11, 31)} error={errors.range}
+          description="Between Jan 2027 and Dec 2029, the plan’s horizon." onChange={v => setForm(f => ({ ...f, range: v }))} /></div>
       </IFS.Stack>}
     </IFS.Modal>
   </Shell>;
@@ -522,8 +631,8 @@ function NewScreen({ height }) {
                 body="Add a goal in Enterprise goals, or let Cooper draft a first framework from this framework’s documents."
                 primaryAction={{ label: 'Draft with Cooper', type: 'cooper', onClick: () => { setBusy(true); setTimeout(() => { go('framework'); }, 1600); } }} />}
           </div></div>}>
-        {goals.map((g, i) => <div key={g} style={{ left: (colW - NW) / 2, top: TOP + i * (NH + GAP), width: NW }}><IFS.NodeCard type="enterprise-goal" title={g} style={{ minHeight: NH }} /></div>)}
-        <div style={{ left: (colW - NW) / 2, top: TOP + goals.length * (NH + GAP), width: NW }}>
+        {goals.map((g, i) => <div key={g} style={{ left: (colW - NW) / 2 /* ltr: canvas coordinates don't mirror */, top: TOP + i * (NH + GAP), width: NW }}><IFS.NodeCard type="enterprise-goal" title={g} style={{ minHeight: NH }} /></div>)}
+        <div style={{ left: (colW - NW) / 2 /* ltr: canvas coordinates don't mirror */, top: TOP + goals.length * (NH + GAP), width: NW }}>
           <IFS.AddNodeButton label="Add to Enterprise goals" onAdd={t => { setGoals(l => [...l, t]); say(`${t} added`); }} /></div>
       </IFS.CanvasBackground>
     </div>
