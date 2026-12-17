@@ -61,14 +61,14 @@
     <h2 id="variants">Variants</h2>
 <p class="d-soft">The type says how much it stands out. Most icon buttons are Ghost, square, size S (<a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>).</p>
     <div class="cp-rows">
-      <div class="cp-row"><div class="cp-row__visual" data-live="v-ghost" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Ghost <code>type="ghost"</code> · default</span><p>Toolbars, table rows, card headers: no fill until hover.</p></div></div>
-      <div class="cp-row"><div class="cp-row__visual" data-live="v-tertiary" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Tertiary <code>type="tertiary"</code></span><p>With an edge, as the comment and filter buttons in headers and table toolbars.</p></div></div>
-      <div class="cp-row"><div class="cp-row__visual" data-live="v-secondary" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Secondary <code>type="secondary"</code></span><p>The Secondary fill and edge.</p></div></div>
       <div class="cp-row"><div class="cp-row__visual" data-live="v-primary" data-sample></div>
         <div class="cp-row__text"><span class="cp-row__name">Primary <code>type="primary"</code></span><p>The Primary fill. One Primary per container still applies (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="v-secondary" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Secondary <code>type="secondary"</code></span><p>The Secondary fill and edge.</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="v-tertiary" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Tertiary <code>type="tertiary"</code></span><p>With an edge, as the comment and filter buttons in headers and table toolbars.</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="v-ghost" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Ghost <code>type="ghost"</code> · default</span><p>Toolbars, table rows, card headers: no fill until hover.</p></div></div>
       <div class="cp-row"><div class="cp-row__visual" data-live="v-circle" data-sample></div>
         <div class="cp-row__text"><span class="cp-row__name">Circle <code>shape="circle"</code></span><p>The round shape, as the filter button next to a search.</p></div></div>
       <div class="cp-row"><div class="cp-row__visual" data-live="v-toggle" data-sample></div>
@@ -161,7 +161,7 @@
     <h2 id="code">Example code</h2>
     <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
     <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>IconButton</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'IconButton', figma: 'icon-button (71:4250)', render: () =&gt; &lt;&gt;
-  {['ghost', 'primary', 'secondary', 'tertiary'].map(t =&gt; (
+  {['primary', 'secondary', 'tertiary', 'ghost'].map(t =&gt; (
     &lt;Row key={t} label={t}&gt;
       {states.map(s =&gt; &lt;IconButton key={s || 'default'} type={t} state={s} icon=&quot;system-settings&quot; label=&quot;Settings&quot; /&gt;)}
       &lt;IconButton type={t} disabled icon=&quot;system-settings&quot; label=&quot;Settings&quot; /&gt;
@@ -176,7 +176,7 @@
   &lt;/Row&gt;
   {/* Opens a menu (owner Dec 7): the ⋯ More button open = Dark white 20, Light muted purple 500 at 40 */}
   &lt;Row label=&quot;opens a menu: rest / open&quot;&gt;
-    {['ghost', 'tertiary', 'secondary', 'primary'].map(t =&gt; &lt;React.Fragment key={t}&gt;
+    {['primary', 'secondary', 'tertiary', 'ghost'].map(t =&gt; &lt;React.Fragment key={t}&gt;
       &lt;IconButton type={t} icon=&quot;system-dots-horizont&quot; label=&quot;More&quot; aria-haspopup=&quot;menu&quot; aria-expanded={false} /&gt;
       &lt;IconButton type={t} icon=&quot;system-dots-horizont&quot; label=&quot;More&quot; aria-haspopup=&quot;menu&quot; aria-expanded state=&quot;pressed&quot; /&gt;
     &lt;/React.Fragment&gt;)}

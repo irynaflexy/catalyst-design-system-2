@@ -61,14 +61,14 @@
     <h2 id="variants">Variants</h2>
 <p class="d-soft">Any Button type on a real link. The type says how important the move is; most are Ghost.</p>
     <div class="cp-rows">
-      <div class="cp-row"><div class="cp-row__visual" data-live="v-ghost" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Ghost <code>type="ghost"</code> · default</span><p>Most moves: the quietest look, the same hover, press and focus as a Ghost button.</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="v-primary" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Primary <code>type="primary"</code></span><p>The main call to action of a page, when that is a move. Still one Primary per container (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</p></div></div>
       <div class="cp-row"><div class="cp-row__visual" data-live="v-secondary" data-sample></div>
         <div class="cp-row__text"><span class="cp-row__name">Secondary <code>type="secondary"</code></span><p>A move that needs more weight than Ghost, with the Secondary fill and edge.</p></div></div>
       <div class="cp-row"><div class="cp-row__visual" data-live="v-tertiary" data-sample></div>
         <div class="cp-row__text"><span class="cp-row__name">Tertiary <code>type="tertiary"</code></span><p>Dense areas: toolbars, rows and cards.</p></div></div>
-      <div class="cp-row"><div class="cp-row__visual" data-live="v-primary" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Primary <code>type="primary"</code></span><p>The main call to action of a page, when that is a move. Still one Primary per container (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="v-ghost" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Ghost <code>type="ghost"</code> · default</span><p>Most moves: the quietest look, the same hover, press and focus as a Ghost button.</p></div></div>
       <div class="cp-row"><div class="cp-row__visual" data-live="v-action" data-sample></div>
         <div class="cp-row__text"><span class="cp-row__name">An action on another page</span><p>The label names the action and the arrow says it happens there (<a href="../kit/guide/rules.html#r-8-10">rule 8.10</a>).</p></div></div>
       <div class="cp-row"><div class="cp-row__visual" data-live="v-external" data-sample></div>
@@ -145,7 +145,7 @@
     <h2 id="code">Example code</h2>
     <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
     <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>LinkButton</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'LinkButton', figma: 'button (65:3211) on a link; arrow-right / chat-external-link at the end (not in Figma yet)', render: () =&gt; &lt;&gt;
-  {['ghost', 'secondary', 'tertiary', 'primary'].map(t =&gt; (
+  {['primary', 'secondary', 'tertiary', 'ghost'].map(t =&gt; (
     &lt;Row key={t} label={t}&gt;
       {states.map(s =&gt; &lt;IFS.LinkButton key={s || 'default'} type={t} state={s} href=&quot;#scenario-12&quot; onClick={e =&gt; e.preventDefault()}&gt;Open scenario&lt;/IFS.LinkButton&gt;)}
       &lt;IFS.LinkButton type={t} href=&quot;#scenario-12&quot; disabled&gt;Open scenario&lt;/IFS.LinkButton&gt;

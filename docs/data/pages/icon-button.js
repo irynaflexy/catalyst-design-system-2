@@ -5,7 +5,7 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const row = (...kids) => h('div', { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 'var(--space-200)' } }, ...kids);
   const B = p => h(I.IconButton, Object.assign({ icon: 'system-settings', label: 'Settings' }, p));
-  const TYPES = [{ value: 'ghost', label: 'Ghost' }, { value: 'tertiary', label: 'Tertiary' }, { value: 'secondary', label: 'Secondary' }, { value: 'primary', label: 'Primary' }];
+  const TYPES = [{ value: 'primary', label: 'Primary' }, { value: 'secondary', label: 'Secondary' }, { value: 'tertiary', label: 'Tertiary' }, { value: 'ghost', label: 'Ghost' }];
   return {
     name: 'IconButton',
     playground: {
@@ -29,10 +29,10 @@ window.CATALYST_PAGE = (function () {
       },
     },
     live: {
-      'v-ghost': () => row(B({}), B({ icon: 'system-dots-horizont', label: 'More actions' })),
-      'v-tertiary': () => B({ type: 'tertiary', icon: 'system-filter-settings', label: 'Filter' }),
-      'v-secondary': () => B({ type: 'secondary' }),
       'v-primary': () => B({ type: 'primary', icon: 'system-plus', label: 'Add' }),
+      'v-secondary': () => B({ type: 'secondary' }),
+      'v-tertiary': () => B({ type: 'tertiary', icon: 'system-filter-settings', label: 'Filter' }),
+      'v-ghost': () => row(B({}), B({ icon: 'system-dots-horizont', label: 'More actions' })),
       'v-circle': () => row(B({ type: 'tertiary', shape: 'circle', icon: 'system-plus', label: 'Add' }), B({ type: 'secondary', shape: 'circle', icon: 'system-plus', label: 'Add' })),
       'v-toggle': () => row(B({ size: 'm', icon: 'map-tool-bar-lasso', label: 'Lasso select', 'aria-pressed': false }), B({ size: 'm', icon: 'map-tool-bar-lasso', label: 'Lasso select', 'aria-pressed': true, state: 'pressed' })),
       's-l': () => B({ type: 'secondary', size: 'l' }),

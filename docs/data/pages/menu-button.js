@@ -12,7 +12,7 @@ window.CATALYST_PAGE = (function () {
   // A trigger shown open without its list (states strip, anatomy): the attributes Menu sets while open, as the kit gallery draws it.
   const openBtn = (t, size) => h(I.Button, { type: t, size: size || 'm', iconRight: caret, 'aria-haspopup': 'menu', 'aria-expanded': true, state: 'pressed' }, 'Create');
   const menu = (t, size, text) => h(I.Menu, { label: text || 'Create', items: ITEMS, trigger: h(I.Button, { type: t, size: size || 'm', iconRight: caret }, text || 'Create') });
-  const TYPES = [{ value: 'secondary', label: 'Secondary' }, { value: 'primary', label: 'Primary' }, { value: 'tertiary', label: 'Tertiary' }, { value: 'ghost', label: 'Ghost' }];
+  const TYPES = [{ value: 'primary', label: 'Primary' }, { value: 'secondary', label: 'Secondary' }, { value: 'tertiary', label: 'Tertiary' }, { value: 'ghost', label: 'Ghost' }];
 
   return {
     name: 'MenuButton',
@@ -31,7 +31,7 @@ window.CATALYST_PAGE = (function () {
     },
 
     live: {
-      'v-label': () => row(menu('secondary'), menu('primary'), menu('tertiary', 'm', 'Actions'), menu('ghost', 'm', 'Actions')),
+      'v-label': () => row(menu('primary'), menu('secondary'), menu('tertiary', 'm', 'Actions'), menu('ghost', 'm', 'Actions')),
       'v-icon': () => h(I.Menu, { more: 'More actions', items: MORE }),
       's-l': () => menu('secondary', 'l'),
       's-m': () => menu('secondary', 'm'),

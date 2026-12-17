@@ -6,7 +6,7 @@ window.CATALYST_PAGE = (function () {
   const stop = e => e.preventDefault();
   const row = (...kids) => h('div', { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 'var(--space-200)' } }, ...kids);
   const L = (p, text) => h(I.LinkButton, Object.assign({ href: '#scenario-12', onClick: stop }, p), text);
-  const TYPES = [{ value: 'ghost', label: 'Ghost' }, { value: 'secondary', label: 'Secondary' }, { value: 'tertiary', label: 'Tertiary' }, { value: 'primary', label: 'Primary' }];
+  const TYPES = [{ value: 'primary', label: 'Primary' }, { value: 'secondary', label: 'Secondary' }, { value: 'tertiary', label: 'Tertiary' }, { value: 'ghost', label: 'Ghost' }];
   const REASON = 'Only portfolio owners can open draft scenarios';
 
   return {
@@ -31,10 +31,10 @@ window.CATALYST_PAGE = (function () {
     },
 
     live: {
-      'v-ghost': () => L({}, 'Open scenario'),
+      'v-primary': () => L({ type: 'primary' }, 'Open scenario'),
       'v-secondary': () => L({ type: 'secondary' }, 'Go to budgets'),
       'v-tertiary': () => L({ type: 'tertiary' }, 'Open scenario'),
-      'v-primary': () => L({ type: 'primary' }, 'Open scenario'),
+      'v-ghost': () => L({}, 'Open scenario'),
       'v-action': () => row(L({ href: '#budget' }, 'Edit budget'), L({ href: '#budgets' }, 'Go to budgets')),
       'v-external': () => h(I.LinkButton, { href: 'https://www.ifs.com', external: true }, 'IFS help centre'),
       's-l': () => L({ size: 'l' }, 'Open scenario'),

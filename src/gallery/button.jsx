@@ -32,7 +32,7 @@ export default IFS_GALLERY;
 
   // LinkButton (1-L1, owner Dec 7): a move to another page; the Button look on a real link, arrow-right at the end (external: chat-external-link + hidden text)
   IFS_GALLERY.push({ name: 'LinkButton', figma: 'button (65:3211) on a link; arrow-right / chat-external-link at the end (not in Figma yet)', render: () => <>
-    {['ghost', 'secondary', 'tertiary', 'primary'].map(t => (
+    {['primary', 'secondary', 'tertiary', 'ghost'].map(t => (
       <Row key={t} label={t}>
         {states.map(s => <IFS.LinkButton key={s || 'default'} type={t} state={s} href="#scenario-12" onClick={e => e.preventDefault()}>Open scenario</IFS.LinkButton>)}
         <IFS.LinkButton type={t} href="#scenario-12" disabled>Open scenario</IFS.LinkButton>
@@ -45,7 +45,7 @@ export default IFS_GALLERY;
   </> });
 
   IFS_GALLERY.push({ name: 'IconButton', figma: 'icon-button (71:4250)', render: () => <>
-    {['ghost', 'primary', 'secondary', 'tertiary'].map(t => (
+    {['primary', 'secondary', 'tertiary', 'ghost'].map(t => (
       <Row key={t} label={t}>
         {states.map(s => <IconButton key={s || 'default'} type={t} state={s} icon="system-settings" label="Settings" />)}
         <IconButton type={t} disabled icon="system-settings" label="Settings" />
@@ -60,7 +60,7 @@ export default IFS_GALLERY;
     </Row>
     {/* Opens a menu (owner Dec 7): the ⋯ More button open = Dark white 20, Light muted purple 500 at 40 */}
     <Row label="opens a menu: rest / open">
-      {['ghost', 'tertiary', 'secondary', 'primary'].map(t => <React.Fragment key={t}>
+      {['primary', 'secondary', 'tertiary', 'ghost'].map(t => <React.Fragment key={t}>
         <IconButton type={t} icon="system-dots-horizont" label="More" aria-haspopup="menu" aria-expanded={false} />
         <IconButton type={t} icon="system-dots-horizont" label="More" aria-haspopup="menu" aria-expanded state="pressed" />
       </React.Fragment>)}
