@@ -279,6 +279,7 @@ Where Figma has a raw, unbound number or colour and the kit uses the nearest tok
 | `patterns-widget-builder.css` · ResizeHandle | `--color-border-strong` (Figma white 500) | 12-X6 C (owner Dec 16): white had no Light value |
 | `patterns-widget-builder.css` · DropIndicator | `--color-border-strong` (Figma purple accent) | Q3 B (owner Dec 16): neutral, like the 9-D1 drop zone; 4.04 Dark / 4.25 Light against the board |
 | `patterns-evidence.jsx` · SourceCard source name | Tertiary S LinkButton with the external icon (Figma Tertiary S Button); a long name ends in an ellipsis | 12-C B (owner Dec 16): opening a source document is a move to it (1-L1); Figma let the name run past the card |
+| `patterns-evidence.jsx` · SourceCard order and colours | finding first as the title (Label/M/medium, `--color-text`; was an info Badge S with `system-access-point` at the bottom), excerpt soft, source row last with its name and icons soft at rest | Q2 (owner Dec 16): the badge is the result of the document, not evidence in it; the blue badge read as clickable |
 | `patterns-approval.css` · ApprovalChainPanel folded | `--layout-rail-width` (Figma 84) | 12-D B (owner Dec 16): one rail width across folded panels |
 | `patterns-documents.css` · `.ifs-pin-pole__label` | no `text-shadow` | 9-P2 D (owner Dec 16): the Figma glow is removed in both themes; the outline carries the label (Light outline white) |
 | `patterns-cooper.css` · `.ifs-msg-input--multi .ifs-msg-input__field` | `padding:var(--size-14) var(--space-400) var(--space-150)` | 14 (final check TK-24) |

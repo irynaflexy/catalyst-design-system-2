@@ -20,13 +20,15 @@ function useCtl(value, def, onChange) {
 //   ends in an ellipsis inside the card (full name in the tooltip). onOpen without href keeps a Tertiary S Button, only for a source that
 //   opens on this screen; user: `user` = Avatar props ({ name, initials, type }) + name (Heading/H3/medium).
 // content quote|text (Figma Content: quote = left rule + inset, text = plain paragraph), children = the excerpt,
-// badge = label (or { label, icon }) of the claim it supports (badge-atom black S, info colour, system-access-point),
+// finding = what the source led to (Q2, owner Dec 16): the card's title, Label/M/medium, first; then the excerpt in soft text; then the
+//   source (file button or person, + date) last, its name and icons soft at rest. `badge` is the old name of finding (string or { label }),
+//   kept until 3.0; Figma's info badge with system-access-point is gone (a finding is not a link, so no blue).
 // loading (Figma Loading=True skeleton).
-// date (CD-16, Figma refresh Dec 9): when the source is from, at the end of the head row in soft text (a Date goes through IFS.format.date).
+// date (CD-16, Figma refresh Dec 9): when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date).
 // content="image" (CD-17): src + alt (required; the image is the evidence), children = an optional caption under it. A map thumbnail waits
 // for the phase 2 Explore panels.
 let srcAltWarned = false;
-function SourceCard({ type = 'file', title, icon = 'system-file', href, onOpen, user, content = 'quote', children, badge, date, src, alt, loading, className, ...rest }) {
+function SourceCard({ type = 'file', title, icon = 'system-file', href, onOpen, user, content = 'quote', children, finding, badge, date, src, alt, loading, className, ...rest }) {
   if (loading) {
     return (
       <div className={cx('ifs-source-card', 'ifs-source-card--loading', className)} aria-busy="true" {...rest}>
@@ -36,11 +38,14 @@ function SourceCard({ type = 'file', title, icon = 'system-file', href, onOpen, 
       </div>
     );
   }
-  const b = badge == null ? null : typeof badge === 'string' ? { label: badge } : badge;
+  const f = finding != null ? finding : badge == null ? null : typeof badge === 'object' && !React.isValidElement(badge) ? badge.label : badge;
   if (content === 'image' && !alt && !srcAltWarned && typeof console !== 'undefined' && (srcAltWarned = true)) console.warn('IFS.SourceCard: content="image" needs alt text (the image is the evidence)');
   return (
     <div className={cx('ifs-source-card', `ifs-source-card--${type}`, className)} {...rest}>
-      <div className="ifs-source-card__head">
+      {f != null && f !== '' && <p className="ifs-source-card__finding">{f}</p>}
+      {content === 'image' && src && <img className="ifs-source-card__image" src={src} alt={alt || ''} />}
+      {children != null && <p className={cx('ifs-source-card__text', content === 'quote' && 'ifs-source-card__text--quote')}>{children}</p>}
+      <div className="ifs-source-card__source">
         {type === 'user' && user ? <>
           <IFS.Avatar size="s" type="auto" tooltip={false} {...user} />
           <span className="ifs-source-card__name">{user.name}</span>
@@ -49,9 +54,6 @@ function SourceCard({ type = 'file', title, icon = 'system-file', href, onOpen, 
           : <IFS.Button type="tertiary" size="s" iconLeft={icon || undefined} onClick={onOpen} title={typeof title === 'string' ? title : undefined}>{title}</IFS.Button>}
         {date != null && <span className="ifs-source-card__date">{date instanceof Date && IFS.format ? IFS.format.date(date) : date}</span>}
       </div>
-      {content === 'image' && src && <img className="ifs-source-card__image" src={src} alt={alt || ''} />}
-      {children != null && <p className={cx('ifs-source-card__text', content === 'quote' && 'ifs-source-card__text--quote')}>{children}</p>}
-      {b && <IFS.Badge className="ifs-source-card__badge" color="info" size="s" iconLeft={b.icon === undefined ? 'system-access-point' : b.icon || undefined}>{b.label}</IFS.Badge>}
     </div>
   );
 }

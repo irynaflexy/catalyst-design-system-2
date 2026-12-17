@@ -11,9 +11,9 @@ export default IFS_GALLERY;
 
   /* ---------------- sample data (from the Figma frames) ---------------- */
   const FLAGGED_DOCS = [
-    { key: 'fca', title: 'Feeder Condition Assessment', children: '“7 feeder sections show deteriorating condition indicators and increasing likelihood of reliability issues.”', badge: 'Aging asset risk increasing' },
-    { key: 'nca', title: 'Network Capacity Analysis', children: '“Current feeder loading is approaching operational limits, reducing flexibility during future demand growth or outages.”', badge: 'Limited network flexibility' },
-    { key: 'frm', title: 'Financial Risk Model', children: '“Deferring intervention increases exposure to reactive repairs, outage costs, and accelerated replacement needs.”', badge: 'Delay creates financial risk' },
+    { key: 'fca', title: 'Feeder Condition Assessment', children: '“7 feeder sections show deteriorating condition indicators and increasing likelihood of reliability issues.”', finding: 'Aging asset risk increasing' },
+    { key: 'nca', title: 'Network Capacity Analysis', children: '“Current feeder loading is approaching operational limits, reducing flexibility during future demand growth or outages.”', finding: 'Limited network flexibility' },
+    { key: 'frm', title: 'Financial Risk Model', children: '“Deferring intervention increases exposure to reactive repairs, outage costs, and accelerated replacement needs.”', finding: 'Delay creates financial risk' },
   ];
   const FLAGGED_SYSTEMS = [
     { key: 'oms', title: 'OMS · high', icon: null, children: '4 sustained outages across the 7 feeders in 90 days, against a baseline of about 1 a quarter: a clear trend break.' },
@@ -21,8 +21,8 @@ export default IFS_GALLERY;
     { key: 'cre', title: 'Copperleaf risk engine · high', icon: null, children: 'PoF up about 2.4× over 24 months; about 9,400 customers served, including 2 critical-care facilities; limited backfeed on 3 feeders. Reliability risk is the dominant, rising driver → #1 in Greater Hartford.' },
   ];
   const DECISIONS = [
-    { key: 'sfr', title: 'Southern Feeder Replacement — Circuit 14B', content: 'text', children: 'Proceed with a proactive feeder replacement investment instead of waiting for asset failure.', badge: 'Reduced reliability exposure' },
-    { key: 'rrr', title: 'Reliability Risk Review — FY27 Capital Planning', content: 'text', children: 'Prioritize the affected feeder sections due to their increasing failure probability and customer impact.', badge: 'Focused risk reduction' },
+    { key: 'sfr', title: 'Southern Feeder Replacement — Circuit 14B', content: 'text', children: 'Proceed with a proactive feeder replacement investment instead of waiting for asset failure.', finding: 'Reduced reliability exposure' },
+    { key: 'rrr', title: 'Reliability Risk Review — FY27 Capital Planning', content: 'text', children: 'Prioritize the affected feeder sections due to their increasing failure probability and customer impact.', finding: 'Focused risk reduction' },
   ];
   const CONSIDERED = [
     { key: 'in', type: 'user', user: { name: 'Ingrid Nielsen', initials: 'IN', type: 'blue' }, children: '“Defer 3 years: rejected. The risk trajectory crosses tolerance in roughly 14 months.”' },
@@ -48,8 +48,8 @@ export default IFS_GALLERY;
 
   /* ---------------- components ---------------- */
   IFS_GALLERY.push({ name: 'SourceCard', figma: 'source-card (1440:5362)', render: () => <IFS.Stack gap="400">
-    <Row label="file · quote · badge (Default)"><div style={{ width: 354 }}><SourceCard {...FLAGGED_DOCS[0]} href="#" /></div></Row>
-    <Row label="file · text · badge (Variant2)"><div style={{ width: 354 }}><SourceCard {...DECISIONS[0]} href="#" /></div></Row>
+    <Row label="file · finding · quote (Default; Q2: finding first, source last)"><div style={{ width: 354 }}><SourceCard {...FLAGGED_DOCS[0]} href="#" /></div></Row>
+    <Row label="file · finding · text (Variant2)"><div style={{ width: 354 }}><SourceCard {...DECISIONS[0]} href="#" /></div></Row>
     <Row label="user · quote (Variant3)"><div style={{ width: 354 }}><SourceCard {...CONSIDERED[0]} /></div></Row>
     <Row label="label only · quote (State=Default)"><div style={{ width: 354 }}><SourceCard {...FLAGGED_SYSTEMS[0]} /></div></Row>
     <Row label="loading"><div style={{ width: 354 }}><SourceCard loading /></div></Row>
