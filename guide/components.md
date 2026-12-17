@@ -195,9 +195,9 @@ Use: The multi-select option popup.
 
 ### multiple-select-organism · `MultiSelect`
 Use: Choosing several options.
-Notes: Editing happens in the popup (keyboard: rule 9.7). ✕ / Delete clears all, recoverable via an Undo toast. The tags stay inside the field; as many as fit (at most `maxTags`), then "+N" with the hidden names as its tooltip (3-F, Dec 8). The quiet variant shows "N selected".
+Notes: Editing happens in the popup (keyboard: rule 9.7). ✕ / Delete clears all, with no toast: the empty field shows it (rule 8.20). The tags stay inside the field; as many as fit (at most `maxTags`), then "+N" with the hidden names as its tooltip (3-F, Dec 8). The quiet variant shows "N selected".
 Selected on top (2.0.11, SC-16, owner Dec 8): the list opens with the picks first under "Selected" with the count, then the rest; the order is a snapshot taken on open, so nothing moves while it is open, and it re-sorts on the next open.
-2.0.11: "+N" and the quiet "N selected" show the hidden names in a Tooltip on hover and keyboard focus (SC-7, SC-8); the picked count is said once picking pauses (SC-10); clearing two or more values shows an Undo toast (SC-9); `optionsLoading` draws skeleton rows (SC-5).
+2.0.11: "+N" and the quiet "N selected" show the hidden names in a Tooltip on hover and keyboard focus (SC-7, SC-8); the picked count is said once picking pauses (SC-10); clearing shows no toast, the new count is announced (SC-9); `optionsLoading` draws skeleton rows (SC-5).
 
 ### signle-combobox-organism · `Combobox`
 Use: Single choice where the user types to filter the list.
@@ -207,7 +207,7 @@ Opening (owner Dec 8, rule 14.26; SC-U2): the list opens on a click or tap on th
 
 ### multiple-combobox-organism · `MultiSelect searchable`
 Use: Several choices with type-to-filter (long lists).
-Code (2.0.11, owner Dec 8; SC-14 to SC-17): `MultiSelect searchable`: one field and one list with MultiSelect (the tags, "+N" and its tooltip, Clear all with Undo, Selected on top). While typing the field shows the query, not the tags; an empty query brings them back and the picks stay; ✕ clears the query first. Space or Enter toggles and the list stays open; Backspace in an empty search removes the last pick (Undo toast); the result and picked counts are announced. Groups: "Selected" with the count, then "Suggested" (`listTitle`), "Results" while typing (`resultsTitle`).
+Code (2.0.11, owner Dec 8; SC-14 to SC-17): `MultiSelect searchable`: one field and one list with MultiSelect (the tags, "+N" and its tooltip, Clear all, Selected on top). While typing the field shows the query, not the tags; an empty query brings them back and the picks stay; ✕ clears the query first. Space or Enter toggles and the list stays open; Backspace in an empty search removes the last pick; the result and picked counts are announced. Groups: "Selected" with the count, then "Suggested" (`listTitle`), "Results" while typing (`resultsTitle`).
 Opening: rule 14.26.
 ### checkbox-atom · `Checkbox`
 Use: Bare checkbox inside tables, list rows and cards; supports indeterminate for parent rows.
