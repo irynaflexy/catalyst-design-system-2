@@ -219,14 +219,34 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Accessibility (post-build axe sweep): `CommentComposer` `aria-multiline`; `Combobox` keeps `aria-controls` valid while "Searching…"; an unnamed `Avatar` is `aria-hidden`; dimmed `DataVizBar` values and `MapPinDot` counts stay readable; `ExploreHeader` rises to the popover layer, so its lists are never drawn under the next element (A11Y L8); `PeerBenchmark` is a `dl`; `DocumentRow` names its rows; `BottomSheet` explore has no "{label}" default.
     - Stroke widths in components read the roles `--border-width-selected` (2) and `--border-width-emphasis` (4).
     - Audit round 4 (Nov 26 night): `--color-state-current` → `--color-state-selected` and `--color-state-hover-strong` → `--color-state-strong-hover` (rule 11.6; new in 2.0.7, so no alias), nested under `color.state` in tokens.json; the deprecated element-* state names point at the state tokens. The selected segment keeps its 40% outline on hover and press; the remaining cards, rows, options and toggles follow rule 7.1 (hover, pressed); hairlines read `--border-width-default`. The current nav-tree row keeps its focus ring; table filter buttons are named from plain text (`filterLabel`); a counted `SegmentedControl` warns when it has no name; the full Cooper panel and `HomeRowCard` reflow at 320; the keyboard-active option gets the inset ring; `NodeCard`'s button covers the card; a `FileCard` without `onClick` is no Tab stop; the gallery back buttons name their destination.
-- **2.1.1** (Dec 15): the owner's Dec 15 answers (numbered 2.1.1 by the owner's choice).
-  - **Changed**
+- **2.1.1** (Dec 15–16): the owner's Dec 15 answers and the Dec 16 review (component groups 9–12, the pattern team's proposals F-1…F-31, the first pattern pull requests; numbered 2.1.1 by the owner's choice).
+  - **Added (Dec 16)**
+    - Toasts: at most 3 at once, older ones fold into "+n more" (F-4); a progress toast with `progress`, Cancel and `IFS.toast.update` (F-5).
+    - `NotificationTray` `filter`: the node opens in the kit Popover under the filter button (F-6).
+    - Search result row: type icon, name + ID, a detail line, status (F-7); `SearchModal inline` fills its container with no frame (F-8); `.ifs-search-card__match` makes the matched part semibold (rule 2.8 exception).
+    - Table / DataTable: `editable` columns (DD-12 keyboard and grid behaviour, F-11), a `currency` column kind (F-14), header-button room tokens `--layout-table-col-sort-room` / `-filter-room` (F-12); DataTable empty takes RegionState props (F-13) and passes `expandable`, `stickyHeader`, groups and `rowHeight` to Table (K4).
+    - Documents: limits before upload in the Upload tooltip and drop overlay (F-18); "Cooper is reading…" after upload, counted once read (F-17); "Active {entity}: documents are locked." in the popover (F-20).
+    - `ApprovalChain` `stages` (F-22) and `replaced` (F-23); `EntityHeader` `titleMenu`: the title ▾ opens a menu, Activity first (F-28, rule 12.1).
+    - `NavBar` logo is a link to Home (`logoHref` / `onLogo`).
+    - `Chip kind="collaborator"` (11-D); Cooper orb Swirl hover; Cooper chat sent time with Copy and Edit; Sankey screen-reader flows table (9-S1).
+  - **Changed (Dec 16)**
+    - Search result row: both lines Body/M, the detail line `--color-text-softer`, rows 2 apart, 8 after the status.
+    - Side nav expanded below 1024 on the floating glass (F-1); header steps fold below 1196 (F-2); breadcrumb without its box (F-3); Cooper prompts hide while a push panel is open (F-15); `ApprovalChain` has no actions by default (F-24).
+    - `SourceCard`: finding first, soft excerpt, source last (Q2; `finding` prop, `badge` kept until 3.0); source name a Tertiary LinkButton (12-C). Drop indicator neutral (Q3).
+    - Collaboration and comments (group 11): comment threads as cards, pin faces with a soft shadow, three faces then +N, quiet role select, Cooper cursor as the orb on a brown pill.
+    - Canvas, map and charts (group 9): node colours and on-solid text, lighter dimmed veil, neutral drop zone, connector line roles, Sankey band opacities, map pins neutral / warning / danger.
+    - Light: red text danger 700, diverging steps one band deeper (12-X3, 12-X4); issue cards on a neutral ladder (12-X5); chip count one step quieter (KF-2); side nav group title core 400 (KF-1).
+    - Rules: 12.8 and 12.9 move to the app shell pattern page as descriptions; one right panel at a time is now 12.8 (F-31). View-only record: an info inline notification at the top (14.12, F-19).
+  - **Fixed (Dec 16)**
+    - DataTable row buttons name their row ("Preview {name}", "More actions for {name}", K6); an Activity panel with no versions shows "No versions yet" (K9).
+    - The first pattern pages and prototypes (nav bar and app shell, notifications, global search, table, documents, activity) from the pattern team, with the owner's review.
+  - **Changed (Dec 15)**
     - Every elevation level one shadow step down: level 2 = elevation-1, level 3 = elevation-2 (EL-1).
     - `CooperChip` open: a thin inside copper line, no gap, a Cooper exception to the fill-only open look (10-B H); pressed looks like rest (10-A B); the label sits at the end (10-X1 C). It opens a window: `aria-haspopup="dialog"` + `aria-expanded`, not `aria-pressed`.
     - Cooper and mic icons balanced (Cooper drawn at 14 with padding, mic larger and centred); the comment field buttons one 4 gap (CM-U2 B + D).
     - `CommentComposer` and the comment edit box take the text field style; pill ends only for AI inputs (11-M1 F).
     - Empty Cooper chat prompts size M (AC-U1 B); the Cooper orb without its circle (ORB-1); 8-G1: the gauge's empty part stays `--color-border-soft`.
-  - **Fixed**
+  - **Fixed (Dec 15)**
     - Kit fixes K1, K3, K5, K8; the Cooper prompt shadow is no longer cut off (K10).
 - **2.1.0** (Dec 14): the owner's Dec 14 round; the first release under SemVer (`guide/release.md`).
   - **Added**
