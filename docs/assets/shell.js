@@ -144,7 +144,7 @@
     ] },
     { id: 'foundations', title: 'Foundations', href: 'foundations/index.html', overview: { id: 'foundations', label: 'Overview', href: 'foundations/index.html', built: true }, subs: FOUNDATIONS },
     { id: 'components', title: 'Components', href: 'components/index.html', items: [{ id: 'components', label: 'Overview', href: 'components/index.html', built: true }] },
-    // Pattern pages are public since Dec 15 (owner), each marked Not reviewed yet.
+    // Pattern pages are public since Dec 15 (owner), each marked Draft.
     { id: 'patterns', title: 'Patterns', href: 'patterns/index.html', overview: { id: 'patterns', label: 'Overview', href: 'patterns/index.html', built: true }, subs: PATTERNS },
     { id: 'resources', title: 'Resources', href: 'resources/index.html', items: [
       { id: 'resources', label: 'Overview', href: 'resources/index.html', built: true },
