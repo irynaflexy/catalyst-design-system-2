@@ -176,6 +176,7 @@ export default IFS_GALLERY;
       <P900 title="Approval chain"><ActivityPanel layout="static" defaultVersions={Q1_VERSIONS} approvals={PENDING} defaultView="approvals" /></P900>
       <P900 title="Approval chain: filtered “Show me everyone who approved”"><ActivityPanel layout="static" defaultVersions={Q1_VERSIONS} approvals={PENDING} defaultView="approvals" defaultQuery="Show me everyone who approved" /></P900>
       <P900 title="Approval chain: empty"><ActivityPanel layout="static" defaultVersions={genVersions(P.singh, 1)} approvals={[]} defaultView="approvals" /></P900>
+      <P900 title="No versions yet: empty state, no search (K9, owner Dec 15)"><ActivityPanel layout="static" defaultVersions={[]} /></P900>
       <P900 title="Only version history (no approval chain)"><ActivityPanel layout="static" defaultVersions={Q1_VERSIONS} /></P900>
     </div>;
   } });

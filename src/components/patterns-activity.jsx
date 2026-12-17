@@ -222,6 +222,7 @@ const PA_APPROVAL_SUGGESTIONS = ['Who hasn’t responded yet?', 'Who requested c
 //     activity: [{ id, name, avatar (Avatar props), type: 'comment'|'action'|'auto-action', role, text, time, dateTime? }] }] (newest first;
 //     dateTime = ISO or Date: <time> with the exact time in the kit Tooltip, DD-15)
 //   approvals — ApprovalChain steps; undefined = record has no approval chain (no segmented control); [] = empty state.
+//   K9 (owner Dec 15): no versions = "No versions yet" (as "No approval chain yet"); an empty view shows no search field or suggestions.
 //   view / defaultView ('versions'|'approvals') / onViewChange, query / defaultQuery / onQueryChange (the smart search),
 //   open / defaultOpen / onOpenChange (✕, outside click, Esc), layout overlay (fixed, an over panel: no scrim, one --layout-float-inset in,
 //   floating level; rule 3.18) | contained (the same, absolute in the nearest positioned ancestor) | static (in flow — gallery, AppShell panel), title ("Activity"), recordLabel ("framework", for copy),
@@ -285,7 +286,12 @@ function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, appro
   const toggle = id => { const n = new Set(expanded); n.has(id) ? n.delete(id) : n.add(id); setExpanded(n); };
 
   let body;
-  if (tab === 'versions') {
+  // K9 (owner Dec 15): an empty view says so like the approval chain does; nothing to search = no search field or suggestions
+  const nothing = tab === 'versions' ? !list.length : !approvals.length;
+  if (tab === 'versions' && !list.length) {
+    body = <IFS.RegionState cause="empty-container" size="section" icon={null} heading="No versions yet"
+      body={`Versions appear here after you save this ${recordLabel}.`} />;
+  } else if (tab === 'versions') {
     const { list: shown, expand } = filterVersions(list, applied);
     body = shown.length ? (
       <IFS.VersionHistory className="ifs-activity-panel__list" versions={shown.map(v => {
@@ -323,10 +329,10 @@ function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, appro
       <IFS.Panel title={title} showEvidence={false}>
         {hasApprovals && <IFS.SegmentedControl size="m" fullWidth value={tab} onChange={v => setCur(v)}
           options={[{ value: 'versions', label: 'Version history' }, { value: 'approvals', label: 'Approval chain' }]} />}
-        <IFS.Search cooper width="100%" className="ifs-activity-panel__search" value={q}
+        {!nothing && <IFS.Search cooper width="100%" className="ifs-activity-panel__search" value={q}
           onChange={v => { setQ(v); if (!v) setApplied(''); }} onSubmit={v => setApplied(v)} onClear={() => setApplied('')}
           placeholder={tab === 'versions' ? 'Search version history' : 'Search approval chain'}
-          suggestions={q ? undefined : (tab === 'versions' ? versionSuggestions : approvalSuggestions)} />
+          suggestions={q ? undefined : (tab === 'versions' ? versionSuggestions : approvalSuggestions)} />}
         {body}
       </IFS.Panel>
       <IFS.IconButton className="ifs-activity-panel__close" icon="system-close" label={`Close ${title.toLowerCase()}`} type="ghost" size="s" onClick={() => setOpen(false)} />
