@@ -209,7 +209,8 @@ function ScreenEdit({ height, onSettings, rows, setRows }) {
   const cancel = () => { setV(saved); val.reset(); setSaveError(false); };
   return <AppShell height={height} title={`Edit details – ${saved.name}`} module="Plan"
     navBar={navBar(onSettings)}
-    header={<EntityHeader title={saved.name} id={rec.code} onBack={() => go('investments')} backLabel="Back to Investments" onTitleMenu={() => toast('Investment activity')}
+    header={<EntityHeader title={saved.name} id={rec.code} onBack={() => go('investments')} backLabel="Back to Investments" titleMenu={[{ label: 'Activity', onClick: () => toast('Activity is its own pattern') } /* F-28 B: the title menu, Activity first */,
+        { label: 'Duplicate', onClick: () => toast(`“${saved.name}” duplicated`) }, { label: 'Rename', onClick: () => toast('Renaming isn’t part of this prototype') }]}
       status={<Indicator type="purple" size="xs">Refining</Indicator>}
       center={<StageProgress current={2} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} />} />}
     bottom={<ContextBar documents={{ label: '4 documents', icon: 'system-file', onClick: () => toast('Documents are their own pattern') }} onUpload={() => toast('Upload')}
