@@ -231,7 +231,7 @@ function AddNodeButton({ onAdd, onCancel, placeholder, disabled, disabledReason,
 //   checkbox + checked/defaultChecked/onCheckedChange (Figma Checkbox), editing + onRename(title)/onCancelEdit (Figma Edit),
 //   cooper (Cooper ring), outOfFocus (dimmed), disabled, loading (= Skeleton).
 //   state hover|drag|select|cooper|focus|cooper-drag|out-of-focus|disabled|checkbox|edit|loading forces a Figma State (gallery).
-//   hoverActions (AC-15, Figma refresh Dec 9): the node's action menu (NodeHoverActions) beside the card: a type ("expand", "collapse",
+//   hoverActions (AC-15, Figma refresh Dec 9): the node's action menu (NodeHoverActions) under the card, start-aligned (CV-P18 A, owner Dec 17; was beside it): a type ("expand", "collapse",
 //   "isolate-path", "submodel") or NodeHoverActions props ({ type, actions, onAction }). It shows while the pointer is on the node or the
 //   menu and while focus is inside the card, stays through a short grace (--motion-duration-100, rule 14.11) so the pointer can cross the
 //   gap, and closes on Esc (focus back to the node) and when the pointer and focus leave.

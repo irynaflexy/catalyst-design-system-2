@@ -135,7 +135,7 @@ Don't: Switching a view (use `SegmentedControl`); a single command (an `IconButt
 
 ### node-button · `NodeHoverActions`
 Use: Contextual control shown on hover over a framework node; the action depends on node type/state (collapsed → Expand, expanded → Collapse). Acts on that node only.
-Shown by `NodeCard hoverActions` (AC-15, Dec 10): beside the node on its end side while the pointer is on the node or the menu and while focus is in the card; a short grace lets the pointer cross the gap; Esc closes it (focus back to the node). Keyboard (AC-16, rule 9.7): one tab stop, ↑ / ↓, Home / End, Enter or Space runs an action. Rows are 24 high (Figma's "32" is a slip, figma-differences).
+Shown by `NodeCard hoverActions` (AC-15, Dec 10): under the node, lined up with its start (CV-P18 A, owner Dec 17: it never covers the link to the next column or gets cut at the canvas edge; was beside the node on its end side), while the pointer is on the node or the menu and while focus is in the card; a short grace lets the pointer cross the gap; Esc closes it (focus back to the node). Keyboard (AC-16, rule 9.7): one tab stop, ↑ / ↓, Home / End, Enter or Space runs an action. Rows are 24 high (Figma's "32" is a slip, figma-differences).
 Don't: Global toolbar actions.
 
 ### add-node-button · `AddNodeButton`

@@ -32,8 +32,11 @@
 .ifs-node-actions__item:active .ifs-node-actions__icon{background:var(--color-state-pressed)}
 .ifs-node-actions__item:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-node-actions__line{display:block;height:var(--border-width-default);background:var(--color-border-soft)}
-/* AC-15 (Figma refresh Dec 9): NodeCard hoverActions: the menu beside the node, on its end side, level with its top */
-.ifs-node-card__menu{position:absolute;top:0;inset-inline-start:calc(100% + var(--space-100));z-index:3;cursor:default}
+/* AC-15 (Figma refresh Dec 9): NodeCard hoverActions. CV-P18 A (owner Dec 17): the menu opens under the card, lined up with its start
+   (as the flows draw it; was beside it on the end side, where it covered the link to the next column and was cut at the canvas edge).
+   The card with its menu open is lifted (z-index) so the menu stays above the node below. */
+.ifs-node-card__menu{position:absolute;top:calc(100% + var(--space-100));inset-inline-start:0;z-index:3;cursor:default}
+.ifs-node-card:has(> .ifs-node-card__menu){z-index:4}
 
 /* ---------- add-node-button (2879:7311) ---------- */
 .ifs-add-node{display:flex;align-items:center;justify-content:center;gap:var(--space-100);width:12.5rem;height:var(--size-40);box-sizing:border-box;margin:0;border:0;
