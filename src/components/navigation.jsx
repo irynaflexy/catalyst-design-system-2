@@ -589,9 +589,10 @@ function NavBarItem({ active, disabled, href, state, children, className, ...res
 // Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false; omit = by width),
 // collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default "Stages"),
 // logo (node; defaults to IFS.Logo), logoHref / onLogo (owner Dec 16: the logo is a link to Home, rule 14.1; with no logoHref it selects the
-// first stage, Home, like its tab; onLogo(event) replaces that; named “IFS Copperleaf, Home”; a button when there is no address), onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell
+// first stage, Home, like its tab; onLogo(event) replaces that; named “IFS Copperleaf, Home”; a button when there is no address), onSearch, onSettings (M4, owner Dec 17: the settings gear is no longer in the bar; with no userMenu,
+// onSettings becomes the "User settings" item of the initials menu), onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell
 // takes the open look, --color-state-control-open, with aria-haspopup=dialog + aria-expanded; owner Dec 10),
-// user = { initials, name } or avatar (node), userMenu = Menu items (the initials open a menu: User settings, then Sign out; absent = display only), actions (node: replaces the default search/settings/bell buttons).
+// user = { initials, name } or avatar (node), userMenu = Menu items (the initials open a menu: User settings, then Sign out; absent = display only), actions (node: replaces the default search/bell buttons).
 const DEFAULT_STAGES = ['Home' /* owner Dec 10 (W-3): was 'Command' */, 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l => ({ value: l.toLowerCase(), label: l }));
 const navStage = v => (v === 'command' ? 'home' : v); // 'command' (the old first-stage value) = 'home' (W-3)
 function useNavWidth() {
@@ -617,6 +618,7 @@ function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collap
   const remScale = rootPx() / 16;
   const isCollapsed = collapsed !== undefined ? !!collapsed : (w != null && w < collapseBelow * remScale);
   const currentLabel = (stages.find(s => navStage(s.value) === current) || {}).label;
+  const menuItems = userMenu || (onSettings ? [{ label: 'User settings', onClick: onSettings }] : null); // no gear in the bar (M4)
   return (
     <header ref={ref} className={IFS.cx('ifs-navbar', isCollapsed && 'ifs-navbar--collapsed', className)} {...rest}>
       <div className="ifs-navbar__left">
@@ -645,14 +647,13 @@ function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collap
         <div className="ifs-navbar__buttons">
           {actions || <>
             <IFS.IconButton icon="system-search" label="Search" size="s" onClick={onSearch} data-global-search="" aria-keyshortcuts="/" /* "/" opens it (rule 9.18) */ />
-            <IFS.IconButton icon="system-settings" label="Settings" size="s" onClick={onSettings} />
             {IFS.NotificationButton
               ? <IFS.NotificationButton hasNew={hasNotifications} onClick={onNotifications} aria-haspopup="dialog" aria-expanded={!!notificationsOpen} />
               : <IFS.IconButton icon="system-notification" label="Notifications" size="s" onClick={onNotifications} aria-haspopup="dialog" aria-expanded={!!notificationsOpen} />}
           </>}
         </div>
-        {avatar || (user && (IFS.Avatar && userMenu && userMenu.length
-          ? <IFS.Menu align="end" label="User menu" items={userMenu} trigger={<IFS.Avatar size="m" initials={user.initials} name={user.name} onClick={() => {}} /* a button; Menu opens it */
+        {avatar || (user && (IFS.Avatar && menuItems && menuItems.length
+          ? <IFS.Menu align="end" label="User menu" items={menuItems} trigger={<IFS.Avatar size="m" initials={user.initials} name={user.name} onClick={() => {}} /* a button; Menu opens it */
               label={`${user.name || ''} (${user.initials}), user menu`.trim()} tooltip={user.name ? `${user.name} · User menu` : 'User menu'}
               tooltipProps={{ point: true, arrow: 'right' }} /* at the window's end edge the bubble opens inwards, its arrow on the initials */ />} />
           : IFS.Avatar
