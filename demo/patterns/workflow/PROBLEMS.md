@@ -143,7 +143,44 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#shape`, `#re
 ### PROBLEMS.md notes
 - P-12 can be updated: (a), (b), (d), (e) work with the keyboard; (c) fails (kit finding above).
 
-Fix the 8 items now?
 
 ### Applied Dec 16 (kit 2.1.1)
 - F-28: the EntityHeader title ▾ is a `titleMenu` (Activity, Duplicate, Rename) instead of `onTitleMenu`. Resolved (kit 2.1.1, F-28, owner Dec 16).
+
+## Decided (Dec 17)
+
+Built as the rules and the scope say (the kit and `guide/rules.md` win over Figma; Figma decides behaviour where the rules are silent). Component changes are on hold this round, so nothing here changes a component.
+
+**P-1 · Four surfaces · Kept as four, sent as a proposal.** The scope marks Readiness evaluation, System confidence and Trace report "Built, Now, Decided", and the DS component page shows all of them as one `Drawer` with three kinds (informative: close only; actionable: collapse and close; blocking: neither until done). Merging them is a component change, so the prototype keeps four and the options A / B / C go to the DS team as a proposal (A as the target, B as the first step, rename the Evidence zones in any case).
+
+**P-6 · Wording · Resolved (scope).** The flow's Readiness "Blocked view" says "Request more info" and "Revision required"; the scope says Request revisions. Kept: Request revisions / Revisions requested / Needs revision. Drop "Info requested" and "Request more info".
+
+**P-8 · Approval chain filter · Resolved (kit).** Kept the kit's Person column filter (more than 3 approvers, decided); the flow's chips are not built.
+
+**P-10 · Readiness gates · Resolved (design).** The flow note: "the panel is assembled not according to a fixed template, but based on data from the specific case": the system reads which gates exist for that framework. So the set can differ between frameworks; the 40% and 100% states are two cases, and the prototype keeps them.
+
+**P-9 and Activity P-12 · Reminder timing · Proposal.** Manual Remind once per 24 h works (kit). Auto-reminders are "after 7 days" in one note, "day 3, 5, 7, then stop" in another, and "every N days, max 3" in a third. Not built; one rule is needed (suggestion: a tenant setting "every N days, at most 3", default 3).
+
+**P-7 · Toast time · Proposal.** The flows say 4 s in Widget builder and 5 s here. The prototype uses the kit default. One value, in the kit.
+
+## Fixed from the Alloy check (Dec 17)
+
+All eight "To fix" items: the "Not in DS" titles have `t-label-l-medium`; Indicator types `neutral` / `warning` / `danger` / `info` / `success`; the `#side` panel titles are `<h3>`; "program" instead of "programme" (4 places); changes and money through `IFS.format` (true minus: "−$1.3M"); Oxford commas (2 places); money, counts and ratios formatted at render; "Funding-tier changes" → "Planning group changes" (word list, rule 8.43), also on the Investment value impact card through its `metrics` prop; "357 gained, 519 lost, 745 unchanged" without the middle dot.
+
+Static check, still flagged and fine: `height: 44rem` on `.panel-box` (commented geometry); the clickable div on line 244 wraps a kit Button; the two "Not in DS" boxes are flagged gaps; Title Case hits are names (Cooper, Social, Corridor 7, Community engagement, Alex Rivera) or the prototype strip.
+
+## Kit findings (Dec 17)
+
+- **Tabs · page scrolls sideways on narrow screens.** `.ifs-tabs__measure` (the hidden copy Tabs uses to measure) is not clipped: at 600 the page is 1,026 wide, at 375 it is 1,018 (`#review`, `#owner`). With it hidden the page is exactly the viewport. WCAG 1.4.10, rule 3.23. Skipped (component).
+- **InvestmentValueImpact defaults.** The default metrics say "Funding-tier changes" (word list: planning group) and "-3.1%" with a hyphen (rule 8.25: true minus). The prototype passes its own `metrics`.
+- The Dec 15 findings stand (ApprovalChainPanel popover focus and Esc, TraceReport focus lost after a solution, EvidenceChainDrawer focus on open, InvestmentValueImpact tab stops).
+
+## Figma check (Dec 17)
+
+Flows (System confidence: segmented control states and empty states, question card views, sidebar collapsed / expanded, open questions slider and list, warnings, select a solution with Undo, My answer, file upload, ready to send; Trace report: drawer and sidebar types, errors, warnings, notes, empty states; Readiness evaluation: approved and blocked views, 100% and 40% states with their sections) and the DS component page "Drawer".
+
+- Matches the kit: the segmented control hides when a kind is missing (System confidence) or when only one kind is left (Trace report); the "1 / 2 (0% resolved)" line with ‹ › and the All list; solution cards with Cooper's pick, then "Applied" with Undo; Trace report can't be closed, only collapsed, and closes itself when everything is resolved; Readiness sections (portfolio impact, investments re-scored, planning group changes, flagged risks, reviewer notes) and the blocked view; Send for approval with open items goes to the first open item and says how many are left.
+- Figma vs kit (kit wins, noted): "Request more info" / "Revision required" (P-6); filter chips on the approval chain (P-8); the Trace report on the canvas floats in the end slot (rule 13.1), on a page it is the sidebar, as the flow says.
+
+Checked Dec 17: axe (WCAG 2.2 A + AA) 0 issues on `#shape`, `#review`, `#reviewer`, `#reviewer~blocked`, `#owner`, `#side` in Dark and on four of them in Light; at 600 and 375 the page scrolls sideways (Tabs finding above). Flows: Trace report solution and Undo, Send for approval with open items, Approve with its confirm, owner notes and the publish gate. `node tools/color-lint.mjs` and `node tools/check-direction.mjs` clean.
+
