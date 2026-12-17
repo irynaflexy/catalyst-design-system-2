@@ -41,7 +41,7 @@ const pathOf = n => { const f = figOf.get(n); if (f) return f.split('/').map(s =
 const NUMBER = /^--(layout-columns|layout-density-scale|motion-end|z-index)/;
 const isFilter = n => /-filter$/.test(n);
 const CSS_ONLY = { '--font-numeric': 'font-variant-numeric' }; // no DTCG type; the CSS property it feeds
-const typeOf = (n, v) => isFilter(n) ? undefined : NUMBER.test(n) ? 'number' : /^--focus-ring/.test(n) ? 'shadow' : /^--(color|palette|white)-/.test(n) ? 'color' /* --white-*: the two held colours (rule 11.6; TK-21) */ : /^--motion-duration|^--motion-loop/.test(n) ? 'duration' : /^--motion-ease/.test(n) ? 'cubicBezier'
+const typeOf = (n, v) => isFilter(n) || /gradient\(/.test(v) ? undefined /* S s1 (Dec 17): a layer stack (the level 2 glass) is a CSS background, not a DTCG colour */ : NUMBER.test(n) ? 'number' : /^--focus-ring/.test(n) ? 'shadow' : /^--(color|palette|white)-/.test(n) ? 'color' /* --white-*: the two held colours (rule 11.6; TK-21) */ : /^--motion-duration|^--motion-loop/.test(n) ? 'duration' : /^--motion-ease/.test(n) ? 'cubicBezier'
   : /^--font-family/.test(n) ? 'fontFamily' : /^--font-weight/.test(n) ? 'fontWeight' : /^--elevation|shadow/.test(n) ? 'shadow' : /^--font-numeric$/.test(n) ? undefined
   : /^--font-(display|heading|body|label|code)-[a-z0-9-]+$/.test(n) && !/-(tracking|weight)$/.test(n) ? 'typography' : /(px|rem|ch|%)$/.test(v) || /^--(space|size|radius|border-width|font-tracking|layout)/.test(n) || /^(calc|min|max|clamp)\(/.test(v) ? 'dimension' : undefined;
 const out = {};

@@ -228,6 +228,8 @@
 /* On <html> (IFS.setBaseMap) it reaches only the toast stack, which lives outside the map container; other popovers and menus on the
    page keep their own glass. */
 html[data-base-map] .ifs-snackbar-stack .ifs-snackbar{background-color:var(--map-glass)}
+/* S s1 (Dec 17): the level 2 glass carries a white 8 layer (a background image); map glass has none, so the surfaces above drop it on a map */
+:is(:not(html)[data-base-map],.ifs-slots) :is(.ifs-floating-bar,.ifs-drawer,.ifs-popover,.ifs-snackbar,.ifs-snackbar-bar),html[data-base-map] :is(.ifs-snackbar-stack .ifs-snackbar,.ifs-snackbar-bar){background-image:none}
 @media (forced-colors: active){[data-base-map]{--map-glass:Canvas}} /* glass turns solid in forced colours (rule 9.13) */
 /* Without backdrop-filter support nothing changes: every glass fill already passes without its blur (G2). */
 @media (prefers-reduced-transparency: reduce){

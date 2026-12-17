@@ -1280,7 +1280,7 @@ function MenuList({ items, label, width, size = 's', onRun, listRef, sub, setSub
 }
 
 // Figma: single-select-list-molecule (445715ff…, 153:62054) of single-select-list-atom (1e822b07…, 153:61939), Size S (32):
-// 4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 85; SP6 Nov 30, Q1 Dec 1), the solid level 2 edge --color-border-floating (Q2, Dec 1), --blur-80;
+// 4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 85 + white 8; SP6 Nov 30, Q1 Dec 1, S s1 Dec 17), the solid level 2 edge --color-border-floating (Q2, Dec 1), --blur-80;
 // rows Body/M/regular in --color-text at rest, on hover and when picked (3-E4, owner Dec 8); hover = --color-state-menu-hover (Dark white 20, Light the normal hover).
 // Menu is the one shared list (owner Dec 8): menu buttons open it; Select, MultiSelect and Combobox open the same list look (OptionList above), with the same
 // option variants (1 line, or 2 lines with a description, the check on the first line: 3-E, 3-E5), group titles (12 bold capitals, 3-E2) and a divider before each new group.
