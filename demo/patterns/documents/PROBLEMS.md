@@ -106,4 +106,7 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#editable`, `
 ### Applied Dec 16 (kit 2.1.1)
 - F-17 (P-1), F-18 (P-2): both "Not in DS" boxes removed; the kit shows them. F-19 (P-3): the viewer notification wording and place. F-20 (P-4): automatic.
 - F-28: the EntityHeader uses `titleMenu` (Activity, Duplicate, Rename) instead of `onTitleMenu`. Resolved (kit 2.1.1, F-28, owner Dec 16).
-- Note: on `#viewer` (a Refining investment) the popover's line also reads "Active investment: documents are locked." That is the decided F-19 / F-20 wording (rule 14.12: Documents keeps the F-20 line); flagged only because "Active" doesn't match the Refining status.
+- Note (superseded Dec 17, see below): on `#viewer` (a Refining investment) the popover's line also reads "Active investment: documents are locked." That is the decided F-19 / F-20 wording (rule 14.12: Documents keeps the F-20 line); flagged only because "Active" doesn't match the Refining status.
+
+### Applied Dec 17
+- V (owner Dec 17): on `#viewer` the message at the top says "This investment is read-only" / "You can view and comment. Only editors can make changes."; the Documents popover has no line of its own there (`readOnlyNote={false}`). The "Active investment: documents are locked." line stays for records locked by their status (`#active`). Rule 14.12 updated.

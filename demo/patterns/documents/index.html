@@ -88,6 +88,7 @@ function RecordPage({ id, height, onSettings }) {
   const s = SITUATIONS[id];
   // useDocuments defaults: formats PDF DOCX XLSX PPTX TXT CSV and 25 MB (shown before upload, F-18 A), readMs 1500 ("Cooper is reading…", F-17 B).
   const c = IFS.useDocuments({ defaultDocuments: s.docs, editable: s.editable, required: s.required,
+    readOnlyNote: s.viewer ? false : undefined, /* view-only: the message at the top says why (owner Dec 17, V) */
     onOpen: doc => toast(`Opening ${doc.name} in a new window`), onDownload: doc => toast(`Downloading ${doc.name}`) });
   const name = id === 'required' || id === 'optional' ? 'Lakeside cable renewal' : 'South feeder replacement';
   const header = <EntityHeader title={name} id={id === 'required' || id === 'optional' ? 'INV-2026-0431' : 'INV-2026-0418'}
@@ -106,7 +107,7 @@ function RecordPage({ id, height, onSettings }) {
     <DocumentsDropArea controller={c} className="drop">
       <div className="ifs-page">
         {/* F-19 B (kit rule 14.12): a view-only record says so at the top of the page, info, not closable. */}
-        {s.viewer && <InlineNotification type="info" title="You can view this investment" closable={false}>Only editors can make changes.</InlineNotification>}
+        {s.viewer && <InlineNotification type="info" title="This investment is read-only" closable={false}>You can view and comment. Only editors can make changes.</InlineNotification>}
         <Card kind="content" size="s" title="Prototype controls" description="Not part of the design: switch the record and try the upload cases."
           bottom={<Stack gap="300">
             <div className="controls">
