@@ -22,7 +22,17 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .gs{position:fixed;z-index:var(--z-index-popover);inset-block-start:calc((var(--layout-global-header-height) - var(--size-control-m)) / 2);
   inset-inline-end:calc(var(--space-300) + 6.5rem); /* covers the search button; clears settings, bell and avatar (2 × 24 + gaps + 32 avatar) */
   width:clamp(20rem, calc(100vw - 46rem), 37.5rem) /* Figma: 600 wide at 1440; never over the stage tabs */}
-.gs__field{background:var(--color-surface-overlay)}
+.gs__field{background:var(--color-surface-overlay);margin-inline-start:auto}
+/* Owner Dec 16: the field grows out of the search button (end edge fixed), then the dropdown fades in. Reduced motion: no animation. */
+.gs__field{animation:gs-grow var(--motion-duration-300) var(--motion-ease-enter) both}
+.gs__drop{animation:gs-fade var(--motion-duration-200) var(--motion-ease-enter) var(--motion-duration-200) both}
+@keyframes gs-grow{from{width:var(--size-control-m);overflow:hidden}to{width:100%}}
+@keyframes gs-fade{from{opacity:0;transform:translateY(calc(-1 * var(--motion-distance-2)))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.gs__field,.gs__drop{animation:none}}
+/* Owner Dec 16: a thin line between the type chips, your searches and recently opened */
+.gs__sep{margin:0;border:0;block-size:var(--border-width-default);background:var(--color-border-soft)}
+/* Owner Dec 16: the result groups line up with the chips and your searches (the rows' hover fill reaches into the popover padding) */
+.gs .ifs-search-modal--inline{margin-inline:calc(-1 * var(--space-400))} /* body 8 + row 8: the row text lands on the chips' edge */
 .gs__drop{margin-block-start:var(--space-100)}
 .gs__bar{display:flex;align-items:center;gap:var(--space-200);min-width:0}
 .gs__bar > :first-child{flex:1 1 auto;min-width:0}
@@ -336,6 +346,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
             <IFS.Menu label="Match" align="end" onSelect={it => setMatch(it.value)} items={MATCH.map((m, i) => ({ label: m.label, value: m.value, selected: m.value === match, shortcut: `Alt+${i + 1}` }))}
               trigger={<IFS.Button type="tertiary" size="s" iconRight="arrow-caret-down-filled">{`Match: ${MATCH.find(m => m.value === match).label}`}</IFS.Button>} />
           </div>}
+          {!(q.trim() === '' && !recent.length && !searches.length) && <hr className="gs__sep" aria-hidden="true" />}
           {showFilters && <IFS.FilterPanel inline kind="categories" title={`Sort and filter · ${typeLabel}`} width="100%" groups={groupsFor(type)} value={filters}
             onChange={setFilters} onClearAll={() => setFilters({})} resultCount={res.state === 'done' ? list.length : undefined} />}
           {note && <div className="gs__line t-body-m-regular soft">{note.text}{note.undo && <IFS.Button type="tertiary" size="s" iconLeft="arrow-back-up" onClick={note.undo}>Undo</IFS.Button>}</div>}
@@ -352,6 +363,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
                   <IFS.Button type="tertiary" size="s" onClick={() => setSearches([])}>Clear all</IFS.Button></div>
                 <IFS.ChipRow label="Your searches">{searches.map(s => <IFS.Chip key={s} kind="suggestion" iconLeft="system-clock-time" onClick={() => setQ(s)}>{s}</IFS.Chip>)}</IFS.ChipRow>
               </IFS.Stack>}
+              {!q.trim() && type === 'all' && searches.length > 0 && recentRows.length > 0 && <hr className="gs__sep" aria-hidden="true" />}
               {!q.trim() && !recentRows.length && <IFS.RegionState cause="first-run" icon={null} heading={type === 'all' ? 'Nothing opened yet' : `No ${typeLabel.toLowerCase()} opened yet`}
                 body="Search by name, ID code, or any detail. Items you open show up here." />}
 
@@ -370,7 +382,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
               {sections.map((s, si) => {
                 const start = idx; idx += s.rows.length;
                 return <IFS.Stack gap="100" key={si}>
-                  <IFS.SearchModal inline title={s.title} style={{ width: '100%', boxShadow: 'none', background: 'transparent', backdropFilter: 'none', WebkitBackdropFilter: 'none' /* P-9, owner Dec 16: as in the flow design, groups sit straight in the popup with no box of their own; the kit's inline SearchModal is a fixed-width framed box, so its own style prop takes the width, frame, fill and glass off */ }} maxHeight={10000 /* the outer ScrollArea scrolls */} activeIndex={active - start}
+                  <IFS.SearchModal inline title={s.title} style={{ width: 'calc(100% + 2 * var(--space-400))', boxShadow: 'none', background: 'transparent', backdropFilter: 'none', WebkitBackdropFilter: 'none' /* P-9, owner Dec 16: as in the flow design, groups sit straight in the popup with no box of their own; the kit's inline SearchModal is a fixed-width framed box, so its own style prop takes the width, frame, fill and glass off */ }} maxHeight={10000 /* the outer ScrollArea scrolls */} activeIndex={active - start}
                     items={s.rows.map(r => ({ label: <Row r={r} q={q.trim() ? resultQ : ''} /> }))} onSelect={(l, i) => openRecord(s.rows[i])} />
                   {s.more > 3 && <div className="gs__group-end"><IFS.Button type="ghost" size="s" iconRight="arrow-right" onClick={() => pickType(s.type.key)}>{`Show all ${s.more} ${s.type.label.toLowerCase()}`}</IFS.Button></div>}
                   {s.all && list.length > shown && <LoadMore onMore={() => setShown(x => x + 10)} />}
