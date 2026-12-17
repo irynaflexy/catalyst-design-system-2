@@ -544,6 +544,7 @@ Move (CD-7): with `draggable`, `onMove` or `onMoveEnd` the handle is a "Move {ti
 
 ### approval-chain-timeline · `ApprovalChain`
 Use: One step in the display-only approval history in `ActivityPanel` (rule 14.9).
+No actions by default (F-24 A, owner Dec 16): a screen that needs them passes `actions` (`true`, or `{ secondary, primary }`); the default words are “Request revisions” / “Approve”, never a hard Reject. A replaced reviewer (F-23 A): `replaced: { name, avatar }` draws the previous reviewer’s avatar › the current one, plus an info icon with “This reviewer was replaced by another stakeholder.”, as `ApprovalChainTable`; both use a plain avatar, no presence dot.
 Part of Timeline: the Approval chain preset (CN-4, Dec 14).
 
 ### version-history-timeline · `VersionHistory`

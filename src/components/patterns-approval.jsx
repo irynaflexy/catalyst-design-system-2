@@ -437,7 +437,7 @@ function ApprovalChainTable({ approvers, defaultApprovers = [], onChange, stages
       filter: showFilter ? { applied: active > 0, onClick: toggleFilter } : undefined,
       render: r => <>
         {r.replaced && <span className="ifs-apc__replaced">
-          <IFS.Avatar size="s" name={r.replaced.name} type="auto" status="online" {...r.replaced.avatar} />
+          <IFS.Avatar size="s" name={r.replaced.name} type="auto" {...r.replaced.avatar} /> {/* F-23 (owner Dec 16): plain avatar, no presence dot */}
           <IFS.Icon name="arrow-chevron-right" size={16} />
         </span>}
         <IFS.Avatar size="s" name={r.name} type="auto" tooltip={false} {...r.avatar} />

@@ -35,11 +35,11 @@ export default IFS_GALLERY;
   </> });
 
   IFS_GALLERY.push({ name: 'ApprovalChain', figma: 'approval-chain-timeline (1440:6174) (legacy) — built on activity-organism', render: () => <>
-    <Row label="interactive">
+    <Row label="interactive (actions turned on; Zoe Kim replaced Lee Chen)">
       <Col w={432}>
         <ApprovalChain defaultSteps={[
           { state: 'success', name: 'Aubrey Larkin', position: 'Investment owner', avatar: { initials: 'AL', type: 'purple' }, date: 'May 9', comment: 'Looks good to me.' },
-          { state: 'awaiting', name: 'Zoe Kim', position: 'Finance lead', avatar: { initials: 'ZK', type: 'light-purple' } },
+          { state: 'awaiting', name: 'Zoe Kim', position: 'Finance lead', avatar: { initials: 'ZK', type: 'light-purple' }, actions: true, replaced: { name: 'Lee Chen', avatar: { initials: 'LC', type: 'orange' } } },
           { state: 'empty', name: 'Ivan Grant', position: 'Portfolio manager', avatar: { initials: 'IG', type: 'blue' } },
         ]} />
       </Col>

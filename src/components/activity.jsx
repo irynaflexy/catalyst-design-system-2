@@ -122,7 +122,7 @@ function ApprovalStatusIcon({ state }) {
 // avatar = Avatar props, date (show-date), comment (show-comment), actions = { secondary, primary } labels or false (show-buttons),
 // onPrimary / onSecondary, setting-only: role / roles / onRoleChange (dropdown-item), brief (show-brief; Cooper brief text),
 // onExpand. Disabled = outlined card (no fill); Figma keeps its buttons in their default look.
-function ApprovalCard({ state = 'awaiting', name, position, avatar, date, comment, actions, onPrimary, onSecondary,
+function ApprovalCard({ state = 'awaiting', name, position, avatar, date, comment, actions, replaced, onPrimary, onSecondary,
   role, roles, onRoleChange, brief, onExpand, className, ...rest }) {
   const disabled = state === 'disabled';
   if (state === 'setting') {
@@ -157,10 +157,18 @@ function ApprovalCard({ state = 'awaiting', name, position, avatar, date, commen
   return (
     <div className={actCx('ifs-approval__card', disabled && 'ifs-approval__card--disabled', className)} aria-disabled={disabled || undefined} {...rest}>
       <div className="ifs-approval__user">
+        {/* F-23 A (owner Dec 16): the replaced reviewer, as ApprovalChainTable: previous avatar › current avatar + info; a plain avatar (no presence dot) */}
+        {replaced && <span className="ifs-apc__replaced">
+          <IFS.Avatar size="m" name={replaced.name} type="auto" {...replaced.avatar} />
+          <IFS.Icon name="arrow-chevron-right" size={16} />
+        </span>}
         <IFS.Avatar size="m" name={name} tooltip={false} {...avatar} />
         <div className="ifs-approval__text">
           <div className="ifs-approval__title">
             <span className="ifs-approval__name">{name}</span>
+            {replaced && <IFS.Tooltip type="left" content="This reviewer was replaced by another stakeholder.">
+              <span className="ifs-apc__info" tabIndex={0} role="img" aria-label={`Replaced ${replaced.name}`}><IFS.Icon name="system-info-hint" size={16} /></span>
+            </IFS.Tooltip>}
             {date != null && <span className="ifs-approval__date">{date}</span>}
           </div>
           {position != null && <span className="ifs-approval__position">{position}</span>}
@@ -169,7 +177,7 @@ function ApprovalCard({ state = 'awaiting', name, position, avatar, date, commen
       {comment != null && state !== 'empty' && <div className="ifs-approval__comment">{comment}</div>}
       {showActions && (
         <div className="ifs-approval__buttons">
-          <IFS.Button type="tertiary" size="m" onClick={onSecondary}>{labels.secondary || 'Reject'}</IFS.Button>
+          <IFS.Button type="tertiary" size="m" onClick={onSecondary}>{labels.secondary || 'Request revisions'}</IFS.Button>
           <IFS.Button type="primary" size="m" onClick={onPrimary}>{labels.primary || 'Approve'}</IFS.Button>
         </div>
       )}
@@ -178,7 +186,9 @@ function ApprovalCard({ state = 'awaiting', name, position, avatar, date, commen
 }
 
 // Figma: approval-chain-timeline (1440:6174) — legacy; rebuilt as a configuration of the timeline base (activity-organism 3713:13396).
-// Props: steps = [{ key, state, name, position, avatar, date, comment, actions, role, roles, brief }], defaultSteps,
+// Props: steps = [{ key, state, name, position, avatar, date, comment, actions, replaced: { name, avatar }, role, roles, brief }], defaultSteps,
+// actions: off by default (F-24 A, owner Dec 16; rule 14.9 display-only); true or { secondary, primary } shows them, default words
+// “Request revisions” / “Approve” (no hard reject). replaced (F-23 A): the previous reviewer, drawn as in ApprovalChainTable.
 // onChange(steps) — demo only: in product screens the timeline is display-only history (rule 14.9); the chain people act on is ApprovalChainTable.
 // onApprove(step, index) / onReject(step, index) also fire.
 function ApprovalChain({ steps, defaultSteps = [], onChange, onApprove, onReject, className, ...rest }) {
@@ -188,7 +198,7 @@ function ApprovalChain({ steps, defaultSteps = [], onChange, onApprove, onReject
     <Timeline className={actCx('ifs-approval', className)} aria-label="Approval chain" {...rest}>
       {list.map((s, i) => {
         const { key, state = 'awaiting', ...card } = s;
-        const actions = s.actions !== undefined ? s.actions : state === 'awaiting';
+        const actions = s.actions !== undefined ? s.actions : false; // F-24 A: no actions unless a screen turns them on
         return (
           <TimelineItem key={key != null ? key : i} markerSize="m" marker={<ApprovalStatusIcon state={state} />}
             content={<ApprovalCard {...card} state={state} actions={actions}
