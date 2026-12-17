@@ -171,9 +171,13 @@
     if (sec.subs) return (sec.overview ? [navRow(sec.overview)] : []).concat(sec.subs.map(s => ({ type: 'section', id: 'sub-' + s.sub, label: s.sub, items: s.items.map(navRow) })));
     let items = sec.items.map(navRow);
     const C = window.CATALYST_COMPONENTS;
+    // Dec 17 (CN-R B, owner Dec 14): the groups hold what a screen places; legacy gets its own group, as on the overview. Chart types
+    // (kind sub) are sections of the Charts page; pattern parts are listed on their pattern pages (owner Dec 17), not here.
+    const compRow = c => navRow({ id: c.slug, label: c.label || c.name, href: 'components/' + c.slug + '.html', built: true });
+    const isCore = c => !c.kind || c.kind === 'core' || c.kind === 'layout';
     if (sec.id === 'components' && C) items = items.concat(C.groups.map(g => ({ id: 'g-' + g.n, label: g.title,
-      children: C.components.filter(c => c.group === g.n).concat((C.extras || []).filter(c => c.group === g.n))
-        .map(c => navRow({ id: c.slug, label: c.label || c.name, href: 'components/' + c.slug + '.html', built: true })) })));
+      children: C.components.filter(c => c.group === g.n && isCore(c)).concat((C.extras || []).filter(c => c.group === g.n)).map(compRow) })).filter(g => g.children.length),
+      [['legacy', 'Legacy', 'legacy']].map(([id, label, kind]) => ({ id: 'g-' + id, label, children: C.components.filter(c => c.kind === kind).map(compRow) })).filter(g => g.children.length));
     if (sec.id === 'review' && C) items = [navRow({ id: 'review', label: 'All components', href: 'review/index.html', built: true }),
       { type: 'section', id: 'sub-groups', label: 'Groups', items: C.groups.map(g => navRow({ id: 'rg-' + g.n, label: g.title, href: 'review/index.html#g-' + g.n, built: true })) }];
     return items;
@@ -399,7 +403,8 @@
   // Inner pages carry a .d-foot, the home page a .lp-foot; both get the same content.
   document.querySelectorAll('.d-foot, .lp-foot__brand').forEach(el => {
     const foot = el.classList.contains('d-foot') ? el : null;
-    if (foot) foot.innerHTML = '<div class="d-foot__brand"></div><div>Every example on this site is drawn live by the coded kit.</div>';
+    // The foundation pages' scripts write the kit line into #kit-line: it is kept (hidden), so they don't fail on a missing element.
+    if (foot) { const kl = foot.querySelector('#kit-line'); foot.innerHTML = '<div class="d-foot__brand"></div><div>Every example on this site is drawn live by the coded kit.</div>'; if (kl) { kl.hidden = true; foot.append(kl); } }
     const brand = foot ? foot.firstChild : el;
     brand.textContent = '';
     const logo = document.createElement('span'); logo.className = 'd-foot__logo'; brand.append(logo);

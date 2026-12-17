@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alloy Design System">
 <meta property="og:title" content="Date Picker – Alloy Design System">
-<meta property="og:description" content="A date field that opens a calendar; a single date or a range.">
+<meta property="og:description" content="Date picker: A date field that opens a calendar; a single date or a range.">
 <meta property="og:url" content="https://shinyc01.github.io/catalyst-design-system-2/docs/components/date-picker.html">
 <meta property="og:image" content="https://shinyc01.github.io/catalyst-design-system-2/docs/assets/share/components--date-picker.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170529">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<link rel="stylesheet" href="../assets/light.css?v=202612171947">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170529">
-<link rel="stylesheet" href="../assets/components.css?v=202612170529">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612170529">
+<link rel="stylesheet" href="../assets/site.css?v=202612171947">
+<link rel="stylesheet" href="../assets/components.css?v=202612171947">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
 </head>
 <body data-root="../" data-page="date-picker" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Date picker</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.DatePicker</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.1)</span><span><code>IFS.DatePicker</code></span></div>
     <p class="d-lead">A date field that opens a calendar; a single date or a range.</p>
     <div id="review-slot" data-component="DatePicker"></div>
   </header>
@@ -55,7 +55,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Date or range; not TextField.</li><li>Single date: clicking a day commits and closes, no Apply. Range: the second click commits the range, no Apply (<code>showApply</code> opts in). The field is typeable and stays in sync with the grid; the header opens a month/year view.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Header (Fluent 2 / SAP / Ant pattern, research in figma-spec-check/CALENDAR-HEADER-RESEARCH.md): the title is the kit ghost <a href="button.html">Button</a> S in Heading/H4, the arrows the kit ghost <a href="icon-button.html">IconButton</a> S (<code>arrow-chevron-left</code> / <code>-right</code>, named in the kit Tooltip); no caret in any view and no custom header buttons. The title's label lines up with the day grid's start edge and the arrow icon with its end edge: the buttons are pulled out by their own padding, so the hover fill reaches outward. Title: &quot;December 2026&quot; in the day view (named &quot;…, choose month and year&quot;, <code>aria-expanded</code> false), &quot;2026&quot; in the month view (&quot;…, choose a year&quot;), &quot;2016 – 2027&quot; in the year grid (&quot;…, back to days&quot;, a click returns to the day view). Arrows: &quot;Previous / Next month&quot; in the day view, &quot;Previous / Next year&quot; in the month view, &quot;Previous / Next 12 years&quot; in the year grid. A polite live region says the visible title when it changes. Keys: PageUp / PageDown a month, Shift+PageUp / PageDown a year (APG). <code>fill</code> takes the full card width (Home calendar): date cells keep 32 and spread.</li><li>2.0.11 code: <code>typeable</code> (default on, off for quiet, Enter or leaving the field reads it, <code>parse</code> for other formats), <code>showApply</code> (opt-in, off by default: SO-10 reverted), the title steps through the views in the same popover, never a popover on a popover: days → months → a 12-year grid; picking a year goes to its months, picking a month to its days (year, then month, then day). The ‹ › arrows stay (by month, by year, by 12 years); in the grids the arrow keys move across rows, PageUp / PageDown by year (months) or 12 years (years), Esc goes back one view. The picked fill fits its cell.</li><li><code>disabledDates</code> (SO-U1): an array of dates (<code>Date</code> or &quot;YYYY-MM-DD&quot;) or a function <code>date =&gt; true</code>. The kit blocks no dates itself: which days are unavailable depends on the screen and the user, so the screen passes them in. Those days look disabled, stay reachable by the arrow keys, are read &quot;…, unavailable&quot; and cannot be picked; a typed one shows &quot;{date} is not available. Choose another date&quot;. <code>min</code> / <code>max</code> work the same way.</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Date or range; not TextField.</li><li>Single date: clicking a day commits and closes, no Apply. Range: the second click commits the range, no Apply (<code>showApply</code> opts in). The field is typeable and stays in sync with the grid; the header opens a month/year view.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Header (Fluent 2 / SAP / Ant pattern, research in figma-spec-check/CALENDAR-HEADER-RESEARCH.md): the title is the kit ghost <a href="button.html">Button</a> S in Heading/H4, the arrows the kit ghost <a href="button.html#icon-only">IconButton</a> S (<code>arrow-chevron-left</code> / <code>-right</code>, named in the kit Tooltip); no caret in any view and no custom header buttons. The title's label lines up with the day grid's start edge and the arrow icon with its end edge: the buttons are pulled out by their own padding, so the hover fill reaches outward. Title: &quot;December 2026&quot; in the day view (named &quot;…, choose month and year&quot;, <code>aria-expanded</code> false), &quot;2026&quot; in the month view (&quot;…, choose a year&quot;), &quot;2016 – 2027&quot; in the year grid (&quot;…, back to days&quot;, a click returns to the day view). Arrows: &quot;Previous / Next month&quot; in the day view, &quot;Previous / Next year&quot; in the month view, &quot;Previous / Next 12 years&quot; in the year grid. A polite live region says the visible title when it changes. Keys: PageUp / PageDown a month, Shift+PageUp / PageDown a year (APG). <code>fill</code> takes the full card width (Home calendar): date cells keep 32 and spread.</li><li>2.0.11 code: <code>typeable</code> (default on, off for quiet, Enter or leaving the field reads it, <code>parse</code> for other formats), <code>showApply</code> (opt-in, off by default: SO-10 reverted), the title steps through the views in the same popover, never a popover on a popover: days → months → a 12-year grid; picking a year goes to its months, picking a month to its days (year, then month, then day). The ‹ › arrows stay (by month, by year, by 12 years); in the grids the arrow keys move across rows, PageUp / PageDown by year (months) or 12 years (years), Esc goes back one view. The picked fill fits its cell.</li><li><code>disabledDates</code> (SO-U1): an array of dates (<code>Date</code> or &quot;YYYY-MM-DD&quot;) or a function <code>date =&gt; true</code>. The kit blocks no dates itself: which days are unavailable depends on the screen and the user, so the screen passes them in. Those days look disabled, stay reachable by the arrow keys, are read &quot;…, unavailable&quot; and cannot be picked; a typed one shows &quot;{date} is not available. Choose another date&quot;. <code>min</code> / <code>max</code> work the same way.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -81,7 +81,7 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="button.html">Button</a></li><li><a href="icon-button.html">IconButton</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="text-field.html">TextField</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-8-10">8.10</a> Start with a verb (&quot;Add model&quot;)</li><li><a href="../kit/guide/rules.html#r-8-46">8.46</a> Placeholders</li><li><a href="../kit/guide/rules.html#r-14-4">14.4</a> Forms</li><li><a href="../kit/guide/rules.html#r-14-26">14.26</a> When a combobox list opens</li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="button.html">Button</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="text-field.html">TextField</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-8-10">8.10</a> Start with a verb (&quot;Add model&quot;)</li><li><a href="../kit/guide/rules.html#r-8-46">8.46</a> Placeholders</li><li><a href="../kit/guide/rules.html#r-14-4">14.4</a> Forms</li><li><a href="../kit/guide/rules.html#r-14-26">14.26</a> When a combobox list opens</li></ul></div></div>
   </section>
   </div>
 
@@ -118,17 +118,17 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170529"></script>
-<script src="../data/components.js?v=202612170529"></script>
+<script src="../data/tokens.js?v=202612171947"></script>
+<script src="../data/components.js?v=202612171947"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170529"></script>
-<script src="../assets/shell.js?v=202612170529"></script>
-<script src="../assets/gallery.js?v=202612170529"></script>
-<script src="../assets/curated.js?v=202612170529"></script>
-<script src="../assets/components.js?v=202612170529"></script>
+<script src="../assets/decided-icons.js?v=202612171947"></script>
+<script src="../assets/shell.js?v=202612171947"></script>
+<script src="../assets/gallery.js?v=202612171947"></script>
+<script src="../assets/curated.js?v=202612171947"></script>
+<script src="../assets/components.js?v=202612171947"></script>
 <script src="../assets/../data/pages/date-picker.js"></script>
-<script src="../assets/component-page.js?v=202612170529"></script>
+<script src="../assets/component-page.js?v=202612171947"></script>
 </body>
 </html>

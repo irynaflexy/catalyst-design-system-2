@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170529">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
+<link rel="stylesheet" href="../assets/light.css?v=202612171947">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170529">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612170529">
-<link rel="stylesheet" href="../assets/foundation-kit.css?v=202612170529">
-<link rel="stylesheet" href="../assets/icons.css?v=202612170529">
+<link rel="stylesheet" href="../assets/site.css?v=202612171947">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
+<link rel="stylesheet" href="../assets/foundation-kit.css?v=202612171947">
+<link rel="stylesheet" href="../assets/icons.css?v=202612171947">
 </head>
 <body data-root="../" data-page="icons">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -67,6 +67,28 @@
     <div id="ic-set"></div>
   </section>
 
+  <!-- @components (gen-components.mjs) -->
+  <section class="d-section" aria-labelledby="using-it-in-code">
+    <h2 id="using-it-in-code">Using it in code</h2>
+    <p class="d-soft">Draws any icon from the Figma icon set, at 12, 16 or 24. In the kit as <code>IFS.Icon</code>.</p>
+    
+    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td>for the triangle the kit called player-pause-filled; player-pause-filled keeps that art until 3.0 (in Figma it is the two bars, today's player-pause-fiiled), so its meaning doesn't change in a 2.x release.</td></tr><tr><td><code>size</code></td><td><code>16</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>variant</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div>
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="brand">
+    <h2 id="brand">Brand</h2>
+    <h3 id="logo">Logo</h3>
+    <p class="d-soft">IFS Copperleaf logo in the nav bar and log-in screen. In the kit as <code>IFS.Logo</code>.</p>
+    
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>height</code></td><td><code>30</code></td><td>default 30; width keeps the 156:30 ratio</td></tr><tr><td><code>label</code></td><td><code>IFS Copperleaf</code></td><td>accessible name, default &quot;IFS Copperleaf&quot;</td></tr><tr><td><code>color</code></td><td><span class="d-softer">—</span></td><td>(CSS colour, default var(--color-icon)).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more" data-pagefind-ignore><summary>Example code</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Logo', figma: 'logo (788:52389) in global-header (69:3736)', render: () =&gt; &lt;&gt;
+  &lt;Row label=&quot;default 156×30&quot;&gt;&lt;Logo /&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;height 24&quot;&gt;&lt;Logo height={24} /&gt;&lt;/Row&gt;
+&lt;/&gt; });</code></pre></div></details>
+  </section>
+  <!-- /@components -->
+
   <footer class="d-foot">
     <div><b>Changelog.</b> Dec 1, 2026 (2.0.8): trend arrows next to numbers are 12 (rule 6.1). Nov 30, 2026 (2.0.8): icon drawing rules and one visual language for small visuals are set for phase 2 (rule 6, section 15).</div>
     <div id="kit-line"></div>
@@ -76,13 +98,13 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170529"></script>
+<script src="../data/tokens.js?v=202612171947"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170529"></script>
-<script src="../assets/shell.js?v=202612170529"></script>
-<script src="../assets/foundation-kit.js?v=202612170529"></script>
-<script src="../assets/icons.js?v=202612170529"></script>
+<script src="../assets/decided-icons.js?v=202612171947"></script>
+<script src="../assets/shell.js?v=202612171947"></script>
+<script src="../assets/foundation-kit.js?v=202612171947"></script>
+<script src="../assets/icons.js?v=202612171947"></script>
 </body>
 </html>

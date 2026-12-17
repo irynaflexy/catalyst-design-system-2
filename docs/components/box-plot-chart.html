@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alloy Design System">
 <meta property="og:title" content="Box Plot Chart – Alloy Design System">
-<meta property="og:description" content="Comparing distributions side by side.">
+<meta property="og:description" content="Box plot chart: Comparing distributions side by side.">
 <meta property="og:url" content="https://shinyc01.github.io/catalyst-design-system-2/docs/components/box-plot-chart.html">
 <meta property="og:image" content="https://shinyc01.github.io/catalyst-design-system-2/docs/assets/share/components--box-plot-chart.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170529">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<link rel="stylesheet" href="../assets/light.css?v=202612171947">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170529">
-<link rel="stylesheet" href="../assets/components.css?v=202612170529">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612170529">
+<link rel="stylesheet" href="../assets/site.css?v=202612171947">
+<link rel="stylesheet" href="../assets/components.css?v=202612171947">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
 </head>
 <body data-root="../" data-page="box-plot-chart" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -36,9 +36,9 @@
 <div class="d-content">
 
   <header class="d-head">
-    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">7 · Data visualisation</a></div>
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">7 · Data visualisation</a> · <a class="d-anchor" href="charts.html">Charts</a></div>
     <h1>Box plot chart</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 15, 2026 (kit 2.1.1)</span><span><code>IFS.BoxPlotChart</code></span><span>Figma: chart-box-plot — compare distributions side by side: per category a box from Q1 to Q3 with the median line</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.1)</span><span><code>IFS.BoxPlotChart</code></span><span>Figma: chart-box-plot — compare distributions side by side: per category a box from Q1 to Q3 with the median line</span></div>
     <p class="d-lead">Comparing distributions side by side.</p>
     <div id="review-slot" data-component="BoxPlotChart"></div>
   </header>
@@ -105,7 +105,7 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <p class="d-soft">No props: use it as it is.</p>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.BoxPlotChart</code></summary><div class="d-kitnotes"><p>Draft (beta tag removed beta = new and unsure, not &quot;no screen uses it&quot;).</p><p>Figma: chart-box-plot (9866:14997) — compare distributions side by side: per category a box from Q1 to Q3 with the median line, whiskers</p><p>from min to max (outliers excluded) and outlier dots; an optional peer box beside it (Q1–Q3 + median, the white reference colour, as the</p><p>peer-median tick of ColumnChart). Zero-based value axis like the column family; hover or focus a category: the others dim (<a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>)</p><p>and the tooltip gives the median (and delta), Q1 to Q3, the outliers and the peer median.</p><p>Props: data = [{ label, min, q1, median, q3, max, outliers?: number[], peer?: { q1, median, q3 }, delta?, details? }],</p><p>valueLabel (legend + table, default &quot;Value&quot;, the legend reads &quot;{valueLabel} · Q1 to Q3&quot;), peerLabel (default &quot;Peer&quot;; legend</p><p>&quot;{peerLabel} Q1–Q3 · median&quot;), color (categorical slot or data-viz token, default 1), format, tooltip(datum, i), valueTicks. + shell props.</p><pre class="d-code"><code>function BoxPlotChart(props)</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.BoxPlotChart</code></summary><div class="d-kitnotes"><p>Not reviewed yet (beta tag removed beta = new and unsure, not &quot;no screen uses it&quot;).</p><p>Figma: chart-box-plot (9866:14997) — compare distributions side by side: per category a box from Q1 to Q3 with the median line, whiskers</p><p>from min to max (outliers excluded) and outlier dots; an optional peer box beside it (Q1–Q3 + median, the white reference colour, as the</p><p>peer-median tick of ColumnChart). Zero-based value axis like the column family; hover or focus a category: the others dim (<a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>)</p><p>and the tooltip gives the median (and delta), Q1 to Q3, the outliers and the peer median.</p><p>Props: data = [{ label, min, q1, median, q3, max, outliers?: number[], peer?: { q1, median, q3 }, delta?, details? }],</p><p>valueLabel (legend + table, default &quot;Value&quot;, the legend reads &quot;{valueLabel} · Q1 to Q3&quot;), peerLabel (default &quot;Peer&quot;; legend</p><p>&quot;{peerLabel} Q1–Q3 · median&quot;), color (categorical slot or data-viz token, default 1), format, tooltip(datum, i), valueTicks. + shell props.</p><pre class="d-code"><code>function BoxPlotChart(props)</code></pre></div></details>
   </section>
 
 
@@ -129,17 +129,17 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170529"></script>
-<script src="../data/components.js?v=202612170529"></script>
+<script src="../data/tokens.js?v=202612171947"></script>
+<script src="../data/components.js?v=202612171947"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170529"></script>
-<script src="../assets/shell.js?v=202612170529"></script>
-<script src="../assets/gallery.js?v=202612170529"></script>
-<script src="../assets/curated.js?v=202612170529"></script>
-<script src="../assets/components.js?v=202612170529"></script>
+<script src="../assets/decided-icons.js?v=202612171947"></script>
+<script src="../assets/shell.js?v=202612171947"></script>
+<script src="../assets/gallery.js?v=202612171947"></script>
+<script src="../assets/curated.js?v=202612171947"></script>
+<script src="../assets/components.js?v=202612171947"></script>
 <script src="../assets/../data/pages/box-plot-chart.js"></script>
-<script src="../assets/component-page.js?v=202612170529"></script>
+<script src="../assets/component-page.js?v=202612171947"></script>
 </body>
 </html>

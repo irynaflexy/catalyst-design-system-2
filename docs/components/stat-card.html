@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alloy Design System">
 <meta property="og:title" content="Stat Card – Alloy Design System">
-<meta property="og:description" content="One key metric, or a row of them: title + value + optional trend or badge; `compare` for from → to.">
+<meta property="og:description" content="Stat card: One key metric, or a row of them: title + value + optional trend or badge; `compare` for from → to.">
 <meta property="og:url" content="https://shinyc01.github.io/catalyst-design-system-2/docs/components/stat-card.html">
 <meta property="og:image" content="https://shinyc01.github.io/catalyst-design-system-2/docs/assets/share/components--stat-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170529">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<link rel="stylesheet" href="../assets/light.css?v=202612171947">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170529">
-<link rel="stylesheet" href="../assets/components.css?v=202612170529">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612170529">
+<link rel="stylesheet" href="../assets/site.css?v=202612171947">
+<link rel="stylesheet" href="../assets/components.css?v=202612171947">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
 </head>
 <body data-root="../" data-page="stat-card" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#legacy">4 · Containers and overlays</a></div>
     <h1>Stat card</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.StatCard</code></span><span>Figma: stat-card-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 17, 2026 (kit 2.1.1)</span><span><code>IFS.StatCard</code></span><span>Figma: stat-card-organism</span></div>
     <p class="d-lead">One key metric, or a row of them: title + value + optional trend or badge; <code>compare</code> for from → to.</p>
     <div id="review-slot" data-component="StatCard"></div>
   </header>
@@ -98,7 +98,7 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>cards</code></td><td><span class="d-softer">—</span></td><td>(Figma stat-cards-row 12:104002, was StatCardsRow): StatCard with <code>cards</code> = [StatCard props] draws the row: rows 1 (every card on one line, equal width) | 2 (two per line), on the grid</td></tr><tr><td><code>rows</code></td><td><span class="d-softer">—</span></td><td>1 (every card on one line, equal width) | 2 (two per line), on the grid</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.StatCard</code></summary><div class="d-kitnotes"><p>Figma: stat-card-organism (3643:35055)</p><p>Card kind=&quot;stat&quot;. IFS.StatCard is a deprecated alias until 3.0 (same props, warns once per page load).</p><p>Props: size m|s (default m, <a href="../kit/guide/rules.html#r-2-6">rule 2.6</a>, there with the description inline, s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case</p><p>Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. &quot;3 %&quot;, show-trend), trendDirection up|down,</p><p>badge = Badge props (show-badge, Figma default Color=Red S), children = additional content slot, loading,</p><p>compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;</p><p>without <code>from</code> only the <code>to</code> column shows). Screen readers (WCAG 1.4.1): the trend is read &quot;Up 3 %&quot; / &quot;Down 3 %&quot; and the compare</p><p>arrow as &quot;to&quot;. The one stat card: it replaces QuickStatCard and CompareStatValue.</p><p>Dashboards: one variant, size=&quot;m&quot; descriptionPosition=&quot;inline&quot; — its height comes from its content (--space-inset all round,</p><p>title → value --space-inset) and is the dashboard row unit --size-data-viz-row (116 / 100 / 84); never mixed with below-description cards.</p><p>Row of stat cards (Figma stat-cards-row 12:104002, was StatCardsRow): StatCard with <code>cards</code> = [StatCard props] draws the row:</p><p>rows 1 (every card on one line, equal width) | 2 (two per line), on the grid; children = extra cards/nodes. StatCardsRow stays a deprecated alias.</p><pre class="d-code"><code>function StatCard({ cards, rows, ...props })</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.StatCard</code></summary><div class="d-kitnotes"><p>Figma: stat-card-organism (3643:35055)</p><p>Card kind=&quot;stat&quot;. IFS.StatCard is a deprecated alias until 3.0 (same props, warns once per page load).</p><p>Props: size m|s (default m, <a href="../kit/guide/rules.html#r-2-6">rule 2.6</a>, there with the description inline, s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case</p><p>Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. &quot;3 %&quot;, show-trend), trendDirection up|down,</p><p>badge = Badge props (show-badge, Figma default Color=Red S), children = additional content slot, loading, edge (default true, false = no edge, CARD-CONTENT),</p><p>compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;</p><p>without <code>from</code> only the <code>to</code> column shows). Screen readers (WCAG 1.4.1): the trend is read &quot;Up 3 %&quot; / &quot;Down 3 %&quot; and the compare</p><p>arrow as &quot;to&quot;. The one stat card: it replaces QuickStatCard and CompareStatValue.</p><p>Dashboards: one variant, size=&quot;m&quot; descriptionPosition=&quot;inline&quot; — its height comes from its content (--space-inset all round,</p><p>title → value --space-inset) and is the dashboard row unit --size-data-viz-row (116 / 100 / 84); never mixed with below-description cards.</p><p>Row of stat cards (Figma stat-cards-row 12:104002, was StatCardsRow): StatCard with <code>cards</code> = [StatCard props] draws the row:</p><p>rows 1 (every card on one line, equal width) | 2 (two per line), on the grid; children = extra cards/nodes. StatCardsRow stays a deprecated alias.</p><pre class="d-code"><code>function StatCard({ cards, rows, ...props })</code></pre></div></details>
   </section>
 
 
@@ -122,17 +122,17 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170529"></script>
-<script src="../data/components.js?v=202612170529"></script>
+<script src="../data/tokens.js?v=202612171947"></script>
+<script src="../data/components.js?v=202612171947"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170529"></script>
-<script src="../assets/shell.js?v=202612170529"></script>
-<script src="../assets/gallery.js?v=202612170529"></script>
-<script src="../assets/curated.js?v=202612170529"></script>
-<script src="../assets/components.js?v=202612170529"></script>
+<script src="../assets/decided-icons.js?v=202612171947"></script>
+<script src="../assets/shell.js?v=202612171947"></script>
+<script src="../assets/gallery.js?v=202612171947"></script>
+<script src="../assets/curated.js?v=202612171947"></script>
+<script src="../assets/components.js?v=202612171947"></script>
 <script src="../assets/../data/pages/stat-card.js"></script>
-<script src="../assets/component-page.js?v=202612170529"></script>
+<script src="../assets/component-page.js?v=202612171947"></script>
 </body>
 </html>

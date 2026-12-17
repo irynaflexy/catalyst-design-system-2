@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170529">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<link rel="stylesheet" href="../assets/light.css?v=202612171947">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170529">
-<link rel="stylesheet" href="../assets/components.css?v=202612170529">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612170529">
+<link rel="stylesheet" href="../assets/site.css?v=202612171947">
+<link rel="stylesheet" href="../assets/components.css?v=202612171947">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
 </head>
 <body data-root="../" data-page="popover" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">4 · Containers and overlays</a></div>
     <h1>Popover</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.Popover</code></span><span>Figma: popover-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.1)</span><span><code>IFS.Popover</code></span><span>Figma: popover-organism</span></div>
     <p class="d-lead">Small content anchored to a control: a list, a picker or a short form.</p>
     <div id="review-slot" data-component="Popover"></div>
   </header>
@@ -55,7 +55,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Small anchored list, picker or mini-form; not Tooltip, Drawer.</li><li>Rule 14.14 (width <a href="../kit/guide/rules.html#r-3-17">rule 3.17</a>). Trigger: gets <code>aria-haspopup=&quot;dialog&quot;</code> and <code>aria-expanded</code>; while the popover shows, a <a href="button.html">Button</a> or <a href="icon-button.html">IconButton</a> trigger takes the open look (as menu triggers, 11-F). Examples: detail preview, small picker, quick action list, view switcher, display settings, searchable list behind a count (&quot;16 documents&quot;).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Short hint on hover / focus: use <a href="tooltip.html">Tooltip</a>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>size=&quot;s&quot;</code> (3-B compact popover): for small pick lists such as the chip row's &quot;+N&quot;: 280 wide (<code>--layout-popover-width-s</code>), a compact header (8 / 8 / 4 / 12, no divider, the title Label/M/medium in <code>--color-text-soft</code>, a 16 counter in Label/S/medium, ✕), content 4 / 12 / 12; the title stays optional.</li><li>Motion: drops 2 over 100, 4 from its trigger; fades out in 50 (<a href="../kit/guide/rules.html#r-5-1">rules 5.1</a>, 3.8).</li><li>Name: <code>role=&quot;dialog&quot;</code> is named by its title (<code>aria-labelledby</code>, a string or a node); with no title, by its trigger (the trigger keeps its own <code>id</code>, else gets one). An <code>inline</code> popover with no title takes <code>aria-label</code> or <code>aria-labelledby</code>. Focus moves to its first field, else to its title (<a href="../kit/guide/rules.html#r-9-17">rules 9.17</a>–9.18), never to the trigger that names it.</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Small anchored list, picker or mini-form; not Tooltip, Drawer.</li><li>Rule 14.14 (width <a href="../kit/guide/rules.html#r-3-17">rule 3.17</a>). Trigger: gets <code>aria-haspopup=&quot;dialog&quot;</code> and <code>aria-expanded</code>; while the popover shows, a <a href="button.html">Button</a> or <a href="button.html#icon-only">IconButton</a> trigger takes the open look (as menu triggers, 11-F). Examples: detail preview, small picker, quick action list, view switcher, display settings, searchable list behind a count (&quot;16 documents&quot;).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Short hint on hover / focus: use <a href="tooltip.html">Tooltip</a>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>size=&quot;s&quot;</code> (3-B compact popover): for small pick lists such as the chip row's &quot;+N&quot;: 280 wide (<code>--layout-popover-width-s</code>), a compact header (8 / 8 / 4 / 12, no divider, the title Label/M/medium in <code>--color-text-soft</code>, a 16 counter in Label/S/medium, ✕), content 4 / 12 / 12; the title stays optional.</li><li>Motion: drops 2 over 100, 4 from its trigger; fades out in 50 (<a href="../kit/guide/rules.html#r-5-1">rules 5.1</a>, 3.8).</li><li>Name: <code>role=&quot;dialog&quot;</code> is named by its title (<code>aria-labelledby</code>, a string or a node); with no title, by its trigger (the trigger keeps its own <code>id</code>, else gets one). An <code>inline</code> popover with no title takes <code>aria-label</code> or <code>aria-labelledby</code>. Focus moves to its first field, else to its title (<a href="../kit/guide/rules.html#r-9-17">rules 9.17</a>–9.18), never to the trigger that names it.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -81,7 +81,7 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="button.html">Button</a></li><li><a href="icon-button.html">IconButton</a></li><li><a href="menu.html">Menu</a></li><li><a href="tooltip.html">Tooltip</a></li><li><a href="drawer.html">Drawer</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-5">14.5</a> Filters apply at once, everywhere</li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="button.html">Button</a></li><li><a href="menu.html">Menu</a></li><li><a href="tooltip.html">Tooltip</a></li><li><a href="drawer.html">Drawer</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-5">14.5</a> Filters apply at once, everywhere</li></ul></div></div>
   </section>
   </div>
 
@@ -118,17 +118,17 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170529"></script>
-<script src="../data/components.js?v=202612170529"></script>
+<script src="../data/tokens.js?v=202612171947"></script>
+<script src="../data/components.js?v=202612171947"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170529"></script>
-<script src="../assets/shell.js?v=202612170529"></script>
-<script src="../assets/gallery.js?v=202612170529"></script>
-<script src="../assets/curated.js?v=202612170529"></script>
-<script src="../assets/components.js?v=202612170529"></script>
+<script src="../assets/decided-icons.js?v=202612171947"></script>
+<script src="../assets/shell.js?v=202612171947"></script>
+<script src="../assets/gallery.js?v=202612171947"></script>
+<script src="../assets/curated.js?v=202612171947"></script>
+<script src="../assets/components.js?v=202612171947"></script>
 <script src="../assets/../data/pages/popover.js"></script>
-<script src="../assets/component-page.js?v=202612170529"></script>
+<script src="../assets/component-page.js?v=202612171947"></script>
 </body>
 </html>

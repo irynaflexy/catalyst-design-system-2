@@ -340,7 +340,7 @@ a.d-entry__card:hover { background: var(--color-surface-raised-hover); }
 .d-tile { display: flex; flex-direction: column; gap: var(--space-200); padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); color: var(--color-text); text-decoration: none; min-block-size: 8rem; }
 a.d-tile:hover { background: var(--color-surface-raised-hover); }
 .d-tile__n { font: var(--font-label-m-medium); color: var(--color-text-softer); }
-.d-tile__n:has(> .d-status), .d-tile__n--status { order: 1; margin-block-start: auto; } /* a status (Not reviewed yet, On the roadmap) sits at the bottom of the card, after the title and description (owner Dec 17); category labels (Tokens, Rules) stay on top */
+.d-tile__n:has(> .d-status), .d-tile__n--status { order: 1; margin-block-start: auto; } /* a status (Draft, On the roadmap) sits at the bottom of the card, after the title and description (owner Dec 17); category labels (Tokens, Rules) stay on top */
 .d-tile b { font: var(--font-heading-h4-semibold); letter-spacing: var(--font-heading-h4-semibold-tracking); }
 .d-tile span:last-child { color: var(--color-text-soft); }
 .d-section__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-400); flex-wrap: wrap; }

@@ -280,7 +280,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ### LinkButton
 ```jsx
   IFS_GALLERY.push({ name: 'LinkButton', figma: 'button (65:3211) on a link; arrow-right / chat-external-link at the end (not in Figma yet)', render: () => <>
-    {['ghost', 'secondary', 'tertiary', 'primary'].map(t => (
+    {['primary', 'secondary', 'tertiary', 'ghost'].map(t => (
       <Row key={t} label={t}>
         {states.map(s => <IFS.LinkButton key={s || 'default'} type={t} state={s} href="#scenario-12" onClick={e => e.preventDefault()}>Open scenario</IFS.LinkButton>)}
         <IFS.LinkButton type={t} href="#scenario-12" disabled>Open scenario</IFS.LinkButton>
@@ -296,7 +296,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ### IconButton
 ```jsx
   IFS_GALLERY.push({ name: 'IconButton', figma: 'icon-button (71:4250)', render: () => <>
-    {['ghost', 'primary', 'secondary', 'tertiary'].map(t => (
+    {['primary', 'secondary', 'tertiary', 'ghost'].map(t => (
       <Row key={t} label={t}>
         {states.map(s => <IconButton key={s || 'default'} type={t} state={s} icon="system-settings" label="Settings" />)}
         <IconButton type={t} disabled icon="system-settings" label="Settings" />
@@ -311,7 +311,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     </Row>
     {/* Opens a menu (owner Dec 7): the ⋯ More button open = Dark white 20, Light muted purple 500 at 40 */}
     <Row label="opens a menu: rest / open">
-      {['ghost', 'tertiary', 'secondary', 'primary'].map(t => <React.Fragment key={t}>
+      {['primary', 'secondary', 'tertiary', 'ghost'].map(t => <React.Fragment key={t}>
         <IconButton type={t} icon="system-dots-horizont" label="More" aria-haspopup="menu" aria-expanded={false} />
         <IconButton type={t} icon="system-dots-horizont" label="More" aria-haspopup="menu" aria-expanded state="pressed" />
       </React.Fragment>)}
@@ -856,7 +856,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ### Indicator
 ```jsx
   IFS_GALLERY.push({ name: 'Indicator', figma: 'indicator-molecule (1074:180251) + status-indicator-atom (789:39211); the dot alone was StatusIndicator (G6-6, owner Dec 10)', render: () => <>
-    {['s', 'xs'].map(z => (
+    {['s'].map(z => ( /* CO-7 B (owner Dec 17): one size, S (xs renders S) */
       <Row key={z} label={z} style={{ gap: 'var(--space-600)' }}>
         {['warning', 'success', 'danger', 'info', 'accent', 'neutral', 'cooper', 'archive', 'loading'].map(t => <Indicator key={t} size={z} type={t}>text</Indicator>)}
       </Row>
@@ -1038,6 +1038,9 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <div style={{ height: 24 }} />
     <Table columns={columns.slice(0, 3)} rows={rows.slice(0, 3)} rowHeight={60}
       rowProps={r => (r.id === 2 ? { className: 'g-dim', style: { opacity: 0.4 }, 'data-row-id': r.id } : { 'data-row-id': r.id })} />
+    <div style={{ height: 24 }} />
+    {/* CO-11 (owner Dec 17): rowHref, each row is a real link to its record page (right click: the browser's link menu) */}
+    <Table aria-label="Rows as links" columns={columns.slice(0, 3)} rows={rows.slice(0, 3)} rowHref={r => `#record-${r.id}`} onRowClick={(r, e) => e.preventDefault()} />
   </> });
 ```
 
@@ -1074,6 +1077,14 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <Row label="indeterminate"><div style={{ width: 360 }}><ProgressBar indeterminate title="Preparing the export" helper="This can take a few minutes." /></div></Row>
     <Row label='status="error"'><div style={{ width: 360 }}><ProgressBar value={42} status="error" title="Importing investments" valueText="520 of 1,240" helper="The import stopped: the file has a row with no ID. Fix row 521 and try again." /></div></Row>
   </> });
+```
+
+### DetailList
+```jsx
+  IFS_GALLERY.push({ name: 'DetailList', figma: 'none (kit-only: read-only details, CO-16 A2)', render: () => {
+    const DL = [{ label: 'Owner', value: 'Rowan Fischer' }, { label: 'Stage', value: 'Plan · Short term planning' }, { label: 'Total cost', value: '$4.2M' }, { label: 'Location', value: 'North district, feeder 14' }, { label: 'Due', value: null }];
+    return <>{[600, 380].map(w => <Row key={w} label={`${w} wide`} style={{ alignItems: 'flex-start' }}><div style={{ width: w }}><IFS.DetailList items={DL} /></div></Row>)}</>;
+  } });
 ```
 
 ### Hotkey
@@ -1827,8 +1838,8 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ### PageHeader
 ```jsx
   IFS_GALLERY.push({ name: 'PageHeader', figma: 'page-top (244:117279, key c5e4c474…)', render: () => <>
-    <Frame label="Default — description, Create, tabs with counts, smart search (library page)">
-      <PageHeader title="Strategy framework" description="Published, archived, and draft strategy frameworks" actions={<CreateBtn />}
+    <Frame label="Default — Create, tabs with counts, smart search (library page)">
+      <PageHeader title="Strategy framework" actions={<CreateBtn />}
         tabs={{ items: FW_TABS, defaultValue: 'all' }} search={SEARCH} />
     </Frame>
     <Frame label="cooper = true, Show button = false (Home; the instance overrides the gap to 12)">
@@ -1837,12 +1848,15 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         search={{ placeholder: 'Search' }} />
     </Frame>
     <Frame label="show search = false">
-      <PageHeader title="Strategy framework" description="Published, archived, and draft strategy frameworks" actions={<CreateBtn />} tabs={{ items: FW_TABS, defaultValue: 'all' }} />
+      <PageHeader title="Strategy framework" actions={<CreateBtn />} tabs={{ items: FW_TABS, defaultValue: 'all' }} />
     </Frame>
-    <Frame label="No description — title only, Tabs size L (Build / Idea Pad)">
+    <Frame label="Title only, Tabs size L (Build / Idea Pad)">
       <PageHeader title="Build" actions={<CreateBtn />} tabs={{ size: 'l', items: [{ value: 'ideas', label: 'Idea Pad' }, { value: 'inv', label: 'Investments' }], defaultValue: 'ideas' }} />
     </Frame>
-    <Frame label="Title + description only (no tabs, no search, no button)">
+    <Frame label="Title only (no tabs, no search, no button)">
+      <PageHeader title="Value models" />
+    </Frame>
+    <Frame label="With description (M5: not the default; only when the page needs the context)">
       <PageHeader title="Value models" description="Value models used across frameworks" />
     </Frame>
   </> });
@@ -3187,6 +3201,10 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
           <ChipRow fold label="Chosen regions" moreTitle="More values" moreLabel={n => `${n} more values`}>{vals.map(n => <Chip key={n} kind="input" onRemove={() => setVals(vals.filter(x => x !== n))}>{n}</Chip>)}</ChipRow>
         </div>
       </Row>
+      {/* CO-9 (owner Dec 17): chips in a card, two variants; the screen picks by the card's context and space */}
+      {['wrap', 'more'].map(o => <Row key={o} label={o === 'wrap' ? 'in a card · overflow="wrap" · nothing hidden · 256 wide' : 'in a card · overflow="more" · one line, +N lists the hidden chips in its tooltip · 256 wide'}>
+        <IFS.Card title="Saved scenarios" style={{ width: 256 }} bottom={<ChipRow overflow={o} label="Saved scenarios">{['Balanced plan', 'Risk first', 'Lowest cost', 'FY27 only', 'North district'].map(n => <Chip key={n} kind="suggestion" onClick={() => {}}>{n}</Chip>)}</ChipRow>} />
+      </Row>)}
     </>;
   } });
 ```
@@ -3367,7 +3385,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ### MapBar
 ```jsx
   IFS_GALLERY.push({ name: 'MapBar', figma: 'explore-bottom-sheet (72:4676); was BottomSheet type="explore" (B2, owner Dec 9)', render: () => <IFS.Stack gap="600" style={{ width: 1141 }}>
-    <Labeled label="default"><MapBar prompts={['What’s this signal?', 'Open overnight log']} /></Labeled>
+    <Labeled label="Retired (Dec 17): kept for old screens until 3.0"><MapBar prompts={['What’s this signal?', 'Open overnight log']} /></Labeled>
     <Labeled label="600px wide: the map fields scroll sideways, then the prompts hide"><div style={{ width: 600 }}><MapBar prompts={['What’s this signal?', 'Open overnight log']} /></div></Labeled>
   </IFS.Stack> });
 }

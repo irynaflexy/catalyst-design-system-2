@@ -1,0 +1,4992 @@
+[
+ {
+  "name": "NotificationTray",
+  "label": "Notification tray",
+  "slug": "notification-tray",
+  "pattern": "notifications",
+  "purpose": "Pattern helper: the notification tray — built from Drawer + SegmentedControl + NotificationCard (+ RegionState when empty).",
+  "notes": [],
+  "props": [
+   {
+    "name": "open",
+    "def": "",
+    "note": "Esc closes; the bell toggles it"
+   },
+   {
+    "name": "defaultOpen",
+    "def": "",
+    "note": "Esc closes; the bell toggles it"
+   },
+   {
+    "name": "onOpenChange",
+    "def": "",
+    "note": "Esc closes; the bell toggles it"
+   },
+   {
+    "name": "title",
+    "def": "Notifications",
+    "note": ""
+   },
+   {
+    "name": "tabs",
+    "def": "",
+    "note": "[{ value, label }]"
+   },
+   {
+    "name": "tab",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultTab",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onTabChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onMarkAllRead",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "hasUnread",
+    "def": "true",
+    "note": "default true"
+   },
+   {
+    "name": "markAllLabel",
+    "def": "Mark all as read",
+    "note": ""
+   },
+   {
+    "name": "onFilter",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "filtersApplied",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "filter",
+    "def": "",
+    "note": "(F-6 A): a node, usually IFS.FilterPanel; the filter button opens it in the kit Popover anchored under the button (--space-100 below it, end edges lined up)."
+   },
+   {
+    "name": "filterOpen",
+    "def": "",
+    "note": "control it"
+   },
+   {
+    "name": "onFilterOpenChange",
+    "def": "",
+    "note": "control it"
+   },
+   {
+    "name": "endText",
+    "def": "That’s everything from the last 30 days.",
+    "note": ""
+   },
+   {
+    "name": "empty",
+    "def": "",
+    "note": "node"
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": "the cards"
+   },
+   {
+    "name": "height",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "inline",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "anchor",
+    "def": "",
+    "note": "the bell: an element or a ref; a click on it is not an outside click, so the bell can toggle the tray"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "TruncatedText",
+  "label": "Truncated text",
+  "slug": "truncated-text",
+  "pattern": "tables",
+  "purpose": "A long name that shortens to fit, with the full name in a tooltip.",
+  "notes": [],
+  "props": [
+   {
+    "name": "children",
+    "def": "",
+    "note": "full text (string)"
+   },
+   {
+    "name": "mode",
+    "def": "end",
+    "note": "end|middle|start|wrap|segment (a table-level, per-tenant setting)"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "tooltip",
+    "def": "true",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "FilterPanel",
+  "label": "Filter panel",
+  "slug": "filter-panel",
+  "pattern": "tables",
+  "purpose": "The filter surface for a map or a special table that needs filters beyond its columns (<a href=\"../kit/guide/rules.html#r-14-5\">rule 14.5</a>, tables filter with their column filters).",
+  "notes": [
+   "Kinds: <code>column</code> (the column filter, same props as <code>ColumnFilter</code>, SO-U5) · <code>simple</code> (chips, instant, &quot;All&quot; first) · <code>categories</code> (labelled chip groups, instant: groups combine as AND, multi groups as OR, a single group returns to its <code>defaultValue</code> such as Sort by &quot;Newest&quot;, an active group has its own ✕, a group with <code>kind: 'sort'</code> is a sort, not a filter: it never adds to the count) · <code>fields</code> (instant, was deferred, SO-18: <code>children(values, set, errors)</code> draws the fields, a pick applies at once, a typed value on Enter or leaving the field, <code>validate</code> errors show and keep an invalid value from applying, Enter moves focus to the first, <a href=\"../kit/guide/rules.html#r-14-4\">rule 14.4</a>, no Apply or Reset).",
+   "Common: header with the count (filter values only, sorts never count) and Clear all, a scrolling body under the fixed header with edge shadows (<code>maxHeight</code>), the count and <code>resultCount</code> said politely."
+  ],
+  "props": []
+ },
+ {
+  "name": "RecordPreview",
+  "label": "Record preview",
+  "slug": "record-preview",
+  "pattern": "tables",
+  "purpose": "A side panel with a record’s details, opened from a table row.",
+  "notes": [],
+  "props": [
+   {
+    "name": "id",
+    "def": "",
+    "note": "record code"
+   },
+   {
+    "name": "onDetails",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onClose",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": "preview content"
+   },
+   {
+    "name": "width",
+    "def": "var(--layout-region-panel)",
+    "note": "default 380"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "EvidenceStrength",
+  "label": "Evidence strength",
+  "slug": "evidence-strength",
+  "pattern": "workflow",
+  "purpose": "Strength of evidence behind a Cooper recommendation, mapped to Reject/Review/Approve.",
+  "notes": [
+   "Bands take the status icon roles <code>--color-icon-danger</code> / <code>-warning</code> / <code>-success</code> in both themes; the pointer sits right above the active band, its tip touching the band's top edge (8-E1 B)."
+  ],
+  "props": [
+   {
+    "name": "value",
+    "def": "0",
+    "note": "%"
+   },
+   {
+    "name": "thresholds",
+    "def": "[70, 90]",
+    "note": "[review, approve] (default [70, 90])"
+   },
+   {
+    "name": "min",
+    "def": "50",
+    "note": "left end of the Reject band, default 50"
+   },
+   {
+    "name": "title",
+    "def": "Evidence strength",
+    "note": ""
+   },
+   {
+    "name": "labels",
+    "def": "",
+    "note": "[reject, review, approve] captions."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "SidebarNodeCard",
+  "label": "Sidebar node card",
+  "slug": "sidebar-node-card",
+  "pattern": "canvas",
+  "purpose": "Draggable node in a side list, dropped onto the canvas.",
+  "notes": [],
+  "props": [
+   {
+    "name": "title",
+    "def": "{card-title}",
+    "note": ""
+   },
+   {
+    "name": "description",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "cooper",
+    "def": "",
+    "note": "Cooper ring"
+   },
+   {
+    "name": "dragData",
+    "def": "",
+    "note": "string put on dataTransfer as text/plain"
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "onDragStart",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onDragEnd",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onAdd",
+    "def": "",
+    "note": "(Figma refresh): the way without dragging: Enter, Space or a click places the node (the screen decides where) and &quot;{title} added to the canvas&quot; is announced"
+   },
+   {
+    "name": "addedMessage",
+    "def": "",
+    "note": "overrides the words (null = none, when the screen announces it)."
+   },
+   {
+    "name": "onClick",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onKeyDown",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "AddNodeButton",
+  "label": "Add node button",
+  "slug": "add-node-button",
+  "pattern": "canvas",
+  "purpose": "Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon.",
+  "notes": [
+   "Edge (AC-U5, WCAG 1.4.11): the dashed edge at rest is <code>--color-border-input-strong</code> (4.04 Dark, 3.54 Light on the page, was <code>--color-border</code>, 2.04 / 1.26); hover <code>--color-border-input-strong-hover</code>, at least as strong; disabled keeps <code>--color-border</code>."
+  ],
+  "props": [
+   {
+    "name": "onAdd",
+    "def": "",
+    "note": "name"
+   },
+   {
+    "name": "onCancel",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "placeholder",
+    "def": "",
+    "note": "none by default; an example name only, <a href=\"../kit/guide/rules.html#r-8-46\">rule 8.46</a>"
+   },
+   {
+    "name": "disabled",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "disabledReason",
+    "def": "",
+    "note": "AC-18, <a href=\"../kit/guide/rules.html#r-9-10\">rule 9.10</a>: with <code>disabled</code> it stays focusable, aria-disabled, the tooltip says why and the reason is its description; with no disabledReason it warns once per page, AC-U6, owner, as Button"
+   },
+   {
+    "name": "editing",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultEditing",
+    "def": "false",
+    "note": ""
+   },
+   {
+    "name": "onEditingChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "label",
+    "def": "Add node",
+    "note": "accessible name, default &quot;Add node&quot;"
+   },
+   {
+    "name": "defaultValue",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "NodeHoverActions",
+  "label": "Node hover actions",
+  "slug": "node-hover-actions",
+  "pattern": "canvas",
+  "purpose": "Contextual control shown on hover over a framework node; the action depends on node type/state (collapsed → Expand, expanded → Collapse).",
+  "notes": [
+   "Shown by <code>NodeCard hoverActions</code>: beside the node on its end side while the pointer is on the node or the menu and while focus is in the card; a short grace lets the pointer cross the gap; Esc closes it (focus back to the node). Keyboard (<a href=\"../kit/guide/rules.html#r-9-7\">rule 9.7</a>): one tab stop, ↑ / ↓, Home / End, Enter or Space runs an action. Rows are 24 high (Figma's &quot;32&quot; is a slip, figma-differences)."
+  ],
+  "props": [
+   {
+    "name": "type",
+    "def": "expand",
+    "note": "expand|collapse|isolate-path|submodel (Figma Type, Submodel = Isolate path + Open formula)"
+   },
+   {
+    "name": "actions",
+    "def": "",
+    "note": "[{ id, icon, label }] to override the preset"
+   },
+   {
+    "name": "onAction",
+    "def": "",
+    "note": "id"
+   },
+   {
+    "name": "onEscape",
+    "def": "",
+    "note": "is called on Esc."
+   },
+   {
+    "name": "label",
+    "def": "Node actions",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "onKeyDown",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onFocus",
+    "def": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "CanvasBackground",
+  "label": "Canvas background",
+  "slug": "canvas-background",
+  "pattern": "canvas",
+  "purpose": "The infinite, pannable, zoomable ground plane for map-first and node-graph views (Value framework, Explore map).",
+  "notes": [
+   "Links (<code>CanvasConnector</code>, 9-L1 C): at rest <code>--color-border-connector</code> (the lowest step that passes 3:1 on the canvas), highlighted <code>--color-border-connector-on</code> (one step stronger); while a path is highlighted the others take <code>--color-border-connector-dimmed</code> (two steps lower, below 3:1 on purpose).",
+   "<code>baseMap</code> dark | light | imagery: what the map image is, so map glass picks black 40 (matches the theme) or black 85 (doesn't); an <code>image</code> with no <code>baseMap</code> is undeclared and takes the safe black 85 (<a href=\"../kit/guide/rules.html#r-4-2\">rule 4.2</a>).",
+   "<code>summary</code>: a short text of what the canvas shows (&quot;12 nodes in 3 columns, 2 with errors&quot;), visually hidden and the canvas's description (WCAG 1.1.1)."
+  ],
+  "props": [
+   {
+    "name": "image",
+    "def": "",
+    "note": "url; Figma State=Image — a map"
+   },
+   {
+    "name": "baseMap",
+    "def": "",
+    "note": "dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-surface-map-glass (black 40), not matching → --color-surface-overlay (black 85)."
+   },
+   {
+    "name": "view",
+    "def": "",
+    "note": "{x, y, zoom} / defaultView / onViewChange (drag to pan, ctrl/⌘ + wheel or pinch to zoom, plain wheel pans)"
+   },
+   {
+    "name": "defaultView",
+    "def": "{ x: 0, y: 0, zoom: 1 }",
+    "note": "drag to pan, ctrl/⌘ + wheel or pinch to zoom, plain wheel pans"
+   },
+   {
+    "name": "onViewChange",
+    "def": "",
+    "note": "drag to pan, ctrl/⌘ + wheel or pinch to zoom, plain wheel pans"
+   },
+   {
+    "name": "minZoom",
+    "def": "0.25",
+    "note": ""
+   },
+   {
+    "name": "maxZoom",
+    "def": "2",
+    "note": ""
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": "world content (absolute-positioned in world px)"
+   },
+   {
+    "name": "overlay",
+    "def": "",
+    "note": "fixed UI on top (toolbars, mini-map)"
+   },
+   {
+    "name": "apiRef",
+    "def": "",
+    "note": "receives { setView, fit(bounds) }. summary (Figma refresh): a text summary of what the canvas shows (text or node, e.g. &quot;12 nodes in 3 columns, 2 with errors&quot;), visually hidden and the canvas's description (aria-describedby, WCAG 1.1.1). baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-s"
+   },
+   {
+    "name": "summary",
+    "def": "",
+    "note": "(Figma refresh): a text summary of what the canvas shows (text or node, e.g. &quot;12 nodes in 3 columns, 2 with errors&quot;), visually hidden and the canvas's description (aria-describedby, WCAG 1.1.1). baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-surface-map-glass (black 40), not matching"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CanvasConnector",
+  "label": "Canvas connector",
+  "slug": "canvas-connector",
+  "pattern": "canvas",
+  "purpose": "Connector between two canvas nodes (world coordinates).",
+  "notes": [],
+  "props": [
+   {
+    "name": "from",
+    "def": "",
+    "note": "{x,y}"
+   },
+   {
+    "name": "to",
+    "def": "",
+    "note": "{x,y}"
+   },
+   {
+    "name": "highlighted",
+    "def": "",
+    "note": "--color-border-strong"
+   }
+  ]
+ },
+ {
+  "name": "DropZone",
+  "label": "Drop zone",
+  "slug": "drop-zone",
+  "pattern": "canvas",
+  "purpose": "Dashboard edit mode: widgets become draggable tiles and the background shows the dashed drop zone.",
+  "notes": [
+   "Look (9-D1 B): neutral, not purple. At rest <code>--color-background-neutral-softer</code>, dashed <code>--color-border</code>, label <code>--color-text-soft</code>; dragged over <code>--color-background-neutral</code>, dashed <code>--color-border-strong</code>, label <code>--color-text</code>."
+  ],
+  "props": [
+   {
+    "name": "text",
+    "def": "false",
+    "note": "Figma bool <code>text</code>: shows &quot;+ Drop here to place&quot;"
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": "custom label"
+   },
+   {
+    "name": "onDrop",
+    "def": "",
+    "note": "data, event"
+   },
+   {
+    "name": "active",
+    "def": "",
+    "note": "forced highlight"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CooperRecommendations",
+  "label": "Cooper recommendations",
+  "slug": "cooper-recommendations",
+  "pattern": "cooper",
+  "purpose": "The whole recommendation flow: Cooper’s chip, the window and each change.",
+  "notes": [],
+  "props": [
+   {
+    "name": "recommendations",
+    "def": "",
+    "note": "[{ id, group, title, description, impact }]"
+   },
+   {
+    "name": "defaultRecommendations",
+    "def": "[]",
+    "note": "[{ id, group, title, description, impact }]"
+   },
+   {
+    "name": "onRecommendationsChange",
+    "def": "",
+    "note": "[{ id, group, title, description, impact }]"
+   },
+   {
+    "name": "onApply",
+    "def": "",
+    "note": "rec"
+   },
+   {
+    "name": "onDecline",
+    "def": "",
+    "note": "rec"
+   },
+   {
+    "name": "onAsk",
+    "def": "",
+    "note": "opens Cooper chat — the two are never open together"
+   },
+   {
+    "name": "onClose",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onDone",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "speed",
+    "def": "1200",
+    "note": "ms of the applying step"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CooperHistory",
+  "label": "Cooper history",
+  "slug": "cooper-history",
+  "pattern": "cooper",
+  "purpose": "The whole chat history: folders, search, pin, move and delete.",
+  "notes": [],
+  "props": [
+   {
+    "name": "chats",
+    "def": "",
+    "note": "[{ id, title, time, group, pinned, folder, smart:'reminders'|'recommendations', trashed, badge, due }]"
+   },
+   {
+    "name": "defaultChats",
+    "def": "[]",
+    "note": "[{ id, title, time, group, pinned, folder, smart:'reminders'|'recommendations', trashed, badge, due }]"
+   },
+   {
+    "name": "onChatsChange",
+    "def": "",
+    "note": "[{ id, title, time, group, pinned, folder, smart:'reminders'|'recommendations', trashed, badge, due }]"
+   },
+   {
+    "name": "folders",
+    "def": "",
+    "note": "[{ id, name, icon }]"
+   },
+   {
+    "name": "defaultFolders",
+    "def": "[]",
+    "note": "[{ id, name, icon }]"
+   },
+   {
+    "name": "onFoldersChange",
+    "def": "",
+    "note": "[{ id, name, icon }]"
+   },
+   {
+    "name": "activeChatId",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onOpenChat",
+    "def": "",
+    "note": "id"
+   },
+   {
+    "name": "onNewChat",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onCollapse",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "openFolder",
+    "def": "",
+    "note": "."
+   },
+   {
+    "name": "defaultOpenFolder",
+    "def": "null",
+    "note": "."
+   },
+   {
+    "name": "onOpenFolderChange",
+    "def": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "ChatHeader",
+  "label": "Chat header",
+  "slug": "chat-header",
+  "pattern": "cooper",
+  "purpose": "The header of the Cooper chat: title, size and history controls.",
+  "notes": [],
+  "props": [
+   {
+    "name": "title",
+    "def": "New chat",
+    "note": "chat name; &quot;New chat&quot; until Cooper finishes a first answer"
+   },
+   {
+    "name": "size",
+    "def": "full",
+    "note": "full|compact (Figma Type=Full panel / float-window: the window button shows minimize vs maximize)"
+   },
+   {
+    "name": "newChat",
+    "def": "",
+    "note": "Figma New chat=True hides the ⋯ more button"
+   },
+   {
+    "name": "onNewChat",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onHistory",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "historyOpen",
+    "def": "",
+    "note": "history button pressed"
+   },
+   {
+    "name": "onResize",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onMore",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onClose",
+    "def": "",
+    "note": "system-minus: collapses Cooper"
+   },
+   {
+    "name": "onDragStart",
+    "def": "",
+    "note": "pointerdown on the title area — compact window is draggable"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CooperLimitsNote",
+  "label": "Cooper limits note",
+  "slug": "cooper-limits-note",
+  "pattern": "cooper",
+  "purpose": "The standing line under the chat input: Cooper can make mistakes; check the sources.",
+  "notes": [],
+  "props": [
+   {
+    "name": "children",
+    "def": "COOPER_LIMITS",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "UserMessage",
+  "label": "User message",
+  "slug": "user-message",
+  "pattern": "cooper",
+  "purpose": "A message the person sent to Cooper.",
+  "notes": [],
+  "props": [
+   {
+    "name": "children",
+    "def": "",
+    "note": "message text"
+   },
+   {
+    "name": "size",
+    "def": "",
+    "note": "inline|multi (default: inline for short one-line text — Figma Size=Inline is a pill, &gt;1 line is --radius-control 4)"
+   },
+   {
+    "name": "time",
+    "def": "",
+    "note": "(the sent time, shown with Copy and Edit under the bubble on hover, CooperChat stamps it). the sent time shown under a user message (CO-U3 B): the viewer's locale, hour and minute"
+   },
+   {
+    "name": "onEdit",
+    "def": "",
+    "note": "(text) (shows edit on hover, Figma State=editing has Cancel / Save)"
+   },
+   {
+    "name": "onCopy",
+    "def": "",
+    "note": "copy on hover"
+   },
+   {
+    "name": "editing",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultEditing",
+    "def": "false",
+    "note": ""
+   },
+   {
+    "name": "onEditingChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "Attachment",
+  "label": "Attachment",
+  "slug": "attachment",
+  "pattern": "cooper",
+  "purpose": "A file attached to a Cooper message.",
+  "notes": [],
+  "props": [
+   {
+    "name": "name",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "meta",
+    "def": "",
+    "note": "e.g. &quot;PDF · 2 MB&quot;"
+   },
+   {
+    "name": "icon",
+    "def": "system-file",
+    "note": "default system-file"
+   },
+   {
+    "name": "onRemove",
+    "def": "",
+    "note": "✕ on the chip"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "TextMessageInput",
+  "label": "Text message input",
+  "slug": "text-message-input",
+  "pattern": "cooper",
+  "purpose": "Text input footer of Cooper chat.",
+  "notes": [],
+  "props": [
+   {
+    "name": "value",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultValue",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onSend",
+    "def": "",
+    "note": "text, attachments"
+   },
+   {
+    "name": "analyzing",
+    "def": "",
+    "note": "+ onStop"
+   },
+   {
+    "name": "onStop",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "placeholder",
+    "def": "Ask a follow-up",
+    "note": ""
+   },
+   {
+    "name": "onAttach",
+    "def": "",
+    "note": "+"
+   },
+   {
+    "name": "onVoice",
+    "def": "",
+    "note": "mic → voice mode"
+   },
+   {
+    "name": "attachments",
+    "def": "[]",
+    "note": "[{ id, name, meta }] + onRemoveAttachment(id) (a file switches the input to multi-line, max height 400px then scroll)"
+   },
+   {
+    "name": "onRemoveAttachment",
+    "def": "",
+    "note": "(id) (a file switches the input to multi-line, max height 400px then scroll)"
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "autoFocus",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "VoiceMessageInput",
+  "label": "Voice message input",
+  "slug": "voice-message-input",
+  "pattern": "cooper",
+  "purpose": "Voice input: speak, pause, message auto-sends.",
+  "notes": [],
+  "props": [
+   {
+    "name": "state",
+    "def": "default",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "onAttach",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onKeyboard",
+    "def": "",
+    "note": "switch to text"
+   },
+   {
+    "name": "onStop",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "attachments",
+    "def": "[]",
+    "note": "[{ id, name, meta }] + onRemoveAttachment(id) (V-VOICE B, so an attached file stays in view and removable)."
+   },
+   {
+    "name": "onRemoveAttachment",
+    "def": "",
+    "note": "(id) (V-VOICE B, so an attached file stays in view and removable)."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "SpeakingControl",
+  "label": "Speaking control",
+  "slug": "speaking-control",
+  "pattern": "cooper",
+  "purpose": "Voice-conversation control; &quot;Paused&quot; stops speech while generation continues.",
+  "notes": [],
+  "props": [
+   {
+    "name": "speaking",
+    "def": "",
+    "note": "."
+   },
+   {
+    "name": "defaultSpeaking",
+    "def": "true",
+    "note": "."
+   },
+   {
+    "name": "onSpeakingChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ChatCard",
+  "label": "Chat card",
+  "slug": "chat-card",
+  "pattern": "cooper",
+  "purpose": "A result card inside a Cooper answer, such as a scenario.",
+  "notes": [],
+  "props": [
+   {
+    "name": "type",
+    "def": "scenario",
+    "note": "scenario|metric."
+   },
+   {
+    "name": "title",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "receipt",
+    "def": "",
+    "note": "show-receipt"
+   },
+   {
+    "name": "badges",
+    "def": "[]",
+    "note": "labels → Badge White M with the star icon"
+   },
+   {
+    "name": "meta",
+    "def": "[]",
+    "note": "strings joined by dots, e.g. [&quot;$3.2M&quot;,&quot;2yr&quot;,&quot;saved 3:44 AM&quot;]"
+   },
+   {
+    "name": "category",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "value",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onClick",
+    "def": "",
+    "note": "makes the card a button."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ChatLink",
+  "label": "Chat link",
+  "slug": "chat-link",
+  "pattern": "cooper",
+  "purpose": "A link inside a Cooper answer to a record or screen.",
+  "notes": [],
+  "props": [
+   {
+    "name": "children",
+    "def": "",
+    "note": "label"
+   },
+   {
+    "name": "type",
+    "def": "follow-up",
+    "note": "follow-up|source (follow-up: ↳ arrow, clicking sends it as a new message. source: &quot;[n]&quot; number)"
+   },
+   {
+    "name": "number",
+    "def": "",
+    "note": "source"
+   },
+   {
+    "name": "onClick",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CooperProgress",
+  "label": "Cooper progress",
+  "slug": "cooper-progress",
+  "pattern": "cooper",
+  "purpose": "The line that shows what Cooper is working on, step by step.",
+  "notes": [],
+  "props": [
+   {
+    "name": "step",
+    "def": "1",
+    "note": ""
+   },
+   {
+    "name": "total",
+    "def": "3",
+    "note": ""
+   },
+   {
+    "name": "label",
+    "def": "Reviewing framework structure",
+    "note": "required: the step being run"
+   },
+   {
+    "name": "live",
+    "def": "true",
+    "note": "shimmer while running; frozen when stopped"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CooperMessage",
+  "label": "Cooper message",
+  "slug": "cooper-message",
+  "pattern": "cooper",
+  "purpose": "An answer from Cooper, with its steps, content and follow-ups.",
+  "notes": [],
+  "props": [
+   {
+    "name": "status",
+    "def": "answered",
+    "note": "analyzing|streaming|answered|stopped|error|offline"
+   },
+   {
+    "name": "step",
+    "def": "",
+    "note": "{n,total,label} (analyzing / stopped while analysing)"
+   },
+   {
+    "name": "reasoning",
+    "def": "[]",
+    "note": "strings"
+   },
+   {
+    "name": "reasoningOpen",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultReasoningOpen",
+    "def": "false",
+    "note": ""
+   },
+   {
+    "name": "onReasoningOpenChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "text",
+    "def": "",
+    "note": "answer text"
+   },
+   {
+    "name": "streamed",
+    "def": "",
+    "note": "chars shown while streaming"
+   },
+   {
+    "name": "scenarios",
+    "def": "",
+    "note": "{ title, aside, cards:[ChatCard props], actions:[{label,onClick}] }"
+   },
+   {
+    "name": "metrics",
+    "def": "",
+    "note": "[{category,value}]"
+   },
+   {
+    "name": "insight",
+    "def": "",
+    "note": "{ title, text }"
+   },
+   {
+    "name": "sources",
+    "def": "",
+    "note": "[{label}] (Supporting evidence)"
+   },
+   {
+    "name": "followUps",
+    "def": "[]",
+    "note": "(strings) + onFollowUp(text)"
+   },
+   {
+    "name": "onFollowUp",
+    "def": "",
+    "note": "text"
+   },
+   {
+    "name": "options",
+    "def": "",
+    "note": "{ title, intro, items } + onOption(text)"
+   },
+   {
+    "name": "onOption",
+    "def": "",
+    "note": "text"
+   },
+   {
+    "name": "onRetry",
+    "def": "",
+    "note": "error/offline/stopped-before-answer: &quot;Try again&quot;"
+   },
+   {
+    "name": "onRegenerate",
+    "def": "",
+    "note": "stopped mid-stream"
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": "extra content"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ChatCollapsedBar",
+  "label": "Chat collapsed bar",
+  "slug": "chat-collapsed-bar",
+  "pattern": "cooper",
+  "purpose": "Cooper chat size S — the default when chat opens; quick exchanges.",
+  "notes": [],
+  "props": [
+   {
+    "name": "type",
+    "def": "voice",
+    "note": "voice|text|fab (Figma Type: Voice opens by default, FAB button = Cooper avatar only)"
+   },
+   {
+    "name": "value",
+    "def": "",
+    "note": "text"
+   },
+   {
+    "name": "defaultValue",
+    "def": "",
+    "note": "text"
+   },
+   {
+    "name": "onChange",
+    "def": "",
+    "note": "text"
+   },
+   {
+    "name": "onSend",
+    "def": "",
+    "note": "text"
+   },
+   {
+    "name": "onTypeChange",
+    "def": "",
+    "note": "(type) (mic ↔ keyboard)"
+   },
+   {
+    "name": "onAttach",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onExpand",
+    "def": "",
+    "note": "hover control: &quot;Expand to floating window&quot;"
+   },
+   {
+    "name": "speech",
+    "def": "",
+    "note": "voice transcript; replaces the placeholder while the user talks"
+   },
+   {
+    "name": "onFab",
+    "def": "",
+    "note": "type=fab"
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "autoFocus",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ChatCompactPanel",
+  "label": "Chat compact panel",
+  "slug": "chat-compact-panel",
+  "pattern": "cooper",
+  "purpose": "Cooper chat size M — enlarged from S for longer threads.",
+  "notes": [],
+  "props": []
+ },
+ {
+  "name": "ChatFullPanel",
+  "label": "Chat full panel",
+  "slug": "chat-full-panel",
+  "pattern": "cooper",
+  "purpose": "Cooper chat size L — full workspace with folders and history.",
+  "notes": [],
+  "props": []
+ },
+ {
+  "name": "FolderItem",
+  "label": "Folder item",
+  "slug": "folder-item",
+  "pattern": "cooper",
+  "purpose": "One folder in the Cooper history.",
+  "notes": [],
+  "props": [
+   {
+    "name": "icon",
+    "def": "chat-folder",
+    "note": "default chat-folder"
+   },
+   {
+    "name": "iconVariant",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": "name"
+   },
+   {
+    "name": "count",
+    "def": "",
+    "note": "Show counter"
+   },
+   {
+    "name": "active",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onClick",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onMore",
+    "def": "",
+    "note": "⋯ on hover"
+   },
+   {
+    "name": "selectable",
+    "def": "",
+    "note": "+ selected + onSelectedChange (multi-select mode: checkbox replaces the icon)"
+   },
+   {
+    "name": "selected",
+    "def": "",
+    "note": "+ onSelectedChange (multi-select mode: checkbox replaces the icon)"
+   },
+   {
+    "name": "onSelectedChange",
+    "def": "",
+    "note": "multi-select mode: checkbox replaces the icon"
+   },
+   {
+    "name": "renaming",
+    "def": "",
+    "note": "+ onRename(name) + onCancelRename"
+   },
+   {
+    "name": "onRename",
+    "def": "",
+    "note": "(name) + onCancelRename"
+   },
+   {
+    "name": "onCancelRename",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "SectionHeader",
+  "label": "Section header",
+  "slug": "section-header",
+  "pattern": "cooper",
+  "purpose": "A section heading in the Cooper history.",
+  "notes": [],
+  "props": [
+   {
+    "name": "heading",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "count",
+    "def": "",
+    "note": "Show counter"
+   },
+   {
+    "name": "icon",
+    "def": "",
+    "note": "Figma shows chat-history; omit to hide"
+   },
+   {
+    "name": "actions",
+    "def": "[]",
+    "note": "[{ icon, label, onClick }] (Show actions, on hover)."
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ChatHistoryCard",
+  "label": "Chat history card",
+  "slug": "chat-history-card",
+  "pattern": "cooper",
+  "purpose": "One past chat in the Cooper history.",
+  "notes": [],
+  "props": [
+   {
+    "name": "kind",
+    "def": "chat",
+    "note": "(CN-9 B): chat (default) | search (a search hit, Figma search-chat-history-card 67:120339: title with the query highlighted, time, currentChat = the &quot;Current&quot; badge, onClick) | reminder (a chat with a reminder in the Reminders smart folder, Figma chat-reminder-card 12:265339: title, badge &quot;In 4 days&quot;, due &quot;May 2&quot;, active, onClick, onMore on hover)."
+   }
+  ]
+ },
+ {
+  "name": "HistoryPanel",
+  "label": "History panel",
+  "slug": "history-panel",
+  "pattern": "cooper",
+  "purpose": "The Cooper history beside the full chat: folders and past chats.",
+  "notes": [],
+  "props": [
+   {
+    "name": "chats",
+    "def": "[]",
+    "note": "[{ id, title, time, group today|week|earlier, pinned }]"
+   },
+   {
+    "name": "folders",
+    "def": "[]",
+    "note": "[{ id, name, count, icon }]"
+   },
+   {
+    "name": "smart",
+    "def": "{}",
+    "note": "{ reminders, recommendations, trash } counts"
+   },
+   {
+    "name": "activeChatId",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onOpenChat",
+    "def": "",
+    "note": "id"
+   },
+   {
+    "name": "onNewChat",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onSearch",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onOpenFolder",
+    "def": "",
+    "note": "(id) ('reminders'|'recommendations'|'trash'|folder id)"
+   },
+   {
+    "name": "onCollapse",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "folderLimit",
+    "def": "3",
+    "note": "default 3: &quot;See all&quot; expands"
+   },
+   {
+    "name": "onFolderMore",
+    "def": "",
+    "note": "folder, event"
+   },
+   {
+    "name": "onChatMore",
+    "def": "",
+    "note": "chat, event"
+   },
+   {
+    "name": "onFoldersMore",
+    "def": "",
+    "note": "event"
+   },
+   {
+    "name": "onChatsMore",
+    "def": "",
+    "note": "event"
+   },
+   {
+    "name": "selecting",
+    "def": "",
+    "note": "('chats'|'folders'|null) + selected (ids) + onSelectedChange(ids)"
+   },
+   {
+    "name": "selected",
+    "def": "[]",
+    "note": "(ids) + onSelectedChange(ids)"
+   },
+   {
+    "name": "onSelectedChange",
+    "def": "",
+    "note": "ids"
+   },
+   {
+    "name": "renamingId",
+    "def": "",
+    "note": "+ onRename(id, name) + onCancelRename"
+   },
+   {
+    "name": "onRename",
+    "def": "",
+    "note": "(id, name) + onCancelRename"
+   },
+   {
+    "name": "onCancelRename",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "footer",
+    "def": "",
+    "note": "node — e.g. the Move / Delete bar in Select mode"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "FolderContent",
+  "label": "Folder content",
+  "slug": "folder-content",
+  "pattern": "cooper",
+  "purpose": "The chats inside one history folder.",
+  "notes": [],
+  "props": [
+   {
+    "name": "type",
+    "def": "general",
+    "note": "general|reminders|insight|trash (Smart folders reminders/insight(Recommendations)/trash are system-managed)"
+   },
+   {
+    "name": "title",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "count",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": "rows: ChatHistoryCard, kind chat or reminder"
+   },
+   {
+    "name": "onBack",
+    "def": "",
+    "note": "general folders"
+   },
+   {
+    "name": "onMore",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onCollapse",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "empty",
+    "def": "This folder is empty",
+    "note": "text"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ConfirmDeleteCard",
+  "label": "Confirm delete card",
+  "slug": "confirm-delete-card",
+  "pattern": "cooper",
+  "purpose": "The list of chats in a delete or move dialog.",
+  "notes": [],
+  "props": [
+   {
+    "name": "children",
+    "def": "",
+    "note": "name"
+   },
+   {
+    "name": "icon",
+    "def": "",
+    "note": "optional"
+   },
+   {
+    "name": "onRemove",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "HistorySearch",
+  "label": "History search",
+  "slug": "history-search",
+  "pattern": "cooper",
+  "purpose": "History search overlay (Patterns &quot;History- search&quot; 67:125364): search field + results grouped by time, matches highlighted.",
+  "notes": [],
+  "props": [
+   {
+    "name": "chats",
+    "def": "[]",
+    "note": "as HistoryPanel"
+   },
+   {
+    "name": "query",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultQuery",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onQueryChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onOpenChat",
+    "def": "",
+    "note": "id"
+   },
+   {
+    "name": "onClose",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "activeChatId",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "AgentWindow",
+  "label": "Agent window",
+  "slug": "agent-window",
+  "pattern": "cooper",
+  "purpose": "The window where Cooper shows recommendations to accept or decline.",
+  "notes": [],
+  "props": [
+   {
+    "name": "view",
+    "def": "",
+    "note": "expanded|collapsed (Figma View)"
+   },
+   {
+    "name": "defaultView",
+    "def": "expanded",
+    "note": ""
+   },
+   {
+    "name": "onViewChange",
+    "def": "",
+    "note": "view"
+   },
+   {
+    "name": "speaking",
+    "def": "",
+    "note": "speaking-control"
+   },
+   {
+    "name": "defaultSpeaking",
+    "def": "true",
+    "note": "speaking-control"
+   },
+   {
+    "name": "onSpeakingChange",
+    "def": "",
+    "note": "speaking-control"
+   },
+   {
+    "name": "text",
+    "def": "",
+    "note": "insight text"
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": "Content slot"
+   },
+   {
+    "name": "secondaryAction",
+    "def": "",
+    "note": "= { label, onClick } (footer buttons, Figma Show all buttons)"
+   },
+   {
+    "name": "tertiaryAction",
+    "def": "",
+    "note": "{ label, onClick } (footer buttons, Figma Show all buttons)"
+   },
+   {
+    "name": "onAsk",
+    "def": "",
+    "note": "&quot;Ask&quot; → opens the Cooper chat; recommendations and chat are never open together"
+   },
+   {
+    "name": "onClose",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "RecommendationImpact",
+  "label": "Recommendation impact",
+  "slug": "recommendation-impact",
+  "pattern": "cooper",
+  "purpose": "The two metrics a Cooper recommendation affects most.",
+  "notes": [],
+  "props": [
+   {
+    "name": "rows",
+    "def": "[]",
+    "note": "[{ label, value, delta }]."
+   }
+  ]
+ },
+ {
+  "name": "RecommendationGroup",
+  "label": "Recommendation group",
+  "slug": "recommendation-group",
+  "pattern": "cooper",
+  "purpose": "A group of Cooper recommendations, by framework column.",
+  "notes": [],
+  "props": [
+   {
+    "name": "title",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "count",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": "RecommendationItems"
+   }
+  ]
+ },
+ {
+  "name": "RecommendationItem",
+  "label": "Recommendation item",
+  "slug": "recommendation-item",
+  "pattern": "cooper",
+  "purpose": "One Cooper recommendation in the list, which expands.",
+  "notes": [],
+  "props": [
+   {
+    "name": "title",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "description",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "impact",
+    "def": "[]",
+    "note": "rows"
+   },
+   {
+    "name": "expanded",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultExpanded",
+    "def": "false",
+    "note": ""
+   },
+   {
+    "name": "onExpandedChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "action",
+    "def": "",
+    "note": "{ label, onClick } (default Explore)."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "RecommendationDetail",
+  "label": "Recommendation detail",
+  "slug": "recommendation-detail",
+  "pattern": "cooper",
+  "purpose": "One recommendation in Shape mode: what changes, its impact, decline or apply.",
+  "notes": [],
+  "props": [
+   {
+    "name": "title",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "description",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "impact",
+    "def": "[]",
+    "note": ""
+   },
+   {
+    "name": "onBack",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onDecline",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onApply",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "applyLabel",
+    "def": "",
+    "note": "the confirm button names the change, <a href=\"../kit/guide/rules.html#r-8-60\">rule 8.60</a>: default the title, written as verb + object, &quot;Add reliability model&quot;; never &quot;Do it&quot; or &quot;Apply&quot;"
+   }
+  ]
+ },
+ {
+  "name": "CooperChat",
+  "label": "Cooper chat",
+  "slug": "cooper-chat",
+  "pattern": "cooper",
+  "purpose": "The whole Cooper chat: sizes, sending, answers, stop and errors.",
+  "notes": [],
+  "props": [
+   {
+    "name": "size",
+    "def": "",
+    "note": "'closed'|'bar'|'compact'|'full'"
+   },
+   {
+    "name": "defaultSize",
+    "def": "closed",
+    "note": "'closed'|'bar'|'compact'|'full'"
+   },
+   {
+    "name": "onSizeChange",
+    "def": "",
+    "note": "'closed'|'bar'|'compact'|'full'"
+   },
+   {
+    "name": "mode",
+    "def": "",
+    "note": "'voice'|'text'"
+   },
+   {
+    "name": "defaultMode",
+    "def": "voice",
+    "note": "'voice'|'text'"
+   },
+   {
+    "name": "onModeChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "messages",
+    "def": "",
+    "note": "[{ id, role:'user'|'cooper', text, status,... }]"
+   },
+   {
+    "name": "defaultMessages",
+    "def": "[]",
+    "note": "[{ id, role:'user'|'cooper', text, status,... }]"
+   },
+   {
+    "name": "onMessagesChange",
+    "def": "",
+    "note": "[{ id, role:'user'|'cooper', text, status,... }]"
+   },
+   {
+    "name": "answer",
+    "def": "",
+    "note": "(q) → answer data (default canned answers)"
+   },
+   {
+    "name": "prompts",
+    "def": "['Highlight all my transformers for me in this area', 'I want to explore flood risks along the coast', 'What happens if I don’t act?']",
+    "note": "empty-state chips in the full panel"
+   },
+   {
+    "name": "onHistory",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "historyOpen",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "renderPanel",
+    "def": "",
+    "note": "wrap the full panel, e.g. with HistoryPanel"
+   },
+   {
+    "name": "speed",
+    "def": "40",
+    "note": "(ms per streamed word, default 40, 0 = instant), position {right,bottom} for bar/compact (default: --cooper-compact-end / --cooper-compact-bottom)"
+   },
+   {
+    "name": "position /* ltr",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "fullInset",
+    "def": "var(--layout-float-inset)",
+    "note": "space around the full panel; default the page margin, the same inset as Explore's map tools, <a href=\"../kit/guide/rules.html#r-13-3\">rule 13.3</a>; Nov 20"
+   },
+   {
+    "name": "title",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultTitle",
+    "def": "New chat",
+    "note": ""
+   },
+   {
+    "name": "onTitleChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onNewChat",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "apiRef",
+    "def": "",
+    "note": "receives { send(question), setSize(size) } — e.g. context-bar prompt chips send straight into the chat."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CommentComposer",
+  "label": "Comment composer",
+  "slug": "comment-composer",
+  "pattern": "comments",
+  "purpose": "Molecule + stacked thread indicators; used at anchored threads with history.",
+  "notes": [],
+  "props": [
+   {
+    "name": "mode",
+    "def": "",
+    "note": "text|voice|cooper (value/defaultMode/onModeChange — switching never clears the draft)"
+   },
+   {
+    "name": "defaultMode",
+    "def": "text",
+    "note": "switching never clears the draft"
+   },
+   {
+    "name": "onModeChange",
+    "def": "",
+    "note": "switching never clears the draft"
+   },
+   {
+    "name": "value",
+    "def": "",
+    "note": "switching never clears the draft"
+   },
+   {
+    "name": "defaultValue",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onChange",
+    "def": "",
+    "note": "text"
+   },
+   {
+    "name": "onSubmit",
+    "def": "",
+    "note": "(text) (Enter or send, clears the draft)"
+   },
+   {
+    "name": "placeholder",
+    "def": "",
+    "note": "defaults per mode: &quot;Add a comment&quot; / &quot;Say a comment&quot; / &quot;Drafting your comment…&quot; while generating"
+   },
+   {
+    "name": "generating",
+    "def": "",
+    "note": "Cooper drafting → send becomes stop"
+   },
+   {
+    "name": "onStop",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "avatar",
+    "def": "",
+    "note": "Avatar props of the current user (molecule)"
+   },
+   {
+    "name": "disabled",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "autoFocus",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "mentionables",
+    "def": "",
+    "note": "[{ name, role, avatar }] turns on the picker — typing &quot;@&quot; + letters lists the matching people below the field (↑/↓ move, Enter/Tab pick, Esc drops the &quot;@…&quot;); picking inserts &quot;@Name &quot; and calls onMention(person). renderMentionMenu({ people, query, activeIndex, onPick, onActiveChange }) replaces the default list (e.g. IFS.CommentMentionMenu)."
+   },
+   {
+    "name": "onMention",
+    "def": "",
+    "note": "(person). renderMentionMenu({ people, query, activeIndex, onPick, onActiveChange }) replaces the default list (e.g. IFS.CommentMentionMenu)."
+   },
+   {
+    "name": "renderMentionMenu",
+    "def": "",
+    "note": "({ people, query, activeIndex, onPick, onActiveChange }) replaces the default list (e.g. IFS.CommentMentionMenu)."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CommentThread",
+  "label": "Comment thread",
+  "slug": "comment-thread",
+  "pattern": "comments",
+  "purpose": "Full thread opened in place from a pin: header (ID, ⋯, resolve ✓, ✕), replies, input docked at the bottom.",
+  "notes": [],
+  "props": [
+   {
+    "name": "number",
+    "def": "#00",
+    "note": "thread ID shown after &quot;Comment&quot;, e.g. &quot;#55&quot;"
+   },
+   {
+    "name": "comments",
+    "def": "",
+    "note": "[{ id, name, time, text, avatar, you, mentions }]"
+   },
+   {
+    "name": "defaultComments",
+    "def": "[]",
+    "note": "[{ id, name, time, text, avatar, you, mentions }]"
+   },
+   {
+    "name": "onCommentsChange",
+    "def": "",
+    "note": "[{ id, name, time, text, avatar, you, mentions }]"
+   },
+   {
+    "name": "currentUser",
+    "def": "{ name: 'You' }",
+    "note": "{ name, avatar } (composer avatar + author of new replies)"
+   },
+   {
+    "name": "resolved",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultResolved",
+    "def": "false",
+    "note": ""
+   },
+   {
+    "name": "onResolvedChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onClose",
+    "def": "",
+    "note": "✕"
+   },
+   {
+    "name": "onMenu",
+    "def": "",
+    "note": "plain ⋯ button instead of the menu"
+   },
+   {
+    "name": "menuItems",
+    "def": "",
+    "note": "extra ⋯ items"
+   },
+   {
+    "name": "onCopyLink",
+    "def": "",
+    "note": "⋯ → Copy link; default copies the page URL"
+   },
+   {
+    "name": "mentionables",
+    "def": "",
+    "note": "composer @-picker; posted replies get <code>mentions</code> from mentionables"
+   },
+   {
+    "name": "onMention",
+    "def": "",
+    "note": "composer @-picker; posted replies get <code>mentions</code> from mentionables"
+   },
+   {
+    "name": "renderMentionMenu",
+    "def": "",
+    "note": "composer @-picker; posted replies get <code>mentions</code> from mentionables"
+   },
+   {
+    "name": "cooperSuggestion",
+    "def": "",
+    "note": "{ label, onClick } (Type=Cooper suggestion)"
+   },
+   {
+    "name": "composerProps",
+    "def": "",
+    "note": "passed to CommentComposer"
+   },
+   {
+    "name": "editingId",
+    "def": "",
+    "note": "gallery: opens the editor on that reply"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CommentPin",
+  "label": "Comment pin",
+  "slug": "comment-pin",
+  "pattern": "comments",
+  "purpose": "Canvas anchor for a thread, attached to an entity; hover = preview only, click opens the thread.",
+  "notes": [],
+  "props": [
+   {
+    "name": "type",
+    "def": "unread",
+    "note": "unread|read|cooper (Figma Type: blue / elevation-1 + blur / Cooper accent)"
+   },
+   {
+    "name": "avatars",
+    "def": "[]",
+    "note": "[Avatar props] (1–3: Figma show-2nd-avatar / show-3rd-avatar)"
+   },
+   {
+    "name": "count",
+    "def": "",
+    "note": "number shown on one Inactive avatar instead of authors — the screens' roll-up pin on a collapsed node"
+   },
+   {
+    "name": "preview",
+    "def": "",
+    "note": "{ name, time, text, replies } (Figma State=Hover card: hover/focus shows it, a preview only)"
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "onClick",
+    "def": "",
+    "note": "opens the thread"
+   },
+   {
+    "name": "label",
+    "def": "",
+    "note": "accessible name"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CommentDrawerCard",
+  "label": "Comment drawer card",
+  "slug": "comment-drawer-card",
+  "pattern": "comments",
+  "purpose": "A thread entry in the Comments panel/drawer list.",
+  "notes": [],
+  "props": [
+   {
+    "name": "type",
+    "def": "read",
+    "note": "new|read|resolved|cooper (Figma Type: New = unread, blue dot, Read/Resolved = Inactive avatar, Cooper = author + Cooper avatar and the &quot;Need review&quot; indicator)"
+   },
+   {
+    "name": "number",
+    "def": "",
+    "note": "&quot;#56&quot;"
+   },
+   {
+    "name": "place",
+    "def": "",
+    "note": "where it is anchored, e.g. &quot;Value models&quot;"
+   },
+   {
+    "name": "name",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "time",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": "the first comment (truncated to three lines, replies are never shown in the row)"
+   },
+   {
+    "name": "avatar",
+    "def": "",
+    "note": "and the &quot;Need review&quot; indicator"
+   },
+   {
+    "name": "avatars",
+    "def": "[]",
+    "note": "extra avatars, Figma show-2nd-avavtar"
+   },
+   {
+    "name": "actionRequired",
+    "def": "",
+    "note": "Figma show-action-required: Badge &quot;Action required&quot;; never on Resolved"
+   },
+   {
+    "name": "cooperLabel",
+    "def": "Need review",
+    "note": "Cooper indicator text"
+   },
+   {
+    "name": "selected",
+    "def": "",
+    "note": "Figma State=Selected: the thread whose callout is open"
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "onClick",
+    "def": "",
+    "note": "open the thread"
+   },
+   {
+    "name": "onResolve",
+    "def": "",
+    "note": "✓ on hover — absent on Resolved"
+   },
+   {
+    "name": "menu",
+    "def": "",
+    "note": "⋯ items [{ label, icon, onClick, copy }]."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CommentCallout",
+  "label": "Comment callout",
+  "slug": "comment-callout",
+  "pattern": "comments",
+  "purpose": "A comment thread opened on the canvas, next to its pin.",
+  "notes": [],
+  "props": [
+   {
+    "name": "thread",
+    "def": "",
+    "note": "{ number, resolved, comments: [{ id, name, time, text, avatar, you, mentions }] }"
+   },
+   {
+    "name": "currentUser",
+    "def": "{ name: 'You' }",
+    "note": "{ name, avatar }"
+   },
+   {
+    "name": "people",
+    "def": "[]",
+    "note": "mention list"
+   },
+   {
+    "name": "onCommentsChange",
+    "def": "",
+    "note": "comments"
+   },
+   {
+    "name": "onResolve",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onUnresolve",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onCopyLink",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onClose",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "cooperSuggestion",
+    "def": "",
+    "note": "({ label, onClick } — Action required threads), autoFocus."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CommentsPanel",
+  "label": "Comments panel",
+  "slug": "comments-panel",
+  "pattern": "comments",
+  "purpose": "All comments on a record in a panel: filter, search and open.",
+  "notes": [],
+  "props": [
+   {
+    "name": "threads",
+    "def": "[]",
+    "note": "[{ id, number, place, type: action|question|info, unread, resolved, comments }]"
+   },
+   {
+    "name": "filter",
+    "def": "",
+    "note": "'unresolved' | 'resolved'"
+   },
+   {
+    "name": "defaultFilter",
+    "def": "unresolved",
+    "note": "'unresolved' | 'resolved'"
+   },
+   {
+    "name": "onFilterChange",
+    "def": "",
+    "note": "'unresolved' | 'resolved'"
+   },
+   {
+    "name": "selectedId",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onOpen",
+    "def": "",
+    "note": "thread"
+   },
+   {
+    "name": "onResolve",
+    "def": "",
+    "note": "thread"
+   },
+   {
+    "name": "onUnresolve",
+    "def": "",
+    "note": "thread"
+   },
+   {
+    "name": "onCopyLink",
+    "def": "",
+    "note": "thread"
+   },
+   {
+    "name": "onClose",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "currentUser",
+    "def": "{ name: 'You' }",
+    "note": "(marks &quot;(you)&quot;)"
+   },
+   {
+    "name": "search",
+    "def": "searchComments",
+    "note": "(threads, query) (default searchComments)"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "LiveCursors",
+  "label": "Live cursors",
+  "slug": "live-cursors",
+  "pattern": "collaboration",
+  "purpose": "Shows where other people are working, live.",
+  "notes": [
+   "Figma refresh: cursors are hidden from screen readers (<code>label</code> makes one a named image); a person off the visible layer is parked at its edge with the pointer turned toward them; a cursor fades out when the person leaves or goes idle (<code>idle</code>, reduced motion: no fade); &quot;{name} joined&quot; / &quot;{name} left&quot; is announced politely, gathered over a second."
+  ],
+  "props": [
+   {
+    "name": "users",
+    "def": "[]",
+    "note": "[{ id, name, avatar: { type } | user, idle }]"
+   },
+   {
+    "name": "simulate",
+    "def": "true",
+    "note": "default true: each cursor wanders between random points, like a remote user moving, gliding 1.4 s between them: a demo-only exception, <a href=\"../kit/guide/rules.html#r-5-1\">rule 5.1</a>; pass positions instead to drive them from real presence data: each update is followed in --motion-duration-100, Nov 30"
+   },
+   {
+    "name": "positions",
+    "def": "",
+    "note": "instead to drive them from real presence data: each update is followed in --motion-duration-100, Nov 30"
+   },
+   {
+    "name": "interval",
+    "def": "1400",
+    "note": "ms, simulate only"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CollaborationBadge",
+  "label": "Collaboration badge",
+  "slug": "collaboration-badge",
+  "pattern": "collaboration",
+  "purpose": "A request from a collaborator on a table row, which opens where it came from.",
+  "notes": [],
+  "props": [
+   {
+    "name": "label",
+    "def": "",
+    "note": "names the expected action, e.g. &quot;View reply&quot;"
+   },
+   {
+    "name": "avatar",
+    "def": "",
+    "note": "Avatar props"
+   },
+   {
+    "name": "request",
+    "def": "",
+    "note": "{ name, role, time, text, meta } (tooltip content, newest request)"
+   },
+   {
+    "name": "count",
+    "def": "",
+    "note": "&gt;1 requests → counter"
+   },
+   {
+    "name": "onOpen",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CollaboratorsButton",
+  "label": "Collaborators button",
+  "slug": "collaborators-button",
+  "pattern": "collaboration",
+  "purpose": "The collaborators button in a header: faces and a count.",
+  "notes": [],
+  "props": [
+   {
+    "name": "accepted",
+    "def": "1",
+    "note": ""
+   },
+   {
+    "name": "invited",
+    "def": "1",
+    "note": "(both include owner only = 1/1), plus Button props (onClick…). online (11-E B): people in the file now; shown as faces (AvatarGroup XS, up to 3, then &quot;+N&quot;) before the button."
+   },
+   {
+    "name": "online",
+    "def": "",
+    "note": "(11-E B): people in the file now; shown as faces (AvatarGroup XS, up to 3, then &quot;+N&quot;) before the button."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CollaboratorRow",
+  "label": "Collaborator row",
+  "slug": "collaborator-row",
+  "pattern": "collaboration",
+  "purpose": "A collaborator row with invite status.",
+  "notes": [
+   "<b>Deprecated:</b> <code>Collaborator</code> (CN-10 B + the USER-CARD note, works until 3.0, warns once). The kit built Figma's collaborator row twice; the one row is <code>CollaboratorRow</code> (Collaboration pattern: <code>person</code>, <code>control</code>, <code>onRoleChange</code>, <code>onAdd</code>, <code>onRemove</code>, <code>push</code>). <code>Collaborator</code> keeps its own drawing until 3.0, because its free <code>roles</code> list has no <code>CollaboratorRow</code> equivalent.",
+   "The row is a group named by the person, not a tab stop; its role select and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus.",
+   "Not clickable (CD-U3): the row has no Pressed state; Figma's Pressed variant is dropped (Figma clean-up list)."
+  ],
+  "props": [
+   {
+    "name": "person",
+    "def": "",
+    "note": "{ id, name, initials, title (job role), avatar: Avatar props, access, status owner|joined|awaiting|suggested|directory, online, you }"
+   },
+   {
+    "name": "control",
+    "def": "",
+    "note": "owner | role | add | none (default from status)"
+   },
+   {
+    "name": "onOpen",
+    "def": "",
+    "note": "row click: open the brief"
+   },
+   {
+    "name": "onAdd",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onRoleChange",
+    "def": "",
+    "note": "role"
+   },
+   {
+    "name": "onRemove",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "push",
+    "def": "",
+    "note": "available | notified (awaiting rows: bell icon-button / disabled &quot;Notified&quot;)"
+   },
+   {
+    "name": "onPush",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CollaboratorSection",
+  "label": "Collaborator section",
+  "slug": "collaborator-section",
+  "pattern": "collaboration",
+  "purpose": "A section in the collaborators panel.",
+  "notes": [],
+  "props": [
+   {
+    "name": "title",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "cooper",
+    "def": "",
+    "note": "dots for Cooper suggestions"
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "RoleFilter",
+  "label": "Role filter",
+  "slug": "role-filter",
+  "pattern": "collaboration",
+  "purpose": "Filters collaborators by role.",
+  "notes": [],
+  "props": [
+   {
+    "name": "roles",
+    "def": "[]",
+    "note": ""
+   },
+   {
+    "name": "value",
+    "def": "[]",
+    "note": "(array, empty = All) / onChange."
+   },
+   {
+    "name": "onChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CollaboratorsPanel",
+  "label": "Collaborators panel",
+  "slug": "collaborators-panel",
+  "pattern": "collaboration",
+  "purpose": "Everyone on a record: joined, invited and suggested by Cooper.",
+  "notes": [],
+  "props": [
+   {
+    "name": "controller",
+    "def": "",
+    "note": "useCollaboration"
+   },
+   {
+    "name": "open",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultOpen",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onOpenChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "trigger",
+    "def": "",
+    "note": "default CollaboratorsButton"
+   },
+   {
+    "name": "onInvite",
+    "def": "",
+    "note": "person"
+   },
+   {
+    "name": "onOpen",
+    "def": "",
+    "note": "person"
+   },
+   {
+    "name": "onRemove",
+    "def": "",
+    "note": "person"
+   },
+   {
+    "name": "onPush",
+    "def": "",
+    "note": "person"
+   },
+   {
+    "name": "inline",
+    "def": "",
+    "note": "render the card alone"
+   },
+   {
+    "name": "defaultQuery",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CollaboratorsMenu",
+  "label": "Collaborators menu",
+  "slug": "collaborators-menu",
+  "pattern": "collaboration",
+  "purpose": "The whole collaboration flow: the button, the panel, invite and remove.",
+  "notes": [],
+  "props": [
+   {
+    "name": "controller",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "open",
+    "def": "",
+    "note": "."
+   },
+   {
+    "name": "defaultOpen",
+    "def": "false",
+    "note": ""
+   },
+   {
+    "name": "onOpenChange",
+    "def": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "InviteCollaboratorModal",
+  "label": "Invite collaborator modal",
+  "slug": "invite-collaborator-modal",
+  "pattern": "collaboration",
+  "purpose": "Invites people to a record with a role and a brief.",
+  "notes": [],
+  "props": [
+   {
+    "name": "open",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "person",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "mode",
+    "def": "invite",
+    "note": "invite (Invite) | edit (Save, always on, <a href=\"../kit/guide/rules.html#r-14-4\">rule 14.4</a>: with no change it just closes, like Cancel)"
+   },
+   {
+    "name": "title",
+    "def": "",
+    "note": "the screen's own text; example default &quot;Invite collaborator&quot; / &quot;Edit collaborator&quot; by mode"
+   },
+   {
+    "name": "defaultAccess",
+    "def": "editor",
+    "note": ""
+   },
+   {
+    "name": "defaultBrief",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onCancel",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onSubmit",
+    "def": "",
+    "note": "{ access, brief }"
+   },
+   {
+    "name": "inline",
+    "def": "",
+    "note": "card only — gallery"
+   }
+  ]
+ },
+ {
+  "name": "RemoveCollaboratorModal",
+  "label": "Remove collaborator modal",
+  "slug": "remove-collaborator-modal",
+  "pattern": "collaboration",
+  "purpose": "Confirms removing a collaborator from a record.",
+  "notes": [],
+  "props": [
+   {
+    "name": "open",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "person",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "title",
+    "def": "Remove this collaborator?",
+    "note": ""
+   },
+   {
+    "name": "body",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onCancel",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onConfirm",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "inline",
+    "def": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "CompareDropdownList",
+  "label": "Compare dropdown list",
+  "slug": "compare-dropdown-list",
+  "pattern": "activity",
+  "purpose": "The list of versions to compare.",
+  "notes": [],
+  "props": [
+   {
+    "name": "groups",
+    "def": "[]",
+    "note": "[{ title, items: [{ value, label, status: { type, label } (indicator-molecule), badge (badge-atom White S text), disabled }] }]"
+   },
+   {
+    "name": "value",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "activeValue",
+    "def": "",
+    "note": "keyboard highlight = Figma hover row"
+   },
+   {
+    "name": "onSelect",
+    "def": "",
+    "note": "value, item"
+   },
+   {
+    "name": "onActiveChange",
+    "def": "",
+    "note": "value"
+   },
+   {
+    "name": "id",
+    "def": "",
+    "note": "listbox id"
+   },
+   {
+    "name": "inline",
+    "def": "",
+    "note": "static position — gallery"
+   },
+   {
+    "name": "label",
+    "def": "Compare to",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CompareDropdown",
+  "label": "Compare dropdown",
+  "slug": "compare-dropdown",
+  "pattern": "activity",
+  "purpose": "Picks the version to compare with.",
+  "notes": [],
+  "props": [
+   {
+    "name": "groups",
+    "def": "[]",
+    "note": "see CompareDropdownList"
+   },
+   {
+    "name": "value",
+    "def": "",
+    "note": "✕ sets null"
+   },
+   {
+    "name": "defaultValue",
+    "def": "null",
+    "note": "✕ sets null"
+   },
+   {
+    "name": "onChange",
+    "def": "",
+    "note": "(value, item) (✕ sets null)"
+   },
+   {
+    "name": "open",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultOpen",
+    "def": "false",
+    "note": ""
+   },
+   {
+    "name": "onOpenChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "placeholder",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "clearable",
+    "def": "true",
+    "note": "✕ when filled, default true"
+   },
+   {
+    "name": "disabled",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "width",
+    "def": "320",
+    "note": "default 320"
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "'aria-label'",
+    "def": "Compare to",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "CompareHeader",
+  "label": "Compare header",
+  "slug": "compare-header",
+  "pattern": "activity",
+  "purpose": "The header of the compare view: the two versions side by side.",
+  "notes": [],
+  "props": [
+   {
+    "name": "label",
+    "def": "Compare to",
+    "note": "default &quot;Compare to&quot;, sentence case, Label/M/medium"
+   },
+   {
+    "name": "cooperBanner",
+    "def": "",
+    "note": "(node → show-cooper-banner), every CompareDropdown prop."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "CompareView",
+  "label": "Compare view",
+  "slug": "compare-view",
+  "pattern": "activity",
+  "purpose": "Two versions of a record side by side, with the differences marked.",
+  "notes": [],
+  "props": [
+   {
+    "name": "groups",
+    "def": "",
+    "note": "the compare-dropdown"
+   },
+   {
+    "name": "value",
+    "def": "",
+    "note": "the compare-dropdown"
+   },
+   {
+    "name": "defaultValue",
+    "def": "null",
+    "note": "the compare-dropdown"
+   },
+   {
+    "name": "onChange",
+    "def": "",
+    "note": "the compare-dropdown"
+   },
+   {
+    "name": "stats",
+    "def": "[]",
+    "note": "[{ key, title, trend, trendDirection, fromLabel, from, toLabel, to, description }] (from/fromLabel are dropped while nothing is selected)"
+   },
+   {
+    "name": "sankey",
+    "def": "",
+    "note": "IFS.Sankey props"
+   },
+   {
+    "name": "height",
+    "def": "520",
+    "note": "Sankey body"
+   },
+   {
+    "name": "cooperBanner",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ActivityPanel",
+  "label": "Activity panel",
+  "slug": "activity-panel",
+  "pattern": "activity",
+  "purpose": "The activity of a record: its version history and log, filtered by type or person.",
+  "notes": [],
+  "props": [
+   {
+    "name": "versions",
+    "def": "",
+    "note": "[{ id, title, current, description, author: Avatar props + name, time, dateTime?, activity: [{ id, name, avatar (Avatar props), type: 'comment'|'action'|'auto-action', role, text, time, dateTime? }] }] (newest first, dateTime = ISO or Date: &lt;time&gt; with the exact time in the kit Tooltip) approvals — ApprovalChain steps"
+   },
+   {
+    "name": "defaultVersions",
+    "def": "[]",
+    "note": "[{ id, title, current, description, author: Avatar props + name, time, dateTime?, activity: [{ id, name, avatar (Avatar props), type: 'comment'|'action'|'auto-action', role, text, time, dateTime? }] }] (newest first, dateTime = ISO or Date: &lt;time&gt; with the exact time in the kit Tooltip) approvals — ApprovalChain steps"
+   },
+   {
+    "name": "onVersionsChange",
+    "def": "",
+    "note": "[{ id, title, current, description, author: Avatar props + name, time, dateTime?, activity: [{ id, name, avatar (Avatar props), type: 'comment'|'action'|'auto-action', role, text, time, dateTime? }] }] (newest first, dateTime = ISO or Date: &lt;time&gt; with the exact time in the kit Tooltip) approvals — ApprovalChain steps"
+   },
+   {
+    "name": "approvals",
+    "def": "",
+    "note": "ApprovalChain steps"
+   },
+   {
+    "name": "view",
+    "def": "",
+    "note": "shows no search field or suggestions. view / defaultView ('versions'|'approvals') / onViewChange"
+   },
+   {
+    "name": "defaultView",
+    "def": "versions",
+    "note": "('versions'|'approvals') / onViewChange"
+   },
+   {
+    "name": "onViewChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "query",
+    "def": "",
+    "note": "the smart search"
+   },
+   {
+    "name": "defaultQuery",
+    "def": "",
+    "note": "the smart search"
+   },
+   {
+    "name": "onQueryChange",
+    "def": "",
+    "note": "the smart search"
+   },
+   {
+    "name": "open",
+    "def": "",
+    "note": "✕, outside click, Esc"
+   },
+   {
+    "name": "defaultOpen",
+    "def": "true",
+    "note": "✕, outside click, Esc"
+   },
+   {
+    "name": "onOpenChange",
+    "def": "",
+    "note": "✕, outside click, Esc"
+   },
+   {
+    "name": "layout",
+    "def": "overlay",
+    "note": "overlay (fixed, an over panel: no scrim, one --layout-float-inset in, floating level, <a href=\"../kit/guide/rules.html#r-3-18\">rule 3.18</a>) | contained (the same, absolute in the nearest positioned ancestor) | static (in flow — gallery, AppShell panel)"
+   },
+   {
+    "name": "title",
+    "def": "Activity",
+    "note": ""
+   },
+   {
+    "name": "recordLabel",
+    "def": "framework",
+    "note": "&quot;framework&quot;, for copy"
+   },
+   {
+    "name": "onOpenVersion",
+    "def": "",
+    "note": "v"
+   },
+   {
+    "name": "onCompare",
+    "def": "",
+    "note": "v, baseline"
+   },
+   {
+    "name": "onDuplicate",
+    "def": "",
+    "note": "v"
+   },
+   {
+    "name": "onRestore",
+    "def": "",
+    "note": "(v) (after the confirm modal)"
+   },
+   {
+    "name": "onRename",
+    "def": "",
+    "note": "v, title, previous"
+   },
+   {
+    "name": "defaultExpanded",
+    "def": "[]",
+    "note": "version ids"
+   },
+   {
+    "name": "defaultRename",
+    "def": "",
+    "note": "{ id, value, error } (gallery states)."
+   },
+   {
+    "name": "versionSuggestions",
+    "def": "PA_VERSION_SUGGESTIONS",
+    "note": ""
+   },
+   {
+    "name": "approvalSuggestions",
+    "def": "PA_APPROVAL_SUGGESTIONS",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "InvestmentValueImpact",
+  "label": "Investment value impact",
+  "slug": "investment-value-impact",
+  "pattern": "workflow",
+  "purpose": "A chart of how an investment changes value, from loss to gain.",
+  "notes": [
+   "Home priorities, layout 3 (HOME-ROW): <code>HomeRowList</code> (= <code>Card kind=&quot;home-row&quot;</code>) takes <code>items</code> and draws the top item as a large card (<code>HomeRowCard type=&quot;lead&quot;</code>: rank, stage badge, the title in H4, the full reason, the numbers, <code>cooper</code> = Cooper's line on why it is first (a slot, placeholder copy until Cooper writes it), <code>media</code> = room for a map) and items 2 onward as one-line rows in one list box (<code>type=&quot;compact&quot;</code>: rank, title, stage, cost, an ordered list). The whole item is one link (<code>href</code>, or <code>onOpen</code> for a button) named &quot;{rank}. {title}&quot;; the arrow is only a sign, hidden from screen readers; the drag handle and ⋯ stay their own buttons (HR-2 below, <code>onMove(from, to)</code> counts from item 2). <code>loading</code> draws the top item and three rows as skeletons. The Figma <code>primary</code> / <code>secondary</code> types stay for now.",
+   "<code>HomeRowCard</code> hover (CARD-HOMEROW B): the large card's edge steps up to <code>--color-border-soft-hover</code> on hover, as 7-D; the compact rows in the list box keep the fill only.",
+   "<code>HomeRowCard</code> hover tools (Figma Hover variant): on hover and on keyboard focus inside the card, the 6-dot drag handle appears beside the rank (with <code>onMove</code>) and a ⋯ <code>Menu</code> (ghost IconButton S, &quot;More actions&quot;) before the open button (<code>menu</code> = Menu items, Move up / Move down come first with <code>onMove</code>). Both sit beside the stretched open button; hidden with opacity, so Tab reaches them.",
+   "<code>HomeRowCard</code> reorder (WCAG 2.1.1 / 2.5.7, the move model of <a href=\"../kit/guide/rules.html#r-10-2\">rule 10.2</a>): <code>onMove(from, to)</code> with 0-based positions; the queue owns the order and re-renders (key rows by id). Drag the handle (a <code>DropIndicator</code> marks the gap); or on the focused handle Space picks the row up, ↑ / ↓ move it one place (<code>onMove</code> at every step), Space drops it and Esc puts it back; or Move up / Move down in ⋯. Every step is announced (&quot;… moved to position 2 of 4&quot;). <code>index</code> / <code>count</code> give the position; without them the card counts its sibling cards.",
+   "<code>InvestmentValueImpact</code> below 320 px of card width shows its distribution as horizontal bars (<code>BarChart</code>), label and value always showing, in the loss / no change / gain colours; at 320 and wider, the seven columns."
+  ],
+  "props": [
+   {
+    "name": "title",
+    "def": "`${IFS.term('investment', { capital: true })} value impact`",
+    "note": ""
+   },
+   {
+    "name": "metrics",
+    "def": "iviMetrics()",
+    "note": "[{ title, value, direction up|down, tone danger|success }]"
+   },
+   {
+    "name": "description",
+    "def": "`Value change measured as % of each ${IFS.term('investment')}’s total value (NPV) under the proposed framework, compared with the current one.`",
+    "note": ""
+   },
+   {
+    "name": "bins",
+    "def": "IVI_BINS",
+    "note": "[{ label, value, tone loss|unchanged|gain, step 3|4|5 (colour depth), color (override) }]"
+   },
+   {
+    "name": "max",
+    "def": "250",
+    "note": "axis top, default 250"
+   },
+   {
+    "name": "ticks",
+    "def": "6",
+    "note": "axis count, default 6"
+   },
+   {
+    "name": "legend",
+    "def": "IVI_LEGEND",
+    "note": "Legend items [{ label, color, value }] (false hides)"
+   },
+   {
+    "name": "button",
+    "def": "",
+    "note": "DataVizHeader right button"
+   },
+   {
+    "name": "format",
+    "def": "",
+    "note": "(bin) → tooltip text"
+   },
+   {
+    "name": "onBinClick",
+    "def": "",
+    "note": "bin, i"
+   },
+   {
+    "name": "barValue",
+    "def": "",
+    "note": "(bin) → the count the bar view writes (default bin.value)."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "TableReview",
+  "label": "Table review",
+  "slug": "table-review",
+  "pattern": "workflow",
+  "purpose": "A review table of investments with their value change.",
+  "notes": [
+   "Home priorities, layout 3 (HOME-ROW): <code>HomeRowList</code> (= <code>Card kind=&quot;home-row&quot;</code>) takes <code>items</code> and draws the top item as a large card (<code>HomeRowCard type=&quot;lead&quot;</code>: rank, stage badge, the title in H4, the full reason, the numbers, <code>cooper</code> = Cooper's line on why it is first (a slot, placeholder copy until Cooper writes it), <code>media</code> = room for a map) and items 2 onward as one-line rows in one list box (<code>type=&quot;compact&quot;</code>: rank, title, stage, cost, an ordered list). The whole item is one link (<code>href</code>, or <code>onOpen</code> for a button) named &quot;{rank}. {title}&quot;; the arrow is only a sign, hidden from screen readers; the drag handle and ⋯ stay their own buttons (HR-2 below, <code>onMove(from, to)</code> counts from item 2). <code>loading</code> draws the top item and three rows as skeletons. The Figma <code>primary</code> / <code>secondary</code> types stay for now.",
+   "<code>HomeRowCard</code> hover (CARD-HOMEROW B): the large card's edge steps up to <code>--color-border-soft-hover</code> on hover, as 7-D; the compact rows in the list box keep the fill only.",
+   "<code>HomeRowCard</code> hover tools (Figma Hover variant): on hover and on keyboard focus inside the card, the 6-dot drag handle appears beside the rank (with <code>onMove</code>) and a ⋯ <code>Menu</code> (ghost IconButton S, &quot;More actions&quot;) before the open button (<code>menu</code> = Menu items, Move up / Move down come first with <code>onMove</code>). Both sit beside the stretched open button; hidden with opacity, so Tab reaches them.",
+   "<code>HomeRowCard</code> reorder (WCAG 2.1.1 / 2.5.7, the move model of <a href=\"../kit/guide/rules.html#r-10-2\">rule 10.2</a>): <code>onMove(from, to)</code> with 0-based positions; the queue owns the order and re-renders (key rows by id). Drag the handle (a <code>DropIndicator</code> marks the gap); or on the focused handle Space picks the row up, ↑ / ↓ move it one place (<code>onMove</code> at every step), Space drops it and Esc puts it back; or Move up / Move down in ⋯. Every step is announced (&quot;… moved to position 2 of 4&quot;). <code>index</code> / <code>count</code> give the position; without them the card counts its sibling cards.",
+   "<code>InvestmentValueImpact</code> below 320 px of card width shows its distribution as horizontal bars (<code>BarChart</code>), label and value always showing, in the loss / no change / gain colours; at 320 and wider, the seven columns."
+  ],
+  "props": [
+   {
+    "name": "rows",
+    "def": "[]",
+    "note": "[{ id, group, name, type, total: { from, to }, change: { value, direction up|down }, ratio: { from, to } }]"
+   },
+   {
+    "name": "defaultCollapsed",
+    "def": "[]",
+    "note": "group titles collapsed at first"
+   },
+   {
+    "name": "labels",
+    "def": "",
+    "note": "column-title overrides"
+   },
+   {
+    "name": "onFilter",
+    "def": "",
+    "note": "(key) (filter icon on Investment / Type)"
+   },
+   {
+    "name": "sort",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultSort",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onSortChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onRowClick",
+    "def": "",
+    "note": "."
+   },
+   {
+    "name": "selectedId",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ReadinessFacts",
+  "label": "Readiness facts",
+  "slug": "readiness-facts",
+  "pattern": "workflow",
+  "purpose": "The facts behind a readiness check.",
+  "notes": [],
+  "props": [
+   {
+    "name": "rows",
+    "def": "[]",
+    "note": "[[label, value, tone danger|success]] or [{ label, value, tone }]."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ReadinessSection",
+  "label": "Readiness section",
+  "slug": "readiness-section",
+  "pattern": "workflow",
+  "purpose": "One readiness card that folds open.",
+  "notes": [],
+  "props": [
+   {
+    "name": "title",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "badge",
+    "def": "",
+    "note": "{ label, tone danger|success|neutral, icon } or a string"
+   },
+   {
+    "name": "count",
+    "def": "",
+    "note": "counter instead of a badge"
+   },
+   {
+    "name": "open",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultOpen",
+    "def": "false",
+    "note": ""
+   },
+   {
+    "name": "onOpenChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": "body: &lt;p&gt; text, ReadinessFacts, …"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ReadinessEvaluation",
+  "label": "Readiness evaluation",
+  "slug": "readiness-evaluation",
+  "pattern": "workflow",
+  "purpose": "Pattern helper: Readiness Evaluation sidebar content — built from ProgressRing, Status (kind readiness), ReadinessSection (place it in IFS.Panel).",
+  "notes": [],
+  "props": [
+   {
+    "name": "summary",
+    "def": "",
+    "note": "{ title, text }"
+   },
+   {
+    "name": "readiness",
+    "def": "",
+    "note": "0–100; omit to hide the head"
+   },
+   {
+    "name": "readinessLabel",
+    "def": "Approval readiness",
+    "note": "default &quot;Approval readiness&quot;"
+   },
+   {
+    "name": "checks",
+    "def": "[]",
+    "note": "[{ label, type done|warning, end }] (Status kind=&quot;readiness&quot; rows, <code>right</code> still works, deprecated until 3.0)"
+   },
+   {
+    "name": "sections",
+    "def": "[]",
+    "note": "[{ id, title, badge, count, content }]"
+   },
+   {
+    "name": "openSections",
+    "def": "",
+    "note": "array of ids"
+   },
+   {
+    "name": "defaultOpenSections",
+    "def": "[]",
+    "note": "array of ids"
+   },
+   {
+    "name": "onOpenSectionsChange",
+    "def": "",
+    "note": "array of ids"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ApprovalChainPanel",
+  "label": "Approval chain panel",
+  "slug": "approval-chain-panel",
+  "pattern": "workflow",
+  "purpose": "The approval chain shown in a panel.",
+  "notes": [],
+  "props": [
+   {
+    "name": "mode",
+    "def": "sidebar",
+    "note": "sidebar | full | popover"
+   },
+   {
+    "name": "collapsed",
+    "def": "",
+    "note": "sidebar only: 84px rail"
+   },
+   {
+    "name": "title",
+    "def": "Approval chain",
+    "note": ""
+   },
+   {
+    "name": "onExpandedChange",
+    "def": "",
+    "note": "(full: boolean) (diagonal expand / collapse button)"
+   },
+   {
+    "name": "onCollapsedChange",
+    "def": "",
+    "note": "(collapsed) (sidebar bar-arrow button)"
+   },
+   {
+    "name": "onClose",
+    "def": "",
+    "note": "popover ✕"
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ApprovalChainTable",
+  "label": "Approval chain table",
+  "slug": "approval-chain-table",
+  "pattern": "workflow",
+  "purpose": "Pattern helper: the approval chain table with note/push/filter rules — built on the kit Table (IFS.Table in a table card) with Status (kind approval), Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip,…",
+  "notes": [],
+  "props": [
+   {
+    "name": "approvers",
+    "def": "",
+    "note": "[{ id, name, role, avatar (Avatar props), status success|awaiting|empty|rejected|revisions, note: { text, authorId } | null, comment, lastNotified, pushedAt (ms), replaced: { name, avatar } (previous reviewer), action: { label, icon, onClick } }] currentUserId (adds &quot;(You)&quot;, decides note rights)"
+   },
+   {
+    "name": "defaultApprovers",
+    "def": "[]",
+    "note": "[{ id, name, role, avatar (Avatar props), status success|awaiting|empty|rejected|revisions, note: { text, authorId } | null, comment, lastNotified, pushedAt (ms), replaced: { name, avatar } (previous reviewer), action: { label, icon, onClick } }] currentUserId (adds &quot;(You)&quot;, decides note rights)"
+   },
+   {
+    "name": "onChange",
+    "def": "",
+    "note": "[{ id, name, role, avatar (Avatar props), status success|awaiting|empty|rejected|revisions, note: { text, authorId } | null, comment, lastNotified, pushedAt (ms), replaced: { name, avatar } (previous reviewer), action: { label, icon, onClick } }] currentUserId (adds &quot;(You)&quot;, decides note rights)"
+   },
+   {
+    "name": "stages",
+    "def": "",
+    "note": "(several approval stages on one page): [{ id, label, approvers, locked, note, collapsed }] instead of approvers"
+   },
+   {
+    "name": "onStagesChange",
+    "def": "",
+    "note": "stages"
+   },
+   {
+    "name": "currentUserId",
+    "def": "",
+    "note": "(adds &quot;(You)&quot;, decides note rights)"
+   },
+   {
+    "name": "ownerId",
+    "def": "",
+    "note": "the investment owner; owner = currentUserId === ownerId"
+   },
+   {
+    "name": "view",
+    "def": "compact",
+    "note": "compact | full"
+   },
+   {
+    "name": "details",
+    "def": "",
+    "note": "full view: force the COMMENT / LAST NOTIFIED / action columns; default = when any row has that data"
+   },
+   {
+    "name": "filterable",
+    "def": "",
+    "note": "default: more than 3 approvers"
+   },
+   {
+    "name": "onPush",
+    "def": "",
+    "note": "(approver) (stamps Last notified, then &quot;Notified&quot; + live countdown tooltip for pushCooldownHours, default 24)"
+   },
+   {
+    "name": "onNoteChange",
+    "def": "",
+    "note": "(approver, note|null, previous). stages (several approval stages on one page): [{ id, label, approvers, locked, note, collapsed }] instead of approvers"
+   },
+   {
+    "name": "pushCooldownHours",
+    "def": "24",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "DocumentRow",
+  "label": "Document row",
+  "slug": "document-row",
+  "pattern": "documents",
+  "purpose": "Pattern: DocumentRow — one document in the list: FileCard (middle-truncated name with tooltip) + a ⋮ Menu or a Download button.",
+  "notes": [],
+  "props": [
+   {
+    "name": "doc",
+    "def": "",
+    "note": "{ name, date, status done|uploading|processing|error }"
+   },
+   {
+    "name": "editable",
+    "def": "true",
+    "note": "more menu with Download / Remove; false = Download icon only"
+   },
+   {
+    "name": "onOpen",
+    "def": "",
+    "note": "click / Enter: preview in a separate window"
+   },
+   {
+    "name": "onDownload",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onRemove",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onRetry",
+    "def": "",
+    "note": "error row: &quot;Try again&quot;"
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "DocumentsPopover",
+  "label": "Documents popover",
+  "slug": "documents-popover",
+  "pattern": "documents",
+  "purpose": "The documents of a record in a popover: open, remove and upload.",
+  "notes": [],
+  "props": [
+   {
+    "name": "documents",
+    "def": "[]",
+    "note": "rows"
+   },
+   {
+    "name": "count",
+    "def": "",
+    "note": "usable documents; default = done rows"
+   },
+   {
+    "name": "editable",
+    "def": "true",
+    "note": ""
+   },
+   {
+    "name": "onClose",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onOpen",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onDownload",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onRemove",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onRetry",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "searchThreshold",
+    "def": "10",
+    "note": ""
+   },
+   {
+    "name": "defaultQuery",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "width",
+    "def": "300",
+    "note": "300"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "entity",
+    "def": "investment",
+    "note": "default &quot;investment&quot;"
+   },
+   {
+    "name": "readOnlyNote",
+    "def": "",
+    "note": "replaces the text, false hides it."
+   }
+  ]
+ },
+ {
+  "name": "DocumentsContext",
+  "label": "Documents context",
+  "slug": "documents-context",
+  "pattern": "documents",
+  "purpose": "Cooper’s context in the bottom bar: the record’s documents and upload.",
+  "notes": [],
+  "props": [
+   {
+    "name": "controller",
+    "def": "",
+    "note": "(useDocuments)"
+   },
+   {
+    "name": "popoverOffset",
+    "def": "12",
+    "note": "px from the bar's left edge, default 12"
+   },
+   {
+    "name": "title",
+    "def": "Cooper’s context",
+    "note": "default &quot;Cooper’s context&quot;"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "DocumentsDropArea",
+  "label": "Documents drop area",
+  "slug": "documents-drop-area",
+  "pattern": "documents",
+  "purpose": "Lets people drop files anywhere on the page to upload them.",
+  "notes": [],
+  "props": [
+   {
+    "name": "controller",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "DocumentsFeedback",
+  "label": "Documents feedback",
+  "slug": "documents-feedback",
+  "pattern": "documents",
+  "purpose": "Upload progress and results under the page header.",
+  "notes": [],
+  "props": [
+   {
+    "name": "controller",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "top",
+    "def": "",
+    "note": "(px from the window top, default = the bottom of the page or Explore header, IFS.floatTop)."
+   }
+  ]
+ },
+ {
+  "name": "SourceCard",
+  "label": "Source card",
+  "slug": "source-card",
+  "pattern": "workflow",
+  "purpose": "Evidence/source behind a Cooper answer.",
+  "notes": [],
+  "props": [
+   {
+    "name": "type",
+    "def": "file",
+    "note": "file|user (Figma Type) — file: <code>title</code> on a Tertiary S LinkButton (12-C B, so <code>href</code> = the document, opened in a new tab with the external icon, icon default system-file, null = label only)."
+   },
+   {
+    "name": "title",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "icon",
+    "def": "system-file",
+    "note": "default system-file"
+   },
+   {
+    "name": "href",
+    "def": "",
+    "note": "keeps a Tertiary S Button, only for a source that opens on this screen"
+   },
+   {
+    "name": "onOpen",
+    "def": "",
+    "note": "without href keeps a Tertiary S Button, only for a source that opens on this screen"
+   },
+   {
+    "name": "user",
+    "def": "",
+    "note": "<code>user</code> = Avatar props ({ name, initials, type }) + name (Heading/H3/medium). content quote|text (Figma Content: quote = left rule + inset, text = plain paragraph)"
+   },
+   {
+    "name": "content",
+    "def": "quote",
+    "note": "quote|text (Figma Content: quote = left rule + inset, text = plain paragraph)"
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": "the excerpt"
+   },
+   {
+    "name": "finding",
+    "def": "",
+    "note": "what the source led to: the card's title, Label/M/medium, first; then the excerpt in soft text; then the source (file button or person, + date) last, its name and icons soft at rest. <code>badge</code> is the old name of finding (string or { label }), kept until 3.0; Figma's info badge with system-access-point is gone (a finding is not a link, so no blue). loading (Figma Loading=True skeleton)."
+   },
+   {
+    "name": "badge",
+    "def": "",
+    "note": "with system-access-point is gone (a finding is not a link, so no blue). loading (Figma Loading=True skeleton). date (Figma refresh): when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)"
+   },
+   {
+    "name": "date",
+    "def": "",
+    "note": "(Figma refresh): when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)"
+   },
+   {
+    "name": "src",
+    "def": "",
+    "note": "+ alt (required, the image is the evidence)"
+   },
+   {
+    "name": "alt",
+    "def": "",
+    "note": "required; the image is the evidence"
+   },
+   {
+    "name": "loading",
+    "def": "",
+    "note": "(Figma Loading=True skeleton). date (Figma refresh): when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "EvidenceSection",
+  "label": "Evidence section",
+  "slug": "evidence-section",
+  "pattern": "workflow",
+  "purpose": "A section of the evidence chain, such as why a value is flagged.",
+  "notes": [],
+  "props": [
+   {
+    "name": "title",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "items",
+    "def": "",
+    "note": "[SourceCard props + key] or children."
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "PeerBenchmark",
+  "label": "Peer benchmark",
+  "slug": "peer-benchmark",
+  "pattern": "workflow",
+  "purpose": "How a value compares with peers, with the median marked.",
+  "notes": [],
+  "props": [
+   {
+    "name": "description",
+    "def": "",
+    "note": "Body/M, secondary"
+   },
+   {
+    "name": "summary",
+    "def": "[]",
+    "note": "[{ label, value }] (key/value rows under &quot;Summary&quot;)"
+   },
+   {
+    "name": "scope",
+    "def": "",
+    "note": "{ label, value, legend: [{ label, color }], columns: [{ label, segments: [{ value, color }] }] (top → bottom), max (y-axis top, default 100), ticks (default 100…0 by 20), yTitle ('Number of utilities'), xTitle ('Years') }"
+   },
+   {
+    "name": "empty",
+    "def": "",
+    "note": "true → &quot;Peer benchmark isn't available&quot; empty state; no action — nothing the user does fills it"
+   },
+   {
+    "name": "emptyHeading",
+    "def": "Peer benchmark isn’t available",
+    "note": "to override the copy."
+   },
+   {
+    "name": "emptyBody",
+    "def": "There are too few comparable ideas to compare fairly. Cooper won’t show a benchmark it can’t stand behind.",
+    "note": "to override the copy."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "EvidenceChainDrawer",
+  "label": "Evidence chain drawer",
+  "slug": "evidence-chain-drawer",
+  "pattern": "workflow",
+  "purpose": "Why a Cooper value is trusted: strength, rationale, sources and peers.",
+  "notes": [],
+  "props": [
+   {
+    "name": "open",
+    "def": "",
+    "note": "✕ and Esc close"
+   },
+   {
+    "name": "defaultOpen",
+    "def": "true",
+    "note": "✕ and Esc close"
+   },
+   {
+    "name": "onOpenChange",
+    "def": "",
+    "note": "✕ and Esc close"
+   },
+   {
+    "name": "value",
+    "def": "87",
+    "note": "confidence %"
+   },
+   {
+    "name": "thresholds",
+    "def": "[70, 90]",
+    "note": ""
+   },
+   {
+    "name": "tab",
+    "def": "",
+    "note": "('rationale') / onTabChange"
+   },
+   {
+    "name": "defaultTab",
+    "def": "rationale",
+    "note": "('rationale') / onTabChange"
+   },
+   {
+    "name": "onTabChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "rationale",
+    "def": "[]",
+    "note": ""
+   },
+   {
+    "name": "benchmark",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "title",
+    "def": "Evidence chain",
+    "note": ""
+   },
+   {
+    "name": "floating",
+    "def": "true",
+    "note": "slide-in animation"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "IssueSolution",
+  "label": "Issue solution",
+  "slug": "issue-solution",
+  "pattern": "workflow",
+  "purpose": "One issue and its proposed solution in the trace report.",
+  "notes": [],
+  "props": [
+   {
+    "name": "title",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "description",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "recommended",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onSelect",
+    "def": "",
+    "note": "click applies it"
+   },
+   {
+    "name": "onUndo",
+    "def": "",
+    "note": "shows the arrow-back-up icon-button; Figma &quot;the cancel button appears on hover&quot;"
+   },
+   {
+    "name": "undoLabel",
+    "def": "Cancel",
+    "note": ""
+   },
+   {
+    "name": "loading",
+    "def": "",
+    "note": "Figma uploading state, 40px; the one skeleton look, L1"
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "IssueListItem",
+  "label": "Issue list item",
+  "slug": "issue-list-item",
+  "pattern": "workflow",
+  "purpose": "Pattern helper: &quot;All&quot; list row — built from ContentCard, Counter, Icon.",
+  "notes": [],
+  "props": [
+   {
+    "name": "number",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "title",
+    "def": "",
+    "note": "(Body/M/regular, --color-text-soft) and a 12px status-success-filled when resolved."
+   },
+   {
+    "name": "resolved",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onClick",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "IssueAnswerField",
+  "label": "Issue answer field",
+  "slug": "issue-answer-field",
+  "pattern": "workflow",
+  "purpose": "Pattern helper: My-answer input — built from TextField M (State=Typing, ✕ + ✓ on the right).",
+  "notes": [],
+  "props": [
+   {
+    "name": "value",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultValue",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onSubmit",
+    "def": "",
+    "note": "text"
+   },
+   {
+    "name": "onCancel",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "placeholder",
+    "def": "",
+    "note": "none by default, <a href=\"../kit/guide/rules.html#r-8-46\">rule 8.46</a>; the name is &quot;My answer&quot;"
+   },
+   {
+    "name": "autoFocus",
+    "def": "true",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "IssueKindSwitch",
+  "label": "Issue kind switch",
+  "slug": "issue-kind-switch",
+  "pattern": "workflow",
+  "purpose": "Segmented control between issue kinds (15).",
+  "notes": [],
+  "props": [
+   {
+    "name": "controller",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "IssueNavigator",
+  "label": "Issue navigator",
+  "slug": "issue-navigator",
+  "pattern": "workflow",
+  "purpose": "Pattern helper: item-by-item walkthrough — built from Pager (progress=&quot;resolved&quot;), IssueSolution, IssueListItem, IssueAnswerField, Button.",
+  "notes": [],
+  "props": [
+   {
+    "name": "controller",
+    "def": "",
+    "note": "(useIssueReport), solutionsLabel / appliedLabel / answeredLabel (captions)"
+   },
+   {
+    "name": "accept",
+    "def": "",
+    "note": "file picker"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ConfidenceGates",
+  "label": "Confidence gates",
+  "slug": "confidence-gates",
+  "pattern": "workflow",
+  "purpose": "The confidence gates a record passes before it moves on.",
+  "notes": [],
+  "props": [
+   {
+    "name": "controller",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "label",
+    "def": "Approval readiness",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "SystemConfidence",
+  "label": "System confidence",
+  "slug": "system-confidence",
+  "pattern": "workflow",
+  "purpose": "Pattern helper: System Confidence panel — built from Panel, ContentCard, ConfidenceGates, IssueKindSwitch, IssueNavigator.",
+  "notes": [],
+  "props": [
+   {
+    "name": "controller",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "title",
+    "def": "System confidence",
+    "note": ""
+   },
+   {
+    "name": "expanded",
+    "def": "",
+    "note": "collapsed → 48px rail with status dot"
+   },
+   {
+    "name": "defaultExpanded",
+    "def": "true",
+    "note": "collapsed → 48px rail with status dot"
+   },
+   {
+    "name": "onExpandedChange",
+    "def": "",
+    "note": "collapsed → 48px rail with status dot"
+   },
+   {
+    "name": "onEvidence",
+    "def": "",
+    "note": "round Cooper button"
+   },
+   {
+    "name": "accept",
+    "def": "",
+    "note": "upload types"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "TraceReport",
+  "label": "Trace report",
+  "slug": "trace-report",
+  "pattern": "workflow",
+  "purpose": "Pattern helper: Trace Report — built from Drawer / Panel, IssueKindSwitch, IssueNavigator, Button.",
+  "notes": [],
+  "props": [
+   {
+    "name": "controller",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "type",
+    "def": "drawer",
+    "note": "drawer|sidebar"
+   },
+   {
+    "name": "title",
+    "def": "Trace report",
+    "note": ""
+   },
+   {
+    "name": "expanded",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultExpanded",
+    "def": "true",
+    "note": ""
+   },
+   {
+    "name": "onExpandedChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onUndo",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "accept",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "PreviewWidgetCard",
+  "label": "Preview widget card",
+  "slug": "preview-widget-card",
+  "pattern": "widget-builder",
+  "purpose": "A widget preview in the widgets drawer.",
+  "notes": [],
+  "props": [
+   {
+    "name": "type",
+    "def": "strategic-objectives",
+    "note": "strategic-objectives | framework-coverage | portfolio | investment-value"
+   },
+   {
+    "name": "title",
+    "def": "",
+    "note": "heading; defaults per type"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "WidgetCard",
+  "label": "Widget card",
+  "slug": "widget-card",
+  "pattern": "widget-builder",
+  "purpose": "A widget on a dashboard or report.",
+  "notes": [],
+  "props": [
+   {
+    "name": "title",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "description",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "preview",
+    "def": "strategic-objectives",
+    "note": "PreviewWidgetCard type or a node"
+   },
+   {
+    "name": "previewTitle",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "addLabel",
+    "def": "Add",
+    "note": "default &quot;Add&quot;"
+   },
+   {
+    "name": "onAdd",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "badge",
+    "def": "",
+    "note": "Badge props; Figma badge-atom, hidden by default"
+   },
+   {
+    "name": "onGrab",
+    "def": "",
+    "note": "(event) = pointer-down on the card (start a drag, the card body is the grab area — Figma shows the grab cursor over the preview)."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "ResizeHandle",
+  "label": "Resize handle",
+  "slug": "resize-handle",
+  "pattern": "widget-builder",
+  "purpose": "The handle that resizes a widget.",
+  "notes": [],
+  "props": [
+   {
+    "name": "arrows",
+    "def": "both",
+    "note": "both | right | left (Figma Both / Right only / Left only)"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "DropIndicator",
+  "label": "Drop indicator",
+  "slug": "drop-indicator",
+  "pattern": "widget-builder",
+  "purpose": "The line that shows where a dragged item will land.",
+  "notes": [],
+  "props": [
+   {
+    "name": "orientation",
+    "def": "horizontal",
+    "note": "horizontal (between rows → new row, Figma's only variant) | vertical (inside a row → insert, the pattern notes ask for it — drawn as the same atom turned 90°)."
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "WidgetViewChangePosition",
+  "label": "Widget view change position",
+  "slug": "widget-view-change-position",
+  "pattern": "widget-builder",
+  "purpose": "Moves a widget with the keyboard or by dragging.",
+  "notes": [],
+  "props": [
+   {
+    "name": "title",
+    "def": "",
+    "note": "H4, sentence case, --color-text-softer"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "WidgetFrame",
+  "label": "Widget frame",
+  "slug": "widget-frame",
+  "pattern": "widget-builder",
+  "purpose": "Pattern: WidgetFrame — the frame every widget on a dashboard / report is drawn in.",
+  "notes": [],
+  "props": [
+   {
+    "name": "title",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": "body"
+   },
+   {
+    "name": "state",
+    "def": "",
+    "note": "forced state for previews (hover, pressed, focus); screens leave it out"
+   },
+   {
+    "name": "menu",
+    "def": "",
+    "note": "[{ label, icon, onClick, disabled, items }]"
+   },
+   {
+    "name": "onEditWithCooper",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onCooper",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "grabProps",
+    "def": "",
+    "note": "spread on the ⋮⋮ handle"
+   },
+   {
+    "name": "bare",
+    "def": "",
+    "note": "body has no padding — kit charts bring their own; a single component child gets <code>bare</code> too, so a kit chart drops its own frame and header: DataVizCard bare"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "WidgetBoard",
+  "label": "Widget board",
+  "slug": "widget-board",
+  "pattern": "widget-builder",
+  "purpose": "A dashboard or report made of widgets: add, move, resize and undo.",
+  "notes": [],
+  "props": [
+   {
+    "name": "value",
+    "def": "",
+    "note": "layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] } widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare } } render gets { state } and returns the widget body; <code>bare</code> = body brings its own padding (kit charts). kind 'metrics' renders render without a frame (a stat-cards block: 3/3"
+   },
+   {
+    "name": "defaultValue",
+    "def": "",
+    "note": "layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] } widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare } } render gets { state } and returns the widget body; <code>bare</code> = body brings its own padding (kit charts). kind 'metrics' renders render without a frame (a stat-cards block: 3/3, no han"
+   },
+   {
+    "name": "onChange",
+    "def": "",
+    "note": "layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] } widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare } } render gets { state } and returns the widget body; <code>bare</code> = body brings its own padding (kit charts). kind 'metrics' renders render without a frame (a stat-cards block: 3/3, no handle, not dragga"
+   },
+   {
+    "name": "widgets",
+    "def": "",
+    "note": "{ [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare } } render gets { state } and returns the widget body; <code>bare</code> = body brings its own padding (kit charts). kind 'metrics' renders render without a frame (a stat-cards block: 3/3, no handle, not draggable). editable (Draft, default true: handles, ⋮⋮ and menus)."
+   },
+   {
+    "name": "editable",
+    "def": "true",
+    "note": "Draft; default true: handles, ⋮⋮ and menus"
+   },
+   {
+    "name": "moveMessage",
+    "def": "",
+    "note": "(widget) / removeMessage(widget) → toast title"
+   },
+   {
+    "name": "removeMessage",
+    "def": "",
+    "note": "(widget) → toast title"
+   },
+   {
+    "name": "onRemove",
+    "def": "",
+    "note": "id"
+   },
+   {
+    "name": "external",
+    "def": "",
+    "note": "{ id, kind, title, pointer } to drop a widget that comes from outside (Widgets drawer)"
+   },
+   {
+    "name": "onExternalDrop",
+    "def": "",
+    "note": "id, placed:boolean"
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
+  "name": "WidgetsDrawer",
+  "label": "Widgets drawer",
+  "slug": "widgets-drawer",
+  "pattern": "widget-builder",
+  "purpose": "The drawer of widgets that can be added to a board.",
+  "notes": [],
+  "props": [
+   {
+    "name": "open",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onOpenChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "items",
+    "def": "[]",
+    "note": "[{ id, title, description, preview, kind }]"
+   },
+   {
+    "name": "onAdd",
+    "def": "",
+    "note": "item"
+   },
+   {
+    "name": "onGrab",
+    "def": "",
+    "note": "item, event"
+   },
+   {
+    "name": "title",
+    "def": "Widgets",
+    "note": ""
+   },
+   {
+    "name": "description",
+    "def": "You can add or drag widgets below to your dashboards.",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ }
+]

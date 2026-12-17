@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alloy Design System">
 <meta property="og:title" content="Page Header – Alloy Design System">
-<meta property="og:description" content="The header of a broad page: title, description, the create action, tabs with counts and search. Was PageTop before 2.0.12.">
+<meta property="og:description" content="Page header: The header of a broad page: title, description, the create action, tabs with counts and search. Was PageTop before 2.0.12.">
 <meta property="og:url" content="https://shinyc01.github.io/catalyst-design-system-2/docs/components/page-header.html">
 <meta property="og:image" content="https://shinyc01.github.io/catalyst-design-system-2/docs/assets/share/components--page-header.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170529">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<link rel="stylesheet" href="../assets/light.css?v=202612171947">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170529">
-<link rel="stylesheet" href="../assets/components.css?v=202612170529">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612170529">
+<link rel="stylesheet" href="../assets/site.css?v=202612171947">
+<link rel="stylesheet" href="../assets/components.css?v=202612171947">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
 </head>
 <body data-root="../" data-page="page-header" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">3 · Navigation</a></div>
     <h1>Page header</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.PageHeader</code></span><span>Figma: page-top (244:117279</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.1)</span><span><code>IFS.PageHeader</code></span><span>Figma: page-top (244:117279</span></div>
     <p class="d-lead">The header of a broad page: title, description, the create action, tabs with counts and search. Was PageTop before 2.0.12.</p>
     <div id="review-slot" data-component="PageHeader"></div>
   </header>
@@ -55,7 +55,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>The intro of a broad page (<a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>). <b>Name change in 2.0.12:</b> <a href="page-header.html">PageHeader</a> now means this broad-page header (it was <a href="page-header.html#page-top">PageTop</a>, a deprecated alias until 3.0 that warns once); the thin header inside one entity is <a href="entity-header.html">EntityHeader</a>. The CSS classes keep <code>ifs-page-top</code> / <code>ifs-page-header</code> until the prefix rename. DataTable's <code>pageTop</code> prop keeps its name and renders a <a href="page-header.html">PageHeader</a>. Also the Home intro (Cooper eyebrow, no button) and the Build page (title, Tabs L and &quot;Create ▾&quot;, no search). The description is Label/M/medium in <code>--color-text-soft</code>.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>A single object's page (→ <a href="entity-header.html">EntityHeader</a>).</li></ul></div></div>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>The intro of a broad page (<a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>). <b>Name change in 2.0.12:</b> <a href="page-header.html">PageHeader</a> now means this broad-page header (it was <a href="page-header.html#page-top">PageTop</a>, a deprecated alias until 3.0 that warns once); the thin header inside one entity is <a href="entity-header.html">EntityHeader</a>. The CSS classes keep <code>ifs-page-top</code> / <code>ifs-page-header</code> until the prefix rename. DataTable's <code>pageTop</code> prop keeps its name and renders a <a href="page-header.html">PageHeader</a>. Also the Home intro (Cooper eyebrow, no button) and the Build page (title, Tabs L and &quot;Create ▾&quot;, no search). Two versions: without a description line (the default) and with one; no description by default, add one only when the page needs the context (in Catalyst only the Home greeting has one). The description is Label/M/medium in <code>--color-text-soft</code>.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>A single object's page (→ <a href="entity-header.html">EntityHeader</a>).</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -88,8 +88,8 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>one line; omit for a title-only page-top</td></tr><tr><td><code>eyebrow</code></td><td><span class="d-softer">—</span></td><td>(Figma &quot;cooper&quot;: true → &quot;Cooper&quot;, or a string) with the Cooper Insight mark</td></tr><tr><td><code>actions</code></td><td><span class="d-softer">—</span></td><td>node, e.g. &lt;IFS.Button type=&quot;secondary&quot; size=&quot;m&quot; iconLeft=&quot;system-pencil-plus&quot;&gt;Create&lt;/IFS.Button&gt;</td></tr><tr><td><code>tabs</code></td><td><span class="d-softer">—</span></td><td>IFS.Tabs props, or a node</td></tr><tr><td><code>search</code></td><td><span class="d-softer">—</span></td><td>IFS.Search cooper props, or a node</td></tr><tr><td><code>headingLevel</code></td><td><code>1</code></td><td>default 1</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.PageHeader</code></summary><div class="d-kitnotes"><p>Figma: page-top (244:117279, key c5e4c474…) — component set in IFS Design System Patterns (KmmVU2D0kqWr0dC1xXNzWw); variant</p><p>Type=Default 244:117280 and the older standalone copy 95:18889 both carry key 771d8425…. Not found in the published IFS Design System library.</p><p>PageHeader (B1, owner; was PageTop until 2.0.12, which stays a deprecated alias until 3.0 and warns once; before 2.0.12 the name</p><p>PageHeader meant the thin header, now EntityHeader). The page intro on a library / list page (a single object's page uses EntityHeader instead). Column, gap 20:</p><p>title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),</p><p>then the actions on the right (Figma &quot;Show button&quot;: button Secondary M &quot;Create&quot; with system-pencil-plus (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, &quot;Create ▾&quot; with a Menu when the page creates more than one kind of thing));</p><p>tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) (&quot;show search&quot;).</p><p>Props: title, description (one line, omit for a title-only page-top), eyebrow (Figma &quot;cooper&quot;: true → &quot;Cooper&quot;, or a string)</p><p>with the Cooper Insight mark, actions (node, e.g. &lt;IFS.Button type=&quot;secondary&quot; size=&quot;m&quot; iconLeft=&quot;system-pencil-plus&quot;&gt;Create&lt;/IFS.Button&gt;),</p><p>tabs (IFS.Tabs props, or a node), search (IFS.Search cooper props, or a node), headingLevel (default 1).</p><p>With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).</p><pre class="d-code"><code>function PageHeader({ title, description, eyebrow, actions, tabs, search, headingLevel = 1, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>one line, owner none by default, add one only when the page needs the context, e.g. the Home greeting</td></tr><tr><td><code>eyebrow</code></td><td><span class="d-softer">—</span></td><td>(Figma &quot;cooper&quot;: true → &quot;Cooper&quot;, or a string) with the Cooper Insight mark</td></tr><tr><td><code>actions</code></td><td><span class="d-softer">—</span></td><td>node, e.g. &lt;IFS.Button type=&quot;secondary&quot; size=&quot;m&quot; iconLeft=&quot;system-pencil-plus&quot;&gt;Create&lt;/IFS.Button&gt;</td></tr><tr><td><code>tabs</code></td><td><span class="d-softer">—</span></td><td>IFS.Tabs props, or a node</td></tr><tr><td><code>search</code></td><td><span class="d-softer">—</span></td><td>IFS.Search cooper props, or a node</td></tr><tr><td><code>headingLevel</code></td><td><code>1</code></td><td>default 1</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.PageHeader</code></summary><div class="d-kitnotes"><p>Figma: page-top (244:117279, key c5e4c474…) — component set in IFS Design System Patterns (KmmVU2D0kqWr0dC1xXNzWw); variant</p><p>Type=Default 244:117280 and the older standalone copy 95:18889 both carry key 771d8425…. Not found in the published IFS Design System library.</p><p>PageHeader (B1, owner; was PageTop until 2.0.12, which stays a deprecated alias until 3.0 and warns once; before 2.0.12 the name</p><p>PageHeader meant the thin header, now EntityHeader). The page intro on a library / list page (a single object's page uses EntityHeader instead). Column, gap 20:</p><p>title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),</p><p>then the actions on the right (Figma &quot;Show button&quot;: button Secondary M &quot;Create&quot; with system-pencil-plus (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, &quot;Create ▾&quot; with a Menu when the page creates more than one kind of thing));</p><p>tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) (&quot;show search&quot;).</p><p>Props: title, description (one line, add one only when the page needs the context, e.g. the Home greeting), eyebrow (Figma &quot;cooper&quot;: true → &quot;Cooper&quot;, or a string)</p><p>with the Cooper Insight mark, actions (node, e.g. &lt;IFS.Button type=&quot;secondary&quot; size=&quot;m&quot; iconLeft=&quot;system-pencil-plus&quot;&gt;Create&lt;/IFS.Button&gt;),</p><p>tabs (IFS.Tabs props, or a node), search (IFS.Search cooper props, or a node), headingLevel (default 1).</p><p>With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).</p><pre class="d-code"><code>function PageHeader({ title, description, eyebrow, actions, tabs, search, headingLevel = 1, className, ...rest })</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="old-names">
@@ -122,17 +122,17 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170529"></script>
-<script src="../data/components.js?v=202612170529"></script>
+<script src="../data/tokens.js?v=202612171947"></script>
+<script src="../data/components.js?v=202612171947"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170529"></script>
-<script src="../assets/shell.js?v=202612170529"></script>
-<script src="../assets/gallery.js?v=202612170529"></script>
-<script src="../assets/curated.js?v=202612170529"></script>
-<script src="../assets/components.js?v=202612170529"></script>
+<script src="../assets/decided-icons.js?v=202612171947"></script>
+<script src="../assets/shell.js?v=202612171947"></script>
+<script src="../assets/gallery.js?v=202612171947"></script>
+<script src="../assets/curated.js?v=202612171947"></script>
+<script src="../assets/components.js?v=202612171947"></script>
 <script src="../assets/../data/pages/page-header.js"></script>
-<script src="../assets/component-page.js?v=202612170529"></script>
+<script src="../assets/component-page.js?v=202612171947"></script>
 </body>
 </html>

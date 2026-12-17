@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170529">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<link rel="stylesheet" href="../assets/light.css?v=202612171947">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170529">
-<link rel="stylesheet" href="../assets/components.css?v=202612170529">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612170529">
+<link rel="stylesheet" href="../assets/site.css?v=202612171947">
+<link rel="stylesheet" href="../assets/components.css?v=202612171947">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
 </head>
 <body data-root="../" data-page="chip" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Chip</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.Chip</code></span><span>Figma: chips</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.1)</span><span><code>IFS.Chip</code></span><span>Figma: chips</span></div>
     <p class="d-lead">A clickable token for one value. Three kinds, never mixed in one group: selection (a filter choice that toggles), input (a value someone chose, which can only be removed) and suggestion (a next step that runs once).</p>
     <div id="review-slot" data-component="Chip"></div>
   </header>
@@ -75,8 +75,8 @@
     <h3 id="chips-in-a-row">Chips in a row</h3>
     <p class="d-soft">Chips that belong together sit in one row on one line. Quick filters people click scroll sideways with a fade and never fold. Chips that show values someone already set, and can only remove, fold into “+N”, which opens a list of the rest, each still removable. A row of filter chips is only for a table or map that needs filters beyond its column filters (rule 14.5). In the kit as <code>IFS.ChipRow</code> (<code>fold</code> for set values).</p>
     <div data-spec-part="ChipRow"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Chip elements, each with a key</td></tr><tr><td><code>label</code></td><td><code>Filters</code></td><td>accessible name of the group, default &quot;Filters&quot;</td></tr><tr><td><code>fold</code></td><td><code>false</code></td><td>the &quot;+N&quot; mode, above</td></tr><tr><td><code>moreTitle</code></td><td><code>More filters</code></td><td>popover title, default &quot;More filters&quot;</td></tr><tr><td><code>moreLabel</code></td><td><code>n =&gt; `${n} more filters`</code></td><td>(n) (the +N chip's accessible name, default &quot;n more filters&quot;).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h4>How it behaves</h4><ul class="d-list d-soft"><li>Chips in a card: two variants, the screen picks whichever fits the card's context and space: <code>overflow=&quot;wrap&quot;</code> (the chips wrap onto more lines, nothing hidden) or <code>overflow=&quot;more&quot;</code> (one line, same height: the chips that fit, then a &quot;+N&quot; chip whose <a href="tooltip.html">Tooltip</a> lists the hidden ones on hover and keyboard focus). Use <code>more</code> only for chips that show or run once; chips that must stay one click away use wrap.</li></ul>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Chip elements, each with a key</td></tr><tr><td><code>label</code></td><td><code>Filters</code></td><td>accessible name of the group, default &quot;Filters&quot;</td></tr><tr><td><code>fold</code></td><td><code>false</code></td><td>the &quot;+N&quot; mode, above</td></tr><tr><td><code>overflow</code></td><td><span class="d-softer">—</span></td><td>wrap | more (chips in a card, above)</td></tr><tr><td><code>moreTitle</code></td><td><code>More filters</code></td><td>popover title, default &quot;More filters&quot;</td></tr><tr><td><code>moreLabel</code></td><td><span class="d-softer">—</span></td><td>(n) (the +N chip's accessible name, default &quot;n more filters&quot;, &quot;n more&quot; with overflow=&quot;more&quot;).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
@@ -90,7 +90,7 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="search.html">Search</a></li><li><a href="multi-select.html">MultiSelect</a></li><li><a href="collaboration-badge.html">CollaborationBadge</a></li><li><a href="badge.html">Badge</a></li><li><a href="indicator.html">Indicator</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="search.html">Search</a></li><li><a href="multi-select.html">MultiSelect</a></li><li><a href="tooltip.html">Tooltip</a></li><li><a href="../patterns/collaboration.html#part-collaboration-badge">CollaborationBadge</a></li><li><a href="badge.html">Badge</a></li><li><a href="indicator.html">Indicator</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
   </section>
   </div>
 
@@ -127,17 +127,17 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170529"></script>
-<script src="../data/components.js?v=202612170529"></script>
+<script src="../data/tokens.js?v=202612171947"></script>
+<script src="../data/components.js?v=202612171947"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170529"></script>
-<script src="../assets/shell.js?v=202612170529"></script>
-<script src="../assets/gallery.js?v=202612170529"></script>
-<script src="../assets/curated.js?v=202612170529"></script>
-<script src="../assets/components.js?v=202612170529"></script>
+<script src="../assets/decided-icons.js?v=202612171947"></script>
+<script src="../assets/shell.js?v=202612171947"></script>
+<script src="../assets/gallery.js?v=202612171947"></script>
+<script src="../assets/curated.js?v=202612171947"></script>
+<script src="../assets/components.js?v=202612171947"></script>
 <script src="../assets/../data/pages/chip.js"></script>
-<script src="../assets/component-page.js?v=202612170529"></script>
+<script src="../assets/component-page.js?v=202612171947"></script>
 </body>
 </html>

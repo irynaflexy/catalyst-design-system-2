@@ -4,6 +4,7 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const row = (...kids) => h('div', { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 'var(--space-200)' } }, ...kids);
+  const IB = p => h(I.IconButton, Object.assign({ icon: 'system-settings', label: 'Settings' }, p)); // Icon only section
 
   // One label and icon per variant, used by the playground, the variant rows and the states strip
   const V = {
@@ -46,6 +47,22 @@ window.CATALYST_PAGE = (function () {
     },
 
     live: {
+      // Icon only (S-1, owner Dec 14: IconButton's page is a section of this one). The real kit IFS.IconButton, as its page drew it.
+      'io-v-primary': () => IB({ type: 'primary', icon: 'system-plus', label: 'Add' }),
+      'io-v-secondary': () => IB({ type: 'secondary' }),
+      'io-v-tertiary': () => IB({ type: 'tertiary', icon: 'system-filter-settings', label: 'Filter' }),
+      'io-v-ghost': () => row(IB({}), IB({ icon: 'system-dots-horizont', label: 'More actions' })),
+      'io-v-circle': () => row(IB({ type: 'tertiary', shape: 'circle', icon: 'system-plus', label: 'Add' }), IB({ type: 'secondary', shape: 'circle', icon: 'system-plus', label: 'Add' })),
+      'io-v-toggle': () => row(IB({ size: 'm', icon: 'map-tool-bar-lasso', label: 'Lasso select', 'aria-pressed': false }), IB({ size: 'm', icon: 'map-tool-bar-lasso', label: 'Lasso select', 'aria-pressed': true, state: 'pressed' })),
+      'io-s-l': () => IB({ type: 'secondary', size: 'l' }),
+      'io-s-m': () => IB({ type: 'secondary', size: 'm' }),
+      'io-s-s': () => IB({ type: 'secondary', size: 's' }),
+      'io-st-rest': () => IB({}),
+      'io-st-hover': () => IB({ state: 'hover' }),
+      'io-st-pressed': () => IB({ state: 'pressed' }),
+      'io-st-focus': () => IB({ state: 'focus', tooltip: false }),
+      'io-st-disabled': () => IB({ disabled: true, disabledReason: 'Only portfolio owners can change the settings' }),
+      'io-st-loading': () => IB({ loading: true }),
       'v-primary': () => h(I.Button, { type: 'primary' }, V.primary.label),
       'v-secondary': () => h(I.Button, { type: 'secondary' }, V.secondary.label),
       'v-tertiary': () => h(I.Button, { type: 'tertiary', iconLeft: 'system-download' }, V.tertiary.label),

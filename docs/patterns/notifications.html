@@ -18,15 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170529">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<link rel="stylesheet" href="../assets/light.css?v=202612171947">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170529">
-<link rel="stylesheet" href="../assets/components.css?v=202612170529">
-<link rel="stylesheet" href="../assets/patterns.css?v=202612170529">
-<link rel="stylesheet" href="../assets/guide.css?v=202612170529">
+<link rel="stylesheet" href="../assets/site.css?v=202612171947">
+<link rel="stylesheet" href="../assets/components.css?v=202612171947">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612171947">
+<link rel="stylesheet" href="../assets/guide.css?v=202612171947">
 </head>
 <body data-root="../" data-page="notifications" data-section="patterns">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
 <h2 id="the-pattern"><a class="d-anchor" href="#the-pattern">The pattern</a></h2>
 <p>Each kind live and inline, next to one line on when it shows.</p>
 <h2 id="parts"><a class="d-anchor" href="#parts">Parts</a></h2>
-<ol class="d-list d-list--num"><li><b>Toast</b> (<code>IFS.toast</code>). One stack at the top end, newest on top. Warning and error toasts stay until closed; hover or focus holds a toast.</li><li><b>Inline notification</b> (<a href="../components/inline-notification.html"><code>InlineNotification</code></a>). At the top of the page content, above what it is about. Pass <code>closable={false}</code> for errors and page conditions.</li><li><b>Bell</b> (<a href="../components/nav-bar.html"><code>NavBar</code></a> <code>hasNotifications</code>). The dot means "new since you last opened the tray". It clears when the tray opens.</li><li><b>Notification tray</b> (<a href="../components/notification-tray.html"><code>NotificationTray</code></a>). Category tabs, cards newest first, Mark all as read, sort &amp; filter, and an end line.</li><li><b>Notification card</b> (<code>Card kind="notification"</code>). Who, what changed, the item, the time; an unread dot. A group card holds several updates on one item.</li><li><b>Sort &amp; filter</b> (<code>FilterPanel kind="fields"</code> in the tray). Sort by, Date, Product area, Work items, Read status, From.</li></ol>
+<ol class="d-list d-list--num"><li><b>Toast</b> (<code>IFS.toast</code>). One stack at the top end, newest on top. Warning and error toasts stay until closed; hover or focus holds a toast.</li><li><b>Inline notification</b> (<a href="../components/inline-notification.html"><code>InlineNotification</code></a>). At the top of the page content, above what it is about. Pass <code>closable={false}</code> for errors and page conditions.</li><li><b>Bell</b> (<a href="../components/nav-bar.html"><code>NavBar</code></a> <code>hasNotifications</code>). The dot means "new since you last opened the tray". It clears when the tray opens.</li><li><b>Notification tray</b> (<a href="../patterns/notifications.html#part-notification-tray"><code>NotificationTray</code></a>). Category tabs, cards newest first, Mark all as read, sort &amp; filter, and an end line.</li><li><b>Notification card</b> (<code>Card kind="notification"</code>). Who, what changed, the item, the time; an unread dot. A group card holds several updates on one item.</li><li><b>Sort &amp; filter</b> (<code>FilterPanel kind="fields"</code> in the tray). Sort by, Date, Product area, Work items, Read status, From.</li></ol>
 <h2 id="kinds"><a class="d-anchor" href="#kinds">Kinds</a></h2>
 <ul class="d-list"><li><b>Toasts:</b> default, warning, error; with one or two actions, or Undo.</li><li><b>Inline:</b> info, warning, error. No success.</li><li><b>Cards:</b> single update, a group of updates on one item, a Cooper summary group, an unavailable item (deleted).</li></ul>
 <h2 id="how-it-works"><a class="d-anchor" href="#how-it-works">How it works</a></h2>
@@ -63,23 +63,24 @@
 <h2 id="rules"><a class="d-anchor" href="#rules">Rules</a></h2>
 <p>8.23, 8.33, 8.52–8.56, 9.6, 14.12.</p>
 <h2 id="related-and-later"><a class="d-anchor" href="#related-and-later">Related and later</a></h2>
-<p><b>Related:</b> Nav bar and app shell, Activity. Components: <a href="../components/notification-tray.html"><code>NotificationTray</code></a>, <code>Card kind="notification"</code>, <a href="../components/inline-notification.html"><code>InlineNotification</code></a>, <a href="../components/filter-panel.html"><code>FilterPanel</code></a>, <a href="../components/nav-bar.html"><code>NavBar</code></a>.</p>
+<p><b>Related:</b> Nav bar and app shell, Activity. Components: <a href="../patterns/notifications.html#part-notification-tray"><code>NotificationTray</code></a>, <code>Card kind="notification"</code>, <a href="../components/inline-notification.html"><code>InlineNotification</code></a>, <a href="../patterns/tables.html#part-filter-panel"><code>FilterPanel</code></a>, <a href="../components/nav-bar.html"><code>NavBar</code></a>.</p>
 <p><b>Later (Backlog):</b> the notification preferences page, an app-wide banner. (The progress toast and the 3-toast limit are in the kit since 2.1.1: F-5, F-4.)</p></div>
     <p class="d-soft d-guide__src">From the kit’s <code>guide/patterns/notifications.md</code>; the kit’s file is the source.</p>
-    <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+    <!-- @all-parts --><section class="d-section" aria-labelledby="all-parts"><h2 id="all-parts">All parts</h2><p class="d-soft">The working parts of this pattern. They are used inside it, not placed on their own; each keeps its code name in the kit.</p><div class="d-part" id="part-notification-tray"><h3>Notification tray <code>IFS.NotificationTray</code></h3><p class="d-soft">Pattern helper: the notification tray — built from Drawer + SegmentedControl + NotificationCard (+ RegionState when empty).</p><details class="d-code-more"><summary>Props</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>open</code></td><td><span class="d-softer">—</span></td><td>Esc closes; the bell toggles it</td></tr><tr><td><code>defaultOpen</code></td><td><span class="d-softer">—</span></td><td>Esc closes; the bell toggles it</td></tr><tr><td><code>onOpenChange</code></td><td><span class="d-softer">—</span></td><td>Esc closes; the bell toggles it</td></tr><tr><td><code>title</code></td><td><code>Notifications</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>tabs</code></td><td><span class="d-softer">—</span></td><td>[{ value, label }]</td></tr><tr><td><code>tab</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>defaultTab</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onTabChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onMarkAllRead</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>hasUnread</code></td><td><code>true</code></td><td>default true</td></tr><tr><td><code>markAllLabel</code></td><td><code>Mark all as read</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onFilter</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>filtersApplied</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>filter</code></td><td><span class="d-softer">—</span></td><td>(F-6 A): a node, usually IFS.FilterPanel; the filter button opens it in the kit Popover anchored under the button (--space-100 below it, end edges lined up).</td></tr><tr><td><code>filterOpen</code></td><td><span class="d-softer">—</span></td><td>control it</td></tr><tr><td><code>onFilterOpenChange</code></td><td><span class="d-softer">—</span></td><td>control it</td></tr><tr><td><code>endText</code></td><td><code>That’s everything from the last 30 days.</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>empty</code></td><td><span class="d-softer">—</span></td><td>node</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>the cards</td></tr><tr><td><code>height</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>anchor</code></td><td><span class="d-softer">—</span></td><td>the bell: an element or a ref; a click on it is not an outside click, so the bell can toggle the tray</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details></div></section><!-- /@all-parts -->
+  <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170529"></script>
-<script src="../data/components.js?v=202612170529"></script>
+<script src="../data/tokens.js?v=202612171947"></script>
+<script src="../data/components.js?v=202612171947"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170529"></script>
-<script src="../assets/shell.js?v=202612170529"></script>
-<script src="../assets/gallery.js?v=202612170529"></script>
-<script src="../assets/components.js?v=202612170529"></script>
-<script src="../assets/patterns.js?v=202612170529"></script>
+<script src="../assets/decided-icons.js?v=202612171947"></script>
+<script src="../assets/shell.js?v=202612171947"></script>
+<script src="../assets/gallery.js?v=202612171947"></script>
+<script src="../assets/components.js?v=202612171947"></script>
+<script src="../assets/patterns.js?v=202612171947"></script>
 </body>
 </html>

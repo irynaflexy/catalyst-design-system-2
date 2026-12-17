@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alloy Design System">
 <meta property="og:title" content="Map Pin – Alloy Design System">
-<meta property="og:description" content="Default location marker for one asset on an exact spot.">
+<meta property="og:description" content="Map pin: Default location marker for one asset on an exact spot.">
 <meta property="og:url" content="https://shinyc01.github.io/catalyst-design-system-2/docs/components/map-pin.html">
 <meta property="og:image" content="https://shinyc01.github.io/catalyst-design-system-2/docs/assets/share/components--map-pin.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170529">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<link rel="stylesheet" href="../assets/light.css?v=202612171947">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170529">
-<link rel="stylesheet" href="../assets/components.css?v=202612170529">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612170529">
+<link rel="stylesheet" href="../assets/site.css?v=202612171947">
+<link rel="stylesheet" href="../assets/components.css?v=202612171947">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
 </head>
 <body data-root="../" data-page="map-pin" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -55,11 +55,31 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Default location marker for one asset on an exact spot. Other pins on the page (<code>map-pin-dot</code>, <code>-square</code>, <code>-pole</code>, <code>-defect</code>, <code>-flow</code>) cover counts, clusters, readings, defects and direction.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>One Map pin entry: five kinds in one page, each its own section: teardrop (<a href="map-pin.html">MapPin</a>), dot (<a href="map-pin-dot.html">MapPinDot</a>), pole (<a href="map-pin-pole.html">MapPinPole</a>), defect (<a href="map-pin-defect.html">MapPinDefect</a>) and flow (<a href="map-pin-flow.html">MapPinFlow</a>); the code names stay. The zoom slider is retired (9-Z1).</li><li>Map pins: pole labels are <code>--color-text</code> in a 1 px outline (<code>--color-border-pin-label</code>: slate in Dark, white in Light), no glow (9-P2 D). Flow arrows read <code>--color-icon-soft</code>, 3:1 on every map colour, roads included (9-F1 C). Grey and red pins take white counts and icons (<code>--color-text-on-solid</code>, 9-P1 B).</li><li>Status: <a href="map-pin.html">MapPin</a> takes <code>neutral</code> · <code>warning</code> · <code>danger</code>, like the dot pin: an asset with no risk stays neutral, some risk is warning, high risk is danger (<code>error</code> = old name for danger, <code>success</code> and <code>info</code> draw neutral). Investment pins may add states once they are designed. Fills: neutral <code>--color-icon-map-pin-neutral</code> (#737373) and danger <code>--color-icon-map-pin-danger</code> (#e5001e) with white glyphs and counts; warning keeps its fill with a black glyph and count. The dot pin <a href="map-pin-dot.html">MapPinDot</a> keeps a 24 px hit area by itself (<code>--size-target-min</code>, <code>scale</code> = the transform scale of a scaled preview, so the target stays 24 on screen, <a href="../kit/guide/rules.html#r-3-9">rule 3.9</a>) and takes <code>danger</code> · <code>warning</code> · <code>neutral</code> (old-name aliases: <code>error</code> draws danger, <code>success</code> and <code>info</code> draw neutral, <a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>).</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Default location marker for one asset on an exact spot. Other pins on the page (<code>map-pin-dot</code>, <code>-square</code>, <code>-pole</code>, <code>-defect</code>, <code>-flow</code>) cover counts, clusters, readings, defects and direction.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>One Map pin entry: five kinds in one page, each its own section: teardrop (<a href="map-pin.html">MapPin</a>), dot (<a href="map-pin.html#map-pin-dot">MapPinDot</a>), pole (<a href="map-pin.html#map-pin-pole">MapPinPole</a>), defect (<a href="map-pin.html#map-pin-defect">MapPinDefect</a>) and flow (<a href="map-pin.html#map-pin-flow">MapPinFlow</a>); the code names stay. The zoom slider is retired (9-Z1).</li><li>Map pins: pole labels are <code>--color-text</code> in a 1 px outline (<code>--color-border-pin-label</code>: slate in Dark, white in Light), no glow (9-P2 D). Flow arrows read <code>--color-icon-soft</code>, 3:1 on every map colour, roads included (9-F1 C). Grey and red pins take white counts and icons (<code>--color-text-on-solid</code>, 9-P1 B).</li><li>Status: <a href="map-pin.html">MapPin</a> takes <code>neutral</code> · <code>warning</code> · <code>danger</code>, like the dot pin: an asset with no risk stays neutral, some risk is warning, high risk is danger (<code>error</code> = old name for danger, <code>success</code> and <code>info</code> draw neutral). Investment pins may add states once they are designed. Fills: neutral <code>--color-icon-map-pin-neutral</code> (#737373) and danger <code>--color-icon-map-pin-danger</code> (#e5001e) with white glyphs and counts; warning keeps its fill with a black glyph and count. The dot pin <a href="map-pin.html#map-pin-dot">MapPinDot</a> keeps a 24 px hit area by itself (<code>--size-target-min</code>, <code>scale</code> = the transform scale of a scaled preview, so the target stays 24 on screen, <a href="../kit/guide/rules.html#r-3-9">rule 3.9</a>) and takes <code>danger</code> · <code>warning</code> · <code>neutral</code> (old-name aliases: <code>error</code> draws danger, <code>success</code> and <code>info</code> draw neutral, <a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>).</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
     <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
+    <h3 id="map-pin-dot">Dot (MapPinDot)</h3>
+    <p class="d-soft">A map pin dot for one asset or a cluster, coloured by status. In the kit as <code>IFS.MapPinDot</code>.</p>
+    <div class="d-example"><div class="d-stage" data-gallery="patterns-documents.jsx" data-index="0" data-name="MapPinDot" role="region" aria-label="MapPinDot example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>m</code></td><td>l (32) | m (24) | s (16) | xs (8)</td></tr><tr><td><code>status</code></td><td><code>danger</code></td><td>danger|warning|neutral (C1 word, red high, yellow medium, grey low, old-name aliases: error draws danger, success and info draw neutral)</td></tr><tr><td><code>type</code></td><td><code>text</code></td><td>text|icon</td></tr><tr><td><code>counter</code></td><td><code>999</code></td><td>Figma &quot;counter&quot;; shown on L/M only</td></tr><tr><td><code>icon</code></td><td><code>system-close</code></td><td>type=icon glyph, default system-close</td></tr><tr><td><code>highlight</code></td><td><span class="d-softer">—</span></td><td>Figma higlight=yes: glow ring</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td>click toggles</td></tr><tr><td><code>defaultSelected</code></td><td><code>false</code></td><td>click toggles</td></tr><tr><td><code>onSelectedChange</code></td><td><span class="d-softer">—</span></td><td>click toggles</td></tr><tr><td><code>dimmed</code></td><td><span class="d-softer">—</span></td><td>Figma state=out of hover</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>accessible name</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>scale</code></td><td><span class="d-softer">—</span></td><td>(the transform scale of a scaled map preview the pin sits in, default 1): keeps the 24 px hit area on screen (WCAG 2.5.8).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h3 id="map-pin-pole">Pole (MapPinPole)</h3>
+    <p class="d-soft">A map pin for a pole asset. In the kit as <code>IFS.MapPinPole</code>.</p>
+    <div class="d-example"><div class="d-stage" data-gallery="patterns-documents.jsx" data-index="1" data-name="MapPinPole" role="region" aria-label="MapPinPole example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>pin</code></td><td>pin|defect|dot|hierarchy-pin</td></tr><tr><td><code>number</code></td><td><code>235</code></td><td>Figma Number, the label</td></tr><tr><td><code>showNumber</code></td><td><code>true</code></td><td>default true</td></tr><tr><td><code>pin</code></td><td><code>true</code></td><td>|defect|dot|hierarchy-pin</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>defaultSelected</code></td><td><code>false</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onSelectedChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>pinIcon</code></td><td><code>asset-type-substation</code></td><td>symbol=pin: the white asset icon; Figma Pin types Dum/Village/Station/… are drawn art, pass the nearest asset icon</td></tr><tr><td><code>pinStatus</code></td><td><code>neutral</code></td><td>neutral|error|warning|evaluated</td></tr><tr><td><code>hierarchy</code></td><td><code>group</code></td><td>group|segment|structure (symbol=hierarchy-pin: asset-&lt;type&gt; icon)</td></tr><tr><td><code>defect</code></td><td><span class="d-softer">—</span></td><td>MapPinDefect props (symbol=defect)</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>accessible name</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div>
+    <h3 id="map-pin-flow">Flow (MapPinFlow)</h3>
+    <p class="d-soft">A map pin that shows flow direction. In the kit as <code>IFS.MapPinFlow</code>.</p>
+    <div class="d-example"><div class="d-stage" data-gallery="patterns-documents.jsx" data-index="3" data-name="MapPinFlow" role="region" aria-label="MapPinFlow example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>default</code></td><td>default|error</td></tr><tr><td><code>rotate</code></td><td><code>0</code></td><td>degrees; the arrow points right at 0</td></tr><tr><td><code>label</code></td><td><code>Flow direction</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h3 id="map-pin-defect">Defect (MapPinDefect)</h3>
+    <p class="d-soft">A map pin that marks a defect. In the kit as <code>IFS.MapPinDefect</code>.</p>
+    <div class="d-example"><div class="d-stage" data-gallery="patterns-documents.jsx" data-index="2" data-name="MapPinDefect" role="region" aria-label="MapPinDefect example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>cyclone</code></td><td>cyclone|flood|heat|storm (icon map-risk-&lt;type&gt;)</td></tr><tr><td><code>state</code></td><td><code>confirmed</code></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>renders a button</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -80,7 +100,7 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="map-pin-dot.html">MapPinDot</a></li><li><a href="map-pin-pole.html">MapPinPole</a></li><li><a href="map-pin-defect.html">MapPinDefect</a></li><li><a href="map-pin-flow.html">MapPinFlow</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
   </section>
   </div>
 
@@ -117,17 +137,17 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170529"></script>
-<script src="../data/components.js?v=202612170529"></script>
+<script src="../data/tokens.js?v=202612171947"></script>
+<script src="../data/components.js?v=202612171947"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170529"></script>
-<script src="../assets/shell.js?v=202612170529"></script>
-<script src="../assets/gallery.js?v=202612170529"></script>
-<script src="../assets/curated.js?v=202612170529"></script>
-<script src="../assets/components.js?v=202612170529"></script>
+<script src="../assets/decided-icons.js?v=202612171947"></script>
+<script src="../assets/shell.js?v=202612171947"></script>
+<script src="../assets/gallery.js?v=202612171947"></script>
+<script src="../assets/curated.js?v=202612171947"></script>
+<script src="../assets/components.js?v=202612171947"></script>
 <script src="../assets/../data/pages/map-pin.js"></script>
-<script src="../assets/component-page.js?v=202612170529"></script>
+<script src="../assets/component-page.js?v=202612171947"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alloy Design System">
 <meta property="og:title" content="Multi Select – Alloy Design System">
-<meta property="og:description" content="Picks several options from a list; picked options show as chips in the field.">
+<meta property="og:description" content="Multi select: Picks several options from a list; picked options show as chips in the field.">
 <meta property="og:url" content="https://shinyc01.github.io/catalyst-design-system-2/docs/components/multi-select.html">
 <meta property="og:image" content="https://shinyc01.github.io/catalyst-design-system-2/docs/assets/share/components--multi-select.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170529">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<link rel="stylesheet" href="../assets/light.css?v=202612171947">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170529">
-<link rel="stylesheet" href="../assets/components.css?v=202612170529">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612170529">
+<link rel="stylesheet" href="../assets/site.css?v=202612171947">
+<link rel="stylesheet" href="../assets/components.css?v=202612171947">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
 </head>
 <body data-root="../" data-page="multi-select" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Multi select</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.MultiSelect</code></span><span>Figma: multiple-select-organism = multiple-select-atom</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.1)</span><span><code>IFS.MultiSelect</code></span><span>Figma: multiple-select-organism = multiple-select-atom</span></div>
     <p class="d-lead">Picks several options from a list; picked options show as chips in the field.</p>
     <div id="review-slot" data-component="MultiSelect"></div>
   </header>
@@ -55,7 +55,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Several options; not a Checkbox list.</li><li>Choosing several options.</li><li>Several choices with type-to-filter (long lists).</li><li>The multi-select option popup.</li><li>The closed multi-select field showing chips + &quot;+N&quot;; part of <code>multiple-select-organism</code>.</li><li>One checkable option row in a multi-select popup.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>A few labelled options in a form, any number: use <a href="checkbox.html#checkbox-group">CheckboxGroup</a> (3-A).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Editing happens in the popup (keyboard: <a href="../kit/guide/rules.html#r-9-7">rule 9.7</a>). ✕ / Delete clears all, recoverable via an Undo toast. The tags stay inside the field; as many as fit (at most <code>maxTags</code>), then &quot;+N&quot; with the hidden names as its tooltip (3-F). The quiet variant shows &quot;N selected&quot;.</li><li>Selected on top: the list opens with the picks first under &quot;Selected&quot; with the count, then the rest; the order is a snapshot taken on open, so nothing moves while it is open, and it re-sorts on the next open.</li><li>2.0.11: &quot;+N&quot; and the quiet &quot;N selected&quot; show the hidden names in a Tooltip on hover and keyboard focus; the picked count is said once picking pauses; clearing two or more values shows an Undo toast; <code>optionsLoading</code> draws skeleton rows.</li><li>Code (SC-14 to SC-17): <code>MultiSelect searchable</code>: one field and one list with MultiSelect (the tags, &quot;+N&quot; and its tooltip, Clear all with Undo, Selected on top). While typing the field shows the query, not the tags; an empty query brings them back and the picks stay; ✕ clears the query first. Space or Enter toggles and the list stays open; Backspace in an empty search removes the last pick (Undo toast); the result and picked counts are announced. Groups: &quot;Selected&quot; with the count, then &quot;Suggested&quot; (<code>listTitle</code>), &quot;Results&quot; while typing (<code>resultsTitle</code>).</li><li>Opening: <a href="../kit/guide/rules.html#r-14-26">rule 14.26</a>.</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Several options; not a Checkbox list.</li><li>Choosing several options.</li><li>Several choices with type-to-filter (long lists).</li><li>The multi-select option popup.</li><li>The closed multi-select field showing chips + &quot;+N&quot;; part of <code>multiple-select-organism</code>.</li><li>One checkable option row in a multi-select popup.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>A few labelled options in a form, any number: use <a href="checkbox.html#checkbox-group">CheckboxGroup</a> (3-A).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Editing happens in the popup (keyboard: <a href="../kit/guide/rules.html#r-9-7">rule 9.7</a>). ✕ / Delete clears all, with no toast: the empty field shows it (<a href="../kit/guide/rules.html#r-8-20">rule 8.20</a>). The tags stay inside the field; as many as fit (at most <code>maxTags</code>), then &quot;+N&quot; with the hidden names as its tooltip (3-F). The quiet variant shows &quot;N selected&quot;.</li><li>Selected on top: the list opens with the picks first under &quot;Selected&quot; with the count, then the rest; the order is a snapshot taken on open, so nothing moves while it is open, and it re-sorts on the next open.</li><li>2.0.11: &quot;+N&quot; and the quiet &quot;N selected&quot; show the hidden names in a Tooltip on hover and keyboard focus; the picked count is said once picking pauses; clearing shows no toast, the new count is announced; <code>optionsLoading</code> draws skeleton rows.</li><li>Code (SC-14 to SC-17): <code>MultiSelect searchable</code>: one field and one list with MultiSelect (the tags, &quot;+N&quot; and its tooltip, Clear all, Selected on top). While typing the field shows the query, not the tags; an empty query brings them back and the picks stay; ✕ clears the query first. Space or Enter toggles and the list stays open; Backspace in an empty search removes the last pick; the result and picked counts are announced. Groups: &quot;Selected&quot; with the count, then &quot;Suggested&quot; (<code>listTitle</code>), &quot;Results&quot; while typing (<code>resultsTitle</code>).</li><li>Opening: <a href="../kit/guide/rules.html#r-14-26">rule 14.26</a>.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -94,7 +94,7 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <p class="d-soft">No props: use it as it is.</p>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.MultiSelect</code></summary><div class="d-kitnotes"><p>Figma: multiple-select-organism (3273:33904) = multiple-select-atom (3200:7897) + multiple-select-list-molecule (3273:33695)</p><p>Same props as Select; value is an array. 3-F: the tags stay inside the field; as many as fit (at most maxTags, default 5), then &quot;+N&quot;</p><p>with the hidden names as its tooltip. The quiet variant shows &quot;N selected&quot;. List stays open while picking.</p><p>Selected on top: the list opens with the picks first under &quot;Selected&quot; with the count (selectedTitle), then the rest</p><p>(under listTitle, or after a divider, the options' own groups kept); the order is a snapshot on open, nothing moves while it is open.</p><p>searchable (Figma multiple-combobox-organism 3375:17604, SC-14 to SC-17): a search input in the field. The tags show</p><p>until you type; the query replaces them while typing and an empty query brings them back (the picks stay); ✕ clears the query first.</p><p>The list opens on click or tap, typing, ↓ or Alt+↓, never on Tab (<a href="../kit/guide/rules.html#r-14-26">rule 14.26</a>); Space or Enter toggles the active option and the list</p><p>stays open; Backspace in an empty search removes the last pick (Undo toast); the result and picked counts are announced.</p><p>listTitle defaults to &quot;Suggested&quot;, resultsTitle &quot;Results&quot; while typing, emptyTitle, filter(option, query).</p><pre class="d-code"><code>function MultiSelect(props) { return &lt;SelectBase {...props} multi={true} /&gt;; }</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.MultiSelect</code></summary><div class="d-kitnotes"><p>Figma: multiple-select-organism (3273:33904) = multiple-select-atom (3200:7897) + multiple-select-list-molecule (3273:33695)</p><p>Same props as Select; value is an array. 3-F: the tags stay inside the field; as many as fit (at most maxTags, default 5), then &quot;+N&quot;</p><p>with the hidden names as its tooltip. The quiet variant shows &quot;N selected&quot;. List stays open while picking.</p><p>Selected on top: the list opens with the picks first under &quot;Selected&quot; with the count (selectedTitle), then the rest</p><p>(under listTitle, or after a divider, the options' own groups kept); the order is a snapshot on open, nothing moves while it is open.</p><p>searchable (Figma multiple-combobox-organism 3375:17604, SC-14 to SC-17): a search input in the field. The tags show</p><p>until you type; the query replaces them while typing and an empty query brings them back (the picks stay); ✕ clears the query first.</p><p>The list opens on click or tap, typing, ↓ or Alt+↓, never on Tab (<a href="../kit/guide/rules.html#r-14-26">rule 14.26</a>); Space or Enter toggles the active option and the list</p><p>stays open; Backspace in an empty search removes the last pick; the result and picked counts are announced.</p><p>listTitle defaults to &quot;Suggested&quot;, resultsTitle &quot;Results&quot; while typing, emptyTitle, filter(option, query).</p><pre class="d-code"><code>function MultiSelect(props) { return &lt;SelectBase {...props} multi={true} /&gt;; }</code></pre></div></details>
   </section>
 
 
@@ -107,7 +107,7 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>with the hidden names as its tooltip. The quiet variant shows &quot;N selected&quot;. List stays open while picking.</li><li>The list opens on click or tap, typing, ↓ or Alt+↓, never on Tab (<a href="../kit/guide/rules.html#r-14-26">rule 14.26</a>); Space or Enter toggles the active option and the list</li><li>stays open; Backspace in an empty search removes the last pick (Undo toast); the result and picked counts are announced.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>with the hidden names as its tooltip. The quiet variant shows &quot;N selected&quot;. List stays open while picking.</li><li>The list opens on click or tap, typing, ↓ or Alt+↓, never on Tab (<a href="../kit/guide/rules.html#r-14-26">rule 14.26</a>); Space or Enter toggles the active option and the list</li><li>stays open; Backspace in an empty search removes the last pick; the result and picked counts are announced.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
@@ -118,17 +118,17 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170529"></script>
-<script src="../data/components.js?v=202612170529"></script>
+<script src="../data/tokens.js?v=202612171947"></script>
+<script src="../data/components.js?v=202612171947"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170529"></script>
-<script src="../assets/shell.js?v=202612170529"></script>
-<script src="../assets/gallery.js?v=202612170529"></script>
-<script src="../assets/curated.js?v=202612170529"></script>
-<script src="../assets/components.js?v=202612170529"></script>
+<script src="../assets/decided-icons.js?v=202612171947"></script>
+<script src="../assets/shell.js?v=202612171947"></script>
+<script src="../assets/gallery.js?v=202612171947"></script>
+<script src="../assets/curated.js?v=202612171947"></script>
+<script src="../assets/components.js?v=202612171947"></script>
 <script src="../assets/../data/pages/multi-select.js"></script>
-<script src="../assets/component-page.js?v=202612170529"></script>
+<script src="../assets/component-page.js?v=202612171947"></script>
 </body>
 </html>

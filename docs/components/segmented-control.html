@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alloy Design System">
 <meta property="og:title" content="Segmented Control – Alloy Design System">
-<meta property="og:description" content="Picking one of 2–5 always-visible options, usually switching a view mode in a card, drawer or chart header.">
+<meta property="og:description" content="Segmented control: Picking one of 2–5 always-visible options, usually switching a view mode in a card, drawer or chart header.">
 <meta property="og:url" content="https://shinyc01.github.io/catalyst-design-system-2/docs/components/segmented-control.html">
 <meta property="og:image" content="https://shinyc01.github.io/catalyst-design-system-2/docs/assets/share/components--segmented-control.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170529">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<link rel="stylesheet" href="../assets/light.css?v=202612171947">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170529">
-<link rel="stylesheet" href="../assets/components.css?v=202612170529">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612170529">
+<link rel="stylesheet" href="../assets/site.css?v=202612171947">
+<link rel="stylesheet" href="../assets/components.css?v=202612171947">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
 </head>
 <body data-root="../" data-page="segmented-control" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Segmented control</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.SegmentedControl</code></span><span>Figma: segmented-control-organism built from segmented-control-atom</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.1)</span><span><code>IFS.SegmentedControl</code></span><span>Figma: segmented-control-organism built from segmented-control-atom</span></div>
     <p class="d-lead">Picking one of 2–5 always-visible options, usually switching a view mode in a card, drawer or chart header.</p>
     <div id="review-slot" data-component="SegmentedControl"></div>
   </header>
@@ -55,7 +55,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>One of 2–5 options, all visible; not Tabs (peer views of a page).</li><li>Picking one of 2–5 always-visible options, usually switching a view mode in a card, drawer or chart header. Size: <a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>; M is the code default; S only in tight header bars.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>One of many options: use <a href="select.html">Select</a>; typeable or long → <a href="combobox.html">Combobox</a>.</li><li>One of a few labelled options in a form: use <a href="radio.html">Radio</a> / <a href="radio.html#radio-group">RadioGroup</a>.</li><li>Peer views in a page; table filter on a library page: use <a href="tabs.html">Tabs</a>.</li><li>A group of tools on a map or canvas (pick one, or actions): use <a href="tool-group.html">ToolGroup</a>.</li><li>More than 5 options — use <code>single-select-organism</code>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>iconOnly</code> shows each option's icon only, 16 in a square segment, with <code>label</code> as the accessible name and tooltip; M is <code>--size-control-m</code> outside. Used for the chart card's Chart / Table switch (<a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>).</li><li>Narrow (<a href="../kit/guide/rules.html#r-14-6">rule 14.6</a>): with counters it becomes a <a href="select.html">Select</a> (&quot;Label (count)&quot;) below 600; <code>narrowSelect</code> turns this on or off (<a href="data-table.html">DataTable</a> passes <code>false</code> and keeps its own pair). Every option needs <code>label</code> or <code>ariaLabel</code> (console warning otherwise). States: <a href="../kit/guide/rules.html#r-7-1">rule 7.1</a> (selected: the clear fill <code>--color-state-segmented-selected</code>, with its <code>--color-border-strong</code> outline, hover and press keep the fill and the outline).</li><li>2.0.11: icon-only segments name themselves in a Tooltip; <code>o.indicator</code> + <code>o.indicatorLabel</code>; an icon beside a label is 16, as in icon-only segments (SO-U3).</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>One of 2–5 options, all visible; not Tabs (peer views of a page).</li><li>Picking one of 2–5 always-visible options, usually switching a view mode in a card, drawer or chart header. Size: <a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>; M is the code default; S only in tight header bars.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>One of many options: use <a href="select.html">Select</a>; typeable or long → <a href="combobox.html">Combobox</a>.</li><li>One of a few labelled options in a form: use <a href="radio.html">Radio</a> / <a href="radio.html#radio-group">RadioGroup</a>.</li><li>Peer views in a page; table filter on a library page: use <a href="tabs.html">Tabs</a>.</li><li>A group of tools on a map or canvas (pick one, or actions): use <a href="tool-group.html">ToolGroup</a>.</li><li>More than 5 options — use <code>single-select-organism</code>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>iconOnly</code> shows each option's icon only, 16 in a square segment, with <code>label</code> as the accessible name and tooltip; M is <code>--size-control-m</code> outside. Used for the chart card's Chart / Table switch (<a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>).</li><li>Narrow (<a href="../kit/guide/rules.html#r-14-6">rule 14.6</a>): with counters it becomes a <a href="select.html">Select</a> (&quot;Label (count)&quot;) below 600; <code>narrowSelect</code> turns this on or off (<a href="table.html#with-toolbar">DataTable</a> passes <code>false</code> and keeps its own pair). Every option needs <code>label</code> or <code>ariaLabel</code> (console warning otherwise). States: <a href="../kit/guide/rules.html#r-7-1">rule 7.1</a> (selected: the clear fill <code>--color-state-segmented-selected</code>, with its <code>--color-border-strong</code> outline, hover and press keep the fill and the outline).</li><li>2.0.11: icon-only segments name themselves in a Tooltip; <code>o.indicator</code> + <code>o.indicatorLabel</code>; an icon beside a label is 16, as in icon-only segments (SO-U3).</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -85,7 +85,7 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="select.html">Select</a></li><li><a href="data-table.html">DataTable</a></li><li><a href="tabs.html">Tabs</a></li><li><a href="combobox.html">Combobox</a></li><li><a href="radio.html">Radio</a></li><li><a href="tool-group.html">ToolGroup</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-10-2">10.2</a> The chart card</li><li><a href="../kit/guide/rules.html#r-14-6">14.6</a> No table pagination,</li><li><a href="../kit/guide/rules.html#r-14-9">14.9</a> One of each</li><li><a href="../kit/guide/rules.html#r-14-15">14.15</a> Product defaults</li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="select.html">Select</a></li><li><a href="tabs.html">Tabs</a></li><li><a href="combobox.html">Combobox</a></li><li><a href="radio.html">Radio</a></li><li><a href="tool-group.html">ToolGroup</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-10-2">10.2</a> The chart card</li><li><a href="../kit/guide/rules.html#r-14-6">14.6</a> No table pagination,</li><li><a href="../kit/guide/rules.html#r-14-9">14.9</a> One of each</li><li><a href="../kit/guide/rules.html#r-14-15">14.15</a> Product defaults</li></ul></div></div>
   </section>
   </div>
 
@@ -122,17 +122,17 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170529"></script>
-<script src="../data/components.js?v=202612170529"></script>
+<script src="../data/tokens.js?v=202612171947"></script>
+<script src="../data/components.js?v=202612171947"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170529"></script>
-<script src="../assets/shell.js?v=202612170529"></script>
-<script src="../assets/gallery.js?v=202612170529"></script>
-<script src="../assets/curated.js?v=202612170529"></script>
-<script src="../assets/components.js?v=202612170529"></script>
+<script src="../assets/decided-icons.js?v=202612171947"></script>
+<script src="../assets/shell.js?v=202612171947"></script>
+<script src="../assets/gallery.js?v=202612171947"></script>
+<script src="../assets/curated.js?v=202612171947"></script>
+<script src="../assets/components.js?v=202612171947"></script>
 <script src="../assets/../data/pages/segmented-control.js"></script>
-<script src="../assets/component-page.js?v=202612170529"></script>
+<script src="../assets/component-page.js?v=202612171947"></script>
 </body>
 </html>

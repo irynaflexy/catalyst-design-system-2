@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170529">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<link rel="stylesheet" href="../assets/light.css?v=202612171947">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170529">
-<link rel="stylesheet" href="../assets/components.css?v=202612170529">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612170529">
+<link rel="stylesheet" href="../assets/site.css?v=202612171947">
+<link rel="stylesheet" href="../assets/components.css?v=202612171947">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
 </head>
 <body data-root="../" data-page="avatar" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#data-display">6 · Data display</a></div>
     <h1>Avatar</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.Avatar</code></span><span>Figma: avatar-atom</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.1)</span><span><code>IFS.Avatar</code></span><span>Figma: avatar-atom</span></div>
     <p class="d-lead">A person, shown as initials or a photo, or Cooper; optionally with a status.</p>
     <div id="review-slot" data-component="Avatar"></div>
   </header>
@@ -92,8 +92,8 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>initials</code></td><td><span class="d-softer">—</span></td><td>(Figma Label, e.g. &quot;UN&quot;) or name (initials derived)</td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td>initials derived</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(the job role, no longer passed on as a native title). tooltip={false} where the name is already written beside the avatar.</td></tr><tr><td><code>tooltip</code></td><td><code>true</code></td><td>{false} where the name is already written beside the avatar.</td></tr><tr><td><code>type</code></td><td><code>black</code></td><td>black|red|dark-orange|orange|yellow|brown|dark-blue|blue|light-blue|green|lime|dark-purple|purple|light-purple|dark-pink|light-pink|image|awaiting|cooper|inactive|loading or &quot;auto&quot; (picks a collaboration colour from the name)</td></tr><tr><td><code>src</code></td><td><span class="d-softer">—</span></td><td>Type=Image</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>xxs (16)|xs (20)|s (24)|m (32)|l (40)|xl (56)</td></tr><tr><td><code>status</code></td><td><span class="d-softer">—</span></td><td>risk-atom type check|online|offline|warning|error (Figma show-status, absent = hidden)</td></tr><tr><td><code>statusLabel</code></td><td><span class="d-softer">—</span></td><td>renames the word (<a href="../kit/guide/rules.html#r-11-8">rule 11.8</a>).</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>makes it a button with Figma Hover/Pressed/Focus states.</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Avatar</code></summary><div class="d-kitnotes"><p>Figma: avatar-atom (260:17144) + avatar-organism (260:19923)</p><p>Props: initials (Figma Label, e.g. &quot;UN&quot;) or name (initials derived), size xxs (16)|xs (20)|s (24)|m (32)|l (40)|xl (56),</p><p>type black|red|dark-orange|orange|yellow|brown|dark-blue|blue|light-blue|green|lime|dark-purple|purple|light-purple|dark-pink|light-pink|image|awaiting|cooper|inactive|loading</p><p>or &quot;auto&quot; (picks a collaboration colour from the name), src (Type=Image), status = risk-atom type check|online|offline|warning|error (Figma show-status, absent = hidden),</p><p>onClick makes it a button with Figma Hover/Pressed/Focus states. Several people in a row: IFS.AvatarGroup (below, DD-U1 + DD-A2).</p><p>DD-2 B: an avatar with a name shows the kit Tooltip &quot;Name · Job role&quot; on hover (and keyboard focus when clickable), from the same</p><p>person data the collaborator row uses: name and title (the job role, no longer passed on as a native title). tooltip={false} where the name</p><p>is already written beside the avatar. No native title on clickable avatars.</p><p>DD-3 B: the status goes into the accessible name (&quot;Aubrey Larkin, online&quot;); statusLabel renames the word (<a href="../kit/guide/rules.html#r-11-8">rule 11.8</a>). Nothing</p><p>changes on screen. 7-V2 B: a clickable avatar darkens on hover (--color-overlay-avatar-hover, data.css).</p><pre class="d-code"><code>function Avatar({ initials, name, title: role, tooltip = true, type = 'black', src, size = 'm', status, statusLabel, state, onClick, label, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>initials</code></td><td><span class="d-softer">—</span></td><td>(Figma Label, e.g. &quot;UN&quot;) or name (initials derived)</td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td>initials derived</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(the job role, no longer passed on as a native title). tooltip={false} where the name is already written beside the avatar.</td></tr><tr><td><code>tooltip</code></td><td><code>true</code></td><td>{false} where the name is already written beside the avatar.</td></tr><tr><td><code>type</code></td><td><code>black</code></td><td>black|red|dark-orange|orange|yellow|brown|dark-blue|blue|light-blue|green|lime|dark-purple|purple|light-purple|dark-pink|light-pink|image|awaiting|cooper|inactive|loading or &quot;auto&quot; (picks a collaboration colour from the name)</td></tr><tr><td><code>src</code></td><td><span class="d-softer">—</span></td><td>Type=Image</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>xxs (16)|xs (20)|s (24)|m (32)|l (40)|xl (56)</td></tr><tr><td><code>status</code></td><td><span class="d-softer">—</span></td><td>risk-atom type check|online|offline|warning|error (Figma show-status, absent = hidden)</td></tr><tr><td><code>statusLabel</code></td><td><span class="d-softer">—</span></td><td>renames the word (<a href="../kit/guide/rules.html#r-11-8">rule 11.8</a>).</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>makes it a button with Figma Hover/Pressed/Focus states.</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>tooltipProps</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>'aria-haspopup'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>'aria-expanded'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>'data-state'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Avatar</code></summary><div class="d-kitnotes"><p>Figma: avatar-atom (260:17144) + avatar-organism (260:19923)</p><p>Props: initials (Figma Label, e.g. &quot;UN&quot;) or name (initials derived), size xxs (16)|xs (20)|s (24)|m (32)|l (40)|xl (56),</p><p>type black|red|dark-orange|orange|yellow|brown|dark-blue|blue|light-blue|green|lime|dark-purple|purple|light-purple|dark-pink|light-pink|image|awaiting|cooper|inactive|loading</p><p>or &quot;auto&quot; (picks a collaboration colour from the name), src (Type=Image), status = risk-atom type check|online|offline|warning|error (Figma show-status, absent = hidden),</p><p>onClick makes it a button with Figma Hover/Pressed/Focus states. Several people in a row: IFS.AvatarGroup (below, DD-U1 + DD-A2).</p><p>DD-2 B: an avatar with a name shows the kit Tooltip &quot;Name · Job role&quot; on hover (and keyboard focus when clickable), from the same</p><p>person data the collaborator row uses: name and title (the job role, no longer passed on as a native title). tooltip={false} where the name</p><p>is already written beside the avatar. No native title on clickable avatars.</p><p>DD-3 B: the status goes into the accessible name (&quot;Aubrey Larkin, online&quot;); statusLabel renames the word (<a href="../kit/guide/rules.html#r-11-8">rule 11.8</a>). Nothing</p><p>changes on screen. 7-V2 B: a clickable avatar darkens on hover (--color-overlay-avatar-hover, data.css).</p><pre class="d-code"><code>function Avatar({ initials, name, title: role, tooltip = true, type = 'black', src, size = 'm', status, statusLabel, state, onClick, label, tooltipProps, className, 'aria-haspopup': hasPopup, 'aria-expanded': expanded, 'data-state': triggerState, ...rest }) { // as a Menu trigger: these three go on the button itself (WCAG 4.1.2)</code></pre></div></details>
   </section>
 
 
@@ -117,17 +117,17 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170529"></script>
-<script src="../data/components.js?v=202612170529"></script>
+<script src="../data/tokens.js?v=202612171947"></script>
+<script src="../data/components.js?v=202612171947"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170529"></script>
-<script src="../assets/shell.js?v=202612170529"></script>
-<script src="../assets/gallery.js?v=202612170529"></script>
-<script src="../assets/curated.js?v=202612170529"></script>
-<script src="../assets/components.js?v=202612170529"></script>
+<script src="../assets/decided-icons.js?v=202612171947"></script>
+<script src="../assets/shell.js?v=202612171947"></script>
+<script src="../assets/gallery.js?v=202612171947"></script>
+<script src="../assets/curated.js?v=202612171947"></script>
+<script src="../assets/components.js?v=202612171947"></script>
 <script src="../assets/../data/pages/avatar.js"></script>
-<script src="../assets/component-page.js?v=202612170529"></script>
+<script src="../assets/component-page.js?v=202612171947"></script>
 </body>
 </html>

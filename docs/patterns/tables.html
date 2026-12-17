@@ -18,15 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170529">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<link rel="stylesheet" href="../assets/light.css?v=202612171947">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170529">
-<link rel="stylesheet" href="../assets/components.css?v=202612170529">
-<link rel="stylesheet" href="../assets/patterns.css?v=202612170529">
-<link rel="stylesheet" href="../assets/guide.css?v=202612170529">
+<link rel="stylesheet" href="../assets/site.css?v=202612171947">
+<link rel="stylesheet" href="../assets/components.css?v=202612171947">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612171947">
+<link rel="stylesheet" href="../assets/guide.css?v=202612171947">
 </head>
 <body data-root="../" data-page="tables" data-section="patterns">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
 <h2 id="the-pattern"><a class="d-anchor" href="#the-pattern">The pattern</a></h2>
 <p>Live at real size inside the app frame, with <b>Open full screen</b>.</p>
 <h2 id="parts"><a class="d-anchor" href="#parts">Parts</a></h2>
-<ol class="d-list d-list--num"><li><b>Table card</b> (<a href="../components/data-table.html"><code>DataTable</code></a>, or <a href="../components/table.html"><code>Table</code></a> inside a page). Fills the content width; never narrower.</li><li><b>Title and tabs with counts</b> (<a href="../components/page-header.html"><code>PageHeader</code></a> tabs on a library page, <a href="../components/segmented-control.html"><code>SegmentedControl</code></a> M inside a card). The main filter.</li><li><b>Search</b> (Cooper search on library tables, plain search elsewhere).</li><li><b>Header row</b>. One header per column, sticky. Sort on date and number columns, one column at a time; column filters apply at once (<a href="../kit/guide/rules.html#r-14-5">rule 14.5</a>).</li><li><b>Rows</b>. One cell per column. The name column fills the rest and is at least 240; numbers and money are end-aligned with their header.</li><li><b>Row actions</b>. Preview, ⋯ menu, follow, on the end of the row.</li><li><b>Batch bar</b>. Shows when rows are selected: Export, Archive, Delete, each with Undo.</li></ol>
+<ol class="d-list d-list--num"><li><b>Table card</b> (<a href="../components/table.html#with-toolbar"><code>DataTable</code></a>, or <a href="../components/table.html"><code>Table</code></a> inside a page). Fills the content width; never narrower.</li><li><b>Title and tabs with counts</b> (<a href="../components/page-header.html"><code>PageHeader</code></a> tabs on a library page, <a href="../components/segmented-control.html"><code>SegmentedControl</code></a> M inside a card). The main filter.</li><li><b>Search</b> (Cooper search on library tables, plain search elsewhere).</li><li><b>Header row</b>. One header per column, sticky. Sort on date and number columns, one column at a time; column filters apply at once (<a href="../kit/guide/rules.html#r-14-5">rule 14.5</a>).</li><li><b>Rows</b>. One cell per column. The name column fills the rest and is at least 240; numbers and money are end-aligned with their header.</li><li><b>Row actions</b>. Preview, ⋯ menu, follow, on the end of the row.</li><li><b>Batch bar</b>. Shows when rows are selected: Export, Archive, Delete, each with Undo.</li></ol>
 <h2 id="kinds"><a class="d-anchor" href="#kinds">Kinds</a></h2>
 <div class="d-table-wrap"><table class="d-table d-guide__table"><thead><tr><th scope="col">Kind</th><th scope="col">Where</th><th scope="col">What it adds</th></tr></thead><tbody><tr><td>Library table</td><td>Value › Value frameworks (<code>#library</code>)</td><td>Tabs with counts, Cooper search, column filters, rename, ⋯ menu, selection and batch bar</td></tr><tr><td>Ranked table</td><td>Build › Idea Pad (<code>#ideas</code>)</td><td>Pins, drag to re-rank (and keyboard), collaboration badges, preview in a push panel, rows load as you scroll</td></tr><tr><td>Static tables in a record</td><td>Plan › one investment (<code>#investment</code>)</td><td>Fixed-height 600 cards with Show more; expandable rows one level deep</td></tr><tr><td>Grouped table</td><td>Approvals (<code>#approvals</code>)</td><td>Groups open, folded or locked</td></tr><tr><td>Editable table</td><td>Budget tab</td><td><code>editable</code> columns (2.1.1, F-11; DD-12: no ✓ / ✕ in the cell)</td></tr><tr><td>Currency column</td><td>Budget, Cost, Value</td><td><code>kind: 'currency'</code> (2.1.1, F-14)</td></tr></tbody></table></div>
 <h2 id="how-it-works"><a class="d-anchor" href="#how-it-works">How it works</a></h2>
@@ -63,23 +63,24 @@
 <h2 id="rules"><a class="d-anchor" href="#rules">Rules</a></h2>
 <p>3.22, 3.23, 8.32, 14.5, 14.6, 14.7, 14.12.</p>
 <h2 id="related-and-later"><a class="d-anchor" href="#related-and-later">Related and later</a></h2>
-<p><b>Related:</b> Global search, Activity. Components: <a href="../components/data-table.html"><code>DataTable</code></a>, <a href="../components/table.html"><code>Table</code></a>, <code>TableToolbar</code>, <code>ColumnFilter</code>, <a href="../components/record-preview.html"><code>RecordPreview</code></a>.</p>
+<p><b>Related:</b> Global search, Activity. Components: <a href="../components/table.html#with-toolbar"><code>DataTable</code></a>, <a href="../components/table.html"><code>Table</code></a>, <a href="../components/table.html#table-toolbar"><code>TableToolbar</code></a>, <a href="../components/table.html#column-filter"><code>ColumnFilter</code></a>, <a href="../patterns/tables.html#part-record-preview"><code>RecordPreview</code></a>.</p>
 <p><b>Later (Backlog):</b> the Columns drawer (show, hide and reorder columns), column resize, a pinned first column, a totals row, export to CSV or Excel, virtual scrolling, saved views, columns folding under the row on narrow screens.</p></div>
     <p class="d-soft d-guide__src">From the kit’s <code>guide/patterns/table.md</code>; the kit’s file is the source.</p>
-    <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+    <!-- @all-parts --><section class="d-section" aria-labelledby="all-parts"><h2 id="all-parts">All parts</h2><p class="d-soft">The working parts of this pattern. They are used inside it, not placed on their own; each keeps its code name in the kit.</p><div class="d-part" id="part-truncated-text"><h3>Truncated text <code>IFS.TruncatedText</code></h3><p class="d-soft">A long name that shortens to fit, with the full name in a tooltip.</p><details class="d-code-more"><summary>Props</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>full text (string)</td></tr><tr><td><code>mode</code></td><td><code>end</code></td><td>end|middle|start|wrap|segment (a table-level, per-tenant setting)</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>tooltip</code></td><td><code>true</code></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div></details></div><div class="d-part" id="part-filter-panel"><h3>Filter panel <code>IFS.FilterPanel</code></h3><p class="d-soft">The filter surface for a map or a special table that needs filters beyond its columns (<a href="../kit/guide/rules.html#r-14-5">rule 14.5</a>, tables filter with their column filters).</p><details class="d-code-more"><summary>How it behaves</summary><ul class="d-list d-soft"><li>Kinds: <code>column</code> (the column filter, same props as <a href="../components/table.html#column-filter"><code>ColumnFilter</code></a>, SO-U5) · <code>simple</code> (chips, instant, &quot;All&quot; first) · <code>categories</code> (labelled chip groups, instant: groups combine as AND, multi groups as OR, a single group returns to its <code>defaultValue</code> such as Sort by &quot;Newest&quot;, an active group has its own ✕, a group with <code>kind: 'sort'</code> is a sort, not a filter: it never adds to the count) · <code>fields</code> (instant, was deferred, SO-18: <code>children(values, set, errors)</code> draws the fields, a pick applies at once, a typed value on Enter or leaving the field, <code>validate</code> errors show and keep an invalid value from applying, Enter moves focus to the first, <a href="../kit/guide/rules.html#r-14-4">rule 14.4</a>, no Apply or Reset).</li><li>Common: header with the count (filter values only, sorts never count) and Clear all, a scrolling body under the fixed header with edge shadows (<code>maxHeight</code>), the count and <code>resultCount</code> said politely.</li></ul></details></div><div class="d-part" id="part-record-preview"><h3>Record preview <code>IFS.RecordPreview</code></h3><p class="d-soft">A side panel with a record’s details, opened from a table row.</p><details class="d-code-more"><summary>Props</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td>record code</td></tr><tr><td><code>onDetails</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>preview content</td></tr><tr><td><code>width</code></td><td><code>var(--layout-region-panel)</code></td><td>default 380</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details></div></section><!-- /@all-parts -->
+  <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170529"></script>
-<script src="../data/components.js?v=202612170529"></script>
+<script src="../data/tokens.js?v=202612171947"></script>
+<script src="../data/components.js?v=202612171947"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170529"></script>
-<script src="../assets/shell.js?v=202612170529"></script>
-<script src="../assets/gallery.js?v=202612170529"></script>
-<script src="../assets/components.js?v=202612170529"></script>
-<script src="../assets/patterns.js?v=202612170529"></script>
+<script src="../assets/decided-icons.js?v=202612171947"></script>
+<script src="../assets/shell.js?v=202612171947"></script>
+<script src="../assets/gallery.js?v=202612171947"></script>
+<script src="../assets/components.js?v=202612171947"></script>
+<script src="../assets/patterns.js?v=202612171947"></script>
 </body>
 </html>
