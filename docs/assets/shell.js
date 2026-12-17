@@ -309,7 +309,7 @@
   const actions = h(React.Fragment, null,
     h(IFS.IconButton, { icon: 'system-search', label: 'Search the docs', size: 's', onClick: openSearch, 'aria-keyshortcuts': isMac ? 'Meta+K /' : 'Control+K /' }),
     h(SettingsDialog),
-    reviewAllowed ? h(ReviewSwitch) : null, h('span', { className: 'd-version' }, h(IFS.Badge, { color: 'white', size: 's' }, KIT_VERSION)));
+    reviewAllowed ? h(ReviewSwitch) : null);
   ReactDOM.createRoot(top).render(h(IFS.NavBar, { stages, value: SECTION, logo, actions, collapseBelow: 1180 }));
 
   /* Link cards (owner Dec 15): a <ul class="d-cards"> of <li><a href>Title</a><span>Description</span></li> shows each item as the
@@ -395,8 +395,16 @@
   }
   document.querySelectorAll('[data-token-words]').forEach(el => { const w = tokenWords(el.dataset.tokenWords); if (w) el.textContent = w; });
 
-  // Foundation pages: replace their per-page GitHub-issues feedback link with the launch wording (the form is on the roadmap).
-  document.querySelectorAll('.d-foot a[href$="/issues"]').forEach(a => { const d = document.createElement('div'); d.textContent = 'Feedback on this page: message the design system team. A feedback form is on the roadmap.'; a.parentElement.replaceWith(d); });
+  // One footer on every page (owner Dec 17): the IFS Copperleaf logo on the start, the kit line on the end.
+  // Inner pages carry a .d-foot, the home page a .lp-foot; both get the same content.
+  document.querySelectorAll('.d-foot, .lp-foot__brand').forEach(el => {
+    const foot = el.classList.contains('d-foot') ? el : null;
+    if (foot) foot.innerHTML = '<div class="d-foot__brand"></div><div>Every example on this site is drawn live by the coded kit.</div>';
+    const brand = foot ? foot.firstChild : el;
+    brand.textContent = '';
+    const logo = document.createElement('span'); logo.className = 'd-foot__logo'; brand.append(logo);
+    ReactDOM.createRoot(logo).render(h(IFS.Logo, { height: 24 }));
+  });
 
   /* Rule cards (owner Dec 16): each <li> of a <ul class="d-rulelist"> (<a>Rule n</a> then the rule text) shows as the kit's content
      card, stacked: the rule link is the title, the text (with its code and links) the description. The plain list stays in the HTML

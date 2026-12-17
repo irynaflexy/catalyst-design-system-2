@@ -104,7 +104,7 @@ body:not(.d-ready) .d-content { visibility: hidden; animation: d-show 0s linear 
 /* Side nav sections (owner Dec 17): a soft line between sections, the same visual gap above and below it (the last row already brings its own room below the text), so each section reads as its own group */
 .d-nav .ifs-sidenav__section + .ifs-sidenav__section { padding-block-start: var(--space-200); border-block-start: var(--border-width-default) solid var(--color-border-soft); }
 /* The bar's actions slot: theme and density from md up, the settings menu below; the version badge from sm up */
-.d-top .d-wide, .d-top .d-version { display: inline-flex; }
+.d-top .d-wide { display: inline-flex; }
 .d-top .d-narrow { display: none; }
 @media (max-width: 1023.98px) {
   .d-top .d-wide { display: none; }
@@ -118,7 +118,6 @@ body:not(.d-ready) .d-content { visibility: hidden; animation: d-show 0s linear 
     inset-inline-start: 0; inline-size: var(--layout-region-sidenav); background: var(--color-surface-page); }
   [dir="rtl"] .d-nav > .ifs-sidenav:not(.ifs-sidenav--collapsed) { box-shadow: inset var(--border-width-default) 0 0 var(--color-border-soft), var(--elevation-floating-shadow); }
 }
-@media (max-width: 599.98px) { .d-top .d-version { display: none; } }
 /* Light: the kit SideNav is see-through but its sticky title keeps the 85% white overlay, which reads as a box; match the page */
 /* Current page: the kit's current state (rule 7.1): white 10 fill + a 1px strong line on the start edge, clipped by the corners */
 /* ltr: background-position has no start/end keyword, so RTL flips it here */
@@ -268,7 +267,10 @@ pre.d-code b { color: var(--color-text); font-weight: var(--font-weight-medium);
 a.d-card:hover { background: var(--color-surface-raised-hover); }
 .d-card b { font: var(--font-heading-h4-semibold); }
 .d-card span { color: var(--color-text-softer); font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
-.d-foot { display: flex; flex-direction: column; gap: var(--space-200); padding-block-start: var(--space-600); box-shadow: inset 0 var(--border-width-default) 0 var(--color-border-soft); color: var(--color-text-softer); font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
+.d-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-200) var(--space-600); padding-block-start: var(--space-600); box-shadow: inset 0 var(--border-width-default) 0 var(--color-border-soft); color: var(--color-text-softer); font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
+/* Footer brand (owner Dec 17): the logo, the same on the home page and every inner page. */
+.d-foot__brand, .lp-foot__brand { display: flex; align-items: center; gap: var(--space-300); color: var(--color-text-soft); }
+.d-foot__logo { display: inline-flex; color: var(--color-icon); }
 
 /* Token explorer */
 .d-tx-controls { display: flex; flex-direction: column; gap: var(--space-400); position: sticky; inset-block-start: var(--layout-global-header-height); z-index: var(--z-index-sticky); padding-block: var(--space-400); background: var(--color-surface-page); }
