@@ -40,10 +40,10 @@ const money = v => IFS.format.money(v, { unit: 'M' });
 const forecast = [{ label: 'FY27', value: 0.4e6 }, { label: 'FY28', value: 1.8e6 }, { label: 'FY29', value: 1.3e6 }, { label: 'FY30', value: 2.1e6 }, { label: 'FY31', value: 0.9e6 }];
 const valueBy = [{ label: 'Reliability', value: 2.9e6 }, { label: 'Wildfire risk', value: 2.2e6 }, { label: 'Safety', value: 0.8e6 }, { label: 'Opex savings', value: 0.7e6 }, { label: 'Compliance', value: 0.3e6 }];
 const STATS = [
-  { size: 'm', descriptionPosition: 'inline', title: 'Benefit-cost ratio', value: '2.1', description: 'Benefit per $1 spent' },
-  { size: 'm', descriptionPosition: 'inline', title: 'Estimated cost', value: '$6.5M', description: 'Expected delivery cost' },
-  { size: 'm', descriptionPosition: 'inline', title: 'Investment value', value: '$13.7M', description: 'Total expected value' },
-  { size: 'm', descriptionPosition: 'inline', title: 'Baseline risk', value: '$9.8M', description: 'Risk before the work' },
+  { size: 'm', descriptionPosition: 'inline', title: 'Benefit-cost ratio', value: IFS.format.number(2.1, { decimals: 1 }), description: 'Benefit per $1 spent' },
+  { size: 'm', descriptionPosition: 'inline', title: 'Estimated cost', value: IFS.format.money(6.5e6), description: 'Expected delivery cost' },
+  { size: 'm', descriptionPosition: 'inline', title: 'Investment value', value: IFS.format.money(13.7e6), description: 'Total expected value' },
+  { size: 'm', descriptionPosition: 'inline', title: 'Baseline risk', value: IFS.format.money(9.8e6), description: 'Risk before the work' },
 ];
 const Text = ({ children }) => <p className="t-body-l-regular body-text">{children}</p>;
 
@@ -59,7 +59,7 @@ function FlakyValue() {
 
 const BASE = {
   metrics: { kind: 'metrics', title: 'Metrics', render: () => <IFS.Card kind="stat" cards={STATS} /> },
-  details: { kind: 'text', title: 'Investment details', render: () => <IFS.ReadinessFacts rows={[['Name', 'Northern overhead line renewal'], ['Code', 'INV-27-0315'], ['Type', 'Capital replacement'], ['Portfolio', 'FY27–28 distribution capital']]} /> },
+  details: { kind: 'text', title: 'Investment details', render: () => <IFS.ReadinessFacts rows={[['Name', 'Northern overhead line renewal'], ['Code', 'INV-27-0315'], ['Type', 'Capital replacement'], ['Portfolio', 'FY27–FY28 distribution capital']]} /> },
   summary: { kind: 'text', title: 'Problem statement', render: () => <Text>About 40% of the overhead lines in the northern service area are past their design life, and wildfire risk there has doubled since 2021.</Text> },
   forecast: { kind: 'chart', title: 'Yearly forecast', bare: true, render: () => <IFS.ColumnChart data={forecast} valueLabel="Forecast" format={money} height={220} /> },
   value: { kind: 'chart', title: 'Investment value by measure', bare: true, render: () => <FlakyValue /> },
@@ -68,7 +68,7 @@ const CATALOG = [
   { id: 'split', kind: 'chart', bare: true, preview: 'strategic-objectives', title: 'Capital and opex by year', description: 'Projected spend split into capital and opex.', previewTitle: 'Capital and opex by year',
     render: () => <IFS.StackedColumnChart format={money} height={220} data={forecast.map(f => ({ label: f.label, capital: f.value * 0.7, opex: f.value * 0.3 }))} series={[{ key: 'capital', label: 'Capital' }, { key: 'opex', label: 'Opex' }]} /> },
   { id: 'share', kind: 'chart', bare: true, preview: 'framework-coverage', title: 'Value share', description: 'Each measure’s share of the total value.', previewTitle: 'Value share',
-    render: () => <IFS.PieChart donut height={220} centerValue="$6.9M" centerLabel="total value" valueLabel="Value" data={valueBy.map((v, i) => ({ ...v, color: ['muted-purple', 'teal', 'steel-blue', 'deep-green', 'rose'][i] }))} /> },
+    render: () => <IFS.PieChart donut height={220} centerValue={IFS.format.money(6.9e6)} centerLabel="total value" valueLabel="Value" data={valueBy.map((v, i) => ({ ...v }))} /> },
   { id: 'spans', kind: 'wide', preview: 'portfolio', title: 'Highest-risk spans', description: 'The line spans with the highest risk score.', previewTitle: 'Highest-risk spans',
     render: () => <IFS.Table columns={[{ key: 'span', title: 'Span' }, { key: 'risk', title: 'Risk score', type: 'number' }, { key: 'age', title: 'Age (years)', type: 'number' }]}
       rows={[{ id: 1, span: 'N-114 to N-121', risk: 92, age: 58 }, { id: 2, span: 'N-207 to N-210', risk: 88, age: 61 }, { id: 3, span: 'N-033 to N-040', risk: 81, age: 49 }]} /> },
@@ -79,9 +79,9 @@ const CATALOG = [
 const REPORT_WIDGETS = {
   summary: { kind: 'text', title: 'Summary', render: () => <Text>Portfolio value rose 3.6% this edition. Wildfire work leads the gain; one executing investment needs a review.</Text> },
   metrics: { kind: 'metrics', title: 'Metrics', render: () => <IFS.Card kind="stat" cards={[
-    { size: 'm', descriptionPosition: 'inline', title: 'Investments re-scored', value: '1,284', description: '301 gained · 402 lost' },
-    { size: 'm', descriptionPosition: 'inline', title: 'Tier changes', value: '612', description: '41 gained · 27 lost' },
-    { size: 'm', descriptionPosition: 'inline', title: 'Flags', value: '1', description: 'Executing investment' }]} /> },
+    { size: 'm', descriptionPosition: 'inline', title: 'Investments re-scored', value: IFS.format.number(1284), description: '301 gained, 402 lost' },
+    { size: 'm', descriptionPosition: 'inline', title: 'Planning group changes', value: IFS.format.number(612), description: '41 gained, 27 lost' },
+    { size: 'm', descriptionPosition: 'inline', title: 'Flags', value: IFS.format.number(1), description: 'Executing investment' }]} /> },
   reliability: { kind: 'text', title: 'Reliability', render: () => <Text>Reliability gained 4 points of value share since edition 8, led by the northern line renewal.</Text> },
   peer: { kind: 'text', title: 'Peer position', render: () => <Text>Upper half on reliability value per dollar among 24 opted-in utilities.</Text> },
   exec: { kind: 'chart', title: 'Execution by objective', bare: true, render: () => <IFS.BarChart data={[{ label: 'Reliability', value: 41 }, { label: 'Wildfire', value: 36 }, { label: 'Safety', value: 30 }]} valueLabel="Executing %" format={v => `${v}%`} height={180} /> },
@@ -147,7 +147,7 @@ function Dashboard({ empty, onSettings }) {
   };
   const onRemove = id => { const w = CATALOG.find(x => x.id === id); if (w) setCatalog(c => (c.some(x => x.id === id) ? c : [...c, w])); };
   const isEmpty = layout.sections[0].rows.length === 0;
-  const publish = () => { setDraft(false); setDrawer(false); IFS.toast({ title: 'Investment published. The layout is now read-only.' }); };
+  const publish = () => { setDraft(false); setDrawer(false); IFS.toast({ title: 'Investment published', description: 'The layout is read-only now.' }); };
 
   return (<>
     <AppShell title="Investment overview" module="Build"
@@ -155,9 +155,9 @@ function Dashboard({ empty, onSettings }) {
       sideNav={<SideNav title="Investment" items={[{ id: 'overview', label: 'Investment overview' }, { id: 'alternatives', label: 'Alternatives' }, { id: 'forecast', label: 'Forecast' }, { id: 'documents', label: 'Documents' }]}
         value="overview" onSelect={id => id !== 'overview' && notHere('That page')} />}
       header={<EntityHeader title="Northern overhead line renewal" id="INV-27-0315" onBack={() => notHere('The investments list')} backLabel="Back to Investments"
-        status={<Indicator type={draft ? 'purple' : 'success'} size="xs">{draft ? 'Draft' : 'Active'}</Indicator>}
+        status={<Indicator type={draft ? 'neutral' : 'success'} size="xs">{draft ? 'Draft' : 'Active'}</Indicator>}
         primaryAction={draft ? <Button type="primary" size="s" onClick={publish}>Publish</Button>
-          : <Button type="secondary" size="s" onClick={() => { setDraft(true); IFS.toast({ title: 'Draft created. You can change the layout.' }); }}>Create draft</Button>} />}
+          : <Button type="secondary" size="s" onClick={() => { setDraft(true); IFS.toast({ title: 'Draft created', description: 'You can change the layout.' }); }}>Create draft</Button>} />}
       bottom={<ContextBar documents={{ label: '8 documents', icon: 'system-file', onClick: () => notHere('The documents list') }} onUpload={draft ? () => notHere('Upload') : undefined}
         prompts={['Suggest a chart for the risk drivers', 'What’s missing from this overview?']} showPrompts={cooper === 'closed'} showCooper={cooper === 'closed'}
         onPrompt={p => chat.current && chat.current.send(p)} onCooper={() => setCooper('bar')} />}>
@@ -166,14 +166,14 @@ function Dashboard({ empty, onSettings }) {
           <div className="page-top">
             <div>
               <h2 className="t-heading-h1-medium">Investment overview</h2>
-              <div className="t-body-m-regular muted">Key numbers, spend and value for this investment</div>
+              <div className="t-body-m-regular muted">Key numbers, spend, and value for this investment</div>
             </div>
             {draft && !isEmpty && <Button type="secondary" size="m" iconLeft="chart" onClick={() => setDrawer(true)}>Widgets</Button>}
           </div>
           {!draft && <InlineNotification type="info" title="This investment is active" closable={false} action="Create draft"
-            onAction={() => { setDraft(true); IFS.toast({ title: 'Draft created. You can change the layout.' }); }}>You can change the layout only in a draft.</InlineNotification>}
+            onAction={() => { setDraft(true); IFS.toast({ title: 'Draft created', description: 'You can change the layout.' }); }}>You can change the layout only in a draft.</InlineNotification>}
           {isEmpty
-            ? <RegionState cause="first-run" size="full" heading="Build this overview from widgets" body="Add charts, tables and notes. You can move and resize them later."
+            ? <RegionState cause="first-run" size="full" heading="Build this overview from widgets" body="Add charts, tables, and notes. You can move and resize them later."
                 primaryAction={draft ? { label: 'Add widgets', onClick: () => setDrawer(true) } : undefined} />
             : <WidgetBoard value={layout} onChange={setLayout} widgets={widgets} editable={draft} onRemove={onRemove}
                 moveMessage={w => `“${w.title}” widget moved`} removeMessage={w => `“${w.title}” widget removed`} external={ext} onExternalDrop={onExternalDrop} />}
@@ -187,7 +187,7 @@ function Dashboard({ empty, onSettings }) {
     </>}
     <div className="cooper-host"><CooperChat size={cooper} onSizeChange={setCooper} apiRef={chat} defaultMode="text"
       answer={q => ({ steps: ['Reading the widget data', 'Choosing a chart'], title: 'Widget change',
-        text: /widget/i.test(q) ? 'I can split this chart into capital and opex. Changing a widget from the chat is not built yet, so nothing on the board has changed.' : 'A stacked column chart of risk by driver would fit the empty space in the last row. Open Widgets to add one.',
+        text: /widget/i.test(q) ? 'I can split this chart into capital and opex. Changing a widget from the chat isn’t built yet, so nothing on the board has changed.' : 'A stacked column chart of risk by driver would fit the empty space in the last row. Open Widgets to add one.',
         sources: [{ label: 'Investment forecast, version 3' }], followUps: ['Which widgets are out of date?'] })} /></div>
     </>
   );
@@ -205,8 +205,8 @@ function Report({ onSettings }) {
       sideNav={<SideNav title="Sections" items={layout.sections.map(s => ({ id: s.id, label: s.title }))} value={sel}
         onSelect={id => { setSel(id); const el = document.querySelector(`[data-wb-section="${id}"]`); el && el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} />}
       header={<EntityHeader title="Weekly portfolio outcomes" id="Edition 9" onBack={() => notHere('The reports list')} backLabel="Back to Reports"
-        status={<Indicator type={draft ? 'purple' : 'success'} size="xs">{draft ? 'Draft' : 'Published'}</Indicator>}
-        primaryAction={draft ? <Button type="primary" size="s" onClick={() => { setDraft(false); IFS.toast({ title: 'Report published. The layout is now read-only.' }); }}>Publish</Button>
+        status={<Indicator type={draft ? 'neutral' : 'success'} size="xs">{draft ? 'Draft' : 'Published'}</Indicator>}
+        primaryAction={draft ? <Button type="primary" size="s" onClick={() => { setDraft(false); IFS.toast({ title: 'Report published', description: 'The layout is read-only now.' }); }}>Publish</Button>
           : <Button type="secondary" size="s" onClick={() => setDraft(true)}>Create draft</Button>} />}
       bottom={<ContextBar documents={{ label: '3 documents', icon: 'system-file', onClick: () => notHere('The documents list') }} prompts={['What needs my review?', 'What changed this edition?']} onPrompt={() => notHere('Cooper on this screen')} onCooper={() => notHere('Cooper on this screen')} />}>
       <div className="page">
