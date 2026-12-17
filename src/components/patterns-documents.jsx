@@ -170,7 +170,7 @@ function VerticalBarChartItem({ segments = [{ value: 1, color: 1 }], value, max,
 }
 
 /* ------------------------------------------------------------------------------------------ */
-// Documents pattern (Patterns › Documents). Rules from the canvas notes: guide/components.md › Pattern: Documents.
+// Documents pattern (Patterns › Documents). Rules from the canvas notes: guide/patterns/documents.md (the pattern page, R16).
 const DOC_FORMATS = ['pdf', 'docx', 'xlsx', 'pptx', 'txt', 'csv'];
 const ext = name => { const m = /\.([^.]+)$/.exec(name || ''); return m ? m[1].toLowerCase() : ''; };
 const fmtSize = b => IFS.format.fileSize(b);
