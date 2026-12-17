@@ -54,6 +54,11 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .gs-row .soft-part{color:var(--color-text-soft)}
 /* Below 860 the stage tabs collapse; the field takes the bar's width (under the nav bar on small screens). */
 @media (max-width: 53.75rem){ .gs{inset-inline-start:var(--layout-page-margin);inset-inline-end:var(--layout-page-margin);width:auto} }
+/* SURFACE PREVIEW (owner Dec 16: never a pitch-black surface; remove after the pick). Now: --color-surface-elevation-1 = black 85 glass over the #0f0f0f page, about #020202.
+   s1: the same glass with a white 8 layer on top (about #171717) · s2: with white 10 (about #1c1c1c) · s3: solid core 120 (#1f1f1f), no see-through */
+.gs--s1 .gs__field,.gs--s1 .ifs-popover{background:linear-gradient(var(--palette-white-alpha-8),var(--palette-white-alpha-8)),var(--palette-black-alpha-85)}
+.gs--s2 .gs__field,.gs--s2 .ifs-popover{background:linear-gradient(var(--palette-white-alpha-10),var(--palette-white-alpha-10)),var(--palette-black-alpha-85)}
+.gs--s3 .gs__field,.gs--s3 .ifs-popover{background:var(--palette-core-120)}
 </style>
 </head>
 <body>
@@ -169,11 +174,13 @@ const PREFIX = Object.fromEntries(TYPES.flatMap(t => t.prefix.map(p => [p, t.key
 const LATENCY = flag('slow') || flag('error') ? 1200 : 120;
 const ago = d => (d === 0 ? 'Updated today' : `Updated ${d} days ago`);
 
-function Highlight({ text, q }) { // the matched part in the text colour, the rest soft (as the kit's SearchCard user-query); no bold (rule 2.8)
-  const ws = words(q).filter(w => w.length > 1);
+function Highlight({ text, q }) { // owner Dec 16: the matched part semibold, all in the text colour (kit .ifs-search-card__match, rule 2.8)
+  // every typed word (filler words like "a" too: the owner's example is "A"), plus its stem; longest first
+  const ws = [...new Set(String(q).trim().split(/\s+/).flatMap(w => [w.toLowerCase(), stem(w.toLowerCase())]).filter(Boolean))].sort((x, y) => y.length - x.length);
   if (!ws.length) return <span>{text}</span>;
-  const re = new RegExp(`(${ws.map(w => w.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')).join('|')})`, 'ig');
-  return <span className="soft-part">{String(text).split(re).map((p, i) => (i % 2 ? <span key={i} className="strong">{p}</span> : p))}</span>;
+  // one letter matches the start of a word ("A" bolds the A in “North substation A”, not every a); longer words match anywhere
+  const re = new RegExp(`(${ws.map(w => { const e = w.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&'); return w.length === 1 ? `(?<![\\p{L}\\p{N}])${e}` : e; }).join('|')})`, 'igu');
+  return <span>{String(text).split(re).map((p, i) => (i % 2 ? <span key={i} className="ifs-search-card__match">{p}</span> : p))}</span>;
 }
 // F-7 A (owner Dec 16): the kit's two-line result row. Line 1: name + ID; line 2: the detail; icon at the start, status at the end.
 function rowItem(r, q) {
@@ -328,10 +335,10 @@ function GlobalSearch({ open, onClose, returnTo }) {
     type !== 'all' && { label: 'Show all types', n: run(q, { ...ctx, type: 'all' }).length, go: () => pickType('all') },
   ].filter(x => x && x.n) : [];
   let idx = 0;
-  const askCooper = q.trim() && <IFS.Button type="cooper" size="m" onClick={() => { IFS.toast({ title: `Opening Cooper with “${q.trim()}”` }); onClose(false); }}>Ask Cooper</IFS.Button>;
   const searchedIn = [type === 'all' ? 'all types' : typeLabel.toLowerCase(), match === 'code' ? 'codes' : match === 'name' ? 'names' : null, fCount ? `${fCount} filter${fCount > 1 ? 's' : ''}` : null].filter(Boolean).join(', ');
 
-  return <div className="gs" ref={boxRef} role="search" aria-label="Global search">
+  const surf = ['s1', 's2', 's3'].find(flag); // SURFACE PREVIEW (owner Dec 16, remove after the pick): #s1 / #s2 / #s3
+  return <div className={`gs${surf ? ' gs--' + surf : ''}`} ref={boxRef} role="search" aria-label="Global search">
     <div className="gs__field">
       <IFS.Search placeholder="Search assets, investments, portfolios, and more" value={q} onChange={onChange} inputRef={inputRef} onKeyDown={onKeyDown}
         scope={TYPE[type] ? TYPE[type].label : null} onScopeRemove={() => pickType('all')}
@@ -398,7 +405,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
                 {widen.length > 0 && <IFS.Stack gap="200"><span className="t-label-m-medium">Widen the search</span>
                   <IFS.Inline gap="200" wrap>{widen.map(w => <IFS.Button key={w.label} type="secondary" size="s" onClick={w.go}>{`${w.label} (${w.n})`}</IFS.Button>)}</IFS.Inline></IFS.Stack>}
               </IFS.Stack>}
-              {q.trim() && (res.state === 'done') && <div>{askCooper}</div>}
+              {/* Ask Cooper row removed for now (owner Dec 16: it sat cut off under the list) */}
             </IFS.Stack>
           </IFS.ScrollArea>
           <hr className="gs__sep" aria-hidden="true" />
