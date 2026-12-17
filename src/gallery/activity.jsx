@@ -141,27 +141,36 @@ export default IFS_GALLERY;
   // UserCard and Collaborator are deprecated (owner Dec 14; each warns once): a row about one person is CollaboratorRow (patterns-collaboration).
 
   IFS_GALLERY.push({ name: 'FileCard', figma: 'file-card (1440:5465) (legacy)', render: () => <>
+    {/* NEUTRAL refined (owner Dec 17): the first look names the parts; the real-looking names come later, in context */}
     <Row label="states / long name (middle truncation) + actions slot">
       <Col w={300}>
-        <Card kind="file" name="2025 Board Planning Present.pdf" date="Jan 15, 2025" onDownload={() => {}} />
-        <Card kind="file" name="2025 Board Planning Present.pdf" date="Jan 15, 2025" onDownload={() => {}} state="hover" />
+        <Card kind="file" name="File name.pdf" date="Date" onDownload={() => {}} />
+        <Card kind="file" name="File name.pdf" date="Date" onDownload={() => {}} state="hover" />
         <Card kind="file" loading />
-        <Card kind="file" name="2025 Board Planning Present.pdf" date="Jan 15, 2025" error onDelete={() => {}} onRetry={() => {}} />
+        <Card kind="file" name="File name.pdf" date="Date" error onDelete={() => {}} onRetry={() => {}} />
       </Col>
       <Col w={300}>
-        <Card kind="file" name="2025 Board Planning Presentation — Strategic Business Case.pdf" date="Jan 15, 2025" onDownload={() => {}} />
-        <Card kind="file" name="2025 Board Planning Presentation — Strategic Business Case.pdf" date="Jan 15, 2025" active
+        <Card kind="file" name="A long file name that is cut in the middle.pdf" date="Date" onDownload={() => {}} />
+        <Card kind="file" name="A long file name that is cut in the middle.pdf" date="Date" active
           actions={<IFS.Menu more label="More actions" items={[{ label: 'Download', icon: 'system-download' }, { label: 'Remove', icon: 'system-trash-delete', destructive: true }]} />} />
+      </Col>
+    </Row>
+    <Row label="in context: a document on an investment">
+      <Col w={300}>
+        <Card kind="file" name="2025 Board Planning Presentation — Strategic Business Case.pdf" date="Jan 15, 2025" onDownload={() => {}} />
       </Col>
     </Row>
   </> });
 
-  const ITEMS = [{ name: '2025 Strategy v2', meta: 'A. Singh · No date set' }];
+  const ITEMS = [{ name: 'Version name', meta: 'Author · Date' }];
   IFS_GALLERY.push({ name: 'VersionCard', figma: 'version-card (2104:4022) (legacy)', render: () => <>
     <Row label="default / hover / loading">
       <Col w={376}><Card kind="version" items={ITEMS} /></Col>
       <Col w={376}><Card kind="version" items={ITEMS} state="hover" /></Col>
       <Col w={376}><Card kind="version" items={ITEMS} loading /></Col>
+    </Row>
+    <Row label="in context: a strategy version">
+      <Col w={376}><Card kind="version" items={[{ name: '2025 Strategy v2', meta: 'A. Singh · No date set' }]} /></Col>
     </Row>
   </> });
 }

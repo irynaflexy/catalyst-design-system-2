@@ -158,7 +158,10 @@ export default IFS_GALLERY;
       <NavBarItem>Default</NavBarItem><NavBarItem state="hover">Hover</NavBarItem><NavBarItem state="pressed">Pressed</NavBarItem>
       <NavBarItem active>Active</NavBarItem><NavBarItem state="focus">Focus</NavBarItem><NavBarItem disabled>Disabled</NavBarItem>
     </Row>
-    <div style={{ width: 1200 }}><NavBar defaultValue="value" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} /></div>
+    {/* NEUTRAL refined (owner Dec 17): the first look is neutral, the labels name the part; the Catalyst stages are the default, shown in context below */}
+    <Row label="neutral pages (stages)"><div style={{ width: 1200 }}><NavBar stages={[{ value: 'p1', label: 'Page 1' }, { value: 'p2', label: 'Page 2' }, { value: 'p3', label: 'Page 3' }]}
+      defaultValue="p1" user={{ initials: 'AB', name: 'User name' }} /></div></Row>
+    <Row label="in context: the Catalyst stages (default)"><div style={{ width: 1200 }}><NavBar defaultValue="value" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} /></div></Row>
   </> });
 
   IFS_GALLERY.push({ name: 'EntityHeader', figma: 'page-header (1588:1971)', render: () => <>

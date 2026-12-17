@@ -594,7 +594,8 @@ function NavBarItem({ active, disabled, href, state, children, className, ...res
 // One bar (2.0.3: replaces NavBarCollapsed and ResponsiveNavBar). It collapses by its own width: below collapseBelow (px,
 // default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton ghost S, A6 Dec 9; was secondary) that
 // opens a Menu of the stages with a check on the current one. The stage value is the same in both looks.
-// Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false; omit = by width),
+// Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A; default = the Catalyst stages; NEUTRAL, owner Dec 17: pass
+// neutral tabs for docs examples, e.g. [{ value: 'p1', label: 'Page 1' }, …], the first look on the site), value / defaultValue / onChange, collapsed (force true/false; omit = by width),
 // collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default "Stages"),
 // logo (node; defaults to IFS.Logo), logoHref / onLogo (owner Dec 16: the logo is a link to Home, rule 14.1; with no logoHref it selects the
 // first stage, Home, like its tab; onLogo(event) replaces that; named “IFS Copperleaf, Home”; a button when there is no address), onSearch, onSettings (M4, owner Dec 17: the settings gear is no longer in the bar; with no userMenu,

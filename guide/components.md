@@ -125,7 +125,7 @@ Notes: Floating vertical overlay on the canvas: plain buttons in a box (Q4, deci
 Use: Building block for `explore-map-button`.
 
 ### explore-map-button · `MapToolbar`, `MapToolCluster`, `MapToolButton`, `MapToolDivider`
-Use: The Explore map's floating tool bar.
+Use: A floating tool bar over a map.
 Notes: Its clusters keep their hairline dividers; a new group of tools is a `ToolGroup` (entry `tool group`). On a map the clusters take map glass (rule 4.2).
 Keyboard (AC-13, Dec 10): one tab stop for the whole stack; ↑ / ↓ move across every cluster, Home / End (WAI-ARIA toolbar, rule 9.15). `zoomInDisabled` / `zoomOutDisabled` at the zoom limit (AC-14: `true` or a reason; the button stays focusable and its tooltip says why). `openPanel` ("layers" | "settings"): Layers and Map settings carry `aria-haspopup="dialog"` + `aria-expanded` and take the open look while their panel is open (AC-A2); `MapToolButton` takes `haspopup` + `expanded` for custom tools.
 
@@ -134,12 +134,12 @@ Use: A group of tools on a map or canvas (3-C, owner Dec 8; no Figma set yet): g
 Don't: Switching a view (use `SegmentedControl`); a single command (an `IconButton`).
 
 ### node-button · `NodeHoverActions`
-Use: Contextual control shown on hover over a framework node; the action depends on node type/state (collapsed → Expand, expanded → Collapse). Acts on that node only.
+Use: Contextual control shown on hover over a canvas node; the action depends on node type/state (collapsed → Expand, expanded → Collapse). Acts on that node only.
 Shown by `NodeCard hoverActions` (AC-15, Dec 10): under the node, lined up with its start (CV-P18 A, owner Dec 17: it never covers the link to the next column or gets cut at the canvas edge; was beside the node on its end side), while the pointer is on the node or the menu and while focus is in the card; a short grace lets the pointer cross the gap; Esc closes it (focus back to the node). Keyboard (AC-16, rule 9.7): one tab stop, ↑ / ↓, Home / End, Enter or Space runs an action. Rows are 24 high (Figma's "32" is a slip, figma-differences).
 Don't: Global toolbar actions.
 
 ### add-node-button · `AddNodeButton`
-Use: Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon. After confirm or cancel, focus goes back to the button (AC-17). `disabled` + `disabledReason`: focusable, the reason in a tooltip and as its description (AC-18, rule 9.10).
+Use: Creating a new (grey, provisional) subnode on a node canvas; confirmed via its check icon. After confirm or cancel, focus goes back to the button (AC-17). `disabled` + `disabledReason`: focusable, the reason in a tooltip and as its description (AC-18, rule 9.10).
 Edge (owner Dec 10, AC-U5; WCAG 1.4.11): the dashed edge at rest is `--color-border-input-strong` (4.04 Dark, 3.54 Light on the page; was `--color-border`, 2.04 / 1.26); hover `--color-border-input-strong-hover`, at least as strong; disabled keeps `--color-border`.
 
 ## Inputs
@@ -331,7 +331,7 @@ Use: Level 2 navigation (what it lists and when it shows: rule 14.19). One sideb
 Build (A8, owner Dec 9): `SideNav` is the shell (title, collapse, sections with `NavSubtitle`, the Content slot); its rows are a `Tree` with no icons, 40 high (`size="m"`, `--size-nav-row`). Items: `{ id, label, href, children, disabled, cooper, action }`; a row with `children` is a group (with `href` its label opens the page and only the caret opens it; without, the whole row opens it); `{ type: 'section', label, action, items }` is a titled section. The Plan folder tree is `SideNav icons size="s"`. `type: 'submenu'` items and `SideNavTree` are deprecated until 3.0 (they warn once). `hasNew` (NV-U2) puts a dot on the collapsed rail's expand button for the rare case that a page inside changed; no default use.
 
 ### Tree · `Tree` (kit-only)
-Use: A tree anywhere: the side nav rows, the Plan folder tree, a tree in a panel or picker. Any depth; `icons` (folder icons, all or none per level: `true`, or an array by depth). Size (B4, owner Dec 9): `s` (default, `--size-control-m` rows) everywhere; `m` (`--size-nav-row`) for a tree next to SideNav rows.
+Use: A tree anywhere: the side nav rows, a folder tree, a tree in a panel or picker. Any depth; `icons` (folder icons, all or none per level: `true`, or an array by depth). Size (B4, owner Dec 9): `s` (default, `--size-control-m` rows) everywhere; `m` (`--size-nav-row`) for a tree next to SideNav rows.
 Folders, two variants (M6f, owner Dec 17): **no page of its own** (an item with `children` and no `href`): the whole row, caret included, is one button that opens and closes it; **its own page** (`children` + `href`): the name opens the page, only the caret opens and closes it.
 Notes: States, caret, indent and guide line: rule 7.1 (nav rows). On a folder with its own page the caret is its own button, as tall as the row (`aria-expanded`, "Expand {name}" / "Collapse {name}"); the folder icon sits `--space-50` low to meet the label's visual centre. Keyboard: in navigation rows are links or buttons and carets are buttons (Tab order); `role="tree"` gives the ARIA tree pattern for a data tree (one tab stop, ↑ ↓ move, → open / in, ← close / up, Home / End, Enter or Space picks).
 
@@ -348,7 +348,7 @@ Don't: Stage or section navigation, or step progress.
 Use: One column label (240×26, e.g. "Enterprise Goals") inside `canvas-header`. Not the mini-map (not in the DS, rule 14.16). Foldable column (CV-P15 C refined, owner Dec 17): a column that folds (more than one node) has one button on its heading, in the same place: pass `expanded` + `onExpandedChange`; closed it is "Expand {name}" (`ecosystem`, the Expand all icon), open "Collapse {name}" (`node`, the Collapse all icon), with `aria-expanded`. Collapse all / Expand all in the canvas controls and the level node's own Expand stay. `action = { icon, label, onClick }` still takes any other single button.
 
 ### canvas-header · `CanvasColumns`
-Use: Column header strip across a framework canvas (Enterprise goals · Value framework · …), placed under the `EntityHeader` on map views. Renamed from `CanvasHeader` (B1, owner Dec 9: it is not a page header); `CanvasHeader` is an alias until 3.0 (warns once). Each column label is a heading (`headingLevel`, default 2; NV-11); a cut name gets the kit Tooltip and is focusable while cut (NV-12); the strip sticks to the top of its scrolling area (NV-13).
+Use: Column header strip across a node canvas (one heading per column), placed under the `EntityHeader` on map views. Renamed from `CanvasHeader` (B1, owner Dec 9: it is not a page header); `CanvasHeader` is an alias until 3.0 (warns once). Each column label is a heading (`headingLevel`, default 2; NV-11); a cut name gets the kit Tooltip and is focusable while cut (NV-12); the strip sticks to the top of its scrolling area (NV-13).
 
 ### sunkey-canvas-header · `Sankey`
 Use: Column header for the Sankey canvas view.
@@ -440,7 +440,7 @@ Motion: slides in from its edge over 200; slides back out in 100; reduced motion
 `actions` (node, Dec 10): header controls before the drawer's own buttons, as on `Panel` (the notification tray's "Mark all as read" + filter).
 
 ### canvas-background · `CanvasBackground`
-Use: The infinite, pannable, zoomable ground plane for map-first and node-graph views (Value framework, Explore map). `commentMode` (CM-P12, owner Dec 17): the comment cursor; a click places a comment instead of panning (`onCommentPlace({ x, y, target })` in world px); Enter on a focused node places it at the node's corner, Enter on the canvas at the middle of the view; Esc calls `onCommentModeChange(false)`; announced on entry. A screen's own `onPointerDown` / `onKeyDown` run first and no longer turn off drag-to-pan (FIX P-20).
+Use: The infinite, pannable, zoomable ground plane for map-first and node-graph views (a node graph, a map). `commentMode` (CM-P12, owner Dec 17): the comment cursor; a click places a comment instead of panning (`onCommentPlace({ x, y, target })` in world px); Enter on a focused node places it at the node's corner, Enter on the canvas at the middle of the view; Esc calls `onCommentModeChange(false)`; announced on entry. A screen's own `onPointerDown` / `onKeyDown` run first and no longer turn off drag-to-pan (FIX P-20).
 
 Links (`CanvasConnector`, 9-L1 C, owner Dec 16): at rest `--color-border-connector` (the lowest step that passes 3:1 on the canvas), highlighted `--color-border-connector-on` (one step stronger); while a path is highlighted the others take `--color-border-connector-dimmed` (two steps lower, below 3:1 on purpose).
 `baseMap` dark | light | imagery (G3): what the map image is, so map glass picks black 40 (matches the theme) or black 85 (doesn't); an `image` with no `baseMap` is undeclared and takes the safe black 85 (rule 4.2).
@@ -546,7 +546,7 @@ Use: Evidence/source behind a Cooper answer. **Order (Q2, owner Dec 16):** the f
 Use: Draggable node in a side list, dropped onto the canvas. A specific component (Figma lists it under Specific; CD-19, Dec 10). `onAdd` (CD-9): Enter, Space or a click places the node without dragging and announces "{title} added to the canvas" (`addedMessage` to change or silence it).
 
 ### node-card · `NodeCard`
-Use: The node on the framework/map canvas — the named exception that earns its own component because of canvas behaviour (drag/connect, map-tied selection).
+Use: The node on a node canvas or map — the named exception that earns its own component because of canvas behaviour (drag/connect, map-tied selection).
 
 Colours (owner Dec 16): node types are categories, not statuses, so solid nodes take the data viz families in palette order, top of the hierarchy first: Framework violet, Goal indigo, Objective azure, Measure teal, Model terracotta (`--color-background-node-*`, the darkest step in both themes; NC-COL E fix 2). Every word on a solid node reads the on-solid roles, with or without a ring, and the tag and count sit on `--color-background-accent-white-soft` (9-N1 B); the caption is `--color-text-on-solid-soft`, core 900 in both themes (9-C2 B). The drag handle is `--color-icon-soft` on neutral nodes and `--color-text-on-solid-soft` on solid nodes (9-N3 C).
 
@@ -721,7 +721,7 @@ Figma refresh (Dec 10): `compact` (the 24-high strip, Figma Expanded=False) and 
 Use: One phase row of the Gantt; building block.
 
 ### timeline-chart-organism · `TimelineChart`
-Use: Gantt: tasks/phases on a time axis (e.g. investment phases across a 5-year plan); shows sequential vs parallel work.
+Use: Gantt: tasks/phases on a time axis (e.g. project phases across several years); shows sequential vs parallel work.
 Notes: A phase row expands and collapses with a caret `IconButton` S; the phase name is plain text, not a button (rule 6.2).
 Figma refresh (Dec 10): the phase header can take `sort` + `onSort`, `filter` ({ applied, onClick }) and `hint`, all off by default (DV-16); a bar is focusable and shows the kit Tooltip with its name and "start – end" on hover and focus, the other bars dim (DV-17); rows take the hover fill (DV-18); each phase and task row says its dates in hidden text, "Q1 2027 to Q2 2027", from the axis or `startLabel` / `endLabel` (DV-19).
 Screen readers (DV-20, owner Dec 16): each phase is a named group ("Planning, Q1 2027 to Q2 2027") and its open tasks a list ("2 tasks"), so the phase and task structure is heard, not only seen.
@@ -802,7 +802,7 @@ Legacy and domain charts (Chart List frame; no kit component; keys in figma.json
 Use: An older 48 nav bar in some pattern screens. Use `NavBar` instead.
 
 ### nav-bar-organism · `NavBar`
-Use: Level 1 navigation between product stages; one on every screen (Nav bar pattern). The logo is a link to Home (owner Dec 16; rule 14.1): `logoHref`, or with none it selects the first stage like its tab; `onLogo` replaces that; it is named “IFS Copperleaf, Home” (2.5.3) and is a button when there is no address. `userMenu` (Menu items) makes the initials at the end open the person's menu: User settings (a link, `href`), then Sign out. No settings gear in the bar (M4, owner Dec 17: it is no longer in the design); with no `userMenu`, `onSettings` becomes the menu's User settings item.
+Use: Level 1 navigation between product stages; one on every screen (Nav bar pattern). The logo is a link to Home (owner Dec 16; rule 14.1): `logoHref`, or with none it selects the first stage like its tab; `onLogo` replaces that; it is named “IFS Copperleaf, Home” (2.5.3) and is a button when there is no address. `userMenu` (Menu items) makes the initials at the end open the person's menu: User settings (a link, `href`), then Sign out. No settings gear in the bar (M4, owner Dec 17: it is no longer in the design); with no `userMenu`, `onSettings` becomes the menu's User settings item. `stages` takes the tabs ([{ value, label }]; default: the Catalyst stages); docs examples pass neutral tabs (Page 1, Page 2, Page 3: NEUTRAL, owner Dec 17).
 
 ### nav-bar-page-atom · `NavBarItem`
 Use: One stage tab in the nav bar; building block. States (A6, owner Dec 9; the ghost buttons, as the SideNav rows): the other stages rest in `--color-text-soft` and turn `--color-text` on hover (pressed stays soft); hover `--color-state-control-hover`, pressed `--color-state-control-pressed`; the current stage (`aria-current="page"`) `--color-state-control-pressed` + `--color-text` (rule 7.1). With `href` it renders a link (rule 7.1, 4-A).
