@@ -43,7 +43,7 @@ function SourceCard({ type = 'file', title, icon = 'system-file', href, onOpen, 
   return (
     <div className={cx('ifs-source-card', `ifs-source-card--${type}`, className)} {...rest}>
       {f != null && f !== '' && <p className="ifs-source-card__finding">{f}</p>}
-      {content === 'image' && src && <img className="ifs-source-card__image" src={src} alt={alt || ''} />}
+      {content === 'image' && src && <img className="ifs-source-card__image" src={src} alt={alt || ''} data-light-content /* S1-SOLID: an image is light content */ />}
       {children != null && <p className={cx('ifs-source-card__text', content === 'quote' && 'ifs-source-card__text--quote')}>{children}</p>}
       <div className="ifs-source-card__source">
         {type === 'user' && user ? <>

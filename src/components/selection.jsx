@@ -31,9 +31,11 @@ function useControlled(prop, def, onChange) {
 // z-index: the toast band, so a list opened inside a modal (z-modal 600) shows above it (owner Dec 15, K1).
 function Floating({ anchorRef, floatRef, position = 'down', matchWidth = true, align = 'start', flip = false, leaving, children }) {
   const [pos, setPos] = useState(null);
+  const [solid, setSolid] = useState(false); // S1-SOLID: opened from light content ([data-light-content]) → the solid twin
   useLayoutEffect(() => {
     const calc = () => {
       const a = anchorRef.current; if (!a) return;
+      setSolid(!!(a.closest && a.closest('[data-light-content]')));
       const r = a.getBoundingClientRect(), gap = 4; // --space-100
       const fh = floatRef && floatRef.current ? floatRef.current.offsetHeight : 0;
       let up = position === 'up';
@@ -50,7 +52,7 @@ function Floating({ anchorRef, floatRef, position = 'down', matchWidth = true, a
     return () => { window.removeEventListener('scroll', calc, true); window.removeEventListener('resize', calc); };
   }, [position, matchWidth, align, flip]);
   return createPortal(
-    <div ref={floatRef} className={IFS.cx('ifs-floating', leaving && 'is-leaving')} style={{ position: 'fixed', zIndex: 'var(--z-index-toast)' /* owner Dec 15, K1: above a Modal */, ...(pos || { visibility: 'hidden' }) }}>
+    <div ref={floatRef} className={IFS.cx('ifs-floating', leaving && 'is-leaving', solid && 'ifs-solid')} style={{ position: 'fixed', zIndex: 'var(--z-index-toast)' /* owner Dec 15, K1: above a Modal */, ...(pos || { visibility: 'hidden' }) }}>
       {children}
     </div>, document.body);
 }

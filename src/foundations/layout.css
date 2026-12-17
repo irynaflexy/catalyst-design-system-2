@@ -235,3 +235,9 @@ html[data-base-map] :is(.ifs-snackbar-stack .ifs-snackbar,.ifs-snackbar-bar){bac
 @media (prefers-reduced-transparency: reduce){
   *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 }
+/* S1-SOLID (owner Dec 17, rule 4.2): glass over the dark page, the solid twin over light content. Mark light content with
+   data-light-content (a white chart, a document or file preview, an image, a light map tile); a floating surface inside it, or opened
+   from it (Floating lists and tooltips that render at the end of <body> take .ifs-solid from their anchor; any other portaled surface
+   takes className="ifs-solid"), uses the same solid twins and no blur as prefers-reduced-transparency above. */
+:is([data-light-content],.ifs-solid){--color-surface-elevation-1:var(--color-surface-elevation-1-solid);--color-surface-elevation-2:var(--color-surface-elevation-2-solid)}
+:is([data-light-content],.ifs-solid),:is([data-light-content],.ifs-solid) *,:is([data-light-content],.ifs-solid) *::before{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}

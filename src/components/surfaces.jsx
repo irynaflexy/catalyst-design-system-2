@@ -236,7 +236,7 @@ function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'bottom' /
   const pos = !place ? { visibility: 'hidden', top: 0 } : { ...(place.beside || place.down ? { top: place.y } : { bottom: place.y }),
     ...(far ? { right: place.x } /* ltr: fixed placement measured from the anchor */ : { left: place.x } /* ltr: fixed placement measured from the anchor */) };
   return ReactDOM.createPortal(
-    <span ref={bubbleRef} className="ifs-tooltip-float" style={{ position: 'fixed', zIndex: 'var(--z-index-tooltip)', ...pos }}
+    <span ref={bubbleRef} className={IFS.cx('ifs-tooltip-float', (() => { const a = getEl(); return a && a.closest && a.closest('[data-light-content]') && 'ifs-solid'; })() /* S1-SOLID */)} style={{ position: 'fixed', zIndex: 'var(--z-index-tooltip)', ...pos }}
       onMouseEnter={() => { clearTimeout(timer.current); onBubbleHover && onBubbleHover(true); }} onMouseLeave={() => { leave(); onBubbleHover && onBubbleHover(false); }}
       onMouseDown={e => { if (beside) e.preventDefault(); /* keep focus in the field whose list it names */ }}>
       <span role="tooltip" id={id} className={IFS.cx('ifs-tooltip', `ifs-tooltip--${side}`, `ifs-tooltip--arrow-${arrow}`, color === 'grey' && 'ifs-tooltip--grey', className)}>
