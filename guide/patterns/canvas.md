@@ -47,7 +47,7 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 1. **Overview.** The map opens with one node per column and its count, fitted to the screen (never past 100%). Select a level node, or its Expand action, to open that column; Expand all opens everything, Collapse all goes back; each time the map is fitted again. Drag to pan, Ctrl or ⌘ with the wheel to zoom; the strip follows.
 2. **Follow a path.** Point at a node, or move focus to it: its path lights up and the rest dims.
 3. **Select a node.** The details panel opens on the right. Its lists select the linked nodes. ✕ closes it, and so does a click on the empty canvas.
-4. **Isolate a path.** Isolate path (the menu under the node, or the panel) hides everything off the path. Exit isolation brings it back and returns focus to the node.
+4. **Isolate a path.** Isolate path (the menu under the node, or the panel) hides everything off the path, and the camera pulls back to show the whole path. Exit isolation puts the map and the camera back where they were, and returns focus to the node.
 5. **Add a node (Build).** Drag a card from Add nodes into its column, or press Enter on it; or type a name in the add button under a column. A node dropped in the wrong column says where it goes. The new node is linked from the selected node in the column before, or the first one.
 6. **Reorder.** Drag a node up or down in its column, or pick it up with its handle (Space), move with the arrows, drop with Space. A node never changes column.
 7. **Rename or delete.** From the details panel; delete several with Select. Deleting shows a toast with Undo, no confirmation.

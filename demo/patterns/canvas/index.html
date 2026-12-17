@@ -242,7 +242,7 @@ function FrameworkScreen({ route, height }) {
   const colW = COL_W;
   const [view, setView] = React.useState({ x: 0, y: 0, zoom: 1 });
   const [aim, setAim] = React.useState(null);          // { id, zoom }: the camera moves to this node after the next layout
-  const host = React.useRef(null), api = React.useRef(null);
+  const host = React.useRef(null), api = React.useRef(null), down = React.useRef(null);
   React.useEffect(() => { const t = setTimeout(() => setLoading(false), 900); return () => clearTimeout(t); }, []);
   React.useEffect(() => { setPanelOpen(editing); setOpen(editing ? ALL_COLS : []); }, [editing]);
 
@@ -255,7 +255,9 @@ function FrameworkScreen({ route, height }) {
   }, []);
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
   const { shown: graphNodes, links } = visibleGraph(nodes, edges, open);
-  const isoSet = pathSet(isolated, links);
+  // The isolated path (flows "path isolated"): everything up and down the links, plus the sub-objectives of every node on it
+  const isoSet = (() => { const set = pathSet(isolated, links); if (!set) return null;
+    nodes.forEach(n => { if (n.parent && set.has(n.parent)) set.add(n.id); }); return set; })();
   const shownNodes = isoSet ? graphNodes.filter(n => isoSet.has(n.id)) : graphNodes;
   // Sub-objectives show whenever their column is open (flows: no expand on a single objective)
   const expanded = nodes.filter(n => !n.parent && open.includes(n.col)).map(n => n.id);
@@ -277,7 +279,11 @@ function FrameworkScreen({ route, height }) {
     api.current.setView({ zoom: z, x: Math.max(0, (el.clientWidth - w * z) / 2), y: Math.max(pad, (el.clientHeight - h * z) / 2) });
   };
   const structure = open.join() + '|' + isolated + '|' + loading;
-  React.useLayoutEffect(() => { fit(); }, [structure]);
+  const restoring = React.useRef(null);
+  React.useLayoutEffect(() => {
+    if (restoring.current && api.current) { api.current.setView(restoring.current); restoring.current = null; return; }
+    fit();
+  }, [structure]);
   const centerOn = (id, zoom) => {
     const p = pos[id], el = host.current; if (!p || !el || !api.current) return;
     const z = zoom || view.zoom;
@@ -287,7 +293,13 @@ function FrameworkScreen({ route, height }) {
   const inView = id => { const p = pos[id], el = host.current; if (!p || !el) return true;
     const x = view.x + p.x * view.zoom, y = view.y + p.y * view.zoom;
     return x >= 0 && y >= 0 && x + p.w * view.zoom <= el.clientWidth && y + p.h * view.zoom <= el.clientHeight; };
-  const isolate = id => { setOpen(ALL_COLS); setIsolated(id); };
+  // Isolate: the camera pulls back to show the whole path (fit). Exit: the map and the camera go back to where they were (flows "path restored").
+  const before = React.useRef(null);
+  const isolate = id => { if (!isolated) before.current = { view, open }; setOpen(ALL_COLS); setIsolated(id); };
+  const exitIsolation = () => {
+    const id = isolated, b = before.current; restoring.current = b && b.view;
+    setIsolated(null); if (b) setOpen(b.open); before.current = null; focusNode(id);
+  };
   const openColumn = c => { setOpen(o => o.includes(c) ? o : [...o, c]); setHovered(null); };
   const focusNode = id => setTimeout(() => { const el = host.current && host.current.querySelector(`[data-node-id="${id}"] .ifs-node-card__main`); el && el.focus({ preventScroll: true }); }, 50);
 
@@ -439,10 +451,14 @@ function FrameworkScreen({ route, height }) {
     panel={details || addPanel} panelMode="push" onPanelClose={() => { if (details) setSelected(null); else setPanelOpen(false); }}
     bottom={<Bottom prompts={['Walk me through this framework', 'Which objectives have no measures?']} />}>
     <div className={IFS.cx('ifs-slots', 'framework-canvas', bar && 'has-top', isolated && 'has-exit')} ref={host} style={{ position: 'relative', height: '100%' }}
-      onDragOver={e => { e.preventDefault(); }} onDrop={e => { if (!e.defaultPrevented) onDrop(e); }} onKeyDown={onKeyDown}>
+      onDragOver={e => { e.preventDefault(); }} onDrop={e => { if (!e.defaultPrevented) onDrop(e); }} onKeyDown={onKeyDown}
+      // A click on the empty canvas (not a drag to pan) clears the selection. Listened to on this wrapper: an onPointerDown passed to
+      // CanvasBackground replaces the kit's own pan handler (PROBLEMS.md P-20), which is why the head start couldn't be dragged.
+      onPointerDownCapture={e => { down.current = { x: e.clientX, y: e.clientY }; }}
+      onClick={e => { const d = down.current; const t = e.target;
+        if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 4 && t.classList && (t.classList.contains('ifs-canvas') || t.classList.contains('ifs-canvas__world'))) setSelected(null); }}>
       <IFS.CanvasBackground apiRef={api} view={view} onViewChange={setView} minZoom={0.4} maxZoom={1.6} aria-label="Framework canvas" summary={summary}
         style={{ position: 'absolute', inset: 0 }}
-        onPointerDown={e => { if (e.target === e.currentTarget) { setSelected(null); } }}
         overlay={<>
           {!loading && <IFS.LiveCursors users={[{ id: 'jt', name: 'Jamie Tan', avatar: { type: 'green' } }, { id: 'sk', name: 'Sam Kowalski', avatar: { type: 'blue' } }, { id: 'co', name: 'Cooper', cooper: true }]} />}
           {pinNode && <IFS.CommentPin type="unread" avatars={[{ name: 'Jamie Tan', initials: 'JT', type: 'green' }]}
@@ -472,7 +488,7 @@ function FrameworkScreen({ route, height }) {
         {!loading && editing && !isolated && COLS.map((_, c) => c >= 2 && <div key={'add' + c} style={{ left: c * colW + (colW - NW) / 2 /* ltr: canvas coordinates don't mirror */, top: colBottom[c] + (dragCol === c ? 88 : 8), width: NW }}>
           <IFS.AddNodeButton label={`Add to ${COLS[c]}`} onAdd={t => { addNode(c, t); say(`${t} added`); }} /></div>)}
       </IFS.CanvasBackground>
-      {isolated && <div className="ifs-slot-exit"><IFS.Button type="secondary" size="m" iconLeft="arrow-left" onClick={() => { const id = isolated; setIsolated(null); focusNode(id); }}>Exit isolation</IFS.Button></div>}
+      {isolated && <div className="ifs-slot-exit"><IFS.Button type="secondary" size="m" iconLeft="arrow-left" onClick={exitIsolation}>Exit isolation</IFS.Button></div>}
       <div className="ifs-slot-tools-bottom"><IFS.Inline gap="200" align="end">
         <IFS.ValueMapButton type="shape" onFit={fit} onExpand={() => setOpen(ALL_COLS)}
           onCollapse={() => { setOpen([]); setSelected(null); }} />
