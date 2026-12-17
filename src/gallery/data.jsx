@@ -174,7 +174,7 @@ export default IFS_GALLERY;
       columns={columns} rows={rows} groupBy={grouped ? 'region' : undefined} defaultCollapsed={grouped ? ['East'] : []}
       selectedId={sel} onRowClick={r => setSel(r.id)} defaultSort={grouped ? null : { key: 'cost', dir: 'desc' }} />;
   }
-  // F-11 B (owner Dec 16): editable columns (DD-12: Enter or double-click edits, Enter or blur saves, Esc cancels; arrows move between cells)
+  // F-11 B (owner Dec 16): editable columns (DD-12: Enter, F2, typing or double-click edits (F5); the pencil shows on hover / focus (B3); Enter or blur saves, Esc cancels; arrows move between cells)
   const EditableTableDemo = () => {
     const [rows, setRows] = React.useState([
       { id: 1, line: 'North Substation upgrade', owner: 'Ivy Okafor', cost: 1250000, phase: 'plan' },

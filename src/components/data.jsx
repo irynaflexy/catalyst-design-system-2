@@ -551,13 +551,15 @@ function renderCell(col, row) {
 // the kit has: TextField, NumberField, Select). Enter saves, Esc cancels, blur saves (an invalid value is dropped on blur); a select saves on pick.
 // No ✓ / ✕ buttons. onDone(save, value, how) — how 'key' returns focus to the cell, 'blur' leaves focus where the person put it.
 const editKindOf = (c, ed) => ed.kind || (ed.options ? 'select' : c.type === 'currency' ? 'money' : c.type === 'number' ? 'number' : 'text');
-function TableCellEditor({ col, row, ed, label, onDone }) {
+// seed (F5 A, owner Dec 17): the key typed on the cell that started the edit (type-to-edit); it replaces the value and the caret goes after it.
+function TableCellEditor({ col, row, ed, label, onDone, seed }) {
   const kind = editKindOf(col, ed);
   const v0 = row[col.key];
-  const [draft, setDraft] = React.useState(kind === 'text' ? (v0 == null ? '' : String(v0)) : v0 == null ? null : v0);
+  const seeded = seed != null && kind !== 'select';
+  const [draft, setDraft] = React.useState(seeded ? (kind === 'text' ? seed : (Number.isFinite(+seed) ? +seed : null)) : kind === 'text' ? (v0 == null ? '' : String(v0)) : v0 == null ? null : v0);
   const [err, setErr] = React.useState(null);
   const done = React.useRef(false), wrap = React.useRef(null);
-  React.useEffect(() => { const i = wrap.current && wrap.current.querySelector('input, [tabindex="0"]'); if (i) { i.focus(); if (i.select) i.select(); } }, []);
+  React.useEffect(() => { const i = wrap.current && wrap.current.querySelector('input, [tabindex="0"]'); if (i) { i.focus(); if (seeded && i.setSelectionRange && i.value != null) { try { i.setSelectionRange(i.value.length, i.value.length); } catch (e) { /* number inputs */ } } else if (i.select) i.select(); } }, []);
   const finish = (save, how, value = draft) => {
     if (done.current) return;
     if (save) {
@@ -633,6 +635,9 @@ function TableCellEditor({ col, row, ed, label, onDone }) {
 // F-11 B (owner Dec 16): editable (column) = true or { kind text|number|money|select (default from the column type; options = Select
 //   options → select), options, min, max, step, currency, validate(value, row) → message | null } + onCellEdit(row, key, value) on Table.
 //   DD-12 behaviour (owner Dec 14, Carbon's inline edit): Enter or double-click edits, Enter or blur saves, Esc cancels, no ✓ / ✕.
+//   F5 A (owner Dec 17): F2 edits too, and typing a character on a text or number cell starts the edit with that character (type-to-edit,
+//   as spreadsheets and the WAI-ARIA grid). B3 A (owner Dec 17): a 16 pencil (system-edit-rename, --color-icon-soft) at the end of an editable
+//   cell shows on hover and focus, so the cell reads as editable before it is clicked.
 //   Any editable column makes the table an ARIA grid (role grid / gridcell, one cell in the tab order, arrows move between cells, Home / End
 //   to the row's ends, Ctrl+Home / End to the first / last cell); entering edit mode is announced; Enter on a cell that can't be edited
 //   opens the row (onRowClick). Clicks in an editable cell never open the row. Non-editable cells are aria-readonly.
@@ -673,7 +678,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
   const editOf = c => (c.editable ? (c.editable === true ? {} : c.editable) : null); // F-11 B
   const isGrid = columns.some(c => c.editable);
   const [active, setActive] = React.useState(null); // { id, key }: the grid's one tab stop
-  const [editing, setEditing] = React.useState(null); // { id, key }: the cell in edit mode
+  const [editing, setEditing] = React.useState(null); // { id, key, seed }: the cell in edit mode (seed: the type-to-edit character, F5)
   const cycle = key => setSort(!cur || cur.key !== key ? { key, dir: 'asc' } : cur.dir === 'asc' ? { key, dir: 'desc' } : null);
 
   const sorted = React.useMemo(() => {
@@ -760,7 +765,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
     setActive({ id, key });
     requestAnimationFrame(() => { const el = glideRef.current && [...glideRef.current.querySelectorAll('[data-col]')].find(n => n.dataset.rowId === String(id) && n.dataset.col === key); if (el) el.focus(); });
   };
-  const startEdit = (row, c) => { setActive({ id: row[rowKey], key: c.key }); setEditing({ id: row[rowKey], key: c.key }); IFS.announce(`Editing ${titleText(c)}, ${plainName(row)}. Enter saves, Escape cancels.`); };
+  const startEdit = (row, c, seed) => { setActive({ id: row[rowKey], key: c.key }); setEditing({ id: row[rowKey], key: c.key, seed }); IFS.announce(`Editing ${titleText(c)}, ${plainName(row)}. Enter saves, Escape cancels.`); };
   const endEdit = (row, c) => (save, value, how) => {
     setEditing(null);
     if (save && value !== row[c.key] && onCellEdit) onCellEdit(row, c.key, value);
@@ -774,6 +779,9 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
     if (e.key === 'ArrowDown') to = [ri + 1, ci]; else if (e.key === 'ArrowUp') to = [ri - 1, ci];
     else if (e.key === 'ArrowRight') to = [ri, ci + (rtl ? -1 : 1)]; else if (e.key === 'ArrowLeft') to = [ri, ci + (rtl ? 1 : -1)];
     else if (e.key === 'Home') to = e.ctrlKey ? [0, 0] : [ri, 0]; else if (e.key === 'End') to = e.ctrlKey ? [visList.length - 1, columns.length - 1] : [ri, columns.length - 1];
+    else if (e.key === 'F2' && c.editable) { e.preventDefault(); e.stopPropagation(); startEdit(row, c); return; } // F5: F2 edits
+    else if (c.editable && e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey && editKindOf(c, editOf(c)) !== 'select'
+      && (editKindOf(c, editOf(c)) === 'text' || /[0-9.,-]/.test(e.key))) { e.preventDefault(); e.stopPropagation(); startEdit(row, c, e.key); return; } // F5: type-to-edit
     else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (c.editable) startEdit(row, c); else if (rowHref) { const a = e.currentTarget.closest('[role=row]').querySelector('.ifs-table__row-link'); a && a.click(); } else if (onRowClick) onRowClick(row); return; }
     if (!to) return;
     e.preventDefault();
@@ -800,7 +808,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
           return <div role={rowHeader && c.key === primaryKey ? 'rowheader' : 'cell'} key={c.key} {...(isGrid ? gridCell(row, c) : {})}
             className={IFS.cx('ifs-table__td', `ifs-table__td--${c.type || 'text'}`, alignOf(c) && `ifs-table__td--${alignOf(c)}`, c.key === primaryKey && 'ifs-table__td--primary',
               isGrid && c.editable && 'ifs-table__td--editable', isEd && 'ifs-table__td--editing')}>
-            {c.key === primaryKey && link}{isEd ? <TableCellEditor col={c} row={row} ed={editOf(c)} label={`${titleText(c)}, ${plainName(row)}`} onDone={endEdit(row, c)} /> : cellOf(c, row, level)}</div>; })}
+            {c.key === primaryKey && link}{isEd ? <TableCellEditor col={c} row={row} ed={editOf(c)} label={`${titleText(c)}, ${plainName(row)}`} seed={editing.seed} onDone={endEdit(row, c)} /> : <>{cellOf(c, row, level)}{isGrid && c.editable && <IFS.Icon name="system-edit-rename" size={16} className="ifs-table__edit-hint" aria-hidden="true" /* B3 */ />}</>}</div>; })}
       </div>
     );
     return (
@@ -810,7 +818,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
           return <div role={rowHeader && c.key === primaryKey ? 'rowheader' : 'cell'} key={c.key} {...(isGrid ? gridCell(row, c) : {})}
             className={IFS.cx('ifs-table__td', `ifs-table__td--${c.type || 'text'}`, alignOf(c) && `ifs-table__td--${alignOf(c)}`, c.key === primaryKey && 'ifs-table__td--primary',
               isGrid && c.editable && 'ifs-table__td--editable', isEd && 'ifs-table__td--editing')}>
-            {isEd ? <TableCellEditor col={c} row={row} ed={editOf(c)} label={`${titleText(c)}, ${plainName(row)}`} onDone={endEdit(row, c)} /> : cellOf(c, row, level)}</div>; })}
+            {isEd ? <TableCellEditor col={c} row={row} ed={editOf(c)} label={`${titleText(c)}, ${plainName(row)}`} seed={editing.seed} onDone={endEdit(row, c)} /> : <>{cellOf(c, row, level)}{isGrid && c.editable && <IFS.Icon name="system-edit-rename" size={16} className="ifs-table__edit-hint" aria-hidden="true" /* B3 */ />}</>}</div>; })}
       </div>
     );
   };

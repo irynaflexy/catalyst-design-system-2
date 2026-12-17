@@ -276,7 +276,7 @@ function ScreenInvestment({ height, onSettings }) {
       {tab === 'budget' && <Stack gap="300">
         <div className="section-head"><Stack gap="100"><h2 className="t-heading-h4-semibold" style={{ margin: 0 }}>Budget by year</h2>
           <p className="t-body-m-regular muted">People change planned amounts here, cell by cell.</p></Stack></div>
-        {/* F-11 B (kit 2.1.1): editable currency cells. Enter or double-click edits, Enter or leaving the cell saves, Esc cancels;
+        {/* F-11 B (kit 2.1.1): editable currency cells. Enter, F2, typing or double-click edits, Enter or leaving the cell saves, Esc cancels;
             arrow keys move between cells. DataTable saves into its rows. */}
         <DataTable rows={budget} onRowsChange={setBudget} rowHeight={48}
           columns={[{ key: 'line', title: 'Budget line', name: true, width: '1fr', filter: false },

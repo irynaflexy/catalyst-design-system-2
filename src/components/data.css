@@ -346,6 +346,8 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
    editable cell shows the text cursor; in edit mode the kit field (M) fills the cell. No check / close buttons (DD-12). */
 .ifs-table__td[data-col]:focus-visible{outline:none;box-shadow:var(--focus-ring-inset)}
 .ifs-table__td--editable{cursor:text}
+.ifs-table__edit-hint{flex:none;margin-inline-start:auto;color:var(--color-icon-soft);opacity:0;pointer-events:none} /* B3 A (owner Dec 17): the pencil at the end of an editable cell, on hover and focus only */
+.ifs-table__td--editable:is(:hover,:focus) .ifs-table__edit-hint{opacity:1}
 .ifs-table__td--editing{padding-inline:var(--space-100)}
 .ifs-table__editor{flex:1;min-width:0}
 .ifs-table__editor .ifs-field,.ifs-table__editor .ifs-select{width:100%}
