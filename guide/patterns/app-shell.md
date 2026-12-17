@@ -23,7 +23,7 @@ The whole screen, live, with **Open full screen**. The numbers match the parts b
 3. **Side nav** (`SideNav`). 240 wide on the start side. The pages of where you are: a stage's sections, the Plan folder tree, or one record's own pages. Shown only when there is more than one page to move between (rule 14.19).
 4. **Header**. `PageHeader` on a broad page, `EntityHeader` inside one record, `EntityHeader variant="map"` on the map. See Page headers.
 5. **Content**. The page on the grid, inside the page container (rule 3.15).
-6. **Right panel** (`Panel`, `ActivityPanel` and others). Push when you work with it and the page together; over when it is the focus (rule 3.18). One at a time (rule 12.8).
+6. **Right panel** (`Panel`, `ActivityPanel` and others). Push when you work with it and the page together; over when it is the focus (rule 3.18). One at a time (rule 3.18).
 7. **Bottom**. Inside one record, the `ContextBar` with its documents and Cooper. On the map, the `MapBar`. A page with no record has no bar: the Cooper orb and two prompts float at the bottom end (rule 14.18).
 8. **Notification tray** (`NotificationTray`). Opens from the bell. While it is open, the floating Cooper prompts hide.
 

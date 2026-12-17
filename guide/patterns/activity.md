@@ -24,7 +24,7 @@ Live at real size inside the app frame, with **Open full screen**.
 ## 3. Parts
 
 1. **Entry points.** The title ▾ in `EntityHeader` (opens the title menu, Activity first; Activity opens the panel, rule 12.1, F-28) and the row ⋯ menu in a library `DataTable` (Activity, Compare, Duplicate, Rename).
-2. **Activity panel** (`ActivityPanel`, `layout="overlay"`). Header "Activity" and ✕, the view switch, the Cooper search, then the list. One right panel at a time (rule 12.8).
+2. **Activity panel** (`ActivityPanel`, `layout="overlay"`). Header "Activity" and ✕, the view switch, the Cooper search, then the list. One right panel at a time (rule 3.18).
 3. **View switch** (`SegmentedControl` M: Version history | Approval chain). Only when the record has both: a record with no approval chain (a study) opens straight on Version history with no switch.
 4. **Cooper search** (`Search cooper`). Filters the list in place: by author, date, status or what changed. The result is the same list with fewer items, not a chat answer.
 5. **Version entry** (`VersionEntry`). Title and the Current badge, the change note, the person who made the last change, the time; the caret opens the version's full activity log; ⋯ holds Compare, Duplicate, Rename and Restore.
@@ -95,7 +95,7 @@ Live at real size inside the app frame, with **Open full screen**.
 
 ## 11. Rules
 
-- 12.1 (the title ▾ opens the title menu; its Activity item opens the Activity panel), 12.8 (one right panel at a time)
+- 12.1 (the title ▾ opens the title menu; its Activity item opens the Activity panel), 3.18 (one right panel at a time)
 - 14.9 (`ApprovalChain` is display-only history; the chain people act on is `ApprovalChainTable`)
 - 3.18 (over panels), 9.17 (focus on open), 8.24 (confirm only what can't be undone), 8.28 (percentage changes in points), 8.32 (numbers formatted at render), 8.40 (Oxford comma), 2.9 (sentence case)
 
