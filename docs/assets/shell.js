@@ -419,6 +419,19 @@
       description: h('span', { dangerouslySetInnerHTML: { __html: rest.innerHTML.trim() } }) }));
   });
 
+  // What's new (owner Dec 17): both lists come from data/whats-new.js, latest first. The home page's ul.lp-new shows the latest three
+  // (its HTML items are only a fallback without scripts); Resources' ul[data-whats-new] shows them all. The home page list uses <time>
+  // for the date, Resources a .d-new__date span, as their styles expect.
+  document.querySelectorAll('ul[data-whats-new], ul.lp-new').forEach(ul => {
+    const all = window.DOCS_WHATS_NEW || []; if (!all.length) return; const n = ul.classList.contains('lp-new') ? 3 : all.length;
+    ul.replaceChildren(...all.slice(0, n).map(e => {
+      const li = document.createElement('li');
+      const d = document.createElement(ul.classList.contains('lp-new') ? 'time' : 'span'); if (d.tagName === 'SPAN') d.className = 'd-new__date'; d.textContent = e.date;
+      const b = document.createElement('b'); b.textContent = e.title; const t = document.createElement('span'); t.textContent = e.text;
+      li.append(d, b, t); return li;
+    }));
+  });
+
   window.DOCS = { h, ROOT, PAGE, SECTION, RULES_URL, KIT_URL, FIGMA_URL, NAV, T, byName, mountCopy, CopyButton, rgba: relLum, over, contrast, tokenWords, useAnnounceCount,
     STATUS, buildToc, getTheme, setTheme, status: () => h(IFS.Indicator, { type: STATUS.type, size: 's' }, STATUS.label), reviewOn, IS_LOCAL, openSearch,
     rule: n => `${RULES_URL}#r-${String(n).replace('.', '-')}`, value: name => (byName.get(name) || {}).values?.comfortable };
