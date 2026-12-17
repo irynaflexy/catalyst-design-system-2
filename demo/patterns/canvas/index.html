@@ -202,9 +202,13 @@ function FrameworkHeader({ title = 'Network value framework', id = 'VF-0312', vi
 // The column strip follows the canvas (Figma flows: zoomed in, the strip shows only the columns on screen, each over its nodes).
 // Built from the kit's own slot: CanvasColumn children sized to the column's width on screen and moved by the pan. The strip is LTR like
 // the canvas (navigation.css), so the offset is physical.
-function MovingColumns({ view, colW }) {
-  return <IFS.CanvasColumns>{COLS.map((c, i) => <IFS.CanvasColumn key={c}
-    style={{ flex: `0 0 ${colW * view.zoom}px`, ...(i === 0 ? { marginLeft: view.x /* ltr: canvas coordinates don't mirror */ } : {}) }}>{c}</IFS.CanvasColumn>)}
+// Each heading covers only the part of its column that is on screen, so its name stays in the middle of what you see, also when the
+// column is cut by the edge of the canvas; a column off screen has no heading.
+function MovingColumns({ view, colW, width }) {
+  const cw = colW * view.zoom, W = width || Infinity;
+  const parts = COLS.map((c, i) => { const l = view.x + i * cw; return { c, l: Math.max(0, l), r: Math.min(W, l + cw) }; }).filter(p => p.r - p.l > 1);
+  return <IFS.CanvasColumns>{parts.map((p, i) => <IFS.CanvasColumn key={p.c}
+    style={{ flex: `0 0 ${p.r - p.l}px`, ...(i === 0 ? { marginLeft: p.l /* ltr: canvas coordinates don't mirror */ } : {}) }}>{p.c}</IFS.CanvasColumn>)}
   </IFS.CanvasColumns>;
 }
 
@@ -242,12 +246,17 @@ function FrameworkScreen({ route, height }) {
   const colW = COL_W;
   const [view, setView] = React.useState({ x: 0, y: 0, zoom: 1 });
   const [aim, setAim] = React.useState(null);          // { id, zoom }: the camera moves to this node after the next layout
+  const [canvasW, setCanvasW] = React.useState(0);     // the canvas's width on screen (narrower while a push panel is open)
   const host = React.useRef(null), api = React.useRef(null), down = React.useRef(null);
   React.useEffect(() => { const t = setTimeout(() => setLoading(false), 900); return () => clearTimeout(t); }, []);
   React.useEffect(() => { setPanelOpen(editing); setOpen(editing ? ALL_COLS : []); }, [editing]);
 
   // Kit finding (PROBLEMS.md P-19): focusing a node that sits under the push panel scrolls the canvas element itself, so the nodes
   // slide out from under the column strip. The canvas pans with its view, never by scrolling, so the prototype puts the scroll back.
+  React.useLayoutEffect(() => {
+    const el = host.current; if (!el) return undefined;
+    const m = () => setCanvasW(el.clientWidth); m(); const ro = new ResizeObserver(m); ro.observe(el); return () => ro.disconnect();
+  }, []);
   React.useEffect(() => {
     const el = host.current && host.current.querySelector('.ifs-canvas'); if (!el) return undefined;
     const back = () => { if (el.scrollLeft || el.scrollTop) { el.scrollLeft = 0; el.scrollTop = 0; } };
@@ -447,7 +456,7 @@ function FrameworkScreen({ route, height }) {
         : type === 'strategic-objective' || type === 'measure' ? { type: 'isolate-path', onAction: () => isolate(n.id) } : undefined };
   };
   return <Shell route={route} height={height} title="Network value framework" module={editing ? 'Build' : 'Value'}
-    header={<FrameworkHeader view="framework" onView={v => v === 'flow' && go('flow')} actions={headerActions} strip={<MovingColumns view={view} colW={colW} />} />}
+    header={<FrameworkHeader view="framework" onView={v => v === 'flow' && go('flow')} actions={headerActions} strip={<MovingColumns view={view} colW={colW} width={canvasW} />} />}
     panel={details || addPanel} panelMode="push" onPanelClose={() => { if (details) setSelected(null); else setPanelOpen(false); }}
     bottom={<Bottom prompts={['Walk me through this framework', 'Which objectives have no measures?']} />}>
     <div className={IFS.cx('ifs-slots', 'framework-canvas', bar && 'has-top', isolated && 'has-exit')} ref={host} style={{ position: 'relative', height: '100%' }}

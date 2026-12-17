@@ -21,7 +21,7 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 ## 3. Parts
 
 1. **Page header.** `EntityHeader`: back, title with its menu (Activity, Duplicate, Rename), id, status, the Node map / Capital flow switch, `StageProgress`, then the actions: `CooperChip` "1 recommendation", `CollaboratorsButton`, `CommentButton`, Select, and in Build Add nodes. Review is the primary button.
-2. **Column strip** (`CanvasColumns`). One heading per column, in sentence case, with the zoom ruler. It moves with the canvas: zoomed in, it shows only the columns on screen, each over its nodes.
+2. **Column strip** (`CanvasColumns`). One heading per column, in sentence case, with the zoom ruler. It moves with the canvas: zoomed in, it shows only the columns on screen, each over its nodes, and a column cut by the edge keeps its name in the middle of the part you see.
 3. **Canvas** (`CanvasBackground`). The dotted ground; drag to pan, Ctrl or ⌘ with the wheel to zoom.
 4. **Nodes** (`NodeCard`). One type per column. A closed column shows one level node with its count; sub-objectives sit under their objective. Hover or focus opens the node's menu (`NodeHoverActions`) under the card, lined up with its start: Expand on a level node, Isolate path on objectives and measures, Isolate path and Open formula on value models. Goals, the framework and sub-objectives have no menu; hover lights their path.
 5. **Connectors** (`CanvasConnector`). Links come from the structure; nobody draws them. The path of the hovered, focused or selected node is highlighted.
