@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.1.1, generated 2026-12-16. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.1.1, generated 2026-12-17. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -165,10 +165,16 @@ Props: items = TimelineItem props[] (each may carry `key`), or children = <Timel
 **Tier:** Component
 **In handovers:** placed 77× (Value) · usual: state=Success (81%)
 Figma: approval-chain-timeline (1440:6174) — legacy; rebuilt as a configuration of the timeline base (activity-organism 3713:13396).
-Props: steps = [{ key, state, name, position, avatar, date, comment, actions, role, roles, brief }], defaultSteps,
+Props: steps = [{ key, state, name, position, avatar, date, comment, actions, replaced: { name, avatar }, role, roles, brief }], defaultSteps,
+stages: see ApprovalChainStages above (F-22 B).
+actions: off by default (F-24 A, owner Dec 16; rule 14.9 display-only); true or { secondary, primary } shows them, default words
+“Request revisions” / “Approve” (no hard reject). replaced (F-23 A): the previous reviewer, drawn as in ApprovalChainTable.
 onChange(steps) — demo only: in product screens the timeline is display-only history (rule 14.9); the chain people act on is ApprovalChainTable.
 onApprove(step, index) / onReject(step, index) also fire.
-`function ApprovalChain({ steps, defaultSteps = [], onChange, onApprove, onReject, className, ...rest })`
+stages (F-22 B, owner Dec 16): [{ id, label, steps, collapsed, locked, note }] instead of steps: one group row per stage, the same row as
+ApprovalChainTable's stage groups (caret, name, note, status Indicator + done/total Counter at the end; locked = lock icon, can't open),
+then that stage's chain. A fully approved stage starts folded. Display-only (rule 14.9).
+`function ApprovalChain({ steps, defaultSteps = [], stages, onChange, onApprove, onReject, className, ...rest })`
 
 ### VersionEntry
 **Tier:** Component
@@ -1208,10 +1214,19 @@ Figma refresh Dec 9:
   DD-10 a column with no `width` takes its width from its type (rule 3.22, the --layout-table-col-* tokens): number 96–160, user /
     user-description 160–240, date (type or kind "date") 136, badge / status / check 120–200; the primary (name) column fills the rest,
     at least 240 (also with a width: '1fr', a number or a length; owner Dec 15, K5); other text columns stay flexible.
+  F-12 A (owner Dec 16): sortable adds --layout-table-col-sort-room (24) and filter --layout-table-col-filter-room (32) to every other column's width.
   DD-13 loading (+ loadingRows, default 5): skeleton cells shaped by the column type, aria-busy (DataTable passes its loading here).
   DD-14 column `hint` (text): a 16 system-question-hint after the title, a button named "About {title}", the text in the kit Tooltip.
+F-14 A (owner Dec 16): type (or kind) "currency": a number shown with IFS.format.money (format = its options, e.g. { compact: false }),
+  end-aligned with tabular figures, the number column widths; a missing value is "—" (No value).
+F-11 B (owner Dec 16): editable (column) = true or { kind text|number|money|select (default from the column type; options = Select
+  options → select), options, min, max, step, currency, validate(value, row) → message | null } + onCellEdit(row, key, value) on Table.
+  DD-12 behaviour (owner Dec 14, Carbon's inline edit): Enter or double-click edits, Enter or blur saves, Esc cancels, no ✓ / ✕.
+  Any editable column makes the table an ARIA grid (role grid / gridcell, one cell in the tab order, arrows move between cells, Home / End
+  to the row's ends, Ctrl+Home / End to the first / last cell); entering edit mode is announced; Enter on a cell that can't be edited
+  opens the row (onRowClick). Clicks in an editable cell never open the row. Non-editable cells are aria-readonly.
 The filter button's name (audit round 4 H3): plain text only, never "[object Object]" from an element title.
-`function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup, sort, defaultSort = null, onSortChange, selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5, expandable, childrenKey = 'children', expanded: expandedProp, defaultExpanded = [], onExpandedChange, expandLabel, stickyHeader, maxHeight, rowHeader = true, className, ...rest })`
+`function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup, sort, defaultSort = null, onSortChange, selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5, expandable, childrenKey = 'children', expanded: expandedProp, defaultExpanded = [], onExpandedChange, expandLabel, stickyHeader, maxHeight, rowHeader = true, onCellEdit, className, ...rest })`
 
 ### NotificationCard
 **Tier:** Component
@@ -1769,10 +1784,11 @@ default 800, where logo + six tabs + actions stop fitting) the stage tabs become
 opens a Menu of the stages with a check on the current one. The stage value is the same in both looks.
 Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false; omit = by width),
 collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default "Stages"),
-logo (node; defaults to IFS.Logo), onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell
+logo (node; defaults to IFS.Logo), logoHref / onLogo (owner Dec 16: the logo is a link to Home, rule 14.1; with no logoHref it selects the
+first stage, Home, like its tab; onLogo(event) replaces that; the link is named “Home”), onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell
 takes the open look, --color-state-control-open, with aria-haspopup=dialog + aria-expanded; owner Dec 10),
 user = { initials, name } or avatar (node), actions (node: replaces the default search/settings/bell buttons).
-`function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collapsed, collapseBelow = 800, menuOpen, defaultMenuOpen = false, onMenuOpenChange, menuLabel = 'Stages', logo, onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen, user, avatar, actions, className, ...rest })`
+`function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collapsed, collapseBelow = 800, menuOpen, defaultMenuOpen = false, onMenuOpenChange, menuLabel = 'Stages', logo, logoHref, onLogo, onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen, user, avatar, actions, className, ...rest })`
 
 ### EntityHeader
 **Tier:** Component
@@ -1825,7 +1841,8 @@ AppShell — NOT a Figma component. Reproduces the shell of pattern screen "Map 
 Bar, sidebar, header and panel stay put; only content scrolls.
 Props: navBar, sideNav, header (nodes), panel (node, e.g. <Panel>; right of the content, below the header), bottom (node,
 the ContextBar of a page inside one entity, or the MapBar), cooper (4-E2, owner Dec 9: on a page with no entity, no bar; { prompts, onPrompt,
-showPrompts, onCooper, cooperIndicator } floats the orb and prompts at the bottom end and pads the content; ignored when `bottom` is set), children (content), height (default 100vh), panelMode, onPanelClose, skipLabel (the skip link's text, G4),
+showPrompts, onCooper, cooperIndicator } floats the orb and prompts at the bottom end and pads the content; ignored when `bottom` is set; F-15 A, owner Dec 16:
+the prompts hide while a push panel is open, the orb stays, as screens already hide them while the notification tray is open), children (content), height (default 100vh), panelMode, onPanelClose, skipLabel (the skip link's text, G4),
 title + module + product (rule 9.27, WCAG 2.4.2): set the browser tab title "{title} – {module} – {product}" while the shell is shown; product defaults to "IFS Copperleaf", a second product passes its own name
 (title = the page's own name; module omitted on a module's landing page); the old title comes back on unmount.
 Panel mode (decided Nov 19, guide/rules.md 3.18): set by the panel's JOB, not the screen.
@@ -1899,6 +1916,7 @@ Props:
     activity: [{ id, name, avatar (Avatar props), type: 'comment'|'action'|'auto-action', role, text, time, dateTime? }] }] (newest first;
     dateTime = ISO or Date: <time> with the exact time in the kit Tooltip, DD-15)
   approvals — ApprovalChain steps; undefined = record has no approval chain (no segmented control); [] = empty state.
+  K9 (owner Dec 15): no versions = "No versions yet" (as "No approval chain yet"); an empty view shows no search field or suggestions.
   view / defaultView ('versions'|'approvals') / onViewChange, query / defaultQuery / onQueryChange (the smart search),
   open / defaultOpen / onOpenChange (✕, outside click, Esc), layout overlay (fixed, an over panel: no scrim, one --layout-float-inset in,
   floating level; rule 3.18) | contained (the same, absolute in the nearest positioned ancestor) | static (in flow — gallery, AppShell panel), title ("Activity"), recordLabel ("framework", for copy),
@@ -2040,7 +2058,9 @@ no fade); DD-7 "{name} joined" / "{name} left" is announced politely, gathered o
 ───────────────────────────── CollaboratorsButton ─────────────────────────────
 Pattern component: the "who's in" indicator in the page header — button Tertiary S, users-group icon, "accepted/invited".
 Props: accepted, invited (both include the owner: owner only = 1/1), plus Button props (onClick…).
-`function CollaboratorsButton({ accepted = 1, invited = 1, className, ...rest })`
+online (11-E B, owner Dec 16): people in the file now; shown as faces (AvatarGroup XS, up to 3, then "+N") before the button.
+Hover a face for its name; "+N" opens the list of the rest.
+`function CollaboratorsButton({ accepted = 1, invited = 1, online, className, ...rest })`
 
 ### RoleSelect
 **Tier:** Pattern helper
@@ -2126,7 +2146,7 @@ Examples (read before using any component below — shows the data shapes props 
 **In handovers:** placed 143× (Value, Build) · usual: Type unread 69%
 Figma: comment-pin-organism (260:47160) — key 6c7355bd…; Patterns copy 12:30494.
 The canvas anchor of a thread. Teardrop pill (sharp bottom-left corner = the anchor point) holding up to three Avatar M.
-Props: type unread|read|cooper (Figma Type: blue / elevation-1 + blur / Cooper accent), avatars = [Avatar props] (1–3:
+4+ authors: the first three faces, then a "+N" chip (11-B A, owner Dec 16). Props: type unread|read|cooper (Figma Type: blue / elevation-1 + blur / Cooper accent), avatars = [Avatar props] (1–3:
 Figma show-2nd-avatar / show-3rd-avatar), count (number shown on one Inactive avatar instead of authors — the screens'
 roll-up pin on a collapsed node), preview = { name, time, text, replies } (Figma State=Hover card: hover/focus shows it,
 a preview only), state hover (forced, gallery), onClick (opens the thread), label (accessible name).
@@ -2237,8 +2257,9 @@ state hover (gallery). Text over one line switches to the multi-line layout (--r
 Figma: user-message-molecule (24d3417689866a2cd7c3af335c0d617a276587e1) — "user-message-bubble" (12:263541).
 Props: children = message text, size inline|multi (default: inline for short one-line text — Figma Size=Inline is a pill,
 >1 line is --radius-control 4), onEdit(text) (shows edit on hover; Figma State=editing has Cancel / Save), onCopy (copy on hover),
-editing / defaultEditing / onEditingChange, state hover (gallery).
-`function UserMessage({ children, size, onEdit, onCopy, editing, defaultEditing = false, onEditingChange, state, className, ...rest })`
+editing / defaultEditing / onEditingChange, state hover (gallery), time (the sent time, shown with Copy and Edit under the bubble on hover; CooperChat stamps it).
+the sent time shown under a user message (CO-U3 B): the viewer's locale, hour and minute
+`function UserMessage({ children, size, time, onEdit, onCopy, editing, defaultEditing = false, onEditingChange, state, className, ...rest })`
 
 ### Attachment
 **Tier:** Component
@@ -2526,19 +2547,22 @@ active / defaultActive / onActiveChange (click toggles, renders a button when on
 ### useDocuments
 **Tier:** Pattern helper
 useDocuments — the state and rules behind the pattern. Pass the returned controller to the components below.
-Options: documents / defaultDocuments / onDocumentsChange (rows: { id, name, date (Date or "Jan 15, 2026"), size, status done|uploading|error, file }),
+Options: documents / defaultDocuments / onDocumentsChange (rows: { id, name, date (Date or "Jan 15, 2026"), size, status done|uploading|processing|error, file }),
 editable (default true; false = read-only: no upload, no drop, no more menu — Download only), formats (default PDF DOCX XLSX PPTX TXT CSV),
-maxSize (bytes, default 25 MB — inferred), uploadMs (simulated upload time, default 1200), shouldFail(file) → true simulates a network failure,
+maxSize (bytes, default 25 MB — inferred), uploadMs (simulated upload time, default 1200), readMs (F-17: simulated time Cooper takes to read a
+file after upload, default 1500; 0 skips the processing state), shouldFail(file) → true simulates a network failure,
 required (Cooper context required: progress bar until coverage 100), coverage (0–100; default 25 per usable document — inferred),
-onOpen(doc) (default: opens the file in a new window), onDownload(doc), onRemove(doc), searchThreshold (default 10).
+onOpen(doc) (default: opens the file in a new window), onDownload(doc), onRemove(doc), searchThreshold (default 10),
+entity (the record word for the read-only line, default "investment"), readOnlyNote (overrides that line; false hides it).
 Returns: { docs, count, uploading, editable, required, coverage, open, setOpen, addFiles, remove, retry, openDoc, download,
-  feedback, dismiss, dragItems, dragSource(file), failNext / setFailNext, searchThreshold, formats, maxSize }.
-`function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, editable = true, formats = DOC_FORMATS, maxSize = 25 * 1048576, uploadMs = 1200, shouldFail, required = false, coverage, onOpen, onDownload, onRemove, searchThreshold = 10 } = {})`
+  feedback, dismiss, dragItems, dragSource(file), failNext / setFailNext, searchThreshold, formats, maxSize, limits (F-18 A: the formats and size
+  limit as one line, shown in the Upload tooltip and the drop overlay before anything is picked), entity, readOnlyNote }.
+`function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, editable = true, formats = DOC_FORMATS, maxSize = 25 * 1048576, uploadMs = 1200, readMs = 1500, shouldFail, required = false, coverage, onOpen, onDownload, onRemove, searchThreshold = 10, entity = 'investment', readOnlyNote } = {})`
 
 ### DocumentRow
 **Tier:** Pattern helper
 Pattern: DocumentRow — one document in the list: FileCard (middle-truncated name with tooltip) + a ⋮ Menu or a Download button.
-Props: doc { name, date, status done|uploading|error }, editable (more menu with Download / Remove; false = Download icon only),
+Props: doc { name, date, status done|uploading|processing|error }, editable (more menu with Download / Remove; false = Download icon only),
 onOpen (click / Enter: preview in a separate window), onDownload, onRemove, onRetry (error row: "Try again"),
 state hover|menu (forced, gallery).
 `function DocumentRow({ doc, editable = true, onOpen, onDownload, onRemove, onRetry, state, className, ...rest })`
@@ -2548,8 +2572,10 @@ state hover|menu (forced, gallery).
 Pattern: DocumentsPopover — popover-organism titled "Documents" with the counter, the rows (newest first),
 search from `searchThreshold` (10) documents, No results for “<query>”, max height 360 then scroll.
 Props: documents (rows), count (usable documents; default = done rows), editable, onClose, onOpen, onDownload, onRemove, onRetry,
-searchThreshold, defaultQuery, width (300), className, style.
-`function DocumentsPopover({ documents = [], count, editable = true, onClose, onOpen, onDownload, onRemove, onRetry, searchThreshold = 10, defaultQuery = '', width = 300, className, style })`
+searchThreshold, defaultQuery, width (300), className, style, entity (default "investment"), readOnlyNote.
+Read-only (F-20, owner Dec 16): one line under the title says why, "Active {entity}: documents are locked." (Body/S, soft);
+readOnlyNote replaces the text, false hides it.
+`function DocumentsPopover({ documents = [], count, editable = true, onClose, onOpen, onDownload, onRemove, onRetry, searchThreshold = 10, defaultQuery = '', width = 300, className, style, entity = 'investment', readOnlyNote })`
 
 ### DocumentsContext
 **Tier:** Pattern helper
@@ -2590,15 +2616,19 @@ Figma: source-card (fafdbabda4e12538ef46da239997daad283c2291; IFS DS 1440:5362).
 of the set: "Property 1=Default" (file + quote + badge, 12:192928), "Variant2" (file + plain text + badge, 12:192934),
 "Variant3" (user + quote, 31:74319) and a second "source card" set "State=Default" (label + quote, 31:74840).
 One piece of evidence behind a Cooper value: where it came from, what it says, and what it supports.
-Props: type file|user (Figma Type) — file: `title` on a Tertiary S button (icon, default system-file; null = label only),
-  onOpen opens the source; user: `user` = Avatar props ({ name, initials, type }) + name (Heading/H3/medium).
+Props: type file|user (Figma Type) — file: `title` on a Tertiary S LinkButton (12-C B, owner Dec 16: opening a source is a move to
+  it, so `href` = the document, opened in a new tab with the external icon; icon default system-file, null = label only). A long name
+  ends in an ellipsis inside the card (full name in the tooltip). onOpen without href keeps a Tertiary S Button, only for a source that
+  opens on this screen; user: `user` = Avatar props ({ name, initials, type }) + name (Heading/H3/medium).
 content quote|text (Figma Content: quote = left rule + inset, text = plain paragraph), children = the excerpt,
-badge = label (or { label, icon }) of the claim it supports (badge-atom black S, info colour, system-access-point),
+finding = what the source led to (Q2, owner Dec 16): the card's title, Label/M/medium, first; then the excerpt in soft text; then the
+  source (file button or person, + date) last, its name and icons soft at rest. `badge` is the old name of finding (string or { label }),
+  kept until 3.0; Figma's info badge with system-access-point is gone (a finding is not a link, so no blue).
 loading (Figma Loading=True skeleton).
-date (CD-16, Figma refresh Dec 9): when the source is from, at the end of the head row in soft text (a Date goes through IFS.format.date).
+date (CD-16, Figma refresh Dec 9): when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date).
 content="image" (CD-17): src + alt (required; the image is the evidence), children = an optional caption under it. A map thumbnail waits
 for the phase 2 Explore panels.
-`function SourceCard({ type = 'file', title, icon = 'system-file', onOpen, user, content = 'quote', children, badge, date, src, alt, loading, className, ...rest })`
+`function SourceCard({ type = 'file', title, icon = 'system-file', href, onOpen, user, content = 'quote', children, finding, badge, date, src, alt, loading, className, ...rest })`
 
 ### EvidenceSection
 **Tier:** Pattern helper
@@ -2716,8 +2746,12 @@ nothing unread in view the button is disabled (hasUnread={false}); with no notif
 Empty (dev-notes 5-0-19, 5-1-20): pass empty, one line and a link to settings; each category has its own message.
 Props: open / defaultOpen / onOpenChange (Esc closes; the bell toggles it), title, tabs ([{ value, label }]), tab / defaultTab / onTabChange,
 onMarkAllRead, hasUnread (default true), onFilter, filtersApplied, endText, empty (node), children (the cards), height, inline, className, style,
+filter (F-6 A, owner Dec 16): a node, usually IFS.FilterPanel; the filter button opens it in the kit Popover anchored under the button
+(--space-100 below it, end edges lined up). A FilterPanel is its own level 2 surface, so the popover adds no second frame. A click inside
+it never closes the tray; Esc closes the popover first and focus goes back to the filter button. filterOpen / onFilterOpenChange control it;
+onFilter still fires on the button.
 anchor (the bell: an element or a ref; a click on it is not an outside click, so the bell can toggle the tray).
-`function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notifications', tabs, tab, defaultTab, onTabChange, onMarkAllRead, hasUnread = true, markAllLabel = 'Mark all as read', onFilter, filtersApplied, endText = 'That’s everything from the last 30 days.', empty, children, height, inline, anchor, className, style })`
+`function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notifications', tabs, tab, defaultTab, onTabChange, onMarkAllRead, hasUnread = true, markAllLabel = 'Mark all as read', onFilter, filtersApplied, filter, filterOpen, onFilterOpenChange, endText = 'That’s everything from the last 30 days.', empty, children, height, inline, anchor, className, style })`
 
 ## patterns-table
 
@@ -2746,8 +2780,10 @@ J-1 (owner Dec 14): this is IFS.Search cooper. SmartSearch is a deprecated alias
 **In handovers:** placed 13× (Value, Build) · usual: search-modal (100%)
 ───────────────────────────── search-modal ─────────────────────────────
 Figma: search-modal (d983e4df9bce16881c039833e232fa5916931330) — the suggestion list under the smart search.
-Props: title (default "Suggested questions"), items = strings or { label, type, query }, activeIndex, onSelect(label, index),
-maxHeight (Figma scroll bar 248), inline (static position — gallery), id (listbox id for aria-controls).
+Props: title (default "Suggested questions"), items = strings or { label, type, query } or results { label, code, description, icon, status }
+(the two-line result row, F-7 A, owner Dec 16), activeIndex, onSelect(label, index), maxHeight (Figma scroll bar 248), id (listbox id for aria-controls),
+inline (F-8 A, owner Dec 16): in flow, filling its container with no frame, fill or glass of its own, e.g. the result groups of a global search
+inside a Popover (was a 462 framed box, so screens took the frame off from outside). Without inline it is the framed list under Search cooper.
 `function SearchModal({ title = 'Suggested questions', items = [], activeIndex = -1, onSelect, maxHeight = 248, inline, id, className, style })`
 
 ### SearchCard
@@ -2757,7 +2793,10 @@ maxHeight (Figma scroll bar 248), inline (static position — gallery), id (list
 Figma: search-card (205664d0d5dfd2acdd85ee23fe6e02618941b691) — one row of the smart-search suggestion list.
 Props: type suggest|user-query (user-query = the typed text in primary + the suggested completion in tertiary),
 children = suggestion text, query (user-query: the typed part), active (keyboard highlight = Figma hover), state hover (gallery), onClick.
-`function SearchCard({ type = 'suggest', query, children, active, state, className, ...rest })`
+Two-line result (F-7 A, owner Dec 16; global search): description = the second line (Body/M, text softer; owner Dec 16: both lines medium: place, type, owner), code = the
+record's ID after the name on line 1 (text softer), icon = a 16 type icon at the start, status = a node at the end (an Indicator XS).
+Each line ends in an ellipsis on its own, so the name is never squeezed by the detail.
+`function SearchCard({ type = 'suggest', query, children, description, code, icon, status, active, state, className, ...rest })`
 
 ### FollowButton
 **Tier:** Component
@@ -2806,7 +2845,7 @@ Common: title ("Filter"), resultCount (said with the filter count, SO-21), onCle
 ### CollaborationBadge
 **Tier:** Pattern helper
 ───────────────────────────── Collaboration badge ─────────────────────────────
-Collaboration column cell: badge-atom (Color=White, M, show-avatar) that opens the request; a read-only tooltip-organism shows
+Collaboration column cell: a collaborator chip (Chip kind="collaborator", 11-D owner Dec 16; Figma: badge-atom White M show-avatar) that opens the request; a read-only tooltip-organism shows
 who asked what and when. Props: label (names the expected action, e.g. "View reply"), avatar = Avatar props,
 request = { name, role, time, text, meta } (tooltip content; newest request), count (>1 requests → counter), onOpen.
 `function CollaborationBadge({ label, avatar, request, count, onOpen, className })`
@@ -2847,7 +2886,8 @@ Props: id (record code), onDetails, onClose, children (preview content), width (
 Every table behaviour on the Table pattern page, composed around IFS.Table (the kit table is not modified).
 Props:
   columns: IFS.Table columns plus
-    kind text|date|number — sorting only on date/number columns (Figma rule); text columns get chips, numbers a range.
+    kind text|date|number|currency — sorting only on date/number/currency columns (Figma rule); text columns get chips, numbers a range.
+      currency (F-14 A, owner Dec 16): a number column shown with IFS.format.money (column format = its options), end-aligned, tabular.
     filter: 'chips' | 'presets' (date presets + custom period) | 'chips+period' | 'range' | 'search-chips' | false (default: chips for text, range for number, presets for date)
     filterValue(row) → value or array of values for chips; value(row) → number/Date for range/date/sort (default row[key]).
     filterOptions [{ value, label }] (default: values present in the rows — only values that exist are shown), maxChips (default 8).
@@ -2857,15 +2897,24 @@ Props:
     sort is a temporary override ↓ → ↑ → off, rows drag to re-rank, pinned rows stay on top.
   defaultSort { key, dir }, filterTabs { variant: 'segmented'|'tabs', items: [{ value, label, match(row) }], defaultValue },
   search { placeholder, suggestions, noResults (suggestion labels), match(row, query), delay } — Cooper search over the rows,
-  onOpen(row) (row click), onPreview(row) + previewId (eye button on hover), rowActions(row) → Menu items,
+  onOpen(row) (row click), onPreview(row) + previewId (eye button on hover, "Preview {name}"), rowActions(row) → Menu items (⋯ "More actions for {name}", K6),
   follow (show icon-button-following in the actions column), onRename(row, name) (double-click the name; must be unique),
   collaboration: handled by columns with render → CollaborationBadge.
-  configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns drawer,
+  editable (column, F-11 B, owner Dec 16) = Table's editable cells (Enter or double-click edits, Enter or blur saves, Esc cancels); the saved
+    value goes into the rows (onRowsChange) and onCellEdit(row, key, value). Don't make the name column editable: it renames by double-click.
+  configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns drawer (Backlog scope, F-16 A, owner Dec 16: not on launch screens),
   title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),
+  K4 (owner Dec 15): passed through to Table as they are: expandable (+ childrenKey, expanded, defaultExpanded, onExpandedChange, expandLabel),
+    stickyHeader (the rows scroll under the header inside maxHeight, default 600), groupBy, groupInfo, groupOrder, headerPerGroup,
+    defaultCollapsed as an array (collapsed groups; true / false still collapses the card), rowHeight.
   maxHeight (fixed-height card, default 600 when `fixedHeight`) + Show more / Show less, progressive { pageSize } (single-table pages),
   loading (skeleton rows), error + onRetry (V-DATATABLE B, owner Dec 14: the region error state, size section, heading, body and Try again,
   in the table area, as the charts do; never an empty table; errorTitle / errorText rename it), toolbarOutside (library pages: tabs + search sit above the card),
   pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).
+  empty (F-13 A, owner Dec 16): RegionState props for a table with no rows (not a search or filter with no match): { cause (default
+    empty-container; first-run for a table nothing was ever made in), heading, body, primaryAction, secondaryAction, icon, suggestions },
+    so it says what to do next (rule 8.22); emptyText is the heading alone. With no rows the column headers drop their sort and filter
+    buttons and the select-all box (nothing to sort, filter or select); a filter or search with no match keeps them.
   Row selection + batch actions (DD-A5, owner Dec 10; the Carbon / Cloudscape / Polaris pattern), an optional variant, off by default:
     selectable adds a leading checkbox column: the header checkbox selects every row shown (indeterminate while only some are selected);
     each row's checkbox is named "Select {name}". selected (array of row ids) + onSelectionChange(ids), or defaultSelected (uncontrolled).
@@ -2873,7 +2922,7 @@ Props:
     changes), batchActions [{ label, icon, onClick(ids, { clear }), danger, primary }] as kit Buttons S (Secondary; at most one primary:
     true is Primary, rule 14.2; danger ones last, rule 14.9) and Cancel (clears the selection; so does Esc in the bar).
     Selected rows take the selected fill (--color-state-selected, rule 7.1). Ids not in the rows are ignored.
-`function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort, filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false, headerAction, fixedHeight, maxHeight = 600, progressive, loading, error, onRetry, errorTitle, errorText, toolbarOutside, pageTop, emptyText, selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], className, style })`
+`function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort, filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false, headerAction, fixedHeight, maxHeight = 600, progressive, loading, error, onRetry, errorTitle, errorText, toolbarOutside, pageTop, emptyText, empty, selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], onCellEdit, expandable, childrenKey, expanded: expandedProp, defaultExpanded, onExpandedChange, expandLabel, stickyHeader, groupBy, groupInfo, groupOrder, headerPerGroup, rowHeight, className, style })`
 
 ## patterns-trace
 
@@ -3155,15 +3204,17 @@ a counted control has neither, because its narrow Select would have no name (aud
 **In handovers:** placed 634× (Value, Explore, Build) · usual: active no 80% · Select false 76%
 Figma: chips (832:235895)
 Props: children = label, selected/defaultSelected/onChange(selected) (Figma Select=True|False), iconLeft, iconRight (icon names),
-indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma show-counter), onRemove (input chips: the ✕, default
+indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma show-counter; drawn as plain text beside the label, one step quieter than the label, no pill: KF-2 C, owner Dec 16), onRemove (input chips: the ✕, default
 system-close; Delete/Backspace also removes; its name is "Remove {label}", SO-5), disabled, state hover|pressed|focus.
 kind (C-3, owner Dec 8: chips that behave differently are told apart):
   selection (default): a filter value that toggles on and off (aria-pressed);
   input: a value someone chose (the Global Search type pill, Search scope; applied filters never show as chips, SR-4): the selected fill plus the ✕ (Figma removable chip); it never
     toggles and has no aria-pressed; its only action is remove (the ✕, Delete or Backspace, onRemove);
   suggestion (2.0.11, SO-4; Figma Usage: a suggestion "runs once"): no on state, no aria-pressed, no ✕; it only calls onClick.
+  collaborator (11-D, owner Dec 16): a request from a person that opens something (the table's Collaboration column): an XS avatar
+    at the start (avatar = Avatar props), a soft neutral fill and no outline so it doesn't read as a filter chip; like suggestion it only calls onClick.
 A selection chip with onRemove is deprecated (until 3.0): it warns once and behaves as input. Never mix kinds in one group.
-`function Chip({ children, kind: kindProp = 'selection', selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, onRemove: onRemoveProp, disabled, state, className, onClick, onKeyDown, ...rest })`
+`function Chip({ children, kind: kindProp = 'selection', selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, avatar, onRemove: onRemoveProp, disabled, state, className, onClick, onKeyDown, ...rest })`
 
 ### ChipRow
 **Tier:** Component
@@ -3329,7 +3380,8 @@ disabled, state hover|focus (gallery), onClick.
 
 ### ZoomSlider
 **Tier:** Component
-zoom-slider-atom (3275:483), used in the Explore bottom sheet. value 0–100 (Figma "%"), keyboard ←/→.
+zoom-slider-atom (3275:483). RETIRED (9-Z1, owner Dec 16): the map bar no longer shows it (zoom with the map toolbar + / −); kept exported
+for old screens until 3.0. value 0–100 (Figma "%"), keyboard ←/→.
 `function ZoomSlider({ value, defaultValue = 20, onChange, label = 'Zoom', className })`
 
 ### ContextBar
@@ -3350,8 +3402,9 @@ Narrow widths (e.g. 600px): the left side shrinks first (the coverage bar), then
 ### MapBar
 **Tier:** Component
 Figma: explore-bottom-sheet (72:4676); its own part MapBar (owner Dec 9, B2; was BottomSheet / ContextBar type="explore").
-The Explore / Study map bar: map fields, zoom, last sync, map tools, and the orb. It reuses the bar shell.
-Props: fields [{ key, label, options, value, zoom }], values / onFieldChange(key, value), zoom / defaultZoom / onZoomChange, lastSync,
+The Explore / Study map bar: map fields, last sync, map tools, and the orb. It reuses the bar shell.
+Props: fields [{ key, label, options, value }], values / onFieldChange(key, value), lastSync (9-Z1, owner Dec 16: no zoom slider; zoom / defaultZoom /
+onZoomChange and a field's zoom are ignored, kept so old screens don't break),
 tools [{ icon, label, onClick }] (ghost S icon buttons), left (replaces the whole left side), prompts / onPrompt / showPrompts / showCooper /
 onCooper / cooperIndicator as ContextBar. Narrow: the map fields scroll sideways, then the prompts hide; the FAB and map tools never get cut.
 `function MapBar({ fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defaultZoom = 20, onZoomChange, lastSync, tools = DEFAULT_MAP_TOOLS, prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, left, className, ...rest })`
@@ -3425,9 +3478,14 @@ status warning|error (the status icon, 16, before the text; default none, no bar
 secondaryAction / primaryAction = { label, onClick } (both Secondary S since Dec 10: a notification never adds a Primary, rule 14.2;
 add iconLeft, e.g. Undo → 'arrow-back-up'),
 onClose (the close icon-button, "Dismiss"; showClose=false hides it). children = one body line, only when it helps (owner Dec 10: e.g. why an upload was refused; was title only); it starts under the title.
+Progress toast (F-5 B, owner Dec 16; rule 8.23: what is running and how far): title = what is running ("Re-scoring 1,621 investments…"),
+progress = { value 0–100, valueText (e.g. "520 of 1,240", replaces the %), indeterminate } draws the kit ProgressBar under the text
+(its accessible name is the title; announced politely at 25 / 50 / 75 / 100 %), onCancel adds a Secondary S "Cancel" (cancelLabel) before
+any other action. Through IFS.toast it stays until the job ends (the page closes it or shows the result toast) or the user closes it;
+IFS.toast.update(id, { progress }) moves the bar.
 Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The ToastNotification has no live role of its own (G5): the
 message reaches screen readers through IFS.announce (the always-present live regions, rule 9.19), so it is never read twice or missed.
-`function ToastNotification({ title, children, avatar, status: s, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest })`
+`function ToastNotification({ title, children, avatar, status: s, secondaryAction, primaryAction, progress, onCancel, cancelLabel = 'Cancel', onClose, showClose = true, className, ...rest })`
 
 ### Snackbar
 **Tier:** Component

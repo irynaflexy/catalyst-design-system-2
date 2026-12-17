@@ -9,7 +9,7 @@ export default {
   component: IFS["MapBar"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** explore-bottom-sheet (72:4676); was BottomSheet type=\"explore\" (B2, owner Dec 9)\n\n\nUse: The Explore / Study map bar: map fields, zoom, last sync, map tools, the orb (B2, owner Dec 9). It reuses the bar shell. `ContextBar type=\"explore\"` and `BottomSheet type=\"explore\"` are deprecated aliases until 3.0." } },
+    docs: { description: { component: "**Figma:** explore-bottom-sheet (72:4676); was BottomSheet type=\"explore\" (B2, owner Dec 9)\n\n\nUse: The Explore / Study map bar: map fields, last sync, map tools, the orb (B2, owner Dec 9). No zoom slider (9-Z1, owner Dec 16): zoom with the map toolbar + / −; `ZoomSlider` is retired, kept for old screens until 3.0. It reuses the bar shell. `ContextBar type=\"explore\"` and `BottomSheet type=\"explore\"` are deprecated aliases until 3.0." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=72-4676"},
     
   },
