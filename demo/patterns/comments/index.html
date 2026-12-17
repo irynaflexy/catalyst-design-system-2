@@ -19,6 +19,11 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .soft{color:var(--color-text-soft);margin:0}
 .layer{position:absolute;inset:0;pointer-events:none;z-index:var(--z-index-panels)}
 .layer > *{pointer-events:auto}
+/* Comments mode: the comment cursor replaces the pointer on the canvas (drawn by the page); pins, the callout and tools keep theirs */
+.comments-mode .ifs-canvas{cursor:none}
+/* Camera moves the screen makes glide; dragging and wheel zoom stay direct (as in the Canvas pattern) */
+.comments-canvas.is-flying .ifs-canvas__world{transition:transform var(--motion-duration-300) var(--motion-ease-standard)}
+.strip-flying .ifs-canvas-column{transition:flex-basis var(--motion-duration-300) var(--motion-ease-standard),margin-left var(--motion-duration-300) var(--motion-ease-standard) /* ltr: the strip is LTR like the canvas */}
 </style>
 </head>
 <body>
@@ -26,7 +31,9 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 <script type="text/babel" data-presets="react">
 /* Comments pattern head start (Dec 15). Screens (hash): #map (Value: comments on the framework canvas; #map~comment-12 opens a thread from a
    copied link), #record (Plan: an investment record, comments outside the canvas). Kit components only; own markup is layout.
-   Built on the kit's own pattern example (src/gallery/patterns-comments.jsx). Sample data is made up. */
+   Built on the kit's own pattern example (src/gallery/patterns-comments.jsx). Sample data is made up.
+   Dec 17 (Flexy): the map follows the Comments flows and the Canvas pattern (level overview with roll-up pins, the strip and camera
+   follow the canvas, a row or pin moves the camera to its node); Enter on a node starts a comment in Comments mode. See PROBLEMS.md. */
 
 function initialTheme() {
   const q = (location.search + location.hash).match(/[?&~]theme=(dark|light)|~(dark|light)/);
@@ -52,25 +59,30 @@ const PEOPLE = [
   { name: 'Priya Nair', role: 'Asset manager', avatar: { initials: 'PN', type: 'dark-pink' } },
   { name: 'Morgan Lee', role: 'Finance partner', avatar: { initials: 'ML', type: 'yellow' } },
 ];
-const P = Object.fromEntries(PEOPLE.map(p => [p.name, p]));
-const c = (id, who, time, text, extra) => ({ id, name: who, time, text, avatar: (P[who] || ME).avatar, ...(who === ME.name ? { you: true } : {}), ...extra });
+const COOPER = { name: 'Cooper', avatar: { type: 'cooper' } };
+const P = Object.fromEntries([...PEOPLE, COOPER].map(p => [p.name, p]));
+// Times are kept as machine values; the kit shows them relative, with the exact date in its tooltip (rule 8.30)
+const ago = mins => { const d = new Date(Date.now() - mins * 60000); return { time: IFS.format.relative(d), dateTime: d.toISOString() }; };
+const c = (id, who, mins, text, extra) => ({ id, name: who, ...ago(mins), text, avatar: (P[who] || ME).avatar, ...(who === ME.name ? { you: true } : {}), ...extra });
+const H = 60, D = 24 * 60;
+// A Cooper thread is one Cooper wrote (DS comment pin: "a comment written by Cooper"); it reads as Read once opened, for that user only.
 const THREADS0 = [
   { id: 't12', number: '#12', place: 'Value models', node: 'm2', dx: 150, dy: -4, type: 'action', unread: true,
-    comments: [c('a', 'Jamie Tan', '30 minutes ago', 'The cost of failure model still uses last year’s failure rates. Can we switch to the new survey data before review?')] },
+    comments: [c('a', 'Jamie Tan', 30, 'The cost of failure model still uses last year’s failure rates. Can we switch to the new survey data before review?')] },
   { id: 't11', number: '#11', place: 'Strategic objectives', node: 'env', dx: 150, dy: -4, type: 'question', unread: true,
-    comments: [c('a', 'Priya Nair', '2 hours ago', 'Should habitat impact sit under Environmental or under Safety?')] },
+    comments: [c('a', 'Priya Nair', 2 * H, 'Should habitat impact sit under Environmental or under Safety?')] },
   { id: 't10', number: '#10', place: 'Strategic objectives', node: 'rel-2', dx: 140, dy: -4, type: 'info',
-    comments: [c('a', 'Sam Kowalski', 'yesterday', 'Outage frequency now counts momentary outages too.'), c('b', 'Jamie Tan', 'yesterday', 'Good, that matches the regulator’s definition.')] },
+    comments: [c('a', 'Sam Kowalski', D, 'Outage frequency now counts momentary outages too.'), c('b', 'Jamie Tan', D - 30, 'Good, that matches the regulator’s definition.')] },
   { id: 't9', number: '#9', place: 'Value models', node: 'm5', dx: 150, dy: -4, type: 'action', cooper: true, unread: true,
-    comments: [c('a', 'Morgan Lee', '2 days ago', 'Asset health model has no link to Outage count. Cooper flagged it as a likely gap.')] },
+    comments: [c('a', 'Cooper', 2 * D, 'Asset health model has no link to Outage count, so failures it predicts never reach the reliability score. Link them?')] },
   { id: 't8', number: '#8', place: 'Enterprise goals', node: 'g3', dx: 150, dy: -4, type: 'question',
-    comments: [c('a', 'Morgan Lee', '3 days ago', 'Is 2040 the board’s date or the regulator’s?')] },
+    comments: [c('a', 'Morgan Lee', 3 * D, 'Is 2040 the board’s date or the regulator’s?')] },
   { id: 't7', number: '#7', place: 'Measures', node: 'x3', dx: 150, dy: -4, type: 'info',
-    comments: [c('a', 'Sam Kowalski', '4 days ago', 'Total capital cost is in nominal dollars for now.')] },
+    comments: [c('a', 'Sam Kowalski', 4 * D, 'Total capital cost is in nominal dollars for now.')] },
   { id: 't6', number: '#6', place: 'Strategic objectives', node: 'rel-1', dx: 140, dy: -4, type: 'question', resolved: true,
-    comments: [c('a', 'Priya Nair', 'Nov 30, 2026', 'Do customer minutes include planned outages?'), c('b', ME.name, 'Nov 30, 2026', 'No, planned outages are excluded.')] },
+    comments: [c('a', 'Priya Nair', 17 * D, 'Do customer minutes include planned outages?'), c('b', ME.name, 17 * D - 60, 'No, planned outages are excluded.')] },
   { id: 't5', number: '#5', place: 'Value framework', node: 'vf', dx: 150, dy: -4, type: 'info', resolved: true,
-    comments: [c('a', 'Jamie Tan', 'Nov 28, 2026', 'Weights now add up to 100%.')] },
+    comments: [c('a', 'Jamie Tan', 19 * D, 'Weights now add up to 100%.')] },
 ];
 
 // ---------- canvas data (the same framework as the Canvas prototype) ----------
@@ -86,22 +98,46 @@ const NODES = [
 const EDGES = [['g1', 'vf'], ['g2', 'vf'], ['g3', 'vf'], ['vf', 'rel'], ['vf', 'fin'], ['vf', 'env'], ['vf', 'saf'], ['rel', 'm1'], ['rel', 'm5'], ['fin', 'm2'], ['env', 'm3'], ['saf', 'm4'],
   ['m1', 'x1'], ['m1', 'x2'], ['m2', 'x3'], ['m3', 'x4'], ['m4', 'x5'], ['m5', 'x6']];
 const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
-const NW = 200, NH = 48, SH = 40, GAP = 24, SGAP = 8, TOP = 48; // canvas geometry, world px (layout geometry)
-function layout(expanded, colW) {
+const ALL_COLS = COLS.map((_, i) => i);
+const NW = 200, NH = 48, SH = 40, GAP = 24, SGAP = 8, TOP = 48, COL_W = 280; // canvas geometry, world px (layout geometry)
+const tops = c => NODES.filter(n => n.col === c && !n.parent);
+const closedCol = (open, c) => !open.includes(c) && tops(c).length > 1;
+// What the canvas shows (as in the Canvas pattern): a closed column is one level node with its count; an open column shows its nodes
+// and their sub-objectives. Links into a closed column go to its level node.
+function graph(open) {
+  const shown = [];
+  COLS.forEach((name, c) => {
+    if (closedCol(open, c)) shown.push({ id: 'L' + c, col: c, title: name, level: true, count: tops(c).length });
+    else NODES.filter(n => n.col === c).forEach(n => shown.push(n));
+  });
+  const map = id => closedCol(open, byId[id].col) ? 'L' + byId[id].col : id;
+  const seen = new Set(); const links = [];
+  EDGES.forEach(([a, b]) => { const x = map(a), y = map(b); if (x !== y && !seen.has(x + y)) { seen.add(x + y); links.push([x, y]); } });
+  shown.filter(n => n.parent).forEach(n => links.push([n.parent, n.id, 'sub']));
+  return { shown, links };
+}
+function layout(shown) {
   const pos = {}; const heights = [];
   COLS.forEach((_, ci) => {
     let y = 0; const list = [];
-    NODES.filter(n => n.col === ci && !n.parent).forEach(n => {
+    shown.filter(n => n.col === ci && !n.parent).forEach(n => {
       list.push([n.id, y, false]); y += NH + GAP;
-      if (expanded.includes(n.id)) NODES.filter(s => s.parent === n.id).forEach(s => { list.push([s.id, y, true]); y += SH + SGAP; });
+      shown.filter(s => s.parent === n.id).forEach(s => { list.push([s.id, y, true]); y += SH + SGAP; });
     });
-    heights[ci] = y; list.forEach(([id, yy, sub]) => { pos[id] = { x: ci * colW + (colW - NW) / 2 + (sub ? GAP : 0), y: yy, h: sub ? SH : NH, w: sub ? NW - GAP : NW }; });
+    heights[ci] = y; list.forEach(([id, yy, sub]) => { pos[id] = { x: ci * COL_W + (COL_W - NW) / 2 + (sub ? GAP : 0), y: yy, h: sub ? SH : NH, w: sub ? NW - GAP : NW }; });
   });
   const max = Math.max(...heights);
-  NODES.forEach(n => { if (pos[n.id]) pos[n.id].y += TOP + (max - heights[n.col]) / 2; });
-  return pos;
+  shown.forEach(n => { if (pos[n.id]) pos[n.id].y += TOP + (max - heights[n.col]) / 2; });
+  return { pos, height: max + TOP * 2 };
 }
-const topOf = id => byId[id] && byId[id].parent ? byId[id].parent : id;
+// The column strip follows the canvas (as in the Canvas pattern): each heading covers the part of its column on screen
+function MovingColumns({ view, width, flying }) {
+  const cw = COL_W * view.zoom, W = width || Infinity;
+  const parts = COLS.map((c, i) => { const l = view.x + i * cw; return { c, l: Math.max(0, l), r: Math.min(W, l + cw) }; }).filter(p => p.r - p.l >= 56);
+  return <IFS.CanvasColumns className={flying ? 'strip-flying' : undefined}>{parts.map((p, i) => <IFS.CanvasColumn key={p.c}
+    style={{ flex: `0 0 ${p.r - p.l}px`, ...(i === 0 ? { marginLeft: p.l /* ltr: canvas coordinates don't mirror */ } : {}) }}>{p.c}</IFS.CanvasColumn>)}
+  </IFS.CanvasColumns>;
+}
 
 // ---------- shell ----------
 function DisplaySettings({ open, onClose }) {
@@ -143,6 +179,9 @@ function notifyMentions(before, after) {
 }
 
 // ---------- screen 1: comments on the framework canvas ----------
+// Follows the Comments flows: the map opens as the level overview with a roll-up pin (count) on each closed column; the pin, or the
+// level node's Expand, opens that column, the camera goes to it and the panel shows that column's comments ("Map interaction").
+// A panel row moves the camera to the anchored node and opens the callout there; only one callout is open at a time.
 function MapScreen({ height }) {
   const st = IFS.useCommentThreads({ defaultThreads: THREADS0 });
   const { threads } = st;
@@ -150,36 +189,56 @@ function MapScreen({ height }) {
   const deepThread = deep && THREADS0.find(t => t.number === '#' + deep);
   const [panel, setPanel] = React.useState(!!deepThread);
   const [tab, setTab] = React.useState(deepThread && deepThread.resolved ? 'resolved' : 'unresolved');
-  const [expanded, setExpanded] = React.useState(deepThread && byId[deepThread.node].parent ? [byId[deepThread.node].parent] : []);
+  const [open, setOpen] = React.useState(deepThread ? [byId[deepThread.node].col] : []);
+  const [scope, setScope] = React.useState(null);       // the column the panel shows comments for, after opening it from its pin
   const [openId, setOpenId] = React.useState(deepThread ? deepThread.id : null);
-  const [draft, setDraft] = React.useState(null);  // { sx, sy, node, dx, dy }
+  const [draft, setDraft] = React.useState(null);       // { sx, sy, node, dx, dy }
   const [mouse, setMouse] = React.useState(null);
   const [view, setView] = React.useState({ x: 0, y: 0, zoom: 1 });
-  const [colW, setColW] = React.useState(280);
   const [box, setBox] = React.useState({ w: 1200, h: 700 });
-  const host = React.useRef(null);
+  const [flying, setFlying] = React.useState(false);
+  const [aim, setAim] = React.useState(deepThread ? { id: deepThread.node } : null);
+  const host = React.useRef(null), api = React.useRef(null), flyTimer = React.useRef(null), fitted = React.useRef(false), down = React.useRef(null);
   React.useLayoutEffect(() => {
     const el = host.current; if (!el) return undefined;
-    const strip = () => document.querySelector('[data-strip] > *') || el;
-    const m = () => { setColW(Math.max(200, strip().getBoundingClientRect().width / COLS.length)); setBox({ w: el.clientWidth, h: el.clientHeight }); };
-    m(); const ro = new ResizeObserver(m); ro.observe(el); ro.observe(strip()); return () => ro.disconnect();
+    const m = () => setBox({ w: el.clientWidth, h: el.clientHeight }); m();
+    const ro = new ResizeObserver(m); ro.observe(el); return () => ro.disconnect();
   }, []);
-  const pos = layout(expanded, colW);
+  const { shown, links } = graph(open);
+  const { pos, height: worldH } = layout(shown);
   const S = (wx, wy) => ({ x: view.x + wx * view.zoom, y: view.y + wy * view.zoom });
+  const camera = v => { if (!api.current) return; setFlying(true); api.current.setView(v); clearTimeout(flyTimer.current); flyTimer.current = setTimeout(() => setFlying(false), 320); };
+  // Fit: the whole map, never past 100% (Canvas pattern); a fitted map is fitted again when the panel opens or closes
+  const fit = () => { const el = host.current; if (!el) return; const w = COL_W * COLS.length, pad = 24;
+    const z = Math.max(0.5, Math.min(1, (el.clientWidth - pad * 2) / w, (el.clientHeight - pad * 2) / worldH)); // at least 50%: 48 px nodes keep a 24 px target (WCAG 2.5.8)
+    fitted.current = true; camera({ zoom: z, x: Math.max(0, (el.clientWidth - w * z) / 2), y: Math.max(pad, (el.clientHeight - worldH * z) / 2) }); };
+  const centerOn = (wx, wy, zoom) => { const el = host.current; if (!el) return; fitted.current = false;
+    camera({ zoom, x: el.clientWidth / 2 - wx * zoom, y: el.clientHeight / 2 - wy * zoom }); };
+  React.useEffect(() => { if (fitted.current) fit(); }, [box.w]);
+  React.useEffect(() => { if (!aim) { const t = setTimeout(fit, 60); return () => clearTimeout(t); } return undefined; }, [open.join()]);
+  // Go to a node or a column after the layout and the panel have settled (rule 13.10: centred in the space left)
+  React.useEffect(() => { if (!aim) return undefined; const t = setTimeout(() => {
+    if (aim.col != null) { const ids = shown.filter(n => n.col === aim.col).map(n => pos[n.id]).filter(Boolean);
+      const y0 = Math.min(...ids.map(p => p.y)), y1 = Math.max(...ids.map(p => p.y + p.h));
+      centerOn(aim.col * COL_W + COL_W / 2, (y0 + y1) / 2, 1); }
+    else if (pos[aim.id]) { const p = pos[aim.id]; centerOn(p.x + p.w / 2, p.y + p.h / 2, Math.max(view.zoom, 1)); }
+    setAim(null); }, 80); return () => clearTimeout(t); }, [aim, open.join(), box.w]);
+
   const inTab = threads.filter(t => (tab === 'resolved') === !!t.resolved);
+  const colOf = t => byId[t.node].col;
   const individual = t => !!pos[t.node];
   const anchor = t => { const p = pos[t.node]; return p ? { x: p.x + Math.min(t.dx || 0, p.w - 24), y: p.y + (t.dy || 0) } : null; };
-  const focusOn = (t, open = true) => {
-    const top = topOf(t.node);
-    if (top !== t.node && !expanded.includes(top)) setExpanded(e => [...e, top]);
-    const p = layout(top !== t.node ? [...expanded, top] : expanded, colW)[t.node];
-    if (p) setView({ zoom: 1, x: Math.max(-p.x + 80, Math.min(0, box.w / 2 - p.x)), y: Math.min(0, box.h / 2 - p.y) });
-    if (open) { setOpenId(t.id); st.open(t.id); }
-    setDraft(null);
+  const openColumn = c => setOpen(o => o.includes(c) ? o : [...o, c]);
+  const focusOn = (t, show = true) => {
+    openColumn(colOf(t)); setAim({ id: t.node }); setDraft(null);
+    if (show) { setOpenId(t.id); st.open(t.id); }
   };
   React.useEffect(() => { if (deepThread) { st.open(deepThread.id); } }, []);
-  const resolve = t => { const nextId = st.resolve(t.id); if (openId === t.id) { const next = threads.find(x => x.id === nextId); if (next) focusOn(next); else setOpenId(null); }
-    say(`Comment ${t.number} resolved`, { primaryAction: { label: 'Undo', onClick: () => st.unresolve(t.id) } }); };
+  // Resolving the open thread shows the next unresolved one (Figma note), and says so
+  const resolve = t => { const nextId = st.resolve(t.id); const next = threads.find(x => x.id === nextId);
+    if (openId === t.id) { if (next) focusOn(next); else setOpenId(null); }
+    say(`Comment ${t.number} resolved`, { description: openId === t.id && next ? `Showing comment ${next.number}.` : undefined,
+      secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => st.unresolve(t.id) } }); };
   const unresolve = t => { st.unresolve(t.id); say(`Comment ${t.number} reopened`); };
   const copyLink = t => { const url = `${location.href.split('#')[0]}#map~comment-${t.number.slice(1)}`; try { navigator.clipboard && navigator.clipboard.writeText(url); } catch (e) { /* prototype */ } };
   // C toggles Comments mode (IFS.shortcutAllowed: not in a text field, shortcuts on); Esc drops a draft, then closes the callout.
@@ -190,89 +249,103 @@ function MapScreen({ height }) {
     };
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
   }, [draft, openId]);
+  // Place a draft: on the node under the pointer (or the nearest one), or on a node chosen by keyboard (Enter on it in Comments mode)
+  const startDraft = (nid, sx, sy, dx, dy) => {
+    let id = nid; if (id && id[0] === 'L') { const c = +id.slice(1); id = tops(c)[0].id; openColumn(c); }
+    setOpenId(null); setDraft({ sx, sy, node: id, dx, dy });
+  };
   const place = e => {
     const r = host.current.getBoundingClientRect(); const sx = e.clientX - r.left, sy = e.clientY - r.top;
     const wx = (sx - view.x) / view.zoom, wy = (sy - view.y) / view.zoom;
-    const hit = document.elementsFromPoint(e.clientX, e.clientY).map(el => el.closest && el.closest('[data-node-id]')).find(Boolean);
     const ids = Object.keys(pos);
-    const nid = hit ? hit.getAttribute('data-node-id') : ids.reduce((b, id) => (!b || Math.hypot(pos[id].x - wx, pos[id].y - wy) < Math.hypot(pos[b].x - wx, pos[b].y - wy) ? id : b), null);
-    setOpenId(null); setDraft({ sx, sy, node: nid, dx: wx - pos[nid].x, dy: wy - pos[nid].y });
+    const nid = ids.reduce((b, id) => (!b || Math.hypot(pos[id].x + pos[id].w / 2 - wx, pos[id].y - wy) < Math.hypot(pos[b].x + pos[b].w / 2 - wx, pos[b].y - wy) ? id : b), null);
+    startDraft(nid, sx, sy, Math.max(0, Math.min(pos[nid].w - 24, wx - pos[nid].x)), Math.min(0, wy - pos[nid].y));
   };
+  const placeOnNode = id => { const p = pos[id]; const s = S(p.x + p.w, p.y + p.h / 2); startDraft(id, Math.min(s.x + 8, box.w - 40), s.y, p.w - 24, -4); };
   const send = text => {
     const t = st.add({ place: COLS[byId[draft.node].col], node: draft.node, dx: draft.dx, dy: draft.dy, type: 'info',
-      comments: [{ id: 'a', name: ME.name, time: 'just now', text, avatar: ME.avatar, you: true }] });
+      comments: [{ id: 'a', name: ME.name, ...ago(0), text, avatar: ME.avatar, you: true }] });
     notifyMentions([], [{ id: 'new', text }]);
-    setTab('unresolved'); setDraft(null); say('Comment added');
+    setTab('unresolved'); setScope(null); setDraft(null); // no toast: the new pin and the panel row show it (flows "Sent", rule 8.20)
     return t;
   };
   const openThread = threads.find(t => t.id === openId);
   const openAnchor = openThread && individual(openThread) && anchor(openThread);
   const rolled = {};
-  inTab.forEach(t => { if (!individual(t)) { const top = topOf(t.node); (rolled[top] = rolled[top] || []).push(t); } });
+  inTab.forEach(t => { if (!individual(t)) { const k = 'L' + colOf(t); (rolled[k] = rolled[k] || []).push(t); } });
   const unreadAny = threads.some(t => t.unread && !t.resolved);
+  const actionOpen = threads.some(t => t.type === 'action' && !t.resolved);
+  const panelThreads = scope == null ? threads : threads.filter(t => colOf(t) === scope);
 
   const header = <>
     <IFS.EntityHeader title="Network value framework" id="VF-0312" onBack={() => say('Back to Value frameworks (not part of this prototype)')} backLabel="Back to Value frameworks"
-      status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
+      status={<IFS.Indicator type="neutral" size="xs">Draft</IFS.Indicator>}
       center={<IFS.StageProgress current={1} steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} />}
       actions={<>
-        <IFS.CollaboratorsButton accepted={4} invited={5} onClick={() => say('Collaborators: see the Collaboration prototype', { primaryAction: { label: 'Open', onClick: () => { location.href = '../collaboration/index.html'; } } })} />
-        <IFS.CommentButton hasNew={unreadAny} aria-pressed={panel} label={panel ? 'Close comments' : 'Comments'} hotkey="C" onClick={() => { setPanel(!panel); setDraft(null); }} />
+        <IFS.CollaboratorsButton accepted={4} invited={5} onClick={() => say('Collaborators: see the Collaboration prototype', { secondaryAction: { label: 'Open Collaboration prototype', onClick: () => { location.href = '../collaboration/index.html'; } } })} />
+        <IFS.CommentButton hasNew={unreadAny} aria-pressed={panel} hotkey="C" onClick={() => { setPanel(!panel); setDraft(null); }} />
       </>}
-      primaryAction={<IFS.Button type="primary" size="s" onClick={() => say(unreadAny ? 'Resolve or answer the action-required comments first' : 'Review is the Workflow pattern')}>Review</IFS.Button>} />
-    <div data-strip><IFS.CanvasColumns columns={COLS} /></div>
+      primaryAction={<IFS.Button type="primary" size="s" onClick={() => say(actionOpen ? 'Resolve or answer the action-required comments first' : 'Review is the Workflow pattern')}>Review</IFS.Button>} />
+    <div data-strip style={{ overflow: 'hidden' }}><MovingColumns view={view} width={box.w} flying={flying} /></div>
   </>;
-  const panelEl = panel ? <IFS.CommentsPanel threads={threads} filter={tab} onFilterChange={v => { setTab(v); setOpenId(null); }} selectedId={openId} currentUser={ME}
-    onOpen={t => focusOn(t)} onResolve={resolve} onUnresolve={unresolve} onCopyLink={copyLink} onClose={() => { setPanel(false); setDraft(null); }} /> : null;
+  const panelEl = panel ? <IFS.CommentsPanel threads={panelThreads} filter={tab} onFilterChange={v => { setTab(v); setOpenId(null); }} selectedId={openId} currentUser={ME}
+    onOpen={t => focusOn(t)} onResolve={resolve} onUnresolve={unresolve} onCopyLink={copyLink} onClose={() => { setPanel(false); setDraft(null); setScope(null); }} /> : null;
 
   return <Shell stage="value" height={height} title="Network value framework" module="Value" header={header} panel={panelEl}
-    bottom={<Bottom prompts={['Summarise the open comments', 'Which comments need me?']} />}>
-    <div ref={host} style={{ position: 'relative', height: '100%', overflow: 'hidden', isolation: 'isolate' }}
+    bottom={<Bottom prompts={['Summarize the open comments', 'Which comments need me?']} />}>
+    <div ref={host} className={IFS.cx('comments-canvas', flying && 'is-flying', panel && 'comments-mode')} style={{ position: 'relative', height: '100%', overflow: 'hidden', isolation: 'isolate' }}
+      onPointerDownCapture={e => { fitted.current = false; down.current = { x: e.clientX, y: e.clientY }; }} onWheelCapture={() => { fitted.current = false; }}
+      // Comments mode (flows "Add my comment"): a click on the empty canvas places a new comment there, a click or Enter on a node places
+      // it on that node. Nothing covers the canvas, so its nodes stay reachable by keyboard (a cover would make the kit canvas inert).
+      onClick={e => { const d = down.current, t = e.target;
+        if (!panel || !d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 4) return;
+        if (t.classList && (t.classList.contains('ifs-canvas') || t.classList.contains('ifs-canvas__world'))) place(e); }}
       onMouseMove={e => { if (!panel) return; const r = host.current.getBoundingClientRect(); setMouse({ x: e.clientX - r.left, y: e.clientY - r.top }); }}
       onMouseLeave={() => setMouse(null)}>
-      <IFS.CanvasBackground style={{ position: 'absolute', inset: 0 }} view={view} onViewChange={setView} minZoom={0.4} maxZoom={1.6} aria-label="Framework canvas"
-        summary={`${Object.keys(pos).length} nodes, ${threads.filter(t => !t.resolved).length} unresolved comments.`}
+      <IFS.CanvasBackground apiRef={api} style={{ position: 'absolute', inset: 0 }} view={view} onViewChange={setView} minZoom={0.4} maxZoom={1.6} aria-label="Framework canvas"
+        summary={`${Object.keys(pos).length} nodes, ${threads.filter(t => !t.resolved).length} unresolved comments.${panel ? ' Comments mode: press Enter on a node to comment on it.' : ''}`}
         overlay={<div style={{ position: 'absolute', insetInlineStart: 'var(--layout-float-inset)', bottom: 'var(--layout-float-inset)' }}>
-          <IFS.ValueMapButton type="shape" onFit={() => setView({ x: 0, y: 0, zoom: 1 })} onExpand={() => setExpanded(['rel'])} onCollapse={() => setExpanded([])} /></div>}>
-        {EDGES.concat(NODES.filter(n => n.parent).map(n => [n.parent, n.id, 'sub'])).filter(([a, b]) => pos[a] && pos[b]).map(([a, b, k]) => {
+          <IFS.ValueMapButton type="shape" onFit={fit} onExpand={() => setOpen(ALL_COLS)} onCollapse={() => { setOpen([]); setScope(null); setOpenId(null); }} /></div>}>
+        {links.filter(([a, b]) => pos[a] && pos[b]).map(([a, b, k]) => {
           const p = pos[a], q = pos[b];
           return <IFS.CanvasConnector key={a + b} from={k ? { x: p.x + GAP / 2, y: p.y + p.h } : { x: p.x + p.w, y: p.y + p.h / 2 }} to={{ x: q.x, y: q.y + q.h / 2 }} />;
         })}
-        {NODES.filter(n => pos[n.id]).map(n => { const p = pos[n.id]; const subs = NODES.filter(s => s.parent === n.id).length;
-          return <div key={n.id} data-node-id={n.id} style={{ left: p.x, top: p.y, width: p.w }}>
+        {shown.filter(n => pos[n.id]).map(n => { const p = pos[n.id];
+          return <div key={n.id} data-node-id={n.id} style={{ left: p.x /* ltr: canvas coordinates don't mirror */, top: p.y, width: p.w }}>
             <IFS.NodeCard type={n.parent ? 'subnode' : COL_TYPE[n.col]} title={n.title} style={{ minHeight: p.h }} stackIcons={false}
-              counter={subs && !expanded.includes(n.id) ? subs : undefined} selected={!!openThread && openThread.node === n.id}
-              hoverActions={subs ? { type: expanded.includes(n.id) ? 'collapse' : 'expand', onAction: () => setExpanded(e => e.includes(n.id) ? e.filter(x => x !== n.id) : [...e, n.id]) } : undefined} />
+              counter={n.level ? n.count : undefined} selected={!!openThread && openThread.node === n.id}
+              onClick={() => { if (n.level) { openColumn(n.col); setAim({ col: n.col }); } else if (panel) placeOnNode(n.id); }}
+              hoverActions={n.level ? { type: 'expand', onAction: () => { openColumn(n.col); setAim({ col: n.col }); } } : undefined} />
           </div>; })}
       </IFS.CanvasBackground>
 
-      {/* Comments mode: the canvas takes the comment cursor and a click places a new comment. A pointer surface only: no name (rule 9.26). */}
-      {panel && <div style={{ position: 'absolute', inset: 0, cursor: 'none', zIndex: 'var(--z-index-sticky)' }} onClick={e => { if (e.target === e.currentTarget) place(e); }} />}
-      {panel && mouse && !draft && <span style={{ position: 'absolute', left: mouse.x, top: mouse.y, transform: 'translateY(-100%)', pointerEvents: 'none', zIndex: 'var(--z-index-floating)' }}>
+      {panel && mouse && !draft && <span style={{ position: 'absolute', left: mouse.x /* ltr: pointer position */, top: mouse.y, transform: 'translateY(-100%)', pointerEvents: 'none', zIndex: 'var(--z-index-floating)' }}>
         <IFS.Icon name="cursor-comment" size={32} /></span>}
 
       <div className="layer">
         {inTab.filter(individual).map(t => { if (t.id === openId) return null; const a = anchor(t); const p = S(a.x, a.y); const f = t.comments[0];
-          return <IFS.CommentPin key={t.id} type={t.cooper ? 'cooper' : t.unread ? 'unread' : 'read'}
-            avatars={t.cooper ? [{ type: 'cooper' }, { name: f.name, ...f.avatar }] : [{ name: f.name, ...f.avatar, ...(t.unread ? {} : { type: 'inactive' }) }]}
+          const type = t.cooper && t.unread ? 'cooper' : t.unread ? 'unread' : 'read';
+          return <IFS.CommentPin key={t.id} type={type}
+            avatars={type === 'cooper' ? [{ type: 'cooper' }] : [{ name: f.name, ...f.avatar, ...(t.unread ? {} : { type: 'inactive' }) }]}
             label={`Comment ${t.number} by ${f.name} on ${byId[t.node].title}`}
             preview={{ name: f.name, time: f.time, text: f.text, replies: t.comments.length > 1 ? `${t.comments.length - 1} ${t.comments.length > 2 ? 'replies' : 'reply'}` : undefined }}
-            style={{ position: 'absolute', left: p.x, top: p.y, transform: 'translateY(-100%)' }} onClick={() => { setDraft(null); setOpenId(t.id); st.open(t.id); }} />; })}
-        {Object.entries(rolled).map(([top, list]) => { const n = pos[top]; if (!n) return null; const p = S(n.x + n.w - 40, n.y - 4);
-          return <IFS.CommentPin key={'r' + top} count={list.length} type={tab === 'resolved' || !list.some(t => t.unread) ? 'read' : 'unread'}
-            label={`Expand ${byId[top].title}: ${list.length} ${tab} ${list.length === 1 ? 'comment' : 'comments'}`}
-            style={{ position: 'absolute', left: p.x, top: p.y, transform: 'translateY(-100%)' }} onClick={() => focusOn(list[0], false)} />; })}
+            style={{ position: 'absolute', left: p.x /* ltr: canvas coordinates don't mirror */, top: p.y, transform: 'translateY(-100%)' }} onClick={() => { setDraft(null); setOpenId(t.id); st.open(t.id); }} />; })}
+        {Object.entries(rolled).map(([lid, list]) => { const n = pos[lid]; if (!n) return null; const p = S(n.x + n.w / 2 - 16, n.y - 4); const col = +lid.slice(1);
+          return <IFS.CommentPin key={'r' + lid} count={list.length} type={tab === 'resolved' || !list.some(t => t.unread) ? 'read' : 'unread'}
+            label={`Open ${COLS[col]}: ${list.length} ${tab} ${list.length === 1 ? 'comment' : 'comments'}`}
+            style={{ position: 'absolute', left: p.x /* ltr: canvas coordinates don't mirror */, top: p.y, transform: 'translateY(-100%)' }}
+            onClick={() => { openColumn(col); setScope(col); setPanel(true); setOpenId(null); setAim({ col }); }} />; })}
       </div>
 
-      {draft && <IFS.Inline gap="200" align="center" style={{ position: 'absolute', left: Math.min(draft.sx, box.w - 440), top: draft.sy, transform: 'translateY(-50%)', width: 'var(--layout-modal-width-m)', maxWidth: '90%', zIndex: 'var(--z-index-popover)' }}>
+      {draft && pos[draft.node] && <IFS.Inline gap="200" align="center" style={{ position: 'absolute', left: Math.max(12, Math.min(draft.sx, box.w - 440)) /* ltr: canvas coordinates */, top: draft.sy, transform: 'translateY(-50%)', width: 'var(--layout-modal-width-m)', maxWidth: '90%', zIndex: 'var(--z-index-popover)' }}>
         <IFS.Icon name="cursor-comment" size={32} />
-        <IFS.CommentComposer autoFocus avatar={{ name: ME.name, ...ME.avatar }} mentionables={PEOPLE} onSubmit={send} style={{ flex: 1 }} />
+        <IFS.CommentComposer autoFocus avatar={{ name: ME.name, ...ME.avatar }} mentionables={PEOPLE} onSubmit={send} style={{ flex: 1 }} aria-label={`Comment on ${byId[draft.node].title}`} />
       </IFS.Inline>}
 
       {openThread && openAnchor && (() => { const p = S(openAnchor.x, openAnchor.y);
         const below = p.y < box.h / 2;
         return <IFS.CommentCallout thread={openThread} currentUser={ME} people={PEOPLE}
-          style={{ position: 'absolute', left: Math.max(12, Math.min(p.x - 40, box.w - 420)), top: below ? p.y + 12 : p.y + 24, transform: below ? 'none' : 'translateY(-100%)',
+          style={{ position: 'absolute', left: Math.max(12, Math.min(p.x - 40, box.w - 420)) /* ltr: canvas coordinates */, top: below ? p.y + 12 : p.y + 24, transform: below ? 'none' : 'translateY(-100%)',
             maxHeight: below ? box.h - p.y - 24 : Math.max(240, p.y), zIndex: 'var(--z-index-popover)' }}
           onCommentsChange={cm => { notifyMentions(openThread.comments, cm); st.setComments(openThread.id, cm); }}
           onResolve={() => resolve(openThread)} onUnresolve={() => unresolve(openThread)} onCopyLink={() => copyLink(openThread)} onClose={() => setOpenId(null)}
@@ -283,9 +356,9 @@ function MapScreen({ height }) {
 
 // ---------- screen 2: an investment record (comments outside the canvas: to confirm) ----------
 const REC_THREADS = [
-  { id: 'r3', number: '#3', place: 'Spend forecast', node: 'spend', type: 'question', unread: true, comments: [c('a', 'Morgan Lee', '1 hour ago', 'Why does 2028 jump by $2M?')] },
-  { id: 'r2', number: '#2', place: 'Overview', node: 'overview', type: 'info', comments: [c('a', 'Priya Nair', 'yesterday', 'Scope now includes the two spare transformers.')] },
-  { id: 'r1', number: '#1', place: 'Risk', node: 'risk', type: 'action', resolved: true, comments: [c('a', 'Jamie Tan', 'Dec 1, 2026', 'Add the outage risk from the survey.')] },
+  { id: 'r3', number: '#3', place: 'Spend forecast', node: 'spend', type: 'question', unread: true, comments: [c('a', 'Morgan Lee', H, 'Why does 2028 jump by $2M?')] },
+  { id: 'r2', number: '#2', place: 'Overview', node: 'overview', type: 'info', comments: [c('a', 'Priya Nair', D, 'Scope now includes the two spare transformers.')] },
+  { id: 'r1', number: '#1', place: 'Risk', node: 'risk', type: 'action', resolved: true, comments: [c('a', 'Jamie Tan', 16 * D, 'Add the outage risk from the survey.')] },
 ];
 function RecordScreen({ height }) {
   const st = IFS.useCommentThreads({ defaultThreads: REC_THREADS });
@@ -296,17 +369,18 @@ function RecordScreen({ height }) {
   const docs = IFS.useDocuments({ defaultDocuments: [{ id: 'd1', name: 'Feeder survey 2026.pdf', date: 'Sep 2, 2026' }] });
   return <Shell stage="plan" height={height} title="North feeder upgrade" module="Plan"
     header={<IFS.EntityHeader title="North feeder upgrade" id="INV-2041" onBack={() => say('Back to the plan (not part of this prototype)')} backLabel="Back to the plan"
-      status={<IFS.Indicator type="info" size="xs">Refining</IFS.Indicator>}
-      actions={<><IFS.CollaboratorsButton accepted={3} invited={5} />
+      status={<IFS.Indicator type="neutral" size="xs">Refining</IFS.Indicator>}
+      actions={<><IFS.CollaboratorsButton accepted={3} invited={5} onClick={() => say('Collaborators: see the Collaboration prototype', { secondaryAction: { label: 'Open Collaboration prototype', onClick: () => { location.href = '../collaboration/index.html'; } } })} />
         <IFS.CommentButton hasNew={st.threads.some(t => t.unread && !t.resolved)} aria-pressed={panel} onClick={() => setPanel(!panel)} /></>}
       primaryAction={<IFS.Button type="primary" size="s" onClick={() => say('Approval is the Workflow pattern')}>Send for approval</IFS.Button>} />}
     panel={panel ? <IFS.CommentsPanel threads={st.threads} selectedId={openId} currentUser={ME} onOpen={t => { setOpenId(t.id); st.open(t.id); setTab(t.node); }}
-      onResolve={t => st.resolve(t.id)} onUnresolve={t => st.unresolve(t.id)} onClose={() => setPanel(false)} /> : null}
-    bottom={<IFS.ContextBar left={<IFS.DocumentsContext controller={docs} />} prompts={['Summarise the comments', 'What changed this week?']} onPrompt={p => say(`Asked Cooper: ${p}`)} onCooper={() => say('Cooper is its own pattern')} />}>
+      onResolve={t => { st.resolve(t.id); say(`Comment ${t.number} resolved`, { secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => st.unresolve(t.id) } }); }}
+      onUnresolve={t => { st.unresolve(t.id); say(`Comment ${t.number} reopened`); }} onClose={() => setPanel(false)} /> : null}
+    bottom={<IFS.ContextBar left={<IFS.DocumentsContext controller={docs} />} prompts={['Summarize the comments', 'What changed this week?']} onPrompt={p => say(`Asked Cooper: ${p}`)} onCooper={() => say('Cooper is its own pattern')} />}>
     <div className="ifs-page">
       <IFS.Stack gap="page-gap">
         <IFS.Tabs aria-label="Investment views" value={tab} onChange={setTab} items={[{ value: 'overview', label: 'Overview' }, { value: 'spend', label: 'Spend forecast' }, { value: 'risk', label: 'Risk', count: 2 }]} />
-        <IFS.Card kind="stat" cards={[{ title: 'Total spend', value: '$14.8M' }, { title: 'Value', value: '41,200' }, { title: 'In service', value: 'Jun 2029' }]} />
+        <IFS.Card kind="stat" cards={[{ title: 'Total spend', value: IFS.format.money(14.8e6) }, { title: 'Value', value: IFS.format.number(41200) }, { title: 'In service', value: 'Jun 2029' }]} />
         {thread && <IFS.CommentCallout thread={thread} currentUser={ME} people={PEOPLE} onCommentsChange={cm => { notifyMentions(thread.comments, cm); st.setComments(thread.id, cm); }}
           onResolve={() => st.resolve(thread.id)} onUnresolve={() => st.unresolve(thread.id)} onClose={() => setOpenId(null)} />}
         <div className="not-in-ds t-body-m-regular" style={{ minHeight: 'var(--size-80)' }}>

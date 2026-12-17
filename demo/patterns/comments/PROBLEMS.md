@@ -99,3 +99,51 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#map`, `#map~
 - PROBLEMS.md doesn't mention the axe label-in-name finding on pins (kit).
 
 Fix the 5 items now?
+
+## Decided (Flexy, Dec 17)
+
+Checked against the Comments flows (Open and states, Map interaction, Add my comment, Comment focus for Action required, Question and Info, Resolve, More button, Mention, Comment actions) and the DS comment components (input, pin, content card, drawer card, popover). The kit and the rules win over the drawings; the flows decide behaviour. Component changes are on hold.
+
+- **The map is the Canvas pattern's map.** It opens as the level overview: one node per column with its count, and a roll-up pin with the number of comments on each closed column (flows "Open + States"). The column strip and the camera follow the canvas, as in Canvas: fit never past 100% (and never under 50% here, so 48 px nodes keep a 24 px target), screen-made camera moves glide.
+- **Opening a column from its pin (flows "Map interaction").** The roll-up pin, a level node or its Expand opens the column, the camera goes to it, and the panel shows that column's comments (Figma note: "the user is then shown all comments associated with the selected item"). Collapse all, closing the panel or adding a comment shows all comments again.
+- **A panel row goes to its comment (Figma note).** Rows never expand; a row opens the column, moves the camera to the anchored node (centred in the space next to the panel, rule 13.10) and opens the callout there. One callout at a time.
+- **P-5 types.** As the flows' note says: only Action required is marked (chip on the card and in the panel); Question and Info have no chip but keep their type for filters and counts. Kit already does this.
+- **P-7 resolve.** As the flows' note says: resolving the open comment selects the next unresolved one. The toast says so: "Comment #12 resolved", "Showing comment #11." with Undo.
+- **P-8 start a comment by keyboard (WCAG 2.1.1).** In Comments mode (C or the header button), Enter on a node, or a click on it, starts a comment on that node; a click on the empty canvas places it at that point. The head start covered the canvas with a click layer, which made the kit canvas `inert` (its cover probe) and took every node out of the Tab order; the prototype now listens for the click on the canvas itself, so nothing covers it. The canvas summary says "Comments mode: press Enter on a node to comment on it."
+- **11-P1 Cooper pins (from the DS comment pin page).** 1) A Cooper thread is one Cooper wrote ("Cooper is a comment written by Cooper"). 2) It turns Read once the user has opened it, for that user only ("Reading a thread turns it Read for that user only"). 3) Not covered by the DS page. Suggestion: a person's thread stays a person's thread when Cooper replies in it; Cooper's reply shows Cooper's avatar inside the thread.
+- **No "Comment added" toast.** The flows' "Sent" step shows the new pin and the new row, nothing else (rule 8.20). The "@name notified" toast stays: it says something the screen doesn't.
+- **CM-U3** Inline Cooper suggestion in the field: not now (Backlog, as suggested).
+- **Search wording.** The flows say "Ask anything about comments"; the kit says "Search comments", which rule 8.46 asks for (no "Ask anything about…" placeholders). Kit kept.
+- **Toast time.** The flows' note says 4 s; rule 14.12 decides (a toast with Undo stays at least 10 s, one without 5 s). Kit kept.
+
+## Alloy fixes (Dec 17)
+
+All 5 "to fix" items from the Dec 15 check, and the same small fixes as the other patterns:
+- Start a comment by keyboard (above, P-8).
+- `CommentButton` keeps its kit label "Comments"; `aria-pressed` carries the state.
+- "Summarize" (US spelling).
+- Toast action "Open" → "Open Collaboration prototype".
+- Comment times are machine values (`dateTime`); the kit shows them relative with the exact date in its tooltip (rule 8.30).
+- Also: Indicator `gray` → `neutral` (Draft), Refining → `neutral` (as in Canvas), money and counts on `#record` through `IFS.format`, `/* ltr: */` comments on canvas coordinates, Undo toasts with `arrow-back-up`, and the record's collaborators button now does something.
+
+## Skipped (need a component change, on hold)
+
+P-1 comments outside the canvas (no marker in the DS; `#record` keeps its "Not in DS" box; scope: to confirm), P-2 delete a thread (`CommentCallout` passes no `menuItems`), P-3 Cooper reply states, P-4 live voice transcript, P-9 callout under the drawer at narrow widths, P-10 pin order, G11-A CM-1 / CM-2 (Later as suggested). G11-A CM-6 and CM-7 are covered (the kit pin shows up to three faces, then "+N"; a resolved thread's pin shows only on the Resolved tab); CM-5, the edit box, is the kit's own inline editor and wasn't changed.
+
+## Kit findings (Dec 17)
+
+P-11 · CommentDrawerCard, Cooper type · A thread Cooper wrote shows Cooper's avatar twice in the panel (the author, then the Cooper avatar the Cooper type adds) and the pin is fine. · Looks like a mistake. · Show the Cooper avatar once when Cooper is the author. · Kit fix.
+
+P-12 · Comments mode in the kit · There's no kit way to put a canvas in Comments mode (comment cursor, click to place, keyboard to place); the page draws the cursor and handles the click itself, which is how the head start ended up covering the canvas. · Every canvas with comments rebuilds it. · A `commentMode` on CanvasBackground (cursor, `onPlace(point | nodeId)`, Enter on a focused node). · Add.
+
+The Dec 15 axe finding on pins (label-content-name-mismatch) no longer shows with kit 2.1.1 as built today.
+
+## Figma check (Dec 17)
+
+Read: the Comments flows (all sections and dev notes) and the DS comments page (comment input, pin, content card, drawer card, popover). Matches the kit and the prototype: pins (unread blue, read glass, Cooper copper, roll-up count), hover preview, the panel (Unresolved / Resolved, search, rows that never expand, Action required chip, unread dot), the callout (⋯ Copy link, ✓ Resolve, ✕; resolved: ⋯ Unresolve, Copy link), Shape with Cooper on Action required threads, the composer (text, voice, Cooper; @ picker; multi-line), edit and delete your own reply with a confirmation, resolve moves to the next. The Cooper reply states and live voice transcript (P-3, P-4) and "Copied" on Copy link stay with the kit.
+
+## Checks (Dec 17)
+
+- `node tools/color-lint.mjs` and `node tools/check-direction.mjs`: clean.
+- axe on `#map`, `#map~comment-12` (panel and callout open), `#record`, in Dark and Light, `#map` at 600 and `#record` at 375: 0 issues; no sideways scroll.
+- Flows: roll-up pin opens its column and filters the panel; a row moves the camera and opens the callout; Comments mode by C, Enter on a node opens the composer on it (focus in the field), @mention picks a person and posts with "Morgan Lee notified"; a click on the empty canvas places a draft; resolving #12 shows #11 with Undo.
