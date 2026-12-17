@@ -13,19 +13,19 @@
 
 ## 1. Scope "Now" items not built, and kit gaps
 
-**P-1 · "Processing" state until Cooper has read the file (scope Now, kit Partial) · Not in DS.** `DocumentRow` has done, uploading and error only; a file counts towards coverage as soon as it uploads. Shown as a "Not in DS" box. Why it matters: people can't tell which files Cooper hasn't read, and may ask Cooper too early. Options: (a) a `processing` row status ("Reading…", a small loader, not counted in coverage until done); (b) a count line in the popover ("2 documents still being read"). Suggestion: (a), and the coverage bar moves only when a file is read.
+**P-1 · Resolved (kit 2.1.1, F-17, owner Dec 16): uploads go through useDocuments (readMs 1500), the row reads "Cooper is reading…"; the box is gone.** Was: "Processing" state until Cooper has read the file (scope Now, kit Partial) · Not in DS. `DocumentRow` has done, uploading and error only; a file counts towards coverage as soon as it uploads. Shown as a "Not in DS" box. Why it matters: people can't tell which files Cooper hasn't read, and may ask Cooper too early. Options: (a) a `processing` row status ("Reading…", a small loader, not counted in coverage until done); (b) a count line in the popover ("2 documents still being read"). Suggestion: (a), and the coverage bar moves only when a file is read.
 
-**P-2 · Show the limits before upload (scope Now) · Not in DS.** Formats (PDF, DOCX, XLSX, PPTX, TXT, CSV) and 25 MB appear only in the rejection toast. Shown as a "Not in DS" box. Options: (a) in the Upload button's tooltip ("Upload documents: PDF, DOCX, XLSX, PPTX, TXT or CSV, up to 25 MB"); (b) a line in the drop overlay; (c) a line at the bottom of the popover and in the empty state. Suggestion: (a) + (b): both places people are about to pick files.
+**P-2 · Resolved (kit 2.1.1, F-18, owner Dec 16): the Upload tooltip and description and the drop overlay say "PDF, DOCX, XLSX, PPTX, TXT or CSV, up to 25 MB" (useDocuments defaults); the box is gone.** Was: Show the limits before upload (scope Now) · Not in DS. Formats (PDF, DOCX, XLSX, PPTX, TXT, CSV) and 25 MB appear only in the rejection toast. Shown as a "Not in DS" box. Options: (a) in the Upload button's tooltip ("Upload documents: PDF, DOCX, XLSX, PPTX, TXT or CSV, up to 25 MB"); (b) a line in the drop overlay; (c) a line at the bottom of the popover and in the empty state. Suggestion: (a) + (b): both places people are about to pick files.
 
-**P-3 · Viewer role sees read-only, with the reason (scope Now, kit Partial).** The kit's read-only mode hides Upload and the ⋯ menu but says nothing about why. The prototype adds an info `InlineNotification` at the top of the page ("You can view this investment. Only editors can add or remove documents."), which is a guess, not a decision. Options: (a) info inline notification for the page (rule 14.12: a condition of the page); (b) keep Upload visible but disabled with `disabledReason` (rule 9.10: a permanent reason also shows as visible text); (c) a line in the popover. Suggestion: decide together with the Collaboration pattern's roles so Viewer looks the same everywhere.
+**P-3 · Resolved (kit 2.1.1, F-19, owner Dec 16): `#viewer` shows the info InlineNotification first on the page, not closable, "You can view this investment" / "Only editors can make changes." (rule 14.12).** Was: Viewer role sees read-only, with the reason (scope Now, kit Partial). The kit's read-only mode hides Upload and the ⋯ menu but says nothing about why. The prototype adds an info `InlineNotification` at the top of the page ("You can view this investment. Only editors can add or remove documents."), which is a guess, not a decision. Options: (a) info inline notification for the page (rule 14.12: a condition of the page); (b) keep Upload visible but disabled with `disabledReason` (rule 9.10: a permanent reason also shows as visible text); (c) a line in the popover. Suggestion: decide together with the Collaboration pattern's roles so Viewer looks the same everywhere.
 
-**P-4 · Read-only once Active.** Upload simply disappears; the header status (Active) is the only hint. Rule 8 of the pattern says "To change documents, create a new version". Suggestion: say that in the popover of a read-only record (one line under the title).
+**P-4 · Resolved (kit 2.1.1, F-20, owner Dec 16): the read-only popover says "Active investment: documents are locked." (kit, automatic).** Was: Read-only once Active. Upload simply disappears; the header status (Active) is the only hint. Rule 8 of the pattern says "To change documents, create a new version". Suggestion: say that in the popover of a read-only record (one line under the title).
 
 **P-5 · Coverage bar formula (scope: to confirm with product).** The kit infers 25% per usable document, so 4 documents = 100%. Confirm with product; the bar's label ("0%") is the only text, so also confirm what Cooper needs ("3 more documents", or which kinds).
 
 ## Skipped: needs a component change
 
-Component changes are on hold this round (Dec 16). Logged, not worked around: P-1 (Processing row state), P-2 (limits before upload), P-4 (a "create a new version" line in a read-only popover), P-7 (row spacing in the popover), P-9 and P-9b (where the popover sits, and its placement when the page is scaled). P-5 (coverage formula) is a product question for the DS team.
+Component changes are on hold this round (Dec 16). Logged, not worked around (P-1, P-2 and P-4 since resolved: kit 2.1.1, F-17 / F-18 / F-20, owner Dec 16): P-7 (row spacing in the popover), P-9 and P-9b (where the popover sits, and its placement when the page is scaled). P-5 (coverage formula) is a product question for the DS team.
 
 ## 2. Figma vs kit
 
@@ -102,3 +102,8 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#editable`, `
 - Stat values are numbers formatted at render with `IFS.format.money` / `number`
 
 - "energised" → "energized" (US spelling, rule 8.9)
+
+### Applied Dec 16 (kit 2.1.1)
+- F-17 (P-1), F-18 (P-2): both "Not in DS" boxes removed; the kit shows them. F-19 (P-3): the viewer notification wording and place. F-20 (P-4): automatic.
+- F-28: the EntityHeader uses `titleMenu` (Activity, Duplicate, Rename) instead of `onTitleMenu`. Resolved (kit 2.1.1, F-28, owner Dec 16).
+- Note: on `#viewer` (a Refining investment) the popover's line also reads "Active investment: documents are locked." That is the decided F-19 / F-20 wording (rule 14.12: Documents keeps the F-20 line); flagged only because "Active" doesn't match the Refining status.
