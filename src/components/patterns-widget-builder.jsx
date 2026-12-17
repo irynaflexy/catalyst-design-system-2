@@ -22,11 +22,13 @@ function StatCardsRow(props) {
 // The thumbnail inside a widget card: a 7px sentence-case heading over a skeleton of the chart the widget adds.
 // Figma draws the skeleton as a raster image; here it is drawn with blank blocks (no data, never focusable).
 // Props: type strategic-objectives | framework-coverage | portfolio | investment-value, title (heading; defaults per type).
+// The type keys stay as they are (Figma Number=1…4); the default headings are neutral (NEUTRAL, owner Dec 17): pass title for the real one.
+// The entity word comes from the organisation setting (IFS.term, USER-SETTINGS row 15: investment, or project), so these are built at render.
 const PREVIEW_TITLES = {
-  'strategic-objectives': 'Strategic objectives breakdown',
-  'framework-coverage': 'Framework coverage by measure type',
-  portfolio: 'Portfolio under this framework',
-  'investment-value': null, // built at render from the organisation's word (IFS.term, USER-SETTINGS row 15)
+  'strategic-objectives': () => 'Spend by quarter', // columns
+  'framework-coverage': () => 'Budget by category', // donut
+  portfolio: () => `${IFS.term('investment', { count: 2, capital: true })} by status`, // table rows
+  'investment-value': () => `Value change by ${IFS.term('investment')}`, // diverging bars
 };
 function PreviewWidgetCard({ type = 'strategic-objectives', title, className, ...rest }) {
   const sk = (k, s) => <i key={k} className="ifs-preview-widget__sk" style={s} />;
@@ -60,7 +62,7 @@ function PreviewWidgetCard({ type = 'strategic-objectives', title, className, ..
   }
   return (
     <div aria-hidden="true" className={cx('ifs-preview-widget', `ifs-preview-widget--${type}`, className)} {...rest}>
-      <span className="ifs-preview-widget__title">{title ?? (type === 'investment-value' ? `${IFS.term('investment', { capital: true })} value` : PREVIEW_TITLES[type])}</span>
+      <span className="ifs-preview-widget__title">{title ?? (PREVIEW_TITLES[type] || PREVIEW_TITLES['strategic-objectives'])()}</span>
       {body}
     </div>
   );
