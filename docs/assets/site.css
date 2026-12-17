@@ -93,6 +93,14 @@ body:not(.d-ready) .d-content { visibility: hidden; animation: d-show 0s linear 
    which keeps it below the side nav's 12 top padding, so its button is 20 from the top; collapsed, the title is a direct child and
    its -12 margin lifted the button to 8. Same place in both states: */
 .d-nav .ifs-sidenav--collapsed .ifs-sidenav__title { margin-block-start: 0; }
+/* The sticky side nav title (owner Dec 17): solid, on the page colour behind the side nav, so rows scrolling under it are hidden (the kit: the header "stays at the top on the chrome background"; it was transparent in Light and 85% black, see-through, in Dark) */
+.d-nav .ifs-sidenav__title { background: linear-gradient(var(--color-surface-overlay), var(--color-surface-overlay)), var(--color-surface-page); } /* Dark: the side nav's own fill over the page, so it looks the same and hides what's under it */
+:root[data-theme="light"] .d-nav .ifs-sidenav__title { background: var(--color-surface-page); } /* Light: the side nav is the page colour */
+/* Expanded, the title is its own cell (owner Dec 17): full width, flush under the nav bar (it pinned 12 lower, under the side nav's top padding, and rows showed above it), a soft line below once the list is scrolled; the text stays where it was */
+.d-nav .ifs-sidenav:not(.ifs-sidenav--collapsed) .ifs-sidenav__title { inset-block-start: calc(-1 * var(--space-300)); block-size: auto; margin-inline: calc(-1 * var(--space-300)) calc(var(--border-width-default) - var(--space-300)); padding: calc(var(--space-300) + var(--space-200)) calc(var(--space-300) + var(--space-200)) var(--space-200); box-shadow: inset 0 calc(-1 * var(--border-width-default)) 0 transparent; transition: box-shadow var(--motion-duration-200) var(--motion-ease-enter); }
+.d-nav[data-scrolled] .ifs-sidenav:not(.ifs-sidenav--collapsed) .ifs-sidenav__title { box-shadow: inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft); } /* the line shows once the list is scrolled (shell.js sets data-scrolled) */
+@media (prefers-reduced-motion: reduce) { .d-nav .ifs-sidenav__title { transition: none; } }
+.d-nav .ifs-sidenav:not(.ifs-sidenav--collapsed) .ifs-sidenav__content { padding-block-start: 0; } /* the cell holds that room now, so the list keeps its place */
 /* The bar's actions slot: theme and density from md up, the settings menu below; the version badge from sm up */
 .d-top .d-wide, .d-top .d-version { display: inline-flex; }
 .d-top .d-narrow { display: none; }
