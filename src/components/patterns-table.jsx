@@ -39,6 +39,16 @@ function usePtDismiss(ref, open, close, ignore) {
 // Each line ends in an ellipsis on its own, so the name is never squeezed by the detail.
 // href (CO-11, owner Dec 17): a result that opens a record page is a real link (<a role="option" href>): a left click opens it, a right click
 // gives the browser's link menu; onClick still runs (a screen can preventDefault on a plain click to route itself).
+// query (F2 A, owner Dec 17) on a result row: the parts of the name that match the typed words are semibold (.ifs-search-card__match,
+// rule 2.8 exception), all in the text colour. Every typed word, longest first; a one-letter word matches only the start of a word
+// ("A" bolds the A in "North substation A", not every a); longer words match anywhere. Only a plain-text name is marked.
+const PT_ESC = w => w.replace(/[\\^$*+?.()|[\]{}]/g, '\\$&'); // no \- or \/: invalid escapes under the u flag
+function ptHighlight(text, query) {
+  const ws = [...new Set(String(query || '').trim().toLowerCase().split(/\s+/).filter(Boolean))].sort((x, y) => y.length - x.length);
+  if (!ws.length || (typeof text !== 'string' && typeof text !== 'number')) return text;
+  let re; try { re = new RegExp(`(${ws.map(w => (w.length === 1 ? `(?<![\\p{L}\\p{N}])${PT_ESC(w)}` : PT_ESC(w))).join('|')})`, 'igu'); } catch (e) { return text; }
+  return String(text).split(re).map((p, i) => (i % 2 ? <span key={i} className="ifs-search-card__match">{p}</span> : p));
+}
 function SearchCard({ type = 'suggest', query, children, description, code, icon, status, active, state, href, className, ...rest }) {
   let lead = null; let tail = children;
   if (type === 'user-query') {
@@ -51,7 +61,7 @@ function SearchCard({ type = 'suggest', query, children, description, code, icon
       className={ptCx('ifs-search-card', 'ifs-search-card--result', description != null && 'ifs-search-card--two-line', className)} {...rest}>
       {icon && <IFS.Icon name={icon} size={16} className="ifs-search-card__icon" />}
       <span className="ifs-search-card__lines">
-        <span className="ifs-search-card__line">{children}{code != null && <> <span className="ifs-search-card__code">{code}</span></>}</span>
+        <span className="ifs-search-card__line">{type === 'user-query' ? children : ptHighlight(children, query)}{code != null && <> <span className="ifs-search-card__code">{code}</span></>}</span>
         {description != null && <span className="ifs-search-card__line ifs-search-card__desc">{description}</span>}
       </span>
       {status != null && <span className="ifs-search-card__status">{status}</span>}
@@ -71,18 +81,23 @@ function SearchCard({ type = 'suggest', query, children, description, code, icon
 // ───────────────────────────── search-modal ─────────────────────────────
 // Figma: search-modal (d983e4df9bce16881c039833e232fa5916931330) — the suggestion list under the smart search.
 // Props: title (default "Suggested questions"), items = strings or { label, type, query } or results { label, code, description, icon, status }
-// (the two-line result row, F-7 A, owner Dec 16; href: the row is a real link, CO-11), activeIndex, onSelect(label, index, event), maxHeight (Figma scroll bar 248), id (listbox id for aria-controls),
+// (the two-line result row, F-7 A, owner Dec 16; href: the row is a real link, CO-11; query: bold the match, F2), activeIndex, onSelect(label, index, event), maxHeight (Figma scroll bar 248), id (listbox id for aria-controls; options get `${id}-opt-${i}`), optionId(i), group, query,
 // inline (F-8 A, owner Dec 16): in flow, filling its container with no frame, fill or glass of its own, e.g. the result groups of a global search
 // inside a Popover (was a 462 framed box, so screens took the frame off from outside). Without inline it is the framed list under Search cooper.
-function SearchModal({ title = 'Suggested questions', items = [], activeIndex = -1, onSelect, maxHeight = 248, inline, id, className, style }) {
+// Combobox pattern (F3F4 A, owner Dec 17; WAI-ARIA combobox): the options are never tab stops (tabIndex -1); the field keeps focus and
+// moves the active option with ↑ ↓, naming it with aria-activedescendant = optionId(i) (default `${id}-opt-${i}`, so give each list an id).
+// group: the list is one group (role="group", named by its title) inside a listbox the screen draws around several groups, e.g. the
+// global search's result groups (one listbox, one tab stop). query (F2): bold the typed words in every result name (or per item: query).
+function SearchModal({ title = 'Suggested questions', items = [], activeIndex = -1, onSelect, maxHeight = 248, inline, id, optionId, group, query, className, style }) {
+  const oid = i => (optionId ? optionId(i) : id ? `${id}-opt-${i}` : undefined);
   return (
     <div className={ptCx('ifs-search-modal', inline && 'ifs-search-modal--inline', className)} style={style}>
       <div className="ifs-search-modal__body">
-        {title && <div className="ifs-search-modal__title">{title}</div>}
-        <div className="ifs-search-modal__list" role="listbox" id={id} aria-label={title || 'Suggestions'} style={{ maxHeight: IFS.remOf(maxHeight) }}>
+        {title && <div className="ifs-search-modal__title" aria-hidden={group ? true : undefined}>{title}</div>}
+        <div className="ifs-search-modal__list" role={group ? 'group' : 'listbox'} id={id} aria-label={title || 'Suggestions'} style={{ maxHeight: IFS.remOf(maxHeight) }}>
           {items.map((it, i) => {
             const o = typeof it === 'string' ? { label: it } : it;
-            return <SearchCard key={i} type={o.type} query={o.query} code={o.code} description={o.description} icon={o.icon} status={o.status} href={o.href} active={i === activeIndex}
+            return <SearchCard key={i} id={oid(i)} tabIndex={-1} type={o.type} query={o.query != null ? o.query : query} code={o.code} description={o.description} icon={o.icon} status={o.status} href={o.href} active={i === activeIndex}
               onMouseDown={e => { if (e.button === 0) e.preventDefault(); }} onClick={e => onSelect && onSelect(o.label, i, e)}>{o.label}</SearchCard>;
           })}
         </div>
@@ -154,6 +169,7 @@ function CooperSearch({ type, defaultType = 'text', onTypeChange, placeholder = 
           <input ref={input} type="text" className="ifs-smart-search__input" disabled={disabled} value={val}
             placeholder={isListening ? '…' : placeholder} aria-label={ariaLabel || placeholder} aria-keyshortcuts={keyshortcut}
             role="combobox" aria-expanded={showList} aria-controls={showList ? listId : undefined} aria-autocomplete="list"
+            aria-activedescendant={showList && active >= 0 ? `${listId}-opt-${active}` : undefined} /* F3F4 (Dec 17): the combobox names its active option */
             onMouseDown={() => setOpen(true)} /* SR-3: a click opens the list; focus alone (Tab, code) does not */
             onChange={e => { setVal(e.target.value); setOpen(true); setActive(-1); }} onKeyDown={onKeyDown} {...rest} />
           {isRecording && <span className="ifs-smart-search__more" aria-hidden="true">…</span>}

@@ -78,7 +78,7 @@ const STAGES = ['Home', 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l =>
 
 /* ---------------- sample records ---------------- */
 const TYPES = [
-  { key: 'asset', label: 'Assets', one: 'asset', prefix: ['asset', 'assets'], icon: 'asset-type-substation', home: 'Explore' },
+  { key: 'asset', label: 'Assets', one: 'asset', prefix: ['asset', 'assets'], icon: 'asset-structure' /* I = C (owner Dec 17): one generic asset icon for every asset result */, home: 'Explore' },
   { key: 'investment', label: 'Investments', one: 'investment', prefix: ['inv', 'investment'], icon: 'currency-dollar', home: 'Build' },
   { key: 'portfolio', label: 'Portfolios', one: 'portfolio', prefix: ['pf', 'portfolio'], icon: 'system-briefcase', home: null },
   { key: 'scenario', label: 'Scenarios', one: 'scenario', prefix: ['sc', 'scenario'], icon: 'system-radar-graph', home: null },
@@ -174,17 +174,9 @@ const PREFIX = Object.fromEntries(TYPES.flatMap(t => t.prefix.map(p => [p, t.key
 const LATENCY = flag('slow') || flag('error') ? 1200 : 120;
 const ago = d => (d === 0 ? 'Updated today' : `Updated ${d} days ago`);
 
-function Highlight({ text, q }) { // owner Dec 16: the matched part semibold, all in the text colour (kit .ifs-search-card__match, rule 2.8)
-  // every typed word (filler words like "a" too: the owner's example is "A"), plus its stem; longest first
-  const ws = [...new Set(String(q).trim().split(/\s+/).flatMap(w => [w.toLowerCase(), stem(w.toLowerCase())]).filter(Boolean))].sort((x, y) => y.length - x.length);
-  if (!ws.length) return <span>{text}</span>;
-  // one letter matches the start of a word ("A" bolds the A in “North substation A”, not every a); longer words match anywhere
-  const re = new RegExp(`(${ws.map(w => { const e = w.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&'); return w.length === 1 ? `(?<![\\p{L}\\p{N}])${e}` : e; }).join('|')})`, 'igu');
-  return <span>{String(text).split(re).map((p, i) => (i % 2 ? <span key={i} className="ifs-search-card__match">{p}</span> : p))}</span>;
-}
 // F-7 A (owner Dec 16): the kit's two-line result row. Line 1: name + ID; line 2: the detail; icon at the start, status at the end.
 function rowItem(r, q) {
-  return { label: q ? <Highlight text={r.name} q={q} /> : r.name, code: r.code, description: r.desc, icon: TYPE[r.type].icon, href: `#record-${r.code}` /* CO-11: a real link */,
+  return { label: r.name, query: q /* F2 A (owner Dec 17): the kit result row bolds the match */, code: r.code, description: r.desc, icon: TYPE[r.type].icon, href: `#record-${r.code}` /* CO-11: a real link */,
     status: r.status ? <IFS.Indicator size="xs" type={r.status.type}>{r.status.label}</IFS.Indicator> : undefined };
 }
 
@@ -309,8 +301,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (flat.length) setActive(a => (a + (e.key === 'ArrowDown' ? 1 : -1) + flat.length) % flat.length); return; }
     if (e.key === 'Enter' && flat[active]) { e.preventDefault(); openRecord(flat[active], e.metaKey || e.ctrlKey); return; }
     // Tab moves focus as usual (owner Dec 16, WCAG 2.1.1): the type is picked with a chip, a click or a prefix (asset:, inv:), not with Tab.
-    if (e.altKey && (e.key === 'f' || e.code === 'KeyF')) { e.preventDefault(); setShowFilters(s => !s); return; }
-    if (e.altKey && /^Digit[123]$/.test(e.code)) { e.preventDefault(); setMatch(MATCH[+e.code.slice(-1) - 1].value); return; }
+    // F3F4 A (owner Dec 17): no Alt+F / Alt+1–3 (they clash with browser menus on Windows); the filter button and the Match menu do it.
     if (e.key === 'Escape') { // Esc clears the text, then the filters, then closes and returns focus to the search button
       e.preventDefault(); e.stopPropagation();
       if (q) setQ(''); else if (activeFilters(filters).length || type !== 'all' || match !== 'any') { setFilters({}); setType('all'); setMatch('any'); setNote(null); }
@@ -344,7 +335,9 @@ function GlobalSearch({ open, onClose, returnTo }) {
         scope={TYPE[type] ? TYPE[type].label : null} onScopeRemove={() => pickType('all')}
         filter filtersApplied={fCount > 0} onFilter={() => setShowFilters(s => !s)}
         resultCount={res.state === 'done' ? list.length : undefined} style={{ width: '100%' }}
-        aria-label="Search everything" aria-describedby="gs-keys" />
+        aria-label="Search everything" aria-describedby="gs-keys"
+        role="combobox" aria-expanded={flat.length > 0} aria-controls="gs-results" aria-autocomplete="list"
+        aria-activedescendant={flat[active] ? `gs-opt-${active}` : undefined} /* F3F4 A (owner Dec 17): the combobox pattern: one tab stop, ↑ ↓ move the active result */ />
     </div>
     <div className="gs__drop">
       <IFS.Popover inline aria-label="Search results" width="100%" showClose={false}>
@@ -354,7 +347,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
               <IFS.Chip key="all" selected={type === 'all'} onChange={() => pickType('all')} counter={counts && !noHits ? counts.all : undefined}>All</IFS.Chip>
               {!noHits && visibleTypes.map(t => <IFS.Chip key={t.key} selected={type === t.key} onChange={() => pickType(t.key)} counter={counts ? counts[t.key] : undefined}>{t.label}</IFS.Chip>)}
             </IFS.ChipRow>
-            <IFS.Menu label="Match" align="end" onSelect={it => setMatch(it.value)} items={MATCH.map((m, i) => ({ label: m.label, value: m.value, selected: m.value === match, shortcut: `Alt+${i + 1}` }))}
+            <IFS.Menu label="Match" align="end" onSelect={it => setMatch(it.value)} items={MATCH.map(m => ({ label: m.label, value: m.value, selected: m.value === match }))}
               trigger={<IFS.Button type="tertiary" size="s" iconRight="arrow-caret-down-filled">{`Match: ${MATCH.find(m => m.value === match).label}`}</IFS.Button>} />
           </div>}
           {!(q.trim() === '' && !recent.length && !searches.length) && <hr className="gs__sep" aria-hidden="true" />}
@@ -390,15 +383,17 @@ function GlobalSearch({ open, onClose, returnTo }) {
                 {TYPE[type].home && <IFS.LinkButton size="s" href={`#view-all-${type}`} onClick={e => { e.preventDefault(); IFS.snackbar({ message: `Opening ${TYPE[type].label} in ${TYPE[type].home} with this search` }); onClose(false); }}>{`View all in ${TYPE[type].home}`}</IFS.LinkButton>}
               </div>}
 
+              {sections.length > 0 && <IFS.Stack gap="stack" role="listbox" id="gs-results" aria-label="Search results" /* F3F4: one listbox, each result group a role=group in it */>
               {sections.map((s, si) => {
                 const start = idx; idx += s.rows.length;
                 return <IFS.Stack gap="100" key={si}>
-                  <IFS.SearchModal inline title={s.title} style={{ width: 'calc(100% + 2 * var(--space-inset))', boxShadow: 'none', background: 'transparent', backdropFilter: 'none', WebkitBackdropFilter: 'none' /* P-9, owner Dec 16: as in the flow design, groups sit straight in the popup with no box of their own; the kit's inline SearchModal is a fixed-width framed box, so its own style prop takes the width, frame, fill and glass off */ }} maxHeight={10000 /* the outer ScrollArea scrolls */} activeIndex={active - start}
+                  <IFS.SearchModal inline group optionId={i => `gs-opt-${start + i}`} title={s.title} style={{ width: 'calc(100% + 2 * var(--space-inset))', boxShadow: 'none', background: 'transparent', backdropFilter: 'none', WebkitBackdropFilter: 'none' /* P-9, owner Dec 16: as in the flow design, groups sit straight in the popup with no box of their own; the kit's inline SearchModal is a fixed-width framed box, so its own style prop takes the width, frame, fill and glass off */ }} maxHeight={10000 /* the outer ScrollArea scrolls */} activeIndex={active - start}
                     items={s.rows.map(r => rowItem(r, q.trim() ? resultQ : ''))} onSelect={(l, i, e) => { const nt = e && (e.ctrlKey || e.metaKey || e.shiftKey); if (e && !nt) e.preventDefault(); /* a plain click stays in the prototype; Ctrl / Cmd / Shift + click opens the link in the browser */ openRecord(s.rows[i], nt); }} />
                   {s.more > 3 && <div className="gs__group-end"><IFS.Button type="ghost" size="s" iconRight="arrow-right" onClick={() => pickType(s.type.key)}>{`Show all ${s.more} ${s.type.label.toLowerCase()}`}</IFS.Button></div>}
                   {s.all && list.length > shown && <LoadMore onMore={() => setShown(x => x + 10)} />}
                 </IFS.Stack>;
               })}
+              </IFS.Stack>}
 
               {res.state === 'done' && !list.length && <IFS.Stack gap="stack">
                 <IFS.RegionState cause="no-results" icon={null} heading={`No results for “${q.trim()}”`} body={`Searched in ${searchedIn}.`} />
@@ -411,7 +406,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
           <hr className="gs__sep" aria-hidden="true" />
           <div className="gs__keys t-body-s-regular" id="gs-keys" /* owner Dec 16: hints small, a line above them */>
             <span><IFS.Hotkey>↑↓</IFS.Hotkey> Move</span><span><IFS.Hotkey>Enter</IFS.Hotkey> Open</span><span><IFS.Hotkey>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘Enter' : 'Ctrl+Enter'}</IFS.Hotkey> New tab</span>
-            <span><IFS.Hotkey>Alt+F</IFS.Hotkey> Sort and filter</span><span><IFS.Hotkey>Esc</IFS.Hotkey> Clear, then close</span>
+            <span><IFS.Hotkey>Esc</IFS.Hotkey> Clear, then close</span>
           </div>
         </IFS.Stack>
       </IFS.Popover>
