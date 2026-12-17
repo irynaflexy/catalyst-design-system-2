@@ -326,11 +326,13 @@ a.d-entry__card:hover { background: var(--color-surface-raised-hover); }
 .d-entry__card h3 { font: var(--font-heading-h3-medium); letter-spacing: var(--font-heading-h3-medium-tracking); }
 .d-entry__card p { color: var(--color-text-soft); }
 .d-entry__go { margin-block-start: auto; display: inline-flex; align-items: center; gap: var(--space-150); font: var(--font-label-m-medium); color: var(--color-text); }
-.d-new { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-400); margin: 0; padding: 0; list-style: none; }
-.d-new li { display: flex; flex-direction: column; gap: var(--space-200); padding: var(--space-inset); border-radius: var(--radius-card); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
-.d-new li b { font: var(--font-heading-h4-semibold); letter-spacing: var(--font-heading-h4-semibold-tracking); }
+/* What's new (owner Dec 17): the home page's style (a soft line on top, then date, title and text; no card), every entry in one row
+   that scrolls sideways, three in view and the next one peeking so the row reads as scrollable, the latest first. */
+.d-new { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * var(--space-600)) / 3.3); gap: var(--space-600); margin: 0; padding: 0 0 var(--space-600); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; /* 24px between the text and the scrollbar */ overscroll-behavior-x: contain; }
+.d-new li { display: flex; flex-direction: column; gap: var(--space-150); padding-block-start: var(--space-400); box-shadow: inset 0 var(--border-width-default) 0 var(--color-border-soft); scroll-snap-align: start; }
+.d-new li b { font: var(--font-label-l-medium); letter-spacing: var(--font-label-l-medium-tracking); }
 .d-new li span { color: var(--color-text-soft); }
-.d-new__date { font: var(--font-label-m-medium); color: var(--color-text-softer); }
+.d-new__date { font: var(--font-label-s-medium); letter-spacing: var(--font-label-s-medium-tracking); color: var(--color-text-softer); }
 .d-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-300); }
 .d-tile { display: flex; flex-direction: column; gap: var(--space-200); padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); color: var(--color-text); text-decoration: none; min-block-size: 8rem; }
 a.d-tile:hover { background: var(--color-surface-raised-hover); }
@@ -348,7 +350,8 @@ a.d-tile:hover { background: var(--color-surface-raised-hover); }
 .d-release__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-200) var(--space-400); }
 @media (max-width: 1023px) {
   .d-hero { grid-template-columns: minmax(0, 1fr); }
-  .d-new, .d-roadmap { grid-template-columns: minmax(0, 1fr); }
+  .d-roadmap { grid-template-columns: minmax(0, 1fr); }
+  .d-new { grid-auto-columns: 85%; }
 }
 @media (max-width: 719px) {
   .d-entry { grid-template-columns: minmax(0, 1fr); }
