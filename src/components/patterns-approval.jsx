@@ -46,9 +46,9 @@ const IVI_TONE = {
 // Entity words come from the organisation setting (IFS.term, USER-SETTINGS row 15), so these defaults are built at render.
 const iviMetrics = () => [
   { title: `${IFS.term('investment', { count: 2, capital: true })} re-scored`, value: '1,621' },
-  { title: 'Net value change', value: '-3.1%', direction: 'down', tone: 'danger' },
+  { title: 'Net value change', value: '−3.1%' /* true minus, rule 8.25 (FIX Dec 17) */, direction: 'down', tone: 'danger' },
   { title: 'Materially impacted', value: '225' },
-  { title: 'Funding-tier changes', value: '38' },
+  { title: 'Planning group changes' /* word list, rule 8.43 (FIX Dec 17; was Funding-tier) */, value: '38' },
 ];
 const IVI_BINS = [
   { label: 'Major loss', value: 51, tone: 'loss', step: 5 }, { label: 'Moderate loss', value: 60, tone: 'loss', step: 4 },

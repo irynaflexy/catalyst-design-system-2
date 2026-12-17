@@ -657,6 +657,15 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
   // M3 (Nov 23): when the rows change (a tab change, a filter), the new rows show at once and only the table height glides
   // (200, standard), so nothing below jumps. Reduced motion snaps.
   const glideRef = React.useRef(null), lastH = React.useRef(null);
+  // FIX P-14 (Dec 17; WCAG 2.1.1, axe scrollable-region-focusable): when the columns don't fit and the table scrolls sideways (a narrow
+  // screen), the scroll area is a tab stop, so the keyboard can scroll it; an editable grid already has its own tab stop.
+  const [scrollsX, setScrollsX] = React.useState(false);
+  React.useLayoutEffect(() => {
+    const el = glideRef.current; if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const m = () => setScrollsX(el.scrollWidth > el.clientWidth + 1);
+    m(); const ro = new ResizeObserver(m); ro.observe(el); if (el.firstElementChild) ro.observe(el.firstElementChild);
+    return () => ro.disconnect();
+  }, []);
   React.useLayoutEffect(() => {
     const el = glideRef.current; if (!el) return undefined;
     const to = el.offsetHeight, from = lastH.current; lastH.current = to;
@@ -865,7 +874,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
         );
       }) : sorted.map(r => renderWithKids(r));
   const table = (
-    <div ref={glideRef} role={isGrid ? 'grid' : 'table'} aria-busy={loading || undefined} className={IFS.cx('ifs-table', stickyHeader && 'ifs-table--sticky', !(title || tabs || search) && className)}
+    <div ref={glideRef} role={isGrid ? 'grid' : 'table'} aria-busy={loading || undefined} tabIndex={scrollsX && !isGrid ? 0 : undefined} aria-label={(title || tabs || search) && typeof title === 'string' ? title : undefined /* the table card's name on the table (and its scroll stop) */} className={IFS.cx('ifs-table', stickyHeader && 'ifs-table--sticky', !(title || tabs || search) && className)}
       style={{ '--cols': cols, ...(rowHeight != null && { '--ifs-table-row-h': `${rowHeight / 16}rem` }), ...(stickyHeader && maxHeight != null && { '--ifs-table-max-h': `${maxHeight / 16}rem` }) }} {...(title || tabs || search ? {} : rest)}>
       {!(groupOf && headerPerGroup) && headerRow}
       {stickyHeader ? <div role="rowgroup" className="ifs-table__body">{body}</div> /* DD-9: the rows scroll in their own area */ : body}

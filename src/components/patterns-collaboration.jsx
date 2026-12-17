@@ -417,7 +417,10 @@ function CollaboratorsPanel({ controller: c, open, defaultOpen, onOpenChange, tr
   React.useLayoutEffect(() => {
     if (inline || !isOpen) return undefined;
     const calc = () => { const a = anchor.current; if (!a) return; const r = a.getBoundingClientRect();
-      setPos({ top: r.bottom + 12, /* ltr: panel placed from getBoundingClientRect */ right: Math.max(8, window.innerWidth - r.right) }); }; // 12 = gap-300 (Figma: panel 12px under the header button)
+      // FIX P-12 (Dec 17, WCAG 1.4.10): the 320 panel stays inside the window: it lines its end up with the button when there is room,
+      // otherwise it shifts toward the end edge, and below 336 it is the window width minus 8 on each side (max-width in the CSS)
+      const vw = document.documentElement.clientWidth, w = Math.min(20 * parseFloat(getComputedStyle(document.documentElement).fontSize || 16) /* --layout-popover-width */, vw - 16);
+      setPos({ top: r.bottom + 12, /* ltr: panel placed from getBoundingClientRect */ right: Math.max(8, Math.min(vw - r.right, vw - 8 - w)) }); }; // 12 = gap-300 (Figma: panel 12px under the header button)
     calc();
     window.addEventListener('scroll', calc, true); window.addEventListener('resize', calc);
     return () => { window.removeEventListener('scroll', calc, true); window.removeEventListener('resize', calc); };

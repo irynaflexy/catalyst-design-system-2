@@ -159,7 +159,9 @@ button.ifs-tree__caret{height:var(--tree-row)} /* M6j: the caret button (folders
 .ifs-tabs > .ifs-menu{display:flex;align-items:stretch}
 .ifs-tabs__more{gap:var(--space-50)}
 .ifs-tabs__more .ifs-icon{color:var(--color-icon-soft)}
-.ifs-tabs__measure{position:absolute;inset-block-start:0;inset-inline-start:0;display:flex;visibility:hidden;pointer-events:none;white-space:nowrap}
+.ifs-tabs__measure{position:absolute;inset-block-start:0;inset-inline-start:0;display:flex;visibility:hidden;pointer-events:none;white-space:nowrap;
+  inline-size:0;overflow:hidden} /* FIX (Dec 17, WCAG 1.4.10): the hidden measuring copy takes no room, so a narrow page never scrolls sideways */
+.ifs-tabs__measure > *{flex:none} /* each copy keeps its own width to be measured */
 .ifs-tab{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-150);flex:none;
   margin:0;border:0;background:transparent;cursor:pointer;white-space:nowrap;color:var(--color-text-soft);
   --line:transparent;--line-width:var(--border-width-default);box-shadow:inset 0 calc(-1 * var(--line-width)) 0 var(--line);transition:color var(--motion-duration-50) var(--motion-ease-standard)}
