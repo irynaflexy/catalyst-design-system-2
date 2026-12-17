@@ -603,6 +603,9 @@ const ptDayMs = 864e5;
 //     value goes into the rows (onRowsChange) and onCellEdit(row, key, value). Don't make the name column editable: it renames by double-click.
 //   configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns drawer (Backlog scope, F-16 A, owner Dec 16: not on launch screens),
 //   title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),
+//   K4 (owner Dec 15): passed through to Table as they are: expandable (+ childrenKey, expanded, defaultExpanded, onExpandedChange, expandLabel),
+//     stickyHeader (the rows scroll under the header inside maxHeight, default 600), groupBy, groupInfo, groupOrder, headerPerGroup,
+//     defaultCollapsed as an array (collapsed groups; true / false still collapses the card), rowHeight.
 //   maxHeight (fixed-height card, default 600 when `fixedHeight`) + Show more / Show less, progressive { pageSize } (single-table pages),
 //   loading (skeleton rows), error + onRetry (V-DATATABLE B, owner Dec 14: the region error state, size section, heading, body and Try again,
 //   in the table area, as the charts do; never an empty table; errorTitle / errorText rename it), toolbarOutside (library pages: tabs + search sit above the card),
@@ -621,7 +624,9 @@ const ptDayMs = 864e5;
 function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort,
   filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false,
   headerAction, fixedHeight, maxHeight = 600, progressive, loading, error, onRetry, errorTitle, errorText, toolbarOutside, pageTop, emptyText, empty,
-  selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], onCellEdit, className, style }) {
+  selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], onCellEdit,
+  expandable, childrenKey, expanded: expandedProp, defaultExpanded, onExpandedChange, expandLabel, stickyHeader, groupBy, groupInfo, groupOrder, headerPerGroup, rowHeight,
+  className, style }) {
   const [data, setData] = usePtValue(rows, defaultRows, onRowsChange);
   const [selectedRaw, setSelected] = usePtValue(selectedProp, defaultSelected, onSelectionChange);
   const ranked = variant === 'ranked';
@@ -636,8 +641,14 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   const [searching, setSearching] = React.useState(false);
   const [editing, setEditing] = React.useState(null); // { id, value, error }
   const [settingsOpen, setSettingsOpen] = React.useState(false);
-  const [expanded, setExpanded] = React.useState(false);
-  const [collapsed, setCollapsed] = React.useState(defaultCollapsed);
+  const [expanded, setExpanded] = React.useState(false); // Show more / Show less
+  // K4 (owner Dec 15): an array = the Table's collapsed groups; true / false = the collapsible card, as before
+  const groupsCollapsed = Array.isArray(defaultCollapsed) ? defaultCollapsed : undefined;
+  const [collapsed, setCollapsed] = React.useState(groupsCollapsed ? false : defaultCollapsed);
+  // K4 (owner Dec 15): Table's expandable rows, sticky header, groups and row height, passed through as they are
+  const passThrough = { expandable, childrenKey, expanded: expandedProp, defaultExpanded, onExpandedChange, expandLabel, stickyHeader,
+    maxHeight: stickyHeader ? maxHeight : undefined, groupBy, groupInfo, groupOrder, headerPerGroup, defaultCollapsed: groupsCollapsed, rowHeight };
+  Object.keys(passThrough).forEach(k => passThrough[k] === undefined && delete passThrough[k]); // Table keeps its own defaults
   const [visible, setVisible] = React.useState(progressive ? progressive.pageSize : Infinity);
   const [loadingMore, setLoadingMore] = React.useState(false);
   const [drag, setDrag] = React.useState(null); // { id, overIndex, y }
@@ -928,7 +939,7 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   const toolbar = (tabsNode || searchNode || configurable) && <TableToolbar filter={tabsNode} search={searchNode} onConfigure={configurable && !toolbarOutside ? () => setSettingsOpen(true) : undefined} />;
 
   let body;
-  if (loading) body = <IFS.Table columns={(selectCol ? [{ ...selectCol, title: '' }, ...tableCols] : tableCols).map(c => ({ ...c, filter: undefined }))} rows={[]} loading rowKey={rowKey} />; /* DD-13: Table draws the skeleton cells */
+  if (loading) body = <IFS.Table columns={(selectCol ? [{ ...selectCol, title: '' }, ...tableCols] : tableCols).map(c => ({ ...c, filter: undefined }))} rows={[]} loading rowKey={rowKey} {...passThrough} />; /* DD-13: Table draws the skeleton cells */
   else if (error) body = <div className="ifs-data-table__empty"><IFS.RegionState size="section" cause="error" heading={errorTitle || 'Couldn’t load this table'}
     body={errorText || 'The server didn’t respond. Try again in a minute.' /* rule 8.22, as the chart error */} primaryAction={onRetry ? { type: 'secondary', onClick: onRetry } : undefined} /></div>; /* V-DATATABLE B: never an empty table */
   else if (searching) body = <div className="ifs-data-table__searching" role="status">Searching…</div>;
@@ -936,7 +947,7 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
     onSuggestion={l => runSearch(l)} />;
   else body = (
     <div className="ifs-data-table__table" ref={tableRef}>
-      <IFS.Table columns={selectCol ? [isEmpty ? { ...selectCol, title: '' } : selectCol, ...tableCols] : tableCols} rows={rowsShown} rowKey={rowKey} sort={sort} onSortChange={onSortChange} selectedId={previewId}
+      <IFS.Table {...passThrough} columns={selectCol ? [isEmpty ? { ...selectCol, title: '' } : selectCol, ...tableCols] : tableCols} rows={rowsShown} rowKey={rowKey} sort={sort} onSortChange={onSortChange} selectedId={previewId}
         onCellEdit={(r, key, value) => { update(d => d.map(x => (x[rowKey] === r[rowKey] ? { ...x, [key]: value } : x))); onCellEdit && onCellEdit(r, key, value); } /* F-11 B: editable columns save into the rows */}
         rowProps={drag || selCount ? r => ({ className: ptCx(drag && r[rowKey] === drag.id && 'ifs-data-table__row--dragged', selSet.has(r[rowKey]) && 'ifs-data-table__row--checked') }) : undefined}
         onRowClick={onOpen ? r => { if (editing) return; clearTimeout(clickTimer.current); clickTimer.current = setTimeout(() => onOpen(r), 220); } : undefined} />

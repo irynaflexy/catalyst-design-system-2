@@ -355,6 +355,13 @@ export default IFS_GALLERY;
         <Cell title="Filter combination with no matches (open Horizon › Short, then Ideas › Substation)" w={1100}>
           <DataTable variant="standard" defaultSort={{ key: 'modified', dir: 'desc' }} defaultRows={IDEAS.slice(0, 5)} columns={cols} filterTabs={{ ...ideaTabs, variant: 'tabs' }} />
         </Cell>
+        <Cell title="Child rows and sticky header: expandable and stickyHeader (rows scroll inside maxHeight) pass through to Table (K4, owner Dec 15)" w={1100}>
+          <DataTable rows={[{ ...DEPS[5], children: DEPS.slice(0, 3) }, { ...DEPS[6], children: DEPS.slice(3, 5) }, ...DEPS.slice(7)]} expandable defaultExpanded={[DEPS[5].id]}
+            stickyHeader maxHeight={320} onOpen={r => IFS.toast({ title: `Opening ${r.name}` })}
+            columns={[{ key: 'name', title: 'Investment', name: true, width: '1fr', code: r => r.code, filter: false },
+              { key: 'type', title: 'Dependency type', width: 180, type: 'custom', render: r => <IFS.Badge color="white" size="m">{r.type}</IFS.Badge> },
+              { key: 'cost', title: 'Cost', width: 100, kind: 'number', step: 0.1, type: 'custom', render: r => IFS.format.money(r.cost * 1e6, { unit: 'M', decimals: 1 }) }]} />
+        </Cell>
         <Cell title="Progressive loading (single table on the page: more rows load on scroll)" w={1100}>
           <div style={{ height: 360, overflow: 'auto' }}><DataTable defaultSort={{ key: 'modified', dir: 'desc' }} defaultRows={[...IDEAS, ...IDEAS.map(r => ({ ...r, id: r.id + 'b' }))]} columns={cols} progressive={{ pageSize: 6 }} /></div>
         </Cell>
