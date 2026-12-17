@@ -299,6 +299,7 @@ a.d-card:hover { background: var(--color-surface-raised-hover); }
 .d-status--warning::before { background: var(--color-text-warning); }
 .d-status--neutral::before { background: var(--color-text-softer); }
 .d-status--info::before { background: var(--color-text-info); }
+.d-status--legacy::before { background: var(--color-cooper-orb-light-purple); } /* owner Dec 17: Legacy badges in the cooper orb light purple */
 
 /* Home */
 .d-home { display: flex; flex-direction: column; gap: var(--space-1100); }
