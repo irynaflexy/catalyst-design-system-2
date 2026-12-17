@@ -226,7 +226,8 @@ function ScreenRecord({ height }) {
   const crumbs = [{ label: 'Plan', href: '#plan' }, { label: 'All portfolios', href: '#plan' }, { label: 'Electrical', href: '#plan' },
     { label: 'Electrical distribution', href: '#plan' }, { label: 'Substations', href: '#plan' }, { label: 'North substation upgrade' }];
   const header = <IFS.EntityHeader title="North substation upgrade" id="INV-4108" onBack={() => go('plan')} backLabel="Back to Electrical distribution"
-    onTitleMenu={() => { setPanel(false); setActivity(o => !o); }}
+    titleMenu={[{ label: 'Activity', onClick: () => { setPanel(false); setActivity(true); } } /* F-28 B: the title menu, Activity first (opens the panel) */,
+      { label: 'Duplicate', onClick: () => toast('“North substation upgrade” duplicated') }, { label: 'Rename', onClick: () => toast('Renaming isn’t part of this prototype') }]}
     status={<IFS.Indicator size="xs" type="neutral">Draft</IFS.Indicator>}
     center={<IFS.StageProgress current={1} steps={['Idea', 'Shape', 'Refine', 'Review', 'Approved'].map(label => ({ label }))} />}
     actions={<>
@@ -256,7 +257,7 @@ function ScreenRecord({ height }) {
               { title: 'Value', value: '18,420', description: 'value framework score', descriptionPosition: 'inline' },
               { title: 'Start', value: 'Jul 2027' }, { title: 'In service', value: 'Dec 2029' }]} />
             <p className="t-body-m-regular soft t-measure">Replaces two transformers at the north substation and adds a second incoming line, so the area keeps power when one line fails.
-              Use the title menu ▾ for the record’s activity (an over panel) and System confidence for a push panel. Only one right panel is open at a time.</p>
+              Use the title menu ▾ › Activity for the record’s activity (an over panel) and System confidence for a push panel. Only one right panel is open at a time.</p>
           </> : <IFS.RegionState cause="empty-container" heading={REC_NAV.find(n => n.id === page).label} body="This page isn’t part of this prototype." />}
         </IFS.Stack>
       </div>

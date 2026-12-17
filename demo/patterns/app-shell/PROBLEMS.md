@@ -12,7 +12,7 @@
 
 - **P-12 · Nav bar end · Settings (gear) and the Settings page · Resolved (owner Dec 16): keep as is.** The gear stays and opens Display settings; the Settings page opens from the avatar. Both are already in use.
 
-- **P-13 · Below 1024, side nav expanded over the content · The content shows through it.** The expanded rail is `--color-surface-elevation-1` (85% black) with no blur: the rule A13 glass in navigation.css covers over panels only, not the side nav. Text under it is readable through the nav (every screen, Dark). · Fix in the kit: give `.ifs-app-shell--nav-overlay .ifs-app-shell__side > :not(.ifs-sidenav--collapsed)` the same `backdrop-filter: blur(var(--blur-glass))` as over panels, or a solid fill. · Skipped this round: component change.
+- **P-13 · Resolved (kit 2.1.1, F-1, owner Dec 16): the expanded side nav over the content is on the glass (--blur-glass; checked at 900 on `#record`).** Was: Below 1024, side nav expanded over the content · The content shows through it. The expanded rail is `--color-surface-elevation-1` (85% black) with no blur: the rule A13 glass in navigation.css covers over panels only, not the side nav. Text under it is readable through the nav (every screen, Dark). · Fix in the kit: give `.ifs-app-shell--nav-overlay .ifs-app-shell__side > :not(.ifs-sidenav--collapsed)` the same `backdrop-filter: blur(var(--blur-glass))` as over panels, or a solid fill. · Skipped this round: component change.
 
 ## Skipped: needs a component change
 
@@ -26,10 +26,10 @@ Component changes are on hold this round (owner Dec 16). Items that can only be 
 
 ## Kit behaviour seen while building
 
-- **P-7 · EntityHeader at 1440 with the side nav open · StageProgress folds into "Progress: show steps".** The header is under 1100 wide. · Most people on a laptop never see the steps. · Options: A) fold the record side nav by default on records; B) lower the fold point; C) accept. · Suggestion: ask the owner.
+- **P-7 · Partly resolved (kit 2.1.1, F-2, owner Dec 16): the fold point is now 1196, so a header with back, title, ID, status and the primary keeps its steps at 1440 with the side nav open; this `#record` header also has System confidence (needs about 1,365), so it still folds, as F-2 measured. Nothing to change here.** Was: EntityHeader at 1440 with the side nav open · StageProgress folds into "Progress: show steps". The header is under 1100 wide. · Most people on a laptop never see the steps. · Options: A) fold the record side nav by default on records; B) lower the fold point; C) accept. · Suggestion: ask the owner.
 - **P-8 · Stat cards with the push panel open · They wrap 3 + 1.** · Fine, but the push panel squeezes the grid. · Suggestion: accept; note for page templates.
 - **P-9 · Notification tray vs Cooper floating prompts · Resolved (Dec 16).** The floating prompts hide while the tray is open (AppShell `cooper.showPrompts`); the orb stays. Pattern-level, no component change.
-- **P-10 · Breadcrumb in the record · draws a bordered box when it folds.** · Looks heavier than the header. · Suggestion: check with the kit team.
+- **P-10 · Resolved (kit 2.1.1, F-3, owner Dec 16): the folded trail has no fill or edge; "…" is a ghost S button (checked on `#record`).** Was: Breadcrumb in the record · draws a bordered box when it folds. · Looks heavier than the header. · Suggestion: check with the kit team.
 - **P-11 · Global search · the nav bar's search button only shows a toast here.** The full pattern is in `../global-search/`.
 
 ## Accessibility
@@ -72,3 +72,7 @@ Ready to share: yes
 ### Lint
 - `node tools/color-lint.mjs`: primitive 0, element 0, deprecated 0, role 0, raw 0 (1 held item is in another pattern's file).
 - `node tools/check-direction.mjs`: 0 physical left / right declarations.
+
+### Applied Dec 16 (kit 2.1.1)
+- F-28: the record's EntityHeader uses `titleMenu` (Activity opens the Activity panel and closes System confidence, then Duplicate, Rename) instead of `onTitleMenu`. Resolved (kit 2.1.1, F-28, owner Dec 16).
+- F-1 (P-13), F-3 (P-10) came with the kit; F-2 (P-7) partly, see above. The NavBar logo now links to Home by itself (kit, owner Dec 16; nothing to change here).
