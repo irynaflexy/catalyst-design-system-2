@@ -285,11 +285,11 @@ function BarShell({ kind, label, left, showCooper = true, prompts, onPrompt, sho
 // e.g. DocumentsContext). type: "documents" (default; "value" is the old name and still works); "base" is deprecated until 3.0 (warns once:
 // pages with no entity float the orb instead); "explore" is deprecated until 3.0 (warns once: use MapBar).
 // Narrow widths (e.g. 600px): the left side shrinks first (the coverage bar), then the prompts hide; the FAB and buttons never get cut.
-let ctxBaseWarned = false, ctxExploreWarned = false, bottomSheetWarned = false;
+let ctxBaseWarned = false, ctxExploreWarned = false, bottomSheetWarned = false, mapBarWarned = false;
 function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false,
   inProgress = false, coverage = 0, cooperContext = true, documents, onUpload, left, className, ...rest }) {
   if (type === 'explore') {
-    if (!ctxExploreWarned && typeof console !== 'undefined') { ctxExploreWarned = true; console.warn('[IFS] ContextBar type="explore" is deprecated (2.0.12, until 3.0): the map bar is its own part; use IFS.MapBar.'); }
+    if (!ctxExploreWarned && typeof console !== 'undefined') { ctxExploreWarned = true; console.warn('[IFS] ContextBar type="explore" is deprecated (2.0.12, until 3.0): map pages have no bar (MapBar is retired, Dec 17); use AppShell cooper for the orb and prompts.'); }
     return <MapBar prompts={prompts} onPrompt={onPrompt} showPrompts={showPrompts} showCooper={showCooper} onCooper={onCooper} cooperIndicator={cooperIndicator} left={left} className={className} {...rest} />;
   }
   if (type === 'base' && !ctxBaseWarned && typeof console !== 'undefined') { ctxBaseWarned = true; console.warn('[IFS] ContextBar type="base" is deprecated (2.0.12, until 3.0): pages with no entity have no bar; pass AppShell cooper={{ prompts, onPrompt, onCooper }} so the orb and prompts float at the bottom end.'); }
@@ -318,7 +318,8 @@ function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = 
     showPrompts={showPrompts} onCooper={onCooper} cooperIndicator={cooperIndicator} className={className} {...rest} />;
 }
 
-// Figma: explore-bottom-sheet (72:4676); its own part MapBar (owner Dec 9, B2; was BottomSheet / ContextBar type="explore").
+// Retired (owner Dec 17): no longer used; map pages have no bar, the orb and prompts float (AppShell cooper, as on pages with no entity).
+// Works until 3.0 and warns once. Figma: explore-bottom-sheet (72:4676); was its own part MapBar (owner Dec 9, B2; was BottomSheet / ContextBar type="explore").
 // The Explore / Study map bar: map fields, last sync, map tools, and the orb. It reuses the bar shell.
 // Props: fields [{ key, label, options, value }], values / onFieldChange(key, value), lastSync (9-Z1, owner Dec 16: no zoom slider; zoom / defaultZoom /
 // onZoomChange and a field's zoom are ignored, kept so old screens don't break),
@@ -326,6 +327,7 @@ function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = 
 // onCooper / cooperIndicator as ContextBar. Narrow: the map fields scroll sideways, then the prompts hide; the FAB and map tools never get cut.
 function MapBar({ fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defaultZoom = 20, onZoomChange, lastSync, tools = DEFAULT_MAP_TOOLS,
   prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, left, className, ...rest }) {
+  if (!mapBarWarned && typeof console !== 'undefined') { mapBarWarned = true; console.warn('[IFS] MapBar is retired (Dec 17, until 3.0): map pages have no bar; use AppShell cooper for the orb and prompts.'); }
   const leftSide = left !== undefined ? left : (
     <div className="ifs-context-bar__map">
       <div className="ifs-context-bar__fields ifs-context-bar__scroller">

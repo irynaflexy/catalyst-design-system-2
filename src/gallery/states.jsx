@@ -105,7 +105,7 @@ export default IFS_GALLERY;
     </Labeled>
   </IFS.Stack> });
   IFS_GALLERY.push({ name: 'MapBar', figma: 'explore-bottom-sheet (72:4676); was BottomSheet type="explore" (B2, owner Dec 9)', render: () => <IFS.Stack gap="600" style={{ width: 1141 }}>
-    <Labeled label="default"><MapBar prompts={['What’s this signal?', 'Open overnight log']} /></Labeled>
+    <Labeled label="Retired (Dec 17): kept for old screens until 3.0"><MapBar prompts={['What’s this signal?', 'Open overnight log']} /></Labeled>
     <Labeled label="600px wide: the map fields scroll sideways, then the prompts hide"><div style={{ width: 600 }}><MapBar prompts={['What’s this signal?', 'Open overnight log']} /></div></Labeled>
   </IFS.Stack> });
 }

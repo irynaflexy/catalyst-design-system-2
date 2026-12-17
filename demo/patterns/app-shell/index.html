@@ -29,7 +29,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 // Screens (hash): #list (Value › Strategy frameworks: PageHeader, side nav two levels, floating Cooper)
 //                 #plan (Plan folder tree in the side nav, PageHeader, a table of investments)
 //                 #record (inside one investment: EntityHeader with StageProgress, breadcrumb, the entity's own side nav, context bar, push + over panels)
-//                 #map (Explore: map header, map bar, an over panel)
+//                 #map (Explore: map header, an over panel; no bar, MapBar retired Dec 17)
 //                 #settings (Settings: opened from the avatar; Profile and Display & accessibility)
 // Add ~w760 (or any width, e.g. ~w600) to the hash to see the shell in a narrower frame: #record~w760.
 // All names and numbers are made up.
@@ -280,7 +280,6 @@ function ScreenMap({ height }) {
   const [view, setView] = useState({ x: 0, y: 40, zoom: 1 });
   const [picked, setPicked] = useState(null);
   const [panelOpen, setPanelOpen] = useState(true);
-  const [mapValues, setMapValues] = useState({ region: 'North', domain: 'Power', scale: '1:25k' });
   return <>
     <IFS.AppShell height={height} title="Map" module="Explore" navBar={navBar}
       sideNav={<IFS.SideNav title="Explore" defaultCollapsed defaultValue="map" items={[{ id: 'map', label: 'Map' }, { id: 'studies', label: 'Studies' }]} onSelect={id => id !== 'map' && toast('Studies aren’t part of this prototype')} />}
@@ -290,9 +289,7 @@ function ScreenMap({ height }) {
       panel={panelOpen ? <IFS.Panel title="Assets" onClose={() => setPanelOpen(false)} showEvidence={false}>
         <IFS.Tree role="tree" aria-label="Assets" items={PINS.map(p => ({ id: p.id, label: `${p.name} · ${RISK[p.risk]}` }))} value={picked || undefined} onSelect={setPicked} />
       </IFS.Panel> : null}
-      bottom={<IFS.MapBar values={mapValues} onFieldChange={(k, v) => setMapValues(m => ({ ...m, [k]: v }))}
-        fields={[{ key: 'region', label: 'Region', options: ['North', 'South', 'East', 'West'] }, { key: 'domain', label: 'Domain', options: ['Power', 'Water'] }, { key: 'scale', label: 'Scale', options: ['1:5k', '1:25k', '1:100k'], zoom: true }]}
-        lastSync="Synced 4 min ago" prompts={['What drives the risk here?', 'Compare with last year']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
+      cooper={{ prompts: ['What drives the risk here?', 'Compare with last year'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') } /* MapBar retired (owner Dec 17): map pages float the orb and prompts */}>
       <div className="map-wrap">
         <IFS.CanvasBackground view={view} onViewChange={setView} aria-label="Asset map" summary={`${PINS.length} transformers, 2 at high risk`} style={{ position: 'absolute', inset: 0 }}>
           {PINS.map(p => <div key={p.id} style={{ position: 'absolute', left: p.x, top: p.y, transform: 'translate(-50%, -100%)' }}>

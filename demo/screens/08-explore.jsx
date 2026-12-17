@@ -1,4 +1,4 @@
-// Screen 08 — Explore (map). EntityHeader variant="map" (search + filter dot), MapBar at the bottom, a Panel over the map (glass)
+// Screen 08 — Explore (map). EntityHeader variant="map" (search + filter dot), the orb and prompts floating at the bottom (MapBar retired Dec 17), a Panel over the map (glass)
 // holding the asset hierarchy as a Tree with folder icons (short rows, ARIA tree), FloatingBar for the picked asset (Secondary + Primary,
 // arrow keys), a Drawer for its details (folded / small / large), a Popover with a Search inside, and a searchable MultiSelect in the drawer.
 // Data: the 12 Cedar Hollow pad-mount transformers (invented assets, Pad-Mount Transformer Replacement Program).
@@ -37,7 +37,7 @@ const exploreInvestments = ['Pad-Mount Transformer Replacement Program', 'Networ
   .map(v => ({ value: v, label: v }));
 
 function ScreenExplore({ bp, height }) {
-  const { AppShell, NavBar, SideNav, EntityHeader, MapBar, CanvasBackground, CanvasConnector, MapPin, Panel, Tree, FloatingBar, Drawer, Indicator,
+  const { AppShell, NavBar, SideNav, EntityHeader, CanvasBackground, CanvasConnector, MapPin, Panel, Tree, FloatingBar, Drawer, Indicator,
     Popover, IconButton, Checkbox, Stack, FilterPanel, MultiSelect } = IFS;
   const toast = useToast();
   const [view, setView] = React.useState({ x: 40, y: 60, zoom: 1 });
@@ -48,7 +48,6 @@ function ScreenExplore({ bp, height }) {
   const [layerQ, setLayerQ] = React.useState('');
   const [layers, setLayers] = React.useState(['Assets', 'Feeders']);
   const [linked, setLinked] = React.useState(['Pad-Mount Transformer Replacement Program']);
-  const [mapValues, setMapValues] = React.useState({ region: 'North', domain: 'Power', scale: '1:25k' });
   const [open, setOpen] = React.useState(['wg', 'el', 'ed', 'pmt', 'am']);
   const pin = explorePins.find(p => p.id === picked);
   const shown = explorePins.filter(p => !risk.length || risk.includes(p.risk));
@@ -82,11 +81,7 @@ function ScreenExplore({ bp, height }) {
             expanded={open} onExpandedChange={setOpen}
             onSelect={id => { if (explorePins.some(p => p.id === id)) pick(id); }} />
         </Panel>}
-        bottom={<MapBar values={mapValues} onFieldChange={(k, v) => setMapValues(m => ({ ...m, [k]: v }))} lastSync="Synced 4 min ago" prompts={['What’s driving the risk here?', 'Compare with last year']}
-          onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')}
-          fields={[{ key: 'region', label: 'Region', options: ['North', 'South', 'East', 'West'] }, { key: 'domain', label: 'Domain', options: ['Power', 'Gas', 'Water'] },
-            { key: 'scale', label: 'Scale', options: ['1:5k', '1:25k', '1:100k'], zoom: true }]}
-          tools={[{ icon: 'map-compass', label: 'Reset bearing', onClick: () => setView({ x: 40, y: 60, zoom: 1 }) }, { icon: 'map-location', label: 'My location', onClick: () => toast('My location') }]} />}>
+        cooper={{ prompts: ['What’s driving the risk here?', 'Compare with last year'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') } /* MapBar retired (owner Dec 17): map pages float the orb and prompts */}>
         <div style={{ position: 'relative', height: '100%' }}>
           <CanvasBackground view={view} onViewChange={setView} aria-label="Cedar Hollow map" style={{ position: 'absolute', inset: 0 }}>
             {/* two feeders: the first six transformers and the last six, each joined in order */}

@@ -827,10 +827,10 @@ Use: The Explore and Study map bar (rules 12.1, 12.6); see `EntityHeader`. `coop
 
 ### value-bottom-sheet-organism · `ContextBar`
 Use: One entity's context documents at the bottom of the content area: Cooper's context, N Documents, upload (where: rule 14.18); read-only (no upload) once a framework is Active. The orb and prompts sit in it only so the two don't clash. Renamed from `BottomSheet` (4-E, owner Dec 9); `BottomSheet` is a deprecated alias until 3.0 (warns once). `type="documents"` is the default (`"value"` still works); `type="base"` is deprecated until 3.0: a page with no entity has no bar (4-E2), and passes AppShell `cooper={{ prompts, onPrompt, onCooper }}` so the orb and prompts (`PromptButton` M + `FtaButton`) float at the bottom end and the content gets bottom padding (`CooperFloat`).
-Don't: Pages with no entity (PageHeader pages: Home, libraries, lists); the map bar (→ `MapBar`).
+Don't: Pages with no entity (PageHeader pages: Home, libraries, lists); map pages (no bar: `MapBar` is retired).
 
 ### explore-bottom-sheet · `MapBar`
-Use: The Explore / Study map bar: map fields, last sync, map tools, the orb (B2, owner Dec 9). No zoom slider (9-Z1, owner Dec 16): zoom with the map toolbar + / −; `ZoomSlider` is retired, kept for old screens until 3.0. It reuses the bar shell. `ContextBar type="explore"` and `BottomSheet type="explore"` are deprecated aliases until 3.0.
+**Retired (owner Dec 17):** no longer used. Map pages have no bar: the orb and prompts float (`AppShell cooper`, as on pages with no entity); zoom with the map toolbar + / −. `MapBar` works until 3.0 and warns once. Was: the Explore / Study map bar: map fields, last sync, map tools, the orb (B2, owner Dec 9). No zoom slider (9-Z1, owner Dec 16): zoom with the map toolbar + / −; `ZoomSlider` is retired, kept for old screens until 3.0. It reuses the bar shell. `ContextBar type="explore"` and `BottomSheet type="explore"` are deprecated aliases until 3.0.
 
 ## Content States (pattern page)
 
@@ -955,7 +955,7 @@ Notes: `InvestmentValueImpact` below 320 px of card width shows its distribution
 ## Layout (code only, not Figma components)
 
 ### AppShell · `AppShell`
-Use: The product shell: nav bar, side nav, page header, content, optional panel, `bottom` (the ContextBar inside an entity, or the MapBar) or `cooper` (the floating orb on a page with no entity, 4-E2; while a push panel is open its prompts hide and the orb stays, 2.1.1, F-15 A owner Dec 16) (rule 3.20). `panelMode` push | over (rule 3.18). Renders the "Skip to content" link as the first tab stop (`skipLabel`, rule 9.16). `title` + `module` set the browser tab title "{title} – {module} – IFS Copperleaf" (rule 9.27).
+Use: The product shell: nav bar, side nav, page header, content, optional panel, `bottom` (the ContextBar inside an entity) or `cooper` (the floating orb on a page with no entity, 4-E2; while a push panel is open its prompts hide and the orb stays, 2.1.1, F-15 A owner Dec 16) (rule 3.20). `panelMode` push | over (rule 3.18). Renders the "Skip to content" link as the first tab stop (`skipLabel`, rule 9.16). `title` + `module` set the browser tab title "{title} – {module} – IFS Copperleaf" (rule 9.27).
 
 ### Stack and Inline · `Stack`, `Inline`
 Use: Layout spacing between things in a screen (rule 3.12). Layout helpers, not components (B10, owner Dec 9): documented in Foundations › Spacing.

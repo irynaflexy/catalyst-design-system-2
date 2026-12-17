@@ -3428,7 +3428,8 @@ Narrow widths (e.g. 600px): the left side shrinks first (the coverage bar), then
 
 ### MapBar
 **Tier:** Component
-Figma: explore-bottom-sheet (72:4676); its own part MapBar (owner Dec 9, B2; was BottomSheet / ContextBar type="explore").
+Retired (owner Dec 17): no longer used; map pages have no bar, the orb and prompts float (AppShell cooper, as on pages with no entity).
+Works until 3.0 and warns once. Figma: explore-bottom-sheet (72:4676); was its own part MapBar (owner Dec 9, B2; was BottomSheet / ContextBar type="explore").
 The Explore / Study map bar: map fields, last sync, map tools, and the orb. It reuses the bar shell.
 Props: fields [{ key, label, options, value }], values / onFieldChange(key, value), lastSync (9-Z1, owner Dec 16: no zoom slider; zoom / defaultZoom /
 onZoomChange and a field's zoom are ignored, kept so old screens don't break),
