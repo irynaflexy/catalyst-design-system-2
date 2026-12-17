@@ -143,7 +143,8 @@ function Shell({ route, title, module, header, panel, panelMode, onPanelClose, b
 function FrameworkHeader({ title = 'Network value framework', id = 'VF-0312', view, onView, actions }) {
   return <>
     <IFS.EntityHeader title={title} id={id} onBack={() => say('Back to Value frameworks (not part of this prototype)')} backLabel="Back to Value frameworks"
-      onTitleMenu={() => say('Framework activity is its own pattern')}
+      titleMenu={[{ label: 'Activity', onClick: () => say('Framework activity is its own pattern') } /* F-28 B: the title menu, Activity first */,
+        { label: 'Duplicate', onClick: () => say(`“${title}” duplicated`) }, { label: 'Rename', onClick: () => say('Renaming isn’t part of this prototype') }]}
       status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
       views={<IFS.SegmentedControl size="s" value={view} aria-label="View" onChange={onView} iconOnly options={[
         { value: 'framework', iconLeft: 'node-map', label: 'Node map' }, { value: 'flow', iconLeft: 'capital-flow', label: 'Capital flow' }]} />}
