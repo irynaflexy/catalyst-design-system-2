@@ -152,7 +152,7 @@ function ScreenLibrary({ height, onSettings }) {
           actions: <Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => toast('Create value framework')}>Create</Button> }}
         filterTabs={{ variant: 'tabs', items: [{ value: 'all', label: 'All' }, ...['Active', 'Pending approval', 'Draft', 'Archived'].map(s => ({ value: s, label: s, match: r => r.status.label === s }))] }}
         search={{ placeholder: 'Search value frameworks', suggestions: ['Which frameworks wait on my approval?', 'Drafts not changed in 30 days'], noResults: ['Value framework 2026', 'Cost focus 2027'] }}
-        onOpen={r => (r.id === 'f2' ? go('approvals') : toast(`Opening ${r.name}`))} onRename={(r, name) => toast(`Renamed to ${name}`)}
+        rowHref={r => (r.id === 'f2' ? '#approvals' : null) /* CO-11: a real link */} onOpen={r => (r.id === 'f2' ? go('approvals') : toast(`Opening ${r.name}`))} onRename={(r, name) => toast(`Renamed to ${name}`)}
         rowActions={actions} follow
         selectable selected={selected} onSelectionChange={setSelected}
         batchActions={[

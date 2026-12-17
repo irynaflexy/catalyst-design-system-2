@@ -204,7 +204,16 @@ export default IFS_GALLERY;
     <div style={{ height: 24 }} />
     <Table columns={columns.slice(0, 3)} rows={rows.slice(0, 3)} rowHeight={60}
       rowProps={r => (r.id === 2 ? { className: 'g-dim', style: { opacity: 0.4 }, 'data-row-id': r.id } : { 'data-row-id': r.id })} />
+    <div style={{ height: 24 }} />
+    {/* CO-11 (owner Dec 17): rowHref, each row is a real link to its record page (right click: the browser's link menu) */}
+    <Table aria-label="Rows as links" columns={columns.slice(0, 3)} rows={rows.slice(0, 3)} rowHref={r => `#record-${r.id}`} onRowClick={(r, e) => e.preventDefault()} />
   </> });
+
+  // DetailList (CO-16 A2, owner Dec 17): stacked under 600, two columns from 600 up (a container query on the component)
+  IFS_GALLERY.push({ name: 'DetailList', figma: 'none (kit-only: read-only details, CO-16 A2)', render: () => {
+    const DL = [{ label: 'Owner', value: 'Aubrey Larkin' }, { label: 'Stage', value: 'Plan · Short term planning' }, { label: 'Total cost', value: '$4.2M' }, { label: 'Location', value: 'North district, feeder 14' }, { label: 'Due', value: null }];
+    return <>{[600, 380].map(w => <Row key={w} label={`${w} wide`} style={{ alignItems: 'flex-start' }}><div style={{ width: w }}><IFS.DetailList items={DL} /></div></Row>)}</>;
+  } });
 
   IFS_GALLERY.push({ name: 'NotificationCard', figma: 'notification-card (9943:5373); Notifications handover 2:118507', render: () => <>
     {['all', 'specific', 'grouped'].map(t => (

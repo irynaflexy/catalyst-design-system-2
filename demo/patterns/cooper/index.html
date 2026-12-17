@@ -227,7 +227,7 @@ function HomeScreen({ suggestions, onSettings }) {
         <PageHeader title="Good morning, Alex" description="3 frameworks · 1 draft waiting for you"
           actions={<Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => notHere('Create')}>Create</Button>} />
         <Table title="Frameworks" columns={[{ key: 'name', title: 'Framework' }, { key: 'status', title: 'Status', type: 'status' }, { key: 'updated', title: 'Last updated' }]}
-          rows={rows} onRowClick={r => { if (r.id === 'a') location.hash = '#record'; else notHere('That framework'); }} />
+          rows={rows} rowHref={r => (r.id === 'a' ? '#record' : null) /* CO-11: a real link */} onRowClick={r => { if (r.id === 'a') location.hash = '#record'; else notHere('That framework'); }} />
         <div className="cooper-host">{c.chat}</div>
       </div>
     </AppShell>

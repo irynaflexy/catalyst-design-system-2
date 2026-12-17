@@ -100,6 +100,28 @@ function Tooltip(props) {
 }
 // Is the text in `el` cut off (ellipsis)? For anchored tooltips on truncated values (SC-1, SC-2, SC-13).
 function isTruncated(el) { return !!el && (el.scrollWidth > el.clientWidth + 1); }
+// Truncate (CO-10 A, owner Dec 17): the one shared truncation: one line, "…" (.t-truncate), and while the text is cut the kit Tooltip shows
+// the full text on hover and on keyboard focus. Only for titles, names, labels and cells: never truncate a number, a status or an error
+// (rule 2.12). Props: children (text), as (default 'span'), focusable (default true: a cut text that is not inside a control takes focus so
+// the tooltip is reachable by keyboard; pass false inside a button or link), active (show the tooltip now, e.g. while the host control has
+// keyboard focus), className, ...rest.
+function Truncate({ children, as: Tag = 'span', focusable = true, active, className, ...rest }) {
+  const ref = React.useRef(null);
+  const [cut, setCut] = React.useState(false);
+  const plain = typeof children === 'string' || typeof children === 'number' ? String(children) : null;
+  React.useLayoutEffect(() => {
+    const el = ref.current; if (!el) return undefined;
+    const check = () => setCut(isTruncated(el));
+    check();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(check) : null;
+    ro && ro.observe(el);
+    return () => ro && ro.disconnect();
+  }, [plain]);
+  return <>
+    <Tag ref={ref} className={IFS.cx('t-truncate', className)} tabIndex={cut && focusable ? 0 : undefined} {...rest}>{children}</Tag>
+    {cut && plain != null && <TooltipAt anchor={ref} content={plain} active={active} when={isTruncated} />}
+  </>;
+}
 // listen={false}: only `active` shows it (a host that tracks hover itself); escape={false}: Esc is left to the host (a list that closes on Esc).
 function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'bottom' /* owner Dec 10 (FB-U1): above by default, as TooltipWrap (was 'top', below) */, arrow = 'left', when, active, listen = true, escape = true, className, beside, onBubbleHover,
   describe = true, id: idIn, point, delay = IFS.motionMs('--motion-duration-300', 300) }) {
@@ -832,5 +854,5 @@ function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, seco
   );
 }
 
-Object.assign(IFS, { useToolbarKeys, Tooltip, isTruncated, InlineNotification, Alert, ToastNotification, Snackbar, toast: surfToast, useToast, useToastTiming, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar });
-export { Tooltip, InlineNotification, Alert, ToastNotification, Snackbar, surfToast as toast, useToast, useToastTiming, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar };
+Object.assign(IFS, { useToolbarKeys, Tooltip, isTruncated, Truncate, InlineNotification, Alert, ToastNotification, Snackbar, toast: surfToast, useToast, useToastTiming, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar });
+export { Tooltip, Truncate, InlineNotification, Alert, ToastNotification, Snackbar, surfToast as toast, useToast, useToastTiming, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar };

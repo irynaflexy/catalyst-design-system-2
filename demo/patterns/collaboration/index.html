@@ -168,7 +168,7 @@ function LibraryScreen({ height }) {
   return <Shell height={height} title="Value frameworks">
     <div className="ifs-page"><IFS.Stack gap="page-gap">
       <IFS.PageHeader title="Value frameworks" description="Frameworks you own or were invited to." />
-      <IFS.Table aria-label="Value frameworks" onRowClick={r => r.id === 'r1' ? go('framework') : r.id === 'r3' ? go('invite') : say(`Opening ${r.name} (not part of this prototype)`)}
+      <IFS.Table aria-label="Value frameworks" rowHref={r => (r.id === 'r1' ? '#framework' : r.id === 'r3' ? '#invite' : null) /* CO-11: rows that open a screen are links */} onRowClick={r => r.id === 'r1' ? go('framework') : r.id === 'r3' ? go('invite') : say(`Opening ${r.name} (not part of this prototype)`)}
         columns={[
           { key: 'name', title: 'Name' },
           { key: 'owner', title: 'Owner', type: 'user' },

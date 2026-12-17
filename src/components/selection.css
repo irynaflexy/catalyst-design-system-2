@@ -197,6 +197,9 @@
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard);
 }
 .ifs-chip .ifs-icon{color:var(--ic)}
+.ifs-chip{max-inline-size:100%;min-width:0} /* CO-10 (owner Dec 17): a chip never runs past its box; its label ends in … (IFS.Truncate) */
+.ifs-chip > *{flex:none}
+.ifs-chip > .ifs-chip__label{flex:0 1 auto}
 /* Collaborator chip (11-D, owner Dec 16): a person's request you open; soft neutral fill, no outline (filter chips are outlined), the avatar hugs the start */
 .ifs-chip--collaborator{--fill:var(--color-background-neutral-soft);--stroke:inset 0 0 0 0 transparent;padding-inline-start:var(--space-50)}
 .ifs-chip--collaborator .ifs-avatar{margin-inline-end:var(--space-50)}

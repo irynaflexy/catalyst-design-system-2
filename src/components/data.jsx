@@ -607,6 +607,10 @@ function TableCellEditor({ col, row, ed, label, onDone }) {
 //   note = short text after the title ("Opens when Executive is approved"); end = node at the row's end (default: the row count);
 //   headerPerGroup = the column header sits under each open group instead of once at the top (sectioned table, e.g. approval stages),
 //   sort / defaultSort = { key, dir: 'asc'|'desc' }, onSortChange, selectedId / onRowClick (row hover + selected),
+//   rowHref(row) → address (CO-11, owner Dec 17): a row that opens a record page is a real link: an <a href> in the name cell, named by the
+//     row's name and stretched over the row, so a left click opens it and a right click gives the browser's link menu. Controls and editable
+//     cells sit above it and keep their own clicks; in an editable grid the link is not a tab stop (Enter on a read-only cell follows it).
+//     onRowClick(row, event) still runs on the link's click (a screen can preventDefault to route itself). In-page actions keep onRowClick.
 //   title (show-table-name), tabs (show-segmanted-control), search (right side of the bar). Without title/tabs/search it renders the bare table.
 //   rowHeight = content-row min height in px (default 60, Figma content-row-molecule),
 //   rowProps(row) → { className, style, ...attributes } merged onto that content row (drag states, data-* hooks).
@@ -641,7 +645,7 @@ const filterName = c => {
 };
 function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup,
   sort, defaultSort = null, onSortChange,
-  selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5,
+  selectedId, onRowClick, rowHref, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5,
   expandable, childrenKey = 'children', expanded: expandedProp, defaultExpanded = [], onExpandedChange, expandLabel, stickyHeader, maxHeight, rowHeader = true,
   onCellEdit, className, ...rest }) {
   columns = columns.map(c => (c.kind === 'currency' && !c.type ? { ...c, type: 'currency' } : c)); // F-14 A: kind "currency" = the currency cell
@@ -770,7 +774,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
     if (e.key === 'ArrowDown') to = [ri + 1, ci]; else if (e.key === 'ArrowUp') to = [ri - 1, ci];
     else if (e.key === 'ArrowRight') to = [ri, ci + (rtl ? -1 : 1)]; else if (e.key === 'ArrowLeft') to = [ri, ci + (rtl ? 1 : -1)];
     else if (e.key === 'Home') to = e.ctrlKey ? [0, 0] : [ri, 0]; else if (e.key === 'End') to = e.ctrlKey ? [visList.length - 1, columns.length - 1] : [ri, columns.length - 1];
-    else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (c.editable) startEdit(row, c); else if (onRowClick) onRowClick(row); return; }
+    else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (c.editable) startEdit(row, c); else if (rowHref) { const a = e.currentTarget.closest('[role=row]').querySelector('.ifs-table__row-link'); a && a.click(); } else if (onRowClick) onRowClick(row); return; }
     if (!to) return;
     e.preventDefault();
     const [r2, c2] = [Math.max(0, Math.min(visList.length - 1, to[0])), Math.max(0, Math.min(columns.length - 1, to[1]))];
@@ -786,6 +790,19 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
     const id = row[rowKey];
     const sel = selectedId != null && id === selectedId;
     const { className: xCls, style: xStyle, ...xAttrs } = (rowProps && rowProps(row)) || {};
+    const href = rowHref ? rowHref(row) : null;
+    const link = href ? <a className="ifs-table__row-link" href={href} aria-label={plainName(row) || undefined} tabIndex={isGrid ? -1 : undefined}
+      onClick={onRowClick ? e => onRowClick(row, e) : undefined} /> : null;
+    if (href) return (
+      <div role="row" key={id} {...xAttrs} style={xStyle} aria-selected={selectedId != null ? sel : undefined}
+        className={IFS.cx('ifs-table__row', 'ifs-table__row--content', 'ifs-table__row--clickable', 'ifs-table__row--link', sel && 'ifs-table__row--selected', level && 'ifs-table__row--child', xCls)}>
+        {columns.map(c => { const isEd = isGrid && editing && editing.id === id && editing.key === c.key;
+          return <div role={rowHeader && c.key === primaryKey ? 'rowheader' : 'cell'} key={c.key} {...(isGrid ? gridCell(row, c) : {})}
+            className={IFS.cx('ifs-table__td', `ifs-table__td--${c.type || 'text'}`, alignOf(c) && `ifs-table__td--${alignOf(c)}`, c.key === primaryKey && 'ifs-table__td--primary',
+              isGrid && c.editable && 'ifs-table__td--editable', isEd && 'ifs-table__td--editing')}>
+            {c.key === primaryKey && link}{isEd ? <TableCellEditor col={c} row={row} ed={editOf(c)} label={`${titleText(c)}, ${plainName(row)}`} onDone={endEdit(row, c)} /> : cellOf(c, row, level)}</div>; })}
+      </div>
+    );
     return (
       <div role="row" key={id} {...xAttrs} style={xStyle} aria-selected={onRowClick ? sel : undefined} {...(onRowClick && isGrid ? { onClick: () => onRowClick(row) } : onRowClick ? { tabIndex: 0, onClick: () => onRowClick(row), onKeyDown: e => { if (e.target !== e.currentTarget) return; /* a control inside the row keeps its own Enter / Space */ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRowClick(row); } } } : {})}
         className={IFS.cx('ifs-table__row', 'ifs-table__row--content', onRowClick && 'ifs-table__row--clickable', sel && 'ifs-table__row--selected', level && 'ifs-table__row--child', xCls)}>
@@ -1041,6 +1058,23 @@ function ProgressBar({ value = 0, label = 'Progress', showValue, title, valueTex
   );
 }
 
+// DetailList (CO-16 A2, owner Dec 17; kit-only): read-only details as label / value rows, a <dl>. Under 600 wide (the component's own
+// width, a container query) each label sits over its value; from 600 up two columns: the label column fits the longest label (at most 40%),
+// then --space-400, then the values. Labels Label/M/medium --color-text-soft, values Body/M/regular --color-text.
+// Props: items [{ label, value, key }] (value: text or a node; null / '' shows "—", No value), className, ...rest on the root.
+function DetailList({ items = [], className, ...rest }) {
+  return (
+    <div className={IFS.cx('ifs-detail-list', className)} {...rest}>
+      <dl className="ifs-detail-list__dl">
+        {items.map((it, i) => <React.Fragment key={it.key ?? (typeof it.label === 'string' ? it.label : i)}>
+          <dt className="ifs-detail-list__label">{it.label}</dt>
+          <dd className="ifs-detail-list__value">{it.value == null || it.value === '' ? <span aria-label="No value">—</span> : it.value}</dd>
+        </React.Fragment>)}
+      </dl>
+    </div>
+  );
+}
+
 const CARD_KINDS = { content: ContentCard, stat: StatCard, notification: NotificationCard };
 // One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | version | notification. edge (CARD-CONTENT, owner Dec 17;
 // content and stat): true (default) draws the card edge, false none (items stacked in a list inside a panel, drawer, popover or tray). A thin wrapper: each kind renders
@@ -1065,6 +1099,6 @@ function cardAlias(name, kind, C) {
 }
 IFS.cardKinds = CARD_KINDS; IFS.cardAlias = cardAlias; // used by the families that add a kind (not for screens)
 
-Object.assign(IFS, { statusMark, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, AvatarGroup, Card, Table, ProgressBar,
+Object.assign(IFS, { statusMark, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, AvatarGroup, Card, Table, ProgressBar, DetailList,
   StatCard: cardAlias('StatCard', 'stat', StatCard), ContentCard: cardAlias('ContentCard', 'content', ContentCard), NotificationCard: cardAlias('NotificationCard', 'notification', NotificationCard) });
-export { counterParts, useProgressAnnounce, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, AvatarGroup, Card, StatCard, ContentCard, Table, NotificationCard, ProgressBar };
+export { counterParts, useProgressAnnounce, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, AvatarGroup, Card, StatCard, ContentCard, Table, NotificationCard, ProgressBar, DetailList };

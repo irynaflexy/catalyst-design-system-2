@@ -161,7 +161,7 @@ function ScreenInvestments({ height, onSettings, rows, setRows }) {
         pageTop={{ title: 'Investments', description: 'Every investment in the current plan',
           actions: <Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => setOpen(true)}>Create</Button> }}
         search={{ placeholder: 'Search investments' }}
-        onOpen={r => (r.id === 'v1' ? go('edit') : toast(`Opening ${r.name}`))}
+        rowHref={r => (r.id === 'v1' ? '#edit' : null) /* CO-11: a real link */} onOpen={r => (r.id === 'v1' ? go('edit') : toast(`Opening ${r.name}`))}
         columns={[
           { key: 'name', title: 'Investment', name: true, width: '1fr', code: r => r.code, filter: false },
           { key: 'status', title: 'Status', width: 160, type: 'custom', filterValue: r => r.status.label, render: r => <Indicator type={r.status.type}>{r.status.label}</Indicator> },

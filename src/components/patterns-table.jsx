@@ -37,14 +37,17 @@ function usePtDismiss(ref, open, close, ignore) {
 // Two-line result (F-7 A, owner Dec 16; global search): description = the second line (Body/M, text softer; owner Dec 16: both lines medium: place, type, owner), code = the
 // record's ID after the name on line 1 (text softer), icon = a 16 type icon at the start, status = a node at the end (an Indicator XS).
 // Each line ends in an ellipsis on its own, so the name is never squeezed by the detail.
-function SearchCard({ type = 'suggest', query, children, description, code, icon, status, active, state, className, ...rest }) {
+// href (CO-11, owner Dec 17): a result that opens a record page is a real link (<a role="option" href>): a left click opens it, a right click
+// gives the browser's link menu; onClick still runs (a screen can preventDefault on a plain click to route itself).
+function SearchCard({ type = 'suggest', query, children, description, code, icon, status, active, state, href, className, ...rest }) {
   let lead = null; let tail = children;
   if (type === 'user-query') {
     const s = String(children || ''); const q = String(query || '');
     if (q && s.toLowerCase().startsWith(q.toLowerCase())) { lead = s.slice(0, q.length); tail = s.slice(q.length); } else { lead = q; }
   }
+  const Row = href ? 'a' : 'button';
   if (description != null || code != null || icon || status != null) return (
-    <button type="button" role="option" aria-selected={!!active} data-state={state || (active ? 'hover' : undefined)}
+    <Row type={href ? undefined : 'button'} href={href} role="option" aria-selected={!!active} data-state={state || (active ? 'hover' : undefined)}
       className={ptCx('ifs-search-card', 'ifs-search-card--result', description != null && 'ifs-search-card--two-line', className)} {...rest}>
       {icon && <IFS.Icon name={icon} size={16} className="ifs-search-card__icon" />}
       <span className="ifs-search-card__lines">
@@ -52,7 +55,7 @@ function SearchCard({ type = 'suggest', query, children, description, code, icon
         {description != null && <span className="ifs-search-card__line ifs-search-card__desc">{description}</span>}
       </span>
       {status != null && <span className="ifs-search-card__status">{status}</span>}
-    </button>
+    </Row>
   );
   return (
     <button type="button" role="option" aria-selected={!!active} data-state={state || (active ? 'hover' : undefined)}
@@ -68,7 +71,7 @@ function SearchCard({ type = 'suggest', query, children, description, code, icon
 // ───────────────────────────── search-modal ─────────────────────────────
 // Figma: search-modal (d983e4df9bce16881c039833e232fa5916931330) — the suggestion list under the smart search.
 // Props: title (default "Suggested questions"), items = strings or { label, type, query } or results { label, code, description, icon, status }
-// (the two-line result row, F-7 A, owner Dec 16), activeIndex, onSelect(label, index), maxHeight (Figma scroll bar 248), id (listbox id for aria-controls),
+// (the two-line result row, F-7 A, owner Dec 16; href: the row is a real link, CO-11), activeIndex, onSelect(label, index, event), maxHeight (Figma scroll bar 248), id (listbox id for aria-controls),
 // inline (F-8 A, owner Dec 16): in flow, filling its container with no frame, fill or glass of its own, e.g. the result groups of a global search
 // inside a Popover (was a 462 framed box, so screens took the frame off from outside). Without inline it is the framed list under Search cooper.
 function SearchModal({ title = 'Suggested questions', items = [], activeIndex = -1, onSelect, maxHeight = 248, inline, id, className, style }) {
@@ -79,8 +82,8 @@ function SearchModal({ title = 'Suggested questions', items = [], activeIndex = 
         <div className="ifs-search-modal__list" role="listbox" id={id} aria-label={title || 'Suggestions'} style={{ maxHeight: IFS.remOf(maxHeight) }}>
           {items.map((it, i) => {
             const o = typeof it === 'string' ? { label: it } : it;
-            return <SearchCard key={i} type={o.type} query={o.query} code={o.code} description={o.description} icon={o.icon} status={o.status} active={i === activeIndex}
-              onMouseDown={e => e.preventDefault()} onClick={() => onSelect && onSelect(o.label, i)}>{o.label}</SearchCard>;
+            return <SearchCard key={i} type={o.type} query={o.query} code={o.code} description={o.description} icon={o.icon} status={o.status} href={o.href} active={i === activeIndex}
+              onMouseDown={e => { if (e.button === 0) e.preventDefault(); }} onClick={e => onSelect && onSelect(o.label, i, e)}>{o.label}</SearchCard>;
           })}
         </div>
       </div>
@@ -596,7 +599,8 @@ const ptDayMs = 864e5;
 //     sort is a temporary override ↓ → ↑ → off, rows drag to re-rank, pinned rows stay on top.
 //   defaultSort { key, dir }, filterTabs { variant: 'segmented'|'tabs', items: [{ value, label, match(row) }], defaultValue },
 //   search { placeholder, suggestions, noResults (suggestion labels), match(row, query), delay } — Cooper search over the rows,
-//   onOpen(row) (row click), onPreview(row) + previewId (eye button on hover, "Preview {name}"), rowActions(row) → Menu items (⋯ "More actions for {name}", K6),
+//   onOpen(row) (row click), rowHref(row) → address (CO-11, owner Dec 17: rows that open a record page are real links, Table rowHref; onOpen
+//   still runs on the link click; double-click rename sits under the link, so offer Rename in rowActions), onPreview(row) + previewId (eye button on hover, "Preview {name}"), rowActions(row) → Menu items (⋯ "More actions for {name}", K6),
 //   follow (show icon-button-following in the actions column), onRename(row, name) (double-click the name; must be unique),
 //   collaboration: handled by columns with render → CollaborationBadge.
 //   editable (column, F-11 B, owner Dec 16) = Table's editable cells (Enter or double-click edits, Enter or blur saves, Esc cancels); the saved
@@ -622,7 +626,7 @@ const ptDayMs = 864e5;
 //     true is Primary, rule 14.2; danger ones last, rule 14.9) and Cancel (clears the selection; so does Esc in the bar).
 //     Selected rows take the selected fill (--color-state-selected, rule 7.1). Ids not in the rows are ignored.
 function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort,
-  filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false,
+  filterTabs, search, onOpen, rowHref, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false,
   headerAction, fixedHeight, maxHeight = 600, progressive, loading, error, onRetry, errorTitle, errorText, toolbarOutside, pageTop, emptyText, empty,
   selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], onCellEdit,
   expandable, childrenKey, expanded: expandedProp, defaultExpanded, onExpandedChange, expandLabel, stickyHeader, groupBy, groupInfo, groupOrder, headerPerGroup, rowHeight,
@@ -952,7 +956,8 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
       <IFS.Table {...passThrough} columns={selectCol ? [isEmpty ? { ...selectCol, title: '' } : selectCol, ...tableCols] : tableCols} rows={rowsShown} rowKey={rowKey} sort={sort} onSortChange={onSortChange} selectedId={previewId}
         onCellEdit={(r, key, value) => { update(d => d.map(x => (x[rowKey] === r[rowKey] ? { ...x, [key]: value } : x))); onCellEdit && onCellEdit(r, key, value); } /* F-11 B: editable columns save into the rows */}
         rowProps={drag || selCount ? r => ({ className: ptCx(drag && r[rowKey] === drag.id && 'ifs-data-table__row--dragged', selSet.has(r[rowKey]) && 'ifs-data-table__row--checked') }) : undefined}
-        onRowClick={onOpen ? r => { if (editing) return; clearTimeout(clickTimer.current); clickTimer.current = setTimeout(() => onOpen(r), 220); } : undefined} />
+        rowHref={rowHref}
+        onRowClick={rowHref ? (onOpen ? (r, e) => onOpen(r, e) : undefined) : onOpen ? r => { if (editing) return; clearTimeout(clickTimer.current); clickTimer.current = setTimeout(() => onOpen(r), 220); } : undefined} />
       {noFilterMatch && <div className="ifs-data-table__empty"><IFS.RegionState cause="no-results" heading="No matches for these filters" body="Try a different term, or clear filters to see everything."
         primaryAction={{ label: 'Clear filters', type: 'secondary', onClick: clearFilters }} /></div>}
       {!noFilterMatch && ordered.length === 0 && (applied || anyFilter) && filtered.length > 0

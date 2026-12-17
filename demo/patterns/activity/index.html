@@ -226,7 +226,7 @@ function Library({ rows, setRows, h, nav, openActivity, actions }) {
           actions: <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => toast('Create is its own flow')}>Create</IFS.Button> }}
         filterTabs={{ variant: 'tabs', items: [{ value: 'all', label: 'All' }, ...['Active', 'Pending approval', 'Draft', 'Archived'].map(s => ({ value: s, label: s, match: r => r.status.label === s }))] }}
         search={{ placeholder: 'Search strategy frameworks', suggestions: ['Which frameworks wait on my approval?', 'What changed this month?'] }}
-        onOpen={r => go(`framework-${r.id}`)} onRename={(r, name) => setRows(rows.map(x => (x.id === r.id ? { ...x, name } : x)))} rowActions={rowActions}
+        rowHref={r => `#framework-${r.id}`} /* CO-11: each row opens its framework page, a real link */ onRename={(r, name) => setRows(rows.map(x => (x.id === r.id ? { ...x, name } : x)))} rowActions={rowActions}
         columns={[
           { key: 'name', title: 'Strategy framework', name: true, width: '1fr', filter: false },
           { key: 'status', title: 'Status', width: 260, type: 'custom', filterValue: r => r.status.label,

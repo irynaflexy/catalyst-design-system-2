@@ -337,6 +337,11 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-table__row--clickable:active,.ifs-table__row--content[data-state=pressed]{background:var(--color-surface-raised-pressed)} /* rule 7.1: pressed if clickable (T4-13) */
 .ifs-table__row--selected{box-shadow:inset 0 0 0 var(--border-width-selected) var(--color-border-strong)}
 .ifs-table__row--clickable:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+/* CO-11 (owner Dec 17): rowHref, the row is a real link: the name cell's <a> stretches over the row; controls and editable cells sit above it */
+.ifs-table__row--link{position:relative}
+.ifs-table__row-link{position:absolute;inset:0;border-radius:inherit;outline:none} /* out of the cell's flow, so the name keeps its place */
+.ifs-table__row--link:has(> .ifs-table__td > .ifs-table__row-link:focus-visible){box-shadow:var(--focus-ring)}
+.ifs-table__row--link :is(button,a:not(.ifs-table__row-link),input,select,textarea,label,[role=button],[role=checkbox],[tabindex]:not(.ifs-table__td)),.ifs-table__row--link .ifs-table__td--editable{position:relative;z-index:1}
 /* F-11 B (owner Dec 16): editable cells (the table is an ARIA grid). The focused cell draws the inset ring, so neighbours never cover it; an
    editable cell shows the text cursor; in edit mode the kit field (M) fills the cell. No check / close buttons (DD-12). */
 .ifs-table__td[data-col]:focus-visible{outline:none;box-shadow:var(--focus-ring-inset)}
@@ -490,3 +495,14 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-progress-loading{display:inline-flex;align-items:center;gap:var(--space-200);width:18.0625rem;max-width:100%}
 .ifs-progress-loading .ifs-progress{flex:1 1 auto;width:auto}
 .ifs-progress-loading__value{flex:none;min-width:1.875rem;color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);font-variant-numeric:var(--font-numeric)}
+
+/* ================= DetailList (CO-16 A2, owner Dec 17): read-only label / value rows; stacked under 600, two columns from 600 up ================= */
+.ifs-detail-list{container-type:inline-size;min-width:0}
+.ifs-detail-list__dl{display:grid;grid-template-columns:minmax(0,1fr);row-gap:var(--space-50);margin:0}
+.ifs-detail-list__label{margin:0;color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
+.ifs-detail-list__label:not(:first-child){margin-block-start:var(--space-200)} /* stacked: room between one label / value pair and the next */
+.ifs-detail-list__value{margin:0;min-width:0;color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */;overflow-wrap:anywhere}
+@container (min-width:37.5rem){ /* 600: layout geometry (a container query cannot read a token) */
+  .ifs-detail-list__dl{grid-template-columns:fit-content(40%) minmax(0,1fr);column-gap:var(--space-400);row-gap:var(--space-200);align-items:baseline}
+  .ifs-detail-list__label:not(:first-child){margin-block-start:0}
+}

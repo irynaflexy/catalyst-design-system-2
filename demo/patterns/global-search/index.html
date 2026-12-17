@@ -184,7 +184,7 @@ function Highlight({ text, q }) { // owner Dec 16: the matched part semibold, al
 }
 // F-7 A (owner Dec 16): the kit's two-line result row. Line 1: name + ID; line 2: the detail; icon at the start, status at the end.
 function rowItem(r, q) {
-  return { label: q ? <Highlight text={r.name} q={q} /> : r.name, code: r.code, description: r.desc, icon: TYPE[r.type].icon,
+  return { label: q ? <Highlight text={r.name} q={q} /> : r.name, code: r.code, description: r.desc, icon: TYPE[r.type].icon, href: `#record-${r.code}` /* CO-11: a real link */,
     status: r.status ? <IFS.Indicator size="xs" type={r.status.type}>{r.status.label}</IFS.Indicator> : undefined };
 }
 
@@ -394,7 +394,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
                 const start = idx; idx += s.rows.length;
                 return <IFS.Stack gap="100" key={si}>
                   <IFS.SearchModal inline title={s.title} style={{ width: 'calc(100% + 2 * var(--space-inset))', boxShadow: 'none', background: 'transparent', backdropFilter: 'none', WebkitBackdropFilter: 'none' /* P-9, owner Dec 16: as in the flow design, groups sit straight in the popup with no box of their own; the kit's inline SearchModal is a fixed-width framed box, so its own style prop takes the width, frame, fill and glass off */ }} maxHeight={10000 /* the outer ScrollArea scrolls */} activeIndex={active - start}
-                    items={s.rows.map(r => rowItem(r, q.trim() ? resultQ : ''))} onSelect={(l, i) => openRecord(s.rows[i])} />
+                    items={s.rows.map(r => rowItem(r, q.trim() ? resultQ : ''))} onSelect={(l, i, e) => { const nt = e && (e.ctrlKey || e.metaKey || e.shiftKey); if (e && !nt) e.preventDefault(); /* a plain click stays in the prototype; Ctrl / Cmd / Shift + click opens the link in the browser */ openRecord(s.rows[i], nt); }} />
                   {s.more > 3 && <div className="gs__group-end"><IFS.Button type="ghost" size="s" iconRight="arrow-right" onClick={() => pickType(s.type.key)}>{`Show all ${s.more} ${s.type.label.toLowerCase()}`}</IFS.Button></div>}
                   {s.all && list.length > shown && <LoadMore onMore={() => setShown(x => x + 10)} />}
                 </IFS.Stack>;

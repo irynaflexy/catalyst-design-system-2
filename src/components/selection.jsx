@@ -628,6 +628,7 @@ function Chip({ children, kind: kindProp = 'selection', selected, defaultSelecte
     if (kindProp === 'selection' && onRemoveProp && !chipWarnedSelRemove) { chipWarnedSelRemove = true; console.warn('IFS.Chip: onRemove on a selection chip is deprecated (2.0.11, until 3.0); use kind="input" (a chosen value, remove only). It behaves as input now.'); }
   }, []);
   const [selRaw, setSel] = useControlled(selected, defaultSelected, onChange);
+  const [chipFocus, setChipFocus] = useState(false); // keyboard focus shows a cut label's tooltip (CO-10)
   const sel = suggestion ? false : input ? true : selRaw;
   const rightIcon = iconRight || (onRemove ? 'system-close' : null);
   const name = typeof children === 'string' || typeof children === 'number' ? String(children) : rest['aria-label'];
@@ -635,11 +636,15 @@ function Chip({ children, kind: kindProp = 'selection', selected, defaultSelecte
     <button type="button" aria-pressed={suggestion || input ? undefined : sel} disabled={disabled} data-state={state}
       className={cx('ifs-chip', sel && 'is-selected', suggestion && !collaborator && 'ifs-chip--suggestion', collaborator && 'ifs-chip--collaborator', input && 'ifs-chip--input', className)}
       onClick={e => { onClick && onClick(e); if (!e.defaultPrevented && !suggestion && !input) setSel(!sel); }}
-      onKeyDown={e => { onKeyDown && onKeyDown(e); if (onRemove && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); onRemove(); } }} {...rest}>
+      onKeyDown={e => { onKeyDown && onKeyDown(e); if (onRemove && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); onRemove(); } }}
+      onFocus={e => { setChipFocus(e.target === e.currentTarget && e.currentTarget.matches(':focus-visible')); rest.onFocus && rest.onFocus(e); }}
+      onBlur={e => { setChipFocus(false); rest.onBlur && rest.onBlur(e); }} {...rest}>
       {indicator && <span className={cx('ifs-chip__indicator', `ifs-chip__indicator--${indicator}`)} />}
       {collaborator && avatar && <IFS.Avatar size="xs" tooltip={false} {...avatar} />}
       {iconLeft && <IFS.Icon name={iconLeft} size={12} />}
-      {children != null && <span>{children}</span>}
+      {children != null && (IFS.Truncate && (typeof children === 'string' || typeof children === 'number')
+        ? <IFS.Truncate className="ifs-chip__label" focusable={false} active={chipFocus}>{children}</IFS.Truncate> /* CO-10: a long label ends in … with the full text in the Tooltip */
+        : <span>{children}</span>)}
       {counter != null && <span className="ifs-chip__count">{counter}</span>}
       {rightIcon && (onRemove
         ? <span className="ifs-chip__remove" role="button" aria-label={name ? `Remove ${name}` : 'Remove'} onClick={e => { e.stopPropagation(); e.preventDefault(); if (!disabled) onRemove(); }}><IFS.Icon name={rightIcon} size={12} /></span>

@@ -194,7 +194,7 @@ function ScreenPlan({ height }) {
             tabs={{ 'aria-label': 'Plan views', items: [{ value: 'investments', label: 'Investments', count: 4 }, { value: 'scenarios', label: 'Scenarios', count: 3 }], value: tab, onChange: setTab }}
             search={{ placeholder: 'Search investments' }} />
           {tab === 'investments'
-            ? <IFS.Table rowHeight={52} onRowClick={r => (r.id === 'INV-4108' ? go('record') : toast(`Opening ${r.name}`))}
+            ? <IFS.Table rowHeight={52} rowHref={r => (r.id === 'INV-4108' ? '#record' + (frameWidth() ? `~w${frameWidth()}` : '') : null) /* CO-11: a real link */} onRowClick={r => (r.id === 'INV-4108' ? go('record') : toast(`Opening ${r.name}`))}
                 columns={[{ key: 'name', title: 'Investment', width: '1fr' }, { key: 'id', title: 'ID', width: 120 },
                   { key: 'status', title: 'Status', type: 'custom', width: 160, render: r => <IFS.Indicator type={r.status.type} size="s">{r.status.label}</IFS.Indicator> },
                   { key: 'spend', title: 'Total spend', kind: 'currency', width: 120 }, /* F-14 A: the kit's currency column */
