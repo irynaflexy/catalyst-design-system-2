@@ -13,21 +13,32 @@
 
 - **P-3 · Toast · No progress toast for long jobs** (what is running, how far, Cancel; rule 8.23 asks for one after 10 s). · Optimizations and imports have no feedback. · Suggestion: add a progress variant to IFS.toast.
 - **P-4 · Toast stack · No limit on how many toasts show at once.** Warning and error toasts stay until closed, so several can fill the screen edge. · Suggestion: cap at 3, older ones fold into "+n more".
-- **P-5 · Tray filter · The tray's filter button is there, nothing opens behind it.** · Suggestion: define the filter contents (type, project, unread).
+- **P-5 · Tray filter · Resolved (Dec 16): built from kit parts, following the flow design (section 10).** One button opens one popover with Sort by (Newest first, Oldest first, Unread first), Date (Last 30 days, All time, This week, Today, or a custom period), Product area, Work items (searchable, grouped by work type), Read status and From. Filters combine with AND, apply at once, Clear all resets; defaults don't count. A group shows when one of its updates matches and lists only those. No matches: an empty state with Clear all. Built with `FilterPanel kind="fields"`, `Select`, `Chip`, `DatePicker range`, `MultiSelect searchable`.
 - **P-6 · Backlog · Notification preferences link in the tray.**
 
 ## Figma vs kit
 
-- The Figma is reference only; the kit decisions won where they differed (toast vs inline vs tray rule).
+The kit won where they differ (logged here, nothing to build):
+- **Toast timing:** the flow design says 8 s and one toast at a time in a queue, oldest first; the kit has 5 to 7 s (10 s with an action) and one stack, newest on top.
+- **Applied filters as chips under the tabs** (with ✕ and Clear all): the kit says applied filters never show as chips (SR-4). The filter button's dot shows that filters are on; Clear all sits in the popover.
+- **Work items and From start with everyone checked** ("All work items", "Anyone"): kit `MultiSelect` starts empty, so empty means all (said in the field's description).
+- **Avatar menu → Notifications:** decided Dec 16 in Nav bar and app shell: the avatar opens Settings; there is no avatar menu.
+- **Date range format dd.mm.yyyy:** the kit formats dates by locale (`IFS.format.date`).
+
+## Skipped: needs a component change
+
+Component changes are on hold this round (Dec 16). Logged, not worked around:
+- P-1 (InlineNotification closable by default), P-3 (progress toast), P-4 (toast limit).
+- **P-9 · Tray filter button · No anchor for a popover.** `NotificationTray` takes `onFilter` but has no slot for the popover, so the prototype places `FilterPanel` under the button by hand and draws it inside the tray (otherwise a click in it closes the tray as an outside click). Suggestion: a `filter` prop (node) that the tray opens in its own Popover.
 
 ## Kit behaviour seen while building
 
-- **P-7 · Toast over the tray · A new toast sits on top of the tray's first card** (both at the top end). · Suggestion: while the tray is open, put toasts at its side or skip the toast (the tray shows the item).
-- **P-8 · Disabled header button while deferred · "Defer to FY29" is disabled after deferring** with no reason shown. · Suggestion: content check; the status already says Deferred.
+- **P-7 · Toast over the tray · Resolved (Dec 16, from the flow design).** No toast while the tray is open: the new card lands on top, unread, and the bell gets no dot. In the prototype "Someone approves it in 3 s" lets you open the tray first.
+- **P-8 · Disabled "Defer to FY29" · Resolved.** Both buttons pass `disabledReason="Already deferred to FY29"`, so a reason shows.
 
 ## Accessibility
 
-- axe (WCAG 2.2 A + AA) on the first screen and `#light`: nothing found.
+- axe (WCAG 2.2 A + AA) on the first screen and `#light`, and with the tray and the sort & filter open in Dark and Light: nothing found.
 - Not checked: screen reader announcements of toasts (IFS.toast uses a live region), focus return after a toast's action.
 
 ## Alloy check (Dec 15, kit 2.1.1)
@@ -72,4 +83,9 @@ All three are shown correctly as dashed "Not in DS" boxes (`ifs-grid` / `ifs-spa
 ### PROBLEMS.md notes
 - P-8 is out of date: both "Defer to FY29" buttons now pass `disabledReason="Already deferred to FY29"` (lines 119, 152), so a reason is shown.
 
-Fix the 4 items now?
+### Fixed Dec 16
+- "Submit for review" → "Send for approval" (and the error "can’t be sent for approval yet")
+- Times are date-times through `IFS.format.time` / `date`
+- Oxford commas in the Cooper group and the tray empty state
+- Record and file names in messages in curly quotes
+- axe on the first screen and `#light`: nothing found
