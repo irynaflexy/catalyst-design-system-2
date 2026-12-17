@@ -240,7 +240,7 @@ pre.d-code b { color: var(--color-text); font-weight: var(--font-weight-medium);
 .d-list { margin: 0; padding-inline-start: var(--space-500); display: flex; flex-direction: column; gap: var(--space-200); max-inline-size: var(--font-measure); }
 /* Get started (owner, Dec 8, after Material): each section is its own screen: wide gaps, a big title, a line or two, one main
    action, then a short list of links. */
-.d-gs { display: flex; flex-direction: column; align-items: start; gap: var(--space-500); padding-block: var(--space-1100); box-shadow: inset 0 var(--border-width-default) 0 var(--color-border-soft); scroll-margin-block-start: var(--space-1000); }
+.d-gs { display: flex; flex-direction: column; align-items: start; gap: var(--space-500); padding-block: var(--space-1000) 0; /* owner Dec 17: 64 above and below each line, as the section lines on Layout and space (was 80 inside each section on top of the 64 gap: 104 to 144 around a line) */ box-shadow: inset 0 var(--border-width-default) 0 var(--color-border-soft); scroll-margin-block-start: var(--space-1000); }
 .d-gs > h2 { font: var(--font-display-s); letter-spacing: var(--font-display-s-tracking); }
 .d-gs__text { display: flex; flex-direction: column; gap: var(--space-300); max-inline-size: 40rem; color: var(--color-text-soft); font: var(--font-body-l-regular); }
 .d-gs__text p { margin: 0; }
@@ -262,7 +262,7 @@ pre.d-code b { color: var(--color-text); font-weight: var(--font-weight-medium);
 .d-cards > li > span { color: var(--color-text-softer); }
 .d-cards__item > * { flex: 1; }
 @media (max-width: 1023px) { .d-cards { grid-template-columns: minmax(0, 1fr); } }
-.d-gs-head { padding-block-end: var(--space-800); }
+.d-gs-head { padding-block-end: 0; }
 .d-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--space-300); }
 .d-card { display: flex; flex-direction: column; gap: var(--space-200); padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); color: var(--color-text); text-decoration: none; }
 a.d-card:hover { background: var(--color-surface-raised-hover); }
