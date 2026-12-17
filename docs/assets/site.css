@@ -93,6 +93,8 @@ body:not(.d-ready) .d-content { visibility: hidden; animation: d-show 0s linear 
    which keeps it below the side nav's 12 top padding, so its button is 20 from the top; collapsed, the title is a direct child and
    its -12 margin lifted the button to 8. Same place in both states: */
 .d-nav .ifs-sidenav--collapsed .ifs-sidenav__title { margin-block-start: 0; }
+/* Side nav sections (owner Dec 17): a soft line between sections, the same visual gap above and below it (the last row already brings its own room below the text), so each section reads as its own group */
+.d-nav .ifs-sidenav__section + .ifs-sidenav__section { padding-block-start: var(--space-200); border-block-start: var(--border-width-default) solid var(--color-border-soft); }
 /* The bar's actions slot: theme and density from md up, the settings menu below; the version badge from sm up */
 .d-top .d-wide, .d-top .d-version { display: inline-flex; }
 .d-top .d-narrow { display: none; }
