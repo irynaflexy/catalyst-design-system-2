@@ -19,11 +19,11 @@ The whole screen, live, with **Open full screen**. The numbers match the parts b
 ## 3. Parts
 
 1. **Nav bar** (`NavBar`). 48 high, full width, on top. The logo, the stages (Home, Value, Explore, Build, Plan, Results) with one current, then search, settings, notifications and the avatar (rule 12.8).
-2. **Avatar** (`Avatar` with `onClick`). Opens the Settings page. It has no menu (rule 12.9).
+2. **Avatar** (`Avatar` with `onClick`). Opens the Settings page. It has no menu.
 3. **Side nav** (`SideNav`). 240 wide on the start side. The pages of where you are: a stage's sections, the Plan folder tree, or one record's own pages. Shown only when there is more than one page to move between (rule 14.19).
 4. **Header**. `PageHeader` on a broad page, `EntityHeader` inside one record, `EntityHeader variant="map"` on the map. See Page headers.
 5. **Content**. The page on the grid, inside the page container (rule 3.15).
-6. **Right panel** (`Panel`, `ActivityPanel` and others). Push when you work with it and the page together; over when it is the focus (rule 3.18). One at a time (rule 12.10).
+6. **Right panel** (`Panel`, `ActivityPanel` and others). Push when you work with it and the page together; over when it is the focus (rule 3.18). One at a time (rule 12.8).
 7. **Bottom**. Inside one record, the `ContextBar` with its documents and Cooper. On the map, the `MapBar`. A page with no record has no bar: the Cooper orb and two prompts float at the bottom end (rule 14.18).
 8. **Notification tray** (`NotificationTray`). Opens from the bell. While it is open, the floating Cooper prompts hide.
 
@@ -45,6 +45,10 @@ The whole screen, live, with **Open full screen**. The numbers match the parts b
 4. **Go inside a record.** Open a row. The record's side nav replaces the stage's, the `EntityHeader` shows Back, and the `ContextBar` appears.
 5. **Open a right panel.** Select System confidence (push) or the title menu (Activity, over). Opening one closes the other.
 6. **Check notifications.** Select the bell. The tray opens; the Cooper prompts hide until it closes.
+
+**Nav bar utilities** (owner Dec 16; how Catalyst works, not a rule): search, settings, notifications, avatar, in this order. Settings (the gear) opens Display settings: theme, density and keyboard shortcuts. The avatar is a button with the person's name that opens the Settings page; there is no menu on the avatar.
+
+**The Settings page** (owner Dec 16; how Catalyst works, not a rule): a page, not a menu. A side nav with Profile, Language and locale, Display and accessibility, Notifications, Cooper, Security and sessions, and the page on the start side of the content. No stage is current while it is open.
 
 ## 6. States
 
@@ -83,7 +87,7 @@ The whole screen, live, with **Open full screen**. The numbers match the parts b
 
 ## 11. Rules
 
-3.15, 3.18, 3.19, 3.20, 3.21, 3.23, 9.6, 9.18, 9.27, 12.1–12.10, 14.18, 14.19.
+3.15, 3.18, 3.19, 3.20, 3.21, 3.23, 9.6, 9.18, 9.27, 12.1–12.8, 14.18, 14.19.
 
 ## 12. Related and later
 
