@@ -593,6 +593,7 @@ So a 4-letter button ("Save") can need 3 times the room; check short labels, tab
 12.5 **PageHeader below 720:** the tabs and the search go on separate rows; the search goes full width.
 12.6 **The map `EntityHeader` (`variant="map"`) below 720:** row 1 = back / context + collaborators and comments; row 2 = the search (full width) + filter.
 12.7 **NavBar** collapses to the hamburger below 800 of its own width: logo + `IconButton` ghost S `system-hamburger-menu` (A6, owner Dec 9; was secondary; open = the menu-trigger open fill, `--color-state-control-open`) opening a `Menu` of the stages, with a check on the current one. Its tabs never wrap or scroll.
+12.8 **One right panel at a time** (owner Dec 16, F-31): opening a push or over panel closes the one that is open. A Drawer is not a right panel: it may open over one.
 
 ---
 
