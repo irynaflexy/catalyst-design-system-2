@@ -30,7 +30,7 @@
 .ifs-badge--loading.ifs-badge--l{width:var(--size-36);height:var(--size-badge-l)}
 .ifs-badge--loading.ifs-badge--m{width:4.875rem;height:var(--size-badge-m)}
 .ifs-badge--loading.ifs-badge--s{width:4.375rem;height:var(--size-badge-s)} /* heights follow the badge sizes in every density (audit Nov 30) */
-.ifs-badge .ifs-status-indicator{width:var(--size-4);height:var(--size-4)} /* the deprecated Badge indicator (owner Dec 10, 6-H; until 3.0) */
+.ifs-badge .ifs-status-indicator{width:var(--size-6);height:var(--size-6)} /* the deprecated Badge indicator (owner Dec 10, 6-H; until 3.0); CO-7 B (owner Dec 17): dots 8 and 6 only, 4 dropped */
 
 /* ================= The status dot — status-indicator-atom (789:39211): Indicator with no text (was StatusIndicator) ================= */
 .ifs-status-indicator{display:inline-block;flex:none;width:var(--size-8);height:var(--size-8);border-radius:var(--radius-pill);background:var(--dot)}
@@ -186,8 +186,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 /* ================= Indicator — indicator-molecule (1074:180251); with no text, the dot alone (status-indicator-atom) ================= */
 .ifs-indicator{display:inline-flex;align-items:center;flex:none;border-radius:var(--radius-pill);color:var(--color-text);white-space:nowrap}
 .ifs-indicator--s{gap:var(--space-150);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium: statuses are sentence case (2.0.1 review) */
-.ifs-indicator--xs{gap:var(--space-100);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium, sentence case; XS and S differ only in dot size and gap */
-.ifs-indicator--xs .ifs-status-indicator{width:var(--size-6);height:var(--size-6)}
+/* CO-7 B (owner Dec 17): one size, S; size="xs" renders S (an alias until 3.0) */
 .ifs-indicator--orange,.ifs-indicator--warning{--dot:var(--color-icon-warning)}
 .ifs-indicator--green,.ifs-indicator--success{--dot:var(--color-icon-success)}
 .ifs-indicator--red,.ifs-indicator--error{--dot:var(--color-icon-danger)}
@@ -201,8 +200,6 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-indicator--archive{--dot:var(--color-icon-softer);color:var(--color-text-softer)}
 .ifs-indicator .ifs-status-indicator{background:var(--dot)}
 .ifs-indicator--s .ifs-skeleton-bar{width:2.0625rem;height:var(--size-16)}
-.ifs-indicator--xs .ifs-skeleton-bar{width:var(--size-22);height:var(--size-14)}
-.ifs-indicator--xs.ifs-indicator--loading{height:var(--size-14)}
 
 /* ================= StatCard — stat-card-organism (3643:35055) ================= */
 .ifs-stat-card{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft) /* B1 (owner Dec 9): every card has the thin line */;display:flex;flex-direction:column;box-sizing:border-box;border-radius:var(--radius-card);
@@ -250,6 +247,10 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-content-card--selected,.ifs-content-card[data-state=selected]{--fill:var(--color-surface-raised);--stroke:inset 0 0 0 var(--border-width-selected) var(--color-border-strong)}
 .ifs-content-card[data-state=drag],.ifs-content-card.is-dragging{--fill:var(--color-surface-raised-hover);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
 /* CD-4: a draggable card (draggable) takes the drag look while it is dragged or picked up by the keyboard, above its neighbours (SP3) */
+/* CARD-CONTENT (owner Dec 17): edge={false}, no edge at rest, hover or pressed (row-like items in a list in a panel, drawer, popover or tray);
+   selected and drag keep their edge, focus keeps the ring */
+.ifs-content-card.ifs-card--no-edge:not(.ifs-content-card--selected,[data-state=selected],[data-state=drag],.is-dragging){--stroke:0 0 0 0 transparent}
+.ifs-stat-card.ifs-card--no-edge{box-shadow:none}
 .ifs-content-card--movable{cursor:grab}
 .ifs-content-card.is-dragging{z-index:var(--z-index-max);cursor:grabbing}
 /* 5-C (owner Dec 9): the stretched target, one real button / link on the title over the whole card; the other parts sit above it */

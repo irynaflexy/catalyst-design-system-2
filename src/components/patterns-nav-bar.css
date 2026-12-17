@@ -30,6 +30,7 @@
 .ifs-home-row-card--primary{height:8.25rem} /* assumed: 124 + 8 for the 14/20 description and metric labels */
 .ifs-home-row-card--secondary{height:var(--size-80)} /* assumed: 72 + 8, same reason */
 .ifs-home-row-card:hover,.ifs-home-row-card[data-state=hover]{background:var(--color-surface-raised-hover)}
+.ifs-home-row-card:not(.ifs-home-row-card--compact,.is-dragging):is(:hover,[data-state=hover]){box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover)} /* CARD-HOMEROW B (owner Dec 17): the edge steps up on hover, as 7-D (the compact rows in the list box have no edge) */
 .ifs-home-row-card:active,.ifs-home-row-card[data-state=pressed]{background:var(--color-surface-raised-pressed)} /* rule 7.1: a card on a surface */
 .ifs-home-row-card:has(> .ifs-home-row-card__open:focus-visible),.ifs-home-row-card[data-state=focus]{box-shadow:var(--focus-ring)}
 /* Primary: 1px INSIDE gradient stroke, white (left) → Cooper copper (right) */

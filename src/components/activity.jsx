@@ -653,10 +653,10 @@ function peopleDeprecated(name, msg) {
 // Deprecated (USER-CARD, owner Dec 14; until 3.0, warns once): no Figma file, handover or pattern uses it. A row about one person is
 // IFS.CollaboratorRow.
 // Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label; default follows type: "Assigned" /
-// "Owner", CD-12; null hides it), date (owner: under the badge), checked (show-checkmark-icon), onEdit (assigned: edit icon-button),
+// "Owner", CD-12; null hides it), date (owner: under the badge), checked (show-checkmark-icon), onEdit (assigned: edit icon-button; none without it, CARD-USER fix, owner Dec 17),
 // loading, state hover|drag|focus (gallery), onClick.
 // CD-11 (Figma refresh Dec 9): with onClick the open action is one real button stretched over the card; Edit is its sibling, not inside it.
-// CD-10: draggable (assigned; HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button ("Move {name}"): Space picks it up,
+// CD-10: draggable (assigned; HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button (no handle without them, CARD-USER fix) ("Move {name}"): Space picks it up,
 // arrows move, Space drops, Esc cancels, announced (IFS.useCardMove; onMove({ col, row }), onMoveEnd({ col, row, cancelled })).
 function UserCard({ type = 'assigned', name, position, avatar, badge, date, checked, onEdit, loading, state, onClick, draggable, onMove, onMoveEnd, className, style, ...rest }) {
   peopleDeprecated('UserCard', 'a row about one person is IFS.CollaboratorRow.');
@@ -671,10 +671,8 @@ function UserCard({ type = 'assigned', name, position, avatar, badge, date, chec
       aria-busy={loading || undefined} {...rest}>
       {onClick && !loading && <button type="button" className="ifs-user-card__open" aria-label={typeof name === 'string' ? name : undefined} onClick={onClick} />}
       <div className="ifs-user-card__main">
-        {!owner && (movable
-          ? <button ref={gripRef} type="button" className="ifs-user-card__drag ifs-user-card__grip" aria-label={`Move ${typeof name === 'string' ? name : 'person'}`}
-              aria-pressed={mv.picked} onKeyDown={mv.onKeyDown}><IFS.Icon name="system-drag-and-drop" size={16} /></button>
-          : <IFS.Icon name="system-drag-and-drop" size={16} className="ifs-user-card__drag" />)}
+        {movable /* CARD-USER fix (owner Dec 17): no drag grip without draggable / onMove */ && <button ref={gripRef} type="button" className="ifs-user-card__drag ifs-user-card__grip" aria-label={`Move ${typeof name === 'string' ? name : 'person'}`}
+              aria-pressed={mv.picked} onKeyDown={mv.onKeyDown}><IFS.Icon name="system-drag-and-drop" size={16} /></button>}
         {loading ? <span className="ifs-user-card__sk-avatar ifs-sk" /> : <IFS.Avatar size="m" name={name} tooltip={false} {...avatar} />}
         <div className="ifs-user-card__text">
           {loading ? <><span className="ifs-skeleton-bar ifs-sk" style={{ width: '8.5625rem', height: 'var(--size-14)' }} /><span className="ifs-skeleton-bar ifs-sk" style={{ width: 'var(--size-80)', height: 'var(--size-14)' }} /></> : <>
@@ -688,7 +686,7 @@ function UserCard({ type = 'assigned', name, position, avatar, badge, date, chec
           {checked && <IFS.Icon name="system-check" size={16} className="ifs-user-card__check" />}
           {label && <IFS.Badge color="white" size="m">{label}</IFS.Badge>}
         </>}
-        {!owner && <IFS.IconButton type="ghost" size="s" icon="system-edit-rename" label="Edit" onClick={e => { e.stopPropagation(); onEdit && onEdit(e); }} />}
+        {!owner && onEdit && <IFS.IconButton type="ghost" size="s" icon="system-edit-rename" label="Edit" onClick={e => { e.stopPropagation(); onEdit(e); }} /> /* CARD-USER fix: no Edit without onEdit */}
         {owner && date != null && (loading ? <span className="ifs-skeleton-bar ifs-sk" style={{ width: '8.125rem', height: 'var(--size-14)' }} /> : <span className="ifs-user-card__date">{date}</span>)}
       </div>
     </div>

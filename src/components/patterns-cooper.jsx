@@ -140,10 +140,14 @@ function TextMessageInput({ value, defaultValue = '', onChange, onSend, analyzin
 
 // Figma: voice-message-input-molecule (b66c51b2fbcf…) (Patterns 67:107207). Voice mode composer: + · dot-wave · keyboard.
 // Props: state default|speaking|analyzing (Speaking animates the wave — Icon voice-input-animation variant True; Analyzing adds Stop),
-// onAttach, onKeyboard (switch to text), onStop.
-function VoiceMessageInput({ state = 'default', onAttach, onKeyboard, onStop, className, ...rest }) {
+// onAttach, onKeyboard (switch to text), onStop, attachments [{ id, name, meta }] + onRemoveAttachment(id) (V-VOICE B, owner Dec 17: the text
+// input's attachments row above the wave, so an attached file stays in view and removable).
+function VoiceMessageInput({ state = 'default', onAttach, onKeyboard, onStop, attachments = [], onRemoveAttachment, className, ...rest }) {
   return (
     <div className={IFS.cx('ifs-voice-input', state === 'speaking' && 'ifs-voice-input--listening', className)} {...rest}>
+      {attachments.length > 0 && <div className="ifs-voice-input__attachments">
+        {attachments.map(a => <Attachment key={a.id || a.name} name={a.name} meta={a.meta} onRemove={onRemoveAttachment ? () => onRemoveAttachment(a.id || a.name) : undefined} />)}
+      </div>}
       <span className="ifs-voice-input__side"><Btn icon="system-plus" label="Add attachment" onClick={onAttach} /></span>
       <span className="ifs-voice-input__wave" aria-label={state === 'speaking' ? 'Listening' : 'Voice input'} role="img">
         <IFS.Icon name="voice-input-animation" variant={state === 'speaking' ? 'True' : 'False'} size={24} />
@@ -367,7 +371,8 @@ function ChatPanel({ size, type = 'text', title = 'New chat', newChat, children,
         {isDrop && <div className="ifs-chat-panel__drop"><IFS.Icon name="system-upload" size={24} />Drop files to add them to the chat</div>}
         <div className="ifs-chat-panel__bottom" ref={bottomRef}>
           {type === 'voice'
-            ? <VoiceMessageInput state={analyzing ? 'analyzing' : speech ? 'speaking' : 'default'} onAttach={onAttach} onKeyboard={() => onTypeChange && onTypeChange('text')} onStop={onStop} />
+            ? <VoiceMessageInput state={analyzing ? 'analyzing' : speech ? 'speaking' : 'default'} onAttach={onAttach} onKeyboard={() => onTypeChange && onTypeChange('text')} onStop={onStop}
+                attachments={attachments} onRemoveAttachment={onRemoveAttachment} />
             : <TextMessageInput value={inputValue} onChange={onInputChange} onSend={onSend} analyzing={analyzing} onStop={onStop} onAttach={onAttach}
                 onVoice={() => onTypeChange && onTypeChange('voice')} attachments={attachments} onRemoveAttachment={onRemoveAttachment}
                 placeholder={placeholder || (newChat && showEmpty ? 'Ask Cooper' : 'Ask a follow-up')} />}
@@ -699,7 +704,7 @@ function RecommendationGroup({ title, count, children }) {
 
 // Recommendation item — Figma "list-item" (68fd47d4cc84…, = capex-card in IFS DS) inside agent-window: caret + title; expanded shows
 // description, impact table and an action (Explore). Props: title, description, impact rows, expanded / defaultExpanded / onExpandedChange,
-// action = { label, onClick } (default Explore).
+// action = { label, onClick } (default Explore). CARD-REC B (owner Dec 17): the card edge (--color-border-soft), as the chat cards in the same glass.
 function RecommendationItem({ title, description, impact = [], expanded, defaultExpanded = false, onExpandedChange, action, className, ...rest }) {
   const [open, setOpen] = useCtl(expanded, defaultExpanded, onExpandedChange);
   return (

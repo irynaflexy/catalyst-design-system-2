@@ -48,6 +48,9 @@
 .ifs-widget-card{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft) /* B1 (owner Dec 9): every card has the thin line */;position:relative;display:flex;flex-direction:column;gap:var(--space-stack);box-sizing:border-box;min-width:0;
   padding:var(--space-inset) var(--space-inset);border-radius:var(--radius-card);background:var(--color-surface-secondary)}
 .ifs-widget-card--grabbable{cursor:grab;touch-action:none}
+/* CARD-WIDGET B (owner Dec 17): a card you can grab takes the card set: hover fill + the hover edge, pressed fill */
+.ifs-widget-card--grabbable:not(.ifs-widget-card--drag):hover,.ifs-widget-card[data-state=hover]{background:var(--color-surface-raised-hover);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover)}
+.ifs-widget-card--grabbable:not(.ifs-widget-card--drag):active,.ifs-widget-card[data-state=pressed]{background:var(--color-surface-raised-pressed)}
 .ifs-widget-card--drag{background:var(--color-background-neutral);cursor:grabbing;backdrop-filter:blur(var(--blur-10));
   /* Figma: --color-border-on-solid-dark 3px OUTSIDE on the card, a raw #ffffff 4px OUTSIDE ring on the component; the shadow is C1 level 3 (dragged items) */
   box-shadow:0 0 0 var(--border-width-300) /* the selected ring gap (rule 4.1) */ var(--color-ring-gap) /* not focus: the ring gap role, rule 7.3 (final check M-16; the same page colour) */,0 0 0 var(--border-width-emphasis) var(--color-border-selected),var(--elevation-modal-shadow)}

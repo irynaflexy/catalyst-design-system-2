@@ -95,7 +95,7 @@
   padding:var(--space-inset) /* every card: inset 20 / 16 / 12 (was 16 / 20 / 20, fixed) */;border-radius:var(--radius-card);
   background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-dv-card:not(.ifs-dv-card--chart):not(.ifs-dv-card--cooper):not(.ifs-dv-card--drag):hover,.ifs-dv-card--hover:not(.ifs-dv-card--chart){
-  background:var(--color-surface-raised-hover);box-shadow:0 0 0 var(--border-width-default) var(--color-border)}
+  background:var(--color-surface-raised-hover);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover)} /* CARD-CHART B (owner Dec 17): the older organism card too, the card hover edge inside (was --color-border outside) */
 .ifs-dv-card--drag{background:var(--color-surface-raised-hover);box-shadow:0 0 0 var(--border-width-default) var(--color-border-strong)}
 .ifs-dv-card__content{display:flex;flex-direction:column;gap:var(--space-stack);min-width:0}
 /* Cooper, not focus: 4px outside gradient ring + 2px ring-gap, card itself --color-surface-secondary + --color-border-soft */

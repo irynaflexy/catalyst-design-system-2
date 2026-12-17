@@ -680,15 +680,25 @@ function useScrollFade(ref, enabled = true, deps = []) {
 //   never clipped.
 // Tables filter with their column filters by default; a chip filter row is only for a special table (or a map) that needs filters beyond its
 // columns (rule 14.5). Never a row of applied filters: those live behind the filter button, which shows the dot (SR-4, owner Dec 9).
+// Chips in a card (CO-9, owner Dec 17): two variants, the screen picks whichever fits the card's context and space:
+// - overflow="wrap": the chips wrap onto more lines, nothing hidden (the card grows);
+// - overflow="more": one line, same height: the chips that fit show, the rest go behind a "+N" chip whose Tooltip lists the hidden chips
+//   (hover and keyboard focus). For chips that only show or run once; chips that must stay clickable use wrap.
 // Props: children (Chip elements, each with a key), label (accessible name of the group, default "Filters"), fold (the "+N" mode, above),
-// moreTitle (popover title, default "More filters"), moreLabel(n) (the +N chip's accessible name, default "n more filters").
-function ChipRow({ children, label = 'Filters', fold = false, moreTitle = 'More filters', moreLabel = n => `${n} more filters`, className, style, ...rest }) {
+// overflow wrap | more (chips in a card, above), moreTitle (popover title, default "More filters"), moreLabel(n) (the +N chip's accessible
+// name, default "n more filters"; "n more" with overflow="more").
+function ChipRow({ children, label = 'Filters', fold = false, overflow, moreTitle = 'More filters', moreLabel: moreLabelProp, className, style, ...rest }) {
+  const more = overflow === 'more';
+  const moreLabel = moreLabelProp || (more ? n => `${n} more` : n => `${n} more filters`);
   const chips = React.Children.toArray(children).filter(Boolean);
+  const plusRef = useRef(null);
+  const [plusFocus, setPlusFocus] = useState(false);
   const boxRef = useRef(null), measRef = useRef(null), scrollRef = useRef(null);
   const [fit, setFit] = useState(chips.length);
   const key = chips.map(c => c.key).join('\u0000');
+  const folding = fold || more;
   useLayoutEffect(() => {
-    if (!fold) return;
+    if (!folding) return;
     const box = boxRef.current, meas = measRef.current;
     if (!box || !meas) return;
     const calc = () => {
@@ -703,18 +713,27 @@ function ChipRow({ children, label = 'Filters', fold = false, moreTitle = 'More 
     const ro = window.ResizeObserver ? new ResizeObserver(calc) : null;
     ro && ro.observe(box);
     return () => ro && ro.disconnect();
-  }, [key, fold]);
-  const fade = useScrollFade(scrollRef, !fold, [key, fold]);
-  if (!fold) return (
+  }, [key, folding]);
+  const fade = useScrollFade(scrollRef, !folding && overflow !== 'wrap', [key, folding]);
+  if (overflow === 'wrap') return (
+    <div role="group" aria-label={label} className={cx('ifs-chip-row', 'ifs-chip-row--wrap', className)} style={style} {...rest}>{chips}</div>
+  );
+  if (!folding) return (
     <div ref={scrollRef} role="group" aria-label={label} data-fade={fade || undefined} className={cx('ifs-chip-row', 'ifs-chip-row--scroll', className)} style={style} {...rest}>
       {chips}
     </div>
   );
   const shown = chips.slice(0, fit), hidden = chips.slice(fit);
+  const chipText = c => (c && c.props && (typeof c.props.children === 'string' || typeof c.props.children === 'number') ? String(c.props.children) : (c && c.props && c.props['aria-label']) || '');
   return (
-    <div ref={boxRef} role="group" aria-label={label} className={cx('ifs-chip-row', 'ifs-chip-row--fold', className)} style={style} {...rest}>
+    <div ref={boxRef} role="group" aria-label={label} className={cx('ifs-chip-row', 'ifs-chip-row--fold', more && 'ifs-chip-row--more', className)} style={style} {...rest}>
       <div className="ifs-chip-row__chips">{shown}</div>
-      {hidden.length > 0 && IFS.Popover && (
+      {more && hidden.length > 0 && <span ref={plusRef} className="ifs-chip-row__plus" onFocus={() => setPlusFocus(true)} onBlur={() => setPlusFocus(false)}>
+        <Chip kind="suggestion" aria-label={moreLabel(hidden.length)}>+{hidden.length}</Chip>
+      </span>}
+      {more && hidden.length > 0 && IFS.Tooltip && <IFS.Tooltip anchor={plusRef} active={plusFocus}
+        content={<span className="ifs-tooltip__lines">{hidden.map((c, i) => <span key={c.key ?? i}>{chipText(c)}</span>)}</span>} />}
+      {!more && hidden.length > 0 && IFS.Popover && (
         <IFS.Popover size="s" title={moreTitle} count={hidden.length}
           trigger={<Chip aria-pressed={undefined} aria-label={moreLabel(hidden.length)} onClick={e => e.preventDefault()}>+{hidden.length}</Chip>}>
           <div className="ifs-chip-row__more">{hidden}</div>

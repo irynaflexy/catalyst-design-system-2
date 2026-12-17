@@ -57,6 +57,8 @@
 
 /* ---------- voice-message-input-molecule ---------- */
 .ifs-voice-input{display:flex;align-items:center;justify-content:space-between;width:100%;padding:var(--space-100) 0;box-sizing:border-box}
+.ifs-voice-input:has(> .ifs-voice-input__attachments){flex-wrap:wrap}
+.ifs-voice-input__attachments{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:var(--space-200);padding-block-end:var(--space-200)} /* V-VOICE B (owner Dec 17): the text input's attachments row, above the wave */
 .ifs-voice-input__side{display:flex;align-items:center;flex:1 1 0;min-width:var(--size-32)}
 .ifs-voice-input__side--end{justify-content:flex-end;gap:0}
 .ifs-voice-input__wave{flex:none;display:flex;justify-content:center;color:var(--color-cooper-logo)}
@@ -297,7 +299,7 @@ button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-rec-group__title{display:flex;align-items:center;gap:var(--space-100);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);color:var(--color-text-soft)}
 .ifs-rec-group__title>span:first-child{flex:1}
 .ifs-rec-group__items{display:flex;flex-direction:column;gap:var(--space-100)}
-.ifs-rec-item{display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-200);border-radius:var(--radius-control);background:var(--color-surface-secondary)}
+.ifs-rec-item{display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-200);border-radius:var(--radius-control);background:var(--color-surface-secondary);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft) /* CARD-REC B (owner Dec 17): the card edge, as the chat cards in the same Cooper glass */}
 .ifs-rec-item__toggle{all:unset;display:flex;align-items:center;gap:var(--space-100);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);color:var(--color-text);cursor:pointer;border-radius:var(--radius-control)}
 .ifs-rec-item__toggle:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-rec-item__desc{margin:0;font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-soft)}

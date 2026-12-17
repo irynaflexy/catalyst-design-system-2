@@ -61,7 +61,7 @@ export default IFS_GALLERY;
   </> });
 
   IFS_GALLERY.push({ name: 'Indicator', figma: 'indicator-molecule (1074:180251) + status-indicator-atom (789:39211); the dot alone was StatusIndicator (G6-6, owner Dec 10)', render: () => <>
-    {['s', 'xs'].map(z => (
+    {['s'].map(z => ( /* CO-7 B (owner Dec 17): one size, S (xs renders S) */
       <Row key={z} label={z} style={{ gap: 'var(--space-600)' }}>
         {['warning', 'success', 'danger', 'info', 'accent', 'neutral', 'cooper', 'archive', 'loading'].map(t => <Indicator key={t} size={z} type={t}>text</Indicator>)}
       </Row>

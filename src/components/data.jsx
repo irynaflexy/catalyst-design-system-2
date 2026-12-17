@@ -189,7 +189,8 @@ function statusText(n) { return typeof n === 'string' || typeof n === 'number' ?
 // Figma: indicator-molecule (1074:180251) + status-indicator-atom (789:39211); one Indicator (G6-6 B, owner Dec 10): the dot alone, or
 // the dot plus a label (children). IFS.StatusIndicator is a deprecated alias until 3.0.
 // Props: type info|success|warning|danger|neutral (the status words, rule 1.1) or accent|disabled|cooper|archive|loading; the colour words
-// orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3; the default is orange = warning), size s|xs, children = text,
+// orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3; the default is orange = warning), size s (one size, CO-7 B,
+// owner Dec 17; "xs" renders S, an alias until 3.0), children = text,
 // buttonRight = icon name (Figma "button right": tertiary S icon-button), onButtonClick, buttonLabel.
 // With no children (and not loading) it is the dot alone (8, the old StatusIndicator): give it `label` (read by screen readers, role img) unless a word next
 // to it carries the meaning, then pass aria-hidden (rule 9.3: colour alone never carries meaning). stroke (Figma Stroke=True: a 1px
@@ -204,7 +205,7 @@ function Indicator({ type = 'orange', size = 's', children, label, stroke, butto
     return <StatusDot type={type} stroke={stroke} label={label} className={className} {...dotRest} />;
   }
   return (
-    <span className={IFS.cx('ifs-indicator', `ifs-indicator--${type}`, `ifs-indicator--${size}`, className)} {...rest}>
+    <span className={IFS.cx('ifs-indicator', `ifs-indicator--${type}`, `ifs-indicator--${size === 'xs' ? 's' : size}` /* CO-7 B: xs = s */, className)} {...rest}>
       <span className="ifs-status-indicator" />
       {type === 'loading' ? <span className="ifs-skeleton-bar ifs-sk" /> : <span>{children}</span>}
       {buttonRight && IFS.IconButton && <IFS.IconButton icon={buttonRight} label={buttonLabel || 'Action'} type="tertiary" size="s" onClick={onButtonClick} />}
@@ -335,7 +336,7 @@ function ApprovalStatus({ type = 'empty', ...props }) {
 // Card kind="stat" (CN-5, owner Dec 14). IFS.StatCard is a deprecated alias until 3.0 (same props; warns once per page load).
 // Props: size m|s (default m, rule 2.6, Nov 25: M everywhere and the only size on dashboards and in the widget builder, there with the description inline; s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case
 // Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. "3 %"; show-trend), trendDirection up|down,
-// badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading,
+// badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading, edge (default true; false = no edge, CARD-CONTENT),
 // compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;
 // without `from` only the `to` column shows). Screen readers (CD-5, WCAG 1.4.1): the trend is read "Up 3 %" / "Down 3 %" and the compare
 // arrow as "to". The one stat card: it replaces QuickStatCard and CompareStatValue (2.0.3).
@@ -354,10 +355,10 @@ function StatCardRow({ rows = 1, cards = [], children, className, ...rest }) {
     </div>
   );
 }
-function StatCardOne({ size = 'm', title, value, description, descriptionPosition = 'below', trend, trendDirection = 'up', badge, compare, loading, children, className, ...rest }) {
+function StatCardOne({ size = 'm', title, value, description, descriptionPosition = 'below', trend, trendDirection = 'up', badge, compare, loading, edge = true, children, className, ...rest }) {
   const m = size === 'm';
   return (
-    <div className={IFS.cx('ifs-stat-card', `ifs-stat-card--${size}`, !compare && descriptionPosition === 'inline' && 'ifs-stat-card--inline', compare && 'ifs-stat-card--compare', loading && 'ifs-stat-card--loading', className)} aria-busy={loading || undefined} {...rest}>
+    <div className={IFS.cx('ifs-stat-card', `ifs-stat-card--${size}`, !compare && descriptionPosition === 'inline' && 'ifs-stat-card--inline', compare && 'ifs-stat-card--compare', loading && 'ifs-stat-card--loading', !edge && 'ifs-card--no-edge', className)} aria-busy={loading || undefined} {...rest}>
       {(title != null || trend != null || badge || loading) && (
         <div className="ifs-stat-card__top">
           {loading ? <span className="ifs-skeleton-bar ifs-sk" style={{ flex: 1, height: 'var(--size-14)' }} /> : <span className="ifs-stat-card__title">{title}</span>}
@@ -424,10 +425,12 @@ function StatCardOne({ size = 'm', title, value, description, descriptionPositio
 // a keyboard move: the card is a tab stop, Space picks it up, the arrow keys move it one grid step (onMove({ col, row })), Space drops it
 // (onMoveEnd({ col, row })), Esc cancels (onMoveEnd({ ..., cancelled: true })); every step is announced (rule 9.19; the chart card's move,
 // rule 10.2). Where a card lands is the screen's job. A draggable card with onClick always uses the stretched target.
+// Edge (CARD-CONTENT, owner Dec 17): edge (default true) = the card edge (today's look); edge={false} = no edge at rest, hover or pressed (a row-like
+// item stacked in a list inside a panel, drawer, popover or tray: fill on hover, no box); selected, drag and the focus ring keep their marks.
 // Card kind="content" (CN-5, owner Dec 14). IFS.ContentCard is a deprecated alias until 3.0 (same props; warns once per page load).
 let ccUid = 0;
 function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction,
-  selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, style, className, ...rest }) {
+  selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, edge = true, style, className, ...rest }) {
   const ref = React.useRef(null);
   const textRef = React.useRef(null);
   const titleId = React.useMemo(() => `ifs-content-card-title-${++ccUid}`, []);
@@ -470,7 +473,7 @@ function ContentCard({ size = 'm', title, description, meta, avatar, control, ic
   return (
     <div ref={ref} {...(stretch ? {} : dataClickable(onClick, { 'aria-pressed': pressed }))} {...moveProps} data-state={state} aria-busy={loading || undefined}
       className={IFS.cx('ifs-content-card', `ifs-content-card--${size}`, stretch && 'ifs-content-card--stretched', selected && 'ifs-content-card--selected', cooper && 'ifs-content-card--cooper', loading && 'ifs-content-card--loading ifs-sk',
-        movable && 'ifs-content-card--movable', (dragging || mv.picked) && 'is-dragging', className)}
+        movable && 'ifs-content-card--movable', (dragging || mv.picked) && 'is-dragging', !edge && 'ifs-card--no-edge', className)}
       style={mv.style ? { ...style, ...mv.style } : style} onFocus={focusTip} onBlur={blurTip} {...rest}>
       {top && <div className="ifs-content-card__slot">{top}</div>}
       {hasMain && <div className="ifs-content-card__main">
@@ -1039,7 +1042,8 @@ function ProgressBar({ value = 0, label = 'Progress', showValue, title, valueTex
 }
 
 const CARD_KINDS = { content: ContentCard, stat: StatCard, notification: NotificationCard };
-// One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | version | notification. A thin wrapper: each kind renders
+// One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | version | notification. edge (CARD-CONTENT, owner Dec 17;
+// content and stat): true (default) draws the card edge, false none (items stacked in a list inside a panel, drawer, popover or tray). A thin wrapper: each kind renders
 // the existing component with the same props, so the props are those of its old entry (ContentCard, StatCard, HomeRowList, FileCard,
 // VersionCard, NotificationCard). kind="home-row" is the Home priorities list (HomeRowList: the top item large, the rest compact rows).
 // There is no kind="user": UserCard is deprecated (people rows are CollaboratorRow). The old card names are deprecated aliases until 3.0

@@ -144,6 +144,10 @@ export default IFS_GALLERY;
           <ChipRow fold label="Chosen regions" moreTitle="More values" moreLabel={n => `${n} more values`}>{vals.map(n => <Chip key={n} kind="input" onRemove={() => setVals(vals.filter(x => x !== n))}>{n}</Chip>)}</ChipRow>
         </div>
       </Row>
+      {/* CO-9 (owner Dec 17): chips in a card, two variants; the screen picks by the card's context and space */}
+      {['wrap', 'more'].map(o => <Row key={o} label={o === 'wrap' ? 'in a card · overflow="wrap" · nothing hidden · 256 wide' : 'in a card · overflow="more" · one line, +N lists the hidden chips in its tooltip · 256 wide'}>
+        <IFS.Card title="Saved scenarios" style={{ width: 256 }} bottom={<ChipRow overflow={o} label="Saved scenarios">{['Balanced plan', 'Risk first', 'Lowest cost', 'FY27 only', 'North district'].map(n => <Chip key={n} kind="suggestion" onClick={() => {}}>{n}</Chip>)}</ChipRow>} />
+      </Row>)}
     </>;
   } });
 

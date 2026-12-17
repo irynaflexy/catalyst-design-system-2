@@ -70,6 +70,7 @@ function PreviewWidgetCard({ type = 'strategic-objectives', title, className, ..
 // Figma: widget-card-organism (key 7e67813d92e4e29cec4c7b5b790211a2cdcf1531; Patterns copy 331:492745)
 // One entry in the Widgets drawer: title, description, "+ Add" (Secondary S) and a preview.
 // Figma Number=1…4 picks the preview (PreviewWidgetCard type); State=Drag is the card lifted under the cursor.
+// CARD-WIDGET B (owner Dec 17): with onGrab (a card you can grab) it takes the card set: hover fill + hover edge, pressed fill (state hover|pressed in the gallery).
 // Props: title, description, preview (PreviewWidgetCard type or a node), previewTitle, addLabel (default "Add"), onAdd,
 // state default | drag, badge (Badge props; Figma badge-atom, hidden by default), onGrab(event) = pointer-down on the card
 // (start a drag; the card body is the grab area — Figma shows the grab cursor over the preview).
