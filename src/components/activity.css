@@ -53,6 +53,9 @@
 .ifs-approval__brief-title{display:flex;align-items:center;gap:var(--space-200);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
 .ifs-approval__brief-title span{flex:1;background:linear-gradient(90deg,var(--color-cooper-text),var(--color-text));-webkit-background-clip:text;background-clip:text;color:transparent} /* ltr: brand gradient art, fixed in both directions */
 .ifs-approval .ifs-tl-item{align-items:stretch}
+/* F-22 B (owner Dec 16): stage groups, the table's group row above each stage's chain */
+.ifs-approval-stages{display:flex;flex-direction:column;gap:var(--space-300)}
+.ifs-approval-stages__stage{display:flex;flex-direction:column;gap:var(--space-200)}
 
 /* ================= VersionHistory (version-history-timeline 2277:5299 on the base) ================= */
 /* .ifs-version__toggle is IFS.IconButton tertiary S circle (Nov 19) */

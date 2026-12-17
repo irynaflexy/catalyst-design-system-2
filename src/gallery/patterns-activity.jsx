@@ -196,19 +196,16 @@ export default IFS_GALLERY;
   const MAP_NODES = [['enterprise-goal', 'Enterprise goals', 5], ['value-framework', 'Value Framework v12'], ['strategic-objective', 'Strategic objectives', 5], ['value-model', 'Value models', 7], ['measure', 'Measures', 29]];
 
   function FrameworkMap({ title, status, draft, onBack, onActivity, onDuplicate }) {
-    const [menu, setMenu] = React.useState(false);
     return (
       <IFS.AppShell height={900} navBar={NAV} sideNav={SIDE}
         header={<>
           <div style={{ position: 'relative' }}>
-            <IFS.EntityHeader title={title} onBack={onBack} backLabel="Back to Value frameworks" onTitleMenu={() => setMenu(!menu)} status={<IFS.Indicator type={status.type} size="xs">{status.label}</IFS.Indicator>}
+            <IFS.EntityHeader title={title} onBack={onBack} backLabel="Back to Value frameworks" titleMenu={[{ label: 'Activity', icon: 'users-group', onClick: onActivity }, { divider: true },
+              { label: 'Duplicate', icon: 'duplicate', onClick: onDuplicate }, { label: 'Rename', icon: 'system-edit-rename' }]} status={<IFS.Indicator type={status.type} size="xs">{status.label}</IFS.Indicator>}
               views={<IFS.SegmentedControl size="s" defaultValue="map" options={[{ value: 'grid', iconLeft: 'overview' }, { value: 'map', iconLeft: 'node-map' }, { value: 'compare', iconLeft: 'compare' }]} />}
               actions={draft ? <><IFS.CollaboratorsButton accepted={1} invited={1} /><IFS.Button type="primary" size="s">Review</IFS.Button></> : <IFS.CooperChip />} />
             {draft && <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 512 }}>
               <IFS.StageProgress steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={1} /></div>}
-            {menu && <div style={{ position: 'absolute', insetInlineStart: 120, top: 40, zIndex: 5 }}>
-              <IFS.Menu inline items={[{ label: 'Activity', icon: 'users-group', onClick: () => { setMenu(false); onActivity(); } }, { divider: true },
-                { label: 'Duplicate', icon: 'duplicate', onClick: () => { setMenu(false); onDuplicate(); } }, { label: 'Rename', icon: 'system-edit-rename', onClick: () => setMenu(false) }]} /></div>}
           </div>
           <IFS.CanvasColumns columns={['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output']} />
         </>}

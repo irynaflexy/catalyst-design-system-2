@@ -187,11 +187,42 @@ function ApprovalCard({ state = 'awaiting', name, position, avatar, date, commen
 
 // Figma: approval-chain-timeline (1440:6174) — legacy; rebuilt as a configuration of the timeline base (activity-organism 3713:13396).
 // Props: steps = [{ key, state, name, position, avatar, date, comment, actions, replaced: { name, avatar }, role, roles, brief }], defaultSteps,
+// stages: see ApprovalChainStages above (F-22 B).
 // actions: off by default (F-24 A, owner Dec 16; rule 14.9 display-only); true or { secondary, primary } shows them, default words
 // “Request revisions” / “Approve” (no hard reject). replaced (F-23 A): the previous reviewer, drawn as in ApprovalChainTable.
 // onChange(steps) — demo only: in product screens the timeline is display-only history (rule 14.9); the chain people act on is ApprovalChainTable.
 // onApprove(step, index) / onReject(step, index) also fire.
-function ApprovalChain({ steps, defaultSteps = [], onChange, onApprove, onReject, className, ...rest }) {
+// stages (F-22 B, owner Dec 16): [{ id, label, steps, collapsed, locked, note }] instead of steps: one group row per stage, the same row as
+// ApprovalChainTable's stage groups (caret, name, note, status Indicator + done/total Counter at the end; locked = lock icon, can't open),
+// then that stage's chain. A fully approved stage starts folded. Display-only (rule 14.9).
+function ApprovalChainStages({ stages, onApprove, onReject, className, ...rest }) {
+  const [folded, setFolded] = React.useState(() => new Set(stages.filter(st => st.collapsed || ((st.steps || []).length && st.steps.every(x => x.state === 'success'))).map(st => st.id)));
+  return (
+    <div className={actCx('ifs-approval-stages', className)} {...rest}>
+      {stages.map(st => {
+        const all = st.steps || [], done = all.filter(x => x.state === 'success').length;
+        const open = !st.locked && !folded.has(st.id);
+        const state = all.some(x => x.state === 'rejected') ? ['red', 'Needs revision'] : done === all.length && all.length ? ['green', 'Approved'] : ['orange', 'Under review'];
+        return (
+          <section key={st.id} className="ifs-approval-stages__stage" aria-label={typeof st.label === 'string' ? st.label : undefined}>
+            <button type="button" className={actCx('ifs-table__group', st.locked && 'ifs-table__group--locked')} aria-expanded={st.locked ? undefined : open}
+              aria-disabled={st.locked || undefined} onClick={() => { if (!st.locked) setFolded(f => { const n = new Set(f); open ? n.add(st.id) : n.delete(st.id); return n; }); }}>
+              {st.locked ? <IFS.Icon name="lock" size={16} />
+                : <IFS.Icon name={open ? 'arrow-caret-up-filled' : 'arrow-caret-left-filled'} size={16} className="ifs-table__group-caret" />}
+              <span className="ifs-table__group-title">{st.label}{st.note && <span className="ifs-table__group-note">{st.note}</span>}</span>
+              {!st.locked && <span className="ifs-apc__stage-end"><IFS.Indicator type={state[0]}>{state[1]}</IFS.Indicator>
+                <IFS.Counter><span aria-hidden="true">{`${done}/${all.length}`}</span><span className="ifs-sr-only">{`${done} of ${all.length} approved`}</span></IFS.Counter></span>}
+            </button>
+            {open && <ApprovalChain defaultSteps={all} onApprove={onApprove} onReject={onReject} />}
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+function ApprovalChain({ steps, defaultSteps = [], stages, onChange, onApprove, onReject, className, ...rest }) {
+  if (stages) return <ApprovalChainStages stages={stages} onApprove={onApprove} onReject={onReject} className={className} {...rest} />;
   const [list, setList] = useActValue(steps, defaultSteps, onChange);
   const update = (i, patch) => setList(list.map((s, j) => j === i ? { ...s, ...patch } : s));
   return (

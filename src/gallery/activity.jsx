@@ -44,6 +44,16 @@ export default IFS_GALLERY;
         ]} />
       </Col>
     </Row>
+    <Row label="stages (F-22 B): one group row per stage, an approved stage starts folded">
+      <Col w={432}>
+        <ApprovalChain stages={[
+          { id: 'tech', label: 'Technical review', steps: [{ state: 'success', name: 'Aubrey Larkin', position: 'Asset engineer', avatar: { initials: 'AL', type: 'purple' }, date: 'May 9' }] },
+          { id: 'fin', label: 'Finance', steps: [
+            { state: 'awaiting', name: 'Zoe Kim', position: 'Finance lead', avatar: { initials: 'ZK', type: 'light-purple' } },
+            { state: 'empty', name: 'Ivan Grant', position: 'Portfolio manager', avatar: { initials: 'IG', type: 'blue' } }] },
+        ]} />
+      </Col>
+    </Row>
     <Row label="all states">
       <Col w={432}>
         <ApprovalChain steps={[

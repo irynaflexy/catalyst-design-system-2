@@ -654,7 +654,9 @@ function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collap
 // variant: default (below) | "map" (the bar under the nav bar on the Explore map, was ExploreHeader; MapHeader below).
 // Figma: page-header (1588:1971) — Level-3 header at the top of the content area (the instance the Map overview screen uses;
 // page-header-pattern / header-pattern are near-duplicates). Props: title, id (Figma ID), onBack (Figma "Show button back"),
-// onTitleMenu (the title menu ▾ after the title and ID: opens the entity's ActivityPanel; required on an entity header, rule 12.1), status (node, e.g. an indicator), views (node, a `SegmentedControl size="s"` of icons; a divider precedes it),
+// titleMenu (F-28 B, owner Dec 16: the title menu ▾ after the title and ID opens a Menu of the entity's actions, first “Activity”, which opens
+// its ActivityPanel, then e.g. Duplicate, Rename; pass Menu items; required on an entity header, rule 12.1), onTitleMenu (older: the ▾ as a
+// plain button the screen handles itself), status (node, e.g. an indicator), views (node, a `SegmentedControl size="s"` of icons; a divider precedes it),
 // center (node, centred between left and right: e.g. StageProgress), actions (node, right side: e.g. Cooper chip, Share, primary button).
 // The blur sits on a ::before layer, so fixed popovers/modals opened from header actions aren't trapped by it.
 // Narrow widths (Nov 19, measured on the header itself):
@@ -683,7 +685,7 @@ function namedViews(views) {
     : { ...o, ariaLabel: VIEW_NAMES[o.icon || o.iconLeft] || `${String(o.value).charAt(0).toUpperCase()}${String(o.value).slice(1)} view` });
   return React.cloneElement(views, { options, 'aria-label': views.props['aria-label'] || views.props.ariaLabel || 'View' });
 }
-function ThinHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status, views: viewsIn, center, actions, primaryAction, progressLabel = 'Progress', className, ...rest }) {
+function ThinHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, titleMenu, status, views: viewsIn, center, actions, primaryAction, progressLabel = 'Progress', className, ...rest }) {
   const views = namedViews(viewsIn);
   const ref = React.useRef(null);
   const [size, setSize] = React.useState('wide');
@@ -777,7 +779,10 @@ function ThinHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
       </span>
     : status;
   const backBtn = onBack && <IFS.IconButton icon="arrow-chevron-left" label={backLabel} size="s" type="tertiary" onClick={onBack} />;
-  const menuBtn = onTitleMenu && <IFS.IconButton icon="arrow-chevron-down" type="ghost" size="s" label={`${title} activity`} onClick={onTitleMenu} className="ifs-page-header__menu" />;
+  const menuBtn = titleMenu
+    ? <IFS.Menu items={titleMenu} label={`${title} menu`} align="start"
+        trigger={<IFS.IconButton icon="arrow-chevron-down" type="ghost" size="s" label={`${title} menu`} className="ifs-page-header__menu" />} />
+    : onTitleMenu && <IFS.IconButton icon="arrow-chevron-down" type="ghost" size="s" label={`${title} menu`} onClick={onTitleMenu} className="ifs-page-header__menu" />;
   const titleBits = <>
     {backBtn}
     <h1 className="ifs-page-header__title" title={typeof title === 'string' ? title : undefined}>{title}</h1>
@@ -788,8 +793,8 @@ function ThinHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
     const t = ref.current && ref.current.querySelector('.ifs-page-header__title'); if (!t) return;
     t.style.minWidth = ''; t.style.minWidth = Math.min(headerTitleMin(t), t.scrollWidth) + 'px';
   });
-  // Rule 12.1: an entity header (it has an ID) always has the ⌄ that opens its Activity panel
-  React.useEffect(() => { if (id && !onTitleMenu) pageHeaderWarnOnce(String(title), `IFS EntityHeader "${title}" has an ID but no title menu (onTitleMenu). An entity header needs the ⌄ that opens its Activity panel (rule 12.1).`); }, [id, !onTitleMenu, title]);
+  // Rule 12.1 (F-28 B): an entity header (it has an ID) always has the ⌄ title menu, whose first item opens its Activity panel
+  React.useEffect(() => { if (id && !onTitleMenu && !titleMenu) pageHeaderWarnOnce(String(title), `IFS EntityHeader "${title}" has an ID but no title menu (titleMenu). An entity header needs the ⌄ menu with Activity first (rule 12.1).`); }, [id, !onTitleMenu, !titleMenu, title]);
   // Two rows: the back button keeps its own column, so row 2 starts where the title starts; the ID and the status move together.
   if (narrow) return (
     <div ref={ref} data-size={size} className={IFS.cx('ifs-page-header', 'ifs-page-header--rows', className)} {...rest}>
