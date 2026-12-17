@@ -30,7 +30,7 @@ html, body, #root { margin: 0; height: 100%; background: var(--color-surface-can
 <div id="root"></div>
 <script type="text/babel" data-presets="react">
 /* Forms pattern: first full-screen prototype (head start, Dec 15). Every part is a kit component; this file only lays them out.
-   Screens (hash): #investments (create in a dialog) · #edit (edit page). Settings form: the gear (Display settings). */
+   Screens (hash): #investments (create in a dialog) · #edit (edit page). Settings form: User settings in the initials menu (Display settings). */
 const { useState, useRef } = React;
 
 function initialTheme() { const m = location.hash.match(/~(dark|light)/); if (m) return m[1]; try { return localStorage.getItem('catalyst-demo-theme') || 'dark'; } catch (e) { return 'dark'; } }

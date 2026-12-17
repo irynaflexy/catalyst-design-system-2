@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds demo/index.html: shell.html + screens/*.jsx, with the local kit (dist/) inlined so the page works on its own.
-# The NavBar settings (gear) button opens Display settings (density); the bell opens the notification tray (owner Dec 10). Run after `node build.mjs`.
+# User settings in the NavBar's initials menu (onSettings; no gear since M4, Dec 17) opens Display settings (density); the bell opens the notification tray (owner Dec 10). Run after `node build.mjs`.
 set -e
 D="$(cd "$(dirname "$0")" && pwd)"; OUT="$D/index.html"; SRC="$D/.index.src.html"
 {

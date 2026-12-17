@@ -52,7 +52,7 @@ html, body, #root { margin: 0; height: 100%; background: var(--color-surface-can
    #reviewer 3 · Reviewer: Readiness evaluation panel, Approval chain popover / full screen, Approve or Request revisions
    #owner    4 · Owner: Approval chain table as a sidebar (notes, Remind, replaced reviewer), Publish gate
    #side     The four surfaces side by side with the same data, and a comparison table
-   The strip above the app walks the flow; the gear in the nav bar opens Display settings (Dark / Light, density). ~light works in the address. */
+   The strip above the app walks the flow; User settings in the initials menu opens Display settings (Dark / Light, density). ~light works in the address. */
 const { useState, useEffect, useRef } = React;
 
 function initialTheme() { const m = location.hash.match(/~(dark|light)/); if (m) return m[1]; try { return localStorage.getItem('catalyst-demo-theme') || 'dark'; } catch (e) { return 'dark'; } }

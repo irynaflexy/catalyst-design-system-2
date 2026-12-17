@@ -23,7 +23,7 @@ html, body, #root { margin: 0; height: 100%; background: var(--color-surface-can
 <div id="root"></div>
 <script type="text/babel" data-presets="react">
 /* Table pattern: first full-screen prototype (head start, Dec 15). Every part is a kit component; this file only lays them out.
-   Screens (hash): #library · #ideas · #investment · #approvals · #states. Display settings (the gear): theme and density. */
+   Screens (hash): #library · #ideas · #investment · #approvals · #states. Display settings (User settings in the initials menu): theme and density. */
 const { useState } = React;
 
 // ── theme + density: user settings (Display settings, as in the demo shell); ~light / ~compact in the address also work ──
@@ -341,7 +341,7 @@ function ScreenStates({ height, onSettings }) {
     sideNav={<SideNav title="Value" items={VALUE_NAV} value="states" onSelect={id => (id === 'approvals' || id === 'states' ? go(id) : id === 'vf' ? go('library') : toast('This page isn’t part of this prototype'))} />}
     cooper={{ prompts: ['What do these states mean?', 'Show me an example'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
     <div className="ifs-page ifs-page--wide">
-      <PageHeader title="Table states" description="Prototype screen: pick a state to see how the table behaves. Density changes in Display settings (the gear)." />
+      <PageHeader title="Table states" description="Prototype screen: pick a state to see how the table behaves. Density changes in Display settings (User settings in the initials menu)." />
       <SegmentedControl aria-label="Table state" value={state} onChange={v => { setState(v); setErr(true); }}
         options={[{ value: 'loading', label: 'Loading' }, { value: 'error', label: 'Error' }, { value: 'empty', label: 'Empty' }, { value: 'search', label: 'No results' }, { value: 'filters', label: 'No filter matches' }]} />
       <p className="t-body-m-regular muted" aria-live="polite">{help}</p>

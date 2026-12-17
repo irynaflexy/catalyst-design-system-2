@@ -2,7 +2,7 @@
 
 - **Pattern:** Comments (10. Comments in the scope)
 - **Size:** part of a screen (pins and callout on the canvas, a push drawer at the end)
-- **Screens:** `#map` (Value: comments on the framework canvas), `#map~comment-12` (a copied link: opens the drawer, scrolls to and opens thread #12), `#record` (Plan: an investment record, comments outside the canvas). Add `~light` for Light, or use the settings gear.
+- **Screens:** `#map` (Value: comments on the framework canvas), `#map~comment-12` (a copied link: opens the drawer, scrolls to and opens thread #12), `#record` (Plan: an investment record, comments outside the canvas). Add `~light` for Light, or User settings in the initials menu.
 - **Open:** serve the repo root over http and open `demo/patterns/comments/index.html#map`.
 - **Built:** Comments mode (C key or the header button) with the comment cursor; a click places a draft with CommentComposer (text, voice and Cooper modes, @mentions with "… notified" toast); CommentPin (unread / read / Cooper, preview on hover, roll-up count on a collapsed objective that expands it); CommentCallout (reply, mention, resolve / reopen, copy link, Esc closes, "Shape with Cooper" on action-required threads); CommentsPanel drawer (Unresolved / Resolved, search with Cooper suggestion, open, resolve, reopen, copy link); resolve toast with Undo; Review blocked while action-required comments are open.
 

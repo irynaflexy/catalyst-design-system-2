@@ -16,7 +16,7 @@ The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts
 | Over the CDN, latest build (GitHub Pages on `main`; prototypes only, it changes with every merge) | `https://shinyc01.github.io/catalyst-design-system-2/dist/ifs-ds.js` (and `.css`) |
 | Prototype starter | `template.html` |
 | Storybook (every component, density switch in the toolbar) | https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/ |
-| Demo: six Catalyst screens, Display settings behind the gear icon | https://shinyc01.github.io/catalyst-design-system-2/demo/ |
+| Demo: six Catalyst screens, Display settings under User settings in the initials menu | https://shinyc01.github.io/catalyst-design-system-2/demo/ |
 
 **Start here (2.1.1).** 1. Read [guide/rules.md](guide/rules.md), then [guide/components.md](guide/components.md) and [guide/words.md](guide/words.md): they say what each screen should do. 2. For the exact look, see each component in Storybook and its props, sizes and states in [dist/api.md](dist/api.md); every value is a token in [dist/tokens.txt](dist/tokens.txt). 3. To make a clickable prototype, copy `template.html` (pin the tag URL above if it must not change; [guide/release.md](guide/release.md)).
 

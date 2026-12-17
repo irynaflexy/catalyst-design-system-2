@@ -9,7 +9,7 @@
   - `#investment` Plan › one investment: Relationships tab (two fixed-height 600 cards with Show more, collapsible, search), Program tab (expandable rows, one level, sticky header), Budget tab (editable currency cells, F-11)
   - `#approvals` grouped table (approval stages: one folded, one open, one locked)
   - `#states` loading, error + Try again, empty, no results, no filter matches
-  - Display settings (the gear in the nav bar): Dark / Light and the three densities. `~light` or `~compact` in the address also work.
+  - Display settings (User settings in the initials menu): Dark / Light and the three densities. `~light` or `~compact` in the address also work.
 
 ## 1. Scope "Now" items not built
 
@@ -51,7 +51,7 @@ axe-core (WCAG 2.2 A + AA) found nothing on the five screens. Not checked by han
 
 ## 4. Open questions
 
-**P-13 · Density · Resolved (owner Dec 16).** Density stays a user setting, switched live in Display settings (the gear); the pattern page doesn't show three tables side by side.
+**P-13 · Density · Resolved (owner Dec 16).** Density stays a user setting, switched live in Display settings (User settings in the initials menu); the pattern page doesn't show three tables side by side.
 
 **P-14 · Narrow · Resolved (Dec 16).** As the Table base rules in the DS file say (the name column fills the rest, at least 240; the table scrolls sideways without losing the header) and rule 3.22 (owner Dec 15, K5): measured at 600 and 375, the name column keeps 240 and the table scrolls sideways. Columns folding under the row stays in Backlog.
 

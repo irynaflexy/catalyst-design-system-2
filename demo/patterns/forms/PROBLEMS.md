@@ -6,7 +6,7 @@
 - **Open it:** `demo/patterns/forms/index.html` (open the file in a browser, or serve the repo root and open that path). Screens by address:
   - `#investments` Plan › Investments: **Create** opens a dialog (create in a dialog). `#investments~create` opens it straight away.
   - `#edit` Plan › one investment › Edit details: a page form on a `Card` (large fields, Save and Cancel at the end).
-  - The gear in the nav bar opens Display settings: a settings form (changes preview at once, Save keeps them, Cancel restores). It is also the Dark / Light switch.
+  - User settings in the initials menu opens Display settings: a settings form (changes preview at once, Save keeps them, Cancel restores). It is also the Dark / Light switch.
 - **What to try:** press Create / Save with required fields empty (errors show, focus moves to the first one, "n fields need attention" is announced once); fix a field (its error clears as soon as it is valid); fill everything and save (fields lock read-only, the button shows its loader, then a toast); on the edit page set Budget above $25M (warning, still saves); tick "Make the next save fail" (error inline notification with Try again, values kept).
 
 ## 1. Scope "Now" items not built, and kit gaps

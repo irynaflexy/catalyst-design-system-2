@@ -6,11 +6,11 @@
 
 ## Owner flags
 
-- **P-1 · Avatar (nav bar end) · Resolved (owner Dec 16).** No account menu: the avatar is a button that opens the Settings page (side nav: Profile, Language and locale, Display and accessibility, Notifications, Cooper, Security and sessions). Built as `#settings`; Profile and Display and accessibility are filled in, the other pages show an empty state.
+- **P-1 · Avatar (nav bar end) · Changed (M4, owner Dec 17): the initials open a user menu, User settings (the Settings page) then Sign out; the gear is gone.** Before (owner Dec 16): No account menu: the avatar is a button that opens the Settings page (side nav: Profile, Language and locale, Display and accessibility, Notifications, Cooper, Security and sessions). Built as `#settings`; Profile and Display and accessibility are filled in, the other pages show an empty state.
 - **P-2 · Avatar as a trigger · Resolved with P-1.** With no menu there is no aria-expanded to carry: the kit Avatar with onClick is a real button named "Settings". No component change needed.
 - **P-3 · Record page, panels · Resolved (owner Dec 16).** One right panel at a time: opening a panel closes the one that is open (Activity closes System confidence and back). A Drawer doesn't count: it can open over a right panel.
 
-- **P-12 · Nav bar end · Settings (gear) and the Settings page · Resolved (owner Dec 16): keep as is.** The gear stays and opens Display settings; the Settings page opens from the avatar. Both are already in use.
+- **P-12 · Nav bar end · Settings (gear) and the Settings page · Changed (M4, owner Dec 17): the gear is no longer in the design; Display and accessibility is on the Settings page (User settings in the initials menu).** Before (owner Dec 16, keep as is): The gear stays and opens Display settings; the Settings page opens from the avatar. Both are already in use.
 
 - **P-13 · Resolved (kit 2.1.1, F-1, owner Dec 16): the expanded side nav over the content is on the glass (--blur-glass; checked at 900 on `#record`).** Was: Below 1024, side nav expanded over the content · The content shows through it. The expanded rail is `--color-surface-elevation-1` (85% black) with no blur: the rule A13 glass in navigation.css covers over panels only, not the side nav. Text under it is readable through the nav (every screen, Dark). · Fix in the kit: give `.ifs-app-shell--nav-overlay .ifs-app-shell__side > :not(.ifs-sidenav--collapsed)` the same `backdrop-filter: blur(var(--blur-glass))` as over panels, or a solid fill. · Skipped this round: component change.
 

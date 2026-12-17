@@ -40,13 +40,13 @@ The whole screen, live, with **Open full screen**. The numbers match the parts b
 ## 5. How it works
 
 1. **Change stage.** Select a stage in the nav bar. The side nav, header and content change to that stage. Below 800 the stages move into a menu (rule 12.7).
-2. **Open Settings.** Select the avatar. The Settings page opens with Profile selected. No stage is current.
-3. **Change display settings.** Select the gear. A dialog with theme, density and keyboard shortcuts opens. Changes show at once; Cancel puts them back, Save keeps them.
+2. **Open Settings.** Select the initials, then User settings. The Settings page opens with Profile selected. No stage is current.
+3. **Change display settings.** On the Settings page, open Display and accessibility (theme, density, keyboard shortcuts).
 4. **Go inside a record.** Open a row. The record's side nav replaces the stage's, the `EntityHeader` shows Back, and the `ContextBar` appears.
 5. **Open a right panel.** Select System confidence (push) or the title menu (Activity, over). Opening one closes the other.
 6. **Check notifications.** Select the bell. The tray opens; the Cooper prompts hide until it closes.
 
-**Nav bar utilities** (owner Dec 16; how Catalyst works, not a rule): search, settings, notifications, avatar, in this order. Settings (the gear) opens Display settings: theme, density and keyboard shortcuts. The avatar is a button with the person's name that opens the Settings page; there is no menu on the avatar.
+**Nav bar utilities** (M4, owner Dec 17; how Catalyst works, not a rule): search, notifications, the initials, in this order. No settings gear (it is no longer in the design). The initials open the user menu (`NavBar userMenu`): User settings (the Settings page), then Sign out.
 
 **The Settings page** (owner Dec 16; how Catalyst works, not a rule): a page, not a menu. A side nav with Profile, Language and locale, Display and accessibility, Notifications, Cooper, Security and sessions, and the page on the start side of the content. No stage is current while it is open.
 

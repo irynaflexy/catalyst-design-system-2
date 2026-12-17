@@ -3,7 +3,7 @@
 - **Pattern:** Workflow (scope section "8. Workflow")
 - **Size:** Part of a screen
 - **Screens covered:** one framework through one flow. `#shape` Trace report after a change on the map (Undo). `#review` System confidence on the Review step, Evidence chain from the panel and from the summary, Send for approval (shows the first open item until all are done, then a confirm). `#reviewer` Readiness evaluation, Approval chain popover and full screen, Approve / Request revisions with Undo (`~blocked` = budget exceeded case). `#owner` Approval chain table as a pushed sidebar (notes, Remind, replaced reviewer), Publish gate, Schedule publish. `#side` the four surfaces side by side with a comparison table.
-- **How to open:** `demo/patterns/workflow/index.html`. The "Prototype flow" strip above the app walks the steps and switches who you are (it is not product UI). Dark is the default; `~light` in the address or the gear in the nav bar.
+- **How to open:** `demo/patterns/workflow/index.html`. The "Prototype flow" strip above the app walks the steps and switches who you are (it is not product UI). Dark is the default; `~light` in the address or User settings in the initials menu.
 
 ---
 

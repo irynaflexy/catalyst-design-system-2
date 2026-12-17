@@ -3,7 +3,7 @@
 - **Pattern:** Activity, versions and Timeline (scope section "6. Activity, versions and Timeline")
 - **Size:** Part of a screen
 - **Screens covered:** framework library (`#library`), a framework on the map with the Activity panel (`#framework-fy27`, add `~activity` to open the panel), a version opened read-only (`#framework-fy27/<version>`), Compare with baseline (`#compare-fy27`), the Timeline page inside an investment (`#timeline`, `~approvals` for the Approval chain preset). Empty states: `#framework-cost` (no approval chain yet), `#framework-new` (no versions).
-- **How to open:** `demo/patterns/activity/index.html`. Dark is the default; add `~light` to the address or use the gear in the nav bar (Display settings).
+- **How to open:** `demo/patterns/activity/index.html`. Dark is the default; add `~light` to the address or User settings in the initials menu (Display settings).
 
 ---
 

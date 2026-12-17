@@ -4,7 +4,7 @@
 - **What it's for:** a record's history: its saved versions and its approval chain, and what you can do with an older version.
 - **Status:** Not reviewed yet
 - **Size:** Part of a screen
-- **Prototype:** `demo/patterns/activity/index.html` (`#library`, `#framework-fy27` with `~activity` for the panel, `#framework-fy27/v3` for a version opened read-only, `#compare-fy27`, `#timeline` with `~approvals` for the Approval chain preset; empty states `#framework-new` and `#framework-cost`; `~light` for Light, or the gear)
+- **Prototype:** `demo/patterns/activity/index.html` (`#library`, `#framework-fy27` with `~activity` for the panel, `#framework-fy27/v3` for a version opened read-only, `#compare-fy27`, `#timeline` with `~approvals` for the Approval chain preset; empty states `#framework-new` and `#framework-cost`; `~light` for Light, or User settings in the initials menu)
 
 ## 1. When to use
 

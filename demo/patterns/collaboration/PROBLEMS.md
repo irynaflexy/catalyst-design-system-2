@@ -2,7 +2,7 @@
 
 - **Pattern:** Collaboration (11. Collaboration in the scope)
 - **Size:** part of a screen (header button + panel, cursors on the canvas, a list column)
-- **Screens:** `#framework` (the owner on a framework: collaborators button and panel, invite, Editor / Viewer, remove, reminders, follow, live cursors with Cooper), `#library` (frameworks list with collaborators and a collaboration badge per row), `#invite` (the invitee's side). Add `~light` for Light, or use the settings gear.
+- **Screens:** `#framework` (the owner on a framework: collaborators button and panel, invite, Editor / Viewer, remove, reminders, follow, live cursors with Cooper), `#library` (frameworks list with collaborators and a collaboration badge per row), `#invite` (the invitee's side). Add `~light` for Light, or User settings in the initials menu.
 - **Open:** serve the repo root over http and open `demo/patterns/collaboration/index.html#framework`.
 - **Built:** CollaboratorsMenu (CollaboratorsButton "4/6", panel with People with access / Awaiting / Suggested by Cooper, search, invite modal with Cooper brief, Editor / Viewer RoleSelect, remove modal, reminder bell → "Reminder sent" toast and "Notified" state), online dots, LiveCursors (three people incl. Cooper, parked at the edge when off-screen) with a Show cursors switch, FollowButton, AvatarGroup and CollaborationBadge in table cells.
 

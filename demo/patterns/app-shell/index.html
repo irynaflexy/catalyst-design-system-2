@@ -104,9 +104,9 @@ function useShellChrome(stage) {
   const [bell, setBell] = useState(null);
   const navBar = <IFS.NavBar stages={STAGES} value={stage} onChange={navStage}
     onSearch={() => toast('Global search opens here', { description: 'It’s its own pattern: Global search.' })}
-    onSettings={() => setSettings(true)}
     onNotifications={e => { setBell(e.currentTarget); setTray(o => !o); setSeen(true); }}
-    hasNotifications={!seen} notificationsOpen={tray} avatar={<UserAvatar />} />;
+    hasNotifications={!seen} notificationsOpen={tray} user={USER} /* M4 (owner Dec 17): no gear; the initials open User settings, Sign out */
+    userMenu={[{ label: 'User settings', onClick: () => go('settings') }, { label: 'Sign out', onClick: () => toast('Signed out (prototype)') }]} />;
   const overlays = <>
     <DisplaySettings open={settings} onClose={() => setSettings(false)} />
     <Tray open={tray} onOpenChange={setTray} anchor={bell} />

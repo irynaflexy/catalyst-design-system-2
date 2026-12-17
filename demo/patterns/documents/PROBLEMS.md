@@ -9,7 +9,7 @@
   - `#optional` new draft, context optional: Upload only
   - `#active` Active: read-only (no Upload, no drop, no ⋯; Download stays)
   - `#viewer` Refining but the person has view access: read-only, with a reason
-  - The gear in the nav bar: Dark / Light and density.
+  - User settings in the initials menu: Dark / Light and density.
 
 ## 1. Scope "Now" items not built, and kit gaps
 

@@ -4,7 +4,7 @@ Pattern team: please add the Figma links for Canvas (to your own notes, never th
 
 - **Pattern:** Canvas (9. Canvas in the scope). Node map, capital flow (Sankey) and investment schedule (Gantt).
 - **Size:** whole screen
-- **Screens:** `#framework` (Value: framework map), `#build` (Build: editing with the Add nodes panel), `#flow` (Value: capital flow, Sankey + table), `#schedule` (Plan: cost and schedule, TimelineChart + table), `#new` (empty framework). Add `~light` for Light, or use the settings gear.
+- **Screens:** `#framework` (Value: framework map), `#build` (Build: editing with the Add nodes panel), `#flow` (Value: capital flow, Sankey + table), `#schedule` (Plan: cost and schedule, TimelineChart + table), `#new` (empty framework). Add `~light` for Light, or User settings in the initials menu.
 - **Open:** serve the kit folder over http (e.g. `python3 -m http.server` in the repo root) and open `demo/patterns/canvas/index.html#framework`.
 - **Built:** CanvasBackground (pan, zoom, fit), CanvasColumns, NodeCard (all types, skeleton loading, select, multi-select with checkboxes, rename, delete with Undo, expand/collapse sub-nodes, isolate path, Cooper ring, keyboard move), CanvasConnector (highlighted on the focus path), FloatingBar for the selection, ValueMapButton, ToolGroup zoom, SidebarNodeCard drag or Enter to add, DropZone, AddNodeButton, LiveCursors, CommentPin, Sankey with a table view, TimelineChart with phase menu, change-dates and add-phase modals.
 

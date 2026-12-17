@@ -4,7 +4,7 @@
 - **What it's for:** the files attached to one record that give Cooper its context.
 - **Status:** Not reviewed yet
 - **Size:** Part of a screen
-- **Prototype:** `demo/patterns/documents/index.html` (`#editable`, `#required`, `#optional`, `#active`, `#viewer`; the gear switches Dark, Light and density)
+- **Prototype:** `demo/patterns/documents/index.html` (`#editable`, `#required`, `#optional`, `#active`, `#viewer`; User settings in the initials menu switches Dark, Light and density)
 
 ## 1. When to use
 
