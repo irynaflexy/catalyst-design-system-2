@@ -633,7 +633,7 @@ const SNACK_SIDE_SURFACES = '.ifs-app-shell--panel-over .ifs-app-shell__panel, .
 function snackPlace() {
   const host = surfSnack.host; if (!host || typeof window === 'undefined') return;
   const W = document.documentElement.clientWidth, main = document.querySelector('.ifs-app-shell__content');
-  const r = main && main.getBoundingClientRect().width ? main.getBoundingClientRect() : { left: 0, right: W, top: 0, bottom: window.innerHeight };
+  const r = main && main.getBoundingClientRect().width ? main.getBoundingClientRect() : { left: 0, right: W, top: 0, bottom: window.innerHeight }; /* ltr: a measured rect stand-in (DOMRect keys) */
   let lo = r.left, hi = r.right; // physical px from the window's left edge: measured geometry, turned into inline-start below
   const band = host.getBoundingClientRect(), bTop = band.bottom - 2 * (band.height || 48), bBottom = band.bottom;
   for (const el of document.querySelectorAll(SNACK_SIDE_SURFACES)) {
