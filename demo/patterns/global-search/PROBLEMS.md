@@ -6,10 +6,12 @@
 
 ## Owner flags
 
-- **P-1 · Opening shortcut · Ctrl+K / ⌘K is "to confirm".** It clashes with the browser's own address-bar search in several browsers. Only `/` and the search button open search here. · Open question. · Options: A) `/` only; B) Ctrl+K too, with preventDefault; C) a setting. · Suggestion: A until tested.
+- **P-1 · Opening shortcut · Resolved (owner Dec 16): `/` and the search button only (rule 9.18).** Ctrl+K / ⌘K stays with the browser. The flow design names ⌘K too; the kit rule wins.
 - **P-2 · Result row · No result-row component in the DS** (type icon, title + ID, subtitle, status). SearchCard holds one line, so the prototype puts title, ID and detail on one line and truncates. Two lines overlapped. · Suggestion: add a search result row (two lines) to SearchModal.
 - **P-3 · Keyboard · SearchCard options have no ids,** so the field can't point at the active row with aria-activedescendant. The prototype announces the active row through IFS.announce instead. · Screen reader users hear it, but not the standard way (WCAG 4.1.2). · Suggestion: SearchModal gives each option an id and exposes it.
 - **P-4 · Popup · No global search component.** The prototype composes Search + Popover inline + ChipRow + SearchModal + FilterPanel + RegionState in a fixed layer it places itself. · Suggestion: a GlobalSearch pattern component owning placement, focus and Esc.
+
+- **P-15 · Tab · Resolved (owner Dec 16).** Tab and Shift+Tab move focus as usual, out of the field to Clear, Filters, the type chips, Match, the rows, Show all, Try again, Ask Cooper and Undo. The type is picked with a chip, a click, or a prefix (asset:, inv:). The flow design uses Tab to switch types; that trapped focus in the field (WCAG 2.1.1, rule 9.18), so it was dropped and the "Tab Type" hint removed.
 
 ## Figma behaviour the kit lacks
 
@@ -17,9 +19,13 @@
 - **P-6 · Keyboard-selected vs hovered row** should look different (Figma). SearchModal uses the same highlight for both.
 - **P-7 · Match highlight** in Figma is text primary + semibold. The prototype follows the kit (matched part in text colour, rest soft, no bold, rule 2.8). Figma vs kit: the kit wins.
 - **P-8 · Popup height** Figma grows to 804 then scrolls; the kit has no token for it. The prototype uses a 560 scroll area (layout value in a comment) so it fits 900 high screens.
-- **P-9 · SearchModal has a fixed width and its own border,** so groups sit as boxes inside the popover (box in box) and don't fill it.
+- **P-9 · SearchModal inline · Resolved in the pattern (owner Dec 16: follow the designs).** The kit's inline SearchModal is a 462-wide box with its own frame, so each result group sat as a box in the popup, cut off at the end. As in the flow design, the groups now sit straight in the popup: the prototype passes `style` (width 100%, no frame, fill or glass blur). This styles a kit component from outside, so it goes to the DS team as a proposal: an inline SearchModal with no frame that fills its container.
 - **P-10 · Sort options** Figma has Relevance, Name A–Z, Last edited, Created date; the prototype leaves Created date out (no data).
 - **P-11 · Search is not AI.** A Cooper short answer above results is an open question in Figma; not built. Ask Cooper is always the last row.
+
+## Skipped: needs a component change
+
+Component changes are on hold this round (Dec 16). Logged, not worked around: P-2 (two-line result row), P-3 (option ids for aria-activedescendant), P-4 (a GlobalSearch component), P-5 (a chip that re-runs and removes), P-6 (selected vs hovered row), P-12 (selected chip counter contrast).
 
 ## Kit behaviour seen while building
 
@@ -76,3 +82,9 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#open`, `#ope
 - Colour alone: the matched part of a result is marked by colour only (text vs soft), as the kit's SearchCard does; it is extra, not essential information.
 - Headings: one h1 "Your priorities"; the layer uses SearchModal titles. Fine.
 - Static check: the 2 "clickable div" hits (lines 345, 379) are false positives: the onClick sits on a kit Button inside the div. "Ask Cooper", "Opening Cooper", "Condition: Poor" are names / filter values (fine).
+
+### Fixed Dec 16
+- Tab no longer switches types (P-15): every control is reachable by keyboard
+- "Retry" → "Try again"
+- Oxford commas in the placeholder and the first-visit text
+- The new-tab hint shows ⌘Enter on Mac and Ctrl+Enter elsewhere
