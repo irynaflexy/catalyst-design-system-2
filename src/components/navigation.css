@@ -403,6 +403,8 @@ button.ifs-navbar__logo{margin:0;padding:0;border:0;background:none;font:inherit
 .ifs-app-shell__bottom{flex:none}
 /* 4-E2 (Dec 9): with the floating orb (AppShell cooper, pages with no entity) the content gets bottom padding, so nothing hides under it (48 orb + 2 insets) */
 .ifs-app-shell--cooper-float .ifs-app-shell__content{padding-block-end:calc(var(--size-48) + 2 * var(--layout-float-inset))}
+/* Map pages have no bar since MapBar was retired (Dec 17): an over panel stops above the floating orb and prompts, as it stops above the context bar (C4) */
+.ifs-app-shell--cooper-float.ifs-app-shell--panel-over .ifs-app-shell__panel{inset-block-end:calc(var(--size-48) + 2 * var(--layout-float-inset))}
 
 /* StageProgress icons: the success icon's green becomes the completed grey (S3; core 750 since Dec 3); the check reads as a cut-out */
 .ifs-stage--completed .ifs-stage__text .ifs-icon path:first-child{fill:var(--color-icon-completed)}
