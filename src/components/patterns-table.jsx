@@ -34,7 +34,7 @@ function usePtDismiss(ref, open, close, ignore) {
 // Figma: search-card (205664d0d5dfd2acdd85ee23fe6e02618941b691) — one row of the smart-search suggestion list.
 // Props: type suggest|user-query (user-query = the typed text in primary + the suggested completion in tertiary),
 // children = suggestion text, query (user-query: the typed part), active (keyboard highlight = Figma hover), state hover (gallery), onClick.
-// Two-line result (F-7 A, owner Dec 16; global search): description = the second line (Body/M, text soft; owner Dec 16: both lines medium: place, type, owner), code = the
+// Two-line result (F-7 A, owner Dec 16; global search): description = the second line (Body/M, text softer; owner Dec 16: both lines medium: place, type, owner), code = the
 // record's ID after the name on line 1 (text softer), icon = a 16 type icon at the start, status = a node at the end (an Indicator XS).
 // Each line ends in an ellipsis on its own, so the name is never squeezed by the detail.
 function SearchCard({ type = 'suggest', query, children, description, code, icon, status, active, state, className, ...rest }) {

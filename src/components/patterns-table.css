@@ -57,13 +57,14 @@
 .ifs-search-card:active,.ifs-search-card[data-state=pressed]{background:var(--color-state-pressed)} /* rule 7.1: hover 8, pressed 5 */
 .ifs-search-card:focus-visible{box-shadow:var(--focus-ring)}
 /* F-7 A (owner Dec 16): the result row: type icon · name + ID / the detail line · status; two lines grow the row (at least the m height) */
-.ifs-search-card--result{gap:var(--space-300);width:100%}
+.ifs-search-card--result{gap:var(--space-300);width:100%;padding-inline-end:var(--space-200)} /* owner Dec 16: twice the room after the status (was 4) */
+.ifs-search-card__match{font-weight:var(--font-weight-semibold)} /* the matched part of a result name, semibold (owner Dec 16; rule 2.8) */
 .ifs-search-card--two-line{height:auto;min-height:var(--size-control-m);padding-block:var(--space-150)}
 .ifs-search-card__icon{flex:none}
 .ifs-search-card__lines{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
 .ifs-search-card__line{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .ifs-search-card__code{color:var(--color-text-softer)}
-.ifs-search-card__desc{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular: both lines medium, never smaller than the hints under the list (owner Dec 16) */
+.ifs-search-card__desc{color:var(--color-text-softer) /* owner Dec 16: one step quieter */;font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular: both lines medium, never smaller than the hints under the list (owner Dec 16) */
 .ifs-search-card--result + .ifs-search-card--result{margin-block-start:var(--space-50)} /* a small gap between result rows (owner Dec 16) */
 .ifs-search-card__status{flex:none;display:inline-flex}
 
