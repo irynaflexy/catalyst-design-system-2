@@ -154,13 +154,19 @@ const wbMenuItems = items => items.map(it => ({ label: it.label, icon: it.icon, 
 // Props: title, children (body), state hover | drag | ghost (forced), menu = [{ label, icon, onClick, disabled, items }],
 // onEditWithCooper, onCooper, grabProps (spread on the ⋮⋮ handle), bare (body has no padding — kit charts bring their own; a single
 // component child gets `bare` too, so a kit chart drops its own frame and header: DataVizCard bare).
-function WidgetFrame({ title, children, state, menu, onEditWithCooper, onCooper, grabProps, bare, className, style, ...rest }) {
+// cooper (WB-P15 A, owner Dec 17): set it when Cooper has just made or changed this widget (true, or any value that changes with each
+// change, e.g. a counter or time stamp): the Cooper ring (--color-cooper-border at --border-width-emphasis, the same signal as Cooper on
+// canvas cards) shows for 5 s, then fades; a new value starts it again. Reduced motion: no fade.
+const WB_RING_MS = 5000;
+function WidgetFrame({ title, children, state, menu, onEditWithCooper, onCooper, grabProps, bare, cooper, className, style, ...rest }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [ring, setRing] = useState(false);
+  React.useEffect(() => { if (!cooper) { setRing(false); return undefined; } setRing(true); const t = setTimeout(() => setRing(false), WB_RING_MS); return () => clearTimeout(t); }, [cooper]);
   const forcedHover = state === 'hover' || menuOpen;
   return (
     <section aria-label={typeof title === 'string' ? title : undefined} data-state={forcedHover ? 'hover' : state}
       className={cx('ifs-dv-card', 'ifs-dv-card--chart', 'wb-frame', forcedHover && 'ifs-dv-card--hover', state === 'drag' && 'wb-frame--drag',
-        state === 'ghost' && 'wb-frame--ghost', bare && 'wb-frame--bare', className)} style={style} {...rest}>
+        state === 'ghost' && 'wb-frame--ghost', bare && 'wb-frame--bare', ring && 'wb-frame--cooper', className)} style={style} {...rest}>
       <div data-state={forcedHover ? 'hover' : undefined} className="ifs-dv-header wb-frame__header">
         <div className="ifs-dv-header__left">
           <span className="ifs-dv-header__drag wb-frame__grab" {...grabProps}><IFS.Icon name="system-drag-and-drop" size={16} /></span>

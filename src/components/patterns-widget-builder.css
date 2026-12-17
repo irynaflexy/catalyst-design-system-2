@@ -92,6 +92,9 @@
 .wb-frame__grab{touch-action:none}
 .wb-frame__body{flex:1;min-width:0;color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
 .wb-frame--bare .wb-frame__body{padding:0}
+.wb-frame{transition:box-shadow var(--motion-duration-300) var(--motion-ease-exit)} /* WB-P15: the Cooper ring fades out */
+.wb-frame.wb-frame--cooper{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft),0 0 0 var(--border-width-emphasis) var(--color-cooper-border)} /* WB-P15 A (owner Dec 17): Cooper made or changed this widget; 5 s (WidgetFrame cooper) */
+@media (prefers-reduced-motion:reduce){.wb-frame{transition:none}}
 .wb-frame--drag .ifs-dv-header__hover,.wb-frame--drag .ifs-dv-header__drag{opacity:0;pointer-events:none}
 .wb-frame--drag{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
 /* ghost (content-card-organism State=Drag): --color-surface-tertiary, --color-border-strong 1 inside, blur 80 */

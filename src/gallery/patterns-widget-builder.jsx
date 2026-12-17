@@ -99,6 +99,12 @@ export default IFS_GALLERY;
         </div>
       ))}
     </Row>
+    <Row label="cooper (WB-P15: ring for 5 s after Cooper changes it)" top>{React.createElement(function CooperRingDemo() {
+      const [n, setN] = React.useState(1);
+      return <div style={{ width: 360, display: 'grid', gap: 'var(--space-stack)' }}>
+        <WidgetFrame title="Reliability" cooper={n} menu={[{ label: 'Remove', icon: 'system-trash-delete', onClick: () => {} }]}><Text>Cooper split the forecast into capital and opex.</Text></WidgetFrame>
+        <div><IFS.Button type="tertiary" size="s" onClick={() => setN(x => x + 1)}>Show the ring again</IFS.Button></div></div>;
+    })}</Row>
     <Row label="chart (bare)" top><div style={{ width: 544 }}>
       <WidgetFrame title="Yearly forecast" bare menu={[{ label: 'Remove', icon: 'system-trash-delete', onClick: () => {} }]}>
         <IFS.ColumnChart data={forecast} valueLabel="Forecast" format={usdAxis} height={200} />
