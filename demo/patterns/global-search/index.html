@@ -31,7 +31,11 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 @keyframes gs-fade{from{opacity:0;transform:translateY(calc(-1 * var(--motion-distance-2)))}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.gs__field,.gs__drop{animation:none}}
 /* Owner Dec 16: a thin line between the type chips, your searches and recently opened */
-.gs__sep{margin:0;border:0;block-size:var(--border-width-default);background:var(--color-border-soft)}
+.gs__sep{margin-block:0;margin-inline:calc(-1 * var(--space-400));border:0;block-size:var(--border-width-default);background:var(--color-border-soft)} /* full width: edge to edge of the popover (owner Dec 16) */
+/* Owner Dec 16: section titles look the same (Your searches = Recently opened: Label/M medium, text soft), and the same space sits above and below every line */
+.gs__title{color:var(--color-text-soft)}
+.gs .ifs-search-modal--inline .ifs-search-modal__title{padding-block-start:0}
+.gs .ifs-search-modal--inline .ifs-search-modal__body{padding-block:0}
 /* Owner Dec 16: the result groups line up with the chips and your searches (the rows' hover fill reaches into the popover padding) */
 /* the scroll area reaches the popover's edges so the rows' hover fill and the status at the end are not clipped */
 .gs__scroll{margin-inline:calc(-1 * var(--space-400))}
@@ -359,7 +363,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
             <IFS.Stack gap="stack">
               {/* empty field: your searches + recently opened (handover 1, 9, 10) */}
               {!q.trim() && type === 'all' && searches.length > 0 && <IFS.Stack gap="200">
-                <div className="gs__line" style={{ justifyContent: 'space-between' }}><span className="t-label-m-medium">Your searches</span>
+                <div className="gs__line" style={{ justifyContent: 'space-between' }}><span className="t-label-m-medium gs__title">Your searches</span>
                   <IFS.Button type="ghost" size="s" onClick={() => setSearches([])} /* owner Dec 16: ghost, at the end edge */>Clear all</IFS.Button></div>
                 <IFS.ChipRow label="Your searches">{searches.map(s => <IFS.Chip key={s} kind="suggestion" iconLeft="system-clock-time" onClick={() => setQ(s)}>{s}</IFS.Chip>)}</IFS.ChipRow>
               </IFS.Stack>}
@@ -397,8 +401,8 @@ function GlobalSearch({ open, onClose, returnTo }) {
               {q.trim() && (res.state === 'done') && <div>{askCooper}</div>}
             </IFS.Stack>
           </IFS.ScrollArea>
-
-          <div className="gs__keys t-body-m-regular" id="gs-keys">
+          <hr className="gs__sep" aria-hidden="true" />
+          <div className="gs__keys t-body-s-regular" id="gs-keys" /* owner Dec 16: hints small, a line above them */>
             <span><IFS.Hotkey>↑↓</IFS.Hotkey> Move</span><span><IFS.Hotkey>Enter</IFS.Hotkey> Open</span><span><IFS.Hotkey>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘Enter' : 'Ctrl+Enter'}</IFS.Hotkey> New tab</span>
             <span><IFS.Hotkey>Alt+F</IFS.Hotkey> Sort and filter</span><span><IFS.Hotkey>Esc</IFS.Hotkey> Clear, then close</span>
           </div>
