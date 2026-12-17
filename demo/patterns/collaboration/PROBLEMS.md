@@ -109,6 +109,8 @@ Not in the flows: live cursors, Follow, the library badge and the invitee's view
 - **P-13 · Name cut when "Notified" shows.** "Finance pa…": the Notified button takes the room of the job role. The flows keep the role whole. Suggestion: the icon-only bell with "Notified" in its tooltip, or let the role wrap.
 - **P-14 · Remove modal can't name the record.** `CollaboratorsMenu` takes only the controller, so the remove body stays "They lose access." Suggestion: a `recordName` (or `removeBody`) prop passed to `RemoveCollaboratorModal`.
 
+- **P-15 · Access menu under the next row, rows show through it.** Each `RoleSelect` makes its own stacking context (`position: relative; z-index: 1`), so an open list (z-index 300 inside it) is painted under the next row's select; and the list's glass (`backdrop-filter`) can't blur inside the panel's own glass, so the rows below show through. **Worked around in the prototype** (layout CSS, no kit change): the open select is lifted (`:has(.ifs-role-select__list)`) and the list in the panel uses `--color-surface-elevation-1-solid`. Suggestion for the kit: raise the select while it is open (or portal the list), and give lists that open inside a glass panel a solid surface.
+
 ## Skipped (need component changes, on hold)
 
 P-4 placeholder "Jordan Price" (kit default), P-7 a remembered setting to hide cursors, P-8 online dot shape and "Send {name} a reminder", P-9 narrow list column (Table pattern), P-10 check.mjs allow-list; kit findings: LiveCursors `aria-label` on a div with no role, LiveCursors name pills in Light (contrast), CollaborationBadge name doesn't contain its visible text (WCAG 2.5.3), P-11 to P-14.
@@ -122,4 +124,4 @@ P-4 placeholder "Jordan Price" (kit default), P-7 a remembered setting to hide c
 
 - `node tools/color-lint.mjs` and `node tools/check-direction.mjs`: clean.
 - axe (WCAG 2.2 A + AA) on `#framework` (panel closed and open), `#library`, `#invite`, in Dark and Light, `#framework` at 375 and `#library` at 600: only the kit findings above (LiveCursors label, CollaborationBadge name; at 375 the folded StageProgress name, app-shell P-7). No sideways page scroll at 600 or 375.
-- Flows: open the panel, remind (toast, "Notified"), search "Ca" (one result), title menu ▾ (Activity, Follow).
+- Flows: open the panel, remind (toast, "Notified"), search "Ca" (one result), title menu ▾ (Activity, Follow), access menu on the first row (Dark and Light: on top of the next rows, solid).

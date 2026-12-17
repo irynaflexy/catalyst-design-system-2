@@ -17,6 +17,8 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .not-in-ds{box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--space-300);
   border:var(--border-width-default) dashed var(--color-border-strong);border-radius:var(--radius-card);color:var(--color-text-soft)}
 .soft{color:var(--color-text-soft);margin:0}
+.ifs-role-select:has(.ifs-role-select__list){z-index:2} /* P-15: each RoleSelect is its own stacking context (z-index 1), so an open list sat under the next row's select; lift the open one. Kit fix suggested. */
+.ifs-collab-panel .ifs-role-select__list{background:var(--color-surface-elevation-1-solid)} /* P-15: the list's glass can't blur inside the panel's own glass (a nested backdrop-filter), so rows showed through it; solid surface here. Kit fix suggested. */
 </style>
 </head>
 <body>
