@@ -192,12 +192,13 @@ const limitsOf = (f, max) => { const u = f.map(x => x.toUpperCase()); return `${
 // editable (default true; false = read-only: no upload, no drop, no more menu — Download only), formats (default PDF DOCX XLSX PPTX TXT CSV),
 // maxSize (bytes, default 25 MB — inferred), uploadMs (simulated upload time, default 1200), shouldFail(file) → true simulates a network failure,
 // required (Cooper context required: progress bar until coverage 100), coverage (0–100; default 25 per usable document — inferred),
-// onOpen(doc) (default: opens the file in a new window), onDownload(doc), onRemove(doc), searchThreshold (default 10).
+// onOpen(doc) (default: opens the file in a new window), onDownload(doc), onRemove(doc), searchThreshold (default 10),
+// entity (the record word for the read-only line, default "investment"), readOnlyNote (overrides that line; false hides it).
 // Returns: { docs, count, uploading, editable, required, coverage, open, setOpen, addFiles, remove, retry, openDoc, download,
 //   feedback, dismiss, dragItems, dragSource(file), failNext / setFailNext, searchThreshold, formats, maxSize, limits (F-18 A: the formats and size
-//   limit as one line, shown in the Upload tooltip and the drop overlay before anything is picked) }.
+//   limit as one line, shown in the Upload tooltip and the drop overlay before anything is picked), entity, readOnlyNote }.
 function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, editable = true, formats = DOC_FORMATS, maxSize = 25 * 1048576,
-  uploadMs = 1200, shouldFail, required = false, coverage, onOpen, onDownload, onRemove, searchThreshold = 10 } = {}) {
+  uploadMs = 1200, shouldFail, required = false, coverage, onOpen, onDownload, onRemove, searchThreshold = 10, entity = 'investment', readOnlyNote } = {}) {
   const [docs, setDocsRaw] = useCtl(documents, () => defaultDocuments.map(d => ({ status: 'done', id: d.id || newId(), ...d })), onDocumentsChange);
   const docsRef = React.useRef(docs); docsRef.current = docs;
   const setDocs = React.useCallback(fn => { const next = typeof fn === 'function' ? fn(docsRef.current) : fn; docsRef.current = next; setDocsRaw(next); }, [setDocsRaw]);
@@ -296,7 +297,7 @@ function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, edi
   });
 
   return { docs: sorted, count, uploading, editable, required, coverage: cov, open, setOpen, addFiles, remove, retry, openDoc, download,
-    feedback, dismiss, dragItems, setDragItems, dragSource, failNext, setFailNext, searchThreshold, formats, maxSize, limits: limitsOf(formats, maxSize) };
+    feedback, dismiss, dragItems, setDragItems, dragSource, failNext, setFailNext, searchThreshold, formats, maxSize, limits: limitsOf(formats, maxSize), entity, readOnlyNote };
 }
 
 // Pattern: DocumentRow — one document in the list: FileCard (middle-truncated name with tooltip) + a ⋮ Menu or a Download button.
@@ -331,17 +332,21 @@ function DocumentRow({ doc, editable = true, onOpen, onDownload, onRemove, onRet
 // Pattern: DocumentsPopover — popover-organism titled "Documents" with the counter, the rows (newest first),
 // search from `searchThreshold` (10) documents, No results for “<query>”, max height 360 then scroll.
 // Props: documents (rows), count (usable documents; default = done rows), editable, onClose, onOpen, onDownload, onRemove, onRetry,
-// searchThreshold, defaultQuery, width (300), className, style.
+// searchThreshold, defaultQuery, width (300), className, style, entity (default "investment"), readOnlyNote.
+// Read-only (F-20, owner Dec 16): one line under the title says why, "Active {entity}: documents are locked." (Body/S, soft);
+// readOnlyNote replaces the text, false hides it.
 function DocumentsPopover({ documents = [], count, editable = true, onClose, onOpen, onDownload, onRemove, onRetry, searchThreshold = 10, defaultQuery = '',
-  width = 300, className, style }) {
+  width = 300, className, style, entity = 'investment', readOnlyNote }) {
   const [q, setQ] = React.useState(defaultQuery);
   const searchable = documents.length >= searchThreshold;
   const query = searchable ? q.trim().toLowerCase() : '';
   const shown = query ? documents.filter(d => d.name.toLowerCase().includes(query)) : documents;
   const n = count != null ? count : documents.filter(d => d.status !== 'error' && d.status !== 'uploading').length;
+  const note = editable || readOnlyNote === false ? null : readOnlyNote != null ? readOnlyNote : `Active ${entity}: documents are locked.`;
   return (
     <IFS.Popover inline open onOpenChange={o => { if (!o && onClose) onClose(); }} title="Documents" count={shown.length ? n : undefined}
       search={searchable ? 'Search documents' : undefined} onSearch={setQ} width={width} className={cx('ifs-docs-popover', className)} style={style}>
+      {note && <p className="ifs-docs-popover__note">{note}</p>}
       {shown.length === 0
         ? <div className="ifs-docs-popover__empty" role="status">{query ? `No results for “${q.trim()}”` : 'No documents'}</div>
         : shown.map(d => <DocumentRow key={d.id || d.name} doc={d} editable={editable} onOpen={onOpen} onDownload={onDownload} onRemove={onRemove} onRetry={onRetry} />)}
@@ -413,7 +418,7 @@ function DocumentsContext({ controller: c, popoverOffset = 12, title = "Cooper�
       </div>
       {c.open && hasRows && pos && createPortal(
         <div ref={pop} className="ifs-docs-context__pop" style={pos}>
-          <DocumentsPopover documents={c.docs} count={c.count} editable={c.editable} searchThreshold={c.searchThreshold} onClose={() => c.setOpen(false)}
+          <DocumentsPopover documents={c.docs} count={c.count} editable={c.editable} entity={c.entity} readOnlyNote={c.readOnlyNote} searchThreshold={c.searchThreshold} onClose={() => c.setOpen(false)}
             onOpen={c.openDoc} onDownload={c.download} onRemove={c.remove} onRetry={c.retry} />
         </div>, document.body)}
     </div>

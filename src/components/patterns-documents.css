@@ -119,6 +119,8 @@ button.ifs-vbar{cursor:pointer}
 /* Popover: the list rows sit with no gap; max height 360 (Figma note). Padding 12/8/8/8 is the kit Popover's own. */
 .ifs-docs-popover{max-height:22.5rem}
 .ifs-docs-popover .ifs-popover__content{gap:0}
+/* F-20 (owner Dec 16): the read-only line under the title, Body/S/regular, soft */
+.ifs-docs-popover__note{margin:0;padding:var(--space-100) var(--space-200);color:var(--color-text-soft);font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking)}
 .ifs-docs-popover__empty{display:flex;align-items:center;justify-content:center;min-height:7.5rem;color:var(--color-text);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
 
