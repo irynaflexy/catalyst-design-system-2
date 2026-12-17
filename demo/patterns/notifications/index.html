@@ -70,35 +70,13 @@ const activeCount = f => (f.sort && f.sort !== 'newest' ? 1 : 0) + (f.date && f.
 
 // Sort & filter (one button, one popover, two parts: sort, then filters that combine with AND). Built from kit parts:
 // FilterPanel kind="fields" (instant apply, Clear all) with Select, Chip, DatePicker and MultiSelect inside.
-// The tray's FilterButton gives no anchor, so the popover is placed under it by hand and drawn inside the tray (a click in it is not an outside click).
-function SortFilter({ at, filters, setFilters, onClose, all }) {
-  const ref = React.useRef();
-  useEffect(() => {
-    const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
-    const out = e => { if (ref.current && !ref.current.contains(e.target) && !at.btn.contains(e.target) && !e.target.closest('[role="listbox"],[role="dialog"].ifs-popover,.ifs-calendar')) onClose(); };
-    document.addEventListener('keydown', esc, true); document.addEventListener('mousedown', out);
-    return () => { document.removeEventListener('keydown', esc, true); document.removeEventListener('mousedown', out); };
-  }, []);
+// NotificationTray's `filter` prop (F-6 A, kit 2.1.1) opens it in the kit Popover under the filter button; a click in it keeps the tray.
+function SortFilter({ filters, setFilters, all }) {
   const groups = {};
   all.forEach(n => { const k = itemOf(n); if (!/^[A-Z]+-\d+/.test(k)) return; const type = k.startsWith('INV') ? 'Investments' : 'Risks'; (groups[type] = groups[type] || new Set()).add(k + ' · ' + n.meta.split(' · ').slice(1).join(' · ').split(' · ')[0]); });
   const itemOptions = Object.entries(groups).flatMap(([t, set]) => [{ title: t }, ...[...set].map(v => ({ value: v.split(' · ')[0], label: v }))]);
   const people = [...new Set(all.map(nameOf))].sort();
-  // The tray's glass makes it the containing block for fixed children, so viewport numbers land off target:
-  // after the first paint, measure where the popover sits and move it 4 under the filter button, end edges lined up.
-  const [shift, setShift] = React.useState({ top: 0, end: 0 });
-  React.useLayoutEffect(() => {
-    const place = () => {
-      if (!ref.current) return;
-      const p = ref.current.getBoundingClientRect(), b = at.btn.getBoundingClientRect();
-      const rtl = getComputedStyle(at.btn).direction === 'rtl';
-      setShift(s => ({ top: s.top + (b.bottom + 4 - p.top), end: s.end + (rtl ? b.left - p.left : p.right - b.right) }));
-    };
-    place();
-    window.addEventListener('resize', place);
-    return () => window.removeEventListener('resize', place);
-  }, []);
-  return ReactDOM.createPortal(<div ref={ref} style={{ position: 'fixed', insetBlockStart: at.top + shift.top, insetInlineEnd: at.end + shift.end, zIndex: 'var(--z-index-popover)' /* 4 under the tray's filter button, end edges lined up */ }}>
-    <IFS.FilterPanel kind="fields" title="Sort & filter" width={320} value={filters} onChange={setFilters}
+  return <IFS.FilterPanel kind="fields" title="Sort & filter" width={320} value={filters} onChange={setFilters}
       onClearAll={() => setFilters(DEFAULT_FILTERS)}>
       {(d, set) => <IFS.Stack gap="stack">
         <IFS.Select label="Sort by" options={SORTS} value={d.sort || 'newest'} onChange={v => set('sort', v === 'newest' ? undefined : v)} clearable={false} />
@@ -122,15 +100,14 @@ function SortFilter({ at, filters, setFilters, onClose, all }) {
           value={d.read || 'any'} onChange={v => set('read', v === 'any' ? undefined : v)} clearable={false} />
         <IFS.MultiSelect searchable label="From" options={people} value={d.from || []} onChange={v => set('from', v.length ? v : undefined)} description="Empty means anyone" />
       </IFS.Stack>}
-    </IFS.FilterPanel>
-  </div>, at.host);
+    </IFS.FilterPanel>;
 }
 
 function Tray({ open, onOpenChange, anchor, items, readMap, setReadMap }) {
   const [tab, setTab] = useState('All');
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
-  const [panel, setPanel] = useState(null); // where the sort & filter popover sits
-  useEffect(() => { if (!open) setPanel(null); }, [open]);
+  const [filterOpen, setFilterOpen] = useState(false);
+  useEffect(() => { if (!open) setFilterOpen(false); }, [open]);
   const isRead = n => (readMap[n.id] !== undefined ? readMap[n.id] : !!n.read);
   const setRead = list => setReadMap(m => { const x = { ...m }; list.forEach(n => { x[n.id] = true; }); return x; });
   const f = filters;
@@ -150,15 +127,11 @@ function Tray({ open, onOpenChange, anchor, items, readMap, setReadMap }) {
   const count = activeCount(f);
   const card = n => ({ key: n.id, avatar: n.avatar, title: n.title, details: n.details, meta: n.meta, time: n.time, read: isRead(n), unavailable: n.unavailable,
     tag: tab === 'All' ? n.category : undefined, onClick: () => { setRead([n]); IFS.toast({ title: `Opening ${itemOf(n)}` }); } });
-  const openFilter = e => {
-    const btn = e.currentTarget; if (panel) { setPanel(null); return; }
-    const host = btn.closest('[role="dialog"]') || document.body; const r = btn.getBoundingClientRect();
-    setPanel({ btn, host, top: r.bottom + 4 /* the popover gap */, end: window.innerWidth - r.right });
-  };
   const endText = f.date === 'all' ? 'That’s everything.' : f.period ? 'That’s everything in this period.' : 'That’s everything from the last 30 days.';
   return <>
     <IFS.NotificationTray open={open} onOpenChange={onOpenChange} anchor={anchor} tabs={TABS} tab={tab} onTabChange={setTab}
-      onFilter={openFilter} filtersApplied={count > 0} endText={endText}
+      filter={<SortFilter filters={filters} setFilters={setFilters} all={all} />} filterOpen={filterOpen} onFilterOpenChange={setFilterOpen}
+      filtersApplied={count > 0} endText={endText}
       hasUnread={inView.some(n => !isRead(n))} onMarkAllRead={() => setRead(inView)}
       empty={count > 0
         ? <IFS.RegionState cause="no-results" icon={null} heading="No notifications match these filters" body="Change the filters or clear them." primaryAction={{ label: 'Clear all', onClick: () => setFilters(DEFAULT_FILTERS), type: 'secondary' }} />
@@ -167,7 +140,6 @@ function Tray({ open, onOpenChange, anchor, items, readMap, setReadMap }) {
         ? <IFS.Card kind="notification" {...card(n)} summary={n.summary} group={n.group.map(card)} onGroupRead={() => setRead([n, ...n.group])} />
         : <IFS.Card kind="notification" {...card(n)} />)}
     </IFS.NotificationTray>
-    {open && panel && <SortFilter at={panel} filters={filters} setFilters={setFilters} onClose={() => setPanel(null)} all={all} />}
   </>;
 }
 
@@ -215,8 +187,25 @@ function App() {
   };
   const uploadFails = () => IFS.toast({ status: 'error', title: '“Site survey.pdf” wasn’t uploaded', description: 'The file is over 25 MB.', secondaryAction: { label: 'Try again', onClick: () => IFS.toast({ title: 'Site survey.pdf uploaded' }) } });
   const syncWarns = () => IFS.toast({ status: 'warning', title: 'Asset data is 2 days old', description: 'The nightly sync didn’t finish.' });
+  // F-5 B (kit 2.1.1): a progress toast for a long job (rule 8.23): what is running, how far, Cancel. It stays while the job runs;
+  // IFS.toast.update moves the bar, and the result arrives as its own toast. Made-up job: 1,240 investments in about 8 s.
+  const runOptimization = () => {
+    const total = 1240; let done = 0, stopped = false;
+    const id = IFS.toast({ title: 'Running the optimization', progress: { value: 0, valueText: `0 of ${IFS.format.number(total)} investments` },
+      onCancel: () => { stopped = true; clearInterval(timer); IFS.toast({ title: 'Optimization canceled' }); } });
+    const timer = setInterval(() => {
+      if (stopped) return;
+      done = Math.min(total, done + 124);
+      if (done >= total) { clearInterval(timer); IFS.toast.dismiss(id); IFS.toast({ title: 'Optimization completed', description: '1,240 investments scored.' }); return; }
+      IFS.toast.update(id, { progress: { value: Math.round(done / total * 100), valueText: `${IFS.format.number(done)} of ${IFS.format.number(total)} investments` } });
+    }, 800);
+  };
+  // F-4 A (kit 2.1.1): at most 3 toasts show; older ones fold into "+2 more".
+  const fiveToasts = () => ['Feeder 12 reconductoring', 'Pump station refurbishment', 'River crossing cable renewal', 'Depot roof renewal', 'North substation upgrade']
+    .forEach((name, i) => setTimeout(() => IFS.toast({ status: 'warning', title: `“${name}” is over the FY29 cap` }), i * 150));
 
-  const header = <IFS.EntityHeader title="North substation upgrade" id="INV-4108" onTitleMenu={() => IFS.toast({ title: 'Activity' })}
+  const header = <IFS.EntityHeader title="North substation upgrade" id="INV-4108" titleMenu={[{ label: 'Activity', onClick: () => IFS.toast({ title: 'Activity is its own pattern' }) },
+      { label: 'Duplicate', onClick: () => IFS.toast({ title: '“North substation upgrade” duplicated' }) }, { label: 'Rename', onClick: () => IFS.toast({ title: 'Renaming isn’t part of this prototype' }) }]}
     status={<IFS.Indicator size="xs" type={deferred ? 'warning' : 'neutral'}>{deferred ? 'Deferred' : 'Draft'}</IFS.Indicator>}
     actions={<IFS.Button type="secondary" size="s" onClick={defer} disabled={deferred} disabledReason="Already deferred to FY29">Defer to FY29</IFS.Button>}
     primaryAction={<IFS.Button type="primary" size="s" onClick={() => (blocked ? IFS.toast({ title: 'Fix the problem at the top first' }) : setBlocked(true))}>Send for approval</IFS.Button>} />;
@@ -255,6 +244,8 @@ function App() {
               <IFS.Button type="secondary" size="m" onClick={() => setTimeout(someoneApproves, 3000)}>Someone approves it in 3 s</IFS.Button>
               <IFS.Button type="secondary" size="m" onClick={uploadFails}>An upload fails</IFS.Button>
               <IFS.Button type="secondary" size="m" onClick={syncWarns}>A sync is late</IFS.Button>
+              <IFS.Button type="secondary" size="m" onClick={runOptimization}>Run an optimization (progress)</IFS.Button>
+              <IFS.Button type="secondary" size="m" onClick={fiveToasts}>Show 5 toasts at once</IFS.Button>
             </IFS.Inline>
             <IFS.Inline gap="200" wrap>
               <IFS.Button type="tertiary" size="m" onClick={() => setOldVersion(v => !v)}>{oldVersion ? 'Back to the current version' : 'View an old version'}</IFS.Button>
@@ -263,13 +254,6 @@ function App() {
             </IFS.Inline>
           </IFS.Stack>
 
-          <IFS.Stack gap="stack">
-            <h2 className="t-heading-h3-medium h3">Not in the DS yet</h2>
-            <div className="ifs-grid">
-              <div className="nids t-body-m-regular ifs-span-4">Not in DS: progress toast for a long job (for example an optimization: what is running, how far, Cancel; rule 8.23 asks for it after 10 s).</div>
-              <div className="nids t-body-m-regular ifs-span-4">Not in DS: a limit on how many toasts show at once (several errors can fill the screen edge).</div>
-                          </div>
-          </IFS.Stack>
         </IFS.Stack>
       </div>
     </IFS.AppShell>

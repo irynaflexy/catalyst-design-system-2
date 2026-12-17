@@ -11,8 +11,8 @@
 
 ## Not in DS (shown as dashed boxes)
 
-- **P-3 · Toast · No progress toast for long jobs** (what is running, how far, Cancel; rule 8.23 asks for one after 10 s). · Optimizations and imports have no feedback. · Suggestion: add a progress variant to IFS.toast.
-- **P-4 · Toast stack · No limit on how many toasts show at once.** Warning and error toasts stay until closed, so several can fill the screen edge. · Suggestion: cap at 3, older ones fold into "+n more".
+- **P-3 · Resolved (kit 2.1.1, F-5, owner Dec 16): "Run an optimization (progress)" starts a kit progress toast (counts up, Cancel works, result toast at the end).** Was: Toast · No progress toast for long jobs (what is running, how far, Cancel; rule 8.23 asks for one after 10 s). · Optimizations and imports have no feedback. · Suggestion: add a progress variant to IFS.toast.
+- **P-4 · Resolved (kit 2.1.1, F-4, owner Dec 16): "Show 5 toasts at once" shows 3 and the kit's "+2 more".** Was: Toast stack · No limit on how many toasts show at once. Warning and error toasts stay until closed, so several can fill the screen edge. · Suggestion: cap at 3, older ones fold into "+n more".
 - **P-5 · Tray filter · Resolved (Dec 16): built from kit parts, following the flow design (section 10).** One button opens one popover with Sort by (Newest first, Oldest first, Unread first), Date (Last 30 days, All time, This week, Today, or a custom period), Product area, Work items (searchable, grouped by work type), Read status and From. Filters combine with AND, apply at once, Clear all resets; defaults don't count. A group shows when one of its updates matches and lists only those. No matches: an empty state with Clear all. Built with `FilterPanel kind="fields"`, `Select`, `Chip`, `DatePicker range`, `MultiSelect searchable`.
 - **P-6 · Backlog · Notification preferences link in the tray.**
 
@@ -28,8 +28,8 @@ The kit won where they differ (logged here, nothing to build):
 ## Skipped: needs a component change
 
 Component changes are on hold this round (Dec 16). Logged, not worked around:
-- P-1 (InlineNotification closable by default), P-3 (progress toast), P-4 (toast limit).
-- **P-9 · Tray filter button · No anchor for a popover.** `NotificationTray` takes `onFilter` but has no slot for the popover, so the prototype places `FilterPanel` under the button by hand and draws it inside the tray (otherwise a click in it closes the tray as an outside click). Suggestion: a `filter` prop (node) that the tray opens in its own Popover.
+- P-1 (InlineNotification closable by default). P-3 and P-4: resolved (kit 2.1.1, F-5 / F-4, owner Dec 16).
+- **P-9 · Resolved (kit 2.1.1, F-6, owner Dec 16): the FilterPanel goes in NotificationTray's `filter` prop (filterOpen / onFilterOpenChange); the hand placement is gone.** Was: Tray filter button · No anchor for a popover. `NotificationTray` takes `onFilter` but has no slot for the popover, so the prototype places `FilterPanel` under the button by hand and draws it inside the tray (otherwise a click in it closes the tray as an outside click). Suggestion: a `filter` prop (node) that the tray opens in its own Popover.
 
 ## Kit behaviour seen while building
 
@@ -89,3 +89,7 @@ All three are shown correctly as dashed "Not in DS" boxes (`ifs-grid` / `ifs-spa
 - Oxford commas in the Cooper group and the tray empty state
 - Record and file names in messages in curly quotes
 - axe on the first screen and `#light`: nothing found
+
+### Applied Dec 16 (kit 2.1.1)
+- F-5: progress toast (P-3). F-4: toast cap (P-4). F-6: tray `filter` prop (P-9). The "Not in the DS yet" section is gone.
+- F-28: the EntityHeader title ▾ is a `titleMenu` (Activity, Duplicate, Rename) instead of `onTitleMenu`. Resolved (kit 2.1.1, F-28, owner Dec 16).
