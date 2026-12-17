@@ -7,28 +7,28 @@
 
 ---
 
-**P-1 · Activity panel, Versions with no versions · kit bug: empty list shows "No results for “”".**
+**P-1 · Resolved (kit 2.1.1, K9, owner Dec 15): `#framework-new~activity` shows "No versions yet" (checked).** Was: Activity panel, Versions with no versions · kit bug: empty list shows "No results for “”".
 With `versions={[]}` the panel shows the search no-result text with an empty query instead of an empty state. Why it matters: a new framework is the first thing every author sees. Options: (a) ActivityPanel shows a RegionState "No versions yet" when the list is empty and there is no query; (b) the pattern passes its own empty node. Suggestion: (a), in the kit.
 
-**P-2 · Timeline page, Approval chain preset · approval stages as groups is not in the DS.**
+**P-2 · Resolved (kit 2.1.1, F-22, owner Dec 16): the preset is one `ApprovalChain stages`; Technical review (all approved) starts folded; the hand-stacked headings and the box are gone.** Was: Timeline page, Approval chain preset · approval stages as groups is not in the DS.
 Scope (Now, Partial) asks for stages grouped in the timeline, matching the approval table. ApprovalChain has no stage groups; the prototype uses one heading + one ApprovalChain per stage, in a "Not in DS" box. Why: the table (Workflow) has stages, the timeline doesn't, so the two disagree. Options: (a) `stages` prop on ApprovalChain, same shape as ApprovalChainTable; (b) keep headings in the page. Suggestion: (a).
 
-**P-3 · ApprovalChain · no replaced-reviewer look.**
+**P-3 · Resolved (kit 2.1.1, F-23, owner Dec 16): Priya Nair (Financial review) replaced Chris Ford: plain avatar, no online dot, tooltip.** Was: ApprovalChain · no replaced-reviewer look.
 Scope asks for "replaced reviewer" in the history. Only ApprovalChainTable has `replaced`. Options: add `replaced` to ApprovalChain steps with the same avatar → avatar look. Suggestion: yes, same data shape as the table.
 
-**P-4 · ApprovalChain · awaiting rows default to "Reject" / "Approve" buttons.**
+**P-4 · Resolved (kit 2.1.1, F-24, owner Dec 16): no actions by default, so the prototype no longer passes `actions: false`.** Was: ApprovalChain · awaiting rows default to "Reject" / "Approve" buttons.
 Scope says no hard reject; the action words are Approve / Request revisions. The prototype sets `actions:false` (rule 14.9, display-only). Why: anyone reusing the default gets a "Reject" button. Suggestion: default to no actions; if actions stay, rename to Request revisions.
 
 **P-5 · Restore and Duplicate · the design makes them the same.**
 Both create a new framework from a version. The prototype follows that (Restore = "Restore as new draft"). Open question: should Restore make a new version of the same framework instead? Suggestion: Restore = new draft version of the same framework, Duplicate = new framework. Needs an owner decision.
 
-**P-6 · Rename · message wording differs.**
+**P-6 · Resolved (kit 2.1.1, F-26, owner Dec 16): the kit wording ("version") stays.** Was: Rename · message wording differs.
 The design says a *framework* with this name already exists; the kit says a *version*. Suggestion: the kit wording (it renames a version).
 
 **P-7 · Compare with baseline · only designed for frameworks.**
 Compare for an investment (the Timeline page) is not designed. The prototype only offers it from a framework. Open question for the owner.
 
-**P-8 · Title ▾ · gallery and rule disagree.**
+**P-8 · Resolved (kit 2.1.1, F-28, owner Dec 16): rule 12.1 changed; every EntityHeader passes `titleMenu` (Activity opens the panel, then Duplicate, Rename).** Was: Title ▾ · gallery and rule disagree.
 The gallery's framework map opens a menu from the title ▾; rule 12.1 says ▾ opens Activity directly. The prototype follows the rule. Suggestion: fix the gallery.
 
 **P-9 · "Timeline page" · interpretation.**
@@ -158,3 +158,7 @@ Kit differs from the DS (component, skipped, for the DS team):
 - **P-18 · VersionEntry expand marker.** DS: a small dark caret (16) with no outline; kit: 24 with an outline, heavier than the cards it leads.
 - **P-19 · Activity rows, long names.** DS keeps name, type badge and time on one line; in the kit's 380 panel a two-word name wraps under the badge ("Sam / Kowalski").
 - Time in activity rows: DS draws "3:42 PM · May 1"; the kit shows relative time with the exact time in the tooltip (DD-15, decided). Kept.
+
+### Applied Dec 16 (kit 2.1.1)
+- F-22 (P-2), F-23 (P-3), F-24 (P-4), F-28 (P-8) applied; K9 (P-1) and F-26 (P-6) came with the kit. The "Not in DS" box is gone.
+- Still open: P-5 (Restore vs Duplicate), P-7 (Compare for investments), P-9 (Timeline page interpretation).
