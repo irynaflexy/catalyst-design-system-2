@@ -106,7 +106,7 @@ const LIBRARY = [
   { id: 'lib-x2', col: 4, title: 'Complaints', description: 'Measure · per 1,000 customers' },
 ];
 // Canvas geometry (world px at zoom 1; layout geometry, not tokens): node width and the two row heights.
-const NW = 200, NH = 64, SH = 40, GAP = 24, SGAP = 8, TOP = 32;
+const NW = 200, NH = 64, SH = 40, GAP = 24, SGAP = 8, TOP = 32, COL_W = 280;
 const ALL_COLS = COLS.map((_, c) => c);
 
 // What the canvas shows: a column that is closed shows one level node (its name and count, Figma "Level – Overview"); a column with
@@ -182,7 +182,7 @@ function Shell({ route, title, module, header, panel, panelMode, onPanelClose, b
   </>;
 }
 
-function FrameworkHeader({ title = 'Network value framework', id = 'VF-0312', view, onView, actions }) {
+function FrameworkHeader({ title = 'Network value framework', id = 'VF-0312', view, onView, actions, strip }) {
   return <>
     <IFS.EntityHeader title={title} id={id} onBack={() => say('Back to Value frameworks (not part of this prototype)')} backLabel="Back to Value frameworks"
       titleMenu={[{ label: 'Activity', onClick: () => say('Framework activity is its own pattern') } /* F-28 B: the title menu, Activity first */,
@@ -193,8 +193,16 @@ function FrameworkHeader({ title = 'Network value framework', id = 'VF-0312', vi
       center={<IFS.StageProgress current={1} steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} />}
       actions={actions}
       primaryAction={<IFS.Button type="primary" size="s" onClick={() => say('Review is the Workflow pattern')}>Review</IFS.Button>} />
-    <div data-strip><IFS.CanvasColumns columns={COLS} /></div>
+    <div data-strip style={{ overflow: 'hidden' }}>{strip || <IFS.CanvasColumns columns={COLS} />}</div>
   </>;
+}
+// The column strip follows the canvas (Figma flows: zoomed in, the strip shows only the columns on screen, each over its nodes).
+// Built from the kit's own slot: CanvasColumn children sized to the column's width on screen and moved by the pan. The strip is LTR like
+// the canvas (navigation.css), so the offset is physical.
+function MovingColumns({ view, colW }) {
+  return <IFS.CanvasColumns>{COLS.map((c, i) => <IFS.CanvasColumn key={c}
+    style={{ flex: `0 0 ${colW * view.zoom}px`, ...(i === 0 ? { marginLeft: view.x /* ltr: canvas coordinates don't mirror */ } : {}) }}>{c}</IFS.CanvasColumn>)}
+  </IFS.CanvasColumns>;
 }
 
 const docsFor = () => [{ id: 'd1', name: 'Board strategy 2027.pdf', date: 'Nov 3, 2026' }, { id: 'd2', name: 'Objective weights.xlsx', date: 'Oct 28, 2026' }];
@@ -229,19 +237,12 @@ function FrameworkScreen({ route, height }) {
   const [panelOpen, setPanelOpen] = React.useState(editing);
   const [evidence, setEvidence] = React.useState(false);
   const [rec, setRec] = React.useState(false);
-  const [colW, setColW] = React.useState(280);
+  const colW = COL_W;
   const [view, setView] = React.useState({ x: 0, y: 0, zoom: 1 });
+  const [aim, setAim] = React.useState(null);          // { id, zoom }: the camera moves to this node after the next layout
   const host = React.useRef(null), api = React.useRef(null);
   React.useEffect(() => { const t = setTimeout(() => setLoading(false), 900); return () => clearTimeout(t); }, []);
   React.useEffect(() => { setPanelOpen(editing); setOpen(editing ? ALL_COLS : []); }, [editing]);
-  // The column strip divides the header's width equally; the canvas columns follow it at zoom 1 (layout geometry). The strip spans the
-  // whole content width even when a push panel narrows the canvas below it (see PROBLEMS.md P-3).
-  React.useLayoutEffect(() => {
-    const el = host.current; if (!el) return undefined;
-    const strip = () => document.querySelector('[data-strip] > *') || el;
-    const m = () => setColW(Math.max(220, strip().getBoundingClientRect().width / COLS.length));
-    m(); const ro = new ResizeObserver(m); ro.observe(el); ro.observe(strip()); return () => ro.disconnect();
-  }, []);
 
   // Kit finding (PROBLEMS.md P-19): focusing a node that sits under the push panel scrolls the canvas element itself, so the nodes
   // slide out from under the column strip. The canvas pans with its view, never by scrolling, so the prototype puts the scroll back.
@@ -262,13 +263,28 @@ function FrameworkScreen({ route, height }) {
   const typeOf = n => n.parent ? 'subnode' : COL_TYPE[n.col];
   const hasSubs = id => nodes.some(n => n.parent === id);
   const toggle = id => setExpanded(e => e.includes(id) ? e.filter(x => x !== id) : [...e, id]);
-  // After the structure changes, the map goes back to zoom 1 under the column strip, centred top to bottom (Figma overview)
+  // The camera (Figma flows): when columns open or close, or a path is isolated, the whole map is fitted to the screen; a node the
+  // screen points at (recommendation, a link in the details panel, arrow keys) is brought into view.
+  // Fit never zooms past 100%: a small map stays at its real size, centred (Figma overview). Zoom in and out stay free.
+  const fit = () => {
+    const el = host.current; if (!el || !api.current) return;
+    const w = colW * COLS.length, h = worldH, pad = 24;
+    // Build stays at 100% so drag handles keep their 24 px target (WCAG 2.5.8); the map starts at the first column and pans from there
+    const z = editing ? 1 : Math.max(0.4, Math.min(1, (el.clientWidth - pad * 2) / w, (el.clientHeight - pad * 2) / h));
+    api.current.setView({ zoom: z, x: Math.max(0, (el.clientWidth - w * z) / 2), y: Math.max(pad, (el.clientHeight - h * z) / 2) });
+  };
   const structure = open.join() + '|' + isolated + '|' + loading;
-  React.useLayoutEffect(() => {
-    const el = host.current; if (!el) return;
-    setView({ x: 0, zoom: 1, y: Math.max(0, (el.clientHeight - worldH) / 2) });
-  }, [structure]);
-  const fit = () => api.current && api.current.fit({ x: 0, y: 0, width: colW * COLS.length, height: worldH }, 24);
+  React.useLayoutEffect(() => { fit(); }, [structure]);
+  const centerOn = (id, zoom) => {
+    const p = pos[id], el = host.current; if (!p || !el || !api.current) return;
+    const z = zoom || view.zoom;
+    api.current.setView({ zoom: z, x: el.clientWidth / 2 - (p.x + p.w / 2) * z, y: el.clientHeight / 2 - (p.y + p.h / 2) * z });
+  };
+  React.useEffect(() => { if (aim && pos[aim.id]) { centerOn(aim.id, aim.zoom); setAim(null); } }, [aim, structure, pos[aim && aim.id]]);
+  const inView = id => { const p = pos[id], el = host.current; if (!p || !el) return true;
+    const x = view.x + p.x * view.zoom, y = view.y + p.y * view.zoom;
+    return x >= 0 && y >= 0 && x + p.w * view.zoom <= el.clientWidth && y + p.h * view.zoom <= el.clientHeight; };
+  const isolate = id => { setOpen(ALL_COLS); setIsolated(id); };
   const openColumn = c => { setOpen(o => o.includes(c) ? o : [...o, c]); setHovered(null); };
   const focusNode = id => setTimeout(() => { const el = host.current && host.current.querySelector(`[data-node-id="${id}"] .ifs-node-card__main`); el && el.focus({ preventScroll: true }); }, 50);
 
@@ -337,7 +353,7 @@ function FrameworkScreen({ route, height }) {
     const linked = cands.filter(([o]) => shownLinks.some(([a, b]) => (a === id && b === o) || (b === id && a === o)));
     const list = (dir === 'left' || dir === 'right') && linked.length ? linked : cands;
     const best = list.sort((a, b) => Math.hypot(a[1].x - here.x, a[1].y - here.y) - Math.hypot(b[1].x - here.x, b[1].y - here.y))[0];
-    if (best) focusNode(best[0]);
+    if (best) { if (!inView(best[0])) centerOn(best[0]); focusNode(best[0]); }
   };
 
   const sel = selected && byId[selected];
@@ -345,7 +361,7 @@ function FrameworkScreen({ route, height }) {
   const pinNode = pos.m2 && !loading ? S(pos.m2.x + pos.m2.w - 12, pos.m2.y) : null;
   const cooperNode = pos.m5 && !loading ? S(pos.m5.x, pos.m5.y + pos.m5.h + 6) : null;
   const showRecommendation = () => {
-    setIsolated(null); openColumn(3); setRec(true); setSelected('m5'); focusNode('m5');
+    setIsolated(null); openColumn(3); setRec(true); setSelected('m5'); setAim({ id: 'm5', zoom: 1.3 }); focusNode('m5');
     say('Cooper suggests linking Asset health model to Outage count', { description: 'Recommendations are the Cooper pattern.' });
   };
 
@@ -359,7 +375,7 @@ function FrameworkScreen({ route, height }) {
 
   // The details panel (Figma "node details"): one right panel at a time, so it takes the Add nodes panel's place while a node is selected
   const linkList = ids => <ul className="links">{ids.map(id => <li key={id}>
-    <IFS.Button type="tertiary" size="s" onClick={() => { setSelected(id); openColumn(byId[id].col); focusNode(id); }}>{byId[id].title}</IFS.Button></li>)}</ul>;
+    <IFS.Button type="tertiary" size="s" onClick={() => { setSelected(id); openColumn(byId[id].col); setAim({ id }); focusNode(id); }}>{byId[id].title}</IFS.Button></li>)}</ul>;
   const feeds = sel ? edges.filter(([a]) => a === sel.id).map(([, b]) => b).filter(id => byId[id]) : [];
   const fedBy = sel ? edges.filter(([, b]) => b === sel.id).map(([a]) => a).filter(id => byId[id]) : [];
   const subsOf = sel ? nodes.filter(n => n.parent === sel.id).map(n => n.id) : [];
@@ -368,7 +384,7 @@ function FrameworkScreen({ route, height }) {
       <p className="t-label-m-medium soft">{TYPE_LABEL[typeOf(sel)]}{sel.caption ? `, ${sel.caption}` : ''}</p>
       <p className="t-body-m-regular" style={{ margin: 0 }}>{DESC[sel.id] || (sel.parent ? `Part of ${byId[sel.parent].title}.` : 'No description yet.')}</p>
       <IFS.Inline gap="200">
-        <IFS.Button type="secondary" size="s" iconLeft="isolate-path" onClick={() => setIsolated(sel.id)}>Isolate path</IFS.Button>
+        <IFS.Button type="secondary" size="s" iconLeft="isolate-path" onClick={() => isolate(sel.id)}>Isolate path</IFS.Button>
         <IFS.Button type="secondary" size="s" iconLeft="system-edit-rename" onClick={() => setRenaming(sel.id)}>Rename</IFS.Button>
         <IFS.Button type="secondary" size="s" iconLeft="system-trash-delete" onClick={() => remove([sel.id])}>Delete</IFS.Button>
       </IFS.Inline>
@@ -411,10 +427,10 @@ function FrameworkScreen({ route, height }) {
       draggable: editing, onDragStart: e => { e.dataTransfer && e.dataTransfer.setData('text/plain', 'node:' + n.id); }, onDragEnd: () => setDragCol(null),
       onMoveEnd: editing ? ({ col, row, cancelled }) => { if (cancelled) return; if (col) say(`${n.title} stays in ${COLS[n.col]}`, { description: 'Use the up and down arrows to change the order.' }); moveRow(n.id, row); } : undefined,
       hoverActions: subs ? { type: expanded.includes(n.id) ? 'collapse' : 'expand', onAction: () => toggle(n.id) }
-        : { type: type === 'value-model' ? 'submodel' : 'isolate-path', onAction: id => id === 'open-formula' ? say('The formula builder isn’t part of this prototype') : setIsolated(n.id) } };
+        : { type: type === 'value-model' ? 'submodel' : 'isolate-path', onAction: id => id === 'open-formula' ? say('The formula builder isn’t part of this prototype') : isolate(n.id) } };
   };
   return <Shell route={route} height={height} title="Network value framework" module={editing ? 'Build' : 'Value'}
-    header={<FrameworkHeader view="framework" onView={v => v === 'flow' && go('flow')} actions={headerActions} />}
+    header={<FrameworkHeader view="framework" onView={v => v === 'flow' && go('flow')} actions={headerActions} strip={<MovingColumns view={view} colW={colW} />} />}
     panel={details || addPanel} panelMode="push" onPanelClose={() => { if (details) setSelected(null); else setPanelOpen(false); }}
     bottom={<Bottom prompts={['Walk me through this framework', 'Which objectives have no measures?']} />}>
     <div className={IFS.cx('ifs-slots', bar && 'has-top', isolated && 'has-exit')} ref={host} style={{ position: 'relative', height: '100%' }}
@@ -616,14 +632,15 @@ function NewScreen({ height }) {
   const [goals, setGoals] = React.useState([]);
   const [busy, setBusy] = React.useState(false);
   const host = React.useRef(null);
-  const [colW, setColW] = React.useState(280);
-  React.useLayoutEffect(() => { const el = host.current; if (!el) return undefined; const m = () => setColW(Math.max(220, el.clientWidth / COLS.length)); m();
-    const ro = new ResizeObserver(m); ro.observe(el); return () => ro.disconnect(); }, []);
+  const colW = COL_W, api = React.useRef(null);
+  const [view, setView] = React.useState({ x: 0, y: 0, zoom: 1 });
+  React.useLayoutEffect(() => { const el = host.current; if (!el) return;
+    const z = Math.min(1, (el.clientWidth - 48) / (colW * COLS.length)); setView({ zoom: z, x: (el.clientWidth - colW * COLS.length * z) / 2, y: 24 }); }, []);
   return <Shell route="new" height={height} title="New value framework" module="Value"
-    header={<FrameworkHeader title="New value framework" id="VF-0318" view="framework" onView={v => v === 'flow' && say('Capital flow needs at least one objective')} actions={<IFS.CollaboratorsButton accepted={1} invited={1} />} />}
+    header={<FrameworkHeader title="New value framework" id="VF-0318" view="framework" onView={v => v === 'flow' && say('Capital flow needs at least one objective')} actions={<IFS.CollaboratorsButton accepted={1} invited={1} />} strip={<MovingColumns view={view} colW={colW} />} />}
     bottom={<Bottom prompts={['Draft a framework from my documents', 'What makes a good objective?']} />}>
     <div ref={host} className="ifs-slots" style={{ position: 'relative', height: '100%' }}>
-      <IFS.CanvasBackground aria-label="Framework canvas" summary={`${goals.length} nodes.`} style={{ position: 'absolute', inset: 0 }}
+      <IFS.CanvasBackground apiRef={api} view={view} onViewChange={setView} minZoom={0.4} maxZoom={1.6} aria-label="Framework canvas" summary={`${goals.length} nodes.`} style={{ position: 'absolute', inset: 0 }}
         overlay={!goals.length && <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
           <div style={{ pointerEvents: 'auto', maxWidth: 'var(--layout-modal-width-m)' }}>
             {busy ? <IFS.RegionState cause="loading" heading="Cooper is drafting the framework…" />

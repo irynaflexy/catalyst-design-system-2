@@ -21,7 +21,7 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 ## 3. Parts
 
 1. **Page header.** `EntityHeader`: back, title with its menu (Activity, Duplicate, Rename), id, status, the Node map / Capital flow switch, `StageProgress`, then the actions: `CooperChip` "1 recommendation", `CollaboratorsButton`, `CommentButton`, Select, and in Build Add nodes. Review is the primary button.
-2. **Column strip** (`CanvasColumns`). One heading per column, in sentence case, with the zoom ruler.
+2. **Column strip** (`CanvasColumns`). One heading per column, in sentence case, with the zoom ruler. It moves with the canvas: zoomed in, it shows only the columns on screen, each over its nodes.
 3. **Canvas** (`CanvasBackground`). The dotted ground; drag to pan, Ctrl or ⌘ with the wheel to zoom.
 4. **Nodes** (`NodeCard`). One type per column. A closed column shows one level node with its count; sub-objectives sit under their objective. Hover or focus shows the node's actions (`NodeHoverActions`): Expand or Collapse, Isolate path, and on a value model Open formula.
 5. **Connectors** (`CanvasConnector`). Links come from the structure; nobody draws them. The path of the hovered, focused or selected node is highlighted.
@@ -44,14 +44,14 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 
 ## 5. How it works
 
-1. **Overview.** The map opens with one node per column and its count. Select a level node, or its Expand action, to open that column; Expand all opens everything, Collapse all goes back.
+1. **Overview.** The map opens with one node per column and its count, fitted to the screen (never past 100%). Select a level node, or its Expand action, to open that column; Expand all opens everything, Collapse all goes back; each time the map is fitted again. Drag to pan, Ctrl or ⌘ with the wheel to zoom; the strip follows.
 2. **Follow a path.** Point at a node, or move focus to it: its path lights up and the rest dims.
 3. **Select a node.** The details panel opens on the right. Its lists select the linked nodes. ✕ closes it, and so does a click on the empty canvas.
 4. **Isolate a path.** Isolate path (hover menu or panel) hides everything off the path. Exit isolation brings it back and returns focus to the node.
 5. **Add a node (Build).** Drag a card from Add nodes into its column, or press Enter on it; or type a name in the add button under a column. A node dropped in the wrong column says where it goes. The new node is linked from the selected node in the column before, or the first one.
 6. **Reorder.** Drag a node up or down in its column, or pick it up with its handle (Space), move with the arrows, drop with Space. A node never changes column.
 7. **Rename or delete.** From the details panel; delete several with Select. Deleting shows a toast with Undo, no confirmation.
-8. **Recommendation.** "1 recommendation" in the header opens Value models and selects the node Cooper has a suggestion for. Accepting or declining is the Cooper pattern.
+8. **Recommendation.** "1 recommendation" in the header opens Value models, zooms into that section and selects the node Cooper has a suggestion for. Accepting or declining is the Cooper pattern.
 9. **Change a phase (schedule).** ⋯ on a phase, or the calendar button in the table view, opens a form with the name and a date range. Missing fields show their errors on submit and focus goes to the first one. Add phase works the same way. Delete has Undo.
 
 ## 6. States
@@ -65,7 +65,7 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 
 ## 7. Narrow screens
 
-- The canvas keeps its columns at 220 wide at least, so below about 1100 it starts panned and the strip's headings are cut (P-13 in the problems file).
+- The map is fitted to the screen, down to 40%; Build stays at 100% (drag handles keep 24 px) and pans. The strip follows, so a column name is cut only when its column is narrow on screen (P-13 in the problems file).
 - The details and Add nodes panels push the canvas; below 1100 the end panel sits over it (rule 13.11).
 - The header moves `StageProgress` into a popover below 1196 and wraps to two rows below 720.
 - The schedule's table view is the way to read and change phases on small screens. At 375 the page doesn't scroll sideways.

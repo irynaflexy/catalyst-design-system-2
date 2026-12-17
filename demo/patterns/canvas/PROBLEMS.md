@@ -128,6 +128,8 @@ Checked against the framework map flows and the DS canvas header, canvas backgro
 - **P-11.** The first-run state stays centred on an empty canvas and goes away with the first node (already so in `#new`).
 - **P-12.** "Open formula" stays in the value model's hover menu (it is in the flows) and says the formula builder isn't part of this prototype. The formula builder isn't in the pattern scope: a question for the scope owner, not built.
 
+- **P-3 and the camera (from the flows; user review Dec 17).** The canvas moves as the flows show it: the column strip follows pan and zoom (zoomed in, it shows only the columns on screen, each over its nodes), built from the kit's own slot (`CanvasColumns` with `CanvasColumn` children sized to the column's width on screen and moved by the pan; columns are a fixed 280 world px). Opening or closing columns and isolating a path fit the map to the screen, never past 100%. The recommendation zooms into its section (130%), a link in the details panel and the arrow keys bring the node into view. Build stays at 100% so drag handles keep their 24 px target (WCAG 2.5.8). Kit suggestion stays: a `view` prop on `CanvasColumns` so screens don't size the columns themselves.
+
 ## Alloy fixes (Dec 17)
 
 All 8 "to fix" items from the Dec 15 check:
@@ -143,7 +145,7 @@ All 8 "to fix" items from the Dec 15 check:
 
 ## Skipped (need a component or tool change, on hold)
 
-P-1 connector contrast, P-2 sub-node targets, P-3 strip following pan and zoom (the flows confirm option a: zoomed in, the strip shows fewer, wider columns), P-4 move by slot, P-5 roving tabindex, P-6 TimelineChart costs, totals, scale and milestones, P-7 phase buttons, P-9 Sankey loading and mode, P-10 Sankey source labels, P-13 narrow strip, P-14 check.mjs allow-list.
+P-1 connector contrast, P-2 sub-node targets, P-4 move by slot, P-5 roving tabindex, P-6 TimelineChart costs, totals, scale and milestones, P-7 phase buttons, P-9 Sankey loading and mode, P-10 Sankey source labels, P-13 narrow strip, P-14 check.mjs allow-list.
 
 ## Kit findings (Dec 17)
 
@@ -165,4 +167,4 @@ Read: the DS canvas header, canvas background and node card component pages, and
 
 - `node tools/color-lint.mjs` and `node tools/check-direction.mjs`: clean.
 - axe on `#framework`, `#build`, `#flow`, `#schedule`, `#new` in Dark and Light, `#framework@600` and `#schedule@375`: 0 issues except the LiveCursors kit finding (P-17). No sideways page scroll.
-- Flows: open a column from its level node; hover and focus light the path; select → details panel → Isolate path → Exit isolation (focus back on the node); recommendation chip; Build details with the evidence drawer; Add phase with both fields empty shows both errors and focuses Name; Table view shows Cost as money.
+- Flows: pan and zoom with the strip following; open a column from its level node; hover and focus light the path; select → details panel → Isolate path → Exit isolation (focus back on the node); recommendation chip; Build details with the evidence drawer; Add phase with both fields empty shows both errors and focuses Name; Table view shows Cost as money.
