@@ -2075,6 +2075,8 @@
 --color-data-viz-sequential-cyan-9 → --color-data-viz-sequential-azure-9
 --color-shadow-card-rest (unused in Dark (level 1 has no shadow); revisit with Light mode; removed at 3.0 if Light doesn't need them)
 --color-shadow-card-hover (unused in Dark (level 1 has no shadow); revisit with Light mode; removed at 3.0 if Light doesn't need them)
+--color-shadow-label (2.1.1, no longer read (9-P2 D: pin labels have no glow); kept until 3.0 (rule 11.7, audit T-1))
+--shadow-pin-label (2.1.1, no longer read (9-P2 D: no glow); kept until 3.0 (rule 11.7, audit T-1))
 --border-width-150 (a step with no role; the avatar rim is 1 (SP4, Nov 30); removed in 3.0)
 --radius-150 (a step with no role, used nowhere (SP4, Nov 30); removed in 3.0)
 --drop-shadow-elevation-1 (differs from --elevation-1 (10% vs 25%); unused in the kit)

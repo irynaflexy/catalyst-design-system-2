@@ -237,6 +237,8 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Canvas, map and charts (group 9): node colours and on-solid text, lighter dimmed veil, neutral drop zone, connector line roles, Sankey band opacities, map pins neutral / warning / danger.
     - Light: red text danger 700, diverging steps one band deeper (12-X3, 12-X4); issue cards on a neutral ladder (12-X5); chip count one step quieter (KF-2); side nav group title core 400 (KF-1).
     - Rules: 12.8 and 12.9 move to the app shell pattern page as descriptions; one right panel at a time is now 12.8 (F-31). View-only record: an info inline notification at the top (14.12, F-19).
+  - **Deprecated (Dec 16)**
+    - `--color-shadow-label` and `--shadow-pin-label` (map pin label glow, 9-P2 D): no longer read, kept until 3.0.
   - **Fixed (Dec 16)**
     - DataTable row buttons name their row ("Preview {name}", "More actions for {name}", K6); an Activity panel with no versions shows "No versions yet" (K9).
     - The first pattern pages and prototypes (nav bar and app shell, notifications, global search, table, documents, activity) from the pattern team, with the owner's review.

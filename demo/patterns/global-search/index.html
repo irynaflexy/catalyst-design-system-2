@@ -22,7 +22,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .gs{position:fixed;z-index:var(--z-index-popover);inset-block-start:calc((var(--layout-global-header-height) - var(--size-control-m)) / 2);
   inset-inline-end:calc(var(--space-300) + 6.5rem); /* covers the search button; clears settings, bell and avatar (2 × 24 + gaps + 32 avatar) */
   width:clamp(20rem, calc(100vw - 46rem), 37.5rem) /* Figma: 600 wide at 1440; never over the stage tabs */}
-.gs__field{background:var(--color-surface-overlay);margin-inline-start:auto;border-radius:var(--radius-control);
+.gs__field{background:var(--color-surface-elevation-1) /* the dropdown's surface, both themes (audit T-8) */;margin-inline-start:auto;border-radius:var(--radius-control);
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))} /* owner Dec 16: glass like the dropdown, never see-through without blur */
 /* Owner Dec 16: the field grows out of the search button (end edge fixed), then the dropdown fades in. Reduced motion: no animation. */
 .gs__field{animation:gs-grow var(--motion-duration-300) var(--motion-ease-enter) both}
@@ -31,16 +31,16 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 @keyframes gs-fade{from{opacity:0;transform:translateY(calc(-1 * var(--motion-distance-2)))}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.gs__field,.gs__drop{animation:none}}
 /* Owner Dec 16: a thin line between the type chips, your searches and recently opened */
-.gs__sep{margin-block:0;margin-inline:calc(-1 * var(--space-400));border:0;block-size:var(--border-width-default);background:var(--color-border-soft)} /* full width: edge to edge of the popover (owner Dec 16) */
+.gs__sep{margin-block:0;margin-inline:calc(-1 * var(--space-inset));border:0;block-size:var(--border-width-default);background:var(--color-border-soft)} /* full width: edge to edge of the popover (owner Dec 16) */
 /* Owner Dec 16: section titles look the same (Your searches = Recently opened: Label/M medium, text soft), and the same space sits above and below every line */
 .gs__title{color:var(--color-text-soft)}
 .gs .ifs-search-modal--inline .ifs-search-modal__title{padding-block-start:0}
 .gs .ifs-search-modal--inline .ifs-search-modal__body{padding-block:0}
 /* Owner Dec 16: the result groups line up with the chips and your searches (the rows' hover fill reaches into the popover padding) */
 /* the scroll area reaches the popover's edges so the rows' hover fill and the status at the end are not clipped */
-.gs__scroll{margin-inline:calc(-1 * var(--space-400))}
-.gs__scroll .ifs-scroll-area__viewport > div{padding-inline:var(--space-400)}
-.gs .ifs-search-modal--inline{margin-inline:calc(-1 * var(--space-400))} /* body 8 + row 8: the row text lands on the chips' edge */
+.gs__scroll{margin-inline:calc(-1 * var(--space-inset))}
+.gs__scroll .ifs-scroll-area__viewport > div{padding-inline:var(--space-inset)}
+.gs .ifs-search-modal--inline{margin-inline:calc(-1 * var(--space-inset))} /* body 8 + row 8: the row text lands on the chips' edge */
 .gs__drop{margin-block-start:var(--space-100)}
 .gs__bar{display:flex;align-items:center;gap:var(--space-200);min-width:0}
 .gs__bar > :first-child{flex:1 1 auto;min-width:0}
@@ -393,7 +393,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
               {sections.map((s, si) => {
                 const start = idx; idx += s.rows.length;
                 return <IFS.Stack gap="100" key={si}>
-                  <IFS.SearchModal inline title={s.title} style={{ width: 'calc(100% + 2 * var(--space-400))', boxShadow: 'none', background: 'transparent', backdropFilter: 'none', WebkitBackdropFilter: 'none' /* P-9, owner Dec 16: as in the flow design, groups sit straight in the popup with no box of their own; the kit's inline SearchModal is a fixed-width framed box, so its own style prop takes the width, frame, fill and glass off */ }} maxHeight={10000 /* the outer ScrollArea scrolls */} activeIndex={active - start}
+                  <IFS.SearchModal inline title={s.title} style={{ width: 'calc(100% + 2 * var(--space-inset))', boxShadow: 'none', background: 'transparent', backdropFilter: 'none', WebkitBackdropFilter: 'none' /* P-9, owner Dec 16: as in the flow design, groups sit straight in the popup with no box of their own; the kit's inline SearchModal is a fixed-width framed box, so its own style prop takes the width, frame, fill and glass off */ }} maxHeight={10000 /* the outer ScrollArea scrolls */} activeIndex={active - start}
                     items={s.rows.map(r => rowItem(r, q.trim() ? resultQ : ''))} onSelect={(l, i) => openRecord(s.rows[i])} />
                   {s.more > 3 && <div className="gs__group-end"><IFS.Button type="ghost" size="s" iconRight="arrow-right" onClick={() => pickType(s.type.key)}>{`Show all ${s.more} ${s.type.label.toLowerCase()}`}</IFS.Button></div>}
                   {s.all && list.length > shown && <LoadMore onMore={() => setShown(x => x + 10)} />}
