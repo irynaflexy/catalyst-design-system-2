@@ -588,7 +588,8 @@ function NavBarItem({ active, disabled, href, state, children, className, ...res
 // opens a Menu of the stages with a check on the current one. The stage value is the same in both looks.
 // Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false; omit = by width),
 // collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default "Stages"),
-// logo (node; defaults to IFS.Logo), onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell
+// logo (node; defaults to IFS.Logo), logoHref / onLogo (owner Dec 16: the logo is a link to Home, rule 14.1; with no logoHref it selects the
+// first stage, Home, like its tab; onLogo(event) replaces that; the link is named “Home”), onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell
 // takes the open look, --color-state-control-open, with aria-haspopup=dialog + aria-expanded; owner Dec 10),
 // user = { initials, name } or avatar (node), actions (node: replaces the default search/settings/bell buttons).
 const DEFAULT_STAGES = ['Home' /* owner Dec 10 (W-3): was 'Command' */, 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l => ({ value: l.toLowerCase(), label: l }));
@@ -608,7 +609,7 @@ function useNavWidth() {
   return [ref, w];
 }
 function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collapsed, collapseBelow = 800, menuOpen, defaultMenuOpen = false,
-  onMenuOpenChange, menuLabel = 'Stages', logo, onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen, user, avatar, actions, className, ...rest }) {
+  onMenuOpenChange, menuLabel = 'Stages', logo, logoHref, onLogo, onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen, user, avatar, actions, className, ...rest }) {
   const [rawCurrent, setCurrent] = useNavControlled(value, defaultValue !== undefined ? defaultValue : stages[0] && stages[0].value, onChange);
   const current = navStage(rawCurrent);
   const [ref, w] = useNavWidth();
@@ -619,7 +620,9 @@ function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collap
   return (
     <header ref={ref} className={IFS.cx('ifs-navbar', isCollapsed && 'ifs-navbar--collapsed', className)} {...rest}>
       <div className="ifs-navbar__left">
-        <div className="ifs-navbar__logo">{logo || (IFS.Logo ? <IFS.Logo height={30} /> : <span className="ifs-navbar__logo-fallback">IFS Copperleaf</span>)}</div>
+        <a className="ifs-navbar__logo" href={logoHref || (stages[0] && stages[0].href) || '#'} aria-label={(stages[0] && stages[0].label) || 'Home'}
+          onClick={e => { if (onLogo) return onLogo(e); if (!logoHref && !(stages[0] && stages[0].href)) { e.preventDefault(); stages[0] && setCurrent(stages[0].value); } }}>
+          {logo || (IFS.Logo ? <IFS.Logo height={30} /> : <span className="ifs-navbar__logo-fallback">IFS Copperleaf</span>)}</a>
         <nav aria-label="Stages">
           {isCollapsed
             ? <IFS.Menu align="start" label={menuLabel} open={menuOpen} defaultOpen={defaultMenuOpen} onOpenChange={onMenuOpenChange}
