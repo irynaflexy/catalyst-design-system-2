@@ -22,10 +22,11 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .gs{position:fixed;z-index:var(--z-index-popover);inset-block-start:calc((var(--layout-global-header-height) - var(--size-control-m)) / 2);
   inset-inline-end:calc(var(--space-300) + 6.5rem); /* covers the search button; clears settings, bell and avatar (2 × 24 + gaps + 32 avatar) */
   width:clamp(20rem, calc(100vw - 46rem), 37.5rem) /* Figma: 600 wide at 1440; never over the stage tabs */}
-.gs__field{background:var(--color-surface-overlay);margin-inline-start:auto}
+.gs__field{background:var(--color-surface-overlay);margin-inline-start:auto;border-radius:var(--radius-control);
+  backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))} /* owner Dec 16: glass like the dropdown, never see-through without blur */
 /* Owner Dec 16: the field grows out of the search button (end edge fixed), then the dropdown fades in. Reduced motion: no animation. */
 .gs__field{animation:gs-grow var(--motion-duration-300) var(--motion-ease-enter) both}
-.gs__drop{animation:gs-fade var(--motion-duration-200) var(--motion-ease-enter) var(--motion-duration-200) both}
+.gs__drop{animation:gs-fade var(--motion-duration-200) var(--motion-ease-enter) var(--motion-duration-200) backwards} /* backwards: nothing stays on the wrapper after the fade, so the popover's blur still works */
 @keyframes gs-grow{from{width:var(--size-control-m);overflow:hidden}to{width:100%}}
 @keyframes gs-fade{from{opacity:0;transform:translateY(calc(-1 * var(--motion-distance-2)))}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.gs__field,.gs__drop{animation:none}}
