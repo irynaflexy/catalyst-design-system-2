@@ -149,12 +149,13 @@ function Tree({ items = [], value, defaultValue, onSelect, expanded, defaultExpa
       : {};
     return (
       <li key={n.id} className={IFS.cx('ifs-tree__node', group && 'ifs-tree__node--group')} {...li}>
-        <div className={IFS.cx('ifs-tree__line', depth > 0 && 'ifs-tree__line--nested')}>
+        <div className={IFS.cx('ifs-tree__line', depth > 0 && 'ifs-tree__line--nested', isOpen && 'is-open',
+          group && !isTree && (rowToggles ? 'ifs-tree__line--group-row' : 'ifs-tree__line--group-page') /* M6: no page of its own = one row; own page = caret button */)}>
           {caret}
           {rowEl}
           {n.action && !isTree && <IFS.IconButton icon={n.action.icon || 'system-pencil-plus'} label={n.action.label} size="s" onClick={n.action.onClick} disabled={n.disabled} disabledReason={false} /* AC-U6: disabled with its whole control, rule 9.10 */ className="ifs-tree__action" />}
         </div>
-        {isOpen && <ul className="ifs-tree__children" role={isTree ? 'group' : undefined}>{kids.map(c => row(c, depth + 1, n.id))}</ul>}
+        {isOpen && <ul className={IFS.cx('ifs-tree__children', n.href ? 'ifs-tree__children--page' : 'ifs-tree__children--row') /* page rows: +8 under an own-page folder, +4 under one with no page (M6h, M6i) */} role={isTree ? 'group' : undefined}>{kids.map(c => row(c, depth + 1, n.id))}</ul>}
       </li>
     );
   };

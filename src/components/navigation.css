@@ -65,14 +65,17 @@
 .ifs-nav-item--submenu[aria-expanded=true]:not(:hover,:active,[data-state]){background:transparent}
 
 /* ---------- Tree (A8, owner Dec 9): the side nav rows, the Plan folder tree, a tree in a panel or picker ----------
-   A row line = [caret, its own --size-control-s button] [the row fill: folder icon, label] [action]. Children indent one caret width, so a leaf
-   child's label (--space-200 inside its fill) sits under the parent's folder icon; their fill starts where the elbow ends ("stop at the line").
-   The elbow: --border-width-default --color-border, from the caret's centre down the side of the children, turning into the last child and
-   ending --space-50 below its row centre. Size s: --size-control-m rows (default); m: --size-nav-row rows (B4). */
-.ifs-tree{--tree-row:var(--size-control-m);--tree-caret:var(--size-control-s);--tree-gap:var(--space-50);
+   A row line = [caret] [the row fill: folder icon, label] [action]. M6 (owner Dec 17): children indent half a caret (--tree-ind, 12), so the
+   guide line under the parent's caret centre sits at the child's start. The elbow: --border-width-default --color-border, from the caret's
+   centre down the side of the children, turning into the last child and ending just short of its caret icon (--space-50 past its start),
+   --space-50 below its row centre. Two folder variants (JSX modifiers): no page of its own (.ifs-tree__line--group-row: one row, the row button
+   reaches under the caret, which is only a picture) and its own page (.ifs-tree__line--group-page: the caret is its own button, as tall as the row).
+   Size s: --size-control-m rows (default); m: --size-nav-row rows (B4). */
+.ifs-tree{--tree-row:var(--size-control-m);--tree-caret:var(--size-control-s);--tree-gap:var(--space-50);--tree-ind:calc(var(--tree-caret) / 2);
+  --tree-fill-in:calc((var(--space-200) + var(--tree-caret) / 2 - var(--tree-ind)) / 2) /* a nested page row's fill: halfway from the guide line to the text */;
   display:flex;flex-direction:column;gap:var(--tree-gap);margin:0;padding:0;list-style:none}
 .ifs-tree--m{--tree-row:var(--size-nav-row)}
-.ifs-tree__children{display:flex;flex-direction:column;gap:var(--tree-gap);margin:var(--tree-gap) 0 0;padding:0;padding-inline-start:var(--tree-caret);list-style:none}
+.ifs-tree__children{display:flex;flex-direction:column;gap:var(--tree-gap);margin:var(--tree-gap) 0 0;padding:0;padding-inline-start:var(--tree-ind);list-style:none}
 .ifs-tree__node{position:relative;margin:0;padding:0;outline:none}
 .ifs-tree__line{position:relative;display:flex;align-items:center;min-width:0}
 .ifs-tree__caret{box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--tree-caret);height:var(--tree-caret);
@@ -83,6 +86,7 @@
 .ifs-tree__caret:active{background-color:var(--color-state-control-pressed);color:var(--color-icon)}
 .ifs-tree__caret:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-tree__caret:disabled{color:var(--color-icon-disabled);cursor:not-allowed;background:transparent}
+button.ifs-tree__caret{height:var(--tree-row)} /* M6j: the caret button (folders with their own page) is as tall as its row; width stays --tree-caret */
 .ifs-tree__row{box-sizing:border-box;flex:1;display:flex;align-items:center;gap:var(--space-100);min-width:0;height:var(--tree-row);margin:0;
   padding-block:0;padding-inline:var(--space-200);border:0;border-radius:var(--radius-control);background:transparent;color:var(--color-text-soft);
   text-align:start;text-decoration:none;cursor:pointer;font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */;
@@ -103,13 +107,31 @@
 .ifs-tree__row:focus-visible,.ifs-tree__node[role=treeitem]:focus-visible > .ifs-tree__line > .ifs-tree__row{outline:none;box-shadow:var(--focus-ring)}
 .ifs-tree__row:disabled,.ifs-tree__row.is-disabled{background:transparent;color:var(--color-text-disabled);cursor:not-allowed}
 .ifs-tree__row:disabled .ifs-icon,.ifs-tree__row.is-disabled .ifs-icon{color:var(--color-icon-disabled)}
+/* M6b A: an open folder's name and folder icon in full strength (the colour a row takes on hover) */
+.ifs-tree__line.is-open > .ifs-tree__row:not(:disabled,.is-disabled){color:var(--color-text)}
+.ifs-tree__line.is-open > .ifs-tree__row:not(:disabled,.is-disabled) .ifs-tree__folder{color:var(--color-icon)}
+/* M6e: after a caret, the folder icon sits 6 from the caret icon (the caret keeps its 24 target) */
+.ifs-tree__caret + .ifs-tree__row{padding-inline-start:var(--space-50)}
+/* M6d, M6h, M6i: a nested page row (no caret): its fill starts halfway between the parent's guide line and the text; the text gets extra start
+   room, +4 under a folder with no page of its own, +8 under a folder with its own page */
+.ifs-tree__line--nested > .ifs-tree__row:first-child{margin-inline-start:var(--tree-fill-in);padding-inline-start:calc(var(--space-200) - var(--tree-fill-in))}
+.ifs-tree__children--row > .ifs-tree__node > .ifs-tree__line--nested > .ifs-tree__row:first-child{padding-inline-start:calc(var(--space-200) - var(--tree-fill-in) + var(--space-100))}
+.ifs-tree__children--page > .ifs-tree__node > .ifs-tree__line--nested > .ifs-tree__row:first-child{padding-inline-start:calc(var(--space-200) - var(--tree-fill-in) + var(--space-200))}
+/* M6g: a folder with no page of its own is ONE row: the row button reaches back under the caret, so caret, folder icon and name share one hover
+   and one click; the caret is only a picture (no own hover). Caret icon, folder icon and name sit --space-50 apart. Nested, the fill starts
+   halfway between the parent's guide line and the caret icon. */
+.ifs-tree__line--group-row > .ifs-tree__caret{position:relative;z-index:1;pointer-events:none;background:transparent}
+.ifs-tree__line--group-row > .ifs-tree__row{gap:var(--space-50);margin-inline-start:calc(-1 * var(--tree-caret));padding-inline-start:calc(var(--tree-caret) - var(--space-50))}
+.ifs-tree__line--group-row.ifs-tree__line--nested{--tree-row-in:calc((var(--space-400) - var(--tree-ind)) / 2)}
+.ifs-tree__line--group-row.ifs-tree__line--nested > .ifs-tree__row{margin-inline-start:calc(var(--tree-row-in) - var(--tree-caret));padding-inline-start:calc(var(--tree-caret) - var(--space-50) - var(--tree-row-in))}
+.ifs-tree__line--group-row:has(> .ifs-tree__row:is(:hover,:active)) > .ifs-tree__caret{color:var(--color-icon)}
 .ifs-tree__action{position:absolute;inset-inline-end:var(--space-200);top:50%;transform:translateY(-50%)}
 .ifs-tree__line:has(> .ifs-tree__action) > .ifs-tree__row{padding-inline-end:calc(var(--space-200) + var(--size-28))}
 .ifs-tree__line--nested > .ifs-tree__action,.ifs-sidenav__section:has(> .ifs-nav-subtitle) .ifs-tree__action{opacity:0}
 .ifs-tree__line:is(:hover,:focus-within) > .ifs-tree__action{opacity:1}
 /* the elbow guide: each child draws the line down its own side (the last one turns into its row) */
 .ifs-tree__children > .ifs-tree__node::before{content:"";position:absolute;pointer-events:none;
-  inset-inline-start:calc(var(--tree-caret) / -2 - var(--border-width-default) / 2);width:calc(var(--tree-caret) / 2);
+  inset-inline-start:calc(var(--tree-caret) / 2 - var(--tree-ind) - var(--border-width-default) / 2);width:calc(var(--tree-ind) - var(--tree-caret) / 2 + var(--space-50));
   inset-block-start:calc(-1 * var(--tree-gap));inset-block-end:calc(-1 * var(--tree-gap));
   border-inline-start:var(--border-width-default) solid var(--color-border)}
 .ifs-tree__children > .ifs-tree__node:last-child::before{inset-block-end:auto;height:calc(var(--tree-gap) + var(--tree-row) / 2 + var(--space-50));

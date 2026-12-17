@@ -330,7 +330,8 @@ Build (A8, owner Dec 9): `SideNav` is the shell (title, collapse, sections with 
 
 ### Tree · `Tree` (kit-only)
 Use: A tree anywhere: the side nav rows, the Plan folder tree, a tree in a panel or picker. Any depth; `icons` (folder icons, all or none per level: `true`, or an array by depth). Size (B4, owner Dec 9): `s` (default, `--size-control-m` rows) everywhere; `m` (`--size-nav-row`) for a tree next to SideNav rows.
-Notes: States, caret and guide line: rule 7.1 (nav rows). The caret is its own `--size-control-s` button (`aria-expanded`, "Expand {name}" / "Collapse {name}"); the folder icon sits `--space-50` low to meet the label's visual centre. Keyboard: in navigation rows are links or buttons and carets are buttons (Tab order); `role="tree"` gives the ARIA tree pattern for a data tree (one tab stop, ↑ ↓ move, → open / in, ← close / up, Home / End, Enter or Space picks).
+Folders, two variants (M6f, owner Dec 17): **no page of its own** (an item with `children` and no `href`): the whole row, caret included, is one button that opens and closes it; **its own page** (`children` + `href`): the name opens the page, only the caret opens and closes it.
+Notes: States, caret, indent and guide line: rule 7.1 (nav rows). On a folder with its own page the caret is its own button, as tall as the row (`aria-expanded`, "Expand {name}" / "Collapse {name}"); the folder icon sits `--space-50` low to meet the label's visual centre. Keyboard: in navigation rows are links or buttons and carets are buttons (Tab order); `role="tree"` gives the ARIA tree pattern for a data tree (one tab stop, ↑ ↓ move, → open / in, ← close / up, Home / End, Enter or Space picks).
 
 ### tab · `Tabs`
 Use: One tab; use `show-counter` for table filter tabs. A tab with 0 items stays enabled and shows "0" (NV-U3, owner Dec 10; rule 14.6); Figma's disabled "0" tab is not used.
