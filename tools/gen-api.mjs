@@ -105,7 +105,10 @@ for (const f of ['_core.jsx', ...families]) {
 }
 
 mkdirSync(join(root, 'dist'), { recursive: true });
-writeFileSync(join(root, 'dist/api.md'), out);
+// R13 A (owner Dec 17): api.md is public; no Figma links or file / component keys in it (layer names and node numbers stay as text)
+const stripFigma = t => t.replace(/https?:\/\/(?:www\.)?figma\.com\/[^\s)"'\]]+/g, '').replace(/\s*[;,—]?\s*(?:set )?key [0-9a-f]{6,}…?/g, '')
+  .replace(/\b(?:KmmVU2D0kqWr0dC1xXNzWw|atgUmwcA1AE5sjFoWBT7ar|9lxif60RChvaNlfq4K3TBB)\b/g, 'Figma');
+writeFileSync(join(root, 'dist/api.md'), stripFigma(out));
 // Icon names, one per line, so prompts can check a name exists without loading the 700 KB icon file.
 globalThis.window = {};
 await import(join(root, 'src/icons.js'));

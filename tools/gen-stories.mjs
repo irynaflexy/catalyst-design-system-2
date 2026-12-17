@@ -1,5 +1,5 @@
 // Generates src/stories/<Family>/<Component>.stories.jsx from the variant grids in src/gallery/*.jsx.
-// Each story shows every Figma variant and state, embeds the matching Figma node (Designs tab),
+// Each story shows every Figma variant and state (no Figma embed or link since R13, Dec 17: the Storybook is public),
 // and its Docs page carries the usage notes from guide/components.md (and, for pattern examples, the pattern's section there).
 // Review items come from guide/figma.json (`review`). Re-run after editing a gallery file or the guide.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync } from 'node:fs';
@@ -7,9 +7,11 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FILE = 'https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=';
-// Sections whose figma string contains "[patterns]" point at the IFS Design System Patterns file instead.
-const PATTERNS_FILE = 'https://www.figma.com/design/KmmVU2D0kqWr0dC1xXNzWw/IFS-Design-System-Patterns?node-id=';
+// R13 A (owner Dec 17): the stories are public (GitHub Pages serves the Storybook), so they carry no Figma links and no Figma file or
+// component keys: no Designs-tab embeds, and keys are taken out of the notes. The Figma layer names and node numbers stay as plain text.
+const stripFigma = s => s.replace(/https?:\/\/(?:www\.)?figma\.com\/[^\s)"'\]]+/g, '')
+  .replace(/\s*[(;,—]?\s*(?:set )?key [0-9a-f]{6,}…?\)?/g, m => (m.trim().startsWith('(') && m.trim().endsWith(')') ? '' : m.trim().endsWith(')') ? ')' : ''))
+  .replace(/\b(?:KmmVU2D0kqWr0dC1xXNzWw|atgUmwcA1AE5sjFoWBT7ar|9lxif60RChvaNlfq4K3TBB)\b/g, 'Figma');
 const FAMILY = {
   button: 'Action', extras: 'Action & Input Extras', forms: 'Inputs' /* owner Dec 8: "Inputs" (was Inputs & Forms) */, selection: 'Selection', navigation: 'Navigation',
   surfaces: 'Surfaces & Feedback', states: 'Content States & Cooper', data: 'Data Display', activity: 'Activity & Collaboration',
@@ -58,14 +60,11 @@ for (const f of readdirSync(join(root, 'src/gallery')).filter(f => f.endsWith('.
     const ids = [...figma.matchAll(/\((\d+):(\d+)\)/g)].map(m => `${m[1]}-${m[2]}`);
     const figmaNames = [...figma.matchAll(/([a-z][\w.-]*)\s*\(\d+:\d+\)/gi)].map(m => m[1]);
     // Guide entries put Use for / Don't use for / Notes on single lines; give each its own paragraph.
-    const docs = [`**Figma:** ${figma}`, ...figmaNames.map(n => usage(n)).filter(Boolean)].join('\n\n').replace(/\n(?!\n)/g, '\n\n');
+    const docs = stripFigma([`**Figma:** ${figma}`, ...figmaNames.map(n => usage(n)).filter(Boolean)].join('\n\n').replace(/\n(?!\n)/g, '\n\n'));
     // A family's "Pattern …" sections also carry that pattern's write-up from components.md.
-    const pDoc = fam.startsWith('patterns-') && name.startsWith('Pattern') ? patternDoc(fam.slice(9)) : '';
-    const base = figma.includes('[patterns]') ? PATTERNS_FILE : FILE;
-    const design = ids.length > 1
-      ? ids.map((id, i) => ({ name: figmaNames[i] || id, type: 'figma', url: base + id }))
-      : ids.length ? { type: 'figma', url: base + ids[0] } : undefined;
-    const items = review[name] || [];
+    const pDoc = fam.startsWith('patterns-') && name.startsWith('Pattern') ? stripFigma(patternDoc(fam.slice(9))) : '';
+    const design = undefined; // R13: no Figma embeds in the public Storybook
+    const items = (review[name] || []).map(stripFigma);
     const warn = items.length ? `> ⚠️ **Needs review** — check these against Figma:\n>\n${items.map(i => '> - ' + i).join('\n')}\n\n` : '';
     const group = sectionGroup(fam, name), title = `${group}/${storyName(name)}`, up = '../'.repeat(group.split('/').length + 1);
     mkdirSync(join(outDir, group), { recursive: true });
