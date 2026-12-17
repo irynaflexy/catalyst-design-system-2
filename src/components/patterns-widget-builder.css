@@ -70,8 +70,8 @@
 .ifs-drop-indicator{display:flex;align-items:center;pointer-events:none}
 .ifs-drop-indicator--horizontal{height:var(--size-4)}
 .ifs-drop-indicator--vertical{flex-direction:column;width:var(--size-4)}
-.ifs-drop-indicator__dot{flex:none;width:var(--size-4);height:var(--size-4);border-radius:50%;box-sizing:border-box;box-shadow:0 0 0 var(--border-width-default) var(--color-border-accent-purple)}
-.ifs-drop-indicator__line{flex:1;background:var(--color-border-accent-purple)}
+.ifs-drop-indicator__dot{flex:none;width:var(--size-4);height:var(--size-4);border-radius:50%;box-sizing:border-box;box-shadow:0 0 0 var(--border-width-default) var(--color-border-strong)} /* Q3 B (owner Dec 16): neutral, as the 9-D1 drop zone */
+.ifs-drop-indicator__line{flex:1;background:var(--color-border-strong)}
 .ifs-drop-indicator--horizontal .ifs-drop-indicator__line{height:var(--border-width-default)}
 .ifs-drop-indicator--vertical .ifs-drop-indicator__line{width:var(--border-width-default)}
 

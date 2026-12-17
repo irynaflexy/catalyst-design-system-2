@@ -277,6 +277,7 @@ Where Figma has a raw, unbound number or colour and the kit uses the nearest tok
 | `theme-light.css` · diverging data-viz 1 and 2 | one band deeper in Light (azure / rose / green / red 4 and 3) | 12-X4 B (owner Dec 16): the minor bins were under 3:1 on a light card |
 | `patterns-trace.css` · IssueSolution, IssueListItem hover and press | fill steps: hover neutral, pressed neutral-strong (list rows neutral-soft / neutral); recommended stays copper (cooper background) | 12-X5 B (owner Dec 16): Figma had no pressed state; the card set greyed the recommended card |
 | `patterns-widget-builder.css` · ResizeHandle | `--color-border-strong` (Figma white 500) | 12-X6 C (owner Dec 16): white had no Light value |
+| `patterns-widget-builder.css` · DropIndicator | `--color-border-strong` (Figma purple accent) | Q3 B (owner Dec 16): neutral, like the 9-D1 drop zone; 4.04 Dark / 4.25 Light against the board |
 | `patterns-evidence.jsx` · SourceCard source name | Tertiary S LinkButton with the external icon (Figma Tertiary S Button); a long name ends in an ellipsis | 12-C B (owner Dec 16): opening a source document is a move to it (1-L1); Figma let the name run past the card |
 | `patterns-approval.css` · ApprovalChainPanel folded | `--layout-rail-width` (Figma 84) | 12-D B (owner Dec 16): one rail width across folded panels |
 | `patterns-documents.css` · `.ifs-pin-pole__label` | no `text-shadow` | 9-P2 D (owner Dec 16): the Figma glow is removed in both themes; the outline carries the label (Light outline white) |
