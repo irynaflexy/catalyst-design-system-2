@@ -95,3 +95,4 @@ Fix the 3 items now?
 ### Applied Dec 16 (kit 2.1.1)
 - F-28: the EntityHeader title ▾ is a `titleMenu` (Activity, Duplicate, Rename) instead of `onTitleMenu`. Resolved (kit 2.1.1, F-28, owner Dec 16).
 - Not changed: P-2 (Modal saving lock) is covered by the kit's `primaryAction.loading` (K8, owner Dec 15), but K8 is outside this round's list (F-1…F-31, K4, K6, K9), so the own footer stays for now.
+- F-14: the Budget column uses `kind: 'currency'` (format { unit: 'M', decimals: 1 }) instead of its own render. Resolved (kit 2.1.1, F-14, owner Dec 16).

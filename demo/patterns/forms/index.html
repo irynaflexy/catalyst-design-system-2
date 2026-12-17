@@ -168,7 +168,7 @@ function ScreenInvestments({ height, onSettings, rows, setRows }) {
           { key: 'portfolio', title: 'Portfolio', width: 160 },
           { key: 'owner', title: 'Owner', width: 180 },
           { key: 'start', title: 'Start', width: 150, kind: 'date', type: 'custom', render: r => IFS.format.date(r.start) },
-          { key: 'budget', title: 'Budget', width: 140, kind: 'number', type: 'custom', align: 'end', render: r => IFS.format.money(r.budget, { unit: 'M', decimals: 1 }) },
+          { key: 'budget', title: 'Budget', width: 140, kind: 'currency', format: { unit: 'M', decimals: 1 } }, /* F-14 A: the kit's currency column */
         ]} />
     </div>
     <CreateDialog open={open} onClose={() => setOpen(false)} onCreated={created} names={rows.map(r => r.name)} />
