@@ -197,7 +197,7 @@ function ScreenPlan({ height }) {
             ? <IFS.Table rowHeight={52} onRowClick={r => (r.id === 'INV-4108' ? go('record') : toast(`Opening ${r.name}`))}
                 columns={[{ key: 'name', title: 'Investment', width: '1fr' }, { key: 'id', title: 'ID', width: 120 },
                   { key: 'status', title: 'Status', type: 'custom', width: 160, render: r => <IFS.Indicator type={r.status.type} size="s">{r.status.label}</IFS.Indicator> },
-                  { key: 'spend', title: 'Total spend', type: 'custom', align: 'end', width: 120, render: r => IFS.format.money(r.spend) },
+                  { key: 'spend', title: 'Total spend', kind: 'currency', width: 120 }, /* F-14 A: the kit's currency column */
                   { key: 'start', title: 'Start', type: 'custom', width: 120, render: r => IFS.format.date(r.start, { style: 'month' }) }]}
                 rows={INVESTMENTS} />
             : <IFS.RegionState cause="empty-container" heading="Scenarios" body="This view isn’t part of this prototype." />}

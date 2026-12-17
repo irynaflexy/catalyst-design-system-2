@@ -76,3 +76,4 @@ Ready to share: yes
 ### Applied Dec 16 (kit 2.1.1)
 - F-28: the record's EntityHeader uses `titleMenu` (Activity opens the Activity panel and closes System confidence, then Duplicate, Rename) instead of `onTitleMenu`. Resolved (kit 2.1.1, F-28, owner Dec 16).
 - F-1 (P-13), F-3 (P-10) came with the kit; F-2 (P-7) partly, see above. The NavBar logo now links to Home by itself (kit, owner Dec 16; nothing to change here).
+- F-14: the `#plan` table's Total spend uses `kind: 'currency'` instead of its own render. Resolved (kit 2.1.1, F-14, owner Dec 16).
