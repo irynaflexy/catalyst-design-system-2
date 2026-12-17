@@ -373,7 +373,8 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-table-sort--asc::after,.ifs-table-sort--desc::after{bottom:0.20625rem;clip-path:polygon(0 0,100% 0,50% 100%)}
 .ifs-table-sort--asc::before,.ifs-table-sort--desc::after{background:var(--color-icon)}
 /* table-filter-atom (1440:5932) */
-.ifs-table-filter{position:relative;flex:none} /* a standard ghost IconButton S (Nov 19); the applied dot sits on it */
+.ifs-table-filter{flex:none} /* TBL-FILTER (owner Dec 17): the Table header filter is the preset FilterButton (Tertiary S); applied = FilterButton's own dot (hasNew) */
+/* The hand-made applied look below is left only for the canvas header filter (canvas.jsx), not decided yet (owner Dec 17) */
 .ifs-table-filter--applied{color:var(--color-icon)}
 .ifs-table-filter--applied::after{content:"";position:absolute;right:1.5px;top:1.5px;width:var(--size-3);height:var(--size-3);border-radius:50%;background:var(--color-background-accent-purple-strong);box-shadow:0 0 0 var(--border-width-default) var(--color-surface-primary)} /* ltr: badge offset on icon art; 1.5px is geometry (half a pixel step on the icon art, no token) */
 /* table-cell-atom (1440:5941) */

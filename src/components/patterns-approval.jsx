@@ -401,7 +401,7 @@ function ApprovalChainTable({ approvers, defaultApprovers = [], onChange, stages
 
   // The USER filter uses the Table's own header funnel; the popover sits in the table card (outside the Table's sideways
   // scroll, which would clip it), under the funnel. Live: no Apply. Click outside or Esc closes it.
-  const funnel = () => cardRef.current && cardRef.current.querySelector('.ifs-table__row--header .ifs-table-filter');
+  const funnel = () => cardRef.current && cardRef.current.querySelector('.ifs-table__row--header .ifs-table-filter button'); // the FilterButton's button (TBL-FILTER)
   const closeFilter = React.useCallback((refocus) => { setFilterAt(null); if (refocus) { const f = funnel(); f && f.focus(); } }, []);
   const toggleFilter = e => {
     if (filterAt) { closeFilter(); return; }

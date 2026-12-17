@@ -831,8 +831,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
                 </button>
               ) : c.title != null && c.title !== '' ? <span className="ifs-table__th-label" title={typeof c.title === 'string' ? c.title : undefined}>{c.title}</span> : c.title}
               {hintOf(c)}
-              {c.filter && <IFS.IconButton icon="system-filter" type="ghost" size="s" label={filterName(c)} onClick={c.filter.onClick}
-                className={IFS.cx('ifs-table-filter', c.filter.applied && 'ifs-table-filter--applied')} />}
+              {c.filter && <IFS.FilterButton label={filterName(c)} hasNew={!!c.filter.applied} onClick={c.filter.onClick} className="ifs-table-filter" /* TBL-FILTER (owner Dec 17): the kit's preset FilterButton; applied = its own dot */ />}
             </div>
           );
         })}

@@ -608,7 +608,7 @@ Maximum (owner Dec 10, 6-F): exact up to 999; from 1,000 compact in the user's l
 Use: Per-column sort control; one active sort at a time, active column shows ↑/↓. No disabled state (DD-U5, owner Dec 10): a column that can't sort has no sort control; Figma's Disabled variant is dropped.
 
 ### table-filter-atom · `Table`
-Use: Per-column funnel filter, composable with tab filters.
+Use: Per-column funnel filter, composable with tab filters. The header button is the kit's preset `FilterButton` (Tertiary S; TBL-FILTER, owner Dec 17): `filter.applied` shows FilterButton's own dot (was a hand-made ghost button with a purple dot).
 `ColumnFilter` (2.0.11): everything applies at once (owner Dec 8, rule 14.5): chips on click, From / To on Enter or leaving the field, the custom period on its second click; no Apply or Reset, Clear all resets. The body scrolls under the fixed header with an edge shadow (SO-20, `maxHeight`); the filter count (and `resultCount`) is said politely (SO-21). It is `FilterPanel`'s `column` kind (one surface, SO-U5): `<FilterPanel kind="column">` takes the same props, and the `ColumnFilter` name keeps working. It filters its own column only, with no link to other filters (owner Dec 8).
 
 
