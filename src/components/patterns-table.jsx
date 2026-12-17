@@ -596,7 +596,7 @@ const ptDayMs = 864e5;
 //     sort is a temporary override ↓ → ↑ → off, rows drag to re-rank, pinned rows stay on top.
 //   defaultSort { key, dir }, filterTabs { variant: 'segmented'|'tabs', items: [{ value, label, match(row) }], defaultValue },
 //   search { placeholder, suggestions, noResults (suggestion labels), match(row, query), delay } — Cooper search over the rows,
-//   onOpen(row) (row click), onPreview(row) + previewId (eye button on hover), rowActions(row) → Menu items,
+//   onOpen(row) (row click), onPreview(row) + previewId (eye button on hover, "Preview {name}"), rowActions(row) → Menu items (⋯ "More actions for {name}", K6),
 //   follow (show icon-button-following in the actions column), onRename(row, name) (double-click the name; must be unique),
 //   collaboration: handled by columns with render → CollaborationBadge.
 //   editable (column, F-11 B, owner Dec 16) = Table's editable cells (Enter or double-click edits, Enter or blur saves, Esc cancels); the saved
@@ -846,9 +846,11 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   const hasActions = !!(onPreview || rowActions || follow);
   if (hasActions) tableCols.push({ key: '__actions', title: '', width: follow && !onPreview && !rowActions ? 48 : 76, align: 'end', type: 'custom', render: r => (
     <span className="ifs-data-table__actions" onClick={e => e.stopPropagation()}>
-      {onPreview && <IFS.IconButton icon={'eye-opened'} type="ghost" size="s" label="Open preview"
+      {/* K6 (owner Dec 15; WCAG 2.4.6, 2.5.3): the row buttons name their row; the tooltip keeps the short visible label */}
+      {onPreview && <IFS.IconButton icon={'eye-opened'} type="ghost" size="s" label={`Preview ${nameOf(r)}`} tooltip="Preview"
         className={previewId === r[rowKey] ? undefined : 'ifs-data-table__hover'} data-state={previewId === r[rowKey] ? 'hover' : undefined} onClick={() => onPreview(r)} />}
-      {rowActions && <span className="ifs-data-table__hover"><IFS.Menu more label="Row actions" items={rowActions(r, { rename: () => setEditing({ id: r[rowKey], value: String(ptText(r[(cols.find(x => x.name) || {}).key])), error: null }) })} /></span>}
+      {rowActions && <span className="ifs-data-table__hover"><IFS.Menu label={`More actions for ${nameOf(r)}`} items={rowActions(r, { rename: () => setEditing({ id: r[rowKey], value: String(ptText(r[(cols.find(x => x.name) || {}).key])), error: null }) })}
+        trigger={<IFS.IconButton type="ghost" size="s" icon="system-dots-horizont" label={`More actions for ${nameOf(r)}`} tooltip="More actions" />} /></span>}
       {follow && <FollowButton defaultFollowing={!!r.following} />}
     </span>) });
 
