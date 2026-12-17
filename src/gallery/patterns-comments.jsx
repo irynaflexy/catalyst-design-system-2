@@ -52,6 +52,18 @@ export default IFS_GALLERY;
     <Row label="interactive (hover = preview)"><CommentPin avatars={[P['Lara Green'].avatar]} preview={{ name: 'Lara Green', time: '1d ago', text: 'Should we include additional environmental objectives?' }} onClick={() => IFS.snackbar({ message: 'Pin clicked: opens the thread' })} /></Row>
   </IFS.Stack> });
 
+  // SCOPE (owner Dec 17): comments on any page area, not only a canvas
+  IFS_GALLERY.push({ name: 'CommentLayer', figma: 'kit (SCOPE, owner Dec 17; no Figma part)', render: () => React.createElement(function CommentLayerDemo() {
+    const [on, setOn] = React.useState(false);
+    const [pins, setPins] = React.useState([{ id: 'p1', x: 220, y: 64, type: 'read', avatars: [UN] }]);
+    return <IFS.Stack gap="300" style={{ width: 640 }}>
+      <div><IFS.Button type={on ? 'secondary' : 'tertiary'} size="s" iconLeft="system-comment" aria-pressed={on} onClick={() => setOn(!on)}>{on ? 'Leave comment mode' : 'Comment'}</IFS.Button></div>
+      <IFS.CommentLayer active={on} onActiveChange={setOn} pins={pins} onPlace={pt => { setPins(ps => [...ps, { id: `p${ps.length + 1}`, x: pt.x, y: pt.y, type: 'unread', avatars: [UN] }]); setOn(false); }}>
+        <IFS.Card kind="content" title="Section" style={{ minHeight: 160 }}><p className="t-body-m-regular" style={{ margin: 0 }}>Text 1</p><p className="t-body-m-regular">Text 2</p></IFS.Card>
+      </IFS.CommentLayer>
+    </IFS.Stack>;
+  }) });
+
   IFS_GALLERY.push({ name: 'CommentDrawerCard', figma: 'comment-drawer-card (1231:170874)', render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 380px)', gap: 'var(--space-400)', background: 'var(--color-surface-canvas)', padding: 'var(--space-400)', borderRadius: 'var(--radius-floating)' }}>
       {['default', 'hover', 'selected', 'focus'].map(s => ['read', 'new', 'cooper', 'resolved'].map(t => (

@@ -111,8 +111,10 @@ function LinkButton({ href, type = 'ghost', size = 'm', iconLeft, external, chil
 // AC-4: loading = the loader (system-loader 16) in place of the icon, aria-busy, clicks ignored, "{label}, loading" announced once.
 // AC-5: disabledReason (rule 9.10), as on Button: with `disabled` it stays focusable (aria-disabled), the tooltip shows the label and the
 // reason, and the reason is its description at all times (a hidden copy, aria-describedby). With no disabledReason it warns once (AC-U6, as Button).
+// tooltipBeside (FIX P-21, Dec 17): the tooltip opens beside the button (end side, else start side) instead of above it, e.g. in a
+// vertical tool group, where a bubble above would cover the next button (ToolGroup sets it).
 const IconButton = React.forwardRef(function IconButton({ icon, iconVariant, label, type = 'ghost', size = 's', shape = 'square', state, className,
-  tooltip, hotkey, tooltipColor, loading, disabled, disabledReason, onClick, ...rest }, ref) {
+  tooltip, tooltipBeside, hotkey, tooltipColor, loading, disabled, disabledReason, onClick, ...rest }, ref) {
   const own = React.useRef(null);
   const setRef = React.useCallback(n => { own.current = n; if (typeof ref === 'function') ref(n); else if (ref) ref.current = n; }, [ref]);
   const rid = 'ifs-dr-' + React.useId().replace(/:/g, '');
@@ -130,7 +132,7 @@ const IconButton = React.forwardRef(function IconButton({ icon, iconVariant, lab
         <IFS.Icon name={loading ? 'system-loader' : icon} size={16} variant={loading ? undefined : iconVariant} />
         {soft && <span id={rid} hidden>{disabledReason}</span>}
       </button>
-      {tip != null && tip !== '' && IFS.Tooltip && <IFS.Tooltip anchor={own} content={tip} hotkey={hotkey} type="bottom" arrow="center" color={tooltipColor}
+      {tip != null && tip !== '' && IFS.Tooltip && <IFS.Tooltip anchor={own} content={tip} hotkey={hotkey} type="bottom" arrow="center" color={tooltipColor} beside={tooltipBeside ? own : undefined} besideStart={tooltipBeside || undefined}
         describe={false} when={el => el.getAttribute('aria-expanded') !== 'true'} />}
     </>
   );

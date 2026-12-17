@@ -78,3 +78,8 @@
    11-P1 B (owner Dec 16): the preview text follows the pin's fill: all white on the solid unread and Cooper pins; the text roles on the read glass */
 .ifs-cpin:is(.ifs-cpin--unread,.ifs-cpin--cooper) :is(.ifs-cpin__name,.ifs-cpin__text,.ifs-cpin__time,.ifs-cpin__replies){color:var(--color-text-on-solid)}
 .ifs-cpin--cooper{--pin-fill:var(--color-cooper-background-stronger)}
+
+/* SCOPE (owner Dec 17): CommentLayer, comments on any page area */
+.ifs-comment-layer{position:relative}
+.ifs-comment-layer__pin{position:absolute;transform:translateY(-100%);z-index:var(--z-index-sticky)} /* the sharp corner on the spot; above the page content, under panels and floating surfaces */
+.ifs-comment-layer--active *{cursor:inherit} /* the comment cursor wins over links and buttons while placing */

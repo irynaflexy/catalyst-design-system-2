@@ -190,7 +190,7 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 
 /* ---------- canvas-background (1395:196712) ---------- */
 /* Figma: --color-surface-primary + --color-surface-canvas + a pattern of 4px white-5% dots (scaled 0.7, ≈20px grid). */
-.ifs-canvas{position:relative;isolation:isolate /* its own stacking context (rule 4.2) */;overflow:hidden;box-sizing:border-box;width:100%;height:100%;min-height:200px;outline:none;cursor:grab;touch-action:none; /* px: canvas area */
+.ifs-canvas{position:relative;isolation:isolate /* its own stacking context (rule 4.2) */;overflow:hidden;overflow:clip /* FIX P-19 (Dec 17): clip, so focusing a node under a panel never scrolls the canvas element (its own pan brings the node into view) */;box-sizing:border-box;width:100%;height:100%;min-height:200px;outline:none;cursor:grab;touch-action:none; /* px: canvas area */
   background-color:var(--color-surface-primary);
   background-image:radial-gradient(circle,var(--color-background-neutral-softer) 1.4px,transparent 1.6px) /* pattern dot */,
     linear-gradient(var(--color-surface-canvas),var(--color-surface-canvas));
@@ -198,6 +198,7 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
   background-position:var(--dot-x,0) var(--dot-y,0),0 0}
 .ifs-canvas--image{background-color:var(--color-background-accent-black-strong);background-size:cover;background-position:center}
 .ifs-canvas--panning{cursor:grabbing}
+.ifs-canvas--comment *{cursor:inherit} /* CM-P12: the comment cursor over nodes too while placing a comment */
 .ifs-canvas:focus-visible{box-shadow:var(--focus-ring-inset)}
 .ifs-canvas__world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0} /* ltr: canvas coordinates */
 .ifs-canvas__world>*{position:absolute}

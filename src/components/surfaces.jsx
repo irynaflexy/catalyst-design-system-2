@@ -90,7 +90,8 @@ function useSurfaceId(p) { return React.useMemo(() => `${p}-${++surfUid}`, []); 
 // time (IFS.isTruncated for a cut-off value). Default side (owner Dec 10, FB-U1): above the anchor (type "bottom", arrow at the start), below
 // it when there is no room; pass type="top" for below (a screen picks another side when the bubble would cover what people need to read).
 // beside (SC-2, owner Dec 8): an element (or a function that returns it), such as the select list: the bubble sits beside it on its end
-// side, level with the anchor, so it covers no other rows; with no room there it falls back to below / above. onBubbleHover(bool) tells a
+// side, level with the anchor, so it covers no other rows; with no room there it falls back to below / above. besideStart (FIX P-21,
+// Dec 17): with no room on the end side, try the start side before below / above (a vertical tool group at the window's end edge). onBubbleHover(bool) tells a
 // host that tracks hover itself (listen={false}) when the pointer is on the bubble, so the bubble stays hoverable (WCAG 1.4.13).
 // FB-6 (Figma refresh Dec 9): while shown, the anchored bubble adds its id to the anchor's aria-describedby (removed when it hides), except
 // when its text is the anchor's accessible name already; describe={false} turns this off (IconButton: the tooltip is its label).
@@ -123,7 +124,7 @@ function Truncate({ children, as: Tag = 'span', focusable = true, active, classN
   </>;
 }
 // listen={false}: only `active` shows it (a host that tracks hover itself); escape={false}: Esc is left to the host (a list that closes on Esc).
-function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'bottom' /* owner Dec 10 (FB-U1): above by default, as TooltipWrap (was 'top', below) */, arrow = 'left', when, active, listen = true, escape = true, className, beside, onBubbleHover,
+function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'bottom' /* owner Dec 10 (FB-U1): above by default, as TooltipWrap (was 'top', below) */, arrow = 'left', when, active, listen = true, escape = true, className, beside, besideStart, onBubbleHover,
   describe = true, id: idIn, point, delay = IFS.motionMs('--motion-duration-300', 300) }) {
   const getEl = () => (typeof anchor === 'function' ? anchor() : anchor && typeof anchor === 'object' && 'current' in anchor ? anchor.current : anchor);
   const [hover, setHover] = React.useState(false);
@@ -199,6 +200,12 @@ function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'bottom' /
           setPlace({ beside: true, rtl: rtlB, x: rtlB ? vw - L.left + gap : L.right + gap, y });
           return;
         }
+        const roomStart = rtlB ? vw - L.right - gap - edge : L.left - gap - edge;
+        if (besideStart && roomStart >= bw) {
+          const y = Math.max(edge, Math.min(r.top + r.height / 2 - bh / 2, window.innerHeight - bh - edge));
+          setPlace({ beside: true, start: true, rtl: rtlB, x: rtlB ? L.right + gap : vw - L.left + gap, y }); // measured from the far edge: rtl → left, ltr → right
+          return;
+        }
       }
       const below = type !== 'bottom';
       const flip = below ? r.bottom + gap + bh > window.innerHeight && r.top - gap - bh >= 0 : r.top - gap - bh < 0;
@@ -224,9 +231,10 @@ function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'bottom' /
     return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', calc, true); window.removeEventListener('resize', calc); };
   }, [shown, content]);
   if (!shown || typeof document === 'undefined') return null;
-  const side = place ? (place.beside ? 'end' : place.down ? 'top' : 'bottom') : (type === 'bottom' ? 'bottom' : 'top');
+  const side = place ? (place.beside ? (place.start ? 'start' : 'end') : place.down ? 'top' : 'bottom') : (type === 'bottom' ? 'bottom' : 'top');
+  const far = place && place.start ? !place.rtl : place && place.rtl; // the start-side bubble is placed from the opposite window edge
   const pos = !place ? { visibility: 'hidden', top: 0 } : { ...(place.beside || place.down ? { top: place.y } : { bottom: place.y }),
-    ...(place.rtl ? { right: place.x } /* ltr: fixed placement measured from the anchor */ : { left: place.x } /* ltr: fixed placement measured from the anchor */) };
+    ...(far ? { right: place.x } /* ltr: fixed placement measured from the anchor */ : { left: place.x } /* ltr: fixed placement measured from the anchor */) };
   return ReactDOM.createPortal(
     <span ref={bubbleRef} className="ifs-tooltip-float" style={{ position: 'fixed', zIndex: 'var(--z-index-tooltip)', ...pos }}
       onMouseEnter={() => { clearTimeout(timer.current); onBubbleHover && onBubbleHover(true); }} onMouseLeave={() => { leave(); onBubbleHover && onBubbleHover(false); }}

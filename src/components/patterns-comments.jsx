@@ -17,7 +17,7 @@ function useCmValue(value, defaultValue, onChange) {
 /* ───────────────────────────── comment-pin-organism ───────────────────────────── */
 
 // Figma: comment-pin-organism (260:47160) — key 6c7355bd…; Patterns copy 12:30494.
-// The canvas anchor of a thread. Teardrop pill (sharp bottom-left corner = the anchor point) holding up to three Avatar M.
+// The anchor of a thread: on a canvas node or, with CommentLayer, on any spot of a page (SCOPE, owner Dec 17). Teardrop pill (sharp bottom-left corner = the anchor point) holding up to three Avatar M.
 // 4+ authors: the first three faces, then a "+N" chip (11-B A, owner Dec 16). Props: type unread|read|cooper (Figma Type: blue / elevation-1 + blur / Cooper accent), avatars = [Avatar props] (1–3:
 // Figma show-2nd-avatar / show-3rd-avatar), count (number shown on one Inactive avatar instead of authors — the screens'
 // roll-up pin on a collapsed node), preview = { name, time, text, replies } (Figma State=Hover card: hover/focus shows it,
@@ -67,6 +67,8 @@ function CommentDrawerCard({ type = 'read', number, place, name, time, children,
   const [menuOpen, setMenuOpen] = React.useState(false);
   const muted = type === 'read' || type === 'resolved';
   const author = cmAvatar(avatar && (muted ? { ...avatar, type: 'inactive', src: undefined } : avatar));
+  // FIX P-11 (Dec 17): when Cooper is the author, a Cooper avatar in `avatars` isn't drawn a second time
+  const more = avatar && avatar.type === 'cooper' ? avatars.filter(a => !(a && a.type === 'cooper')) : avatars;
   const isSel = selected || state === 'selected';
   const textId = React.useId();
   return (
@@ -79,7 +81,7 @@ function CommentDrawerCard({ type = 'read', number, place, name, time, children,
         <div className="ifs-cdcard__head">
           <span className="ifs-cdcard__avatars">
             {author && <IFS.Avatar size="m" {...author} />}
-            {avatars.map((a, i) => <IFS.Avatar key={i} size="m" {...cmAvatar(a)} />)}
+            {more.map((a, i) => <IFS.Avatar key={i} size="m" {...cmAvatar(a)} />)}
           </span>
           <span className="ifs-cdcard__meta">
             {type === 'cooper' && <IFS.Indicator type="orange">{cooperLabel}</IFS.Indicator>}
@@ -211,7 +213,7 @@ function CommentsPanel({ threads = [], filter, defaultFilter = 'unresolved', onF
             return (
               <CommentDrawerCard key={t.id} role="listitem" type={type} number={t.number} place={t.place} name={mine ? `${c.name} (you)` : c.name} time={c.time}
                 avatar={{ name: c.name, ...c.avatar }} actionRequired={t.type === 'action'} selected={t.id === selectedId}
-                avatars={t.cooper ? [{ type: 'cooper' }] : []}
+                avatars={t.cooper && !(c.avatar && c.avatar.type === 'cooper') ? [{ type: 'cooper' }] : [] /* FIX P-11 (Dec 17): Cooper's avatar once when Cooper wrote it */}
                 onClick={() => onOpen && onOpen(t)} onResolve={onResolve ? () => onResolve(t) : undefined}
                 menu={[...(t.resolved ? [{ label: 'Unresolve', icon: 'arrow-back-up', onClick: () => onUnresolve && onUnresolve(t) }] : []),
                   { copy: true, onClick: () => onCopyLink && onCopyLink(t) }]}>
@@ -256,5 +258,57 @@ function useCommentThreads({ defaultThreads = [] } = {}) {
     unreadCount: threads.filter(t => t.unread && !t.resolved).length, unresolvedCount: threads.filter(t => !t.resolved).length };
 }
 
-Object.assign(IFS, { CommentPin, CommentDrawerCard, CommentCallout, CommentsPanel, useCommentThreads, searchComments });
-export { CommentPin, CommentDrawerCard, CommentCallout, CommentsPanel, useCommentThreads, searchComments };
+/* ───────────────────────────── Comment mode on any screen ───────────────────────────── */
+
+// SCOPE (owner Dec 17): comments act the same on every screen, canvas or not: comment mode, click a spot, a pin is placed there, the
+// same thread and panel. CM-P12 (Dec 17): CanvasBackground commentMode does the same on a canvas, in world coordinates.
+// commentCursor(): the CSS cursor for comment mode, the kit's cursor-comment art with its point (bottom start corner, where the pin's
+// sharp corner lands) as the hotspot; crosshair if the icon set isn't loaded.
+function commentCursor() {
+  const art = (typeof window !== 'undefined' && window.IFS_ICONS && window.IFS_ICONS['cursor-comment'] || {})['24'];
+  if (!art) return 'crosshair';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">${art}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") 3 21, crosshair`;
+}
+const CM_MODE_SAY = 'Comment mode. Click a spot, or press Enter on an item, to place a comment. Escape leaves comment mode.';
+const CM_NOT_A_SPOT = '.ifs-cpin, .ifs-ccallout, .ifs-floating, .ifs-modal, [role="dialog"], [role="menu"]';
+
+// CommentLayer (SCOPE, owner Dec 17): the comment layer over any page area (an investment record, its sections, table rows), so a pin
+// anchors to a spot on the page, not only to a canvas node. Wrap the area; it is position: relative.
+// Props: active (comment mode on: the comment cursor; a click places a pin instead of doing what it normally does), onActiveChange(false)
+//   (Esc leaves comment mode), onPlace({ x, y, target }) (x / y = px from the layer's top-left corner, plus its scroll, so the pin stays on its spot; target = the element under the click, or the focused item for Enter: the screen stores what
+//   the thread is about), pins = [{ id, x, y, ...CommentPin props }] (each drawn with its sharp corner on x / y), children.
+// Keyboard: with comment mode on, Enter on a focused item inside places the pin at the item's top-left corner. Entering comment mode is
+// announced. The comment button in the entity header (CommentButton) switches the mode, as on a canvas.
+function CommentLayer({ active, onActiveChange, onPlace, pins = [], children, className, style, ...rest }) {
+  const ref = React.useRef(null);
+  React.useEffect(() => { if (active && IFS.announce) IFS.announce(CM_MODE_SAY); }, [active]);
+  React.useEffect(() => {
+    if (!active) return undefined;
+    const key = e => { if (e.key === 'Escape' && !e.defaultPrevented && onActiveChange) { e.preventDefault(); onActiveChange(false); } };
+    document.addEventListener('keydown', key); return () => document.removeEventListener('keydown', key);
+  }, [active, onActiveChange]);
+  const at = (cx, cy) => { const r = ref.current.getBoundingClientRect(); return { x: Math.round(cx - r.left + ref.current.scrollLeft), y: Math.round(cy - r.top + ref.current.scrollTop) }; };
+  const click = e => {
+    if (!active || (e.target.closest && e.target.closest(CM_NOT_A_SPOT))) return;
+    e.preventDefault(); e.stopPropagation();
+    onPlace && onPlace({ ...at(e.clientX, e.clientY), target: e.target });
+  };
+  const keys = e => {
+    if (!active || e.key !== 'Enter' || e.target === ref.current || (e.target.closest && e.target.closest(CM_NOT_A_SPOT))) return;
+    e.preventDefault(); e.stopPropagation();
+    const r = e.target.getBoundingClientRect(); /* ltr: the pin's sharp corner is drawn bottom-left; page coordinates don't mirror */
+    onPlace && onPlace({ ...at(r.left, r.top), target: e.target });
+  };
+  return (
+    <div ref={ref} className={cmCx('ifs-comment-layer', active && 'ifs-comment-layer--active', className)} style={{ ...(active ? { cursor: commentCursor() } : null), ...style }}
+      onClickCapture={click} onKeyDownCapture={keys} {...rest}>
+      {children}
+      {pins.map(({ id, x, y, style: ps, ...p }) => <CommentPin key={id} {...p} className={cmCx('ifs-comment-layer__pin', p.className)}
+        style={{ left: x, top: y, ...ps } /* ltr: page coordinates don't mirror */} />)}
+    </div>
+  );
+}
+
+Object.assign(IFS, { CommentPin, CommentDrawerCard, CommentCallout, CommentsPanel, useCommentThreads, searchComments, CommentLayer, commentCursor });
+export { CommentPin, CommentDrawerCard, CommentCallout, CommentsPanel, useCommentThreads, searchComments, CommentLayer, commentCursor };

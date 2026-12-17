@@ -60,7 +60,7 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Loading | `Skeleton loading` in the owning component; `RegionState cause="loading"` for an unknown shape; `InlineLoading` at the end of a list or for saving | — |
 | Chart on a dashboard | `DataVizCard` + a core chart | legacy named charts |
 | Layout spacing in a screen | `Stack`, `Inline` | hand-written flex + gap |
-| Comment on a canvas object | `CommentPin` → `CommentThread` | `Tooltip` |
+| Comment on a canvas object or any spot of a page | `CommentPin` (in `CommentLayer`, or on a canvas with `CanvasBackground commentMode`) → `CommentThread` | `Tooltip` |
 
 ## Action
 
@@ -440,7 +440,7 @@ Motion: slides in from its edge over 200; slides back out in 100; reduced motion
 `actions` (node, Dec 10): header controls before the drawer's own buttons, as on `Panel` (the notification tray's "Mark all as read" + filter).
 
 ### canvas-background · `CanvasBackground`
-Use: The infinite, pannable, zoomable ground plane for map-first and node-graph views (Value framework, Explore map).
+Use: The infinite, pannable, zoomable ground plane for map-first and node-graph views (Value framework, Explore map). `commentMode` (CM-P12, owner Dec 17): the comment cursor; a click places a comment instead of panning (`onCommentPlace({ x, y, target })` in world px); Enter on a focused node places it at the node's corner, Enter on the canvas at the middle of the view; Esc calls `onCommentModeChange(false)`; announced on entry. A screen's own `onPointerDown` / `onKeyDown` run first and no longer turn off drag-to-pan (FIX P-20).
 
 Links (`CanvasConnector`, 9-L1 C, owner Dec 16): at rest `--color-border-connector` (the lowest step that passes 3:1 on the canvas), highlighted `--color-border-connector-on` (one step stronger); while a path is highlighted the others take `--color-border-connector-dimmed` (two steps lower, below 3:1 on purpose).
 `baseMap` dark | light | imagery (G3): what the map image is, so map glass picks black 40 (matches the theme) or black 85 (doesn't); an `image` with no `baseMap` is undeclared and takes the safe black 85 (rule 4.2).
@@ -868,16 +868,19 @@ Use: Input + current-user avatar; used inline on the canvas next to an anchor.
 Use: Molecule + stacked thread indicators; used at anchored threads with history.
 
 ### comment-pin-organism · `CommentPin`
-Use: Canvas anchor for a thread, attached to an entity; hover = preview only, click opens the thread. 4+ authors: three faces, then a "+N" disc (11-B, owner Dec 16). Preview text white on the unread and Cooper pins (11-P1 B).
+Use: The anchor of a thread, on a canvas node or on any spot of a page (SCOPE, owner Dec 17: comments act the same on every screen); hover = preview only, click opens the thread. 4+ authors: three faces, then a "+N" disc (11-B, owner Dec 16). Preview text white on the unread and Cooper pins (11-P1 B).
+
+### Comment layer · `CommentLayer` (kit, no Figma part)
+Use: Comments on any page area (SCOPE, owner Dec 17: an investment record, its sections, table rows; not only the canvas). Wrap the area: `active` = comment mode (the kit's `cursor-comment` cursor, `IFS.commentCursor()`); a click places a pin instead of doing what it normally does: `onPlace({ x, y, target })` (px from the layer's top-left, with its scroll; `target` = what was clicked, so the screen stores what the thread is about); Enter on a focused item places it at the item's top-left corner; Esc calls `onActiveChange(false)`; entering comment mode is announced. `pins = [{ id, x, y, ...CommentPin props }]` are drawn with their sharp corner on the spot. Same thread (`CommentThread`) and panel (`CommentsPanel`) as on a canvas; on a canvas use `CanvasBackground commentMode` (CM-P12).
 
 ### comment-popover-organism · `CommentThread`
-Use: Full thread opened in place from a pin: header (ID, ⋯, resolve ✓, ✕), replies, input docked at the bottom.
+Use: Full thread opened in place from a pin: header (ID, ⋯, resolve ✓, ✕), replies, input docked at the bottom. When Cooper replies (CM-COOP A, owner Dec 17) the thread stays the person's thread (their pin, their row in the panel); Cooper's reply is a `Comment` with Cooper's avatar (`{ name: 'Cooper', avatar: { type: 'cooper' } }`) inside it.
 
 ### comment-content-card · `Comment`
 Use: One reply inside a thread.
 
 ### comment-drawer-card · `CommentDrawerCard`
-Use: A thread entry in the Comments panel/drawer list.
+Use: A thread entry in the Comments panel/drawer list. Type `cooper`: the author, then Cooper's avatar and "Need review"; when Cooper is the author its avatar shows once (FIX P-11, Dec 17).
 
 ## Cooper (pattern page)
 

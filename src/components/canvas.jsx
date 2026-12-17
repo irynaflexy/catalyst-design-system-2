@@ -131,6 +131,7 @@ function ToolGroup({ items = [], mode = 'actions', value, defaultValue = null, o
       {items.map((it, i) => {
         const on = single && it.value === v;
         return <IFS.IconButton key={it.value != null ? String(it.value) : i} type="ghost" size="m" icon={it.icon} label={it.label}
+          tooltipBeside={orientation === 'vertical' /* FIX P-21 (Dec 17): beside, so Zoom out's tooltip never covers Zoom in */}
           disabled={it.disabled} tabIndex={i === stop ? 0 : -1} state={on ? 'pressed' : undefined} aria-pressed={single ? on : undefined}
           onFocus={() => setFocusIdx(i)}
           onClick={e => { if (single && !on) setV(it.value, it); if (it.onClick) it.onClick(e, it); }} />;
@@ -408,8 +409,12 @@ const CANVAS_PROBE_SKIP = "[aria-modal=true], .ifs-modal-layer, .ifs-overlay, .i
 // baseMap dark|light|imagery (G3, Nov 25): what the map image is, so map glass picks its fill (data-base-map; foundations/layout.css):
 // matching the theme → --color-surface-map-glass (black 40), not matching → --color-surface-overlay (black 85). With an image and no
 // baseMap the map is "undeclared" and takes the safe black 85 (user decision, Nov 25). Without an image (a node canvas) no attribute. Put the same attribute on the map container that holds the slots.
+// commentMode (CM-P12, owner Dec 17; pairs with CommentLayer on other screens, SCOPE): the comment cursor; a click places a comment instead
+// of panning: onCommentPlace({ x, y, target }) in world px (where to draw the CommentPin); Enter on a focused node places it at the node's
+// top-left corner (target = the node), Enter on the canvas itself at the middle of the view; Esc calls onCommentModeChange(false).
+// Entering comment mode is announced. Wheel and pinch still pan and zoom.
 function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zoom: 1 }, onViewChange, minZoom = 0.25, maxZoom = 2,
-  children, overlay, apiRef, summary, className, style, ...rest }) {
+  children, overlay, apiRef, summary, commentMode, onCommentPlace, onCommentModeChange, className, style, onPointerDown: ownDown, onKeyDown: ownKey, ...rest }) {
   const summaryId = 'ifs-canvas-summary-' + React.useId().replace(/:/g, '');
   const [v, setV] = useCanvasValue(view, defaultView, onViewChange);
   const vRef = React.useRef(v); vRef.current = v;
@@ -503,7 +508,20 @@ function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zo
     node.addEventListener('wheel', onWheel, { passive: false });
     return () => node.removeEventListener('wheel', onWheel);
   }, [setV, zoomAt]);
+  const toWorld = (cx, cy) => { const r = el.current.getBoundingClientRect(), cur = vRef.current; return { x: Math.round((cx - r.left - cur.x) / cur.zoom), y: Math.round((cy - r.top - cur.y) / cur.zoom) }; };
+  React.useEffect(() => { if (commentMode && IFS.announce) IFS.announce('Comment mode. Click a spot, or press Enter on a node, to place a comment. Escape leaves comment mode.'); }, [!!commentMode]);
+  React.useEffect(() => {
+    if (!commentMode) return undefined;
+    const key = e => { if (e.key === 'Escape' && !e.defaultPrevented && onCommentModeChange) { e.preventDefault(); onCommentModeChange(false); } };
+    document.addEventListener('keydown', key); return () => document.removeEventListener('keydown', key);
+  }, [commentMode, onCommentModeChange]);
   const onPointerDown = e => {
+    if (ownDown) ownDown(e); // FIX P-20 (Dec 17): a screen's own onPointerDown runs too; it no longer replaces drag-to-pan
+    if (e.defaultPrevented) return;
+    if (commentMode) { // CM-P12: a click places a comment; no pan
+      if (e.button !== 0 || e.target.closest('.ifs-cpin,.ifs-canvas__overlay,.ifs-floating')) return;
+      e.preventDefault(); onCommentPlace && onCommentPlace({ ...toWorld(e.clientX, e.clientY), target: e.target }); return;
+    }
     if (e.button !== 0 || e.target.closest('button,input,a,[role=button],[draggable=true],.ifs-canvas__overlay')) return;
     drag.current = { px: e.clientX, py: e.clientY, x: v.x, y: v.y };
     e.currentTarget.setPointerCapture(e.pointerId); setPanning(true);
@@ -511,6 +529,13 @@ function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zo
   const onPointerMove = e => { const d = drag.current; if (d) setV({ ...vRef.current, x: d.x + e.clientX - d.px, y: d.y + e.clientY - d.py }); };
   const end = () => { drag.current = null; setPanning(false); };
   const onKeyDown = e => {
+    if (ownKey) { ownKey(e); if (e.defaultPrevented) return; }
+    if (commentMode && e.key === 'Enter' && !(e.target.closest && e.target.closest('.ifs-cpin,.ifs-canvas__overlay,.ifs-floating'))) { // CM-P12: Enter places a comment
+      e.preventDefault(); e.stopPropagation();
+      if (e.target === e.currentTarget) { const r = el.current.getBoundingClientRect(); onCommentPlace && onCommentPlace({ ...toWorld(r.left + r.width / 2, r.top + r.height / 2), target: null }); }
+      else { const n = (e.target.closest && e.target.closest('.ifs-node-card')) || e.target, b = n.getBoundingClientRect(); /* ltr: world coordinates don't mirror */ onCommentPlace && onCommentPlace({ ...toWorld(b.left, b.top), target: n }); }
+      return;
+    }
     const step = 40, cur = vRef.current;
     const m = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
     if (m && e.target === e.currentTarget) { e.preventDefault(); setV({ ...cur, x: cur.x + m[0], y: cur.y + m[1] }); }
@@ -521,9 +546,10 @@ function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zo
   return (
     <div ref={el} tabIndex={0} role="application" aria-roledescription="canvas" aria-label={rest['aria-label'] || 'Canvas'}
       data-base-map={baseMap || (image ? 'undeclared' : undefined)}
-      className={IFS.cx('ifs-canvas', image && 'ifs-canvas--image', panning && 'ifs-canvas--panning', className)}
-      style={{ ...(image ? { backgroundImage: `url(${image})` } : { '--dot-size': `${tile}px`, '--dot-x': `${v.x}px`, '--dot-y': `${v.y}px` }), ...style }}
-      onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={end} onPointerCancel={end} onKeyDown={onKeyDown} {...rest}
+      className={IFS.cx('ifs-canvas', image && 'ifs-canvas--image', panning && 'ifs-canvas--panning', commentMode && 'ifs-canvas--comment', className)}
+      style={{ ...(image ? { backgroundImage: `url(${image})` } : { '--dot-size': `${tile}px`, '--dot-x': `${v.x}px`, '--dot-y': `${v.y}px` }), ...(commentMode && IFS.commentCursor ? { cursor: IFS.commentCursor() } : null), ...style }}
+      onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={end} onPointerCancel={end} onKeyDown={onKeyDown}
+      onClickCapture={commentMode ? e => { if (!e.target.closest('.ifs-cpin,.ifs-canvas__overlay,.ifs-floating')) { e.preventDefault(); e.stopPropagation(); } } /* CM-P12: the click that placed a comment doesn't also open the node */ : undefined} {...rest}
       aria-describedby={summary != null ? [rest['aria-describedby'], summaryId].filter(Boolean).join(' ') : rest['aria-describedby']}>
       {summary != null && <div id={summaryId} className="ifs-sr-only">{summary}</div>}
       <div className="ifs-canvas__world" style={{ transform: `translate(${v.x}px, ${v.y}px) scale(${v.zoom})` }}
