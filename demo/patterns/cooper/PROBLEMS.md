@@ -86,6 +86,33 @@
   - Give CooperChat a `history` prop that renders the dock.
 
 
+## Decided (Dec 17, Flexy)
+
+Built from the Patterns "Chat" flows and the DS Cooper page. The kit and the rules win where they differ from Figma.
+
+- **Chat sizes.** Bar, floating window and sidebar, as in the flows ("Expand to sidebar", "Collapse to floating window", the collapsed bar). These are CooperChat's own sizes; the page only gives them a positioned host.
+- **P-4 (option a).** Every recommendation is kept as a chat in the Recommendations smart folder, as the kit note on CooperRecommendations says, with what happened to it: applied ("Objective added. Undo it from the message at the top of the screen."), declined ("You declined it."), or undone. If a chat is open, the same line goes into it. This gives rule 8.60 its chat line while the walkthrough runs in its own window. The toast position over the recommendations window is a kit finding (unchanged).
+- **CO-U1.** Keep Ask (it opens the chat) for launch, as suggested.
+- **CO-G.** Built now where the kit allows: CO-5 (a new chat's name shows in the history row) and CO-6 (the delete confirm) are CooperHistory's own and work here. CO-1 (Jump to latest) and CO-2 (Tooltip on a cut title) need CooperChat / HistoryItem changes, so they stay as "Not in DS" boxes and kit findings (component changes are on hold). Later: CO-3, CO-4.
+- **Status.** The header's Draft status is a neutral Indicator, and the Home table shows Draft as neutral (a draft is not a warning).
+- **Other P items** (P-1, P-2, P-3, P-5 to P-13) need kit changes. They stay as written above for the DS team.
+
+### Alloy fixes done (all 5)
+- Page content is wrapped in `.ifs-page`; `.page-host` keeps only the positioned host the Cooper windows need.
+- US spelling: modernization, sectionalizing, behavior, Summarize.
+- History times through `IFS.format.relative` (older ones through `IFS.format.date`).
+- Toasts: "Objective added", "Owner assigned", "Inputs refreshed".
+- Chat line: "Objective added. Undo it from the message at the top of the screen."
+- Also: "3 frameworks · 1 draft" → "3 frameworks, 1 draft" (no middle dot).
+
+### New kit finding
+- P-14 · Table on a narrow screen (375): its scroll region can't be reached by keyboard (axe `scrollable-region-focusable`). The table needs `tabIndex={0}` and a name on its scroll wrapper. Kit change, not built here.
+
+### Checks (Dec 17)
+- axe: 0 on `#record` and `#home` in Dark and Light; `#record@375` has only P-14.
+- `node tools/color-lint.mjs` and `node tools/check-direction.mjs`: clean.
+- Flows tried: orb → bar → floating window → sidebar → close; prompt → streamed answer with steps, sources and follow-ups; history open, search, open a chat; recommendations: apply (toast with Undo, line in the Recommendations folder), decline, Undo; Draft with Cooper → field mark and Undo.
+
 ## Open questions handed to the pattern team (Dec 16)
 
 These are about how the pattern behaves or what it builds for launch, so the pattern team decides them. Each has the design system team's suggested answer as a starting point. If an answer needs a colour, token or component look to change, raise it as a proposal.
@@ -99,7 +126,7 @@ The Alloy check (skill/CHECK.md: tokens, components, accessibility, content) on 
 
 ```
 Alloy check · cooper (demo/patterns/cooper/index.html) · 2026-12-15
-Ready to share: not yet (5 to fix)
+Ready to share: not yet (5 to fix) → fixed Dec 17, see "Decided"
 
 1 Tokens         0 to fix · 2 layout sizes (fine)
 2 Components     1 to fix · 6 gaps in the design system
@@ -151,4 +178,3 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#record`, `#h
 - P-1's suggested toast "Thanks — this helps Cooper improve" uses an em dash in a sentence (rule 8.40: em dash only for a missing value) → "Thanks, this helps Cooper improve" if it's adopted.
 - P-11 lists contrast of the Cooper button in Light as not checked: axe found no contrast failure on it in Light.
 
-Fix the 5 items now?
