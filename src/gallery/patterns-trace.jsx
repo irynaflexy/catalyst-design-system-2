@@ -142,7 +142,7 @@ export default IFS_GALLERY;
     return <Screen label="System confidence">
       <ReviewShell status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
         actions={<><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton />
-          <IFS.Button type="primary" size="s" onClick={() => { if (!c.allResolved) { const n = c.showFirstOpen(); IFS.announce && IFS.announce(IFS.format.plural(n, { one: '# item needs attention before sending', other: '# items need attention before sending' })); return; } IFS.toast({ title: 'Sent for approval' }); }}>Send for approval</IFS.Button></>}
+          <IFS.Button type="primary" size="s" onClick={() => { if (!c.allResolved) { const n = c.showFirstOpen(); IFS.announce && IFS.announce(IFS.format.plural(n, { one: '# item needs attention before sending', other: '# items need attention before sending' })); return; } IFS.snackbar({ message: 'Sent for approval' }); }}>Send for approval</IFS.Button></>}
         panel={<div style={{ height: '100%' }}><SystemConfidence controller={c} onEvidence={noop} /></div>} />
     </Screen>;
   }
@@ -162,7 +162,7 @@ export default IFS_GALLERY;
   const SOCIAL = ['DAC customer reach', 'Affordability burden', 'Worker safety', 'Public safety', 'Community engagement'];
   function TraceScreen({ issues }) {
     const [shown, setShown] = useState(true);
-    const c = useIssueReport({ issues, kinds: TRACE_KINDS, onResolvedAll: () => { setShown(false); IFS.toast({ title: 'All issues resolved' }); } });
+    const c = useIssueReport({ issues, kinds: TRACE_KINDS, onResolvedAll: () => { setShown(false); IFS.snackbar({ message: 'All issues resolved' }); } });
     return <Screen label="Trace report">
       <IFS.AppShell height={900}
         navBar={<IFS.NavBar stages={STAGES} defaultValue="value" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} />}
@@ -178,7 +178,7 @@ export default IFS_GALLERY;
             {SOCIAL.map((t, i) => <div key={t} style={{ position: 'absolute', left: 760, top: 60 + i * 100 }}>
               <IFS.NodeCard type="subnode" title={t} selected={t === 'Community engagement' && shown} /></div>)}
           </IFS.CanvasBackground>
-          {shown && <div style={{ position: 'absolute', top: 12, right: 12 }}><TraceReport controller={c} onUndo={() => { setShown(false); IFS.toast({ title: 'Change undone' }); }} /></div>}
+          {shown && <div style={{ position: 'absolute', top: 12, right: 12 }}><TraceReport controller={c} onUndo={() => { setShown(false); IFS.snackbar({ message: 'Change undone' }); }} /></div>}
         </div>
       </IFS.AppShell>
     </Screen>;
@@ -228,8 +228,8 @@ export default IFS_GALLERY;
       <ReviewShell stage={3} user="IG" status={ind} panel={panel}
         actions={<><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton />
           <IFS.Button type="tertiary" size="s">Approval chain</IFS.Button>
-          <IFS.SplitButton disabled={status !== 'pending'} onClick={() => { setStatus('approved'); IFS.toast({ title: 'Framework approved' }); }}
-            items={[{ label: 'Request revisions', description: 'Send it back to the author to revise.', onClick: () => { setStatus('revision'); IFS.toast({ title: 'Revisions requested', description: 'Sent back to Jordan Price. They see your comment in the activity log.' }); } }]}>Approve</IFS.SplitButton></>} />
+          <IFS.SplitButton disabled={status !== 'pending'} onClick={() => { setStatus('approved'); IFS.snackbar({ message: 'Framework approved' }); }}
+            items={[{ label: 'Request revisions', description: 'Send it back to the author to revise.', onClick: () => { setStatus('revision'); IFS.snackbar({ message: 'Revisions requested. Sent back to Jordan Price. They see your comment in the activity log.' }); } }]}>Approve</IFS.SplitButton></>} />
     </Screen>;
   }
 }

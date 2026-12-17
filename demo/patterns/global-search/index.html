@@ -296,7 +296,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
   }
   const flat = sections.flatMap(s => s.rows);
   const openRecord = (r, newTab) => {
-    IFS.toast({ title: newTab ? `${r.name} opened in a new tab` : `Opening ${r.name}` });
+    IFS.snackbar({ message: newTab ? `${r.name} opened in a new tab` : `Opening ${r.name}` });
     setRecent(l => [r, ...l.filter(x => x !== r)].slice(0, 6));
     if (q.trim()) setSearches(s => [q.trim(), ...s.filter(x => x !== q.trim())].slice(0, 5));
     if (!newTab) { onClose(true); reset(); }
@@ -387,7 +387,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
 
               {q.trim() && type !== 'all' && res.state === 'done' && list.length > 0 && <div className="gs__line" style={{ justifyContent: 'space-between' }}>
                 <span className="t-label-m-medium">{`${list.length} result${list.length > 1 ? 's' : ''}`}</span>
-                {TYPE[type].home && <IFS.LinkButton size="s" href={`#view-all-${type}`} onClick={e => { e.preventDefault(); IFS.toast({ title: `Opening ${TYPE[type].label} in ${TYPE[type].home} with this search` }); onClose(false); }}>{`View all in ${TYPE[type].home}`}</IFS.LinkButton>}
+                {TYPE[type].home && <IFS.LinkButton size="s" href={`#view-all-${type}`} onClick={e => { e.preventDefault(); IFS.snackbar({ message: `Opening ${TYPE[type].label} in ${TYPE[type].home} with this search` }); onClose(false); }}>{`View all in ${TYPE[type].home}`}</IFS.LinkButton>}
               </div>}
 
               {sections.map((s, si) => {
@@ -442,16 +442,16 @@ function App() {
   const close = refocus => { setOpen(false); if (refocus) setTimeout(() => { const b = document.querySelector('[data-global-search]'); b && b.focus(); }, 0); };
   return <>
     <IFS.AppShell height={vh} title="Home"
-      navBar={<IFS.NavBar stages={STAGES} defaultValue="home" onChange={() => IFS.toast({ title: 'Other stages aren’t part of this prototype' })}
-        onSearch={() => setOpen(o => !o)} onSettings={() => setSettings(true)} onNotifications={() => IFS.toast({ title: 'Notifications are their own pattern' })}
+      navBar={<IFS.NavBar stages={STAGES} defaultValue="home" onChange={() => IFS.snackbar({ message: 'Other stages aren’t part of this prototype' })}
+        onSearch={() => setOpen(o => !o)} onSettings={() => setSettings(true)} onNotifications={() => IFS.snackbar({ message: 'Notifications are their own pattern' })}
         hasNotifications user={{ initials: 'AR', name: 'Alex Rivera' }} />}
-      cooper={{ prompts: ['Brief me', 'What needs my input first?'], onPrompt: l => IFS.toast({ title: `Asked Cooper: ${l}` }), onCooper: () => IFS.toast({ title: 'Opening Cooper' }) }}>
+      cooper={{ prompts: ['Brief me', 'What needs my input first?'], onPrompt: l => IFS.snackbar({ message: `Asked Cooper: ${l}` }), onCooper: () => IFS.snackbar({ message: 'Opening Cooper' }) }}>
       <div className="pg">
         <IFS.Stack gap="page-gap">
           <IFS.PageHeader title="Your priorities" description="Press / or the search button to search everything" />
           <div className="ifs-grid">
             {[['Harbor substation protection', 'Waiting for your approval', 'Due Friday'], ['Coastal flood exposure', 'Study finished with 4 new risks', 'Today'], ['FY28 Strategy framework', 'Draft ready for review', 'Dec 18']]
-              .map(([t, d, m]) => <IFS.Card kind="content" key={t} className="ifs-span-4" title={t} description={d} meta={m} onClick={() => IFS.toast({ title: `Opening ${t}` })} />)}
+              .map(([t, d, m]) => <IFS.Card kind="content" key={t} className="ifs-span-4" title={t} description={d} meta={m} onClick={() => IFS.snackbar({ message: `Opening ${t}` })} />)}
           </div>
         </IFS.Stack>
       </div>

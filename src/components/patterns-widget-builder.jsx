@@ -318,7 +318,7 @@ const WIDTH_CSS = {
 // Pattern: WidgetBoard — widgets on a 3-column grid in rows of 1–3, with the Widget Builder rules:
 // Auto / Fill widths (1/3 · 1/2 · 2/3 · 3/3), same height in a row, resize by edge handles (snap, limits, reflow),
 // drag & drop by ⋮⋮ (indicator line → drop zone after 300 ms, blocked rows with tooltips, Esc cancels), ⋮ menu
-// (Move, Resize S/M/L, Share, Remove), toast with Undo. A dashboard is one untitled section; a report has many titled sections.
+// (Move, Resize S/M/L, Share, Remove), snackbar with Undo (TOAST-P). A dashboard is one untitled section; a report has many titled sections.
 // Props:
 //   value / defaultValue / onChange(layout) — layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] }
 //   widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare } }
@@ -326,7 +326,7 @@ const WIDTH_CSS = {
 //     kind 'metrics' renders render() without a frame (a stat-cards block: 3/3, no handle, not draggable).
 //   editable (Draft; default true: handles, ⋮⋮ and menus). During every drag both show at once: the raised ghost card follows
 //   the pointer (source faded to 30%) and the "Drop here to place" zone marks the current drop target.
-//   moveMessage(widget) / removeMessage(widget) → toast title, onRemove(id), external = { id, kind, title, pointer } to drop
+//   moveMessage(widget) / removeMessage(widget) → snackbar message, onRemove(id), external = { id, kind, title, pointer } to drop
 //   a widget that comes from outside (Widgets drawer), onExternalDrop(id, placed:boolean).
 // Imperative-free: everything is state; undo restores the previous layout.
 function WidgetBoard({ value, defaultValue, onChange, widgets, editable = true, moveMessage, removeMessage,
@@ -369,7 +369,7 @@ function WidgetBoard({ value, defaultValue, onChange, widgets, editable = true, 
     const prev = layout;
     animate.current = true;
     set(l);
-    if (toast) IFS.toast({ title: toast, secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { animate.current = true; set(prev); } } });
+    if (toast) IFS.snackbar({ message: toast, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { animate.current = true; set(prev); } } });
   };
 
   /* ---------- geometry snapshot (taken when a drag starts; the layout doesn't move during phase 1) ---------- */
@@ -461,7 +461,7 @@ function WidgetBoard({ value, defaultValue, onChange, widgets, editable = true, 
       commit(next, msg);
       if (d.external && onExternalDrop) onExternalDrop(d.id, true);
     } else {
-      // Cancel: the ghost flies back (≈200 ms), nothing changes, no toast.
+      // Cancel: the ghost flies back (≈200 ms), nothing changes, no snackbar.
       setDrag(null);
       if (!d.external) { setFlyBack({ ...d }); setTimeout(() => setFlyBack(null), IFS.motionMs('--motion-duration-200', 200) + 20 /* the glide plus a frame */); }
       if (d.external && onExternalDrop) onExternalDrop(d.id, false);
@@ -591,7 +591,7 @@ function WidgetBoard({ value, defaultValue, onChange, widgets, editable = true, 
     return [
       { label: 'Move', icon: 'system-drag-and-drop', items: moves },
       { label: 'Resize', icon: 'arrow-horizontal-expand', items: sizes },
-      { label: 'Share', icon: 'chat-share', onClick: () => IFS.toast({ title: `Link to “${w.title}” copied` }) },
+      { label: 'Share', icon: 'chat-share', onClick: () => IFS.snackbar({ message: `Link to “${w.title}” copied` }) },
       { label: 'Remove', icon: 'system-trash-delete', onClick: () => {
         commit(E.remove(layout, id), removeMessage ? removeMessage(w) : `"${w.title}" widget removed`);
         onRemove && onRemove(id);

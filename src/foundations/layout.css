@@ -224,10 +224,10 @@
 [data-base-map="dark"]{--map-glass:var(--color-surface-map-glass)} /* Dark theme; in Light a light base map is the matching one (theme-light.css) */
 /* A map container (.ifs-slots) that declares nothing, itself or on a container around it, is undeclared too: black 85 (rule 4.2; audit Nov 30) */
 .ifs-slots:not([data-base-map]):not(:not(html)[data-base-map] *){--map-glass:var(--color-surface-overlay)}
-:is(:not(html)[data-base-map],.ifs-slots) :is(.ifs-floating-bar,.ifs-map-cluster,.ifs-chat-panel:not(.ifs-cooper-dock > .ifs-chat-panel),.ifs-drawer,.ifs-popover,.ifs-snackbar){background-color:var(--map-glass)} /* .ifs-drawer: 3-C2 + 3-C3 (owner Dec 8, keeps G3) */
+:is(:not(html)[data-base-map],.ifs-slots) :is(.ifs-floating-bar,.ifs-map-cluster,.ifs-chat-panel:not(.ifs-cooper-dock > .ifs-chat-panel),.ifs-drawer,.ifs-popover,.ifs-snackbar,.ifs-snackbar-bar){background-color:var(--map-glass)} /* .ifs-drawer: 3-C2 + 3-C3 (owner Dec 8, keeps G3) */
 /* On <html> (IFS.setBaseMap) it reaches only the toast stack, which lives outside the map container; other popovers and menus on the
    page keep their own glass. */
-html[data-base-map] .ifs-snackbar-stack .ifs-snackbar{background-color:var(--map-glass)}
+html[data-base-map] :is(.ifs-snackbar-stack .ifs-snackbar,.ifs-snackbar-bar){background-color:var(--map-glass)}
 /* S s1 (Dec 17): the level 2 glass carries a white 8 layer (a background image); map glass has none, so the surfaces above drop it on a map */
 :is(:not(html)[data-base-map],.ifs-slots) :is(.ifs-floating-bar,.ifs-drawer,.ifs-popover,.ifs-snackbar,.ifs-snackbar-bar),html[data-base-map] :is(.ifs-snackbar-stack .ifs-snackbar,.ifs-snackbar-bar){background-image:none}
 @media (forced-colors: active){[data-base-map]{--map-glass:Canvas}} /* glass turns solid in forced colours (rule 9.13) */

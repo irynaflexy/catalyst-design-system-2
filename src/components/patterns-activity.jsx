@@ -248,8 +248,8 @@ function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, appro
   React.useEffect(() => {
     if (!isOpen || layout === 'static') return undefined;
     const key = e => { if (e.key === 'Escape' && !e.defaultPrevented && !restoreOf && !(ref.current && ref.current.contains(document.activeElement) && document.activeElement.closest('[role=combobox],[role=menu],input'))) { e.preventDefault() /* handled (A11Y M1, Dec 1) */; setOpen(false); } };
-    // over panel (rule 3.18): no scrim, so a click outside closes it; menus, modals and toasts it opened don't count as outside
-    const down = e => { if (!restoreOf && ref.current && !ref.current.contains(e.target) && !(e.target.closest && e.target.closest('.ifs-floating,.ifs-modal,.ifs-overlay,.ifs-snackbar-stack,[role="dialog"],[role="menu"],[role="listbox"]'))) setOpen(false); };
+    // over panel (rule 3.18): no scrim, so a click outside closes it; menus, modals, toasts and snackbars it opened don't count as outside
+    const down = e => { if (!restoreOf && ref.current && !ref.current.contains(e.target) && !(e.target.closest && e.target.closest('.ifs-floating,.ifs-modal,.ifs-overlay,.ifs-snackbar-stack, .ifs-snackbar-host,[role="dialog"],[role="menu"],[role="listbox"]'))) setOpen(false); };
     document.addEventListener('keydown', key); document.addEventListener('pointerdown', down, true);
     return () => { document.removeEventListener('keydown', key); document.removeEventListener('pointerdown', down, true); };
   }, [isOpen, layout, restoreOf]);
@@ -270,7 +270,7 @@ function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, appro
     const next = list.map(v => (v.id === ren.id ? { ...v, title: name } : v));
     setList(next);
     onRename && onRename(prev, name, prev.title);
-    IFS.toast && IFS.toast({ title: `Version renamed to “${name}”`, primaryAction: { label: 'Undo', onClick: () => setList(list) } });
+    IFS.snackbar && IFS.snackbar({ message: `Version renamed to “${name}”`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => setList(list) } });
     return true;
   };
   const currentV = list.find(v => v.current);

@@ -10,7 +10,7 @@ export default IFS_GALLERY;
   const Row = ({ label, children, top }) => <div className="g-row" style={top ? { alignItems: 'flex-start' } : null}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const USER = { initials: 'JP', name: 'J. Parker' };
   const STAGES = ['Home', 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l => ({ value: l.toLowerCase(), label: l }));
-  const toast = title => IFS.toast && IFS.toast({ title });
+  const toast = title => IFS.snackbar && IFS.snackbar({ message: title });
 
   /* ───────────────────────── notification tray ───────────────────────── */
 

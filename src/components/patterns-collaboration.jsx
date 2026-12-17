@@ -459,13 +459,13 @@ function CollaboratorsPanel({ controller: c, open, defaultOpen, onOpenChange, tr
     </span>
   );
 }
-// Closes on a mousedown outside its child, unless the click lands in a modal, a toast or a portalled list (they belong to the flow).
+// Closes on a mousedown outside its child, unless the click lands in a modal, a toast, a snackbar or a portalled list (they belong to the flow).
 function OutsideClose({ onClose, children }) {
   const ref = React.useRef(null);
   React.useEffect(() => {
     const h = e => {
       const t = e.target;
-      if (!ref.current || ref.current.contains(t) || (t.closest && t.closest('.ifs-modal-layer, .ifs-modal, .ifs-overlay, .ifs-snackbar-stack, .ifs-floating, .ifs-collab-anchor'))) return;
+      if (!ref.current || ref.current.contains(t) || (t.closest && t.closest('.ifs-modal-layer, .ifs-modal, .ifs-overlay, .ifs-snackbar-stack, .ifs-snackbar-host, .ifs-floating, .ifs-collab-anchor'))) return;
       onClose();
     };
     document.addEventListener('mousedown', h);
@@ -476,7 +476,7 @@ function OutsideClose({ onClose, children }) {
 
 // ───────────────────────────── CollaboratorsMenu ─────────────────────────────
 // Pattern component: the drop-in for EntityHeader actions. CollaboratorsButton + CollaboratorsPanel + invite / edit-brief / remove
-// modals + the push toast, all wired to one useCollaboration controller.
+// modals + the push snackbar, all wired to one useCollaboration controller.
 // Props: controller, defaultOpen, open / onOpenChange.
 function CollaboratorsMenu({ controller: c, open, defaultOpen = false, onOpenChange }) {
   const [isOpen, setOpen] = useCtl(open, defaultOpen, onOpenChange);
@@ -487,7 +487,7 @@ function CollaboratorsMenu({ controller: c, open, defaultOpen = false, onOpenCha
       onInvite={p => setModal({ kind: 'invite', person: p })}
       onOpen={p => p.status !== 'owner' && setModal({ kind: 'edit', person: p })}
       onRemove={p => setModal({ kind: 'remove', person: p })}
-      onPush={p => { c.push(p.id); IFS.toast && IFS.toast({ title: 'Reminder sent', description: 'You can send another in 24 hours.' }); }} />
+      onPush={p => { c.push(p.id); IFS.snackbar && IFS.snackbar({ message: 'Reminder sent. You can send another in 24 hours.' }); }} />
     <InviteCollaboratorModal open={modal && (modal.kind === 'invite' || modal.kind === 'edit')} person={modal && modal.person}
       mode={modal && modal.kind === 'edit' ? 'edit' : 'invite'}
       defaultAccess={(modal && modal.person.access) || 'editor'}

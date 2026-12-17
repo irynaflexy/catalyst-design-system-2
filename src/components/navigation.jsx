@@ -952,7 +952,7 @@ const shellSizeOf = w => SHELL_SIZES.find(([min]) => w >= min * rootPx() / 16)[1
 function useShellDismiss(ref, active, onDismiss) {
   React.useEffect(() => {
     if (!active) return undefined;
-    const down = e => { if (ref.current && !ref.current.contains(e.target) && !(e.target.closest && e.target.closest('.ifs-floating,.ifs-modal,[role="dialog"]'))) onDismiss(); };
+    const down = e => { if (ref.current && !ref.current.contains(e.target) && !(e.target.closest && e.target.closest('.ifs-floating,.ifs-modal,[role="dialog"],.ifs-snackbar-stack,.ifs-snackbar-host'))) onDismiss(); }; // a toast or snackbar (Undo) is not outside
     const key = e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault() /* handled (A11Y M1, Dec 1) */; onDismiss(); } };
     document.addEventListener('pointerdown', down, true); document.addEventListener('keydown', key);
     return () => { document.removeEventListener('pointerdown', down, true); document.removeEventListener('keydown', key); };

@@ -31,7 +31,8 @@ function initialTheme() { const m = location.hash.match(/~(dark|light)/); if (m)
 IFS.setTheme(initialTheme());
 const dm = location.hash.match(/~(spacious|comfortable|compact)/); if (dm) IFS.setDensity(dm[1]);
 const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
-const toast = (title, more) => IFS.toast({ title, ...more });
+// TOAST-P (Dec 17): feedback on the person's own action = the kit snackbar (one line, the action at the end, only the latest shows)
+const toast = (title, more = {}) => IFS.snackbar({ message: more.description ? `${title}. ${more.description}` : title, action: more.primaryAction || more.secondaryAction });
 
 const STAGES = [
   { value: 'home', label: 'Home' }, { value: 'value', label: 'Value', href: '#library' }, { value: 'explore', label: 'Explore' },

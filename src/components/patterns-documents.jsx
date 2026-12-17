@@ -265,8 +265,9 @@ function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, edi
     if (idx < 0) return;
     setDocs(ds => ds.filter(d => d.id !== doc.id));
     onRemove && onRemove(doc);
-    // The one toast (rule 14.12): IFS.toast times it, announces it once and replaces any other action toast (newest wins).
-    IFS.toast({ title: 'Document removed', secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up',
+    // The result of the person's own action = a snackbar (TOAST-P, Dec 17): IFS.snackbar times it (rule 14.12), announces it once and
+    // replaces the one on screen (only the latest shows).
+    IFS.snackbar({ message: 'Document removed', action: { label: 'Undo', iconLeft: 'arrow-back-up',
       onClick: () => setDocs(ds => { const n = [...ds]; n.splice(Math.min(idx, n.length), 0, doc); return n; }) } });
   }, [onRemove]);
 
@@ -476,8 +477,8 @@ function DocumentsDropArea({ controller: c, children, className, style, ...rest 
 // Errors = an error ToastNotification (A17, Dec 9: status="error", the icon before the title; was an error Alert floating in the stack); they keep role=alert,
 // don't auto-dismiss and close on ✕ or on the user's next action.
 // "Several files, some rejected" adds "See details" (a modal listing each rejected file and why).
-// Removal = snackbar-organism "Document removed" + Undo through IFS.toast: the one toast timing (rule 14.12: at least
-// 10 s, then until the next command; hover / focus hold it), announced once, and it replaces any other action toast; ✕ dismisses.
+// Removal = a Snackbar "Document removed" + Undo through IFS.snackbar (TOAST-P, Dec 17: the result of the person's own action, bottom
+// centre): the one timing (rule 14.12: at least 10 s, then until the next command; hover / focus hold it), announced once; only the latest shows.
 // Props: controller, top (px from the window top; default = the bottom of the page or Explore header, IFS.floatTop()). C3: one place with the toast stack.
 function DocumentsFeedback({ controller: c, top }) {
   const ref = React.useRef(null);
@@ -488,7 +489,7 @@ function DocumentsFeedback({ controller: c, top }) {
     let armed = false;
     const t = setTimeout(() => { armed = true; }, 0);
     const next = e => {
-      if (!armed || (ref.current && ref.current.contains(e.target)) || (e.target.closest && e.target.closest('.ifs-modal, .ifs-snackbar-stack__more'))) return; // F-4 A: opening the folded toasts is not a next action
+      if (!armed || (ref.current && ref.current.contains(e.target)) || (e.target.closest && e.target.closest('.ifs-modal, .ifs-snackbar-stack__more, .ifs-snackbar-host'))) return; // F-4 A: opening the folded toasts is not a next action
       alerts.forEach(a => c.dismiss(a.id));
     };
     document.addEventListener('pointerdown', next, true); document.addEventListener('keydown', next, true);

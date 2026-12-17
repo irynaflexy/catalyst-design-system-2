@@ -86,7 +86,7 @@ export default IFS_GALLERY;
 
   IFS_GALLERY.push({ name: 'SplitButton', figma: 'header-pattern main action [patterns] (138:291660)', render: () => (<>
     <Row label="states">
-      <SplitButton onClick={() => IFS.toast({ title: 'Approve clicked' })} items={[{ label: 'Request revisions', description: 'Send it back to the author to revise.', onClick: () => IFS.toast({ title: 'Revisions requested', description: 'Sent back to Jordan Price.' }) }]}>Approve</SplitButton>
+      <SplitButton onClick={() => IFS.snackbar({ message: 'Approve clicked' })} items={[{ label: 'Request revisions', description: 'Send it back to the author to revise.', onClick: () => IFS.snackbar({ message: 'Revisions requested. Sent back to Jordan Price.' }) }]}>Approve</SplitButton>
       <SplitButton disabled disabledReason={false} iconLeft="system-check" items={[{ label: 'Request revisions' }]}>Approved</SplitButton>
       <SplitButton disabled disabledReason={false} iconLeft="system-check">Revisions requested</SplitButton>
       <SplitButton type="secondary" onClick={() => {}}>Publish</SplitButton>
@@ -192,13 +192,13 @@ export default IFS_GALLERY;
     const reset = () => { setChain(REVIEWER_CHAIN); setDecision(null); setChainMode(null); setModal(null); setNote(''); };
     const approve = () => {
       setModal(null); setDecision('approved'); setMine({ status: 'success' });
-      IFS.toast({ title: 'Framework approved', secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setDecision(null); setMine({ status: 'empty' }); } } });
+      IFS.snackbar({ message: 'Framework approved', action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setDecision(null); setMine({ status: 'empty' }); } } });
     };
     const requestInfo = () => {
       const text = note.trim();
       setModal(null); setDecision('info'); setChainMode(null); setMine({ status: 'revisions', comment: text });
-      IFS.toast({ title: 'Revisions requested', description: 'Sent back to Jordan Price. Status: Needs revision.',
-        secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setDecision(null); setMine({ status: 'empty', comment: undefined }); } } });
+      IFS.snackbar({ message: 'Revisions requested. Sent back to Jordan Price. Status: Needs revision.',
+        action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setDecision(null); setMine({ status: 'empty', comment: undefined }); } } });
     };
     const mainAction = decision === 'approved' ? <SplitButton disabled iconLeft="system-check" items={[{ label: 'Request revisions' }]}>Approved</SplitButton>
       : decision === 'info' ? <SplitButton disabled iconLeft="system-check">Revisions requested</SplitButton>
@@ -258,11 +258,11 @@ export default IFS_GALLERY;
     const sendAgain = () => {
       setModal(null); setPhase('pending');
       setChain(chain.map(a => (a.id === 'jp' ? a : { ...a, status: 'empty', action: undefined, pushedAt: undefined })));
-      IFS.toast({ title: 'Sent for review', description: 'Reviewers can now see the current state and give feedback.' });
+      IFS.snackbar({ message: 'Sent for review. Reviewers can now see the current state and give feedback.' });
     };
     const publish = () => {
       setModal(null); setPhase('active');
-      IFS.toast({ title: 'Q1 2026 Enterprise Framework is now active. Re-scoring 1,621 investments.' });
+      IFS.snackbar({ message: 'Q1 2026 Enterprise Framework is now active. Re-scoring 1,621 investments.' });
     };
     const table = <ApprovalChainTable approvers={chain} onChange={setChain} currentUserId="jp" ownerId="jp" view={mode} />;
     const action = phase === 'shaping' || status === 'revisions'

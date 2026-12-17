@@ -54,7 +54,7 @@ export default IFS_GALLERY;
         ))}
       </IFS.Inline>
       <Row label="size s (28, explore-header)"><CooperSearch size="s" width={248} placeholder="Search" /><CooperSearch size="s" width={248} defaultValue="Northgate" /></Row>
-      <Row label="live, with suggestions"><div style={{ height: 300 }}><CooperSearch placeholder="Search ideas" suggestions={QUESTIONS} onSubmit={v => IFS.toast({ title: `Asked: ${v}` })} /></div></Row>
+      <Row label="live, with suggestions"><div style={{ height: 300 }}><CooperSearch placeholder="Search ideas" suggestions={QUESTIONS} onSubmit={v => IFS.snackbar({ message: `Asked: ${v}` })} /></div></Row>
     </>;
   } });
 
@@ -225,7 +225,7 @@ export default IFS_GALLERY;
     const [preview, setPreview] = React.useState(null);
     const [page, setPage] = React.useState('ideas');
     const [loading, setLoading] = React.useState(false);
-    const open = r => IFS.toast({ title: `Opening ${r.name}` });
+    const open = r => IFS.snackbar({ message: `Opening ${r.name}` });
     return (
       <Screen>
         <BuildShell
@@ -233,7 +233,7 @@ export default IFS_GALLERY;
           <IFS.PageHeader title="Build" actions={<IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>}
             tabs={{ size: 'l', items: [{ value: 'ideas', label: 'Idea Pad' }, { value: 'inv', label: 'Investments' }], value: page,
               onChange: v => { setPage(v); setLoading(true); setTimeout(() => setLoading(false), 1200); } }} />
-          <DataTable variant="ranked" rows={rows} onRowsChange={setRows} columns={ideaCols(r => IFS.toast({ title: `Opening ${r.collab.label.toLowerCase()} on ${r.name}` }))}
+          <DataTable variant="ranked" rows={rows} onRowsChange={setRows} columns={ideaCols(r => IFS.snackbar({ message: `Opening ${r.collab.label.toLowerCase()} on ${r.name}` }))}
             filterTabs={ideaTabs} search={{ placeholder: 'Search ideas', suggestions: QUESTIONS, noResults: ['Cedar Park', 'Birchwood', 'Northgate Full Replacement'] }}
             onOpen={open} onPreview={setPreview} previewId={preview && preview.id} rowActions={ideaActions} loading={loading}
             configurable={{ suggestions: SUGGESTED_COLS }} />
@@ -279,7 +279,7 @@ export default IFS_GALLERY;
               pageTop={{ title: 'Value framework', actions: <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button> }}
               filterTabs={{ variant: 'tabs', items: [{ value: 'all', label: 'All' }, ...['Active', 'Pending approval', 'Archived', 'Draft'].map(s => ({ value: s, label: s === 'Pending approval' ? 'Pending approval' : s, match: r => r.status.label === s }))] }}
               search={{ placeholder: 'Search value frameworks', suggestions: ['Which frameworks are waiting on my approval?', 'What changed between v13 and v14?'], noResults: ['Value Framework v14', 'Reliability 2025'] }}
-              onOpen={r => IFS.toast({ title: `Opening ${r.name}` })} onRename={() => {}} rowActions={fwActions}
+              onOpen={r => IFS.snackbar({ message: `Opening ${r.name}` })} onRename={() => {}} rowActions={fwActions}
               columns={[
                 { key: 'name', title: 'Value framework', name: true, width: '1fr', filter: false },
                 { key: 'status', title: 'Status', width: 200, type: 'custom', filterValue: r => r.status.label,
@@ -357,7 +357,7 @@ export default IFS_GALLERY;
         </Cell>
         <Cell title="Child rows and sticky header: expandable and stickyHeader (rows scroll inside maxHeight) pass through to Table (K4, owner Dec 15)" w={1100}>
           <DataTable rows={[{ ...DEPS[5], children: DEPS.slice(0, 3) }, { ...DEPS[6], children: DEPS.slice(3, 5) }, ...DEPS.slice(7)]} expandable defaultExpanded={[DEPS[5].id]}
-            stickyHeader maxHeight={320} onOpen={r => IFS.toast({ title: `Opening ${r.name}` })}
+            stickyHeader maxHeight={320} onOpen={r => IFS.snackbar({ message: `Opening ${r.name}` })}
             columns={[{ key: 'name', title: 'Investment', name: true, width: '1fr', code: r => r.code, filter: false },
               { key: 'type', title: 'Dependency type', width: 180, type: 'custom', render: r => <IFS.Badge color="white" size="m">{r.type}</IFS.Badge> },
               { key: 'cost', title: 'Cost', width: 100, kind: 'number', step: 0.1, type: 'custom', render: r => IFS.format.money(r.cost * 1e6, { unit: 'M', decimals: 1 }) }]} />
@@ -378,17 +378,17 @@ export default IFS_GALLERY;
       <IFS.Stack gap="600" style={{ width: 1100 }}>
         <Cell title="Tick rows (or the header box for every row shown); the batch bar replaces the toolbar; Cancel or Esc clears" w={1100}>
           <DataTable variant="standard" defaultSort={{ key: 'modified', dir: 'desc' }} rows={rows} onRowsChange={setRows} columns={cols} filterTabs={ideaTabs}
-            search={{ placeholder: 'Search ideas' }} onOpen={r => IFS.toast({ title: `Opening ${r.name}` })}
+            search={{ placeholder: 'Search ideas' }} onOpen={r => IFS.snackbar({ message: `Opening ${r.name}` })}
             selectable selected={selected} onSelectionChange={setSelected}
             batchActions={[
-              { label: 'Export', icon: 'system-download', onClick: ids => IFS.toast({ title: `Exporting ${ids.length} ideas` }) },
-              { label: 'Archive', icon: 'chat-archive', onClick: (ids, { clear }) => { IFS.toast({ title: `${ids.length} ideas archived` }); clear(); } },
-              { label: 'Delete', icon: 'system-trash-delete', danger: true, onClick: (ids, { clear }) => { setRows(rs => rs.filter(r => !ids.includes(r.id))); clear(); IFS.toast({ title: `${ids.length} ideas deleted` }); } },
+              { label: 'Export', icon: 'system-download', onClick: ids => IFS.snackbar({ message: `Exporting ${ids.length} ideas` }) },
+              { label: 'Archive', icon: 'chat-archive', onClick: (ids, { clear }) => { IFS.snackbar({ message: `${ids.length} ideas archived` }); clear(); } },
+              { label: 'Delete', icon: 'system-trash-delete', danger: true, onClick: (ids, { clear }) => { setRows(rs => rs.filter(r => !ids.includes(r.id))); clear(); IFS.snackbar({ message: `${ids.length} ideas deleted` }); } },
             ]} />
         </Cell>
         <Cell title="Uncontrolled, with two rows selected (defaultSelected)" w={1100}>
           <DataTable variant="ranked" defaultRows={IDEAS.slice(0, 4)} columns={cols} selectable defaultSelected={[IDEAS[0].id, IDEAS[2].id]}
-            batchActions={[{ label: 'Move to program', icon: 'chat-folder-move', onClick: ids => IFS.toast({ title: `Moving ${ids.length} ideas` }) }]} />
+            batchActions={[{ label: 'Move to program', icon: 'chat-folder-move', onClick: ids => IFS.snackbar({ message: `Moving ${ids.length} ideas` }) }]} />
         </Cell>
       </IFS.Stack>
     );

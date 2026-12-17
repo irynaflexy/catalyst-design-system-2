@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { Tooltip, InlineNotification, ToastNotification, Modal, Drawer, Panel, Popover, FloatingBar, Overlay, Button, IconButton } = IFS;
+  const { Tooltip, InlineNotification, ToastNotification, Snackbar, Modal, Drawer, Panel, Popover, FloatingBar, Overlay, Button, IconButton } = IFS;
   const Row = ({ label, children, top }) => <div className="g-row" style={top ? { alignItems: 'flex-start' } : undefined}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Live = ({ children }) => <Row label="live">{children}</Row>;
   const Filler = ({ h = 120, children }) => <div className="t-body-m-regular" style={{ color: 'var(--color-text-softer)', minHeight: h }}>{children}</div>;
@@ -45,18 +45,26 @@ export default IFS_GALLERY;
   }
 
   IFS_GALLERY.push({ name: 'ToastNotification', figma: 'snackbar-organism (3795:29459)', render: () => <>
-    <Row label="your own action (title)"><ToastNotification title="Optimization completed" primaryAction={{ label: 'View results' }} /></Row>
-    <Row label="action iconLeft"><ToastNotification title="3 investments deferred" secondaryAction={{ label: 'Undo', iconLeft: 'arrow-back-up' }} /></Row>
+    <Row label="from the system (title + action)"><ToastNotification title="Optimization completed" primaryAction={{ label: 'View results' }} /></Row>
     <Row label="someone else’s event (avatar)"><ToastNotification avatar={{ initials: 'MC', name: 'Mia Chen' }} title="Mia Chen approved Substation 12 rebuild" /></Row>
     <Row label="status warning"><ToastNotification status="warning" title="Item can’t be added here" /></Row>
     <Row label="status error"><ToastNotification status="error" title="Upload failed" primaryAction={{ label: 'Try again' }} /></Row>
     <Row label="progress + onCancel (F-5 B)"><ToastNotification title="Re-scoring 1,621 investments…" progress={{ value: 40 }} onCancel={() => {}} onClose={() => {}} /></Row>
     <Row label="progress valueText"><ToastNotification title="Importing spend forecasts…" progress={{ value: 42, valueText: '520 of 1,240' }} onCancel={() => {}} onClose={() => {}} /></Row>
-    <Live><Button type="primary" onClick={() => IFS.toast({ title: 'Investment archived', primaryAction: { label: 'Undo' } })}>Show toast</Button></Live>
+    <Live><Button type="primary" onClick={() => IFS.toast({ avatar: { initials: 'MC', name: 'Mia Chen' }, title: 'Mia Chen invited you to Substation 12 rebuild' })}>Show a toast notification</Button></Live>
     <Live><Button type="secondary" onClick={() => ['Couldn’t save the spend forecast', 'Couldn’t save the cost range', 'Value model is out of date', 'Couldn’t save the risk notes', 'Two alternatives have no timing']
       .forEach((title, i) => IFS.toast({ status: i === 2 || i === 4 ? 'warning' : 'error', title }))}>Show 5 toasts (3 show, “+2 more”, F-4 A)</Button></Live>
     <Live><Button type="secondary" onClick={() => { let v = 0; const id = IFS.toast({ title: 'Re-scoring 1,621 investments…', progress: { value: 0 }, onCancel: () => clearInterval(t) });
       const t = setInterval(() => { v += 10; if (v >= 100) { clearInterval(t); IFS.toast.dismiss(id); IFS.toast({ title: '1,621 investments re-scored' }); } else IFS.toast.update(id, { progress: { value: v } }); }, 600); }}>Start a progress toast (F-5 B)</Button></Live>
+  </> });
+
+  // TOAST-P (owner Dec 17): the result of the person's own action. One line, the action at the end, no close; bottom centre; only the latest shows.
+  IFS_GALLERY.push({ name: 'Snackbar', figma: 'none yet (TOAST-P, owner Dec 17; drawn on toast-cases.html)', render: () => <>
+    <Row label="message + Undo"><Snackbar message="Widget removed" action={{ label: 'Undo', iconLeft: 'arrow-back-up' }} /></Row>
+    <Row label="message only"><Snackbar message="Link to “Capital plan FY27” copied" /></Row>
+    <Row label="long message (ellipsis)"><div style={{ width: 352 }}><Snackbar message="“Substation 12 rebuild and feeder reconductoring, phase 2” moved to Deferred" action={{ label: 'Undo', iconLeft: 'arrow-back-up' }} /></div></Row>
+    <Live><Button type="primary" onClick={() => IFS.snackbar({ message: 'Investment archived', action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => IFS.snackbar({ message: 'Investment restored' }) } })}>Show snackbar</Button></Live>
+    <Live><Button type="secondary" onClick={() => { IFS.snackbar({ message: 'Widget removed', action: { label: 'Undo' } }); setTimeout(() => IFS.snackbar({ message: '3 investments deferred', action: { label: 'Undo' } }), 600); }}>Show two (the second replaces the first)</Button></Live>
   </> });
 
   IFS_GALLERY.push({ name: 'Modal', figma: 'modal-organism (4169:208596) + overlay-background (338:21403)', render: () => <SurfDemoModal /> });

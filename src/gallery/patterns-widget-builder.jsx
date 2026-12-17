@@ -68,7 +68,7 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'WidgetCard', figma: 'widget-card-organism [patterns] (331:492745)', render: () => <>
     {CARDS.map((c, i) => (
       <Row key={i} label={`Number=${i + 1}`} top>
-        <div style={{ width: 368 }}><WidgetCard {...c} onAdd={() => IFS.toast({ title: `"${c.title}" widget added` })} /></div>
+        <div style={{ width: 368 }}><WidgetCard {...c} onAdd={() => IFS.snackbar({ message: `"${c.title}" widget added` })} /></div>
         <div style={{ width: 368, padding: 'var(--space-100)' }}><WidgetCard {...c} state="drag" /></div>
       </Row>
     ))}
@@ -141,7 +141,7 @@ export default IFS_GALLERY;
     return <div style={{ position: 'relative', height: 860 }}>
       {!open && <IFS.Button size="s" iconLeft="chart" onClick={() => setOpen(true)}>Widgets</IFS.Button>}
       <WidgetsDrawer open={open} onOpenChange={setOpen} items={CARDS.map((c, i) => ({ id: `w${i}`, ...c }))}
-        onAdd={it => IFS.toast({ title: `"${it.title}" widget added` })} style={{ height: 860 }} />
+        onAdd={it => IFS.snackbar({ message: `"${it.title}" widget added` })} style={{ height: 860 }} />
     </div>;
   } });
 
@@ -196,7 +196,7 @@ export default IFS_GALLERY;
       define(it);
       const next = E.move(layout, it.id, { type: 'new', sec: 'page', before: null });
       setLayout(next); setCatalog(c => c.filter(x => x.id !== it.id));
-      IFS.toast({ title: `"${it.title}" widget added`, secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setLayout(prev.layout); setCatalog(prev.catalog); } } });
+      IFS.snackbar({ message: `"${it.title}" widget added`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setLayout(prev.layout); setCatalog(prev.catalog); } } });
     };
     const grab = (it, e) => {
       const sx = e.clientX, sy = e.clientY;
@@ -214,7 +214,7 @@ export default IFS_GALLERY;
       if (placed) {
         const prevCatalog = catalog;
         setCatalog(c => c.filter(x => x.id !== id));
-        IFS.toast({ title: `"${it.title}" widget added`, secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setLayout(l => E.remove(l, id)); setCatalog(prevCatalog); } } });
+        IFS.snackbar({ message: `"${it.title}" widget added`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { setLayout(l => E.remove(l, id)); setCatalog(prevCatalog); } } });
       } else setDrawer(true);
     };
     return (

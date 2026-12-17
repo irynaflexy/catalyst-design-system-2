@@ -40,7 +40,8 @@ const STAGES = [
   { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan', href: '#plan' }, { value: 'results', label: 'Results' },
 ];
 const USER = { initials: 'AR', name: 'Alex Rivera' };
-const toast = (title, more) => IFS.toast(Object.assign({ title }, more));
+// TOAST-P (Dec 17): feedback on the person's own action = the kit snackbar (one line, the action at the end, only the latest shows)
+const toast = (title, more = {}) => IFS.snackbar({ message: more.description ? `${title}. ${more.description}` : title, action: more.primaryAction || more.secondaryAction });
 const go = id => { location.hash = id + (frameWidth() ? `~w${frameWidth()}` : ''); };
 function frameWidth() { const m = location.hash.match(/~w(\d+)/); return m ? +m[1] : null; }
 function screenFromHash() { const id = location.hash.slice(1).split('~')[0]; return ['list', 'plan', 'record', 'map', 'settings'].includes(id) ? id : 'list'; }

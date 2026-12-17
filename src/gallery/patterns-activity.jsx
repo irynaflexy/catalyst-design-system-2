@@ -232,7 +232,7 @@ export default IFS_GALLERY;
         const copy = { id: `c${Date.now()}`, name: `Copy of ${r.name}`, status: { type: 'gray', label: 'Draft' }, stage: 'Input', modified: new Date(), by: { name: 'J. Parker', initials: 'JP', type: 'black' },
           versions: [{ id: 'n1', title: 'Version 1', current: true, description: `Duplicated from ${r.name} · ${v ? v.title : 'current version'}.`, author: { name: 'J. Parker', initials: 'JP', type: 'black' }, time: 'Just now', activity: [] }], approvals: [] };
         setRows([copy, ...rows]); setPanelFor(null); setScreen({ kind: 'map', fw: copy.id, draft: true });
-        IFS.toast({ title: `Duplicated as “${copy.name}”`, description: 'New framework in Draft' });
+        IFS.snackbar({ message: `Duplicated as “${copy.name}”. New framework in Draft.` });
       },
     };
     const library = (
@@ -290,7 +290,7 @@ export default IFS_GALLERY;
             const copy = { id: `r${Date.now()}`, name: `${pr.name} (restored ${v.title})`, status: { type: 'gray', label: 'Draft' }, stage: 'Input', modified: new Date(), by: { name: 'J. Parker', initials: 'JP', type: 'black' },
               versions: [{ ...v, id: 'n1', title: 'Version 1', current: true, description: `Restored from ${v.title}.`, activity: [] }], approvals: [] };
             setRows([copy, ...rows]); setPanelFor(null); setScreen({ kind: 'map', fw: copy.id, draft: true });
-            IFS.toast({ title: `${v.title} restored as a new draft`, description: 'The original history is unchanged.' });
+            IFS.snackbar({ message: `${v.title} restored as a new draft. The original history is unchanged.` });
           }} />}
       </Screen>
     );

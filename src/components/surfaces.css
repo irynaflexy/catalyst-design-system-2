@@ -97,13 +97,40 @@
    the same as there (--space-stack); the close stays on the title's first line */
 .ifs-snackbar__actions{grid-column:3 / 5;grid-row:auto;height:auto;justify-content:flex-start;gap:var(--space-200);margin-block-start:calc(var(--space-stack) - var(--space-100))}
 .ifs-snackbar__dismiss{grid-column:5;margin-inline-start:var(--space-stack)}
-/* C3: top-end, below the page or Explore header (--float-top, measured), one page margin from the window edge; newest on top */
-.ifs-snackbar-stack{position:fixed;top:calc(var(--float-top, 0px) + var(--layout-float-inset));inset-inline-end:var(--layout-float-inset);z-index:var(--z-index-toast);display:flex;flex-direction:column;gap:var(--space-200)}
+/* C3: top-end, below the page or Explore header (--float-top, measured), one page margin from the window edge; newest on top.
+   TOAST-P (owner Dec 17; replaces K7): while a panel, drawer, popover or Cooper window is open on the end side, the stack sits one
+   --layout-float-inset to its start side, never on it (--toast-end, measured by the kit) */
+.ifs-snackbar-stack{position:fixed;top:calc(var(--float-top, 0px) + var(--layout-float-inset));inset-inline-end:calc(var(--toast-end, 0px) + var(--layout-float-inset));z-index:var(--z-index-toast);display:flex;flex-direction:column;gap:var(--space-200)}
 .ifs-snackbar-stack > *{animation:ifs-arrive var(--motion-duration-100) var(--motion-ease-enter)} /* M3: arrivals slide 16 from the end side */
 .ifs-snackbar-stack [data-ifs-folded]{display:none} /* F-4 A (owner Dec 16): beyond the newest 3, folded into "+n more" */
 .ifs-snackbar-stack__more{display:flex;justify-content:flex-end}
 .ifs-snackbar-stack__more[hidden]{display:none}
 .ifs-snackbar-stack.is-expanded{max-block-size:calc(100vh - var(--float-top, 0px) - 2 * var(--layout-float-inset));overflow-y:auto} /* all shown: the stack scrolls rather than run off the screen */
+/* B4 A (owner Dec 17): the "+n more" item takes the toast surface (fill, glass, shadow, corner), so it stays readable over the page.
+   Toast notifications only: snackbars never stack (TOAST-P) */
+.ifs-snackbar-stack__more .ifs-button{background:var(--color-surface-elevation-1);box-shadow:var(--elevation-floating);border-radius:var(--radius-floating);
+  backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
+
+/* ---------- Snackbar (TOAST-P, owner Dec 17) ----------
+   The result of the person's own action, on ONE line: the message fills it, the single action (Undo, Secondary S) at the end, no close.
+   Padding --space-300 on every side: 48 tall with the S action (--size-48); 22rem to 40rem wide; the message ends in an ellipsis.
+   Level 2 floating surface, like the toast notification. */
+.ifs-snackbar-bar{display:flex;align-items:center;gap:var(--space-300);box-sizing:border-box;min-block-size:var(--size-48);
+  min-inline-size:min(22rem, 100%);max-inline-size:min(40rem, 100%);padding:var(--space-300);border-radius:var(--radius-floating);
+  background:var(--color-surface-elevation-1);color:var(--color-text);box-shadow:var(--elevation-floating);
+  backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
+.ifs-snackbar-bar__message{flex:1 1 auto;min-inline-size:0;font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* Body/M/regular, one line */
+.ifs-snackbar-bar__action{flex:none}
+/* Bottom centre of the content area, one --layout-float-inset above the context bar (--float-bottom, set by AppShell); the kit measures the
+   room left beside an open side panel or drawer (--snackbar-start / --snackbar-room) and centres in it. Only the latest shows. */
+.ifs-snackbar-host{position:fixed;inset-block-end:calc(var(--float-bottom, 0px) + var(--layout-float-inset));inset-inline-start:var(--snackbar-start, 0px);
+  inline-size:var(--snackbar-room, 100%);box-sizing:border-box;padding-inline:var(--layout-float-inset);z-index:var(--z-index-toast);
+  display:flex;justify-content:center;pointer-events:none}
+.ifs-snackbar-host > *{pointer-events:auto;display:flex;min-inline-size:min(22rem, 100%);max-inline-size:min(40rem, 100%);animation:ifs-rise var(--motion-duration-100) var(--motion-ease-enter)}
+.ifs-snackbar-host .ifs-snackbar-bar{flex:1 1 auto;min-inline-size:0;max-inline-size:none} /* the item above sets 22–40rem against the room */
+.ifs-snackbar-host > .is-leaving{animation:ifs-fade-out var(--motion-duration-50) var(--motion-ease-exit) forwards}
+
 /* F-5 B (owner Dec 16): the progress toast's bar, under the text from the title's start to the close (rule 8.23: what is running, how far) */
 .ifs-snackbar__progress{grid-column:3 / 5;grid-row:auto;margin-block-start:var(--space-100)}
 

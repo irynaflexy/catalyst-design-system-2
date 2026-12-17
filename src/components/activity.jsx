@@ -559,7 +559,7 @@ function CommentEditor({ defaultValue, avatar, onSave, onCancel }) {
 // Unresolved: header ⋯ (Copy link) + ✓ Resolve + ✕. Resolved (Patterns 12:44840): ⋯ (Unresolve, Copy link) + ✕, every author
 // avatar Inactive; text is not dimmed and the composer stays.
 // Your own reply's ⋯ = Edit / Delete (12:46616). Edit → inline editor with Cancel / Send (12:47187). Delete → modal
-// "Delete this comment?" (12:47578) → toast "Comment deleted" with Undo (Patterns "Comment deleted").
+// "Delete this comment?" (12:47578) → snackbar "Comment deleted" with Undo (TOAST-P) (Patterns "Comment deleted").
 function CommentThread({ number = '#00', comments, defaultComments = [], onCommentsChange, currentUser = { name: 'You' },
   resolved, defaultResolved = false, onResolvedChange, onClose, onMenu, menuItems, onCopyLink, mentionables, onMention, renderMentionMenu,
   cooperSuggestion, composerProps, editingId, className, style, ...rest }) {
@@ -582,7 +582,7 @@ function CommentThread({ number = '#00', comments, defaultComments = [], onComme
     if (at < 0) return;
     const gone = cur[at];
     setList(cur.filter((_, j) => j !== at));
-    IFS.toast && IFS.toast({ title: 'Comment deleted', showClose: false, secondaryAction: { label: 'Undo', onClick: () => {
+    IFS.snackbar && IFS.snackbar({ message: 'Comment deleted', action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => {
       const now = listRef.current.slice(); now.splice(Math.min(at, now.length), 0, gone); setList(now);
     } } });
   };

@@ -19,7 +19,7 @@ const SURF_FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),sel
 // drawer with a scrim) keeps Tab inside and makes the rest of the page inert (restored on close). On close focus returns to the trigger;
 // if the trigger is gone, to its nearest container that is still in the page (else <main>).
 const SURF_FIELD = 'input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[role=combobox]:not([aria-disabled=true])';
-const SURF_KEEP_LIVE = '.ifs-live-region, .ifs-snackbar-stack, .ifs-overlay, .ifs-floating, .ifs-skip-link';
+const SURF_KEEP_LIVE = '.ifs-live-region, .ifs-snackbar-stack, .ifs-snackbar-host, .ifs-overlay, .ifs-floating, .ifs-skip-link';
 function surfInertOthers(el) {
   const set = [];
   for (let node = el; node && node.parentElement && node !== document.body; node = node.parentElement) {
@@ -313,9 +313,10 @@ function Alert(props) {
   return <InlineNotification {...props} />;
 }
 
-// Figma: snackbar-organism (3795:29459); renamed ToastNotification (owner Dec 10). IFS.Snackbar is a deprecated alias until 3.0.
-// The toast notification (A17, owner Dec 9): the result of your own action (a title, e.g. "Optimization completed", an optional action
-// such as Undo) or something done elsewhere or by someone else (avatar + title; when it closes by itself it stays in the tray as a NotificationCard).
+// Figma: snackbar-organism (3795:29459); renamed ToastNotification (owner Dec 10). IFS.Snackbar is a new, separate component since TOAST-P
+// (owner Dec 17: the result of the person's own action, one line, bottom centre; below); called with toast props it still renders this.
+// The toast notification (A17, owner Dec 9; TOAST-P, Dec 17): a message from the system (a title, e.g. "Optimization completed", an optional action)
+// or something done elsewhere or by someone else (avatar + title; when it closes by itself it stays in the tray as a NotificationCard).
 // Props: title (Label/M/medium; no place or time), avatar = Avatar props (someone else's event; size m, 32),
 // status warning|error (the status icon, 16, before the text; default none, no bar or glow: option A, muted),
 // secondaryAction / primaryAction = { label, onClick } (both Secondary S since Dec 10: a notification never adds a Primary, rule 14.2;
@@ -326,7 +327,7 @@ function Alert(props) {
 // (its accessible name is the title; announced politely at 25 / 50 / 75 / 100 %), onCancel adds a Secondary S "Cancel" (cancelLabel) before
 // any other action. Through IFS.toast it stays until the job ends (the page closes it or shows the result toast) or the user closes it;
 // IFS.toast.update(id, { progress }) moves the bar.
-// Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The ToastNotification has no live role of its own (G5): the
+// Use IFS.toast({...same props, duration}) to show one top-end, beside (never on) an open end-side panel, drawer, popover or Cooper window (timing: rule 14.12). The ToastNotification has no live role of its own (G5): the
 // message reaches screen readers through IFS.announce (the always-present live regions, rule 9.19), so it is never read twice or missed.
 function ToastNotification({ title, children, avatar, status: s, secondaryAction, primaryAction, progress, onCancel, cancelLabel = 'Cancel', onClose, showClose = true, className, ...rest }) {
   const status = s === 'danger' ? 'error' : s; // C1 status word
@@ -355,11 +356,30 @@ function ToastNotification({ title, children, avatar, status: s, secondaryAction
     </div>
   );
 }
+// Snackbar (TOAST-P, owner Dec 17; replaces K7, Dec 15): the result of the person's own action ("Widget removed" + Undo). ONE line: the
+// message fills it (Body/M, ellipsis), the single action sits at the end (Secondary S; Undo → iconLeft 'arrow-back-up'); no close button,
+// no status icon, no avatar, no second line (that is what tells it apart from a toast notification, which is from someone else or the system).
+// Padding --space-300 on every side (48 tall with the S Undo), 22rem to 40rem wide. Props: message (or children), action = { label, onClick,
+// iconLeft, disabled }. Show it with IFS.snackbar({ message, action, duration }): bottom centre of the content area, one --layout-float-inset
+// above the context bar, centred in the space left beside an open end-side panel or drawer; only the latest shows (a new one replaces it).
+// Old use: IFS.Snackbar was the deprecated name of ToastNotification (2.0.12); called with toast props (title, status, avatar, primaryAction,
+// secondaryAction, progress) it still renders a ToastNotification until 3.0 and warns once.
 let snackbarWarned = false;
-// Snackbar: the old name of ToastNotification (owner Dec 10), deprecated until 3.0 (warns once): use ToastNotification.
+const TOAST_SHAPED = ['title', 'status', 'avatar', 'primaryAction', 'secondaryAction', 'progress', 'onCancel'];
+const isToastShaped = o => !!o && o.message == null && TOAST_SHAPED.some(k => o[k] !== undefined);
 function Snackbar(props) {
-  if (!snackbarWarned && typeof console !== 'undefined') { snackbarWarned = true; console.warn('[IFS] Snackbar is deprecated (2.0.12, until 3.0): it is renamed ToastNotification; use IFS.ToastNotification.'); }
-  return <ToastNotification {...props} />;
+  if (isToastShaped(props)) {
+    if (!snackbarWarned && typeof console !== 'undefined') { snackbarWarned = true; console.warn('[IFS] Snackbar with toast props (title, status, primaryAction…) is deprecated (2.0.12, until 3.0): use IFS.ToastNotification for a notification, or Snackbar { message, action } for the result of the person\'s own action (TOAST-P, Dec 17).'); }
+    return <ToastNotification {...props} />;
+  }
+  const { message, children, action, onClose, showClose, className, ...rest } = props; // onClose / showClose: no close button (owner Dec 17)
+  return (
+    <div className={IFS.cx('ifs-snackbar-bar', className)} {...rest}>
+      <span className="ifs-snackbar-bar__message">{message != null ? message : children}</span>
+      {action && <IFS.Button className="ifs-snackbar-bar__action" type="secondary" size="s" iconLeft={action.iconLeft} disabled={action.disabled}
+        disabledReason={action.disabledReason} onClick={action.onClick}>{action.label}</IFS.Button>}
+    </div>
+  );
 }
 
 // Toast stack: newest on top. Timing (G5, Nov 25; rule 14.12):
@@ -395,7 +415,7 @@ let toastFocusBefore = null; // the last element focused outside the toast stack
 function listenForCommands() {
   if (toastListening || typeof document === 'undefined') return;
   toastListening = true;
-  const outside = t => t instanceof Element && !t.closest('.ifs-snackbar-stack');
+  const outside = t => t instanceof Element && !t.closest('.ifs-snackbar-stack, .ifs-snackbar-host');
   document.addEventListener('click', e => { if (outside(e.target) && e.target.closest(TOAST_COMMAND)) surfToastCommand(); }, true);
   document.addEventListener('change', e => { if (outside(e.target)) surfToastCommand(); }, true);
   window.addEventListener('popstate', surfToastCommand);
@@ -410,8 +430,8 @@ function listenForCommands() {
     if (e.key !== 'Escape' || e.defaultPrevented || !toastEscStack.length) return;
     setTimeout(() => {
       if (e.defaultPrevented || !toastEscStack.length) return;
-      const host = surfToasts.host, a = document.activeElement;
-      if (host && a && host.contains(a)) {
+      const a = document.activeElement;
+      if (a && a.closest && a.closest('.ifs-snackbar-stack, .ifs-snackbar-host')) {
         const b = toastFocusBefore;
         const back = b && b.isConnected && !b.closest('[inert]') && b.focus ? b : document.querySelector('main');
         if (back) { if (back.tagName === 'MAIN' && !back.hasAttribute('tabindex')) back.setAttribute('tabindex', '-1'); back.focus({ preventScroll: true }); }
@@ -516,10 +536,38 @@ function snackbarHost() {
     surfToasts.host.className = 'ifs-snackbar-stack';
     document.body.appendChild(surfToasts.host);
     foldToastStack(surfToasts.host);
+    const again = () => { if (surfToasts.host.childElementCount > 1) toastAside(); };
+    window.addEventListener('resize', again);
+    if (typeof MutationObserver !== 'undefined') new MutationObserver(recs => { if (!recs.every(x => surfToasts.host.contains(x.target))) requestAnimationFrame(again); })
+      .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
   }
   return surfToasts.host;
 }
-snackbarHost.place = (top = floatTop()) => { const h = snackbarHost(); if (h) h.style.setProperty('--float-top', `${top}px`); };
+// TOAST-P (owner Dec 17; replaces K7): toast notifications stay top end, but while a panel, drawer, popover or Cooper window is open on
+// the end side, the stack sits just to the start side of it (one --layout-float-inset away), never on the open surface. toastAside()
+// measures the surfaces where the stack would sit and sets --toast-end (px from the window's end edge to that surface's start edge).
+const TOAST_SIDE_SURFACES = '.ifs-app-shell__panel, .ifs-drawer, .ifs-popover, .ifs-floating, .ifs-activity-panel--overlay, .ifs-cooper-float, .ifs-cooper-dock';
+function toastAside() {
+  const h = surfToasts.host; if (!h || typeof window === 'undefined') return;
+  const W = document.documentElement.clientWidth, rtl = getComputedStyle(h).direction === 'rtl';
+  const box = h.getBoundingClientRect(), cur = parseFloat(h.style.getPropertyValue('--toast-end')) || 0;
+  const inset = Math.max(0, rtl ? box.left - cur : W - box.right - cur), // the stack sits --toast-end + --layout-float-inset from the end edge
+    w = box.width || 400, top = box.top, bottom = box.top + Math.max(box.height, 64);
+  let end = 0; // px from the window's end edge where the stack's area ends (before the inset)
+  for (let pass = 0; pass < 4; pass++) {
+    const x1 = rtl ? end + inset : W - end - inset, x0 = rtl ? x1 + w : x1 - w; // the stack's area at this end
+    const lo = Math.min(x0, x1), hi = Math.max(x0, x1);
+    let moved = false;
+    for (const el of document.querySelectorAll(TOAST_SIDE_SURFACES)) {
+      if (h.contains(el) || el.closest('[hidden], .is-leaving')) continue;
+      const c = el.getBoundingClientRect(); if (!c.width || !c.height || c.bottom <= top || c.top >= bottom || c.right <= lo || c.left >= hi) continue;
+      const e = rtl ? c.right : W - c.left; if (e > end) { end = e; moved = true; }
+    }
+    if (!moved) break;
+  }
+  h.style.setProperty('--toast-end', `${Math.round(end)}px`);
+}
+snackbarHost.place = (top = floatTop()) => { const h = snackbarHost(); if (h) { h.style.setProperty('--float-top', `${top}px`); toastAside(); } };
 IFS.snackbarHost = snackbarHost;
 function SurfToastStack() {
   const [list, setList] = React.useState(surfToasts.list);
@@ -572,10 +620,94 @@ surfToast.dismiss = surfDismissToast;
 // update(id, patch): change a toast that is showing, e.g. a progress toast's { progress } (F-5 B); not announced again.
 surfToast.update = (id, patch) => { if (!surfToasts.list.some(t => t.id === id)) return; surfToasts.list = surfToasts.list.map(t => (t.id === id ? { ...t, ...patch } : t)); surfToastEmit(); };
 surfToast.command = surfToastCommand;
+// ---------- Snackbar host (TOAST-P, owner Dec 17) ----------
+// One snackbar at a time: IFS.snackbar(...) replaces the one on screen (its Undo goes with it; screens keep Undo reachable elsewhere,
+// e.g. Activity › Revert, so they never rely on stacking). Timing is rule 14.12 through useToastTiming: with an action at least 10 s, then
+// it closes on the person's next command elsewhere; without one 5–7 s; hover or keyboard focus holds it; Esc closes it (newest first,
+// shared with toast notifications). Placement: bottom centre of the content area (.ifs-app-shell__content, else the window), one
+// --layout-float-inset above the context bar (--float-bottom, set by AppShell); an end- or start-side surface that covers the content
+// (over panel, drawer, Activity panel, Cooper window) narrows the room, so the snackbar centres in the space left beside it.
+const surfSnack = { list: [], subs: new Set(), seq: 0 };
+const surfSnackEmit = () => surfSnack.subs.forEach(f => f(surfSnack.list));
+const SNACK_SIDE_SURFACES = '.ifs-app-shell--panel-over .ifs-app-shell__panel, .ifs-drawer, .ifs-activity-panel--overlay, .ifs-cooper-float, .ifs-cooper-dock';
+function snackPlace() {
+  const host = surfSnack.host; if (!host || typeof window === 'undefined') return;
+  const W = document.documentElement.clientWidth, main = document.querySelector('.ifs-app-shell__content');
+  const r = main && main.getBoundingClientRect().width ? main.getBoundingClientRect() : { left: 0, right: W, top: 0, bottom: window.innerHeight };
+  let lo = r.left, hi = r.right; // physical px from the window's left edge: measured geometry, turned into inline-start below
+  const band = host.getBoundingClientRect(), bTop = band.bottom - 2 * (band.height || 48), bBottom = band.bottom;
+  for (const el of document.querySelectorAll(SNACK_SIDE_SURFACES)) {
+    if (host.contains(el) || el.closest('[hidden], .is-leaving')) continue;
+    const c = el.getBoundingClientRect(); if (!c.width || !c.height || c.bottom < bTop || c.top > bBottom || c.right <= lo || c.left >= hi) continue;
+    if ((c.left + c.right) / 2 > (lo + hi) / 2) hi = Math.min(hi, c.left); else lo = Math.max(lo, c.right);
+  }
+  const rtl = getComputedStyle(host).direction === 'rtl';
+  host.style.setProperty('--snackbar-start', `${Math.round(rtl ? W - hi : lo)}px`);
+  host.style.setProperty('--snackbar-room', `${Math.max(0, Math.round(hi - lo))}px`);
+}
+function snackHost() {
+  if (typeof document === 'undefined') return null;
+  if (!surfSnack.host || !surfSnack.host.isConnected) {
+    const h = surfSnack.host = document.createElement('div'); h.className = 'ifs-snackbar-host';
+    document.body.appendChild(h);
+    const again = () => { if (surfSnack.list.length) snackPlace(); };
+    window.addEventListener('resize', again);
+    if (typeof ResizeObserver !== 'undefined') { const ro = new ResizeObserver(again); ro.observe(document.body); const m = document.querySelector('.ifs-app-shell__content'); if (m) ro.observe(m); }
+    if (typeof MutationObserver !== 'undefined') new MutationObserver(recs => { if (surfSnack.list.length && !recs.every(x => h.contains(x.target))) requestAnimationFrame(snackPlace); })
+      .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+  }
+  return surfSnack.host;
+}
+function surfDismissSnack(id) {
+  if (!surfSnack.list.some(t => t.id === id && !t.leaving)) return;
+  surfSnack.list = surfSnack.list.map(t => (t.id === id ? { ...t, leaving: true } : t)); surfSnackEmit();
+  setTimeout(() => { surfSnack.list = surfSnack.list.filter(t => t.id !== id); surfSnackEmit(); }, IFS.motionMs('--motion-duration-50', 50));
+}
+function SurfSnackItem({ t }) {
+  const close = () => surfDismissSnack(t.id);
+  const hold = useToastTiming({ action: !!t.action, duration: t.duration, onClose: close, order: t.order, restart: t.restart });
+  const action = t.action && { ...t.action, onClick: e => { t.action.onClick && t.action.onClick(e); close(); } };
+  return <div className={t.leaving ? 'is-leaving' : undefined} {...hold}><Snackbar message={t.message} action={action} /></div>;
+}
+function SurfSnackHost() {
+  const [list, setList] = React.useState(surfSnack.list);
+  React.useEffect(() => { surfSnack.subs.add(setList); return () => surfSnack.subs.delete(setList); }, []);
+  React.useLayoutEffect(() => { if (list.length) snackPlace(); }, [list]);
+  const h = snackHost();
+  return h ? ReactDOM.createPortal(<>{list.map(t => <SurfSnackItem key={t.id} t={t} />)}</>, h) : null;
+}
+// snackbar({ message, action: { label, onClick, iconLeft }, duration, announce }) → id; snackbar.dismiss(id). Announced politely
+// (IFS.announce, rule 9.19): the message, then the action ("Widget removed. Undo available"). Called with toast props (title, status …)
+// it is the old IFS.snackbar / useSnackbar = IFS.toast and shows a toast notification (deprecated until 3.0, warns once).
+let snackToastWarned = false;
+function surfSnackbar(opts = {}) {
+  if (isToastShaped(opts)) {
+    if (!snackToastWarned && typeof console !== 'undefined') { snackToastWarned = true; console.warn('[IFS] snackbar / useSnackbar with toast props (title, status, primaryAction…) is deprecated (until 3.0): use IFS.toast for a notification, or IFS.snackbar({ message, action }) for the result of the person\'s own action (TOAST-P, Dec 17).'); }
+    return surfToast(opts);
+  }
+  listenForCommands();
+  if (!surfSnack.root) {
+    const root = document.createElement('div'); root.style.display = 'contents'; document.body.appendChild(root);
+    surfSnack.root = ReactDOM.createRoot(root); surfSnack.root.render(<SurfSnackHost />);
+  }
+  const msg = opts.message != null ? opts.message : opts.children;
+  const same = surfSnack.list.find(t => !t.leaving && textOf(t.message) === textOf(msg) && !!t.action === !!opts.action);
+  if (same) { surfSnack.list = surfSnack.list.map(t => (t === same ? { ...t, action: opts.action, restart: (t.restart || 0) + 1 } : t)); surfSnackEmit(); return same.id; }
+  surfSnack.list.filter(t => !t.leaving).forEach(t => surfDismissSnack(t.id)); // only the latest shows (owner Dec 17): no stacking, no "+n more"
+  const id = ++surfSnack.seq;
+  surfSnack.list = [...surfSnack.list, { message: msg, action: opts.action, duration: opts.duration, id, order: ++toastOrder }];
+  surfSnackEmit();
+  const said = opts.announce != null ? opts.announce : [textOf(msg), opts.action && opts.action.label ? `${textOf(opts.action.label)} available` : ''].filter(Boolean).join('. ');
+  if (IFS.announce && said) IFS.announce(said);
+  return id;
+}
+surfSnackbar.dismiss = surfDismissSnack;
+surfSnackbar.place = snackPlace;
 // Hook form: const show = useToast(); show({ title: 'Saved' })
 function useToast() { return surfToast; }
-// useSnackbar: the old name of useToast, kept as an alias.
-function useSnackbar() { return useToast(); }
+// useSnackbar (TOAST-P, Dec 17): const show = useSnackbar(); show({ message: 'Widget removed', action: { label: 'Undo', onClick } }).
+// It was the old name of useToast: called with toast props it still shows a toast notification (deprecated until 3.0).
+function useSnackbar() { return surfSnackbar; }
 // useSnackbarTiming: the old name of useToastTiming, kept as an alias.
 function useSnackbarTiming(opts) { return useToastTiming(opts); }
 
@@ -854,5 +986,5 @@ function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, seco
   );
 }
 
-Object.assign(IFS, { useToolbarKeys, Tooltip, isTruncated, Truncate, InlineNotification, Alert, ToastNotification, Snackbar, toast: surfToast, useToast, useToastTiming, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar });
-export { Tooltip, Truncate, InlineNotification, Alert, ToastNotification, Snackbar, surfToast as toast, useToast, useToastTiming, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar };
+Object.assign(IFS, { useToolbarKeys, Tooltip, isTruncated, Truncate, InlineNotification, Alert, ToastNotification, Snackbar, snackbar: surfSnackbar, toast: surfToast, useToast, useToastTiming, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar });
+export { Tooltip, Truncate, InlineNotification, Alert, ToastNotification, Snackbar, surfSnackbar as snackbar, surfToast as toast, useToast, useToastTiming, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar };

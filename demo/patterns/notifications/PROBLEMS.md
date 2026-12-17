@@ -7,7 +7,7 @@
 ## Owner flags
 
 - **P-1 · InlineNotification · Still closable by default in the kit (known fix CO-6).** The rule says inline notifications stay until the problem is fixed; the prototype passes `closable={false}` on every one. · Anyone who copies the kit default gets an × that hides a real problem. · Options: A) default `closable` to false; B) keep and document. · Suggestion: A (CO-6).
-- **P-2 · Success messages · Success is a toast, never inline** (kit decision). Followed in the prototype: Save, Defer and the approval are toasts. Nothing to decide; listed so reviewers don't add inline success.
+- **P-2 · Success messages · Success is a toast, never inline** (kit decision). Followed in the prototype: Save and Defer are snackbars (TOAST-P, Dec 17: your own action), the approval is a toast notification. Nothing to decide; listed so reviewers don't add inline success.
 
 ## Not in DS (shown as dashed boxes)
 

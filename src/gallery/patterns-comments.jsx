@@ -49,7 +49,7 @@ export default IFS_GALLERY;
         <CommentPin type={t} state="hover" avatars={t === 'cooper' ? [{ type: 'cooper' }, UN] : [UN, UN2]} preview={preview} />
       </Row>
     ))}
-    <Row label="interactive (hover = preview)"><CommentPin avatars={[P['Lara Green'].avatar]} preview={{ name: 'Lara Green', time: '1d ago', text: 'Should we include additional environmental objectives?' }} onClick={() => IFS.toast({ title: 'Pin clicked: opens the thread' })} /></Row>
+    <Row label="interactive (hover = preview)"><CommentPin avatars={[P['Lara Green'].avatar]} preview={{ name: 'Lara Green', time: '1d ago', text: 'Should we include additional environmental objectives?' }} onClick={() => IFS.snackbar({ message: 'Pin clicked: opens the thread' })} /></Row>
   </IFS.Stack> });
 
   IFS_GALLERY.push({ name: 'CommentDrawerCard', figma: 'comment-drawer-card (1231:170874)', render: () => (
@@ -69,7 +69,7 @@ export default IFS_GALLERY;
 
   IFS_GALLERY.push({ name: 'CommentMentionMenu', figma: 'popover-organism + content-card-organism, Mention active [patterns] (12:45774)', render: () => {
     const [i, setI] = React.useState(1);
-    return <CommentMentionMenu people={PEOPLE} activeIndex={i} onActiveChange={setI} onPick={p => IFS.toast({ title: `Mention ${p.name}` })} />;
+    return <CommentMentionMenu people={PEOPLE} activeIndex={i} onActiveChange={setI} onPick={p => IFS.snackbar({ message: `Mention ${p.name}` })} />;
   } });
 
   IFS_GALLERY.push({ name: 'CommentCallout', figma: 'commentModal in Comment open / Resolved thread actions [patterns] (12:34876, 12:44840)', render: () => {
@@ -253,7 +253,7 @@ export default IFS_GALLERY;
                   style={{ position: 'absolute', left: Math.max(12, Math.min(p.x - 40, 1392 - 404 - 405)), top: p.y + 24, transform: 'translateY(-100%)', maxHeight: Math.max(240, p.y + 12), zIndex: 4 }}
                   onCommentsChange={cm => st.setComments(openThread.id, cm)} onResolve={() => resolve(openThread)} onUnresolve={() => unresolve(openThread)}
                   onCopyLink={() => copyLink(openThread)} onClose={() => setOpenId(null)}
-                  cooperSuggestion={openThread.type === 'action' ? { label: 'Shape with Cooper', onClick: () => IFS.toast({ title: 'Shape with Cooper', description: 'Opens Cooper’s recommendations (Cooper pattern).' }) } : undefined} />; })()}
+                  cooperSuggestion={openThread.type === 'action' ? { label: 'Shape with Cooper', onClick: () => IFS.snackbar({ message: 'Shape with Cooper. Opens Cooper’s recommendations (Cooper pattern).' }) } : undefined} />; })()}
 
               {panel && <div style={{ position: 'absolute', top: 12, right: 12, bottom: 12, zIndex: 5 }}>
                 <CommentsPanel threads={threads} filter={tab} onFilterChange={v => { setTab(v); setOpenId(null); }} selectedId={openId} currentUser={ME}

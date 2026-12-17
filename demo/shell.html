@@ -35,7 +35,7 @@ const DEMO_STAGES = [
 ];
 const BP = { 1440: 900, 1920: 1080, 2560: 1440 };
 
-// Snackbar for actions that only show feedback in this prototype
+// Snackbar (IFS.snackbar) for actions that only show feedback in this prototype
 const ToastCtx = React.createContext(() => {});
 function useToast() { return React.useContext(ToastCtx); }
 
@@ -141,7 +141,6 @@ function App() {
   const [id, setId] = React.useState(screenFromHash);
   const [vw, setVw] = React.useState(window.innerWidth);
   const [vh, setVh] = React.useState(window.innerHeight);
-  const [toast, setToast] = React.useState(null);
   const [settings, setSettings] = React.useState(() => /~settings/.test(location.hash));
   window.__openSettings = () => setSettings(true);
   const [notifs, setNotifs] = React.useState(() => /~notifications/.test(location.hash));
@@ -152,16 +151,15 @@ function App() {
   React.useEffect(() => { if (notifs && !bell) setBell(document.querySelector('.ifs-navbar [aria-label^="Notifications"]')); }, [notifs, id]);
   React.useEffect(() => { const on = () => { setVw(window.innerWidth); setVh(window.innerHeight); }; window.addEventListener('resize', on);
     const hc = () => setId(screenFromHash()); window.addEventListener('hashchange', hc); return () => { window.removeEventListener('resize', on); window.removeEventListener('hashchange', hc); }; }, []);
-  const showToast = React.useCallback((msg) => { setToast(msg); clearTimeout(window.__tt); window.__tt = setTimeout(() => setToast(null), 3000); }, []);
+  // TOAST-P (Dec 17): feedback on the person's own action = the kit snackbar (bottom centre, only the latest shows)
+  const showToast = React.useCallback((msg) => { IFS.snackbar({ message: msg }); }, []);
   window.__toast = showToast;
   const scr = SCREENS.find(s => s.id === id) || SCREENS[0];
-  const { Snackbar } = IFS;
   return <ToastCtx.Provider value={showToast}>
     <div className="app">
       <scr.Comp key={scr.id} bp={bpOf(vw)} height={vh} />
       <DisplaySettings open={settings} onClose={() => setSettings(false)} />
       <DemoNotifications open={notifs} onOpenChange={setNotifs} anchor={bell} toast={showToast} />
-      {toast && Snackbar && <div style={{ position: 'absolute', top: 64, insetInlineEnd: 24, zIndex: 900 }}><Snackbar title={toast} onClose={() => setToast(null)} /></div>}
     </div>
   </ToastCtx.Provider>;
 }

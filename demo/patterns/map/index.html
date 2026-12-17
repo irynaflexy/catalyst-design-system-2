@@ -144,7 +144,7 @@ function MapScreen({ preview, mapState, setMapState }) {
   const openStart = id => setStart(s => (s === id ? null : id));
   const onCooperSize = s => { setCooper(s); if (s === 'full') setEnd(null); };
   const askCooper = q => { setEnd(null); chat.current && chat.current.send(q); setTimeout(() => setCooper('full'), 0); };
-  const notHere = what => IFS.toast({ title: `${what} isn’t part of this prototype` });
+  const notHere = what => IFS.snackbar({ message: `${what} isn’t part of this prototype` });
 
   // Esc closes the newest surface first (rule 9.6)
   useEffect(() => {
@@ -168,7 +168,7 @@ function MapScreen({ preview, mapState, setMapState }) {
     const a = w({ x: Math.min(drag.x0, drag.x1), y: Math.min(drag.y0, drag.y1) }), b = w({ x: Math.max(drag.x0, drag.x1), y: Math.max(drag.y0, drag.y1) });
     const hit = visible.filter(p => p.x >= a.x && p.x <= b.x && p.y >= a.y && p.y <= b.y).map(p => p.id);
     setDrag(null); setTool(null);
-    if (hit.length) select(hit); else IFS.toast({ title: 'No assets in that area' });
+    if (hit.length) select(hit); else IFS.snackbar({ message: 'No assets in that area' });
   };
 
   // ---------- slots content ----------
@@ -258,7 +258,7 @@ function MapScreen({ preview, mapState, setMapState }) {
       item={selGroup ? selGroup.label : sel.length === 1 ? one.name : `${sel.length} assets selected`}
       badge={<Inline gap="200">{counts.map(([r, n]) => <Indicator key={r} size="xs" type={RISK[r].ind}>{`${n} ${RISK[r].short}`}</Indicator>)}</Inline>}
       secondaryAction={{ label: 'View details', onClick: () => { setEnd('details'); if (cooperFull) setCooper('closed'); } }}
-      primaryAction={{ label: 'Create idea', onClick: () => IFS.toast({ title: `Idea created from ${sel.length === 1 ? '1 asset' : `${sel.length} assets`}` }) }}
+      primaryAction={{ label: 'Create idea', onClick: () => IFS.snackbar({ message: `Idea created from ${sel.length === 1 ? '1 asset' : `${sel.length} assets`}` }) }}
       onClose={clear} />
   );
   const drawBar = tool && (
@@ -380,7 +380,7 @@ const STAGES = [
   { value: 'home', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore', href: '#map' },
   { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
 ];
-function navStage(v) { if (v !== 'explore') IFS.toast({ title: 'This stage isn’t part of this prototype' }); }
+function navStage(v) { if (v !== 'explore') IFS.snackbar({ message: 'This stage isn’t part of this prototype' }); }
 function initialTheme() { const m = (location.search + location.hash).match(/(dark|light)/); if (m) return m[1]; try { return localStorage.getItem('pattern-theme') || 'dark'; } catch (e) { return 'dark'; } }
 IFS.setTheme(initialTheme());
 let openSettings = () => {};
