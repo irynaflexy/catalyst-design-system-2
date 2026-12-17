@@ -129,15 +129,16 @@ function PeerBenchmark({ description, summary = [], scope, empty, emptyHeading =
 }
 
 /* ------------------------------------------------------------------------------------------ */
-// Confidence zones (Figma dev note 31:79279): <70 % Reject, 70–90 % Review, >90 % Approve. Boundaries follow EvidenceStrength
+// Confidence zones (Figma dev note 31:79279): <70 % Reject, 70–90 % Review, >90 % Approve; labelled Low / Medium / High confidence since
+// WF-P1 (owner Dec 17: the bar says how sure Cooper is, not a decision). zone ids stay reject / review / approve for code. Boundaries follow EvidenceStrength
 // (value < 70 reject, 70 to 90 review, over 90 approve; exactly 90 is Review) so the bar and the behaviour never disagree. Returns { zone, label, autoApply, behaviour } for a value. Thresholds are the EvidenceStrength defaults.
 function evidenceZone(value, thresholds = [70, 90]) {
   const [t1, t2] = thresholds;
-  if (value < t1) return { zone: 'reject', label: 'Reject', autoApply: false, fills: false,
+  if (value < t1) return { zone: 'reject', label: 'Low confidence', autoApply: false, fills: false,
     behaviour: 'Cooper doesn’t apply the value. A reviewer decides manually.' };
-  if (value <= t2) return { zone: 'review', label: 'Review', autoApply: false, fills: true,
+  if (value <= t2) return { zone: 'review', label: 'Medium confidence', autoApply: false, fills: true,
     behaviour: 'Cooper proposes the value and fills it in, then waits for a human to check it.' };
-  return { zone: 'approve', label: 'Approve', autoApply: true, fills: true,
+  return { zone: 'approve', label: 'High confidence', autoApply: true, fills: true,
     behaviour: 'Cooper applies the value automatically; the Evidence chain stays open to inspection.' };
 }
 
@@ -145,7 +146,7 @@ function evidenceZone(value, thresholds = [70, 90]) {
 /* ------------------------------------------------------------------------------------------ */
 // Figma: drawer-organism "Evidence chain" (Patterns 31:76682; same content in modal-organism 297:76633 on the empty-state frames).
 // The floating drawer that shows the sources and reasoning steps behind one Cooper value (glass box).
-// Header "Evidence chain" + ✕; content: EvidenceStrength (no title; captions <70% Reject · {value}% Review · >90% Approve),
+// Header "Evidence chain" + ✕; content: EvidenceStrength (no title; captions <70% Low · {value}% Medium · >90% High, WF-P1),
 // SegmentedControl M Rationale | Peer benchmark, then the tab:
 //   Rationale = EvidenceSection list (`rationale` = [{ title, items: [SourceCard props] }]) — never empty;
 //   Peer benchmark = PeerBenchmark props (`benchmark`; null/{ empty: true} → empty state, tab stays selectable).
@@ -165,13 +166,13 @@ function EvidenceChainDrawer({ open, defaultOpen = true, onOpenChange, value = 8
   if (!isOpen) return null;
   const [t1, t2] = thresholds;
   const z = evidenceZone(value, thresholds);
-  const labels = [`<${t1}% Reject`, z.zone === 'review' ? `${value}% Review` : `${t1}–${t2}% Review`, `>${t2}% Approve`];
+  const labels = [`<${t1}% Low`, z.zone === 'review' ? `${value}% Medium` : `${t1}–${t2}% Medium`, `>${t2}% High`]; // WF-P1 (Dec 17)
   const ids = { r: 'ifs-ec-rationale', b: 'ifs-ec-benchmark' };
   return (
     <div ref={ref} className={cx('ifs-evidence-chain-wrap', floating && 'ifs-evidence-chain--floating')} style={{ display: 'flex', ...style }}
       onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); } }}>
       <IFS.Drawer inline title={title} collapsible={false} onOpenChange={v => { if (!v) setOpen(false); }} className={cx('ifs-evidence-chain', className)}>
-        <IFS.EvidenceStrength value={value} thresholds={thresholds} min={Math.max(0, t1 - (t2 - t1))} labels={labels} title={`Confidence: ${z.label}`} />
+        <IFS.EvidenceStrength value={value} thresholds={thresholds} min={Math.max(0, t1 - (t2 - t1))} labels={labels} title={z.label} />
         <IFS.SegmentedControl size="m" fullWidth value={cur} onChange={setCur} aria-label="Evidence view"
           options={[{ value: 'rationale', label: 'Rationale' }, { value: 'benchmark', label: 'Peer benchmark' }]} />
         <div className="ifs-evidence-chain__panel" id={ids.r} hidden={cur !== 'rationale'}>

@@ -81,7 +81,7 @@ function MapovTree() {
 
 function ScreenMapoverview({ bp, height }) {
   const { AppShell, NavBar, SideNav, EntityHeader, CanvasColumns, CanvasBackground, ValueMapButton, Indicator, SegmentedControl,
-    StageProgress, Button, CollaboratorsButton, CommentButton, ContextBar, DocumentsContext, useDocuments, TraceReport, useIssueReport } = IFS;
+    StageProgress, Button, CollaboratorsButton, CommentButton, ContextBar, DocumentsContext, useDocuments, ReadinessPanel, useIssueReport } = IFS;
   const toast = useToast();
   const wide = bp >= 2560;
   const home = wide ? { x: -65, y: -5, zoom: MAPOV_Z * 1.31 } : { x: 0, y: -8, zoom: MAPOV_Z };
@@ -127,7 +127,7 @@ function ScreenMapoverview({ bp, height }) {
               onExpand={() => toast('Expand all')} onCollapse={() => toast('Collapse all')} />
           </div>
           {shown && <div className="ifs-slot-right">
-            <MapovTrace key={run} TraceReport={TraceReport} useIssueReport={useIssueReport}
+            <MapovTrace key={run} ReadinessPanel={ReadinessPanel} useIssueReport={useIssueReport}
               onDone={() => { setShown(false); toast('All issues resolved'); }}
               onUndo={() => { setShown(false); toast('Change undone'); }} />
           </div>}
@@ -140,9 +140,9 @@ function ScreenMapoverview({ bp, height }) {
   );
 }
 
-function MapovTrace({ TraceReport, useIssueReport, onDone, onUndo }) {
+function MapovTrace({ ReadinessPanel, useIssueReport, onDone, onUndo }) {
   const c = useIssueReport({ issues: mapovIssues, kinds: IFS.TRACE_KINDS, onResolvedAll: onDone });
-  return <TraceReport controller={c} onUndo={onUndo} />;
+  return <ReadinessPanel variant="change" entity="Framework" /* WF-P1 (Dec 17): was TraceReport */ controller={c} onUndo={onUndo} />;
 }
 
 SCREENS.push({ id: 'mapoverview', name: 'Map · Error detail (trace report)', Comp: ScreenMapoverview });

@@ -62,7 +62,7 @@ const reviewSections = [
 
 function ScreenReview({ bp, height }) {
   const { AppShell, NavBar, SideNav, EntityHeader, Indicator, SegmentedControl, StageProgress, CollaboratorsButton, CommentButton, Button,
-    SplitButton, Tabs, InvestmentValueImpact, TableReview, Panel, ReadinessEvaluation, ContextBar, RegionState, Card } = IFS;
+    SplitButton, Tabs, InvestmentValueImpact, TableReview, Panel, ReadinessPanel, ContextBar, RegionState, Card } = IFS;
   const toast = useToast();
   const [tab, setTab] = React.useState('impact');
   const [approved, setApproved] = React.useState(false);
@@ -98,8 +98,7 @@ function ScreenReview({ bp, height }) {
         header={header}
         bottom={<ContextBar prompts={['Explain me the value impact', 'Evaluate publish risk']} onPrompt={l => toast(l)} onCooper={() => toast('Cooper')} />}
         panel={ // through AppShell: below md (1024) the push panel folds to its rail and expands over the content (F-29, WCAG 1.4.10)
-          <Panel title="Readiness evaluation" onEvidence={() => toast('Evidence chain')}>
-            <ReadinessEvaluation
+          <ReadinessPanel variant="review" entity="Framework" /* WF-P1 (Dec 17): was Panel + ReadinessEvaluation */ onEvidence={() => toast('Evidence chain')}
               summary={{ title: 'Ready to approve', text: 'All governance checks passed and the one flagged risk has been resolved. Net portfolio value rises 4.8% ($2.14B → $2.24B) with 1,621 investments re-scored.' }}
               readiness={100}
               checks={[
@@ -109,7 +108,6 @@ function ScreenReview({ bp, height }) {
                 { label: 'Governance flags', type: 'done', right: 'Passed' },
               ]}
               sections={reviewSections} />
-          </Panel>
         }>
         <div style={{ display: 'flex', height: '100%', minHeight: 0 }}>
           <div className="ifs-scroll" style={{ flex: '1 1 0', minWidth: 0, overflow: 'auto' }}>

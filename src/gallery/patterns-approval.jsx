@@ -6,7 +6,7 @@ export default IFS_GALLERY;
 
 {
   const { InvestmentValueImpact, TableReview, SplitButton,
-    ReadinessFacts, ReadinessEvaluation, ApprovalChainPanel, ApprovalChainTable, Card } = IFS;
+    ReadinessFacts, ReadinessPanel, ApprovalChainPanel, ApprovalChainTable, Card } = IFS;
   const { useState } = React;
   const Row = ({ label, children, top }) => <div className="g-row" style={top ? { alignItems: 'flex-start' } : null}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Box = ({ w, children, style }) => <div style={{ width: w, maxWidth: '100%', ...style }}>{children}</div>;
@@ -98,10 +98,10 @@ export default IFS_GALLERY;
     </Row>
   </>) });
 
-  IFS_GALLERY.push({ name: 'ReadinessEvaluation', figma: 'Readiness Evaluation sidebar [patterns] (138:293545)', render: () => (
+  IFS_GALLERY.push({ name: 'ReadinessPanel: review', figma: 'Readiness Evaluation sidebar [patterns] (138:293545) = ReadinessPanel variant review (WF-P1)', render: () => (
     <Row label="100% / 40% (Budget envelope open)" top>
-      <div style={{ height: 760, display: 'flex' }}><IFS.Panel title="Readiness evaluation"><ReadinessEvaluation summary={SUMMARY_READY} readiness={100} checks={CHECKS_READY} sections={sectionsFor(false, [])} /></IFS.Panel></div>
-      <div style={{ height: 760, display: 'flex' }}><IFS.Panel title="Readiness evaluation"><ReadinessEvaluation summary={SUMMARY_BLOCKED} readiness={40} checks={CHECKS_BLOCKED} sections={sectionsFor(true, [])} defaultOpenSections={['budget']} /></IFS.Panel></div>
+      <div style={{ height: 760, display: 'flex' }}><ReadinessPanel variant="review" entity="Investment" summary={SUMMARY_READY} readiness={100} checks={CHECKS_READY} sections={sectionsFor(false, [])} /></div>
+      <div style={{ height: 760, display: 'flex' }}><ReadinessPanel variant="review" entity="Investment" summary={SUMMARY_BLOCKED} readiness={40} checks={CHECKS_BLOCKED} sections={sectionsFor(true, [])} defaultOpenSections={['budget']} /></div>
     </Row>
   ) });
 
@@ -217,10 +217,8 @@ export default IFS_GALLERY;
           {chainMode === 'full'
             ? <ApprovalChainPanel mode="full" onExpandedChange={f => setChainMode(f ? 'full' : 'popover')} onClose={() => setChainMode(null)}>{table}</ApprovalChainPanel>
             : <Summary />}
-          <IFS.Panel title="Readiness evaluation" expanded={chainMode !== 'full'} onExpandedChange={() => {}}>
-            <ReadinessEvaluation key={blocked ? 'b' : 'r'} summary={blocked ? SUMMARY_BLOCKED : SUMMARY_READY} readiness={blocked ? 40 : 100}
-              checks={blocked ? CHECKS_BLOCKED : CHECKS_READY} sections={sectionsFor(blocked, notesOf(chain))} />
-          </IFS.Panel>
+          <ReadinessPanel variant="review" entity="Investment" key={blocked ? 'b' : 'r'} expanded={chainMode !== 'full'} onExpandedChange={() => {}} summary={blocked ? SUMMARY_BLOCKED : SUMMARY_READY} readiness={blocked ? 40 : 100}
+            checks={blocked ? CHECKS_BLOCKED : CHECKS_READY} sections={sectionsFor(blocked, notesOf(chain))} />
           {chainMode === 'popover' && <ApprovalChainPanel mode="popover" style={{ top: 4, insetInlineEnd: 12 }}
             onExpandedChange={f => setChainMode(f ? 'full' : 'popover')} onClose={() => setChainMode(null)}>{table}</ApprovalChainPanel>}
         </Shell>

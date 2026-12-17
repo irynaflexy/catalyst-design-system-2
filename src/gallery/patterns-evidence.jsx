@@ -330,7 +330,7 @@ export default IFS_GALLERY;
     const z = evidenceZone(v);
     return <>
       <DemoBar>
-        <IFS.SegmentedControl size="s" value={String(v)} onChange={x => setV(+x)} options={[{ value: '60', label: '60% Rejected' }, { value: '87', label: '87% Need review' }, { value: '96', label: '96% Approve' }]} />
+        <IFS.SegmentedControl size="s" value={String(v)} onChange={x => setV(+x)} options={[{ value: '60', label: '60% Low' }, { value: '87', label: '87% Medium' }, { value: '96', label: '96% High' }] /* WF-P1 */} />
         <span className="t-body-m-regular" style={{ color: 'var(--color-text-soft)' }}>{z.label}: {z.behaviour}</span>
       </DemoBar>
       <ReviewScreen key={v} label={`Evidence chain at ${v}%`} initialOpen value={v} />

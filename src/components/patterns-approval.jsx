@@ -242,7 +242,7 @@ function ReadinessSection({ title, badge, count, open, defaultOpen = false, onOp
 // Props: summary = { title, text }, readiness (0–100; omit to hide the head), readinessLabel (default "Approval readiness"),
 // checks = [{ label, type done|warning, end }] (Status kind="readiness" rows; `right` still works, deprecated until 3.0), sections = [{ id, title, badge, count, content }],
 // openSections / defaultOpenSections / onOpenSectionsChange (array of ids).
-function ReadinessEvaluation({ summary, readiness, readinessLabel = 'Approval readiness', checks = [], sections = [],
+function ReadinessEvaluationImpl({ summary, readiness, readinessLabel = 'Approval readiness', checks = [], sections = [],
   openSections, defaultOpenSections = [], onOpenSectionsChange, className, ...rest }) {
   const [opened, setOpened] = useApValue(openSections, defaultOpenSections, onOpenSectionsChange);
   return (
@@ -266,6 +266,13 @@ function ReadinessEvaluation({ summary, readiness, readinessLabel = 'Approval re
       ))}
     </div>
   );
+}
+
+let readinessEvalWarned = false;
+// ReadinessEvaluation: deprecated (2.1.1, WF-P1, owner Dec 17; works until 3.0, warns once): use IFS.ReadinessPanel variant="review".
+function ReadinessEvaluation(props) {
+  if (!readinessEvalWarned && typeof console !== 'undefined') { readinessEvalWarned = true; console.warn('[IFS] ReadinessEvaluation is deprecated (2.1.1, WF-P1; works until 3.0): use IFS.ReadinessPanel variant="review" with entity (title "{Entity} readiness").'); }
+  return <ReadinessEvaluationImpl {...props} />;
 }
 
 /* ===================================================== Approval chain ===================================================== */
@@ -508,6 +515,6 @@ function ApprovalChainTable({ approvers, defaultApprovers = [], onChange, stages
 }
 
 Object.assign(IFS, { InvestmentValueImpact, TableReview, SplitButton,
-  ReadinessFacts, ReadinessSection, ReadinessEvaluation, ApprovalChainPanel, ApprovalChainTable });
+  ReadinessFacts, ReadinessSection, ReadinessEvaluation, ApprovalChainPanel, ApprovalChainTable, _ReadinessReview: ReadinessEvaluationImpl /* the review variant of ReadinessPanel (WF-P1); not public */ });
 export { InvestmentValueImpact, TableReview, SplitButton,
   ReadinessFacts, ReadinessSection, ReadinessEvaluation, ApprovalChainPanel, ApprovalChainTable };

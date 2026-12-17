@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { useIssueReport, IssueSolution, IssueListItem, IssueAnswerField, ConfidenceGates, SystemConfidence, TraceReport, TRACE_KINDS } = IFS;
+  const { useIssueReport, IssueSolution, IssueListItem, IssueAnswerField, ConfidenceGates, ReadinessPanel, TRACE_KINDS } = IFS;
   const { useState } = React;
   const noop = () => {};
   const Row = ({ label, children }) => <div className="g-row" style={{ alignItems: 'flex-start' }}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
@@ -68,21 +68,22 @@ export default IFS_GALLERY;
     const c = useIssueReport({ issues: CONF_ISSUES, gates: GATES });
     return <Row label="50%"><W><ConfidenceGates controller={c} /></W></Row>;
   } });
-  IFS_GALLERY.push({ name: 'SystemConfidence', figma: 'System confidence [patterns] (30:72985)', render: () => {
+  // WF-P1 (owner Dec 17): System confidence, Trace report and Readiness evaluation are one ReadinessPanel (check | change | review)
+  IFS_GALLERY.push({ name: 'ReadinessPanel', figma: 'System confidence [patterns] (30:72985) = variant check', render: () => {
     const c = useIssueReport({ issues: CONF_ISSUES, gates: GATES });
     const one = useIssueReport({ issues: CONF_ISSUES.filter(i => i.kind === 'question'), gates: GATES });
     return <IFS.Inline gap="600">
-      <div style={{ height: 820 }}><SystemConfidence controller={c} /></div>
-      <div style={{ height: 820 }}><SystemConfidence controller={one} /></div>
+      <div style={{ height: 820 }}><ReadinessPanel variant="check" entity="Investment" controller={c} /></div>
+      <div style={{ height: 820 }}><ReadinessPanel variant="check" entity="Plan" controller={one} /></div>
     </IFS.Inline>;
   } });
-  IFS_GALLERY.push({ name: 'TraceReport', figma: 'Trace report drawer / sidebar [patterns] (12:176606 / 12:176205)', render: () => {
+  IFS_GALLERY.push({ name: 'ReadinessPanel: after a change', figma: 'Trace report drawer / sidebar [patterns] (12:176606 / 12:176205) = variant change', render: () => {
     const a = useIssueReport({ issues: TRACE_ISSUES, kinds: TRACE_KINDS });
     const b = useIssueReport({ issues: TRACE_ISSUES.filter(i => i.kind === 'warning'), kinds: TRACE_KINDS });
     return <IFS.Inline gap="600" align="start">
-      <TraceReport controller={a} onUndo={noop} />
-      <TraceReport controller={b} onUndo={noop} defaultExpanded={false} />
-      <div style={{ height: 700 }}><TraceReport controller={b} type="sidebar" /></div>
+      <ReadinessPanel variant="change" entity="Investment" controller={a} onUndo={noop} />
+      <ReadinessPanel variant="change" entity="Investment" controller={b} onUndo={noop} defaultExpanded={false} />
+      <div style={{ height: 700 }}><ReadinessPanel variant="change" entity="Asset" controller={b} type="sidebar" /></div>
     </IFS.Inline>;
   } });
 
@@ -143,7 +144,7 @@ export default IFS_GALLERY;
       <ReviewShell status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
         actions={<><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton />
           <IFS.Button type="primary" size="s" onClick={() => { if (!c.allResolved) { const n = c.showFirstOpen(); IFS.announce && IFS.announce(IFS.format.plural(n, { one: '# item needs attention before sending', other: '# items need attention before sending' })); return; } IFS.snackbar({ message: 'Sent for approval' }); }}>Send for approval</IFS.Button></>}
-        panel={<div style={{ height: '100%' }}><SystemConfidence controller={c} onEvidence={noop} /></div>} />
+        panel={<div style={{ height: '100%' }}><ReadinessPanel variant="check" entity="Investment" controller={c} onEvidence={noop} /></div>} />
     </Screen>;
   }
 
@@ -178,7 +179,7 @@ export default IFS_GALLERY;
             {SOCIAL.map((t, i) => <div key={t} style={{ position: 'absolute', left: 760, top: 60 + i * 100 }}>
               <IFS.NodeCard type="subnode" title={t} selected={t === 'Community engagement' && shown} /></div>)}
           </IFS.CanvasBackground>
-          {shown && <div style={{ position: 'absolute', top: 12, right: 12 }}><TraceReport controller={c} onUndo={() => { setShown(false); IFS.snackbar({ message: 'Change undone' }); }} /></div>}
+          {shown && <div style={{ position: 'absolute', top: 12, right: 12 }}><ReadinessPanel variant="change" entity="Plan" controller={c} onUndo={() => { setShown(false); IFS.snackbar({ message: 'Change undone' }); }} /></div>}
         </div>
       </IFS.AppShell>
     </Screen>;
@@ -220,10 +221,8 @@ export default IFS_GALLERY;
     const blocked = data.readiness < 100;
     const ind = status === 'pending' ? <IFS.Indicator type="orange" size="xs">Pending approval</IFS.Indicator>
       : status === 'approved' ? <IFS.Indicator type="green" size="xs">Approved</IFS.Indicator> : <IFS.Indicator type="red" size="xs">Needs revision</IFS.Indicator>;
-    const panel = <div style={{ height: '100%' }}>{exp
-      ? <IFS.Panel title="Readiness evaluation" expanded onExpandedChange={setExp} onEvidence={noop} style={{ height: '100%' }}>
-        <IFS.ReadinessEvaluation summary={data.summary} readiness={data.readiness} checks={data.checks} sections={data.sections} /></IFS.Panel>
-      : <IFS.Panel title="Readiness evaluation" expanded={false} onExpandedChange={setExp} dot={blocked ? 'error' : undefined} />}</div>;
+    const panel = <div style={{ height: '100%' }}><ReadinessPanel variant="review" entity="Investment" expanded={exp} onExpandedChange={setExp} onEvidence={noop} dot={blocked && !exp ? 'error' : undefined}
+      style={{ height: '100%' }} summary={data.summary} readiness={data.readiness} checks={data.checks} sections={data.sections} /></div>;
     return <Screen label="Readiness evaluation">
       <ReviewShell stage={3} user="IG" status={ind} panel={panel}
         actions={<><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton />

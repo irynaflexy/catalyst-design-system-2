@@ -22,6 +22,15 @@ const TRACE_KINDS = [
   { value: 'note', label: 'Notes', indicator: 'gray', tooltip: 'Notes', progress: 'reviewed' },
 ];
 
+// WF-P1 (owner Dec 17): one word for a finding on every readiness surface, a "question", with a severity: blocking (must be answered to
+// move on), warning (should be checked), gap (missing information). READINESS_KINDS is the ReadinessPanel default; issues whose kind uses
+// the older words keep working (question / error → blocking, note → gap).
+const READINESS_KINDS = [
+  { value: 'blocking', label: 'Blocking', indicator: 'red', tooltip: 'Blocking questions', progress: 'resolved', dot: 'error' },
+  { value: 'warning', label: 'Warnings', indicator: 'orange', tooltip: 'Warnings', progress: 'reviewed', dot: 'warning' },
+  { value: 'gap', label: 'Gaps', indicator: 'gray', tooltip: 'Gaps', progress: 'reviewed' },
+];
+const READINESS_ALIAS = { question: 'blocking', error: 'blocking', note: 'gap', blocking: 'question', gap: 'note' };
 const isDone = s => !!(s && (s.applied || s.answer || s.file || s.viewed));
 
 // Pattern helper: issue-report state hook — built on React state (no Figma component). Controller for both panels. Issues: [{ id, kind, title, description, gate, solutions: [{ id, title, description,
@@ -30,7 +39,10 @@ const isDone = s => !!(s && (s.applied || s.answer || s.file || s.viewed));
 // status = { applied (solution id), answer (text), file (name), uploading, viewed } — any of the first four (or viewed)
 // resolves the issue. gates = [{ id, label }] for the readiness rows; an issue with `gate` counts against that gate.
 // Returns state + actions; pass it as `controller` to the components below.
-function useIssueReport({ issues = [], kinds = CONFIDENCE_KINDS, gates = [], defaultKind, uploadDelay = 1200, onResolvedAll } = {}) {
+function useIssueReport({ issues: given = [], kinds = CONFIDENCE_KINDS, gates = [], defaultKind, uploadDelay = 1200, onResolvedAll } = {}) {
+  // WF-P1: an issue kind in the other vocabulary (question ↔ blocking, note ↔ gap) is read as the matching kind of `kinds`
+  const has = v => kinds.some(k => k.value === v);
+  const issues = React.useMemo(() => given.map(i => (has(i.kind) || !has(READINESS_ALIAS[i.kind]) ? i : { ...i, kind: READINESS_ALIAS[i.kind] })), [given, kinds]);
   const [status, setStatus] = React.useState(() => Object.fromEntries(issues.filter(i => i.status).map(i => [i.id, i.status])));
   const present = kinds.filter(k => issues.some(i => i.kind === k.value));
   const [kindState, setKindState] = React.useState(defaultKind);
@@ -250,7 +262,7 @@ function ConfidenceGates({ controller: c, label = 'Approval readiness', classNam
 // (gates) and the open questions / warnings to walk through. Panel (sidebar-organism) holding one content card.
 // Props: controller, title, expanded / defaultExpanded / onExpandedChange (collapsed → 48px rail with status dot),
 // onEvidence (round Cooper button), accept (upload types).
-function SystemConfidence({ controller: c, title = 'System confidence', expanded, defaultExpanded = true, onExpandedChange, onEvidence, accept, className, style }) {
+function SystemConfidenceImpl({ controller: c, title = 'System confidence', gatesLabel, expanded, defaultExpanded = true, onExpandedChange, onEvidence, accept, className, style }) {
   const [inner, setInner] = React.useState(defaultExpanded);
   const isExp = expanded !== undefined ? expanded : inner;
   const setExp = v => { if (expanded === undefined) setInner(v); onExpandedChange && onExpandedChange(v); };
@@ -270,7 +282,7 @@ function SystemConfidence({ controller: c, title = 'System confidence', expanded
     <IFS.Panel title={title} expanded={isExp} onExpandedChange={setExp} dot={c.dot || undefined} onEvidence={onEvidence}
       className={cx(isExp && 'ifs-trc-panel', tag, className)} style={style}>
       <IFS.Card kind="content" className="ifs-trc-card"
-        title={<ConfidenceGates controller={c} />}
+        title={<ConfidenceGates controller={c} label={gatesLabel} />}
         bottom={c.issues.length > 0 && <div className={cx('ifs-trc-card__issues', c.present.length > 1 && 'has-kinds')}>
           {c.present.length > 1 && <div className="ifs-trc-card__kinds"><IssueKindSwitch controller={c} /></div>}
           <IssueNavigator controller={c} accept={accept} />
@@ -284,7 +296,7 @@ function SystemConfidence({ controller: c, title = 'System confidence', expanded
 // to rail). onUndo adds the footer "Undo" (Tertiary L) that reverts the change. Closes itself: the parent unmounts it when
 // controller.allResolved (use useIssueReport onResolvedAll).
 // Props: controller, type drawer|sidebar, title, expanded / defaultExpanded / onExpandedChange, onUndo, accept, className, style.
-function TraceReport({ controller: c, type = 'drawer', title = 'Trace report', expanded, defaultExpanded = true, onExpandedChange, onUndo, accept, className, style }) {
+function TraceReportImpl({ controller: c, type = 'drawer', title = 'Trace report', expanded, defaultExpanded = true, onExpandedChange, onUndo, accept, className, style }) {
   const [inner, setInner] = React.useState(defaultExpanded);
   const isExp = expanded !== undefined ? expanded : inner;
   const setExp = v => { if (expanded === undefined) setInner(v); onExpandedChange && onExpandedChange(v); };
@@ -307,9 +319,46 @@ function TraceReport({ controller: c, type = 'drawer', title = 'Trace report', e
     </IFS.Drawer>
   );
 }
+
+// ───────────────────────────── ReadinessPanel ─────────────────────────────
+// WF-P1 (owner Dec 17, the owner's own option): System confidence, Trace report and Readiness evaluation are ONE component, the Readiness
+// panel: is this entity ready to move on, and can it be trusted? The Evidence chain stays its own surface. Variants:
+//   check  (author)   the readiness summary (%, gates), then the questions to answer to move on (was SystemConfidence)
+//   change (author)   no summary: the questions a change raised, with Undo (was TraceReport); type drawer (default: floating, over a canvas) | sidebar
+//   review (reviewer) the same readiness summary, then impact, Cooper's recommendation and the decision (was ReadinessEvaluation): summary,
+//                     readiness, checks, sections, openSections / defaultOpenSections / onOpenSectionsChange
+// title names the entity, not the step: entity "Investment" → "Investment readiness" ("Plan readiness" for a portfolio, "Asset readiness" on a
+// map). The next step (approval, optimization) is content, not a variant. Shared parts: the readiness summary (ConfidenceGates, readinessLabel,
+// default "Readiness") and the question card (IssueNavigator; one word "question", severity blocking / warning / gap: READINESS_KINDS).
+// Props: variant check | change | review, entity, title, controller (check, change: useIssueReport), readinessLabel, expanded / defaultExpanded /
+// onExpandedChange, onEvidence (check, review), onUndo, type (change), accept, dot (review: the collapsed rail's status dot), className, style,
+// and the review props above.
+// SystemConfidence, TraceReport and ReadinessEvaluation still work until 3.0 and warn once.
+function ReadinessPanel({ variant = 'check', entity, title, readinessLabel = 'Readiness', controller, type, expanded, defaultExpanded = true,
+  onExpandedChange, onEvidence, onUndo, accept, dot, summary, readiness, checks, sections, openSections, defaultOpenSections, onOpenSectionsChange, className, style }) {
+  const name = title || (entity ? `${entity} readiness` : 'Readiness');
+  if (variant === 'change') return <TraceReportImpl controller={controller} type={type} title={name} expanded={expanded} defaultExpanded={defaultExpanded}
+    onExpandedChange={onExpandedChange} onUndo={onUndo} accept={accept} className={cx('ifs-readiness-panel', 'ifs-readiness-panel--change', className)} style={style} />;
+  if (variant === 'review') {
+    const Review = IFS._ReadinessReview;
+    return <IFS.Panel title={name} expanded={expanded} defaultExpanded={defaultExpanded} onExpandedChange={onExpandedChange} showEvidence={!!onEvidence} onEvidence={onEvidence} dot={dot}
+      className={cx('ifs-readiness-panel', 'ifs-readiness-panel--review', className)} style={style}>
+      <Review summary={summary} readiness={readiness} readinessLabel={readinessLabel} checks={checks} sections={sections}
+        openSections={openSections} defaultOpenSections={defaultOpenSections} onOpenSectionsChange={onOpenSectionsChange} />
+    </IFS.Panel>;
+  }
+  return <SystemConfidenceImpl controller={controller} title={name} gatesLabel={readinessLabel} expanded={expanded} defaultExpanded={defaultExpanded}
+    onExpandedChange={onExpandedChange} onEvidence={onEvidence} accept={accept} className={cx('ifs-readiness-panel', 'ifs-readiness-panel--check', className)} style={style} />;
+}
+ReadinessPanel.panelMode = 'push'; // AppShell panel mode by job: used together with the whole page
+
+const trWarned = {};
+const trWarn = (old, variant) => { if (!trWarned[old] && typeof console !== 'undefined') { trWarned[old] = true; console.warn(`[IFS] ${old} is deprecated (2.1.1, WF-P1; works until 3.0): use IFS.ReadinessPanel variant="${variant}" with entity (title "{Entity} readiness").`); } };
+function SystemConfidence(props) { trWarn('SystemConfidence', 'check'); return <SystemConfidenceImpl {...props} />; }
+function TraceReport(props) { trWarn('TraceReport', 'change'); return <TraceReportImpl {...props} />; }
 TraceReport.panelMode = 'push'; // AppShell panel mode by job (Nov 19): used together with the whole page
 
 Object.assign(IFS, { useIssueReport, IssueSolution, IssueListItem, IssueAnswerField, IssueKindSwitch, IssueNavigator,
-  ConfidenceGates, SystemConfidence, TraceReport, CONFIDENCE_KINDS, TRACE_KINDS });
+  ConfidenceGates, SystemConfidence, TraceReport, ReadinessPanel, CONFIDENCE_KINDS, TRACE_KINDS, READINESS_KINDS });
 export { useIssueReport, IssueSolution, IssueListItem, IssueAnswerField, IssueKindSwitch, IssueNavigator,
-  ConfidenceGates, SystemConfidence, TraceReport, CONFIDENCE_KINDS, TRACE_KINDS };
+  ConfidenceGates, SystemConfidence, TraceReport, ReadinessPanel, CONFIDENCE_KINDS, TRACE_KINDS, READINESS_KINDS };
