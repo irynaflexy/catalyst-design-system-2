@@ -609,7 +609,7 @@ const ptDayMs = 864e5;
 //   maxHeight (fixed-height card, default 600 when `fixedHeight`) + Show more / Show less, progressive { pageSize } (single-table pages),
 //   loading (skeleton rows), error + onRetry (V-DATATABLE B, owner Dec 14: the region error state, size section, heading, body and Try again,
 //   in the table area, as the charts do; never an empty table; errorTitle / errorText rename it), toolbarOutside (library pages: tabs + search sit above the card),
-//   pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).
+//   pageTop { title, description (none by default; only when the page needs the context), eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).
 //   empty (F-13 A, owner Dec 16): RegionState props for a table with no rows (not a search or filter with no match): { cause (default
 //     empty-container; first-run for a table nothing was ever made in), heading, body, primaryAction, secondaryAction, icon, suggestions },
 //     so it says what to do next (rule 8.22); emptyText is the heading alone. With no rows the column headers drop their sort and filter

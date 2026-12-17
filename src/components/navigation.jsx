@@ -888,7 +888,7 @@ function EntityHeader({ variant, ...props }) {
 //   title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),
 //   then the actions on the right (Figma "Show button": button Secondary M "Create" with system-pencil-plus (rule 14.2; "Create ▾" with a Menu when the page creates more than one kind of thing));
 //   tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
-// Props: title, description (one line; omit for a title-only page-top), eyebrow (Figma "cooper": true → "Cooper", or a string)
+// Props: title, description (one line; M5, owner Dec 17: none by default, add one only when the page needs the context, e.g. the Home greeting), eyebrow (Figma "cooper": true → "Cooper", or a string)
 // with the Cooper Insight mark, actions (node, e.g. <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>),
 // tabs (IFS.Tabs props, or a node), search (IFS.Search cooper props, or a node), headingLevel (default 1).
 // With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).

@@ -189,13 +189,13 @@ export default IFS_GALLERY;
 
   IFS_GALLERY.push({ name: 'PageHeader: narrow widths', figma: 'Nov 19 rule: below 720 the tabs and search go onto separate rows', render: () => <>
     {[1100, 600].map(w => <Row key={w} label={`${w}px`} top><div style={{ width: w }}>
-      <PageHeader title="Strategy frameworks" description="Frameworks set how investments are valued." actions={<IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>}
+      <PageHeader title="Strategy frameworks" actions={<IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>}
         tabs={{ items: [{ value: 'a', label: 'Active', count: 3 }, { value: 'd', label: 'Drafts', count: 5 }, { value: 'r', label: 'Archived', count: 12 }], defaultValue: 'a' }} search={{ placeholder: 'Search frameworks' }} /></div></Row>)}
   </> });
 
   IFS_GALLERY.push({ name: 'PageHeader', figma: 'page-top (244:117279, key c5e4c474…)', render: () => <>
-    <Frame label="Default — description, Create, tabs with counts, smart search (library page)">
-      <PageHeader title="Strategy framework" description="Published, archived, and draft strategy frameworks" actions={<CreateBtn />}
+    <Frame label="Default — Create, tabs with counts, smart search (library page)">
+      <PageHeader title="Strategy framework" actions={<CreateBtn />}
         tabs={{ items: FW_TABS, defaultValue: 'all' }} search={SEARCH} />
     </Frame>
     <Frame label="cooper = true, Show button = false (Home; the instance overrides the gap to 12)">
@@ -204,12 +204,15 @@ export default IFS_GALLERY;
         search={{ placeholder: 'Search' }} />
     </Frame>
     <Frame label="show search = false">
-      <PageHeader title="Strategy framework" description="Published, archived, and draft strategy frameworks" actions={<CreateBtn />} tabs={{ items: FW_TABS, defaultValue: 'all' }} />
+      <PageHeader title="Strategy framework" actions={<CreateBtn />} tabs={{ items: FW_TABS, defaultValue: 'all' }} />
     </Frame>
-    <Frame label="No description — title only, Tabs size L (Build / Idea Pad)">
+    <Frame label="Title only, Tabs size L (Build / Idea Pad)">
       <PageHeader title="Build" actions={<CreateBtn />} tabs={{ size: 'l', items: [{ value: 'ideas', label: 'Idea Pad' }, { value: 'inv', label: 'Investments' }], defaultValue: 'ideas' }} />
     </Frame>
-    <Frame label="Title + description only (no tabs, no search, no button)">
+    <Frame label="Title only (no tabs, no search, no button)">
+      <PageHeader title="Value models" />
+    </Frame>
+    <Frame label="With description (M5: not the default; only when the page needs the context)">
       <PageHeader title="Value models" description="Value models used across frameworks" />
     </Frame>
   </> });

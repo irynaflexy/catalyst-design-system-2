@@ -239,7 +239,7 @@ export default IFS_GALLERY;
       <IFS.AppShell height={900} navBar={NAV} sideNav={SIDE} cooper={{ prompts: PROMPTS }}>
         <IFS.Stack gap="500" style={{ padding: 'var(--space-300)' }}>
           <IFS.DataTable variant="standard" rows={rows} onRowsChange={setRows} defaultSort={{ key: 'modified', dir: 'desc' }}
-            pageTop={{ title: 'Strategy framework', description: 'Published, archived, and draft strategy frameworks', actions: <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button> }}
+            pageTop={{ title: 'Strategy framework', actions: <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button> }}
             filterTabs={{ variant: 'tabs', items: [{ value: 'all', label: 'All' }, ...['Active', 'Pending approval', 'Archived', 'Draft'].map(s => ({ value: s, label: s, match: r => r.status.label === s }))] }}
             search={{ placeholder: 'Search strategy frameworks', suggestions: ['Which frameworks are waiting on my approval?', 'What changed in the active framework?'] }}
             onOpen={r => setScreen({ kind: 'map', fw: r.id })} onRename={() => {}} rowActions={(r, api) => fwActions(r, api, go)}
