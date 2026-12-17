@@ -213,7 +213,8 @@ function RoleSelect({ value, defaultValue = 'editor', onChange, onRemove, disabl
 // then one control on the right.
 // Props: person { id, name, initials, title (job role), avatar: Avatar props, access, status owner|joined|awaiting|suggested|directory, online, you },
 //   control owner | role | add | none (default from status), onOpen (row click: open the brief), onAdd, onRoleChange(role), onRemove,
-//   push available | notified (awaiting rows: bell icon-button / disabled "Notified"), onPush, state hover (forced, gallery).
+//   push available | notified (awaiting rows: the bell icon-button; after a reminder the same bell, icon only, named "Notified" in its
+//   accessible name and tooltip, soft-disabled with the 24-hour reason: CO-P13, owner Dec 17; was a "Notified" text button), onPush, state hover (forced, gallery).
 function CollaboratorRow({ person, control, onOpen, onAdd, onRoleChange, onRemove, push, onPush, state, className }) {
   const p = person;
   const ctl = control || (p.status === 'owner' ? 'owner' : (p.status === 'joined' || p.status === 'awaiting') ? 'role' : 'add');
@@ -232,8 +233,8 @@ function CollaboratorRow({ person, control, onOpen, onAdd, onRoleChange, onRemov
         </span>)}
       {push === 'available' && <IFS.IconButton type="tertiary" size="s" icon="system-notification" label="Send a reminder"
         onClick={e => { e.stopPropagation(); onPush && onPush(p); }} />}
-      {/* F5 (owner Dec 10): a plain disable (disabledReason={false}): the button's own label, Notified, says why */}
-      {push === 'notified' && <IFS.Button type="tertiary" size="s" iconLeft="system-notification" disabled disabledReason={false} onClick={e => e.stopPropagation()}>Notified</IFS.Button>}
+      {/* CO-P13 (owner Dec 17): icon only, so the job role keeps its one line; "Notified" is its name and tooltip */}
+      {push === 'notified' && <IFS.IconButton type="tertiary" size="s" icon="system-notification" label="Notified" disabled disabledReason="You can send another in 24 hours." onClick={e => e.stopPropagation()} />}
       {ctl === 'owner' && <IFS.Badge color="white" size="m">Owner</IFS.Badge>}
       {ctl === 'role' && <RoleSelect value={p.access || 'editor'} onChange={r => onRoleChange && onRoleChange(p, r)} onRemove={onRemove ? () => onRemove(p) : undefined}
         label={`${p.name} access`} />}
@@ -477,8 +478,9 @@ function OutsideClose({ onClose, children }) {
 // ───────────────────────────── CollaboratorsMenu ─────────────────────────────
 // Pattern component: the drop-in for EntityHeader actions. CollaboratorsButton + CollaboratorsPanel + invite / edit-brief / remove
 // modals + the push snackbar, all wired to one useCollaboration controller.
-// Props: controller, defaultOpen, open / onOpenChange.
-function CollaboratorsMenu({ controller: c, open, defaultOpen = false, onOpenChange }) {
+// Props: controller, defaultOpen, open / onOpenChange, recordName (CO-P14, owner Dec 17: the remove dialog says "They lose access to {recordName}.",
+// e.g. "this framework" or the record's name; without it "They lose access.").
+function CollaboratorsMenu({ controller: c, open, defaultOpen = false, onOpenChange, recordName }) {
   const [isOpen, setOpen] = useCtl(open, defaultOpen, onOpenChange);
   const [modal, setModal] = React.useState(null); // { kind: invite|edit|remove, person }
   const close = () => setModal(null);
@@ -494,7 +496,7 @@ function CollaboratorsMenu({ controller: c, open, defaultOpen = false, onOpenCha
       defaultBrief={modal ? (modal.person.brief != null ? modal.person.brief : c.defaultBrief(modal.person)) : ''}
       onCancel={close}
       onSubmit={({ access, brief }) => { if (modal.kind === 'invite') c.invite(modal.person, access, brief); else c.setBrief(modal.person.id, brief, access); close(); }} />
-    <RemoveCollaboratorModal open={modal && modal.kind === 'remove'} person={modal && modal.person} onCancel={close}
+    <RemoveCollaboratorModal open={modal && modal.kind === 'remove'} person={modal && modal.person} onCancel={close} body={recordName ? `They lose access to ${recordName}.` : undefined}
       onConfirm={() => { c.remove(modal.person.id); close(); }} />
   </>;
 }
