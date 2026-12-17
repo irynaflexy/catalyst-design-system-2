@@ -33,6 +33,9 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 /* Owner Dec 16: a thin line between the type chips, your searches and recently opened */
 .gs__sep{margin:0;border:0;block-size:var(--border-width-default);background:var(--color-border-soft)}
 /* Owner Dec 16: the result groups line up with the chips and your searches (the rows' hover fill reaches into the popover padding) */
+/* the scroll area reaches the popover's edges so the rows' hover fill and the status at the end are not clipped */
+.gs__scroll{margin-inline:calc(-1 * var(--space-400))}
+.gs__scroll .ifs-scroll-area__viewport > div{padding-inline:var(--space-400)}
 .gs .ifs-search-modal--inline{margin-inline:calc(-1 * var(--space-400))} /* body 8 + row 8: the row text lands on the chips' edge */
 .gs__drop{margin-block-start:var(--space-100)}
 .gs__bar{display:flex;align-items:center;gap:var(--space-200);min-width:0}
@@ -168,14 +171,10 @@ function Highlight({ text, q }) { // the matched part in the text colour, the re
   const re = new RegExp(`(${ws.map(w => w.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')).join('|')})`, 'ig');
   return <span className="soft-part">{String(text).split(re).map((p, i) => (i % 2 ? <span key={i} className="strong">{p}</span> : p))}</span>;
 }
-function Row({ r, q }) {
-  return <span className="gs-row">
-    <IFS.Icon name={TYPE[r.type].icon} size={16} />
-    <span className="gs-row__text">{/* one line: the kit's SearchCard has room for one (a two-line result row is not in the DS) */}
-      <span className="t-body-m-regular">{q ? <Highlight text={r.name} q={q} /> : r.name} <span className="softer">{r.code} · {r.desc.replace(/^[^·]+· /, '')}</span></span>
-    </span>
-    {r.status && <IFS.Indicator size="xs" type={r.status.type}>{r.status.label}</IFS.Indicator>}
-  </span>;
+// F-7 A (owner Dec 16): the kit's two-line result row. Line 1: name + ID; line 2: the detail; icon at the start, status at the end.
+function rowItem(r, q) {
+  return { label: q ? <Highlight text={r.name} q={q} /> : r.name, code: r.code, description: r.desc, icon: TYPE[r.type].icon,
+    status: r.status ? <IFS.Indicator size="xs" type={r.status.type}>{r.status.label}</IFS.Indicator> : undefined };
 }
 
 function GlobalSearch({ open, onClose, returnTo }) {
@@ -356,12 +355,12 @@ function GlobalSearch({ open, onClose, returnTo }) {
           {narrow.length > 0 && <div className="gs__bar"><span className="t-body-m-regular soft">Narrow with</span>
             <IFS.ChipRow label="Narrow with">{narrow.map(o => <IFS.Chip key={o.label} kind="suggestion" counter={o.count} onClick={() => applyNarrow(o)}>{o.label}</IFS.Chip>)}</IFS.ChipRow></div>}
 
-          <IFS.ScrollArea maxHeight={560 /* Figma: the popup grows to 804 at most, then the list scrolls; bar, chips and hints stay */}>
+          <IFS.ScrollArea className="gs__scroll" maxHeight={560 /* Figma: the popup grows to 804 at most, then the list scrolls; bar, chips and hints stay */}>
             <IFS.Stack gap="stack">
               {/* empty field: your searches + recently opened (handover 1, 9, 10) */}
               {!q.trim() && type === 'all' && searches.length > 0 && <IFS.Stack gap="200">
-                <div className="gs__line"><span className="t-label-m-medium">Your searches</span>
-                  <IFS.Button type="tertiary" size="s" onClick={() => setSearches([])}>Clear all</IFS.Button></div>
+                <div className="gs__line" style={{ justifyContent: 'space-between' }}><span className="t-label-m-medium">Your searches</span>
+                  <IFS.Button type="ghost" size="s" onClick={() => setSearches([])} /* owner Dec 16: ghost, at the end edge */>Clear all</IFS.Button></div>
                 <IFS.ChipRow label="Your searches">{searches.map(s => <IFS.Chip key={s} kind="suggestion" iconLeft="system-clock-time" onClick={() => setQ(s)}>{s}</IFS.Chip>)}</IFS.ChipRow>
               </IFS.Stack>}
               {!q.trim() && type === 'all' && searches.length > 0 && recentRows.length > 0 && <hr className="gs__sep" aria-hidden="true" />}
@@ -384,7 +383,7 @@ function GlobalSearch({ open, onClose, returnTo }) {
                 const start = idx; idx += s.rows.length;
                 return <IFS.Stack gap="100" key={si}>
                   <IFS.SearchModal inline title={s.title} style={{ width: 'calc(100% + 2 * var(--space-400))', boxShadow: 'none', background: 'transparent', backdropFilter: 'none', WebkitBackdropFilter: 'none' /* P-9, owner Dec 16: as in the flow design, groups sit straight in the popup with no box of their own; the kit's inline SearchModal is a fixed-width framed box, so its own style prop takes the width, frame, fill and glass off */ }} maxHeight={10000 /* the outer ScrollArea scrolls */} activeIndex={active - start}
-                    items={s.rows.map(r => ({ label: <Row r={r} q={q.trim() ? resultQ : ''} /> }))} onSelect={(l, i) => openRecord(s.rows[i])} />
+                    items={s.rows.map(r => rowItem(r, q.trim() ? resultQ : ''))} onSelect={(l, i) => openRecord(s.rows[i])} />
                   {s.more > 3 && <div className="gs__group-end"><IFS.Button type="ghost" size="s" iconRight="arrow-right" onClick={() => pickType(s.type.key)}>{`Show all ${s.more} ${s.type.label.toLowerCase()}`}</IFS.Button></div>}
                   {s.all && list.length > shown && <LoadMore onMore={() => setShown(x => x + 10)} />}
                 </IFS.Stack>;
