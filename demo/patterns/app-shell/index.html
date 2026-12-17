@@ -85,7 +85,7 @@ function Tray({ open, onOpenChange, anchor }) {
   const isRead = n => n.read || read.includes(n.id);
   const shown = NOTIFS.filter(n => tab === 'All' || n.category === tab);
   return <IFS.NotificationTray open={open} onOpenChange={onOpenChange} anchor={anchor} tabs={NOTIF_TABS} tab={tab} onTabChange={setTab}
-    onFilter={() => toast('Tray filters aren’t in the DS yet')} hasUnread={NOTIFS.some(n => !isRead(n))} onMarkAllRead={() => setRead(NOTIFS.map(n => n.id))}
+    onFilter={() => toast('Sort & filter in the tray is shown in the Notifications pattern')} /* F-6 A: the kit tray takes a `filter` node; built there */ hasUnread={NOTIFS.some(n => !isRead(n))} onMarkAllRead={() => setRead(NOTIFS.map(n => n.id))}
     empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions, and follows show up here." />}>
     {shown.map(n => <IFS.Card kind="notification" key={n.id} avatar={n.avatar} title={n.title} details={n.details} meta={n.meta} time={n.time}
       read={isRead(n)} tag={tab === 'All' ? n.category : undefined} onClick={() => { setRead(r => [...r, n.id]); toast(`Opening ${n.meta.split(' · ')[0]}`); }} />)}
