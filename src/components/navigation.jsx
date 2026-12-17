@@ -525,8 +525,12 @@ function Pager({ page, defaultPage = 1, onChange, total = 1, percent, progress, 
 // Figma: canvas-container-atom (1440:5305) — one column heading of the canvas header. Optional action = { icon, label, onClick }.
 // NV-11 (Figma refresh Dec 9): the label is a heading (role="heading", aria-level from CanvasColumns `headingLevel`, default 2, or its own
 // `level`). NV-12: a cut name gets the kit Tooltip with the full name on hover and focus, and is focusable only while it is cut (as a stage).
+// CV-P15 C refined (owner Dec 17): a column that folds (more than one node) has ONE button on its heading, always in the same place:
+// pass expanded (is the column open?) + onExpandedChange(next). Closed: "Expand {name}" with the Expand all icon (ecosystem); open:
+// "Collapse {name}" with the Collapse all icon (node); aria-expanded says which. Collapse all / Expand all in the canvas controls stay;
+// the level node's own Expand stays. `action` still takes any other single button.
 const CanvasLevel = React.createContext(2);
-function CanvasColumn({ children, action, level, className, ...rest }) {
+function CanvasColumn({ children, action, expanded, onExpandedChange, level, className, ...rest }) {
   const ctxLevel = React.useContext(CanvasLevel);
   const label = React.useRef(null);
   const [cut, setCut] = React.useState(false);
@@ -545,7 +549,10 @@ function CanvasColumn({ children, action, level, className, ...rest }) {
         <span ref={label} role="heading" aria-level={level || ctxLevel} className="ifs-canvas-column__label" tabIndex={cut ? 0 : undefined}
           onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>{children}</span>
         {cut && typeof children === 'string' && IFS.Tooltip && <IFS.Tooltip anchor={label} content={children} active={focused} when={IFS.isTruncated} />}
-        {action && <IFS.IconButton icon={action.icon} label={action.label} size="s" onClick={action.onClick} />}
+        {onExpandedChange && expanded != null
+          ? <IFS.IconButton icon={expanded ? 'node' : 'ecosystem'} label={`${expanded ? 'Collapse' : 'Expand'}${typeof children === 'string' ? ` ${children}` : ''}`} size="s"
+              aria-expanded={!!expanded} onClick={() => onExpandedChange(!expanded)} />
+          : action && <IFS.IconButton icon={action.icon} label={action.label} size="s" onClick={action.onClick} />}
       </div>
     </div>
   );

@@ -145,6 +145,11 @@ export default IFS_GALLERY;
 
   IFS_GALLERY.push({ name: 'CanvasColumns', figma: 'canvas-header (1440:5321), canvas-container-atom (1440:5305)', render: () => <>
     <Row label="column"><Box w={240}><CanvasColumn>Enterprise goals</CanvasColumn></Box></Row>
+    <Row label="foldable column (CV-P15: Expand while closed, Collapse while open)">{React.createElement(function FoldDemo() {
+      const [open, setOpen] = React.useState(false);
+      return <><Box w={240}><CanvasColumn expanded={open} onExpandedChange={setOpen}>Strategic objectives</CanvasColumn></Box>
+        <Box w={240}><CanvasColumn expanded onExpandedChange={() => {}}>Value models</CanvasColumn></Box></>;
+    })}</Row>
     <div style={{ width: 1200 }}><CanvasColumns columns={['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output']} /></div>
   </> });
 

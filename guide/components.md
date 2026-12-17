@@ -345,7 +345,7 @@ Panels (NV-6, Dec 10): each tab has an id; put the content in `TabPanel tabsId={
 Don't: Stage or section navigation, or step progress.
 
 ### canvas-container-atom · `CanvasColumn`
-Use: One column label (240×26, e.g. "Enterprise Goals") inside `canvas-header`. Not the mini-map (not in the DS, rule 14.16).
+Use: One column label (240×26, e.g. "Enterprise Goals") inside `canvas-header`. Not the mini-map (not in the DS, rule 14.16). Foldable column (CV-P15 C refined, owner Dec 17): a column that folds (more than one node) has one button on its heading, in the same place: pass `expanded` + `onExpandedChange`; closed it is "Expand {name}" (`ecosystem`, the Expand all icon), open "Collapse {name}" (`node`, the Collapse all icon), with `aria-expanded`. Collapse all / Expand all in the canvas controls and the level node's own Expand stay. `action = { icon, label, onClick }` still takes any other single button.
 
 ### canvas-header · `CanvasColumns`
 Use: Column header strip across a framework canvas (Enterprise goals · Value framework · …), placed under the `EntityHeader` on map views. Renamed from `CanvasHeader` (B1, owner Dec 9: it is not a page header); `CanvasHeader` is an alias until 3.0 (warns once). Each column label is a heading (`headingLevel`, default 2; NV-11); a cut name gets the kit Tooltip and is focusable while cut (NV-12); the strip sticks to the top of its scrolling area (NV-13).
