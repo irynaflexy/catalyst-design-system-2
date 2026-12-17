@@ -783,7 +783,7 @@ Legacy and domain charts (Chart List frame; no kit component; keys in figma.json
 Use: An older 48 nav bar in some pattern screens. Use `NavBar` instead.
 
 ### nav-bar-organism · `NavBar`
-Use: Level 1 navigation between product stages; one on every screen (Nav bar pattern). The logo is a link to Home (owner Dec 16; rule 14.1): `logoHref`, or with none it selects the first stage like its tab; `onLogo` replaces that; it is named “Home”.
+Use: Level 1 navigation between product stages; one on every screen (Nav bar pattern). The logo is a link to Home (owner Dec 16; rule 14.1): `logoHref`, or with none it selects the first stage like its tab; `onLogo` replaces that; it is named “IFS Copperleaf, Home” (2.5.3) and is a button when there is no address.
 
 ### nav-bar-page-atom · `NavBarItem`
 Use: One stage tab in the nav bar; building block. States (A6, owner Dec 9; the ghost buttons, as the SideNav rows): the other stages rest in `--color-text-soft` and turn `--color-text` on hover (pressed stays soft); hover `--color-state-control-hover`, pressed `--color-state-control-pressed`; the current stage (`aria-current="page"`) `--color-state-control-pressed` + `--color-text` (rule 7.1). With `href` it renders a link (rule 7.1, 4-A).
