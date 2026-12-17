@@ -1110,6 +1110,8 @@ Cooper's document context in the ContextBar: upload, remove, read-only, errors. 
 
 ### Pattern: Evidence chain
 
+Node details on a canvas (CV-P16 B, owner Dec 17): Details stay in the node `Panel`; its evidence button opens the Evidence chain drawer beside it. The flows' two tabs inside the panel (Details | Evidence chain, with Rationale, Activity and Usage) are not used: one way to show the evidence, and Activity is its own pattern.
+
 **For:** Cooper's glass box: the sources and reasoning behind one value Cooper filled in, and how sure Cooper is. On every field, block or card Cooper wrote; not for human content or as a document viewer.
 **Parts:** `EvidenceButton` (circle Tertiary S, `cooper-evidence-icon`, 16, loops while hovered or focused: 1-E1 L6; in a card header via `DataVizCard header.slot` or `Card iconButton`; on a panel `Panel showEvidence onEvidence`) · `EvidenceChainDrawer` (`over`; title "Evidence chain", ✕ only): `EvidenceStrength` (captions `<70% Reject` · `{value}% Review` · `>90% Approve`), `SegmentedControl` M full width Rationale | Peer benchmark, `EvidenceSection`s of `SourceCard`s, `PeerBenchmark` (description, summary rows, "Typical scope" with `LegendSwatch` + `VerticalBarChartItem`; `RegionState` when there's too little data) · `SourceCard` (`type="file"` a Tertiary S button with the source name that opens the source, icon optional; `type="user"` avatar + name, for a person's input; `content="quote"` excerpt with a start rule, `content="text"` paragraph, both soft; optional `finding` as the card title, first; the source last) · `evidenceZone(value)`.
 **Rules:**
