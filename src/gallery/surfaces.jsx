@@ -36,6 +36,7 @@ export default IFS_GALLERY;
         {['info', 'warning', 'error'].map(t => <InlineNotification key={t} type={t} title="title" action="{label}" closable={false}>text</InlineNotification>)}
       </Region></Row>
       <Row label="with action (the status icon always shows, owner Dec 10 6-A)" top><Region>
+        <InlineNotification type="info" closable={false} title="Name invited you to edit Record" action="Accept" secondaryAction={{ label: 'Decline', onClick: () => {} }} /* CO-P1: the invitee view */>You can view it now. Accept to edit it.</InlineNotification>
         <InlineNotification type="info" closable={false} title="You’re viewing version 12" action="Restore version">Changes are read-only. Restore this version to edit it.</InlineNotification>
         <InlineNotification type="warning" closable={false} title="This plan is out of date" action="Re-run optimization">Unit costs changed after the last optimization. Re-run it before you review.</InlineNotification>
         <InlineNotification type="error" closable={false} title="Couldn’t load the spend forecast" action="Try again">The chart shows last week’s numbers. Check your connection and try again.</InlineNotification>

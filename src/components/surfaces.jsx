@@ -290,7 +290,9 @@ const SURF_STATUS_ICON = { error: 'status-error-filled', warning: 'status-warnin
 // deprecated until 3.0 (accepted and ignored), action = button label (Secondary S, owner Dec 10: never Primary, rule 14.2; absent = show-button off), onAction,
 // closable (default false: no ✕, owner Dec 15, K3; rule 14.12: it stays until resolved) shows the close icon-button (Figma show-close-icon), onClose. Look K (J's tint and faint line + a soft glow outside) and the aligned layout (owner Dec 10); the status icon is 16 (owner Dec 10: 12
 // looked too small). The classes stay .ifs-alert*.
-function InlineNotification({ type: t = 'error', title, children, showIcon /* deprecated (owner Dec 10, 6-A): ignored, the icon always shows */, action, onAction, onClose, closable = false /* owner Dec 15, K3 */, className, ...rest }) {
+// secondaryAction (CO-P1 A, owner Dec 17) = a second button { label, onClick }, Tertiary S, after the Secondary one (e.g. an invitee on the
+// read-only record: "Accept" Secondary + "Decline" Tertiary); only with action.
+function InlineNotification({ type: t = 'error', title, children, showIcon /* deprecated (owner Dec 10, 6-A): ignored, the icon always shows */, action, onAction, secondaryAction, onClose, closable = false /* owner Dec 15, K3 */, className, ...rest }) {
   const type = t === 'danger' ? 'error' : t; // C1 status word
   return (
     <div role={type === 'error' ? 'alert' : 'status'} className={IFS.cx('ifs-alert', `ifs-alert--${type}`, className)} {...rest}>
@@ -300,7 +302,10 @@ function InlineNotification({ type: t = 'error', title, children, showIcon /* de
           <span className="ifs-alert__title">{title}</span>
           {children != null && <div className="ifs-alert__body">{children}</div>}
         </div>
-        {action && <IFS.Button type="secondary" size="s" onClick={onAction}>{action}</IFS.Button>}
+        {action && (secondaryAction
+          ? <div className="ifs-alert__actions"><IFS.Button type="secondary" size="s" onClick={onAction}>{action}</IFS.Button>
+              <IFS.Button type="tertiary" size="s" onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button></div>
+          : <IFS.Button type="secondary" size="s" onClick={onAction}>{action}</IFS.Button>)}
       </div>
       {closable && <span className="ifs-alert__dismiss"><IFS.IconButton className="ifs-alert__close" icon="system-close" label="Dismiss" type="ghost" size="s" onClick={onClose} /></span>}
     </div>
