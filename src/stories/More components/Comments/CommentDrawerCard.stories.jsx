@@ -9,7 +9,7 @@ export default {
   component: IFS["CommentDrawerCard"],
   tags: ["autodocs","needs-review"],
   parameters: {
-    docs: { description: { component: "> ⚠️ **Needs review** — check these against Figma:\n>\n> - Read cards use an Inactive avatar, but the \"Comment open\" frames keep the opened author's avatar coloured.\n\n**Figma:** comment-drawer-card (1231:170874)\n\n\nUse: A thread entry in the Comments panel/drawer list. Type `cooper`: the author, then Cooper's avatar and \"Need review\"; when Cooper is the author its avatar shows once (FIX P-11, Dec 17)." } },
+    docs: { description: { component: "> ⚠️ **Needs review** — check these against Figma:\n>\n> - Read cards use an Inactive avatar, but the \"Comment open\" frames keep the opened author's avatar coloured.\n\n**Figma:** comment-drawer-card (1231:170874)\n\n\nUse: A thread entry in the Comments panel list. Type `cooper`: the author, then Cooper's avatar and \"Need review\"; when Cooper is the author its avatar shows once (FIX P-11, Dec 17)." } },
     
     
   },

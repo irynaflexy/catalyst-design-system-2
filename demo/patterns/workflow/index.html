@@ -30,10 +30,7 @@ html, body, #root { margin: 0; height: 100%; background: var(--color-surface-can
   width: var(--layout-region-panel); display: flex; pointer-events: none; }
 .float-end > * { pointer-events: auto; }
 .float-top { bottom: auto; }
-/* Evidence chain from a side panel: it opens in the panel's place, below the nav bar, ending one float inset above the context bar.
-   2.5rem = the 40 context bar height, which has no token yet (PROBLEMS.md). */
-.evidence-over-panel { position: absolute; z-index: var(--z-index-floating); top: var(--layout-global-header-height); inset-inline-end: 0;
-  bottom: calc(2.5rem + var(--layout-float-inset)); width: var(--layout-region-panel); display: flex; }
+/* Evidence chain from a side panel (DRAWER-STD, owner Dec 17): EvidenceChainPanel takes the Readiness panel's place in AppShell panel. */
 .panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--layout-region-panel), 1fr)); gap: var(--layout-page-gap); align-items: start; }
 .panel-box { height: 44rem; display: flex; min-width: 0; } /* layout height so the four panels line up */
 .panel-box > * { flex: 1 1 auto; min-width: 0; }
@@ -212,11 +209,12 @@ function useEvidence() {
   const close = () => { setKey(null); const t = trigger.current; t && setTimeout(() => t.focus(), 0); };
   return { key, toggle, close };
 }
-function EvidenceDrawer({ evidence, placement }) {
+// DRAWER-STD (owner Dec 17): the Evidence chain is a docked panel off the map and canvas; it takes the Readiness panel's place in AppShell panel.
+function EvidencePanel({ evidence }) {
   const [tab, setTab] = useState('rationale');
   if (!evidence.key) return null;
-  return <div className={placement}><IFS.EvidenceChainDrawer key={evidence.key} open onOpenChange={v => !v && evidence.close()} value={evidence.key === 'summary' ? 92 : 87}
-    rationale={RATIONALE} benchmark={BENCHMARK} tab={tab} onTabChange={setTab} /></div>;
+  return <IFS.EvidenceChainPanel key={evidence.key} open onOpenChange={v => !v && evidence.close()} value={evidence.key === 'summary' ? 92 : 87}
+    rationale={RATIONALE} benchmark={BENCHMARK} tab={tab} onTabChange={setTab} />;
 }
 
 const header = (status, step, actions, extra) => <IFS.EntityHeader title={FRAMEWORK} id="VF-28" onBack={() => toast('Back to Value frameworks')} backLabel="Back to Value frameworks"
@@ -235,6 +233,7 @@ function ShapeScreen({ shell, run, rerun }) {
   const [added, setAdded] = useState(true);
   const c = IFS.useIssueReport({ issues: TRACE_ISSUES, kinds: IFS.READINESS_KINDS, onResolvedAll: () => { setShown(false); snack('All questions answered'); } });
   return <IFS.AppShell {...shell} title={FRAMEWORK} module="Value"
+    panel={shown ? <IFS.ReadinessPanel variant="change" entity="Framework" key={run} controller={c} onUndo={() => { setShown(false); setAdded(false); snack('Change undone: Community engagement removed'); }} /> : undefined /* DRAWER-STD: docked, the canvas narrows */}
     header={<>{header('draft', 1, <IFS.Button type="primary" size="s" disabled={shown} disabledReason="Answer the readiness questions first" onClick={() => go('review')}>Review</IFS.Button>)}
       <IFS.CanvasColumns columns={COLS} /></>}
     bottom={contextBar(['Walk me through this framework', 'What did my last change affect?'])}>
@@ -244,7 +243,6 @@ function ShapeScreen({ shell, run, rerun }) {
         {[...SOCIAL, ...(added ? ['Community engagement'] : [])].map((t, i) => <div key={t} className="node" style={{ insetInlineStart: 'calc(3 * 18rem + var(--space-600))', top: `calc(var(--space-600) + ${i} * 6rem)` }}>
           <IFS.NodeCard type="subnode" title={t} selected={t === 'Community engagement' && shown} /></div>)}
       </IFS.CanvasBackground>
-      {shown && <div className="float-end float-top"><IFS.ReadinessPanel variant="change" entity="Framework" key={run} controller={c} onUndo={() => { setShown(false); setAdded(false); snack('Change undone: Community engagement removed'); }} /></div>}
       {!shown && <div className="float-end float-top"><IFS.Button type="secondary" size="s" onClick={() => { setAdded(true); setShown(true); rerun(); }}>Add Community engagement again</IFS.Button></div>}
     </div>
   </IFS.AppShell>;
@@ -262,12 +260,10 @@ function ReviewScreen({ shell, onSent }) {
   return <>
     <IFS.AppShell {...shell} title={FRAMEWORK} module="Value"
       header={header('draft', 2, <IFS.Button type="primary" size="s" onClick={send}>Send for approval</IFS.Button>)}
-      panel={<IFS.ReadinessPanel variant="check" entity="Framework" controller={c} onEvidence={evidence.toggle('panel')} />}
+      panel={evidence.key ? <EvidencePanel evidence={evidence} /> : <IFS.ReadinessPanel variant="check" entity="Framework" controller={c} onEvidence={evidence.toggle('panel')} />}
       bottom={contextBar(['Explain the value impact', 'Evaluate publish risk'])}>
-      <div className="fill"><ReviewContent evidence={evidence} />
-        {evidence.key === 'summary' && <EvidenceDrawer evidence={evidence} placement="float-end" />}</div>
+      <div className="fill"><ReviewContent evidence={evidence} /></div>
     </IFS.AppShell>
-    {evidence.key === 'panel' && <EvidenceDrawer evidence={evidence} placement="evidence-over-panel" />}
     <IFS.Modal open={confirm} onOpenChange={o => !o && setConfirm(false)} size="s" title="Send this framework for approval?"
       secondaryAction={{ label: 'Cancel', onClick: () => setConfirm(false) }}
       primaryAction={{ label: 'Send for approval', onClick: () => { setConfirm(false); onSent(); } }}>
@@ -310,7 +306,7 @@ function ReviewerScreen({ shell, chain, setChain, blocked }) {
   const panel = chainMode === 'full' ? undefined : <IFS.ReadinessPanel variant="review" entity="Framework" key={blocked ? 'b' : 'r'} expanded={exp} onExpandedChange={setExp} dot={blocked ? 'error' : undefined} onEvidence={evidence.toggle('panel')}
     summary={data.summary} readiness={data.readiness} checks={data.checks} sections={data.sections} defaultOpenSections={blocked ? ['budget'] : []} />;
   return <>
-    <IFS.AppShell {...shell} title={FRAMEWORK} module="Value" panel={panel}
+    <IFS.AppShell {...shell} title={FRAMEWORK} module="Value" panel={evidence.key ? <EvidencePanel evidence={evidence} /> : panel}
       header={header(decision === 'info' ? 'revisions' : 'pending', 3, main,
         decision !== 'info' && <IFS.Button type="secondary" size="s" aria-expanded={!!chainMode} aria-haspopup="dialog" onClick={() => setChainMode(chainMode ? null : 'popover')}>Approval chain</IFS.Button>)}
       bottom={contextBar(['Explain the value impact', 'Evaluate publish risk'])}>
@@ -320,10 +316,8 @@ function ReviewerScreen({ shell, chain, setChain, blocked }) {
           : <ReviewContent evidence={evidence} />}
         {chainMode === 'popover' && <IFS.ApprovalChainPanel mode="popover" style={{ top: 'var(--space-100)', insetInlineEnd: 'var(--space-300)' }}
           onExpandedChange={f => setChainMode(f ? 'full' : 'popover')} onClose={() => setChainMode(null)}>{table}</IFS.ApprovalChainPanel>}
-        {evidence.key === 'summary' && <EvidenceDrawer evidence={evidence} placement="float-end" />}
       </div>
     </IFS.AppShell>
-    {evidence.key === 'panel' && <EvidenceDrawer evidence={evidence} placement="evidence-over-panel" />}
     <IFS.Modal open={modal === 'approve'} onOpenChange={o => !o && setModal(null)} title="Approve this framework?" size="s"
       secondaryAction={{ label: 'Cancel', onClick: () => setModal(null) }} primaryAction={{ label: 'Approve', onClick: approve }}>
       <p className="t-body-m-regular" style={{ margin: 0 }}>“{FRAMEWORK}” moves to the next reviewer once you approve it.</p>
@@ -408,11 +402,11 @@ function SideScreen({ shell }) {
           (WF-P1, owner Dec 17: settles PROBLEMS.md P-1); the Evidence chain stays its own surface.</p>
       </IFS.Stack>
       <div className="panels">
-        {box('1 · Readiness panel: after a change', 'Author, right after the change on the map', <IFS.ReadinessPanel variant="change" entity="Framework" controller={trace} type="sidebar" onUndo={() => snack('Change undone')} />)}
+        {box('1 · Readiness panel: after a change', 'Author, right after the change on the map', <IFS.ReadinessPanel variant="change" entity="Framework" controller={trace} onUndo={() => snack('Change undone')} />)}
         {box('2 · Readiness panel: check', 'Author, on the Review step', <IFS.ReadinessPanel variant="check" entity="Framework" controller={conf} onEvidence={() => toast('Opens the Evidence chain (step 2)')} />)}
         {box('3 · Readiness panel: review', 'Reviewer, on the Approve step', <IFS.ReadinessPanel variant="review" entity="Framework" onEvidence={() => toast('Opens the Evidence chain (step 3)')}
           summary={data.summary} readiness={data.readiness} checks={data.checks} sections={data.sections} defaultOpenSections={['risks']} />)}
-        {box('4 · Evidence chain', 'Anyone, on a value Cooper wrote', <IFS.EvidenceChainDrawer floating={false} value={87} rationale={RATIONALE} benchmark={BENCHMARK} onOpenChange={() => toast('The drawer closes with ✕ or Esc')} />)}
+        {box('4 · Evidence chain', 'Anyone, on a value Cooper wrote', <IFS.EvidenceChainPanel value={87} rationale={RATIONALE} benchmark={BENCHMARK} onOpenChange={() => toast('The panel closes with ✕ or Esc')} />)}
       </div>
       <IFS.Table rowHeight={48} columns={[
         { key: 'aspect', title: 'What', width: '1fr' }, { key: 't', title: 'After a change', width: '1fr' }, { key: 's', title: 'Check', width: '1fr' },

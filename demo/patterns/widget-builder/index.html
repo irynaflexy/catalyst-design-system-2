@@ -19,8 +19,6 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .page-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-400);flex-wrap:wrap}
 .page-top h2{margin:0}
 .muted{color:var(--color-text-soft)}
-.drawer-at{position:absolute;inset-block:0;inset-inline-end:0;z-index:var(--z-index-floating)}
-.overlay-at{position:absolute;inset:0;z-index:var(--z-index-floating)}
 .body-text{margin:0}
 .nids{box-sizing:border-box;border:var(--border-width-default) dashed var(--color-border-strong);border-radius:var(--radius-control);padding:var(--space-200);color:var(--color-text-soft)}
 .cooper-host{position:absolute;inset:0;pointer-events:none}
@@ -114,7 +112,7 @@ const Nav = ({ value, onSettings }) => <IFS.NavBar stages={STAGES} value={value}
 
 // ---------- #dashboard and #empty: one investment's overview board ----------
 function Dashboard({ empty, onSettings }) {
-  const { AppShell, SideNav, EntityHeader, Indicator, Button, Card, WidgetBoard, WidgetsDrawer, Overlay, ContextBar, InlineNotification, RegionState, CooperChat } = IFS;
+  const { AppShell, SideNav, EntityHeader, Indicator, Button, Card, WidgetBoard, WidgetsPanel, ContextBar, InlineNotification, RegionState, CooperChat } = IFS;
   const chat = useRef(null);
   const [cooper, setCooper] = useState('closed');
   const [draft, setDraft] = useState(true);
@@ -141,7 +139,6 @@ function Dashboard({ empty, onSettings }) {
   const [catalog, setCatalog] = useState(CATALOG);
   const [ext, setExt] = useState(null);
   const seq = useRef(0);
-  useEffect(() => { if (!drawer) return; const k = e => { if (e.key === 'Escape') setDrawer(false); }; document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [drawer]); // Esc closes the drawer (the drawer doesn't do it itself, P-6)
   const E = IFS.widgetLayoutEngine(widgets);
   const define = it => setWidgets(w => ({ ...w, [it.id]: { kind: it.kind, title: it.title, bare: it.bare, render: it.render, onEditWithCooper: editWithCooper(it.id, it.title) } }));
   const add = it => {
@@ -175,6 +172,7 @@ function Dashboard({ empty, onSettings }) {
 
   return (<>
     <AppShell title="Investment overview" module="Build"
+      panel={drawer ? <WidgetsPanel open onOpenChange={setDrawer} items={catalog} onAdd={add} onGrab={grab} /> : undefined /* DRAWER-STD (owner Dec 17): docked, the board reflows beside it */}
       navBar={<Nav value="build" onSettings={onSettings} />}
       sideNav={<SideNav title="Investment" items={[{ id: 'overview', label: 'Investment overview' }, { id: 'alternatives', label: 'Alternatives' }, { id: 'forecast', label: 'Forecast' }, { id: 'documents', label: 'Documents' }]}
         value="overview" onSelect={id => id !== 'overview' && notHere('That page')} />}
@@ -205,10 +203,6 @@ function Dashboard({ empty, onSettings }) {
         </div>
       </div>
     </AppShell>
-        {drawer && <>
-      <div className="overlay-at"><Overlay type="base" inline onClick={() => setDrawer(false)} /></div>
-      <div className="drawer-at"><WidgetsDrawer open onOpenChange={setDrawer} items={catalog} onAdd={add} onGrab={grab} style={{ blockSize: '100%' }} /></div>
-    </>}
     <div className="cooper-host"><CooperChat size={cooper} onSizeChange={setCooper} apiRef={chat} defaultMode="text"
       answer={q => {
         const p = pending.current; pending.current = null;

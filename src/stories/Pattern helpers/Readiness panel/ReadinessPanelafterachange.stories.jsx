@@ -9,7 +9,7 @@ export default {
   component: IFS["ReadinessPanel: after a change"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** Trace report drawer / sidebar [patterns] (12:176606 / 12:176205) = variant change" } },
+    docs: { description: { component: "**Figma:** Trace report sidebar [patterns] (12:176205) = variant change, a docked panel (DRAWER-STD)" } },
     
     
   },

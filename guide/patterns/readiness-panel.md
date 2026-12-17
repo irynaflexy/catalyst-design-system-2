@@ -18,7 +18,7 @@ Live at real size inside the app frame, with **Open full screen**: each variant 
 
 ## 3. Parts
 
-1. **Panel** (`ReadinessPanel`). The right-hand panel (pushed side panel, rule 3.18), or a floating drawer over a canvas for the change variant. Title "{Entity} readiness" (`entity`, or `title` to override). Collapses to the rail; never closes while blocking questions are open.
+1. **Panel** (`ReadinessPanel`). The right-hand panel (pushed side panel, rule 3.18), every variant (DRAWER-STD, owner Dec 17: the change variant was a floating drawer over a canvas). Title "{Entity} readiness" (`entity`, or `title` to override). Collapses to the rail; never closes while blocking questions are open.
 2. **Readiness summary** (check and review). The readiness % (`ProgressRing`) and one row per gate (`ConfidenceGates`: a `Status kind="readiness"` per gate with XS `Indicator`s and tooltips). Shared by both variants; the label defaults to "Readiness" (`readinessLabel`).
 3. **Severity switch** (`IssueKindSwitch`, `SegmentedControl` M with counters). Blocking, Warnings, Gaps; a severity with no questions hides.
 4. **Question card** (`IssueNavigator`). One question at a time with ‹ › and "1 / 2 (0% resolved)", or the whole list (All). Title (H3) and description, then the answers the case needs: solutions (`IssueSolution`, Cooper's pick first), My answer and Upload file (`IssueAnswerField`), or **Mark as reviewed**.
@@ -32,7 +32,7 @@ Live at real size inside the app frame, with **Open full screen**: each variant 
 | Variant | Who | When | Shows | Closes |
 |---|---|---|---|---|
 | `check` | Author | On a work step, before sending (Review) | Readiness summary, then the questions to answer to move on | Collapses |
-| `change` | Author | Right after a change the system thinks is wrong | No summary: the questions the change raised, with Undo. `type="drawer"` floating over a canvas or map (the end slot, rule 13.1), `type="sidebar"` on a page | Only when everything is resolved, or Undo; collapses to its header |
+| `change` | Author | Right after a change the system thinks is wrong | No summary: the questions the change raised, with Undo. A docked panel in `AppShell panel`, on a canvas too (the canvas narrows); `type="drawer"` (the old floating drawer) works until 3.0 and warns once | Only when everything is resolved, or Undo; collapses to its rail |
 | `review` | Reviewer | On the approval step | The same readiness summary, then impact, Cooper's recommendation and the decision | Collapses |
 
 One word for a finding on every variant: a **question**, with a severity: **blocking** (must be answered to move on), **warning** (should be checked), **gap** (missing information). The old names `SystemConfidence`, `TraceReport` and `ReadinessEvaluation` still work until 3.0 and warn once.
@@ -55,7 +55,7 @@ One word for a finding on every variant: a **question**, with a severity: **bloc
 
 ## 7. Narrow screens
 
-- Below 1024 the panel opens over the content (rule 3.19); the change drawer keeps its end slot on a canvas.
+- Below 1024 the panel opens over the content (rule 3.19).
 - The question card's solutions stack; the ‹ › pager stays on one line.
 
 ## 8. Accessibility

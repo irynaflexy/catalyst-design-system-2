@@ -115,10 +115,13 @@ function ScreenMapoverview({ bp, height }) {
             primaryAction={<Button type="primary" size="s" onClick={() => goScreen('review')}>Review</Button>} />
           <CanvasColumns columns={mapovColumns} />
         </>}
+        panel={shown ? <MapovTrace key={run} ReadinessPanel={ReadinessPanel} useIssueReport={useIssueReport}
+          onDone={() => { setShown(false); toast('All issues resolved'); }}
+          onUndo={() => { setShown(false); toast('Change undone'); }} /> : undefined}
         bottom={<ContextBar left={<DocumentsContext controller={docs} />}
           prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} onPrompt={p => toast(p)} onCooper={() => toast('Cooper')} />}>
-        {/* The trace report sits in the map's end slot (rule 13.11): beside the map when wide, over it below 1100, a bottom sheet below 720 */}
-        <div className={IFS.cx('ifs-slots', shown && 'has-right')} style={{ position: 'relative', height: '100%' }}>
+        {/* DRAWER-STD (owner Dec 17): the readiness panel after a change is a docked AppShell panel; the canvas narrows beside it */}
+        <div className="ifs-slots" style={{ position: 'relative', height: '100%' }}>
           <CanvasBackground apiRef={api} view={view} onViewChange={setView} aria-label="Strategy framework map" style={{ position: 'absolute', inset: 0 }}>
             <MapovTree />
           </CanvasBackground>
@@ -126,11 +129,6 @@ function ScreenMapoverview({ bp, height }) {
             <ValueMapButton type="shape" onFit={() => api.current && api.current.fit({ x: 300, y: -150, width: 1950, height: 1500 })}
               onExpand={() => toast('Expand all')} onCollapse={() => toast('Collapse all')} />
           </div>
-          {shown && <div className="ifs-slot-right">
-            <MapovTrace key={run} ReadinessPanel={ReadinessPanel} useIssueReport={useIssueReport}
-              onDone={() => { setShown(false); toast('All issues resolved'); }}
-              onUndo={() => { setShown(false); toast('Change undone'); }} />
-          </div>}
           {!shown && <div style={{ position: 'absolute', top: 'var(--space-300)', insetInlineEnd: 'var(--layout-page-margin)' }}>
             <Button type="tertiary" size="s" iconLeft="arrow-refresh" onClick={() => { setRun(r => r + 1); setShown(true); }}>Replay the change</Button>
           </div>}

@@ -9,7 +9,7 @@ export default {
   component: IFS["Pattern: Evidence chain from a card"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** Idea overview / Investment owner review → Rationale (Evidence chain) [patterns] (31:75728)\n\n## Evidence chain pattern\n\n\nCooper's glass box: the sources and reasoning behind one value Cooper wrote, and how sure Cooper is (Low / Medium / High confidence, WF-P1); on a canvas node the details panel's evidence button opens it beside the panel, no tabs (CV-P16 B). The full pattern (parts, rules, states, narrow screens, accessibility) is on its page: `guide/patterns/evidence-chain.md` (R16, owner Dec 17: the pattern page is the one source; this line and the link stay here)." } },
+    docs: { description: { component: "**Figma:** Idea overview / Investment owner review → Rationale (Evidence chain) [patterns] (31:75728)\n\n## Evidence chain pattern\n\n\nCooper's glass box: the sources and reasoning behind one value Cooper wrote, and how sure Cooper is (Low / Medium / High confidence, WF-P1); on a canvas node the details panel's evidence button opens it as the drawer beside the panel, no tabs (CV-P16 B); everywhere else it is the docked `EvidenceChainPanel` in the place of the panel it was opened from (DRAWER-STD, owner Dec 17). The full pattern (parts, rules, states, narrow screens, accessibility) is on its page: `guide/patterns/evidence-chain.md` (R16, owner Dec 17: the pattern page is the one source; this line and the link stay here)." } },
     
     layout: 'fullscreen', // F-28: the 1440 example frames fill the canvas without the 16 px padding scroll
   },

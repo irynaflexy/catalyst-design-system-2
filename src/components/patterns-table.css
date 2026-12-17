@@ -200,7 +200,8 @@
 .ifs-table__row--content:hover .ifs-data-table__hover,.ifs-table__row--content:focus-within .ifs-data-table__hover{opacity:1}
 .ifs-data-table--dragging .ifs-data-table__hover{visibility:hidden}
 .ifs-data-table--dragging{cursor:grabbing;user-select:none}
-.ifs-data-table__drawer .ifs-drawer__subtitle{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);text-transform:none}
+.ifs-data-table__columns-sub{margin:0;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* DRAWER-STD: the Columns popover's line (was the drawer subtitle) */
+.ifs-data-table__columns .ifs-column-settings{padding:0} /* the popover content already has the inset */
 .ifs-data-table__hover:has([aria-expanded=true]){opacity:1} /* keep an open menu visible when the pointer leaves the row */
 .ifs-tooltip-anchor:has(> .ifs-truncate){display:flex;min-width:0;max-width:100%} /* let a truncated name keep its cell width inside the tooltip anchor */
 

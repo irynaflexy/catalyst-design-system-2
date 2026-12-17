@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { PreviewWidgetCard, WidgetCard, ResizeHandle, DropIndicator, WidgetViewChangePosition, WidgetFrame, WidgetBoard, WidgetsDrawer, Card } = IFS;
+  const { PreviewWidgetCard, WidgetCard, ResizeHandle, DropIndicator, WidgetViewChangePosition, WidgetFrame, WidgetBoard, WidgetsPanel, Card } = IFS;
   const Row = ({ label, children, top }) => <div className="g-row" style={top ? { alignItems: 'flex-start' } : null}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const { useState, useRef } = React;
 
@@ -142,11 +142,11 @@ export default IFS_GALLERY;
     </div>
   ) });
 
-  IFS_GALLERY.push({ name: 'WidgetsDrawer', figma: 'drawer [patterns] (331:493265)', render: () => {
+  IFS_GALLERY.push({ name: 'WidgetsPanel', figma: 'drawer [patterns] (331:493265), as a docked panel (DRAWER-STD)', render: () => {
     const [open, setOpen] = useState(true);
-    return <div style={{ position: 'relative', height: 860 }}>
+    return <div style={{ position: 'relative', height: 860, display: 'flex' }}>
       {!open && <IFS.Button size="s" iconLeft="chart" onClick={() => setOpen(true)}>Widgets</IFS.Button>}
-      <WidgetsDrawer open={open} onOpenChange={setOpen} items={CARDS.map((c, i) => ({ id: `w${i}`, ...c }))}
+      <WidgetsPanel open={open} onOpenChange={setOpen} items={CARDS.map((c, i) => ({ id: `w${i}`, ...c }))}
         onAdd={it => IFS.snackbar({ message: `"${it.title}" widget added` })} style={{ height: 860 }} />
     </div>;
   } });
@@ -252,15 +252,10 @@ export default IFS_GALLERY;
               <WidgetBoard value={layout} onChange={setLayout} widgets={widgets}
                 moveMessage={w => `"${w.title}" widget moved`} external={ext} onExternalDrop={onExternalDrop} />
             </IFS.Stack>
-            <ConfidencePanel />
+            {/* DRAWER-STD (owner Dec 17): Widgets docks in the panel's place (one right panel at a time, rule 3.18); the board reflows */}
+            {drawer ? <WidgetsPanel open onOpenChange={setDrawer} items={catalog} onAdd={add} onGrab={grab} /> : <ConfidencePanel />}
           </div>
         </IFS.AppShell>
-        {drawer && <>
-          <IFS.Overlay type="base" inline onClick={() => setDrawer(false)} />
-          <div style={{ position: 'absolute', top: 11, right: 0, bottom: 0 }}>
-            <WidgetsDrawer open onOpenChange={setDrawer} items={catalog} onAdd={add} onGrab={grab} style={{ height: '100%' }} />
-          </div>
-        </>}
       </Screen>
     );
   } });

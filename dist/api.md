@@ -2219,13 +2219,14 @@ unresolved = ⋯ (Copy link) + ✓ + ✕; own reply ⋯ = Edit / Delete; the com
 
 ### CommentsPanel
 **Tier:** Pattern helper
-Pattern helper: Comments drawer list — built from Drawer + SegmentedControl + Search cooper + CommentDrawerCard + RegionState.
-The Comments panel (Figma "Map - Overview - Comments panel unresolved" 12:34047): kit Drawer titled "Comments" with an
+Pattern helper: Comments panel list — built from Panel + SegmentedControl + Search cooper + CommentDrawerCard + RegionState.
+The Comments panel (Figma "Map - Overview - Comments panel unresolved" 12:34047): a docked kit Panel (DRAWER-STD, owner Dec 17: was a Drawer;
+the AppShell push panel, the page reflows beside it) titled "Comments" with an
 Unresolved | Resolved SegmentedControl, the Cooper search (Search cooper) "Search comments", and one CommentDrawerCard per thread,
 newest first. Rows never expand: a click opens the thread's callout on the canvas (onOpen).
 Props: threads [{ id, number, place, type: action|question|info, unread, resolved, comments }], filter / defaultFilter /
 onFilterChange ('unresolved' | 'resolved'), selectedId, onOpen(thread), onResolve(thread), onUnresolve(thread),
-onCopyLink(thread), onClose, currentUser (marks "(you)"), search(threads, query) (default searchComments), style, className.
+onCopyLink(thread), onClose (✕; without it the panel folds to its rail), currentUser (marks "(you)"), search(threads, query) (default searchComments), style, className.
 Empty states (RegionState, section): all resolved → "All comments have been resolved / Ready to proceed to review.";
 search without match → No results for “<query>” + "You might be looking for" chip; nothing resolved yet → inferred copy.
 `function CommentsPanel({ threads = [], filter, defaultFilter = 'unresolved', onFilterChange, selectedId, onOpen, onResolve, onUnresolve, onCopyLink, onClose, currentUser = { name: 'You' }, search = searchComments, className, style })`
@@ -2709,18 +2710,25 @@ empty (true → "Peer benchmark isn't available" empty state; no action — noth
 emptyHeading / emptyBody to override the copy.
 `function PeerBenchmark({ description, summary = [], scope, empty, emptyHeading = 'Peer benchmark isn’t available', emptyBody = 'There are too few comparable ideas to compare fairly. Cooper won’t show a benchmark it can’t stand behind.', className, ...rest })`
 
+### EvidenceChainPanel
+**Tier:** Pattern helper
+`function EvidenceChainPanel({ open, defaultOpen = true, onOpenChange, value = 87, thresholds = [70, 90], tab, defaultTab = 'rationale', onTabChange, rationale = [], benchmark, title = 'Evidence chain', className, style })`
+
 ### EvidenceChainDrawer
 **Tier:** Pattern helper
 ------------------------------------------------------------------------------------------ 
 Figma: drawer-organism "Evidence chain" (Patterns 31:76682; same content in modal-organism 297:76633 on the empty-state frames).
-The floating drawer that shows the sources and reasoning steps behind one Cooper value (glass box).
+The sources and reasoning steps behind one Cooper value (glass box). Two shells, one content (DRAWER-STD, owner Dec 17):
+  EvidenceChainPanel   the docked panel (AppShell push panel, the page reflows beside it; one right panel at a time, rule 3.18): it takes
+                       the place of the panel it was opened from (Readiness, a form's side panel). Everywhere except the map and the canvas.
+  EvidenceChainDrawer  the drawer, only on the spatial surfaces (map, canvas): on the canvas it opens beside the node details panel (CV-P16 B).
 Header "Evidence chain" + ✕; content: EvidenceStrength (no title; captions <70% Low · {value}% Medium · >90% High, WF-P1),
 SegmentedControl M Rationale | Peer benchmark, then the tab:
   Rationale = EvidenceSection list (`rationale` = [{ title, items: [SourceCard props] }]) — never empty;
   Peer benchmark = PeerBenchmark props (`benchmark`; null/{ empty: true} → empty state, tab stays selectable).
-Props: open / defaultOpen / onOpenChange (✕ and Esc close), value (confidence %), thresholds,
-tab / defaultTab ('rationale') / onTabChange, title, floating (slide-in animation), className, style.
-Placement is the screen's job: it floats top-end, one --layout-float-inset in (C4, Nov 23: the page margin, below the header; components.md Evidence rule 2).
+Props (both): open / defaultOpen / onOpenChange (✕ and Esc close), value (confidence %), thresholds,
+tab / defaultTab ('rationale') / onTabChange, rationale, benchmark, title, className, style. Drawer only: floating (slide-in animation);
+placement is the screen's job: it floats top-end, one --layout-float-inset in (C4, Nov 23: the page margin, below the header; components.md Evidence rule 2).
 `function EvidenceChainDrawer({ open, defaultOpen = true, onOpenChange, value = 87, thresholds = [70, 90], tab, defaultTab = 'rationale', onTabChange, rationale = [], benchmark, title = 'Evidence chain', floating = true, className, style })`
 
 ### evidenceZone
@@ -2931,13 +2939,14 @@ Props: children = full text (string), mode end|middle|start|wrap|segment (a tabl
 ───────────────────────────── Table toolbar ─────────────────────────────
 The bar above the table (Figma table-card "Frame" row, 40px): filter (SegmentedControl M with counts inside a table card,
 or Tabs with counts on library pages), search (IFS.Search cooper), onConfigure → divider + Tertiary S icon-button system-filter-settings
-(opens the column settings). Props: filter, search, onConfigure, configureLabel, actions (extra nodes before the divider).
-`function TableToolbar({ filter, search, onConfigure, configureLabel = 'Table configuration', actions, className })`
+(opens the column settings). Props: filter, search, onConfigure, configureLabel, actions (extra nodes before the divider),
+configure (node: replaces the settings button after the divider; DataTable passes its Columns popover, DRAWER-STD).
+`function TableToolbar({ filter, search, onConfigure, configure, configureLabel = 'Table configuration', actions, className })`
 
 ### ColumnSettings
 **Tier:** Pattern helper
 ───────────────────────────── Column settings ─────────────────────────────
-Content of the "Columns" drawer (Figma Table configuration): Cooper search for a column by description, "Shown in table"
+Content of the "Columns" popover (Figma Table configuration; DRAWER-STD, owner Dec 17: a popover under the settings button, was a drawer): Cooper search for a column by description, "Shown in table"
 (drag to reorder, eye to hide — the column hides at once but stays listed), "Suggested by Cooper" (+ adds the column).
 Props: columns [{ key, title, hidden }] in table order, onChange(columns), suggestions [{ key, title }], onAdd(suggestion),
 searchSuggestions (strings for the Cooper search list), findColumn(query) → Promise|array of suggestions (default: title match).
@@ -2973,7 +2982,7 @@ Props:
   collaboration: handled by columns with render → CollaborationBadge.
   editable (column, F-11 B, owner Dec 16) = Table's editable cells (Enter or double-click edits, Enter or blur saves, Esc cancels); the saved
     value goes into the rows (onRowsChange) and onCellEdit(row, key, value). Don't make the name column editable: it renames by double-click.
-  configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns drawer (Backlog scope, F-16 A, owner Dec 16: not on launch screens),
+  configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns popover under it (DRAWER-STD, owner Dec 17: was a drawer) (Backlog scope, F-16 A, owner Dec 16: not on launch screens),
   title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),
   K4 (owner Dec 15): passed through to Table as they are: expandable (+ childrenKey, expanded, defaultExpanded, onExpandedChange, expandLabel),
     stickyHeader (the rows scroll under the header inside maxHeight, default 600), groupBy, groupInfo, groupOrder, headerPerGroup,
@@ -3066,7 +3075,8 @@ Pattern helper: approval-readiness gates — built from ProgressRing, Status (ki
 WF-P1 (owner Dec 17, the owner's own option): System confidence, Trace report and Readiness evaluation are ONE component, the Readiness
 panel: is this entity ready to move on, and can it be trusted? The Evidence chain stays its own surface. Variants:
   check  (author)   the readiness summary (%, gates), then the questions to answer to move on (was SystemConfidence)
-  change (author)   no summary: the questions a change raised, with Undo (was TraceReport); type drawer (default: floating, over a canvas) | sidebar
+  change (author)   no summary: the questions a change raised, with Undo (was TraceReport); a docked panel (DRAWER-STD, owner Dec 17; type drawer = the
+                    old floating drawer, deprecated, warns once)
   review (reviewer) the same readiness summary, then impact, Cooper's recommendation and the decision (was ReadinessEvaluation): summary,
                     readiness, checks, sections, openSections / defaultOpenSections / onOpenSectionsChange
 title names the entity, not the step: entity "Investment" → "Investment readiness" ("Plan readiness" for a portfolio, "Asset readiness" on a
@@ -3191,14 +3201,19 @@ Props:
 Imperative-free: everything is state; undo restores the previous layout.
 `function WidgetBoard({ value, defaultValue, onChange, widgets, editable = true, moveMessage, removeMessage, onRemove, external, onExternalDrop, className, style })`
 
-### WidgetsDrawer
+### WidgetsPanel
 **Tier:** Pattern helper
 ------------------------------------------------------------------------------------------ 
-Pattern: WidgetsDrawer — "Widgets" side drawer: smart search (filters by title/description) + WidgetCard list.
-Each card can be added (+ Add) or dragged onto the board (the drawer steps aside while dragging).
-Props: open / onOpenChange, items = [{ id, title, description, preview, kind }], onAdd(item), onGrab(item, event),
-title (default "Widgets"), description, searching (forced "searching" state, gallery).
-`function WidgetsDrawer({ open, onOpenChange, items = [], onAdd, onGrab, title = 'Widgets', description = 'You can add or drag widgets below to your dashboards.', className, style })`
+Pattern: WidgetsPanel — the "Widgets" docked panel (DRAWER-STD, owner Dec 17: was a drawer; the AppShell push panel, the board reflows
+beside it, one right panel at a time, rule 3.18): smart search (filters by title/description) + WidgetCard list.
+Each card can be added (+ Add) or dragged onto the board. Put it in AppShell `panel`.
+Props: open / onOpenChange (✕ closes), items = [{ id, title, description, preview, kind }], onAdd(item), onGrab(item, event),
+title (default "Widgets"), description. WidgetsDrawer is the old name: works until 3.0 and warns once.
+`function WidgetsPanel({ open, onOpenChange, items = [], onAdd, onGrab, title = 'Widgets', description = 'You can add or drag widgets below to your dashboards.', className, style })`
+
+### WidgetsDrawer
+**Tier:** Pattern helper
+`function WidgetsDrawer(props)`
 
 ### widgetLayoutEngine
 **Tier:** Pattern helper

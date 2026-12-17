@@ -1,4 +1,0 @@
-import{I as s}from"./patterns-evidence-BhiNFGxe.js";import{I as a}from"./theme-light-D-9HzQqI.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=s.find(o=>o.name==="EvidenceSection"),E={title:"Pattern helpers/Evidence chain/EvidenceSection",component:a.EvidenceSection,tags:["autodocs"],parameters:{docs:{description:{component:'**Figma:** Evidence chain "Slot" blocks [patterns] (31:76667)'}}}},e={name:"All variants & states",render:()=>i.render()};var t,r,n;e.parameters={...e.parameters,docs:{...(t=e.parameters)==null?void 0:t.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(n=(r=e.parameters)==null?void 0:r.docs)==null?void 0:n.source}}};const S=["AllVariants"];export{e as AllVariants,S as __namedExportsOrder,E as default};

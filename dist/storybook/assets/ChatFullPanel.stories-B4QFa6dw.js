@@ -1,0 +1,4 @@
+import{I as n}from"./patterns-cooper-CI2reTxZ.js";import{I as s}from"./theme-light-F6ZD9nBf.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const l=n.find(o=>o.name==="ChatFullPanel"),F={title:"More components/Cooper/ChatFullPanel",component:s.ChatFullPanel,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** chat-full-panel-organism [patterns] (67:120161)"}}}},e={name:"All variants & states",render:()=>l.render()};var a,r,t;e.parameters={...e.parameters,docs:{...(a=e.parameters)==null?void 0:a.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(t=(r=e.parameters)==null?void 0:r.docs)==null?void 0:t.source}}};const f=["AllVariants"];export{e as AllVariants,f as __namedExportsOrder,F as default};

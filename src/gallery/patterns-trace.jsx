@@ -77,13 +77,14 @@ export default IFS_GALLERY;
       <div style={{ height: 820 }}><ReadinessPanel variant="check" entity="Plan" controller={one} /></div>
     </IFS.Inline>;
   } });
-  IFS_GALLERY.push({ name: 'ReadinessPanel: after a change', figma: 'Trace report drawer / sidebar [patterns] (12:176606 / 12:176205) = variant change', render: () => {
+  IFS_GALLERY.push({ name: 'ReadinessPanel: after a change', figma: 'Trace report sidebar [patterns] (12:176205) = variant change, a docked panel (DRAWER-STD)', render: () => {
     const a = useIssueReport({ issues: TRACE_ISSUES, kinds: TRACE_KINDS });
     const b = useIssueReport({ issues: TRACE_ISSUES.filter(i => i.kind === 'warning'), kinds: TRACE_KINDS });
     return <IFS.Inline gap="600" align="start">
-      <ReadinessPanel variant="change" entity="Investment" controller={a} onUndo={noop} />
-      <ReadinessPanel variant="change" entity="Investment" controller={b} onUndo={noop} defaultExpanded={false} />
-      <div style={{ height: 700 }}><ReadinessPanel variant="change" entity="Asset" controller={b} type="sidebar" /></div>
+      {/* DRAWER-STD (owner Dec 17): a docked panel (was the floating drawer by default) */}
+      <div style={{ height: 700 }}><ReadinessPanel variant="change" entity="Investment" controller={a} onUndo={noop} /></div>
+      <div style={{ height: 700 }}><ReadinessPanel variant="change" entity="Investment" controller={b} onUndo={noop} defaultExpanded={false} /></div>
+      <div style={{ height: 700 }}><ReadinessPanel variant="change" entity="Asset" controller={b} /></div>
     </IFS.Inline>;
   } });
 
@@ -170,16 +171,16 @@ export default IFS_GALLERY;
         sideNav={<IFS.SideNav title="Value" defaultCollapsed items={[{ id: 'map', label: 'Map' }]} defaultValue="map" />}
         header={<><IFS.EntityHeader title="Copy of Q2 2026 Strategy Framework" onBack={noop} backLabel="Back to Value frameworks" onTitleMenu={noop} status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
           views={<div style={{ width: 512 }}><IFS.StageProgress steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} current={1} /></div>}
-          actions={<><IFS.CollaboratorsButton accepted={1} invited={1} /><IFS.CommentButton /><IFS.Button type="primary" size="s" disabled={shown}>Review</IFS.Button></>} />
+          actions={<><IFS.CollaboratorsButton accepted={1} invited={1} /><IFS.CommentButton /><IFS.Button type="primary" size="s" disabled={shown} disabledReason="Answer the readiness questions first">Review</IFS.Button></>} />
           <IFS.CanvasColumns columns={COLS} /></>}
-        bottom={<IFS.ContextBar documents={{ label: '3 documents', icon: 'system-file', onClick: noop }} onUpload={noop} prompts={['Walk me through this framework', "What hasn’t been updated in a while?"]} />}>
+        bottom={<IFS.ContextBar documents={{ label: '3 documents', icon: 'system-file', onClick: noop }} onUpload={noop} prompts={['Walk me through this framework', "What hasn’t been updated in a while?"]} />}
+        panel={shown ? <ReadinessPanel variant="change" entity="Plan" controller={c} onUndo={() => { setShown(false); IFS.snackbar({ message: 'Change undone' }); }} /> : undefined /* DRAWER-STD: docked, the canvas narrows */}>
         <div style={{ position: 'relative', height: '100%' }}>
           <IFS.CanvasBackground defaultView={{ x: 0, y: 0, zoom: 1 }} overlay={<div style={{ position: 'absolute', left: 12, bottom: 12 }}><IFS.ValueMapButton /></div>}>
             <div style={{ position: 'absolute', left: 520, top: 60 }}><IFS.NodeCard type="strategic-objective" title="Social" /></div>
             {SOCIAL.map((t, i) => <div key={t} style={{ position: 'absolute', left: 760, top: 60 + i * 100 }}>
               <IFS.NodeCard type="subnode" title={t} selected={t === 'Community engagement' && shown} /></div>)}
           </IFS.CanvasBackground>
-          {shown && <div style={{ position: 'absolute', top: 12, right: 12 }}><ReadinessPanel variant="change" entity="Plan" controller={c} onUndo={() => { setShown(false); IFS.snackbar({ message: 'Change undone' }); }} /></div>}
         </div>
       </IFS.AppShell>
     </Screen>;

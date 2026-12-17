@@ -2687,9 +2687,20 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </IFS.Inline> });
 ```
 
+### EvidenceChainPanel
+```jsx
+  IFS_GALLERY.push({ name: 'EvidenceChainPanel', figma: 'drawer-organism "Evidence chain" [patterns] (31:76682), as a docked panel (DRAWER-STD)', render: () => (
+    <IFS.Inline gap="400" align="start">
+      {[60, 87, 96].map((v, i) => <div key={v} style={{ height: 760, display: 'flex' }}>
+        <EvidenceChainPanel value={v} rationale={rationale(FLAGGED_DOCS)} benchmark={BENCHMARK} defaultTab={i === 2 ? 'benchmark' : 'rationale'} />
+      </div>)}
+    </IFS.Inline>
+  ) });
+```
+
 ### EvidenceChainDrawer
 ```jsx
-  IFS_GALLERY.push({ name: 'EvidenceChainDrawer', figma: 'drawer-organism "Evidence chain" [patterns] (31:76682)', render: () => {
+  IFS_GALLERY.push({ name: 'EvidenceChainDrawer', figma: 'drawer-organism "Evidence chain" [patterns] (31:76682); only on map and canvas (DRAWER-STD)', render: () => {
     const [open, setOpen] = React.useState(true);
     return <>
       {!open && <IFS.Button size="s" type="secondary" onClick={() => setOpen(true)}>Reopen</IFS.Button>}
@@ -2928,9 +2939,10 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ```jsx
   IFS_GALLERY.push({ name: 'ColumnSettings', figma: 'Table configuration — Columns [patterns] (95:119449)', render: () => {
     const [cols, setCols] = React.useState([{ key: 'name', title: 'Name' }, { key: 'status', title: 'Status' }, { key: 'horizon', title: 'Horizon', hidden: true }, { key: 'modified', title: 'Modified' }, { key: 'collab', title: 'Collaboration' }]);
-    return <div style={{ width: 380 }}><IFS.Drawer inline title="Columns" collapsible={false} subtitle="You can add, drag, or toggle column visibility in your table." className="ifs-data-table__drawer" height={560}>
+    return <div style={{ width: 380 }}><IFS.Popover inline title="Columns" width="var(--layout-region-panel)" className="ifs-data-table__columns" /* DRAWER-STD: the Columns popover (was a drawer) */>
+      <p className="ifs-data-table__columns-sub">Add, reorder, or hide columns.</p>
       <ColumnSettings columns={cols} onChange={setCols} suggestions={[{ key: 'conf', title: 'Data confidence' }, { key: 'chg', title: 'Changed since approval' }, { key: 'down', title: 'Downstream exposure' }]} onAdd={s => setCols(c => [...c, s])} />
-    </IFS.Drawer></div>;
+    </IFS.Popover></div>;
   } });
 ```
 
@@ -3096,13 +3108,13 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   ) });
 ```
 
-### WidgetsDrawer
+### WidgetsPanel
 ```jsx
-  IFS_GALLERY.push({ name: 'WidgetsDrawer', figma: 'drawer [patterns] (331:493265)', render: () => {
+  IFS_GALLERY.push({ name: 'WidgetsPanel', figma: 'drawer [patterns] (331:493265), as a docked panel (DRAWER-STD)', render: () => {
     const [open, setOpen] = useState(true);
-    return <div style={{ position: 'relative', height: 860 }}>
+    return <div style={{ position: 'relative', height: 860, display: 'flex' }}>
       {!open && <IFS.Button size="s" iconLeft="chart" onClick={() => setOpen(true)}>Widgets</IFS.Button>}
-      <WidgetsDrawer open={open} onOpenChange={setOpen} items={CARDS.map((c, i) => ({ id: `w${i}`, ...c }))}
+      <WidgetsPanel open={open} onOpenChange={setOpen} items={CARDS.map((c, i) => ({ id: `w${i}`, ...c }))}
         onAdd={it => IFS.snackbar({ message: `"${it.title}" widget added` })} style={{ height: 860 }} />
     </div>;
   } });

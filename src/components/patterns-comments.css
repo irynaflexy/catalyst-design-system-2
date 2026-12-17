@@ -68,7 +68,8 @@
 
 /* ---------- CommentsPanel (Drawer) ---------- */
 .ifs-cpanel{height:100%;background:var(--color-surface-notification-tray)} /* 11-C (owner Dec 16): the notification tray's surface (Light lavender, so the white cards show; Dark the same level-2 glass) */
-.ifs-cpanel .ifs-drawer__content{gap:0;padding:0} /* full-bleed list: the comment rows carry their own padding */
+.ifs-cpanel .ifs-panel__content{gap:0;padding:0} /* full-bleed list: the comment rows carry their own padding */
+.ifs-cpanel__sub{flex:none;padding:var(--space-inset) var(--space-inset) 0} /* the Unresolved | Resolved switch, above the search (DRAWER-STD: was the drawer's segmented row) */
 .ifs-cpanel .ifs-segmented{width:100%;box-sizing:border-box}
 .ifs-cpanel .ifs-segmented > *{flex:1 1 0}
 .ifs-cpanel__search{flex:none;padding:var(--space-inset)}

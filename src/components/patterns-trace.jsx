@@ -292,16 +292,18 @@ function SystemConfidenceImpl({ controller: c, title = 'System confidence', gate
 }
 
 // Pattern helper: Trace Report — built from Drawer / Panel, IssueKindSwitch, IssueNavigator, Button. Patterns (12:176606 drawer, 12:176205 sidebar) — appears after a change the system considers
-// incorrect. type drawer = floating drawer-organism over a canvas (collapse only, never closes); sidebar = Panel (collapse
-// to rail). onUndo adds the footer "Undo" (Tertiary L) that reverts the change. Closes itself: the parent unmounts it when
+// incorrect. type sidebar (default since DRAWER-STD, owner Dec 17) = the docked Panel (AppShell push panel, collapses to its rail);
+// type drawer = the old floating drawer-organism (collapse only, never closes): works until 3.0 and warns once. onUndo adds the footer "Undo" (Tertiary L) that reverts the change. Closes itself: the parent unmounts it when
 // controller.allResolved (use useIssueReport onResolvedAll).
 // Props: controller, type drawer|sidebar, title, expanded / defaultExpanded / onExpandedChange, onUndo, accept, className, style.
-function TraceReportImpl({ controller: c, type = 'drawer', title = 'Trace report', expanded, defaultExpanded = true, onExpandedChange, onUndo, accept, className, style }) {
+let trDrawerWarned = false;
+function TraceReportImpl({ controller: c, type = 'sidebar', title = 'Trace report', expanded, defaultExpanded = true, onExpandedChange, onUndo, accept, className, style }) {
   const [inner, setInner] = React.useState(defaultExpanded);
   const isExp = expanded !== undefined ? expanded : inner;
   const setExp = v => { if (expanded === undefined) setInner(v); onExpandedChange && onExpandedChange(v); };
   const footer = onUndo && <div className="ifs-trc-report__footer"><IFS.Button type="tertiary" size="l" iconLeft="arrow-back-up" onClick={onUndo}>Undo</IFS.Button></div>;
-  if (type === 'sidebar') {
+  if (type === 'drawer' && !trDrawerWarned && typeof console !== 'undefined') { trDrawerWarned = true; console.warn('[IFS] ReadinessPanel variant="change" type="drawer" is deprecated (2.1.1, DRAWER-STD; works until 3.0): the change variant is a docked panel; leave type out and put it in AppShell panel.'); }
+  if (type !== 'drawer') {
     return (
       <IFS.Panel title={title} expanded={isExp} onExpandedChange={setExp} dot={c.dot || undefined} showEvidence={false}
         className={cx(isExp && 'ifs-trc-panel', isExp && 'ifs-trc-report--sidebar', className)} style={style}>
@@ -324,7 +326,8 @@ function TraceReportImpl({ controller: c, type = 'drawer', title = 'Trace report
 // WF-P1 (owner Dec 17, the owner's own option): System confidence, Trace report and Readiness evaluation are ONE component, the Readiness
 // panel: is this entity ready to move on, and can it be trusted? The Evidence chain stays its own surface. Variants:
 //   check  (author)   the readiness summary (%, gates), then the questions to answer to move on (was SystemConfidence)
-//   change (author)   no summary: the questions a change raised, with Undo (was TraceReport); type drawer (default: floating, over a canvas) | sidebar
+//   change (author)   no summary: the questions a change raised, with Undo (was TraceReport); a docked panel (DRAWER-STD, owner Dec 17; type drawer = the
+//                     old floating drawer, deprecated, warns once)
 //   review (reviewer) the same readiness summary, then impact, Cooper's recommendation and the decision (was ReadinessEvaluation): summary,
 //                     readiness, checks, sections, openSections / defaultOpenSections / onOpenSectionsChange
 // title names the entity, not the step: entity "Investment" → "Investment readiness" ("Plan readiness" for a portfolio, "Asset readiness" on a

@@ -1,4 +1,0 @@
-import{I as s}from"./patterns-cooper-mAP3COz2.js";import{I as a}from"./theme-light-D-9HzQqI.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=s.find(n=>n.name==="AgentWindow"),A={title:"More components/Cooper/AgentWindow",component:a.AgentWindow,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** agent-window-organism [patterns] (12:264637)"}}}},e={name:"All variants & states",render:()=>i.render()};var r,t,o;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(o=(t=e.parameters)==null?void 0:t.docs)==null?void 0:o.source}}};const w=["AllVariants"];export{e as AllVariants,w as __namedExportsOrder,A as default};

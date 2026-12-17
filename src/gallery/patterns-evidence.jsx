@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { SourceCard, EvidenceSection, PeerBenchmark, EvidenceButton, EvidenceChainDrawer, evidenceZone } = IFS;
+  const { SourceCard, EvidenceSection, PeerBenchmark, EvidenceButton, EvidenceChainPanel, EvidenceChainDrawer, evidenceZone } = IFS;
   const Row = ({ label, children, style }) => <div className="g-row" style={style}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const noop = () => {};
 
@@ -70,7 +70,15 @@ export default IFS_GALLERY;
     return <Row label="default · open (aria-expanded) · click"><EvidenceButton /><EvidenceButton active /><EvidenceButton active={on} onClick={() => setOn(!on)} /></Row>;
   } });
 
-  IFS_GALLERY.push({ name: 'EvidenceChainDrawer', figma: 'drawer-organism "Evidence chain" [patterns] (31:76682)', render: () => {
+  IFS_GALLERY.push({ name: 'EvidenceChainPanel', figma: 'drawer-organism "Evidence chain" [patterns] (31:76682), as a docked panel (DRAWER-STD)', render: () => (
+    <IFS.Inline gap="400" align="start">
+      {[60, 87, 96].map((v, i) => <div key={v} style={{ height: 760, display: 'flex' }}>
+        <EvidenceChainPanel value={v} rationale={rationale(FLAGGED_DOCS)} benchmark={BENCHMARK} defaultTab={i === 2 ? 'benchmark' : 'rationale'} />
+      </div>)}
+    </IFS.Inline>
+  ) });
+
+  IFS_GALLERY.push({ name: 'EvidenceChainDrawer', figma: 'drawer-organism "Evidence chain" [patterns] (31:76682); only on map and canvas (DRAWER-STD)', render: () => {
     const [open, setOpen] = React.useState(true);
     return <>
       {!open && <IFS.Button size="s" type="secondary" onClick={() => setOpen(true)}>Reopen</IFS.Button>}
@@ -86,7 +94,6 @@ export default IFS_GALLERY;
   /* ---------------- pattern screens ---------------- */
   const shell = { position: 'relative', width: 1440, height: 900, display: 'grid', overflow: 'hidden',
     background: 'var(--color-surface-canvas)', border: '1px solid var(--color-border-soft)', boxSizing: 'content-box' };
-  const drawerSlot = { position: 'absolute', zIndex: 5, width: 380, display: 'flex' };
 
   // One open chain per screen; remembers the trigger so Esc / ✕ give focus back to it.
   function useChain(initial = null) {
@@ -188,16 +195,15 @@ export default IFS_GALLERY;
             <IFS.StageProgress steps={[{ label: 'Shape' }, { label: 'Review' }, { label: 'Refine' }, { label: 'Approve' }]} current={0} />
           </div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 48px', minHeight: 0 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', minHeight: 0 }}>
           <div style={{ position: 'relative', minHeight: 0 }}>
             <div style={{ position: 'absolute', inset: 0, overflow: 'auto' }}><IdeaOverview chain={chain} title={recordTitle} /></div>
-            {chain.key && <div style={{ ...drawerSlot, top: 12, insetInlineEnd: 12, bottom: 12 }}>
-              <EvidenceChainDrawer key={chain.key} open onOpenChange={v => !v && chain.close()} value={FIELD_CONF[chain.key]}
-                rationale={rationale(FLAGGED_DOCS)} benchmark={benchmark} tab={tab} onTabChange={setTab} />
-            </div>}
           </div>
-          <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 'var(--space-400)', boxShadow: 'inset var(--border-width-default) 0 0 var(--color-border-soft)' }}>
-            <IFS.IconButton type="tertiary" size="s" icon="arrow-bar-left" label="Open panel" /></div>
+          {/* DRAWER-STD (owner Dec 17): the Evidence chain docks in the panel slot, the page reflows beside it */}
+          {chain.key ? <EvidenceChainPanel key={chain.key} open onOpenChange={v => !v && chain.close()} value={FIELD_CONF[chain.key]}
+              rationale={rationale(FLAGGED_DOCS)} benchmark={benchmark} tab={tab} onTabChange={setTab} />
+            : <div style={{ width: 48, display: 'flex', justifyContent: 'center', paddingTop: 'var(--space-400)', boxShadow: 'inset var(--border-width-default) 0 0 var(--color-border-soft)' }}>
+            <IFS.IconButton type="tertiary" size="s" icon="arrow-bar-left" label="Open panel" /></div>}
         </div>
         <IFS.ContextBar style={{ position: 'relative' }} documents={{ label: '16 documents', icon: 'system-file', onClick: noop }} onUpload={noop}
           prompts={['Find similar past ideas', 'What could block this idea?']} />
@@ -290,7 +296,7 @@ export default IFS_GALLERY;
                 <IFS.StageProgress steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={2} />
               </div>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', minHeight: 0 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', minHeight: 0 }}>
               <IFS.Stack gap="300" ref={scroller} style={{ overflow: 'auto', padding: 'var(--space-300)' }}>
                 <div><div className="t-heading-h1-medium">Executive summary</div>
                   <div className="t-body-l-regular" style={{ color: 'var(--color-text-soft)', marginTop: 'var(--space-200)' }}>Applying this change increases Reliability influence by 18%, decreases Safety influence by 7%, and changes the value of 876 investments. 3 investments move into the top planning group under the proposed framework; 2 safety initiatives drop out of it.</div></div>
@@ -302,15 +308,14 @@ export default IFS_GALLERY;
                 <ImpactChart />
                 <IFS.Table columns={REVIEW_COLS} rows={REVIEW_ROWS} groupBy="group" />
               </IFS.Stack>
-              <SystemConfidence onEvidence={() => set(!open)} evidenceOpen={open} />
+              {/* DRAWER-STD: the Evidence chain takes the panel's place (one right panel at a time, rule 3.18) */}
+              {open ? <EvidenceChainPanel open onOpenChange={set} value={value} rationale={rationale(FLAGGED_SYSTEMS)} benchmark={benchmark} tab={tab} onTabChange={setTab} />
+                : <SystemConfidence onEvidence={() => set(!open)} evidenceOpen={open} />}
             </div>
             <IFS.ContextBar style={{ position: 'relative' }} documents={{ label: '16 documents', icon: 'system-file', onClick: noop }}
               prompts={['Explain me the value impact', 'Evaluate publish risk']} />
           </div>
         </div>
-        {open && <div style={{ ...drawerSlot, top: 48, right: 12, bottom: 52 }}>
-          <EvidenceChainDrawer open onOpenChange={set} value={value} rationale={rationale(FLAGGED_SYSTEMS)} benchmark={benchmark} tab={tab} onTabChange={setTab} />
-        </div>}
       </div>
     );
   }

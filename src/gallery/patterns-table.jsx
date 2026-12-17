@@ -152,9 +152,10 @@ export default IFS_GALLERY;
 
   IFS_GALLERY.push({ name: 'ColumnSettings', figma: 'Table configuration — Columns [patterns] (95:119449)', render: () => {
     const [cols, setCols] = React.useState([{ key: 'name', title: 'Name' }, { key: 'status', title: 'Status' }, { key: 'horizon', title: 'Horizon', hidden: true }, { key: 'modified', title: 'Modified' }, { key: 'collab', title: 'Collaboration' }]);
-    return <div style={{ width: 380 }}><IFS.Drawer inline title="Columns" collapsible={false} subtitle="You can add, drag, or toggle column visibility in your table." className="ifs-data-table__drawer" height={560}>
+    return <div style={{ width: 380 }}><IFS.Popover inline title="Columns" width="var(--layout-region-panel)" className="ifs-data-table__columns" /* DRAWER-STD: the Columns popover (was a drawer) */>
+      <p className="ifs-data-table__columns-sub">Add, reorder, or hide columns.</p>
       <ColumnSettings columns={cols} onChange={setCols} suggestions={[{ key: 'conf', title: 'Data confidence' }, { key: 'chg', title: 'Changed since approval' }, { key: 'down', title: 'Downstream exposure' }]} onAdd={s => setCols(c => [...c, s])} />
-    </IFS.Drawer></div>;
+    </IFS.Popover></div>;
   } });
 
   IFS_GALLERY.push({ name: 'RecordPreview', figma: 'panel-organism preview [patterns] (95:128070)', render: () => (

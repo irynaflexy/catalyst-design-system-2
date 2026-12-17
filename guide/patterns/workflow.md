@@ -31,7 +31,7 @@ Live at real size inside the app frame, with **Open full screen**. The strip abo
 4. **Readiness panel, review** (`ReadinessPanel variant="review"`, pushed side panel, reviewer). The same summary, a short verdict, then sections that open: portfolio impact, investments re-scored, planning group changes, flagged risks, reviewer notes.
 5. **Review content** (main column): executive summary with its Evidence button, stat cards, the investment value impact chart and the review table grouped from → to.
 6. **Approval chain.** As a popover or full screen for the reviewer (`ApprovalChainPanel`); as a pushed sidebar for the owner with notes, Remind and the replaced reviewer (`ApprovalChainTable`).
-7. **Evidence chain** (`EvidenceButton` and `EvidenceChainDrawer`). On every value Cooper wrote: confidence, rationale, peer benchmark, sources. See [Evidence chain](evidence-chain.md).
+7. **Evidence chain** (`EvidenceButton` and `EvidenceChainPanel`; on the map and canvas `EvidenceChainDrawer`). On every value Cooper wrote: confidence, rationale, peer benchmark, sources. See [Evidence chain](evidence-chain.md).
 8. **Publish gate** (Publish split button): enabled when every reviewer has approved, with the reason when it isn't.
 
 ## 4. Kinds
@@ -40,10 +40,10 @@ Which panel opens when:
 
 | Panel | Who | When | Where | Closes |
 |---|---|---|---|---|
-| Readiness panel, `change` | Author | Right after a change the system thinks is wrong (Shape) | Floating in the end slot on a canvas or map; the side panel on a page | Only when everything is resolved, or Undo; it collapses |
+| Readiness panel, `change` | Author | Right after a change the system thinks is wrong (Shape) | The docked side panel (`AppShell panel`), on a canvas or map too (DRAWER-STD, owner Dec 17) | Only when everything is resolved, or Undo; it collapses |
 | Readiness panel, `check` | Author | Review stage, before sending | Pushed side panel | Collapses |
 | Readiness panel, `review` | Reviewer | Approve stage | Pushed side panel | Collapses |
-| Evidence chain | Anyone | On demand, on a value Cooper wrote | Floating drawer, or in the panel's place | ✕ or Esc |
+| Evidence chain | Anyone | On demand, on a value Cooper wrote | The docked panel, in the place of the open panel; the drawer only on the map and canvas | ✕ or Esc |
 
 The title names the entity: here "Framework readiness" (WF-P1, owner Dec 17).
 

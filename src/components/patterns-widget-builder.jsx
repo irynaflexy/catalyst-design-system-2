@@ -710,18 +710,19 @@ function WidgetBoard({ value, defaultValue, onChange, widgets, editable = true, 
 }
 
 /* ------------------------------------------------------------------------------------------ */
-// Pattern: WidgetsDrawer — "Widgets" side drawer: smart search (filters by title/description) + WidgetCard list.
-// Each card can be added (+ Add) or dragged onto the board (the drawer steps aside while dragging).
-// Props: open / onOpenChange, items = [{ id, title, description, preview, kind }], onAdd(item), onGrab(item, event),
-// title (default "Widgets"), description, searching (forced "searching" state, gallery).
-function WidgetsDrawer({ open, onOpenChange, items = [], onAdd, onGrab, title = 'Widgets',
+// Pattern: WidgetsPanel — the "Widgets" docked panel (DRAWER-STD, owner Dec 17: was a drawer; the AppShell push panel, the board reflows
+// beside it, one right panel at a time, rule 3.18): smart search (filters by title/description) + WidgetCard list.
+// Each card can be added (+ Add) or dragged onto the board. Put it in AppShell `panel`.
+// Props: open / onOpenChange (✕ closes), items = [{ id, title, description, preview, kind }], onAdd(item), onGrab(item, event),
+// title (default "Widgets"), description. WidgetsDrawer is the old name: works until 3.0 and warns once.
+function WidgetsPanel({ open, onOpenChange, items = [], onAdd, onGrab, title = 'Widgets',
   description = 'You can add or drag widgets below to your dashboards.', className, style }) {
   const [q, setQ] = useState('');
   const term = q.trim().toLowerCase();
   const list = term ? items.filter(i => `${i.title} ${i.description}`.toLowerCase().includes(term)) : items;
   if (!open) return null;
   return (
-    <IFS.Drawer inline open title={title} onOpenChange={onOpenChange} collapsible={false} className={cx('wb-drawer', className)} style={style}>
+    <IFS.Panel title={title} onClose={() => onOpenChange && onOpenChange(false)} showEvidence={false} className={cx('wb-drawer', className)} style={style}>
       <p className="wb-drawer__desc">{description}</p>
       <IFS.Search placeholder="Search widgets" value={q} onChange={setQ} className="wb-drawer__search" />
       <div className="wb-drawer__list">
@@ -731,10 +732,16 @@ function WidgetsDrawer({ open, onOpenChange, items = [], onAdd, onGrab, title = 
         ))}
         {!list.length && <IFS.RegionState cause="no-results" heading={`No widgets match “${q.trim()}”`} body="Try describing the data you want to see." />}
       </div>
-    </IFS.Drawer>
+    </IFS.Panel>
   );
 }
-WidgetsDrawer.panelMode = 'push'; // AppShell panel mode by job (Nov 19): used together with the whole page
+WidgetsPanel.panelMode = 'push'; // AppShell panel mode by job (Nov 19): used together with the whole page
+let wdWarned = false;
+function WidgetsDrawer(props) {
+  if (!wdWarned && typeof console !== 'undefined') { wdWarned = true; console.warn('[IFS] WidgetsDrawer is deprecated (2.1.1, DRAWER-STD; works until 3.0): use IFS.WidgetsPanel in AppShell panel.'); }
+  return <WidgetsPanel {...props} />;
+}
+WidgetsDrawer.panelMode = 'push';
 
-Object.assign(IFS, { StatCardsRow, PreviewWidgetCard, WidgetCard, ResizeHandle, DropIndicator, WidgetViewChangePosition, WidgetFrame, WidgetBoard, WidgetsDrawer, widgetLayoutEngine: makeEngine });
-export { StatCardsRow, PreviewWidgetCard, WidgetCard, ResizeHandle, DropIndicator, WidgetViewChangePosition, WidgetFrame, WidgetBoard, WidgetsDrawer, makeEngine as widgetLayoutEngine };
+Object.assign(IFS, { StatCardsRow, PreviewWidgetCard, WidgetCard, ResizeHandle, DropIndicator, WidgetViewChangePosition, WidgetFrame, WidgetBoard, WidgetsPanel, WidgetsDrawer, widgetLayoutEngine: makeEngine });
+export { StatCardsRow, PreviewWidgetCard, WidgetCard, ResizeHandle, DropIndicator, WidgetViewChangePosition, WidgetFrame, WidgetBoard, WidgetsPanel, WidgetsDrawer, makeEngine as widgetLayoutEngine };

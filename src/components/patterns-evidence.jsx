@@ -145,47 +145,73 @@ function evidenceZone(value, thresholds = [70, 90]) {
 
 /* ------------------------------------------------------------------------------------------ */
 // Figma: drawer-organism "Evidence chain" (Patterns 31:76682; same content in modal-organism 297:76633 on the empty-state frames).
-// The floating drawer that shows the sources and reasoning steps behind one Cooper value (glass box).
+// The sources and reasoning steps behind one Cooper value (glass box). Two shells, one content (DRAWER-STD, owner Dec 17):
+//   EvidenceChainPanel   the docked panel (AppShell push panel, the page reflows beside it; one right panel at a time, rule 3.18): it takes
+//                        the place of the panel it was opened from (Readiness, a form's side panel). Everywhere except the map and the canvas.
+//   EvidenceChainDrawer  the drawer, only on the spatial surfaces (map, canvas): on the canvas it opens beside the node details panel (CV-P16 B).
 // Header "Evidence chain" + ✕; content: EvidenceStrength (no title; captions <70% Low · {value}% Medium · >90% High, WF-P1),
 // SegmentedControl M Rationale | Peer benchmark, then the tab:
 //   Rationale = EvidenceSection list (`rationale` = [{ title, items: [SourceCard props] }]) — never empty;
 //   Peer benchmark = PeerBenchmark props (`benchmark`; null/{ empty: true} → empty state, tab stays selectable).
-// Props: open / defaultOpen / onOpenChange (✕ and Esc close), value (confidence %), thresholds,
-// tab / defaultTab ('rationale') / onTabChange, title, floating (slide-in animation), className, style.
-// Placement is the screen's job: it floats top-end, one --layout-float-inset in (C4, Nov 23: the page margin, below the header; components.md Evidence rule 2).
-function EvidenceChainDrawer({ open, defaultOpen = true, onOpenChange, value = 87, thresholds = [70, 90], tab, defaultTab = 'rationale', onTabChange,
-  rationale = [], benchmark, title = 'Evidence chain', floating = true, className, style }) {
-  const [isOpen, setOpen] = useCtl(open, defaultOpen, onOpenChange);
+// Props (both): open / defaultOpen / onOpenChange (✕ and Esc close), value (confidence %), thresholds,
+// tab / defaultTab ('rationale') / onTabChange, rationale, benchmark, title, className, style. Drawer only: floating (slide-in animation);
+// placement is the screen's job: it floats top-end, one --layout-float-inset in (C4, Nov 23: the page margin, below the header; components.md Evidence rule 2).
+function EvidenceChainBody({ value, thresholds, tab, defaultTab, onTabChange, rationale, benchmark }) {
   const [cur, setCur] = useCtl(tab, defaultTab, onTabChange);
-  const ref = React.useRef();
-  React.useEffect(() => {
-    if (!isOpen) return;
-    const el = ref.current;
-    if (el && el.querySelector) { const d = el.querySelector('.ifs-drawer'); d && d.focus({ preventScroll: true }); }
-  }, [isOpen]);
-  if (!isOpen) return null;
   const [t1, t2] = thresholds;
   const z = evidenceZone(value, thresholds);
   const labels = [`<${t1}% Low`, z.zone === 'review' ? `${value}% Medium` : `${t1}–${t2}% Medium`, `>${t2}% High`]; // WF-P1 (Dec 17)
-  const ids = { r: 'ifs-ec-rationale', b: 'ifs-ec-benchmark' };
+  return <>
+    <IFS.EvidenceStrength value={value} thresholds={thresholds} min={Math.max(0, t1 - (t2 - t1))} labels={labels} title={z.label} />
+    <IFS.SegmentedControl size="m" fullWidth value={cur} onChange={setCur} aria-label="Evidence view"
+      options={[{ value: 'rationale', label: 'Rationale' }, { value: 'benchmark', label: 'Peer benchmark' }]} />
+    <div className="ifs-evidence-chain__panel" id="ifs-ec-rationale" hidden={cur !== 'rationale'}>
+      {rationale.map(s => <EvidenceSection key={s.title} title={s.title} items={s.items} />)}
+    </div>
+    <div className="ifs-evidence-chain__panel" id="ifs-ec-benchmark" hidden={cur !== 'benchmark'}>
+      <PeerBenchmark {...(benchmark || { empty: true })} />
+    </div>
+  </>;
+}
+// Focus goes to the surface (drawer) or its title (panel) when it opens (rule 9.17), so Esc and Tab start there.
+function useEvidenceFocus(ref, isOpen, selector) {
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const el = ref.current;
+    if (el && el.querySelector) { const d = el.querySelector(selector); if (d) { if (!d.hasAttribute('tabindex')) d.setAttribute('tabindex', '-1'); d.focus({ preventScroll: true }); } }
+  }, [isOpen]);
+}
+function EvidenceChainDrawer({ open, defaultOpen = true, onOpenChange, value = 87, thresholds = [70, 90], tab, defaultTab = 'rationale', onTabChange,
+  rationale = [], benchmark, title = 'Evidence chain', floating = true, className, style }) {
+  const [isOpen, setOpen] = useCtl(open, defaultOpen, onOpenChange);
+  const ref = React.useRef();
+  useEvidenceFocus(ref, isOpen, '.ifs-drawer');
+  if (!isOpen) return null;
   return (
     <div ref={ref} className={cx('ifs-evidence-chain-wrap', floating && 'ifs-evidence-chain--floating')} style={{ display: 'flex', ...style }}
       onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); } }}>
       <IFS.Drawer inline title={title} collapsible={false} onOpenChange={v => { if (!v) setOpen(false); }} className={cx('ifs-evidence-chain', className)}>
-        <IFS.EvidenceStrength value={value} thresholds={thresholds} min={Math.max(0, t1 - (t2 - t1))} labels={labels} title={z.label} />
-        <IFS.SegmentedControl size="m" fullWidth value={cur} onChange={setCur} aria-label="Evidence view"
-          options={[{ value: 'rationale', label: 'Rationale' }, { value: 'benchmark', label: 'Peer benchmark' }]} />
-        <div className="ifs-evidence-chain__panel" id={ids.r} hidden={cur !== 'rationale'}>
-          {rationale.map(s => <EvidenceSection key={s.title} title={s.title} items={s.items} />)}
-        </div>
-        <div className="ifs-evidence-chain__panel" id={ids.b} hidden={cur !== 'benchmark'}>
-          <PeerBenchmark {...(benchmark || { empty: true })} />
-        </div>
+        <EvidenceChainBody value={value} thresholds={thresholds} tab={tab} defaultTab={defaultTab} onTabChange={onTabChange} rationale={rationale} benchmark={benchmark} />
       </IFS.Drawer>
     </div>
   );
 }
-EvidenceChainDrawer.panelMode = 'over'; // AppShell panel mode by job (Nov 19): the panel is the focus, the page is context
+EvidenceChainDrawer.panelMode = 'over'; // on the map and the canvas only: the drawer floats beside the details panel
+function EvidenceChainPanel({ open, defaultOpen = true, onOpenChange, value = 87, thresholds = [70, 90], tab, defaultTab = 'rationale', onTabChange,
+  rationale = [], benchmark, title = 'Evidence chain', className, style }) {
+  const [isOpen, setOpen] = useCtl(open, defaultOpen, onOpenChange);
+  const ref = React.useRef();
+  useEvidenceFocus(ref, isOpen, '.ifs-panel .ifs-surface__title'); // rule 9.17: the title
+  if (!isOpen) return null;
+  return (
+    <div ref={ref} className="ifs-evidence-chain-wrap ifs-evidence-chain-wrap--panel" style={style} onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); } }}>
+      <IFS.Panel title={title} onClose={() => setOpen(false)} showEvidence={false} className={cx('ifs-evidence-chain', 'ifs-evidence-chain--panel', className)}>
+        <EvidenceChainBody value={value} thresholds={thresholds} tab={tab} defaultTab={defaultTab} onTabChange={onTabChange} rationale={rationale} benchmark={benchmark} />
+      </IFS.Panel>
+    </div>
+  );
+}
+EvidenceChainPanel.panelMode = 'push'; // DRAWER-STD (owner Dec 17): docked, the page reflows beside it (was over, Nov 19)
 
-Object.assign(IFS, { SourceCard, EvidenceSection, PeerBenchmark, EvidenceChainDrawer, evidenceZone });
-export { SourceCard, EvidenceSection, PeerBenchmark, EvidenceChainDrawer, evidenceZone };
+Object.assign(IFS, { SourceCard, EvidenceSection, PeerBenchmark, EvidenceChainPanel, EvidenceChainDrawer, evidenceZone });
+export { SourceCard, EvidenceSection, PeerBenchmark, EvidenceChainPanel, EvidenceChainDrawer, evidenceZone };

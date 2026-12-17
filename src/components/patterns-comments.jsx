@@ -164,15 +164,16 @@ function searchComments(threads = [], query = '') {
   return { results, suggestion };
 }
 
-/* ───────────────────────────── Comments drawer ───────────────────────────── */
+/* ───────────────────────────── Comments panel ───────────────────────────── */
 
-// Pattern helper: Comments drawer list — built from Drawer + SegmentedControl + Search cooper + CommentDrawerCard + RegionState.
-// The Comments panel (Figma "Map - Overview - Comments panel unresolved" 12:34047): kit Drawer titled "Comments" with an
+// Pattern helper: Comments panel list — built from Panel + SegmentedControl + Search cooper + CommentDrawerCard + RegionState.
+// The Comments panel (Figma "Map - Overview - Comments panel unresolved" 12:34047): a docked kit Panel (DRAWER-STD, owner Dec 17: was a Drawer;
+// the AppShell push panel, the page reflows beside it) titled "Comments" with an
 // Unresolved | Resolved SegmentedControl, the Cooper search (Search cooper) "Search comments", and one CommentDrawerCard per thread,
 // newest first. Rows never expand: a click opens the thread's callout on the canvas (onOpen).
 // Props: threads [{ id, number, place, type: action|question|info, unread, resolved, comments }], filter / defaultFilter /
 // onFilterChange ('unresolved' | 'resolved'), selectedId, onOpen(thread), onResolve(thread), onUnresolve(thread),
-// onCopyLink(thread), onClose, currentUser (marks "(you)"), search(threads, query) (default searchComments), style, className.
+// onCopyLink(thread), onClose (✕; without it the panel folds to its rail), currentUser (marks "(you)"), search(threads, query) (default searchComments), style, className.
 // Empty states (RegionState, section): all resolved → "All comments have been resolved / Ready to proceed to review.";
 // search without match → No results for “<query>” + "You might be looking for" chip; nothing resolved yet → inferred copy.
 function CommentsPanel({ threads = [], filter, defaultFilter = 'unresolved', onFilterChange, selectedId, onOpen, onResolve, onUnresolve,
@@ -197,10 +198,10 @@ function CommentsPanel({ threads = [], filter, defaultFilter = 'unresolved', onF
     else empty = <IFS.RegionState cause="empty-container" icon={null} heading="No resolved comments" body="Resolved threads are listed here." />;
   }
   return (
-    <IFS.Drawer inline title="Comments" collapsible={false} onOpenChange={o => { if (!o && onClose) onClose(); }}
-      className={cmCx('ifs-cpanel', className)} style={style}
-      segmented={<IFS.SegmentedControl size="m" value={view} onChange={setView}
-        options={[{ value: 'unresolved', label: 'Unresolved' }, { value: 'resolved', label: 'Resolved' }]} />}>
+    <IFS.Panel title="Comments" onClose={onClose} showEvidence={false} /* DRAWER-STD (owner Dec 17): a docked panel, was an inline Drawer */
+      className={cmCx('ifs-cpanel', className)} style={style}>
+      <div className="ifs-cpanel__sub"><IFS.SegmentedControl size="m" value={view} onChange={setView}
+        options={[{ value: 'unresolved', label: 'Unresolved' }, { value: 'resolved', label: 'Resolved' }]} /></div>
       <div className="ifs-cpanel__search">
         <IFS.Search cooper width="100%" placeholder="Search comments" value={text} onChange={v => { setText(v); if (!v) setQuery(''); }}
           onSubmit={setQuery} onClear={() => setQuery('')} />
@@ -223,7 +224,7 @@ function CommentsPanel({ threads = [], filter, defaultFilter = 'unresolved', onF
           })}
         </div>
       )}
-    </IFS.Drawer>
+    </IFS.Panel>
   );
 }
 CommentsPanel.panelMode = 'push'; // AppShell panel mode by job (Nov 19): used together with the whole page

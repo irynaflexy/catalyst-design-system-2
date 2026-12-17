@@ -65,6 +65,8 @@
 
 /* ================= Evidence chain drawer ================= */
 .ifs-evidence-chain.ifs-drawer{height:100%}
+.ifs-evidence-chain-wrap--panel{display:flex;height:100%} /* DRAWER-STD: the docked panel fills the AppShell panel slot */
+.ifs-evidence-chain--panel .ifs-panel__content{gap:var(--space-stack)}
 .ifs-evidence-chain .ifs-drawer__content{gap:var(--space-stack)}
 .ifs-evidence-chain .ifs-evidence__title{display:none} /* Figma draws the strength bar without its title in the drawer */
 .ifs-evidence-chain__panel{display:flex;flex-direction:column;gap:var(--space-stack);flex:1 1 auto}

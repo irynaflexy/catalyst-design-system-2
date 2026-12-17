@@ -82,4 +82,4 @@ Live at real size inside the app frame, with **Open full screen**.
 
 **Related:** Global search, Activity. Components: `DataTable`, `Table`, `TableToolbar`, `ColumnFilter`, `RecordPreview`.
 
-**Later (Backlog):** the Columns drawer (show, hide and reorder columns), column resize, a pinned first column, a totals row, export to CSV or Excel, virtual scrolling, saved views, columns folding under the row on narrow screens.
+**Later (Backlog):** the Columns popover under the columns button (show, hide and reorder columns; DRAWER-STD, owner Dec 17: a popover, not a drawer; built in `DataTable configurable`), column resize, a pinned first column, a totals row, export to CSV or Excel, virtual scrolling, saved views, columns folding under the row on narrow screens.

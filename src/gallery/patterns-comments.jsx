@@ -217,7 +217,9 @@ export default IFS_GALLERY;
                 <IFS.StageProgress steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={1} /></div>
             </div>
             <IFS.CanvasColumns columns={COLS} />
-            <div ref={canvasRef} style={{ position: 'relative', minHeight: 0, overflow: 'hidden' }}
+            {/* DRAWER-STD (owner Dec 17): the Comments panel docks beside the canvas, the canvas narrows */}
+            <div style={{ display: 'flex', minHeight: 0, minWidth: 0 }}>
+            <div ref={canvasRef} style={{ position: 'relative', flex: '1 1 auto', minWidth: 0, minHeight: 0, overflow: 'hidden' }}
               onMouseMove={e => { if (!panel) return; const r = canvasRef.current.getBoundingClientRect(); setMouse({ x: e.clientX - r.left, y: e.clientY - r.top }); }}
               onMouseLeave={() => setMouse(null)}>
               <IFS.CanvasBackground style={{ position: 'absolute', inset: 0 }} view={view} onViewChange={setView} minZoom={0.3} maxZoom={1.2}
@@ -240,9 +242,9 @@ export default IFS_GALLERY;
               </IFS.CanvasBackground>
 
               {/* Comments mode: the canvas takes the comment cursor; a click places a new comment. */}
-              {panel && <div style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 404, cursor: 'none', zIndex: 1 }}
+              {panel && <div style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, cursor: 'none', zIndex: 1 }}
                 onClick={e => { if (e.target === e.currentTarget) place(e); }} />} {/* pointer surface only, no name (rule 9.26); keyboard users add comments from the panel */}
-              {panel && mouse && mouse.x < 1392 - 404 && !draft && <span style={{ position: 'absolute', left: mouse.x, top: mouse.y - 32, pointerEvents: 'none', zIndex: 3 }}>
+              {panel && mouse && !draft && <span style={{ position: 'absolute', left: mouse.x, top: mouse.y - 32, pointerEvents: 'none', zIndex: 3 }}>
                 <IFS.Icon name="cursor-comment" size={32} /></span>}
               <div style={{ position: 'absolute', inset: 0, zIndex: 2, pointerEvents: 'none' }} className="g-cm-pins">
               {inTab.filter(individual).map(t => { if (t.id === openId) return null; const a = anchor(t); const p = S(a.x, a.y); const f = t.comments[0];
@@ -262,15 +264,14 @@ export default IFS_GALLERY;
 
               {openThread && openAnchor && (() => { const p = S(openAnchor.x, openAnchor.y);
                 return <CommentCallout thread={openThread} currentUser={ME} people={PEOPLE}
-                  style={{ position: 'absolute', left: Math.max(12, Math.min(p.x - 40, 1392 - 404 - 405)), top: p.y + 24, transform: 'translateY(-100%)', maxHeight: Math.max(240, p.y + 12), zIndex: 4 }}
+                  style={{ position: 'absolute', left: Math.max(12, Math.min(p.x - 40, (canvasRef.current ? canvasRef.current.clientWidth : 1012) - 405)), top: p.y + 24, transform: 'translateY(-100%)', maxHeight: Math.max(240, p.y + 12), zIndex: 4 }}
                   onCommentsChange={cm => st.setComments(openThread.id, cm)} onResolve={() => resolve(openThread)} onUnresolve={() => unresolve(openThread)}
                   onCopyLink={() => copyLink(openThread)} onClose={() => setOpenId(null)}
                   cooperSuggestion={openThread.type === 'action' ? { label: 'Shape with Cooper', onClick: () => IFS.snackbar({ message: 'Shape with Cooper. Opens Cooper’s recommendations (Cooper pattern).' }) } : undefined} />; })()}
 
-              {panel && <div style={{ position: 'absolute', top: 12, right: 12, bottom: 12, zIndex: 5 }}>
-                <CommentsPanel threads={threads} filter={tab} onFilterChange={v => { setTab(v); setOpenId(null); }} selectedId={openId} currentUser={ME}
-                  onOpen={t => focusOn(t)} onResolve={resolve} onUnresolve={unresolve} onCopyLink={copyLink} onClose={() => { setPanel(false); setDraft(null); }} />
-              </div>}
+            </div>
+              {panel && <CommentsPanel threads={threads} filter={tab} onFilterChange={v => { setTab(v); setOpenId(null); }} selectedId={openId} currentUser={ME}
+                  onOpen={t => focusOn(t)} onResolve={resolve} onUnresolve={unresolve} onCopyLink={copyLink} onClose={() => { setPanel(false); setDraft(null); }} />}
             </div>
             <IFS.ContextBar style={{ position: 'relative' }} documents={{ label: '3 documents', icon: 'system-file' }} onUpload={() => {}}
               prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} />

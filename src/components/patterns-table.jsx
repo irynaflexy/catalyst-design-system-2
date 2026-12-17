@@ -502,22 +502,23 @@ function TruncatedText({ children, mode = 'end', className, tooltip = true }) {
 // ───────────────────────────── Table toolbar ─────────────────────────────
 // The bar above the table (Figma table-card "Frame" row, 40px): filter (SegmentedControl M with counts inside a table card,
 // or Tabs with counts on library pages), search (IFS.Search cooper), onConfigure → divider + Tertiary S icon-button system-filter-settings
-// (opens the column settings). Props: filter, search, onConfigure, configureLabel, actions (extra nodes before the divider).
-function TableToolbar({ filter, search, onConfigure, configureLabel = 'Table configuration', actions, className }) {
+// (opens the column settings). Props: filter, search, onConfigure, configureLabel, actions (extra nodes before the divider),
+// configure (node: replaces the settings button after the divider; DataTable passes its Columns popover, DRAWER-STD).
+function TableToolbar({ filter, search, onConfigure, configure, configureLabel = 'Table configuration', actions, className }) {
   return (
     <div className={ptCx('ifs-table-toolbar', className)}>
       <div className="ifs-table-toolbar__filter">{filter || search}</div>
       <div className="ifs-table-toolbar__stack">
         {filter && search}{actions}
-        {onConfigure && <><span className="ifs-table-toolbar__divider" role="separator" aria-orientation="vertical" />
-          <IFS.IconButton icon="system-filter-settings" type="tertiary" size="s" label={configureLabel} onClick={onConfigure} /></>}
+        {(configure || onConfigure) && <><span className="ifs-table-toolbar__divider" role="separator" aria-orientation="vertical" />
+          {configure || <IFS.IconButton icon="system-filter-settings" type="tertiary" size="s" label={configureLabel} onClick={onConfigure} />}</>}
       </div>
     </div>
   );
 }
 
 // ───────────────────────────── Column settings ─────────────────────────────
-// Content of the "Columns" drawer (Figma Table configuration): Cooper search for a column by description, "Shown in table"
+// Content of the "Columns" popover (Figma Table configuration; DRAWER-STD, owner Dec 17: a popover under the settings button, was a drawer): Cooper search for a column by description, "Shown in table"
 // (drag to reorder, eye to hide — the column hides at once but stays listed), "Suggested by Cooper" (+ adds the column).
 // Props: columns [{ key, title, hidden }] in table order, onChange(columns), suggestions [{ key, title }], onAdd(suggestion),
 // searchSuggestions (strings for the Cooper search list), findColumn(query) → Promise|array of suggestions (default: title match).
@@ -621,7 +622,7 @@ const ptDayMs = 864e5;
 //   collaboration: handled by columns with render → CollaborationBadge.
 //   editable (column, F-11 B, owner Dec 16) = Table's editable cells (Enter or double-click edits, Enter or blur saves, Esc cancels); the saved
 //     value goes into the rows (onRowsChange) and onCellEdit(row, key, value). Don't make the name column editable: it renames by double-click.
-//   configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns drawer (Backlog scope, F-16 A, owner Dec 16: not on launch screens),
+//   configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns popover under it (DRAWER-STD, owner Dec 17: was a drawer) (Backlog scope, F-16 A, owner Dec 16: not on launch screens),
 //   title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),
 //   K4 (owner Dec 15): passed through to Table as they are: expandable (+ childrenKey, expanded, defaultExpanded, onExpandedChange, expandLabel),
 //     stickyHeader (the rows scroll under the header inside maxHeight, default 600), groupBy, groupInfo, groupOrder, headerPerGroup,
@@ -958,7 +959,17 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
       </span>);
   const searchNode = search && <CooperSearch placeholder={search.placeholder} suggestions={search.suggestions} value={query}
     onChange={v => { setQuery(v); if (!v) setApplied(''); }} onSubmit={runSearch} onClear={() => runSearch('')} />;
-  const toolbar = (tabsNode || searchNode || configurable) && <TableToolbar filter={tabsNode} search={searchNode} onConfigure={configurable && !toolbarOutside ? () => setSettingsOpen(true) : undefined} />;
+  // Columns (DRAWER-STD, owner Dec 17: "Popover instead"): the kit Popover under the settings button, aligned to its end; Esc, outside click
+  // and ✕ close it. Same content as before (Cooper column search, Shown in table with drag / ↑ ↓ reorder and the eye, Suggested by Cooper).
+  const columnsPopover = () => (
+    <IFS.Popover trigger={<IFS.IconButton icon="system-filter-settings" type="tertiary" size="s" label="Table configuration" />}
+      open={settingsOpen} onOpenChange={setSettingsOpen} align="end" title="Columns" width="var(--layout-region-panel)" className="ifs-data-table__columns">
+      <p className="ifs-data-table__columns-sub">Add, reorder, or hide columns.</p>
+      <ColumnSettings columns={cols.filter(c => c.key)} onChange={setCols} suggestions={(configurable.suggestions || []).filter(s => !cols.some(c => c.key === s.key))}
+        onAdd={s => { setCols(cs => [...cs, { ...s }]); setAdded(a => ({ ...a, [s.key]: true })); setTimeout(() => setAdded(a => ({ ...a, [s.key]: false })), 1400); }} />
+    </IFS.Popover>
+  );
+  const toolbar = (tabsNode || searchNode || configurable) && <TableToolbar filter={tabsNode} search={searchNode} configure={configurable && !toolbarOutside ? columnsPopover() : undefined} />;
 
   let body;
   if (loading) body = <IFS.Table columns={(selectCol ? [{ ...selectCol, title: '' }, ...tableCols] : tableCols).map(c => ({ ...c, filter: undefined }))} rows={[]} loading rowKey={rowKey} {...passThrough} />; /* DD-13: Table draws the skeleton cells */
@@ -1003,20 +1014,13 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
       </>}
     </section>
   );
-  const settings = configurable && (
-    <IFS.Drawer open={settingsOpen} onOpenChange={setSettingsOpen} title="Columns" collapsible={false} overlay="base" className="ifs-data-table__drawer"
-      subtitle="Add, reorder, or hide columns.">
-      <ColumnSettings columns={cols.filter(c => c.key)} onChange={setCols} suggestions={(configurable.suggestions || []).filter(s => !cols.some(c => c.key === s.key))}
-        onAdd={s => { setCols(cs => [...cs, { ...s }]); setAdded(a => ({ ...a, [s.key]: true })); setTimeout(() => setAdded(a => ({ ...a, [s.key]: false })), 1400); }} />
-    </IFS.Drawer>
-  );
   if (pageTop) {
-    const configureNode = configurable && <IFS.IconButton icon="system-filter-settings" type="tertiary" size="s" label="Table configuration" onClick={() => setSettingsOpen(true)} />;
+    const configureNode = configurable && columnsPopover();
     return <div className="ifs-data-table-page"><IFS.PageHeader {...pageTop} tabs={tabsNode || undefined}
-      search={configureNode ? <div className="ifs-table-toolbar__stack">{searchNode}<span className="ifs-table-toolbar__divider" role="separator" aria-orientation="vertical" />{configureNode}</div> : searchNode || undefined} />{card}{settings}</div>;
+      search={configureNode ? <div className="ifs-table-toolbar__stack">{searchNode}<span className="ifs-table-toolbar__divider" role="separator" aria-orientation="vertical" />{configureNode}</div> : searchNode || undefined} />{card}</div>;
   }
-  if (toolbarOutside) return <div className="ifs-data-table-page">{toolbar && React.cloneElement(toolbar, { onConfigure: configurable ? () => setSettingsOpen(true) : undefined })}{card}{settings}</div>;
-  return <>{card}{settings}</>;
+  if (toolbarOutside) return <div className="ifs-data-table-page">{toolbar && React.cloneElement(toolbar, { configure: configurable ? columnsPopover() : undefined })}{card}</div>;
+  return card;
 }
 
 Object.assign(IFS, { SmartSearch, CooperSearchField: CooperSearch, SearchModal, SearchCard, FollowButton, ColumnFilter, FilterPanel, CollaborationBadge, TruncatedText, TableToolbar, ColumnSettings, RecordPreview, DataTable });

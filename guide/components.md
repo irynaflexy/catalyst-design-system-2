@@ -46,9 +46,9 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Info / warning / error about this region, while you view it | `InlineNotification` (was `Alert`) | `Snackbar` (the result of the user's own action, Undo; TOAST-P) |
 | News the user didn't cause (approved, finished) | Notification (`Card kind="notification"` in the tray) + a live `ToastNotification` with the person's avatar | a success `InlineNotification` (rule 14.12) |
 | Blocking task | `Modal` | `Drawer` |
-| Larger on-demand task, same view | `Drawer` | `Panel` (always on) |
+| Larger on-demand task, same view | a docked `Panel` (push; DRAWER-STD); on the map or the canvas only, `Drawer` | a floating drawer off the map and canvas |
 | Always-on side context | `Panel` | `Drawer` |
-| Small anchored list, picker or mini-form | `Popover` (small pick lists: `size="s"`); commands `Menu` | `Tooltip`, `Drawer` |
+| Small anchored list, picker or mini-form (table columns too) | `Popover` (small pick lists: `size="s"`); commands `Menu` | `Tooltip`, `Drawer` |
 | A group of tools on a map or canvas (pick one, or actions) | `ToolGroup` | `SegmentedControl` (switching a view) |
 | Actions on a map selection | `FloatingBar` | page header actions |
 | Any content card | `Card` (kind content, the default; M main, S nested; CN-5) | legacy card sets |
@@ -416,7 +416,7 @@ Keyboard (SF-2): an ARIA toolbar named after the selection, as `ToolGroup`: one 
 Announced (SF-1, rule 9.19): when the bar appears, or its item text changes while it is open, the item text ("675 assets") is said once, politely (`IFS.announce`); nothing on other re-renders. An `inline` bar (gallery) is not announced.
 
 ### panel-organism · `Panel`
-Use: Rule 14.14. Examples: confidence rail, inspector, reading pane. Full height, a divider (not a shadow) on its edge; widths and mode rules 3.17–3.18.
+Use: Rule 14.14. Examples: confidence rail, inspector, reading pane; and every on-demand side task off the map and canvas (DRAWER-STD, owner Dec 17): Widgets, Comments, the Readiness panel after a change, the Evidence chain. One right panel at a time (rule 3.18): opening one takes the place of the open one. Full height, a divider (not a shadow) on its edge; widths and mode rules 3.17–3.18.
 Over mode (A13, owner Dec 9): a Panel over the content (`panelMode="over"`, or the rail expanded over a narrow content area) takes the floating glass in Dark too, as the Drawer: `--color-surface-elevation-1` + `--blur-glass` (level 2, rule 4.2). Collapsed rail (SF-U2): one button, expand with the status dot; no evidence button (figma-differences).
 Name (SF-3): the open panel's region is named by its title through `aria-labelledby`, whether `title` is a string or a node; the collapsed rail, which shows no title, keeps `aria-label` with the title's text.
 
@@ -434,7 +434,7 @@ Trigger: gets `aria-haspopup="menu"` and `aria-expanded`; its open look is the m
 Overflow icon (owner Dec 10, DD-U6): `more` draws the horizontal ⋯ (`system-dots-horizont`), as every kit overflow; Figma's vertical ⋮ swaps to ⋯ in the Figma pass.
 
 ### drawer-organism · `Drawer`
-Use: Rule 14.14. Example: node details on the map. Three states (SF-U1, owner Dec 9; the Cooper chat's logic, orb → small → large): folded (header only), small (380, `--layout-region-panel`) and large (600, the large panel width `--layout-region-panel-l`); a second header button switches small ↔ large (`size` / `defaultSize` / `onSizeChange`, `resizable`). It never fills the content area. `floating` sits one `--layout-float-inset` in, below the header and above the context bar (rule 3.18).
+Use: Rule 14.14. **Only on map and canvas surfaces; everywhere else use a docked Panel** (DRAWER-STD, owner Dec 17; rule 3.18): node or asset details on the map, the Explore panel, the Evidence chain beside the canvas node details panel (CV-P16 B). Widgets (`WidgetsPanel`), Comments (`CommentsPanel`), the Readiness panel after a change and the Evidence chain off the map and canvas (`EvidenceChainPanel`) are docked push panels; table columns are a `Popover`. Drawer stays its own component (no Panel merge). Three states (SF-U1, owner Dec 9; the Cooper chat's logic, orb → small → large): folded (header only), small (380, `--layout-region-panel`) and large (600, the large panel width `--layout-region-panel-l`); a second header button switches small ↔ large (`size` / `defaultSize` / `onSizeChange`, `resizable`). It never fills the content area. `floating` sits one `--layout-float-inset` in, below the header and above the context bar (rule 3.18).
 Blocking (SF-5, rule 14.14): `dismissible={false}` hides ✕ and collapse, and Esc and the overlay click do nothing; the screen closes it (`open={false}`) when the task is done. Informative: `collapsible={false}` (close only); actionable: the default (collapse + close).
 Motion: slides in from its edge over 200; slides back out in 100; reduced motion fades (rules 5.1, 9.11).
 `actions` (node, Dec 10): header controls before the drawer's own buttons, as on `Panel` (the notification tray's "Mark all as read" + filter).
@@ -881,7 +881,7 @@ Use: Full thread opened in place from a pin: header (ID, ⋯, resolve ✓, ✕),
 Use: One reply inside a thread.
 
 ### comment-drawer-card · `CommentDrawerCard`
-Use: A thread entry in the Comments panel/drawer list. Type `cooper`: the author, then Cooper's avatar and "Need review"; when Cooper is the author its avatar shows once (FIX P-11, Dec 17).
+Use: A thread entry in the Comments panel list. Type `cooper`: the author, then Cooper's avatar and "Need review"; when Cooper is the author its avatar shows once (FIX P-11, Dec 17).
 
 ## Cooper (pattern page)
 
@@ -985,12 +985,12 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 | Table | any list of records: filters with counts, search, sort, ranking, rename, preview, columns | DataTable, ColumnFilter, TableToolbar, Search cooper |
 | Cooper | the AI assistant: chat sizes, answers, history and folders, recommendations | CooperChat, ChatCompactPanel, ChatFullPanel, CooperMessage, HistoryPanel, CooperRecommendations |
 | Documents | Cooper's document context in the ContextBar: upload, remove, read-only, errors | DocumentsContext, DocumentsPopover, DocumentRow, ContextBar |
-| Widget builder | dashboards and reports made of widgets: add, reorder, resize, undo | WidgetBoard, WidgetFrame, WidgetsDrawer, Card kind="stat", WidgetCard |
+| Widget builder | dashboards and reports made of widgets: add, reorder, resize, undo | WidgetBoard, WidgetFrame, WidgetsPanel (was WidgetsDrawer), Card kind="stat", WidgetCard |
 | Collaboration | people on a record: invite, roles, reminders, remove | CollaboratorsMenu, CollaboratorsPanel, InviteCollaboratorModal |
-| Comments | comments on canvas nodes: pins, threads, mentions, resolve, the drawer | CommentPin, CommentDrawerCard, CommentsPanel, CommentCallout |
+| Comments | comments on canvas nodes: pins, threads, mentions, resolve, the Comments panel | CommentPin, CommentDrawerCard, CommentsPanel, CommentCallout |
 | Approval chain | review and approval: approve, request revisions, push, publish | ApprovalChainTable, ApprovalChainPanel, ReadinessPanel variant="review", SplitButton |
 | Readiness panel | is the entity ready to move on: the Readiness panel (check, after a change, review) | ReadinessPanel (was SystemConfidence, TraceReport, ReadinessEvaluation), useIssueReport, Pager |
-| Evidence chain | why a Cooper value is trusted: confidence zones, rationale, peer benchmark | EvidenceChainDrawer, SourceCard, PeerBenchmark, EvidenceStrength |
+| Evidence chain | why a Cooper value is trusted: confidence zones, rationale, peer benchmark | EvidenceChainPanel (EvidenceChainDrawer on map and canvas), SourceCard, PeerBenchmark, EvidenceStrength |
 | Activity & versions | activity log, version history, comparing versions | ActivityPanel, VersionHistory, CompareHeader, CompareView |
 
 ### Pattern: Nav bar
@@ -1031,12 +1031,12 @@ Cooper's document context in the ContextBar: upload, remove, read-only, errors. 
 ### Pattern: Widget builder
 
 **For:** a page of widgets people arrange: add from a catalog, reorder by drag, resize on a 3-column grid, remove. A dashboard (widgets on the page, one grid) or a report (blocks inside sections, one grid per section); same widgets and rules. Editing only while the page is in Draft.
-**Parts:** `AppShell` + `NavBar` + `SideNav` + `EntityHeader` + `ContextBar` (optional `Panel`) · page intro with a secondary "Widgets" button · `Card kind="stat" cards` (the metrics block) · `WidgetBoard` (grid engine) of `WidgetFrame`s (the chart card header, rule 10.2: title, hover 6-dot handle, "Edit with Cooper", ⋯ menu; `cooper` = the Cooper ring, `--color-cooper-border` at `--border-width-emphasis`, for 5 s after Cooper made or changed the widget, WB-P15 A, owner Dec 17; no fade with reduced motion) with kit charts inside (`bare`) · drag feedback: ghost (`WidgetFrame state="ghost"`, or `WidgetCard state="drag"` from the drawer), source at 30%, `DropIndicator`, then `DropZone` "+ Drop here to place", `Tooltip` for a blocked drop · resize: `ResizeHandle`, `Tooltip` · `WidgetsDrawer` (`Drawer` + search + `WidgetCard`s with `PreviewWidgetCard`) · `toast` + Undo.
+**Parts:** `AppShell` + `NavBar` + `SideNav` + `EntityHeader` + `ContextBar` (optional `Panel`) · page intro with a secondary "Widgets" button · `Card kind="stat" cards` (the metrics block) · `WidgetBoard` (grid engine) of `WidgetFrame`s (the chart card header, rule 10.2: title, hover 6-dot handle, "Edit with Cooper", ⋯ menu; `cooper` = the Cooper ring, `--color-cooper-border` at `--border-width-emphasis`, for 5 s after Cooper made or changed the widget, WB-P15 A, owner Dec 17; no fade with reduced motion) with kit charts inside (`bare`) · drag feedback: ghost (`WidgetFrame state="ghost"`, or `WidgetCard state="drag"` from the Widgets panel), source at 30%, `DropIndicator`, then `DropZone` "+ Drop here to place", `Tooltip` for a blocked drop · resize: `ResizeHandle`, `Tooltip` · `WidgetsPanel` (docked `Panel` + search + `WidgetCard`s with `PreviewWidgetCard`; was `WidgetsDrawer`, DRAWER-STD) · `toast` + Undo.
 **Rules:**
 1. A section is a 3-column grid with a page gap (rule 3.14); widths only 1/3, 1/2, 2/3 or 3/3. A row holds 1–3 widgets, never spans sections, never leaves an empty column (the last widget fills the rest), and its widgets share the tallest height (height is never resized by hand).
 2. Auto widths: 1 → 3/3; 2 → 1/2 + 1/2; 3 → 1/3 each; chart + text → 2/3 + 1/3; chart + chart → 1/2 + 1/2, locked. A row of 2 may be 1/2 + 1/2, 1/3 + 2/3 or 2/3 + 1/3. Manual widths last until the count or order changes or the divider is double-clicked (→ Auto). Width is saved with the edition, the same for everyone.
 3. Limits: metrics block (1–3 stat cards of equal width) 3/3 only, no handle, not draggable; text 1/3–3/3; chart min 1/2, resizable only next to a text widget; wide chart or table 3/3 (proposed in Figma).
-4. Add: Widgets → drawer (`push`) → "+ Add" places the widget and removes its card, snackbar `"<name>" widget added` + Undo; or drag the card in (the drawer steps aside). The drawer search filters by description; no match → empty state.
+4. Add: Widgets → the Widgets panel (docked, `push`: the board reflows beside it; it takes the place of any open right panel) → "+ Add" places the widget and removes its card, snackbar `"<name>" widget added` + Undo; or drag the card in (the panel closes while you drag). The panel search filters by description; no match → empty state.
 5. Move: drag from the whole header (rule 10.2; the 6-dot handle shows on hover; buttons excluded; starts after ~4px, a click doesn't; decided Nov 25, the `WidgetFrame` code still drags from ⋮⋮ with a ⋮ menu until the pattern is rebuilt in phase 2) → ghost follows, source fades → indicator line (vertical in a row = insert, horizontal between rows = new row; nothing moves) → resting ~300ms or hovering the line opens the zone at final size and the row reflows to Auto (a new-row zone is full width at the dragged widget's height; a taller widget grows the row; moving away collapses it) → release. Ghost and zone always show together. Toast `"<name>" widget moved` / "Block moved" + Undo. Report blocks can move between sections. Without dragging (SF-8, Dec 10; WCAG 2.1.1 / 2.5.7): the ⋯ menu's Move › Move left / right (inside the row) and Move up / down (into a row of its own; an only widget passes the next row), each announced: "“Revenue” moved to row 2, position 1".
 6. Blocked drops (no line, no slot, tooltip): full row ("Row is full: 3 widgets at most", "Row is full: 2 widgets at most with a chart"), the min doesn't fit, or next to metrics ("Metrics take the whole row"); then only the lines above and below are targets. On release source and target rows go Auto; an empty row disappears; ~200ms animation.
 7. Resize: a handle on edge hover only (8 hit zone each side), never in the ~40 header zone; the hovered widget keeps its Hover actions, and resizing switches it to Drag state and hides them; arrows show only possible directions (none → no handle, default cursor); a divider is shared (the start widget's width, the other takes the rest); no handle on the first widget's start edge; the section's end edge only shrinks; chart rows have no edge handles. Past a limit: "Maximum / Minimum width reached" in a tooltip above the handle, without cancelling. Release snaps to the nearest step (under half a step → back). Double-click the divider → Auto. Also ⋯ → Resize → S (1/3) / M (2/3) / L (3/3) with the same limits.
@@ -1061,17 +1061,17 @@ Cooper's document context in the ContextBar: upload, remove, read-only, errors. 
 
 ### Pattern: Comments
 
-**For:** threaded comments anchored to elements of a canvas (framework map): pins, a thread callout opened in place, and a Comments drawer listing every thread. Not for Cooper chat or activity history.
-**Parts:** `CommentPin`, `CommentDrawerCard`, `CommentThread`, `Comment`, `CommentComposer`, `Drawer`, `SegmentedControl`, `Search cooper`, `RegionState`, `Menu`, `Badge`, `NodeCard`, `NodeHoverActions` · helpers: `CommentsPanel` (drawer list, filter, search, empty states), `CommentCallout` (thread + ⋯ + @-mention picker + resolved look), `CommentMentionMenu`, `useCommentThreads`, `searchComments`.
+**For:** threaded comments anchored to elements of a canvas (framework map): pins, a thread callout opened in place, and a docked Comments panel listing every thread (DRAWER-STD: was a drawer). Not for Cooper chat or activity history.
+**Parts:** `CommentPin`, `CommentDrawerCard`, `CommentThread`, `Comment`, `CommentComposer`, `Panel`, `SegmentedControl`, `Search cooper`, `RegionState`, `Menu`, `Badge`, `NodeCard`, `NodeHoverActions` · helpers: `CommentsPanel` (the docked panel list, filter, search, empty states), `CommentCallout` (thread + ⋯ + @-mention picker + resolved look), `CommentMentionMenu`, `useCommentThreads`, `searchComments`.
 **Rules:**
-1. Comments mode: the header comment button or C opens the drawer; comment cursor over the canvas, default cursor over the drawer. The mode stays on after sending; closing the drawer (✕) turns it off.
+1. Comments mode: the header comment button or C opens the Comments panel (docked, the canvas narrows); comment cursor over the canvas, default cursor over the panel. The mode stays on after sending; closing the panel (✕) turns it off.
 2. Place: click the canvas → composer at the click, anchored to the nearest node → Enter sends (new pin, new row on top with a blue dot); Esc cancels.
 3. Collapsed nodes show one roll-up pin (Inactive avatar with the thread count); expanding (node hover action, or clicking the roll-up pin) zooms to the node and shows each thread's author pin; collapsing returns.
 4. Hover a pin: preview only (author, time, 3 lines, replies). Click a pin or row: the canvas scrolls to the anchor, the callout opens there, the row is Selected, unread cleared. One callout at a time; Esc or ✕ closes it.
 5. Blue dot = unread; opening marks it read (it can stay unresolved). The comment button shows a dot while any unresolved thread is unread.
-6. Drawer rows never expand and show only the first comment, truncated.
+6. Panel rows never expand and show only the first comment, truncated.
 7. Reply in the callout (voice input works in the composer); `@` opens the people picker (↑/↓, Enter or Tab picks); posted mentions show as a Badge with the mention icon. Your own reply: ⋯ → Edit (field with Cancel + Send, no mention button) / Delete (confirm "Delete this comment?", body "The comment is deleted for all collaborators.": no "cannot be undone", since an Undo follows, rule 8.24; then "Comment deleted" + Undo).
-8. Resolve: ✓ in the callout header or on row hover (tooltip "Resolve"); the next unresolved thread opens. Resolved threads: callout header ⋯ (Unresolve, Copy link) + ✕, Inactive avatars, text not dimmed, composer kept; drawer card Type=Resolved (no dot, no chip, ⋯ on hover); pins Read style.
+8. Resolve: ✓ in the callout header or on row hover (tooltip "Resolve"); the next unresolved thread opens. Resolved threads: callout header ⋯ (Unresolve, Copy link) + ✕, Inactive avatars, text not dimmed, composer kept; panel card Type=Resolved (no dot, no chip, ⋯ on hover); pins Read style.
 9. Types are Action required, Question, Info; only Action required shows a chip; resolved threads show none. The type still drives filters and counts.
 10. Search ("Search comments") filters the current tab (author, status, type, time, element, text); it doesn't answer in chat. Copy link → "✓ Copied" for 2s.
 11. Empty: all resolved → "All comments have been resolved / Ready to proceed to review."; no match → "No results for “{term}”" + suggestion chip; none resolved → "No resolved comments".
@@ -1100,7 +1100,7 @@ Is this entity ready to move on, and can it be trusted: one `ReadinessPanel` wit
 
 ### Pattern: Evidence chain
 
-Cooper's glass box: the sources and reasoning behind one value Cooper wrote, and how sure Cooper is (Low / Medium / High confidence, WF-P1); on a canvas node the details panel's evidence button opens it beside the panel, no tabs (CV-P16 B). The full pattern (parts, rules, states, narrow screens, accessibility) is on its page: `guide/patterns/evidence-chain.md` (R16, owner Dec 17: the pattern page is the one source; this line and the link stay here).
+Cooper's glass box: the sources and reasoning behind one value Cooper wrote, and how sure Cooper is (Low / Medium / High confidence, WF-P1); on a canvas node the details panel's evidence button opens it as the drawer beside the panel, no tabs (CV-P16 B); everywhere else it is the docked `EvidenceChainPanel` in the place of the panel it was opened from (DRAWER-STD, owner Dec 17). The full pattern (parts, rules, states, narrow screens, accessibility) is on its page: `guide/patterns/evidence-chain.md` (R16, owner Dec 17: the pattern page is the one source; this line and the link stay here).
 
 ### Pattern: Activity & versions
 
