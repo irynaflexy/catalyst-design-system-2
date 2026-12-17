@@ -317,7 +317,8 @@ a.d-entry__card:hover { background: var(--color-surface-raised-hover); }
 .d-entry__card p { color: var(--color-text-soft); }
 .d-entry__go { margin-block-start: auto; display: inline-flex; align-items: center; gap: var(--space-150); font: var(--font-label-m-medium); color: var(--color-text); }
 .d-new { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-400); margin: 0; padding: 0; list-style: none; }
-.d-new li { display: flex; flex-direction: column; gap: var(--space-200); padding: var(--space-inset); border-radius: var(--radius-card); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
+.d-new li { display: flex; flex-direction: column; gap: var(--space-200); padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
+.d-new li:nth-child(n + 4) { display: none; } /* What's new shows the three latest, one row, with the card fill (owner Dec 17); the rest are in All release notes, and the roadmap comes up sooner */
 .d-new li b { font: var(--font-heading-h4-semibold); letter-spacing: var(--font-heading-h4-semibold-tracking); }
 .d-new li span { color: var(--color-text-soft); }
 .d-new__date { font: var(--font-label-m-medium); color: var(--color-text-softer); }
