@@ -34,8 +34,8 @@
   --layout-popover-width-s:17.5rem; /* 280: the compact popover (Popover size="s") for small pick lists, e.g. the chip row's +N (3-B compact popover, owner Dec 8) */
   /* Menus: two widths (2.0.3). S for action menus (Carbon 180–288, Material 112–280); L = the popover width, for items with descriptions */
   --layout-menu-width-s:12.5rem;--layout-menu-width-l:var(--layout-popover-width);
-  /* Cooper: the full chat can be dragged from the panel width (--layout-region-panel, 380) up to 720 (rule 3.17); the compact window opens from the orb's spot: --layout-float-inset from the end, above the context bar (C4) */
-  --layout-chat-width-max:45rem;--cooper-compact-end:var(--layout-float-inset);--cooper-compact-bottom:calc(var(--float-bottom, 0px) + var(--layout-float-inset)); /* C4: the compact chat opens from the orb's spot (its bottom-end corner where the orb's was), above the context bar */
+  /* Cooper: the full chat can be dragged from the panel width (--layout-region-panel, 380) up to 720 (rule 3.17); the chat floats --space-400 from the end and above the context bar (CP-P15) */
+  --layout-chat-width-max:45rem;--cooper-compact-end:var(--space-400);--cooper-compact-bottom:var(--space-400); /* CP-P15 C (owner Dec 17): the floating Cooper chat (bar, floating window, sidebar) sits 16 from the window edge and 16 above the context bar, so it stands out from the page content. Measured from its stage (the content area, which already ends at the context bar): was --float-bottom + --layout-float-inset, which counted the bar twice (64 above it) */
 }
 @media (min-width:600px){:root{--layout-columns:8;--layout-page-margin:var(--space-600)}}
 @media (min-width:1024px){:root{--layout-columns:12}}
