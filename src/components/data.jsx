@@ -111,7 +111,8 @@ function RiskAtom({ type = 'check', className }) {
 const AVATAR_STATUS_WORD = { online: 'online', offline: 'offline', check: 'done', warning: 'warning', error: 'at risk', reload: 'syncing' };
 const AVATAR_COLOURS = ['black', 'red', 'dark-orange', 'orange', 'yellow', 'brown', 'dark-blue', 'blue', 'light-blue', 'green', 'lime', 'dark-purple', 'purple', 'light-purple', 'dark-pink', 'light-pink'];
 const initialsOf = name => String(name || '').trim().split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
-function Avatar({ initials, name, title: role, tooltip = true, type = 'black', src, size = 'm', status, statusLabel, state, onClick, label, className, ...rest }) {
+function Avatar({ initials, name, title: role, tooltip = true, type = 'black', src, size = 'm', status, statusLabel, state, onClick, label, tooltipProps, className,
+  'aria-haspopup': hasPopup, 'aria-expanded': expanded, 'data-state': triggerState, ...rest }) { // as a Menu trigger: these three go on the button itself (WCAG 4.1.2)
   const baseRef = React.useRef(null);
   let t = src && type === 'black' ? 'image' : type;
   if (t === 'auto') { let h = 0; for (const ch of String(name || initials || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; t = AVATAR_COLOURS[1 + (h % 15)]; }
@@ -123,10 +124,11 @@ function Avatar({ initials, name, title: role, tooltip = true, type = 'black', s
   const statusWord = status ? (statusLabel ?? AVATAR_STATUS_WORD[status]) : null;
   const a11yName = who && statusWord ? `${who}, ${statusWord}` : who;
   const tipName = label || name;
-  const tip = tooltip && tipName && t !== 'loading' && rest['aria-hidden'] == null ? (role ? `${tipName} · ${role}` : tipName) : null;
+  const tip = typeof tooltip === 'string' ? tooltip : tooltip && tipName && t !== 'loading' && rest['aria-hidden'] == null ? (role ? `${tipName} · ${role}` : tipName) : null;
   return (
     <span className={IFS.cx('ifs-avatar', `ifs-avatar--${size}`, `ifs-avatar--${t}`, className)} {...rest}>
-      <Base ref={baseRef} className={IFS.cx('ifs-avatar__base', t === 'loading' && 'ifs-sk')} data-state={state} onClick={onClick} type={onClick ? 'button' : undefined}
+      <Base ref={baseRef} className={IFS.cx('ifs-avatar__base', t === 'loading' && 'ifs-sk')} data-state={state || triggerState} onClick={onClick} type={onClick ? 'button' : undefined}
+        aria-haspopup={onClick ? hasPopup : undefined} aria-expanded={onClick ? expanded : undefined}
         role={onClick || t === 'loading' || !(label || name || full) ? undefined : 'img'} aria-hidden={!onClick && (t === 'loading' || !(label || name || full)) ? true : undefined} /* A11Y L10: the skeleton is hidden, Skeleton loading announces; an avatar with no name at all is decoration */
         aria-label={t === 'loading' && !onClick ? undefined : a11yName}>
         {t === 'image' && src && <img className="ifs-avatar__img" src={src} alt="" />}
@@ -134,7 +136,7 @@ function Avatar({ initials, name, title: role, tooltip = true, type = 'black', s
         {showText && <span className="ifs-avatar__name" aria-hidden="true">{text}</span>}
       </Base>
       {status && <span className="ifs-avatar__status"><RiskAtom type={status} /></span>}
-      {tip && IFS.Tooltip && <IFS.Tooltip anchor={baseRef} content={tip} describe={!!role} />}
+      {tip && IFS.Tooltip && <IFS.Tooltip anchor={baseRef} content={tip} describe={!!role} when={el => el.getAttribute('aria-expanded') !== 'true'} {...tooltipProps} />}
     </span>
   );
 }
