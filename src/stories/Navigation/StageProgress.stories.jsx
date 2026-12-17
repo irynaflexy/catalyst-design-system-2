@@ -10,7 +10,7 @@ export default {
   tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "**Figma:** stepper-molecule (1219:169725), stepper-organism (3029:22750)" } },
-    design: [{"name":"stepper-molecule","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=1219-169725"},{"name":"stepper-organism","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=3029-22750"}],
+    
     
   },
 };

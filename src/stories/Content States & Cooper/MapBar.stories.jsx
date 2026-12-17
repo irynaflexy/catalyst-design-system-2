@@ -10,7 +10,7 @@ export default {
   tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "**Figma:** explore-bottom-sheet (72:4676); was BottomSheet type=\"explore\" (B2, owner Dec 9)\n\n\n**Retired (owner Dec 17):** no longer used. Map pages have no bar: the orb and prompts float (`AppShell cooper`, as on pages with no entity); zoom with the map toolbar + / −. `MapBar` works until 3.0 and warns once. Was: the Explore / Study map bar: map fields, last sync, map tools, the orb (B2, owner Dec 9). No zoom slider (9-Z1, owner Dec 16): zoom with the map toolbar + / −; `ZoomSlider` is retired, kept for old screens until 3.0. It reuses the bar shell. `ContextBar type=\"explore\"` and `BottomSheet type=\"explore\"` are deprecated aliases until 3.0." } },
-    design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=72-4676"},
+    
     
   },
 };

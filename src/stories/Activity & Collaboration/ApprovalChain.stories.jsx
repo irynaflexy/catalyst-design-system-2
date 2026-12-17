@@ -10,7 +10,7 @@ export default {
   tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "**Figma:** approval-chain-timeline (1440:6174) (legacy) — built on activity-organism\n\n\nUse: One step in the display-only approval history in `ActivityPanel` (rule 14.9).\n\nStages (F-22 B, owner Dec 16): `stages=[{ id, label, steps, collapsed, locked, note }]` draws one group row per stage, the same row as `ApprovalChainTable`'s stage groups (caret, name, status + done/total; a fully approved stage starts folded), then that stage's chain. No actions by default (F-24 A, owner Dec 16): a screen that needs them passes `actions` (`true`, or `{ secondary, primary }`); the default words are “Request revisions” / “Approve”, never a hard Reject. A replaced reviewer (F-23 A): `replaced: { name, avatar }` draws the previous reviewer’s avatar › the current one, plus an info icon with “This reviewer was replaced by another stakeholder.”, as `ApprovalChainTable`; both use a plain avatar, no presence dot.\n\nPart of Timeline: the Approval chain preset (CN-4, Dec 14)." } },
-    design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=1440-6174"},
+    
     
   },
 };

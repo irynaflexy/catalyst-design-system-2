@@ -10,7 +10,7 @@ export default {
   tags: ["autodocs","needs-review"],
   parameters: {
     docs: { description: { component: "> ⚠️ **Needs review** — check these against Figma:\n>\n> - The library source-card lists Map and Image content variants, but the Patterns file only uses older copies. The kit has File/User × Quote/Text + Loading (library 1440:5362 vs Patterns 12:192927).\n> - The badge is info-coloured with no border; since Badge-2 (owner Dec 10) no kit badge draws a border.\n\n**Figma:** source-card (1440:5362)\n\n\nUse: Evidence/source behind a Cooper answer. **Order (Q2, owner Dec 16):** the finding first (`finding`, what the source led to, e.g. “Aging asset risk increasing”: Label/M/medium, `--color-text`), then the excerpt in `--color-text-soft`, then the source last, its name and icons soft at rest (`--color-text-soft`, `--color-icon-soft`). The finding is a title, not a badge: no blue, it isn’t a link. `badge` is the old name of `finding` (until 3.0). The source name is a Tertiary S `LinkButton` (2.1.1, 12-C B): pass `href` and it opens the document in a new tab with the external icon; a long name ends in an ellipsis (full name in the tooltip). `onOpen` without `href` keeps a Tertiary S Button, only for a source that opens on this screen. `date` sits at the end of the source row in soft text (CD-16); `content=\"image\"` shows `src` with required `alt` (CD-17; a map thumbnail comes with the phase 2 Explore panels)." } },
-    design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=1440-5362"},
+    
     
   },
 };

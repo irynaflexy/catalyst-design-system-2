@@ -10,7 +10,7 @@ export default {
   tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "**Figma:** status-risk-molecule (69:1729), status-readiness-molecule (1440:5273), Patterns status (12:210060); was RiskStatus / ReadinessStatus / ApprovalStatus (G6-7, owner Dec 10)\n\n\nUse: Interactive risk status chip on cards, rows, assets.\n\n\nUse: Labelled readiness row (label + readiness icon/text).\n\nNotes: the text at the row's end is `end` (2.0.7; `right` still works, deprecated until 3.0, rule 11.4); or `indicators` for XS status indicators." } },
-    design: [{"name":"status-risk-molecule","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=69-1729"},{"name":"status-readiness-molecule","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=1440-5273"},{"name":"status","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=12-210060"}],
+    
     
   },
 };

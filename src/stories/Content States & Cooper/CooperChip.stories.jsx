@@ -10,7 +10,7 @@ export default {
   tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "**Figma:** cooper-chip-atom (3501:23480)\n\n\nUse: In-context marker where Cooper has a recommendation for something that already exists (node, asset, field, row); click opens the recommendation. Label gradient ends on `--color-cooper-text-strong` (10-X1 C, Dec 15); pressed drops back to the rest fill (10-A B). It tells screen readers it opens a window (`aria-haspopup=\"dialog\"`, `aria-expanded` while `selected`; owner Dec 15, 10-B; was `aria-pressed`). While open it shows a thin copper line inside its edge, the one Cooper exception to the fill-only open look (rule 7.1)." } },
-    design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=3501-23480"},
+    
     
   },
 };

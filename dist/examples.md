@@ -6,7 +6,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ```jsx
   IFS_GALLERY.push({ name: 'CommentMentionMenu', figma: 'popover-organism + content-card-organism, Mention active [patterns] (12:45774)', render: () => {
     const [i, setI] = React.useState(1);
-    return <CommentMentionMenu people={PEOPLE} activeIndex={i} onActiveChange={setI} onPick={p => IFS.toast({ title: `Mention ${p.name}` })} />;
+    return <CommentMentionMenu people={PEOPLE} activeIndex={i} onActiveChange={setI} onPick={p => IFS.snackbar({ message: `Mention ${p.name}` })} />;
   } });
 ```
 
@@ -1780,6 +1780,11 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ```jsx
   IFS_GALLERY.push({ name: 'CanvasColumns', figma: 'canvas-header (1440:5321), canvas-container-atom (1440:5305)', render: () => <>
     <Row label="column"><Box w={240}><CanvasColumn>Enterprise goals</CanvasColumn></Box></Row>
+    <Row label="foldable column (CV-P15: Expand while closed, Collapse while open)">{React.createElement(function FoldDemo() {
+      const [open, setOpen] = React.useState(false);
+      return <><Box w={240}><CanvasColumn expanded={open} onExpandedChange={setOpen}>Strategic objectives</CanvasColumn></Box>
+        <Box w={240}><CanvasColumn expanded onExpandedChange={() => {}}>Value models</CanvasColumn></Box></>;
+    })}</Row>
     <div style={{ width: 1200 }}><CanvasColumns columns={['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output']} /></div>
   </> });
 ```
@@ -1788,6 +1793,11 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ```jsx
   IFS_GALLERY.push({ name: 'CanvasColumns', figma: 'canvas-header (1440:5321), canvas-container-atom (1440:5305)', render: () => <>
     <Row label="column"><Box w={240}><CanvasColumn>Enterprise goals</CanvasColumn></Box></Row>
+    <Row label="foldable column (CV-P15: Expand while closed, Collapse while open)">{React.createElement(function FoldDemo() {
+      const [open, setOpen] = React.useState(false);
+      return <><Box w={240}><CanvasColumn expanded={open} onExpandedChange={setOpen}>Strategic objectives</CanvasColumn></Box>
+        <Box w={240}><CanvasColumn expanded onExpandedChange={() => {}}>Value models</CanvasColumn></Box></>;
+    })}</Row>
     <div style={{ width: 1200 }}><CanvasColumns columns={['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output']} /></div>
   </> });
 ```
@@ -1963,7 +1973,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ```jsx
   IFS_GALLERY.push({ name: 'SplitButton', figma: 'header-pattern main action [patterns] (138:291660)', render: () => (<>
     <Row label="states">
-      <SplitButton onClick={() => IFS.toast({ title: 'Approve clicked' })} items={[{ label: 'Request revisions', description: 'Send it back to the author to revise.', onClick: () => IFS.toast({ title: 'Revisions requested', description: 'Sent back to Jordan Price.' }) }]}>Approve</SplitButton>
+      <SplitButton onClick={() => IFS.snackbar({ message: 'Approve clicked' })} items={[{ label: 'Request revisions', description: 'Send it back to the author to revise.', onClick: () => IFS.snackbar({ message: 'Revisions requested. Sent back to Jordan Price.' }) }]}>Approve</SplitButton>
       <SplitButton disabled disabledReason={false} iconLeft="system-check" items={[{ label: 'Request revisions' }]}>Approved</SplitButton>
       <SplitButton disabled disabledReason={false} iconLeft="system-check">Revisions requested</SplitButton>
       <SplitButton type="secondary" onClick={() => {}}>Publish</SplitButton>
@@ -1974,16 +1984,6 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <SplitButton type="secondary" disabled disabledReason={false} items={[{ label: 'Schedule' }]}>Publish</SplitButton>
     </Row>
   </>) });
-```
-
-### ReadinessEvaluation
-```jsx
-  IFS_GALLERY.push({ name: 'ReadinessEvaluation', figma: 'Readiness Evaluation sidebar [patterns] (138:293545)', render: () => (
-    <Row label="100% / 40% (Budget envelope open)" top>
-      <div style={{ height: 760, display: 'flex' }}><IFS.Panel title="Readiness evaluation"><ReadinessEvaluation summary={SUMMARY_READY} readiness={100} checks={CHECKS_READY} sections={sectionsFor(false, [])} /></IFS.Panel></div>
-      <div style={{ height: 760, display: 'flex' }}><IFS.Panel title="Readiness evaluation"><ReadinessEvaluation summary={SUMMARY_BLOCKED} readiness={40} checks={CHECKS_BLOCKED} sections={sectionsFor(true, [])} defaultOpenSections={['budget']} /></IFS.Panel></div>
-    </Row>
-  ) });
 ```
 
 ### ApprovalChainPanel
@@ -2036,6 +2036,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'CollaboratorCursor', figma: 'cursor-atom (55:1645)', render: () => <div style={{ ...canvasBg, display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', gap: 'var(--space-500) var(--space-700)' }}>
     {Array.from({ length: 16 }, (_, i) => <IFS.CollaboratorCursor key={i} user={i + 1} name={`User ${i + 1}`} />)}
     <IFS.CollaboratorCursor user="cooper" />
+    <IFS.CollaboratorCursor user="cooper" task="Adding 3 value models" /* CO-P6 */ />
   </div> });
 ```
 
@@ -2043,7 +2044,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ```jsx
   IFS_GALLERY.push({ name: 'LiveCursors', figma: 'cursor-atom (55:1645) over canvas-background [patterns] (12:9653)', render: () =>
     <div style={{ ...canvasBg, height: 260, padding: 0, overflow: 'hidden' }}>
-      <IFS.LiveCursors users={[{ id: 'mc', ...MARIA }, { id: 'lg', ...LARA }, { id: 'ko', ...KATARINA }, { id: 'co', name: 'Cooper', cooper: true }]} />
+      <IFS.LiveCursors users={[{ id: 'mc', ...MARIA }, { id: 'lg', ...LARA }, { id: 'ko', ...KATARINA }, { id: 'co', name: 'Cooper', cooper: true, task: 'Adding 3 value models' /* CO-P6: shown only while Cooper changes the canvas */ }]} />
     </div> });
 ```
 
@@ -2172,8 +2173,10 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <CommentPin type={t} state="hover" avatars={t === 'cooper' ? [{ type: 'cooper' }, UN] : [UN, UN2]} preview={preview} />
       </Row>
     ))}
-    <Row label="interactive (hover = preview)"><CommentPin avatars={[P['Lara Green'].avatar]} preview={{ name: 'Lara Green', time: '1d ago', text: 'Should we include additional environmental objectives?' }} onClick={() => IFS.toast({ title: 'Pin clicked: opens the thread' })} /></Row>
+    <Row label="interactive (hover = preview)"><CommentPin avatars={[P['Lara Green'].avatar]} preview={{ name: 'Lara Green', time: '1d ago', text: 'Should we include additional environmental objectives?' }} onClick={() => IFS.snackbar({ message: 'Pin clicked: opens the thread' })} /></Row>
   </IFS.Stack> });
+
+  // SCOPE (owner Dec 17): comments on any page area, not only a canvas
 ```
 
 ### CommentDrawerCard
@@ -2207,6 +2210,20 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <CommentCallout thread={THREADS[0]} currentUser={ME} people={PEOPLE} cooperSuggestion={{ label: 'Shape with Cooper' }} onClose={() => {}} />
     </IFS.Inline>;
   } });
+```
+
+### CommentLayer
+```jsx
+  IFS_GALLERY.push({ name: 'CommentLayer', figma: 'kit (SCOPE, owner Dec 17; no Figma part)', render: () => React.createElement(function CommentLayerDemo() {
+    const [on, setOn] = React.useState(false);
+    const [pins, setPins] = React.useState([{ id: 'p1', x: 220, y: 64, type: 'read', avatars: [UN] }]);
+    return <IFS.Stack gap="300" style={{ width: 640 }}>
+      <div><IFS.Button type={on ? 'secondary' : 'tertiary'} size="s" iconLeft="system-comment" aria-pressed={on} onClick={() => setOn(!on)}>{on ? 'Leave comment mode' : 'Comment'}</IFS.Button></div>
+      <IFS.CommentLayer active={on} onActiveChange={setOn} pins={pins} onPlace={pt => { setPins(ps => [...ps, { id: `p${ps.length + 1}`, x: pt.x, y: pt.y, type: 'unread', avatars: [UN] }]); setOn(false); }}>
+        <IFS.Card kind="content" title="Section" style={{ minHeight: 160 }}><p className="t-body-m-regular" style={{ margin: 0 }}>Text 1</p><p className="t-body-m-regular">Text 2</p></IFS.Card>
+      </IFS.CommentLayer>
+    </IFS.Stack>;
+  }) });
 ```
 
 ### ChatHeader
@@ -2966,27 +2983,14 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   } });
 ```
 
-### SystemConfidence
+### ReadinessPanel
 ```jsx
-  IFS_GALLERY.push({ name: 'SystemConfidence', figma: 'System confidence [patterns] (30:72985)', render: () => {
+  IFS_GALLERY.push({ name: 'ReadinessPanel', figma: 'System confidence [patterns] (30:72985) = variant check', render: () => {
     const c = useIssueReport({ issues: CONF_ISSUES, gates: GATES });
     const one = useIssueReport({ issues: CONF_ISSUES.filter(i => i.kind === 'question'), gates: GATES });
     return <IFS.Inline gap="600">
-      <div style={{ height: 820 }}><SystemConfidence controller={c} /></div>
-      <div style={{ height: 820 }}><SystemConfidence controller={one} /></div>
-    </IFS.Inline>;
-  } });
-```
-
-### TraceReport
-```jsx
-  IFS_GALLERY.push({ name: 'TraceReport', figma: 'Trace report drawer / sidebar [patterns] (12:176606 / 12:176205)', render: () => {
-    const a = useIssueReport({ issues: TRACE_ISSUES, kinds: TRACE_KINDS });
-    const b = useIssueReport({ issues: TRACE_ISSUES.filter(i => i.kind === 'warning'), kinds: TRACE_KINDS });
-    return <IFS.Inline gap="600" align="start">
-      <TraceReport controller={a} onUndo={noop} />
-      <TraceReport controller={b} onUndo={noop} defaultExpanded={false} />
-      <div style={{ height: 700 }}><TraceReport controller={b} type="sidebar" /></div>
+      <div style={{ height: 820 }}><ReadinessPanel variant="check" entity="Investment" controller={c} /></div>
+      <div style={{ height: 820 }}><ReadinessPanel variant="check" entity="Plan" controller={one} /></div>
     </IFS.Inline>;
   } });
 ```
@@ -3003,7 +3007,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'WidgetCard', figma: 'widget-card-organism [patterns] (331:492745)', render: () => <>
     {CARDS.map((c, i) => (
       <Row key={i} label={`Number=${i + 1}`} top>
-        <div style={{ width: 368 }}><WidgetCard {...c} onAdd={() => IFS.toast({ title: `"${c.title}" widget added` })} /></div>
+        <div style={{ width: 368 }}><WidgetCard {...c} onAdd={() => IFS.snackbar({ message: `"${c.title}" widget added` })} /></div>
         <div style={{ width: 368, padding: 'var(--space-100)' }}><WidgetCard {...c} state="drag" /></div>
       </Row>
     ))}
@@ -3046,6 +3050,12 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         </div>
       ))}
     </Row>
+    <Row label="cooper (WB-P15: ring for 5 s after Cooper changes it)" top>{React.createElement(function CooperRingDemo() {
+      const [n, setN] = React.useState(1);
+      return <div style={{ width: 360, display: 'grid', gap: 'var(--space-stack)' }}>
+        <WidgetFrame title="Reliability" cooper={n} menu={[{ label: 'Remove', icon: 'system-trash-delete', onClick: () => {} }]}><Text>Cooper split the forecast into capital and opex.</Text></WidgetFrame>
+        <div><IFS.Button type="tertiary" size="s" onClick={() => setN(x => x + 1)}>Show the ring again</IFS.Button></div></div>;
+    })}</Row>
     <Row label="chart (bare)" top><div style={{ width: 544 }}>
       <WidgetFrame title="Yearly forecast" bare menu={[{ label: 'Remove', icon: 'system-trash-delete', onClick: () => {} }]}>
         <IFS.ColumnChart data={forecast} valueLabel="Forecast" format={usdAxis} height={200} />
@@ -3070,7 +3080,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     return <div style={{ position: 'relative', height: 860 }}>
       {!open && <IFS.Button size="s" iconLeft="chart" onClick={() => setOpen(true)}>Widgets</IFS.Button>}
       <WidgetsDrawer open={open} onOpenChange={setOpen} items={CARDS.map((c, i) => ({ id: `w${i}`, ...c }))}
-        onAdd={it => IFS.toast({ title: `"${it.title}" widget added` })} style={{ height: 860 }} />
+        onAdd={it => IFS.snackbar({ message: `"${it.title}" widget added` })} style={{ height: 860 }} />
     </div>;
   } });
 ```
@@ -3421,6 +3431,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         {['info', 'warning', 'error'].map(t => <InlineNotification key={t} type={t} title="title" action="{label}" closable={false}>text</InlineNotification>)}
       </Region></Row>
       <Row label="with action (the status icon always shows, owner Dec 10 6-A)" top><Region>
+        <InlineNotification type="info" closable={false} title="Name invited you to edit Record" action="Accept" secondaryAction={{ label: 'Decline', onClick: () => {} }} /* CO-P1: the invitee view */>You can view it now. Accept to edit it.</InlineNotification>
         <InlineNotification type="info" closable={false} title="You’re viewing version 12" action="Restore version">Changes are read-only. Restore this version to edit it.</InlineNotification>
         <InlineNotification type="warning" closable={false} title="This plan is out of date" action="Re-run optimization">Unit costs changed after the last optimization. Re-run it before you review.</InlineNotification>
         <InlineNotification type="error" closable={false} title="Couldn’t load the spend forecast" action="Try again">The chart shows last week’s numbers. Check your connection and try again.</InlineNotification>
@@ -3433,18 +3444,28 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ### ToastNotification
 ```jsx
   IFS_GALLERY.push({ name: 'ToastNotification', figma: 'snackbar-organism (3795:29459)', render: () => <>
-    <Row label="your own action (title)"><ToastNotification title="Optimization completed" primaryAction={{ label: 'View results' }} /></Row>
-    <Row label="action iconLeft"><ToastNotification title="3 investments deferred" secondaryAction={{ label: 'Undo', iconLeft: 'arrow-back-up' }} /></Row>
+    <Row label="from the system (title + action)"><ToastNotification title="Optimization completed" primaryAction={{ label: 'View results' }} /></Row>
     <Row label="someone else’s event (avatar)"><ToastNotification avatar={{ initials: 'MC', name: 'Mia Chen' }} title="Mia Chen approved Substation 12 rebuild" /></Row>
     <Row label="status warning"><ToastNotification status="warning" title="Item can’t be added here" /></Row>
     <Row label="status error"><ToastNotification status="error" title="Upload failed" primaryAction={{ label: 'Try again' }} /></Row>
     <Row label="progress + onCancel (F-5 B)"><ToastNotification title="Re-scoring 1,621 investments…" progress={{ value: 40 }} onCancel={() => {}} onClose={() => {}} /></Row>
     <Row label="progress valueText"><ToastNotification title="Importing spend forecasts…" progress={{ value: 42, valueText: '520 of 1,240' }} onCancel={() => {}} onClose={() => {}} /></Row>
-    <Live><Button type="primary" onClick={() => IFS.toast({ title: 'Investment archived', primaryAction: { label: 'Undo' } })}>Show toast</Button></Live>
+    <Live><Button type="primary" onClick={() => IFS.toast({ avatar: { initials: 'MC', name: 'Mia Chen' }, title: 'Mia Chen invited you to Substation 12 rebuild' })}>Show a toast notification</Button></Live>
     <Live><Button type="secondary" onClick={() => ['Couldn’t save the spend forecast', 'Couldn’t save the cost range', 'Value model is out of date', 'Couldn’t save the risk notes', 'Two alternatives have no timing']
       .forEach((title, i) => IFS.toast({ status: i === 2 || i === 4 ? 'warning' : 'error', title }))}>Show 5 toasts (3 show, “+2 more”, F-4 A)</Button></Live>
     <Live><Button type="secondary" onClick={() => { let v = 0; const id = IFS.toast({ title: 'Re-scoring 1,621 investments…', progress: { value: 0 }, onCancel: () => clearInterval(t) });
       const t = setInterval(() => { v += 10; if (v >= 100) { clearInterval(t); IFS.toast.dismiss(id); IFS.toast({ title: '1,621 investments re-scored' }); } else IFS.toast.update(id, { progress: { value: v } }); }, 600); }}>Start a progress toast (F-5 B)</Button></Live>
+  </> });
+```
+
+### Snackbar
+```jsx
+  IFS_GALLERY.push({ name: 'Snackbar', figma: 'none yet (TOAST-P, owner Dec 17; drawn on toast-cases.html)', render: () => <>
+    <Row label="message + Undo"><Snackbar message="Widget removed" action={{ label: 'Undo', iconLeft: 'arrow-back-up' }} /></Row>
+    <Row label="message only"><Snackbar message="Link to “Capital plan FY27” copied" /></Row>
+    <Row label="long message (ellipsis)"><div style={{ width: 352 }}><Snackbar message="“Substation 12 rebuild and feeder reconductoring, phase 2” moved to Deferred" action={{ label: 'Undo', iconLeft: 'arrow-back-up' }} /></div></Row>
+    <Live><Button type="primary" onClick={() => IFS.snackbar({ message: 'Investment archived', action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => IFS.snackbar({ message: 'Investment restored' }) } })}>Show snackbar</Button></Live>
+    <Live><Button type="secondary" onClick={() => { IFS.snackbar({ message: 'Widget removed', action: { label: 'Undo' } }); setTimeout(() => IFS.snackbar({ message: '3 investments deferred', action: { label: 'Undo' } }), 600); }}>Show two (the second replaces the first)</Button></Live>
   </> });
 ```
 

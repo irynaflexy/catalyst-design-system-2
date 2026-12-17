@@ -10,7 +10,7 @@ export default {
   tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "**Figma:** chart-treemap (9867:132) · Not reviewed yet\n\n\nUse: Hierarchical part-to-whole by area. Squarified tiles, grouped by `group` (groups laid out first, then their items, so a group stays together), a 1 card-colour gap between tiles. Each group takes a family (`groups[].color`, as `StackedColumnChart levels`); its biggest item takes the family's dark colour (the legend swatch) and the next ones step up the ramp. The legend names the groups (hovering one dims the others). Name and value sit inside a tile when they fit, in `--color-text` or `--color-text-inverse` by contrast (rule 10.11); hover or focus a tile and the others dim; the tooltip gives the value (with `delta`) and its `details` breakdown; arrow keys move between tiles. The table view lists item, group, value and share." } },
-    design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=9867-132"},
+    
     
   },
 };

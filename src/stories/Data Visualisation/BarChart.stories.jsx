@@ -10,7 +10,7 @@ export default {
   tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "**Figma:** chart-bar (9862:12961)\n\n\nUse: Horizontal bars for many categories, long labels or rankings (sort biggest → smallest). Also the answer when column labels would need rotating (rule 10.4).\n\nTrack and target (DV-3/4 A, owner Dec 14; Figma meter bar with track + bullet): `track` = the most each bar could reach (a number, or `true` = the axis max): a `--color-border` track behind every bar, and the value sits at the end of the track. `target: <number>` on a datum = a 2 px `--color-text` line across that bar with the card-colour edge (as the plan line); \"Target\" (`targetLabel`) in the legend, tooltip and table." } },
-    design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=9862-12961"},
+    
     
   },
 };

@@ -10,7 +10,7 @@ export default {
   tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "**Figma:** chart-box-plot (9866:14997) · Not reviewed yet\n\n\nUse: Comparing distributions side by side. Per category a box from Q1 to Q3 in slot 1 with the median line (`--color-data-viz-reference`), whiskers from min to max (outliers excluded) and outlier rings; an optional peer box beside it (`peer = { q1, median, q3 }`, the white reference colour, legend \"Peer Q1–Q3 · median\"). Zero-based value axis; hover or focus a category and the others dim (rule 10.6); the tooltip gives the median (with `delta`), Q1 to Q3, the outlier count and the peer median; the table view lists min, Q1, median, Q3, max, outliers and peer median. States as every chart (empty: pass `emptyTitle` \"Insufficient data\" / `emptyText`)." } },
-    design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=9866-14997"},
+    
     
   },
 };

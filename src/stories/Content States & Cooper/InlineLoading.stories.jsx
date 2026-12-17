@@ -10,7 +10,7 @@ export default {
   tags: ["autodocs"],
   parameters: {
     docs: { description: { component: "**Figma:** empty-state-loading-more-molecule (3782:24082); was LoadingMore (G6-4, owner Dec 10)\n\n\nUse: A small loader and text in a line: the end of a list that is appending items (\"Loading more…\"), a panel row, saving (\"Saving…\"). Was `LoadingMore` (G6-4, owner Dec 10), an alias until 3.0." } },
-    design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=3782-24082"},
+    
     
   },
 };

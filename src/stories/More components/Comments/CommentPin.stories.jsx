@@ -9,8 +9,8 @@ export default {
   component: IFS["CommentPin"],
   tags: ["autodocs","needs-review"],
   parameters: {
-    docs: { description: { component: "> ⚠️ **Needs review** — check these against Figma:\n>\n> - A blue unread dot on the sender's own new comment: frame 12:36031 shows it, but note 12:47974 says the dot means \"not yet viewed\". Removed (notes win).\n\n**Figma:** comment-pin-organism (260:47160)\n\n\nUse: Canvas anchor for a thread, attached to an entity; hover = preview only, click opens the thread. 4+ authors: three faces, then a \"+N\" disc (11-B, owner Dec 16). Preview text white on the unread and Cooper pins (11-P1 B)." } },
-    design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=260-47160"},
+    docs: { description: { component: "> ⚠️ **Needs review** — check these against Figma:\n>\n> - A blue unread dot on the sender's own new comment: frame 12:36031 shows it, but note 12:47974 says the dot means \"not yet viewed\". Removed (notes win).\n\n**Figma:** comment-pin-organism (260:47160)\n\n\nUse: The anchor of a thread, on a canvas node or on any spot of a page (SCOPE, owner Dec 17: comments act the same on every screen); hover = preview only, click opens the thread. 4+ authors: three faces, then a \"+N\" disc (11-B, owner Dec 16). Preview text white on the unread and Cooper pins (11-P1 B)." } },
+    
     
   },
 };
