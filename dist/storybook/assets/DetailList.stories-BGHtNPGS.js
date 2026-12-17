@@ -1,0 +1,4 @@
+import{I as o}from"./data-D1kcM1r8.js";import{I as n}from"./theme-light-D-9HzQqI.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=o.find(s=>s.name==="DetailList"),D={title:"Data Display/DetailList",component:n.DetailList,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** none (kit-only: read-only details, CO-16 A2)"}}}},t={name:"All variants & states",render:()=>i.render()};var e,a,r;t.parameters={...t.parameters,docs:{...(e=t.parameters)==null?void 0:e.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(r=(a=t.parameters)==null?void 0:a.docs)==null?void 0:r.source}}};const L=["AllVariants"];export{t as AllVariants,L as __namedExportsOrder,D as default};

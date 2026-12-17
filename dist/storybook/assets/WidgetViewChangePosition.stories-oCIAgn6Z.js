@@ -1,0 +1,4 @@
+import{I as n}from"./patterns-widget-builder-DeUMqGdC.js";import{I as s}from"./theme-light-D-9HzQqI.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const a=n.find(i=>i.name==="WidgetViewChangePosition"),u={title:"More components/Widget builder/WidgetViewChangePosition",component:s.WidgetViewChangePosition,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** widget-view-change-position [patterns] (331:509936)"}}}},e={name:"All variants & states",render:()=>a.render()};var t,o,r;e.parameters={...e.parameters,docs:{...(t=e.parameters)==null?void 0:t.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(r=(o=e.parameters)==null?void 0:o.docs)==null?void 0:r.source}}};const w=["AllVariants"];export{e as AllVariants,w as __namedExportsOrder,u as default};

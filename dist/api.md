@@ -1153,6 +1153,7 @@ Figma: stat-card-organism (3643:35055)
 Card kind="stat" (CN-5, owner Dec 14). IFS.StatCard is a deprecated alias until 3.0 (same props; warns once per page load).
 Props: size m|s (default m, rule 2.6, Nov 25: M everywhere and the only size on dashboards and in the widget builder, there with the description inline; s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case
 Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. "3 %"; show-trend), trendDirection up|down,
+trendTone good|bad (colours the trend by what it means, not by its direction: over a cost cap is bad, less risk is good; none = no judgement, the quiet grey),
 badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading, edge (default true; false = no edge, CARD-CONTENT),
 compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;
 without `from` only the `to` column shows). Screen readers (CD-5, WCAG 1.4.1): the trend is read "Up 3 %" / "Down 3 %" and the compare
@@ -3112,6 +3113,8 @@ Figma: preview-widget-card-organism (; Patterns copy 331:492728)
 The thumbnail inside a widget card: a 7px sentence-case heading over a skeleton of the chart the widget adds.
 Figma draws the skeleton as a raster image; here it is drawn with blank blocks (no data, never focusable).
 Props: type strategic-objectives | framework-coverage | portfolio | investment-value, title (heading; defaults per type).
+The type keys stay as they are (Figma Number=1…4); the default headings are neutral (NEUTRAL, owner Dec 17): pass title for the real one.
+The entity word comes from the organisation setting (IFS.term, USER-SETTINGS row 15: investment, or project), so these are built at render.
 `function PreviewWidgetCard({ type = 'strategic-objectives', title, className, ...rest })`
 
 ### WidgetCard

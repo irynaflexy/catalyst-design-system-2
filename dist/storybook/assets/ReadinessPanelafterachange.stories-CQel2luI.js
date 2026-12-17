@@ -1,0 +1,4 @@
+import{I as t}from"./patterns-trace-CkOzUbSb.js";import{I as o}from"./theme-light-D-9HzQqI.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=t.find(n=>n.name==="ReadinessPanel: after a change"),g={title:"Pattern helpers/Readiness panel/ReadinessPanel: after a change",component:o["ReadinessPanel: after a change"],tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** Trace report drawer / sidebar [patterns] (12:176606 / 12:176205) = variant change"}}}},e={name:"All variants & states",render:()=>i.render()};var a,r,s;e.parameters={...e.parameters,docs:{...(a=e.parameters)==null?void 0:a.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(s=(r=e.parameters)==null?void 0:r.docs)==null?void 0:s.source}}};const h=["AllVariants"];export{e as AllVariants,h as __namedExportsOrder,g as default};

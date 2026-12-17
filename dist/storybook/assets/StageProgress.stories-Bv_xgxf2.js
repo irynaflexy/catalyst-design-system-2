@@ -1,4 +1,0 @@
-import{I as o}from"./navigation-DUusB4xW.js";import{I as n}from"./theme-light-BTFXaOp4.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=o.find(a=>a.name==="StageProgress"),S={title:"Navigation/StageProgress",component:n.StageProgress,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** stepper-molecule (1219:169725), stepper-organism (3029:22750)"}}}},e={name:"All variants & states",render:()=>i.render()};var r,s,t;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(t=(s=e.parameters)==null?void 0:s.docs)==null?void 0:t.source}}};const u=["AllVariants"];export{e as AllVariants,u as __namedExportsOrder,S as default};

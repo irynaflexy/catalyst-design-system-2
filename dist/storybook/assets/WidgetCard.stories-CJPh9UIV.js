@@ -1,4 +1,0 @@
-import{I as o}from"./patterns-widget-builder-BgP-SEvJ.js";import{I as n}from"./theme-light-BTFXaOp4.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=o.find(s=>s.name==="WidgetCard"),u={title:"More components/Widget builder/WidgetCard",component:n.WidgetCard,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** widget-card-organism [patterns] (331:492745)"}}}},r={name:"All variants & states",render:()=>i.render()};var e,t,a;r.parameters={...r.parameters,docs:{...(e=r.parameters)==null?void 0:e.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(a=(t=r.parameters)==null?void 0:t.docs)==null?void 0:a.source}}};const A=["AllVariants"];export{r as AllVariants,A as __namedExportsOrder,u as default};

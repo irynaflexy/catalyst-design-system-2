@@ -1,0 +1,4 @@
+import{I as s}from"./patterns-activity-Bjqef8NM.js";import{I as n}from"./theme-light-D-9HzQqI.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const p=s.find(a=>a.name==="CompareDropdown"),u={title:"More components/Activity & versions/CompareDropdown",component:n.CompareDropdown,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** compare-dropdown [patterns] (52:82756)"}}}},r={name:"All variants & states",render:()=>p.render()};var o,e,t;r.parameters={...r.parameters,docs:{...(o=r.parameters)==null?void 0:o.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(t=(e=r.parameters)==null?void 0:e.docs)==null?void 0:t.source}}};const w=["AllVariants"];export{r as AllVariants,w as __namedExportsOrder,u as default};

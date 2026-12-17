@@ -1,4 +1,0 @@
-import{I as s}from"./patterns-table-DvXoMiH_.js";import{I as a}from"./theme-light-BTFXaOp4.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=s.find(n=>n.name==="FollowButton"),F={title:"More components/Table/FollowButton",component:a.FollowButton,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** icon-button-following [patterns] (95:16985)"}}}},o={name:"All variants & states",render:()=>i.render()};var t,r,e;o.parameters={...o.parameters,docs:{...(t=o.parameters)==null?void 0:t.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(e=(r=o.parameters)==null?void 0:r.docs)==null?void 0:e.source}}};const f=["AllVariants"];export{o as AllVariants,f as __namedExportsOrder,F as default};
