@@ -226,6 +226,7 @@
     function Filter() {
       const [q, setQ] = React.useState('');
       const [count, setCount] = React.useState(C.components.length);
+      const [byStatus, setByStatus] = React.useState([]);
       const wasOpen = React.useRef(new Map(folds.map(f => [f, f.open])));
       React.useEffect(() => {
         const s = q.trim().toLowerCase(); let n = 0;
@@ -233,11 +234,18 @@
         document.querySelectorAll('.d-group').forEach(g => { g.hidden = ![...g.querySelectorAll('.d-comp')].some(li => !li.hidden); });
         folds.forEach(f => { const any = [...f.querySelectorAll('.d-comp')].some(li => !li.hidden); f.hidden = !!s && !any; if (!s) { f.open = wasOpen.current.get(f); } else if (any) f.open = true; });
         setCount(n);
+        // Owner Dec 17: beside the count, how many of the shown core cards are each status (Stable, Draft…), counted from the cards' own badges;
+        // only cards in the component list count, as the total does (so a card with no page, such as Liquid metal, is left out).
+        const known = new Set(C.components.map(x => x.name)); const m = new Map();
+        document.querySelectorAll('.d-group .d-comp').forEach(li => { if (li.hidden || li.closest('.d-more-list') || !known.has(li.dataset.name)) return;
+          const b = li.querySelector('.d-status'); if (!b) return; const k = b.textContent.trim(); const e = m.get(k) || { label: k, cls: b.className, n: 0 }; e.n++; m.set(k, e); });
+        setByStatus([...m.values()].sort((a, b) => (b.label === 'Stable') - (a.label === 'Stable') || b.n - a.n)); // Stable first
       }, [q]);
       window.DOCS.useAnnounceCount(`${count} components`);
       return h('div', { className: 'd-filter__row' },
         h('div', { className: 'd-filter__field' }, h(IFS.Search, { placeholder: 'Filter components', value: q, onChange: v => setQ(typeof v === 'string' ? v : ''), 'aria-label': 'Filter components' })),
-        h('span', { className: 'd-softer' }, q.trim() ? `${count} of ${C.components.length}` : `${filterHost.dataset.core || C.components.length} components`));
+        h('span', { className: 'd-softer' }, q.trim() ? `${count} of ${C.components.length}` : `${filterHost.dataset.core || C.components.length} components`),
+        byStatus.length > 0 && h('span', { className: 'd-filter__statuses' }, byStatus.map(e => h('span', { key: e.label, className: e.cls }, `${e.n} ${e.label}`))));
         // Owner Dec 11: no group links under the filter; the table of contents has them.
     }
     ReactDOM.createRoot(filterHost).render(h(Filter));

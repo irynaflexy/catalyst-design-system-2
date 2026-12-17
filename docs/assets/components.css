@@ -48,6 +48,7 @@ details.d-code-more[open] > summary { margin-block-end: var(--space-300); }
 /* Overview grid */
 .d-filter { position: sticky; inset-block-start: var(--size-control-xl); z-index: var(--z-index-sticky); padding-block: var(--space-300); background: var(--color-surface-page); }
 .d-filter__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-300) var(--space-400); }
+.d-filter__statuses { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-400); } /* owner Dec 17: how many are Stable and how many Draft, with the same status dots as the cards */
 .d-filter__field { flex: 0 1 22rem; min-inline-size: 12rem; }
 .d-filter__field .ifs-search { inline-size: 100%; max-inline-size: none; }
 .d-filter__jump { display: flex; gap: var(--space-100) var(--space-300); flex-wrap: wrap; inline-size: 100%; }
