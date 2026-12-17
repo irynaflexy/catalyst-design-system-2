@@ -205,6 +205,8 @@
   const hasSide = sec && SECTION !== 'home';
   if (!hasSide) document.body.classList.add('d-no-nav');
   else ReactDOM.createRoot(nav).render(h(DocsSideNav, { sec, host: nav }));
+  // The side nav title cell shows its bottom line only once the list is scrolled (owner Dec 17). The flag sits on the holder, not on the kit's own nodes.
+  if (hasSide) nav.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('ifs-sidenav')) nav.toggleAttribute('data-scrolled', e.target.scrollTop > 0); }, true);
 
   if (reviewAllowed) {
     function ReviewSwitch() {
