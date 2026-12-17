@@ -188,9 +188,10 @@ const listFormats = f => { const u = f.map(x => x.toUpperCase()); return u.lengt
 const limitsOf = (f, max) => { const u = f.map(x => x.toUpperCase()); return `${u.length > 1 ? `${u.slice(0, -1).join(', ')} or ${u[u.length - 1]}` : u[0]}, up to ${fmtSize(max)}`; };
 
 // useDocuments — the state and rules behind the pattern. Pass the returned controller to the components below.
-// Options: documents / defaultDocuments / onDocumentsChange (rows: { id, name, date (Date or "Jan 15, 2026"), size, status done|uploading|error, file }),
+// Options: documents / defaultDocuments / onDocumentsChange (rows: { id, name, date (Date or "Jan 15, 2026"), size, status done|uploading|processing|error, file }),
 // editable (default true; false = read-only: no upload, no drop, no more menu — Download only), formats (default PDF DOCX XLSX PPTX TXT CSV),
-// maxSize (bytes, default 25 MB — inferred), uploadMs (simulated upload time, default 1200), shouldFail(file) → true simulates a network failure,
+// maxSize (bytes, default 25 MB — inferred), uploadMs (simulated upload time, default 1200), readMs (F-17: simulated time Cooper takes to read a
+// file after upload, default 1500; 0 skips the processing state), shouldFail(file) → true simulates a network failure,
 // required (Cooper context required: progress bar until coverage 100), coverage (0–100; default 25 per usable document — inferred),
 // onOpen(doc) (default: opens the file in a new window), onDownload(doc), onRemove(doc), searchThreshold (default 10),
 // entity (the record word for the read-only line, default "investment"), readOnlyNote (overrides that line; false hides it).
@@ -198,7 +199,7 @@ const limitsOf = (f, max) => { const u = f.map(x => x.toUpperCase()); return `${
 //   feedback, dismiss, dragItems, dragSource(file), failNext / setFailNext, searchThreshold, formats, maxSize, limits (F-18 A: the formats and size
 //   limit as one line, shown in the Upload tooltip and the drop overlay before anything is picked), entity, readOnlyNote }.
 function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, editable = true, formats = DOC_FORMATS, maxSize = 25 * 1048576,
-  uploadMs = 1200, shouldFail, required = false, coverage, onOpen, onDownload, onRemove, searchThreshold = 10, entity = 'investment', readOnlyNote } = {}) {
+  uploadMs = 1200, readMs = 1500, shouldFail, required = false, coverage, onOpen, onDownload, onRemove, searchThreshold = 10, entity = 'investment', readOnlyNote } = {}) {
   const [docs, setDocsRaw] = useCtl(documents, () => defaultDocuments.map(d => ({ status: 'done', id: d.id || newId(), ...d })), onDocumentsChange);
   const docsRef = React.useRef(docs); docsRef.current = docs;
   const setDocs = React.useCallback(fn => { const next = typeof fn === 'function' ? fn(docsRef.current) : fn; docsRef.current = next; setDocsRaw(next); }, [setDocsRaw]);
@@ -222,8 +223,11 @@ function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, edi
   const send = (ids, fail) => {
     later(() => {
       const failing = new Set(fail);
-      setDocs(ds => ds.map(d => (ids.includes(d.id) ? { ...d, status: failing.has(d.id) ? 'error' : 'done' } : d)));
+      // F-17 B (owner Dec 16): an uploaded file is "processing" (Cooper is reading…) and doesn't count until Cooper has read it
+      const next = readMs > 0 ? 'processing' : 'done';
+      setDocs(ds => ds.map(d => (ids.includes(d.id) ? { ...d, status: failing.has(d.id) ? 'error' : next } : d)));
       if (fail.length < ids.length) setOpen(true); // Figma "Uploaded": the list opens with the new file on top
+      if (readMs > 0) later(() => setDocs(ds => ds.map(d => (ids.includes(d.id) && d.status === 'processing' ? { ...d, status: 'done' } : d))), readMs);
     }, uploadMs);
   };
 
@@ -254,7 +258,7 @@ function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, edi
     else if (shouldFail) fail = rows.filter((r, i) => shouldFail(ok[i])).map(r => r.id);
     setDocs(ds => [...rows, ...ds]);
     send(rows.map(r => r.id), fail);
-  }, [editable, formats, maxSize, shouldFail, uploadMs]);
+  }, [editable, formats, maxSize, shouldFail, uploadMs, readMs]);
 
   const remove = React.useCallback(doc => {
     const idx = docsRef.current.findIndex(d => d.id === doc.id);
@@ -269,7 +273,7 @@ function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, edi
   const retry = React.useCallback(doc => {
     setDocs(ds => ds.map(d => (d.id === doc.id ? { ...d, status: 'uploading' } : d)));
     send([doc.id], failRef.current ? (setFailNext(false), [doc.id]) : []);
-  }, [uploadMs]);
+  }, [uploadMs, readMs]);
 
   const openDoc = React.useCallback(doc => {
     if (onOpen) return onOpen(doc);
@@ -301,7 +305,7 @@ function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, edi
 }
 
 // Pattern: DocumentRow — one document in the list: FileCard (middle-truncated name with tooltip) + a ⋮ Menu or a Download button.
-// Props: doc { name, date, status done|uploading|error }, editable (more menu with Download / Remove; false = Download icon only),
+// Props: doc { name, date, status done|uploading|processing|error }, editable (more menu with Download / Remove; false = Download icon only),
 // onOpen (click / Enter: preview in a separate window), onDownload, onRemove, onRetry (error row: "Try again"),
 // state hover|menu (forced, gallery).
 function DocumentRow({ doc, editable = true, onOpen, onDownload, onRemove, onRetry, state, className, ...rest }) {
@@ -318,8 +322,12 @@ function DocumentRow({ doc, editable = true, onOpen, onDownload, onRemove, onRet
     );
   }
   const active = menuOpen || state === 'menu';
+  // F-17 B (owner Dec 16): processing = uploaded, Cooper hasn't read it yet: the date place says so with the small loader; not counted yet
+  const date = doc.status === 'processing'
+    ? <span className="ifs-loading-more ifs-doc-row__reading" role="status"><IFS.Spinner ring size={16} /><span>Cooper is reading…</span></span>
+    : fmtDate(doc.date);
   return (
-    <IFS.Card kind="file" name={doc.name} date={fmtDate(doc.date)} onClick={() => onOpen && onOpen(doc)} active={active}
+    <IFS.Card kind="file" name={doc.name} date={date} onClick={() => onOpen && onOpen(doc)} active={active}
       state={state === 'hover' ? 'hover' : undefined} className={cx('ifs-doc-row', className)} {...rest}
       actions={editable
         ? <IFS.Menu open={menuOpen} onOpenChange={setMenuOpen} label="More actions"
@@ -341,7 +349,7 @@ function DocumentsPopover({ documents = [], count, editable = true, onClose, onO
   const searchable = documents.length >= searchThreshold;
   const query = searchable ? q.trim().toLowerCase() : '';
   const shown = query ? documents.filter(d => d.name.toLowerCase().includes(query)) : documents;
-  const n = count != null ? count : documents.filter(d => d.status !== 'error' && d.status !== 'uploading').length;
+  const n = count != null ? count : documents.filter(d => d.status === 'done' || d.status == null).length;
   const note = editable || readOnlyNote === false ? null : readOnlyNote != null ? readOnlyNote : `Active ${entity}: documents are locked.`;
   return (
     <IFS.Popover inline open onOpenChange={o => { if (!o && onClose) onClose(); }} title="Documents" count={shown.length ? n : undefined}
