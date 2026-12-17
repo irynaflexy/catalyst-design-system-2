@@ -23,7 +23,7 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 1. **Page header.** `EntityHeader`: back, title with its menu (Activity, Duplicate, Rename), id, status, the Node map / Capital flow switch, `StageProgress`, then the actions: `CooperChip` "1 recommendation", `CollaboratorsButton`, `CommentButton`, Select, and in Build Add nodes. Review is the primary button.
 2. **Column strip** (`CanvasColumns`). One heading per column, in sentence case, with the zoom ruler. It moves with the canvas: zoomed in, it shows only the columns on screen, each over its nodes.
 3. **Canvas** (`CanvasBackground`). The dotted ground; drag to pan, Ctrl or ⌘ with the wheel to zoom.
-4. **Nodes** (`NodeCard`). One type per column. A closed column shows one level node with its count; sub-objectives sit under their objective. Hover or focus shows the node's actions (`NodeHoverActions`): Expand or Collapse, Isolate path, and on a value model Open formula.
+4. **Nodes** (`NodeCard`). One type per column. A closed column shows one level node with its count; sub-objectives sit under their objective. Hover or focus opens the node's menu (`NodeHoverActions`) under the card, lined up with its start: Expand on a level node, Isolate path on objectives and measures, Isolate path and Open formula on value models. Goals, the framework and sub-objectives have no menu; hover lights their path.
 5. **Connectors** (`CanvasConnector`). Links come from the structure; nobody draws them. The path of the hovered, focused or selected node is highlighted.
 6. **Map tools** (`.ifs-slot-tools-bottom`). `ValueMapButton` (Collapse all, Expand all, Fit) and zoom in / out (`ToolGroup`).
 7. **Details panel** (`Panel`, the right slot). The selected node: type, description, Isolate path, Rename, Delete, and the nodes it comes from and feeds. The evidence button opens `EvidenceChainDrawer`.
@@ -47,7 +47,7 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 1. **Overview.** The map opens with one node per column and its count, fitted to the screen (never past 100%). Select a level node, or its Expand action, to open that column; Expand all opens everything, Collapse all goes back; each time the map is fitted again. Drag to pan, Ctrl or ⌘ with the wheel to zoom; the strip follows.
 2. **Follow a path.** Point at a node, or move focus to it: its path lights up and the rest dims.
 3. **Select a node.** The details panel opens on the right. Its lists select the linked nodes. ✕ closes it, and so does a click on the empty canvas.
-4. **Isolate a path.** Isolate path (hover menu or panel) hides everything off the path. Exit isolation brings it back and returns focus to the node.
+4. **Isolate a path.** Isolate path (the menu under the node, or the panel) hides everything off the path. Exit isolation brings it back and returns focus to the node.
 5. **Add a node (Build).** Drag a card from Add nodes into its column, or press Enter on it; or type a name in the add button under a column. A node dropped in the wrong column says where it goes. The new node is linked from the selected node in the column before, or the first one.
 6. **Reorder.** Drag a node up or down in its column, or pick it up with its handle (Space), move with the arrows, drop with Space. A node never changes column.
 7. **Rename or delete.** From the details panel; delete several with Select. Deleting shows a toast with Undo, no confirmation.
@@ -91,6 +91,7 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 
 - **Do** open a big framework as the level overview. **Don't** open every node at once: the overview shows the shape first.
 - **Do** light the path on hover and on focus. **Don't** make highlighting pointer-only.
+- **Do** open the node menu under the card. **Don't** open it beside the card, over the link to the next column.
 - **Do** keep each node type in its own column. **Don't** let a node move across columns or place nodes freely.
 - **Do** delete with Undo. **Don't** ask for a confirmation as well.
 - **Do** give every chart a table view. **Don't** make the chart the only way to read or change the data.

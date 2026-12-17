@@ -23,6 +23,9 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-100)}
 .float-end{position:absolute;z-index:var(--z-index-floating);top:var(--layout-float-inset);inset-inline-end:var(--layout-float-inset);pointer-events:none}
 .float-end > *{pointer-events:auto}
+/* Framework flows: a node's hover menu opens under the card, lined up with its start (the kit opens it beside the card).
+   Until the kit takes it (proposal branch flexy/proposal-node-menu-below, PROBLEMS.md P-18), the prototype places it here. */
+.framework-canvas .ifs-node-card__menu{top:calc(100% + var(--space-100));inset-inline-start:0}
 </style>
 </head>
 <body>
@@ -225,7 +228,6 @@ function FrameworkScreen({ route, height }) {
   const [nodes, setNodes] = React.useState(NODES0);
   const [edges, setEdges] = React.useState(EDGES0);
   const [open, setOpen] = React.useState(editing ? ALL_COLS : []);   // columns shown in full; the Value map opens as the level overview
-  const [expanded, setExpanded] = React.useState(['rel']);
   const [loading, setLoading] = React.useState(true);
   const [selected, setSelected] = React.useState(null);
   const [hovered, setHovered] = React.useState(null);  // the node under the pointer or with focus: its path is highlighted
@@ -255,6 +257,8 @@ function FrameworkScreen({ route, height }) {
   const { shown: graphNodes, links } = visibleGraph(nodes, edges, open);
   const isoSet = pathSet(isolated, links);
   const shownNodes = isoSet ? graphNodes.filter(n => isoSet.has(n.id)) : graphNodes;
+  // Sub-objectives show whenever their column is open (flows: no expand on a single objective)
+  const expanded = nodes.filter(n => !n.parent && open.includes(n.col)).map(n => n.id);
   const { pos, height: worldH, colBottom } = layout(shownNodes, expanded, colW);
   const shownById = Object.fromEntries(shownNodes.map(n => [n.id, n]));
   const shownLinks = links.filter(([a, b]) => pos[a] && pos[b]);
@@ -262,7 +266,6 @@ function FrameworkScreen({ route, height }) {
   const lit = pathSet(hovered && pos[hovered] ? hovered : selected && pos[selected] ? selected : null, shownLinks);
   const typeOf = n => n.parent ? 'subnode' : COL_TYPE[n.col];
   const hasSubs = id => nodes.some(n => n.parent === id);
-  const toggle = id => setExpanded(e => e.includes(id) ? e.filter(x => x !== id) : [...e, id]);
   // The camera (Figma flows): when columns open or close, or a path is isolated, the whole map is fitted to the screen; a node the
   // screen points at (recommendation, a link in the details panel, arrow keys) is brought into view.
   // Fit never zooms past 100%: a small map stays at its real size, centred (Figma overview). Zoom in and out stay free.
@@ -416,24 +419,26 @@ function FrameworkScreen({ route, height }) {
 
   const summary = `${shownNodes.filter(n => pos[n.id]).length} nodes in ${COLS.length} columns${isolated && byId[isolated] ? `, path of ${byId[isolated].title} isolated` : ''}${open.length < COLS.length && !isolated ? ', closed columns show their count' : ''}.`;
   const nodeProps = n => {
-    const type = n.level ? COL_TYPE[n.col] : typeOf(n); const subs = !n.parent && !n.level && hasSubs(n.id);
+    const type = n.level ? COL_TYPE[n.col] : typeOf(n);
     if (n.level) return { type, title: n.title, counter: n.count, stackIcons: false, onSelectedChange: () => { openColumn(n.col); },
       hoverActions: { type: 'expand', onAction: () => openColumn(n.col) } };
-    return { type, title: n.title, caption: n.caption, counter: subs && !expanded.includes(n.id) ? nodes.filter(s => s.parent === n.id).length : undefined,
+    return { type, title: n.title, caption: n.caption,
       stackIcons: editing, selected: selected === n.id, onSelectedChange: on => { if (!checkMode) { setSelected(on ? n.id : null); setEvidence(false); } },
       checkbox: checkMode, checked: checked.includes(n.id), onCheckedChange: on => setChecked(l => on ? [...l, n.id] : l.filter(x => x !== n.id)),
       cooper: n.id === 'm5',
       editing: renaming === n.id, onRename: t => { setNodes(ns => ns.map(x => x.id === n.id ? { ...x, title: t } : x)); setRenaming(null); }, onCancelEdit: () => setRenaming(null),
       draggable: editing, onDragStart: e => { e.dataTransfer && e.dataTransfer.setData('text/plain', 'node:' + n.id); }, onDragEnd: () => setDragCol(null),
       onMoveEnd: editing ? ({ col, row, cancelled }) => { if (cancelled) return; if (col) say(`${n.title} stays in ${COLS[n.col]}`, { description: 'Use the up and down arrows to change the order.' }); moveRow(n.id, row); } : undefined,
-      hoverActions: subs ? { type: expanded.includes(n.id) ? 'collapse' : 'expand', onAction: () => toggle(n.id) }
-        : { type: type === 'value-model' ? 'submodel' : 'isolate-path', onAction: id => id === 'open-formula' ? say('The formula builder isn’t part of this prototype') : isolate(n.id) } };
+      // Hover menus as in the flows: objectives and measures Isolate path, value models Isolate path + Open formula; goals, the
+      // framework and sub-objectives have none (hover only lights the path)
+      hoverActions: type === 'value-model' ? { type: 'submodel', onAction: id => id === 'open-formula' ? say('The formula builder isn’t part of this prototype') : isolate(n.id) }
+        : type === 'strategic-objective' || type === 'measure' ? { type: 'isolate-path', onAction: () => isolate(n.id) } : undefined };
   };
   return <Shell route={route} height={height} title="Network value framework" module={editing ? 'Build' : 'Value'}
     header={<FrameworkHeader view="framework" onView={v => v === 'flow' && go('flow')} actions={headerActions} strip={<MovingColumns view={view} colW={colW} />} />}
     panel={details || addPanel} panelMode="push" onPanelClose={() => { if (details) setSelected(null); else setPanelOpen(false); }}
     bottom={<Bottom prompts={['Walk me through this framework', 'Which objectives have no measures?']} />}>
-    <div className={IFS.cx('ifs-slots', bar && 'has-top', isolated && 'has-exit')} ref={host} style={{ position: 'relative', height: '100%' }}
+    <div className={IFS.cx('ifs-slots', 'framework-canvas', bar && 'has-top', isolated && 'has-exit')} ref={host} style={{ position: 'relative', height: '100%' }}
       onDragOver={e => { e.preventDefault(); }} onDrop={e => { if (!e.defaultPrevented) onDrop(e); }} onKeyDown={onKeyDown}>
       <IFS.CanvasBackground apiRef={api} view={view} onViewChange={setView} minZoom={0.4} maxZoom={1.6} aria-label="Framework canvas" summary={summary}
         style={{ position: 'absolute', inset: 0 }}
@@ -458,7 +463,7 @@ function FrameworkScreen({ route, height }) {
         {loading ? COLS.map((_, c) => <div key={c} style={{ left: c * colW + (colW - NW) / 2 /* ltr: canvas coordinates don't mirror */, top: TOP, width: NW }}><IFS.NodeCard type="skeleton" /></div>)
           : shownNodes.filter(n => pos[n.id]).map(n => {
             const p = pos[n.id];
-            return <div key={n.id} data-node-id={n.id} style={{ left: p.x /* ltr: canvas coordinates don't mirror */, top: p.y, width: p.w }}
+            return <div key={n.id} data-node-id={n.id} style={{ left: p.x /* ltr: canvas coordinates don't mirror */, top: p.y, width: p.w, zIndex: hovered === n.id ? 2 : undefined /* the menu under the card stays above the next node */ }}
               onPointerEnter={() => setHovered(n.id)} onPointerLeave={() => setHovered(h => h === n.id ? null : h)}
               onFocus={() => setHovered(n.id)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHovered(h => h === n.id ? null : h); }}>
               <IFS.NodeCard {...nodeProps(n)} style={{ minHeight: p.h }} outOfFocus={!!lit && !lit.has(n.id)} />
@@ -469,8 +474,8 @@ function FrameworkScreen({ route, height }) {
       </IFS.CanvasBackground>
       {isolated && <div className="ifs-slot-exit"><IFS.Button type="secondary" size="m" iconLeft="arrow-left" onClick={() => { const id = isolated; setIsolated(null); focusNode(id); }}>Exit isolation</IFS.Button></div>}
       <div className="ifs-slot-tools-bottom"><IFS.Inline gap="200" align="end">
-        <IFS.ValueMapButton type="shape" onFit={fit} onExpand={() => { setOpen(ALL_COLS); setExpanded(nodes.filter(n => hasSubs(n.id)).map(n => n.id)); }}
-          onCollapse={() => { setOpen([]); setExpanded([]); setSelected(null); }} />
+        <IFS.ValueMapButton type="shape" onFit={fit} onExpand={() => setOpen(ALL_COLS)}
+          onCollapse={() => { setOpen([]); setSelected(null); }} />
         <IFS.ToolGroup label="Zoom" items={[{ value: 'in', icon: 'system-plus', label: 'Zoom in', onClick: () => api.current.zoomBy(1.2) }, { value: 'out', icon: 'system-minus', label: 'Zoom out', onClick: () => api.current.zoomBy(1 / 1.2) }]} />
       </IFS.Inline></div>
       {bar && <div className="ifs-slot-top"><IFS.FloatingBar inline categoryIcon="node-map" category="Nodes" item={bar.item} actions={bar.actions} onClose={bar.onClose} /></div>}
