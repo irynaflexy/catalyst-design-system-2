@@ -111,6 +111,8 @@ export default IFS_GALLERY;
         <Row label="Live alert"><div style={box}><HomeRowCard rank={3} {...card(e)} liveAlert={{ type: 'storm', state: 'confirmed', label: 'Storm warning' }} metrics={metricsOf(e)} onOpen={() => {}} /></div></Row>
         <Row label="Collaboration"><div style={box}><HomeRowCard rank={4} {...card(e)} collaboration={{ initials: 'AS', type: 'blue', size: 's' }} metrics={metricsOf(e)} onOpen={() => {}} /></div></Row>
         <Row label="No metrics"><div style={box}><HomeRowCard rank={5} {...card(e)} onOpen={() => {}} /></div></Row>
+        <Row label="Secondary hover, with the drag handle (onMove)"><div style={box}><HomeRowCard rank={2} {...card(e)} metrics={metricsOf(e)} state="hover" onOpen={() => {}} onMove={() => {}} index={1} count={4}
+          menu={[{ label: 'Dismiss', icon: 'system-close', onClick: () => {} }]} /></div></Row>
         <Row label="reorder (HR-1, HR-2): hover or Tab for the handle and ⋯; drag the handle, or Space, ↑ / ↓, Space (Esc puts it back)" top><HomeRowQueue width={box.width} /></Row>
       </IFS.Stack>
     );
