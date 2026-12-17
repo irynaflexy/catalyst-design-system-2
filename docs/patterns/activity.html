@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity, versions and Timeline – Patterns – Alloy Design System</title>
+<meta name="description" content="A record’s history: versions, approvals, compare and restore.">
+<!-- share -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alloy Design System">
+<meta property="og:title" content="Activity, versions and Timeline – Alloy Design System">
+<meta property="og:description" content="A record’s history: versions, approvals, compare and restore.">
+<meta property="og:url" content="https://shinyc01.github.io/catalyst-design-system-2/docs/patterns/activity.html">
+<meta property="og:image" content="https://shinyc01.github.io/catalyst-design-system-2/docs/assets/share/patterns--activity.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /share -->
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612170529">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612170529">
+<link rel="stylesheet" href="../assets/components.css?v=202612170529">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612170529">
+<link rel="stylesheet" href="../assets/guide.css?v=202612170529">
+</head>
+<body data-root="../" data-page="activity" data-section="patterns">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="comfortable"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="comfortable"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="comfortable">
+<div class="d-content">
+<header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a> · Records</div><h1>Activity, versions and Timeline</h1><p class="d-lead">A record’s history: versions, approvals, compare and restore.</p>
+    <div class="d-meta"><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-softer" title="Takes one area of a screen, so the page shows it live at real size inside the app frame.">Part of a screen</span></div></header>
+    <section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">Prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/activity/index.html" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
+      <p class="d-soft">The pattern team’s clickable prototype, built with the kit. Not reviewed yet: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/activity/index.html" title="Activity, versions and Timeline prototype" loading="lazy"></iframe></section>
+    <div class="d-guide d-pattern-guide"><h2 id="when-to-use"><a class="d-anchor" href="#when-to-use">When to use</a></h2>
+<p>Use it on every record that keeps versions (a strategy framework, an investment): people check what changed, who changed it and who approved it, and go back to an older version.</p>
+<p>There are two ways in, both showing the same history:</p>
+<ul class="d-list"><li>the <b>Activity panel</b> (<a href="../components/activity-panel.html"><code>ActivityPanel</code></a>), an over panel 380 wide, from the title ▾ in the record's header or from a row's ⋯ › Activity in a library table;</li><li>the <b>Timeline page</b>, the Activity tab inside a record, with two presets: Version history and Approval chain.</li></ul>
+<p>Don't use it for the notifications of the whole product (use Notifications), for comments on one item (use Comments), or for the approval chain people act on, with Push and notes (that is <a href="../components/approval-chain-table.html"><code>ApprovalChainTable</code></a>, Workflow pattern). Here the approval chain is display-only history (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>).</p>
+<h2 id="the-pattern"><a class="d-anchor" href="#the-pattern">The pattern</a></h2>
+<p>Live at real size inside the app frame, with <b>Open full screen</b>.</p>
+<h2 id="parts"><a class="d-anchor" href="#parts">Parts</a></h2>
+<ol class="d-list d-list--num"><li><b>Entry points.</b> The title ▾ in <a href="../components/entity-header.html"><code>EntityHeader</code></a> (opens the title menu, Activity first; Activity opens the panel, <a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>, F-28) and the row ⋯ menu in a library <a href="../components/data-table.html"><code>DataTable</code></a> (Activity, Compare, Duplicate, Rename).</li><li><b>Activity panel</b> (<a href="../components/activity-panel.html"><code>ActivityPanel</code></a>, <code>layout="overlay"</code>). Header "Activity" and ✕, the view switch, the Cooper search, then the list. One right panel at a time (<a href="../kit/guide/rules.html#r-12-8">rule 12.8</a>).</li><li><b>View switch</b> (<a href="../components/segmented-control.html"><code>SegmentedControl</code></a> M: Version history | Approval chain). Only when the record has both: a record with no approval chain (a study) opens straight on Version history with no switch.</li><li><b>Cooper search</b> (<code>Search cooper</code>). Filters the list in place: by author, date, status or what changed. The result is the same list with fewer items, not a chat answer.</li><li><b>Version entry</b> (<code>VersionEntry</code>). Title and the Current badge, the change note, the person who made the last change, the time; the caret opens the version's full activity log; ⋯ holds Compare, Duplicate, Rename and Restore.</li><li><b>Activity log</b> (<a href="../components/timeline.html"><code>Timeline</code></a> items in the entry). One row per event: person or Cooper, the event type (Comment, Action, Auto-action), role, text, time.</li><li><b>Approval chain</b> (<a href="../components/approval-chain.html"><code>ApprovalChain</code></a>, <code>actions: false</code>). One row per reviewer: avatar, name, role, state (approved, awaiting, rejected with the comment, not started), date. Display-only.</li><li><b>Compare view</b> (<a href="../components/compare-view.html"><code>CompareView</code></a>). The version against a baseline: stat cards with the change, then the flow from goals to measures.</li></ol>
+<h2 id="kinds"><a class="d-anchor" href="#kinds">Kinds</a></h2>
+<div class="d-table-wrap"><table class="d-table d-guide__table"><thead><tr><th scope="col">Where</th><th scope="col">Shows</th></tr></thead><tbody><tr><td>Activity panel, from a library row or the title ▾</td><td>Version history and Approval chain behind the switch, with search</td></tr><tr><td>Activity panel, record with no approval chain</td><td>Version history only, no switch</td></tr><tr><td>Timeline page (Activity tab in a record)</td><td>The same history on the page: Version history or Approval chain preset, approval stages as headings</td></tr><tr><td>Version opened read-only</td><td>The record as it was saved, with "Read-only" in its status; Restore to change it</td></tr><tr><td>Compare with a baseline</td><td>The current version against an older version, best in class or the peer average</td></tr></tbody></table></div>
+<h2 id="how-it-works"><a class="d-anchor" href="#how-it-works">How it works</a></h2>
+<ol class="d-list d-list--num"><li><b>Open a version.</b> Click the card or its name: the version opens read-only. No confirmation: opening changes nothing.</li><li><b>See what happened in a version.</b> The caret on the card opens its activity log, newest first.</li><li><b>Compare.</b> ⋯ › Compare: a non-current version is compared with the current one; the current version is compared with the one before it.</li><li><b>Duplicate.</b> ⋯ › Duplicate makes a new framework in Draft from that version: a new record, not a new version. The toast names it.</li><li><b>Restore.</b> ⋯ › Restore asks first ("Restore this version?"), then makes a new draft version of the same framework from that version, which goes through approval again (F-25). The original history doesn't change; nothing is rolled back in place.</li><li><b>Rename.</b> ⋯ › Rename (or double-click the title) turns the name into a field with ✕ and ✓. Enter or ✓ saves, Esc or ✕ cancels. A name that already exists keeps the field open: red field, ✓ disabled, and the message "A version with this name already exists". After saving, the toast offers Undo, which puts the old name back. Rename changes only the version's name, never the framework's.</li><li><b>Search.</b> Type or ask by voice in the panel's search; the list keeps only the matches. No match shows "No results for “query”" with suggested questions.</li></ol>
+<h2 id="states"><a class="d-anchor" href="#states">States</a></h2>
+<ul class="d-list"><li><b>No versions yet</b> (a new framework, <code>#framework-new</code>): the panel shows "No versions yet" with no search (K9, kit 2.1.1).</li><li><b>No approval chain yet</b> (<code>#framework-cost</code>): "No approval chain yet", approvers appear after the framework is sent for approval.</li><li><b>Approval chain:</b> no one has approved yet, in progress, rejected (with the reviewer's comment), all approved.</li><li><b>Search:</b> results, and no results with suggested questions.</li><li><b>Read-only:</b> a version opened from the history, and Active or Archived records (Download stays).</li><li>Every state in Dark and Light.</li></ul>
+<h2 id="narrow-screens"><a class="d-anchor" href="#narrow-screens">Narrow screens</a></h2>
+<ul class="d-list"><li>The Activity panel is 380 wide and opens over the content at every width; on a narrow screen it fills the width inside the float inset (343 at 375).</li><li>The Timeline page column is at most 640 wide (a readable list) and fills the width below that.</li><li>At 375 the library table scrolls sideways inside its card (<a href="../kit/guide/rules.html#r-3-22">rule 3.22</a>); the page doesn't.</li></ul>
+<h2 id="accessibility"><a class="d-anchor" href="#accessibility">Accessibility</a></h2>
+<ul class="d-list"><li>The ▾ and the row ⋯ › Activity are buttons; Esc and ✕ close the panel.</li><li>On each version card the title is the one button that opens it (named "Open Version 3 (read-only)"); the caret ("Show activity of Version 3") and ⋯ ("Version 3 actions") are their own tab stops and show on keyboard focus, not only on hover.</li><li>Times are <code>&lt;time&gt;</code> elements with the exact date in a tooltip that keyboard focus opens too.</li><li>States never rely on colour alone: approved, awaiting and rejected have their words, and the read-only version says "Read-only".</li><li>The approval stages on the Timeline page are h2 headings under the page h1.</li><li>Known kit issue: opening the panel from the ▾ leaves focus on the ▾, so keyboard users reach the panel only after the context bar (<a href="../kit/guide/rules.html#r-9-17">rule 9.17</a>; logged in <code>PROBLEMS.md</code>).</li></ul>
+<h2 id="writing"><a class="d-anchor" href="#writing">Writing</a></h2>
+<ul class="d-list"><li>Version names say what changed: "Grid resilience pass", not "New version".</li><li>Change notes are one sentence, past tense: "Adjusted the reliability KPI thresholds."</li><li>Relative time up to a week ("3 hours ago", "6 days ago"), then the date ("Dec 2, 2026"); the exact time is in the tooltip.</li><li>Restore and Duplicate say what they make: "Version 2 restored as a new draft", "Duplicated as “Copy of FY27 Strategy framework”".</li><li>Rename error: "A version with this name already exists".</li><li>Empty approval chain: "No approval chain yet" and what happens next.</li></ul>
+<h2 id="do-and-dont"><a class="d-anchor" href="#do-and-dont">Do and don't</a></h2>
+<ul class="d-list"><li><b>Do</b> open a version straight away on click. <b>Don't</b> ask "Open Version 2?": opening changes nothing (<a href="../kit/guide/rules.html#r-8-24">rule 8.24</a>).</li><li><b>Do</b> offer Undo after Rename. <b>Don't</b> confirm a rename: it is easy to undo.</li><li><b>Do</b> ask before Restore. <b>Don't</b> restore in place: Restore makes a new draft, so the history stays true.</li><li><b>Do</b> keep the approval chain in the panel display-only. <b>Don't</b> add Push or Approve here: people act on the chain in <a href="../components/approval-chain-table.html"><code>ApprovalChainTable</code></a> (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>).</li><li><b>Do</b> hide the view switch when a record has no approval chain. <b>Don't</b> show an Approval chain view that can never fill up.</li></ul>
+<h2 id="rules"><a class="d-anchor" href="#rules">Rules</a></h2>
+<ul class="d-list"><li>12.1 (the title ▾ opens the title menu; its Activity item opens the Activity panel), 12.8 (one right panel at a time)</li><li>14.9 (<a href="../components/approval-chain.html"><code>ApprovalChain</code></a> is display-only history; the chain people act on is <a href="../components/approval-chain-table.html"><code>ApprovalChainTable</code></a>)</li><li>3.18 (over panels), 9.17 (focus on open), 8.24 (confirm only what can't be undone), 8.28 (percentage changes in points), 8.32 (numbers formatted at render), 8.40 (Oxford comma), 2.9 (sentence case)</li></ul>
+<h2 id="related-and-later"><a class="d-anchor" href="#related-and-later">Related and later</a></h2>
+<ul class="d-list"><li><b>Related:</b> Table (library rows and their ⋯ menu), Workflow (the approval chain people act on, Push and reminders), Comments, Notifications, Documents.</li><li><b>Later (Backlog):</b> load more for long logs, field-level differences inside a version, export of the activity log. Compare for an investment is not designed yet.</li></ul></div>
+    <p class="d-soft d-guide__src">From the kit’s <code>guide/patterns/activity.md</code>; the kit’s file is the source.</p>
+    <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612170529"></script>
+<script src="../data/components.js?v=202612170529"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612170529"></script>
+<script src="../assets/shell.js?v=202612170529"></script>
+<script src="../assets/gallery.js?v=202612170529"></script>
+<script src="../assets/components.js?v=202612170529"></script>
+<script src="../assets/patterns.js?v=202612170529"></script>
+</body>
+</html>

@@ -116,21 +116,21 @@
       { id: 'tokens', label: 'Token explorer', href: 'tokens.html', built: true, indent: true }, // Dec 7: moved here from its own Tokens section
     ] },
   ];
-  // Dec 15: grouped as in the pattern scope sent to the pattern team; patterns without a page yet show as coming.
+  // Dec 15: grouped as in the pattern scope sent to the pattern team; patterns without a page yet show as coming (every pattern has a page since Dec 17).
   const PATTERNS = [
     { sub: 'Screen frame', items: [
       { id: 'app-shell', label: 'Nav bar and app shell', href: 'patterns/app-shell.html', built: true },
       { id: 'page-headers', label: 'Page headers', href: 'patterns/page-headers.html', built: true, indent: true },
-      { id: 'notifications', label: 'Notifications' }, { id: 'global-search', label: 'Global search' } ] },
+      { id: 'notifications', label: 'Notifications', href: 'patterns/notifications.html', built: true }, { id: 'global-search', label: 'Global search', href: 'patterns/global-search.html', built: true } ] },
     { sub: 'Records', items: [
       { id: 'tables', label: 'Table', href: 'patterns/tables.html', built: true },
       { id: 'forms', label: 'Forms', href: 'patterns/forms.html', built: true },
-      { id: 'documents', label: 'Documents' }, { id: 'activity', label: 'Activity, versions and Timeline' },
-      { id: 'workflow', label: 'Workflow' } ] },
-    { sub: 'Working together', items: [{ id: 'comments', label: 'Comments' }, { id: 'collaboration', label: 'Collaboration' }] },
+      { id: 'documents', label: 'Documents', href: 'patterns/documents.html', built: true }, { id: 'activity', label: 'Activity, versions and Timeline', href: 'patterns/activity.html', built: true },
+      { id: 'workflow', label: 'Workflow', href: 'patterns/workflow.html', built: true } ] },
+    { sub: 'Working together', items: [{ id: 'comments', label: 'Comments', href: 'patterns/comments.html', built: true }, { id: 'collaboration', label: 'Collaboration', href: 'patterns/collaboration.html', built: true }] },
     { sub: 'Workspaces', items: [
       { id: 'explore', label: 'Explore', href: 'patterns/explore.html', built: true },
-      { id: 'canvas', label: 'Canvas' }, { id: 'widget-builder', label: 'Widget builder' } ] },
+      { id: 'canvas', label: 'Canvas', href: 'patterns/canvas.html', built: true }, { id: 'widget-builder', label: 'Widget builder', href: 'patterns/widget-builder.html', built: true } ] },
     { sub: 'Cooper', items: [{ id: 'cooper', label: 'Cooper', href: 'patterns/cooper.html', built: true }] },
   ];
   // The section list. NAV keeps the shape the foundation pages read (a "Foundations" group with subs).

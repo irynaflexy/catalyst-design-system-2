@@ -100,6 +100,17 @@
       'tables': wire('1fr', 'repeat(6,1fr)', '<i class="ov-acc"></i>' + '<i></i>'.repeat(5)),
       'explore': wire('3fr 1fr', '1fr 5fr', '<i style="grid-column:1/3"></i><i style="background:' + cat(5) + ';opacity:.35"></i><i></i>'),
       'cooper': wire('3fr 2fr', '1fr', '<i style="background:transparent"></i><i class="ov-acc"></i>'),
+      // Dec 17: the other patterns (same wire style; tiles without a picture looked unfinished)
+      'notifications': wire('3fr 2fr', 'repeat(4,1fr)', '<i style="background:transparent"></i><i class="ov-acc"></i><i style="background:transparent"></i><i></i><i style="background:transparent"></i><i></i><i style="background:transparent"></i><i style="background:transparent"></i>'),
+      'global-search': wire('1fr 3fr 1fr', '1fr repeat(4,1fr)', '<i style="background:transparent"></i><i class="ov-acc"></i><i style="background:transparent"></i>' + '<i style="background:transparent"></i><i></i><i style="background:transparent"></i>'.repeat(4)),
+      'forms': wire('1fr 2fr', 'repeat(5,1fr)', '<i class="ov-acc" style="grid-column:1/3"></i>' + '<i style="background:transparent"></i><i></i>'.repeat(4)),
+      'documents': wire('1fr 1fr 1fr', '1fr 2fr 2fr', '<i class="ov-acc" style="grid-column:1/4"></i>' + '<i></i>'.repeat(6)),
+      'activity': wire('3fr 2fr', 'repeat(5,1fr)', ('<i style="background:transparent"></i><i></i>').repeat(4) + '<i style="background:transparent"></i><i class="ov-acc"></i>'),
+      'workflow': wire('repeat(4,1fr)', '1fr 4fr', '<i class="ov-acc"></i><i class="ov-acc"></i><i></i><i></i><i style="grid-column:1/5"></i>'),
+      'comments': wire('3fr 1fr', '1fr 1fr 1fr', '<i style="grid-row:1/4"></i><i class="ov-acc"></i><i></i><i></i>'),
+      'collaboration': wire('repeat(4,1fr)', '1fr 3fr', '<i class="ov-acc"></i><i class="ov-acc"></i><i class="ov-acc"></i><i style="background:transparent"></i><i style="grid-column:1/5"></i>'),
+      'canvas': wire('1fr 1fr 1fr', '1fr 1fr 1fr', '<i class="ov-acc"></i><i style="background:transparent"></i><i></i><i style="background:transparent"></i><i></i><i style="background:transparent"></i><i></i><i style="background:transparent"></i><i class="ov-acc"></i>'),
+      'widget-builder': wire('2fr 1fr', '1fr 1fr', '<i class="ov-acc"></i><i></i><i></i><i></i>'),
     };
     document.querySelectorAll('.d-tile').forEach(t => { const id = ((t.getAttribute('href') || t.dataset.href || '').match(/([a-z0-9-]+)\.html$/) || [])[1]; if (pics[id]) t.insertAdjacentHTML('afterbegin', pics[id]); });
   }

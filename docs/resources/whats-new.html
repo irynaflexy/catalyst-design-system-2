@@ -18,12 +18,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612170408">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170408">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170408">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170408">
+<link rel="stylesheet" href="../assets/light.css?v=202612170529">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612170408">
+<link rel="stylesheet" href="../assets/site.css?v=202612170529">
 
 </head>
 <body data-root="../" data-page="whats-new" data-section="resources">
@@ -41,6 +41,14 @@
     <div class="d-meta"><span>Kit 2.1.1</span></div>
   </header>
   <div class="d-notes">
+    <section class="d-section d-release" aria-labelledby="v-211">
+      <div class="d-release__head"><h2 id="v-211">2.1.1</h2><span class="d-softer">Dec 16, 2026 · Every pattern on the site, and the pattern review</span></div>
+      <h3>Patterns</h3><ul class="d-list d-soft"><li>All 15 patterns have a page, each with its prototype live: nav bar and app shell, page headers, notifications, global search, table, forms, documents, activity, workflow, comments, collaboration, Explore, canvas, widget builder and Cooper. All are Not reviewed yet.</li><li>Notifications: at most 3 toasts at once, older ones fold into “+n more”; a progress toast for long jobs; the notification tray has its own filter.</li><li>Global search: two-line results with the type icon, name, ID, a detail line and status; the matching text is bold.</li><li>Table: editable cells (Enter or double-click to edit, Enter to save, Esc to cancel), money columns, and an empty state that says what to do next.</li><li>Documents: upload limits shown before you upload, and “Cooper is reading…” while a new file is read. Activity: approval stages and replaced reviewers.</li></ul><h3>Components</h3><ul class="d-list d-soft"><li>The logo in the nav bar goes to Home. The record title has a ▾ menu with Activity first.</li><li>Comments and collaboration: threads as cards, pin faces with a soft shadow, three faces then +N.</li><li>Canvas, map and charts: calmer node colours, a lighter dimmed veil, neutral drop zones and neutral, warning and danger map pins.</li><li>Every shadow is one step softer. A record you can only view says so at the top.</li></ul>
+    </section>
+    <section class="d-section d-release" aria-labelledby="v-210">
+      <div class="d-release__head"><h2 id="v-210">2.1.0</h2><span class="d-softer">Dec 14, 2026 · One card, new charts, steady versions</span></div>
+      <h3>Components</h3><ul class="d-list d-soft"><li>One Card component with kinds (content, stat, file, version, notification) replaces five separate cards; the old names still work until 3.0.</li><li>New Radar chart; bar charts with a track and target; stacked columns with plan, percent and horizontal versions.</li><li>Tables can expand one level of child rows and keep the header in view while you scroll.</li><li>Avatars show “Name · Job role” in a tooltip; times show the exact time in a tooltip.</li></ul><h3>Foundations</h3><ul class="d-list d-soft"><li>Light sequential colours run in the same order as Dark, and every step stands out on the chart card.</li><li>Versions follow SemVer from 2.1.0: a patch fixes, a minor adds, and nothing is removed before 3.0.</li></ul>
+    </section>
     <section class="d-section d-release" aria-labelledby="v-2017">
       <div class="d-release__head"><h2 id="v-2017">2.0.17</h2><span class="d-softer">Dec 11, 2026 · Forms, labels and a prototype check</span></div>
       <h3>Foundations</h3><ul class="d-list d-soft"><li>Light: the table card is white 30, so its white rows stand out; every other Light card stays white 60.</li></ul><h3>Components</h3><ul class="d-list d-soft"><li>Components are named in plain words, such as “Nav bar” and “Toast notification”. The code name (IFS.NavBar) is still on every page.</li><li>Form is a component: a whole example form with the required note, labelled fields, their messages and the save. Required note is now part of it.</li><li>New Label component: the field label on its own, for controls without a label of their own, such as a hand-built group of checkboxes.</li><li>Every field shows a required example, with the * after its label.</li><li>Chip shows its three kinds: selection, input and suggestion. Applied filters never show as chips.</li><li>Badge is for categories only; a status uses Indicator or Status.</li><li>Chips in a row are part of the Chip page. Search and Smart search are in Inputs. The last group is called Workflow.</li><li>Each card on the components overview shows its status: Stable, Not reviewed yet or Beta. Not reviewed yet and Beta are yellow: they work, but may still change.</li></ul><h3>Prototypes</h3><ul class="d-list d-soft"><li>The prototype skill works for any product: download it from Make a prototype, or copy the prompt into another AI assistant.</li><li>New check skill: it checks a prototype for raw values, components, accessibility and content before you share it.</li></ul><h3>Site</h3><ul class="d-list d-soft"><li>Get started is simpler: what a design system is, then one path each for designers, developers and prototypes.</li><li>Patterns are coming: the overview lists them, marked Not reviewed yet.</li></ul>
@@ -102,13 +110,13 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612170408"></script>
+<script src="../data/tokens.js?v=202612170529"></script>
 
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612170408"></script>
-<script src="../assets/shell.js?v=202612170408"></script>
-<script src="../assets/frame.js?v=202612170408"></script>
+<script src="../assets/decided-icons.js?v=202612170529"></script>
+<script src="../assets/shell.js?v=202612170529"></script>
+<script src="../assets/frame.js?v=202612170529"></script>
 </body>
 </html>

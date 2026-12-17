@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents – Patterns – Alloy Design System</title>
+<meta name="description" content="The files on one record that give Cooper its context.">
+<!-- share -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alloy Design System">
+<meta property="og:title" content="Documents – Alloy Design System">
+<meta property="og:description" content="The files on one record that give Cooper its context.">
+<meta property="og:url" content="https://shinyc01.github.io/catalyst-design-system-2/docs/patterns/documents.html">
+<meta property="og:image" content="https://shinyc01.github.io/catalyst-design-system-2/docs/assets/share/patterns--documents.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /share -->
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612170529">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612170529">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612170529">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612170529">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612170529">
+<link rel="stylesheet" href="../assets/components.css?v=202612170529">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612170529">
+<link rel="stylesheet" href="../assets/guide.css?v=202612170529">
+</head>
+<body data-root="../" data-page="documents" data-section="patterns">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="comfortable"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="comfortable"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="comfortable">
+<div class="d-content">
+<header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a> · Records</div><h1>Documents</h1><p class="d-lead">The files on one record that give Cooper its context.</p>
+    <div class="d-meta"><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-softer" title="Takes one area of a screen, so the page shows it live at real size inside the app frame.">Part of a screen</span></div></header>
+    <section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">Prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/documents/index.html" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
+      <p class="d-soft">The pattern team’s clickable prototype, built with the kit. Not reviewed yet: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/documents/index.html" title="Documents prototype" loading="lazy"></iframe></section>
+    <div class="d-guide d-pattern-guide"><h2 id="when-to-use"><a class="d-anchor" href="#when-to-use">When to use</a></h2>
+<p>Use it on every page inside one record (an investment, a framework): the documents live in the context bar at the bottom, as "Cooper's context" (<a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>).</p>
+<p>Don't use it as a file manager: there are no folders and no file versions. A record with changed documents gets a new record version instead. Pages with no record have no context bar and no documents.</p>
+<h2 id="the-pattern"><a class="d-anchor" href="#the-pattern">The pattern</a></h2>
+<p>Live at real size inside the app frame, with <b>Open full screen</b>.</p>
+<h2 id="parts"><a class="d-anchor" href="#parts">Parts</a></h2>
+<ol class="d-list d-list--num"><li><b>Documents button</b> (<a href="../components/context-bar.html"><code>ContextBar</code></a> documents). "12 documents"; opens the popover.</li><li><b>Upload</b> (<a href="../components/context-bar.html"><code>ContextBar</code></a> upload button). Opens the file picker. Files can also be dropped anywhere on the page.</li><li><b>Documents popover</b> (<a href="../components/documents-context.html"><code>DocumentsContext</code></a> in a <a href="../components/popover.html"><code>Popover</code></a>). Title with the counter, ✕, a search from 10 documents, and the list; 320 wide.</li><li><b>Document row</b> (<a href="../components/document-row.html"><code>DocumentRow</code></a>, the File card). Icon, name, date, and the ⋯ menu (Open in a new window, Download, Remove).</li><li><b>Coverage bar</b>. How much context Cooper has, when context is required.</li></ol>
+<h2 id="kinds"><a class="d-anchor" href="#kinds">Kinds</a></h2>
+<div class="d-table-wrap"><table class="d-table d-guide__table"><thead><tr><th scope="col">Record</th><th scope="col">What people can do</th></tr></thead><tbody><tr><td>Draft or in progress, editor</td><td>Upload, drop, search, open, download, remove with Undo</td></tr><tr><td>New, context required</td><td>Empty state with the coverage bar at 0% and Upload</td></tr><tr><td>New, context optional</td><td>Empty state with Upload</td></tr><tr><td>Active, Scheduled or Archived</td><td>Read-only: open and download only</td></tr><tr><td>Viewer access</td><td>Read-only, with the reason on the page</td></tr></tbody></table></div>
+<h2 id="how-it-works"><a class="d-anchor" href="#how-it-works">How it works</a></h2>
+<ol class="d-list d-list--num"><li><b>Upload.</b> Pick files or drop them on the page. Each file is checked before it uploads; a file that fails is not added.</li><li><b>A file is refused.</b> A toast names it ("Can’t add “Survey.zip”") and says why: the supported formats, or "The file is 61 MB, the limit is 25 MB." Several files with some refused: one toast ("4 of 7 files added") with the details.</li><li><b>An upload fails.</b> The row shows the error with Try again.</li><li><b>Find.</b> From 10 documents the popover has a search; no matches shows "No results for “query”".</li><li><b>Remove.</b> From the ⋯ menu; the toast offers Undo. No confirmation dialog.</li></ol>
+<h2 id="states"><a class="d-anchor" href="#states">States</a></h2>
+<p>Empty (required or optional), uploading, failed with Try again, refused files, no search results, read-only (Active) and read-only (Viewer). Every state in Dark and Light.</p>
+<h2 id="narrow-screens"><a class="d-anchor" href="#narrow-screens">Narrow screens</a></h2>
+<p>Not written yet. The popover is 320 wide and never narrower than 160 (<a href="../kit/guide/rules.html#r-3-17">rule 3.17</a>).</p>
+<h2 id="accessibility"><a class="d-anchor" href="#accessibility">Accessibility</a></h2>
+<ul class="d-list"><li>Upload is the keyboard path; dropping files is pointer only, so Upload is always there for editors.</li><li>Focus moves into the popover when it opens; Esc closes it and focus goes back to the documents button.</li><li>Refused files are announced (the toast has <code>role="alert"</code>).</li><li>Long names are cut in the middle so the start and the extension stay visible; the full name shows in a tooltip.</li></ul>
+<h2 id="writing"><a class="d-anchor" href="#writing">Writing</a></h2>
+<ul class="d-list"><li>The button counts documents ("12 documents"); the popover title is "Documents" with a counter.</li><li>Refusal toasts name the file and the limit, with no blame.</li></ul>
+<h2 id="do-and-dont"><a class="d-anchor" href="#do-and-dont">Do and don't</a></h2>
+<ul class="d-list"><li><b>Do</b> keep documents in the context bar of a record page. <b>Don't</b> add a documents page or a file manager.</li><li><b>Do</b> cut long names in the middle. <b>Don't</b> cut off the file extension.</li><li><b>Do</b> offer Undo after Remove. <b>Don't</b> ask for confirmation first.</li></ul>
+<h2 id="rules"><a class="d-anchor" href="#rules">Rules</a></h2>
+<p>3.17, 9.6, 14.12, 14.18.</p>
+<h2 id="related-and-later"><a class="d-anchor" href="#related-and-later">Related and later</a></h2>
+<p><b>Related:</b> Nav bar and app shell (the context bar), Cooper, Collaboration (roles). Components: <a href="../components/context-bar.html"><code>ContextBar</code></a>, <a href="../components/documents-context.html"><code>DocumentsContext</code></a>, <a href="../components/document-row.html"><code>DocumentRow</code></a>, <a href="../components/popover.html"><code>Popover</code></a>.</p>
+<p><b>Later (Backlog):</b> upload progress and cancel per file, a preview inside the app, duplicate file names.</p></div>
+    <p class="d-soft d-guide__src">From the kit’s <code>guide/patterns/documents.md</code>; the kit’s file is the source.</p>
+    <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612170529"></script>
+<script src="../data/components.js?v=202612170529"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612170529"></script>
+<script src="../assets/shell.js?v=202612170529"></script>
+<script src="../assets/gallery.js?v=202612170529"></script>
+<script src="../assets/components.js?v=202612170529"></script>
+<script src="../assets/patterns.js?v=202612170529"></script>
+</body>
+</html>
