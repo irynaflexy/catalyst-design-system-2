@@ -214,7 +214,8 @@ function EvidenceDrawer({ evidence, placement }) {
 }
 
 const header = (status, step, actions, extra) => <IFS.EntityHeader title={FRAMEWORK} id="VF-28" onBack={() => toast('Back to Value frameworks')} backLabel="Back to Value frameworks"
-  onTitleMenu={() => toast('The title menu opens Activity (Activity pattern)')} status={<IFS.Indicator type={STATUS[status][0]} size="xs">{STATUS[status][1]}</IFS.Indicator>}
+  titleMenu={[{ label: 'Activity', onClick: () => toast('Activity is its own pattern') } /* F-28 B: the title menu, Activity first */,
+    { label: 'Duplicate', onClick: () => toast(`“${FRAMEWORK}” duplicated`) }, { label: 'Rename', onClick: () => toast('Renaming isn’t part of this prototype') }]} status={<IFS.Indicator type={STATUS[status][0]} size="xs">{STATUS[status][1]}</IFS.Indicator>}
   center={<IFS.StageProgress current={step} steps={STEPS} />} actions={<><IFS.CollaboratorsButton accepted={4} invited={5} onClick={() => toast('Collaboration is its own pattern')} />
     <IFS.CommentButton onClick={() => toast('Comments are their own pattern')} />{extra}</>} primaryAction={actions} />;
 const contextBar = prompts => <IFS.ContextBar documents={{ label: '16 documents', icon: 'system-file', onClick: () => toast('Documents are their own pattern') }}

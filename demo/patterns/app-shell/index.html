@@ -85,7 +85,7 @@ function Tray({ open, onOpenChange, anchor }) {
   const isRead = n => n.read || read.includes(n.id);
   const shown = NOTIFS.filter(n => tab === 'All' || n.category === tab);
   return <IFS.NotificationTray open={open} onOpenChange={onOpenChange} anchor={anchor} tabs={NOTIF_TABS} tab={tab} onTabChange={setTab}
-    onFilter={() => toast('Tray filters aren’t in the DS yet')} hasUnread={NOTIFS.some(n => !isRead(n))} onMarkAllRead={() => setRead(NOTIFS.map(n => n.id))}
+    onFilter={() => toast('Sort & filter in the tray is shown in the Notifications pattern')} /* F-6 A: the kit tray takes a `filter` node; built there */ hasUnread={NOTIFS.some(n => !isRead(n))} onMarkAllRead={() => setRead(NOTIFS.map(n => n.id))}
     empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions, and follows show up here." />}>
     {shown.map(n => <IFS.Card kind="notification" key={n.id} avatar={n.avatar} title={n.title} details={n.details} meta={n.meta} time={n.time}
       read={isRead(n)} tag={tab === 'All' ? n.category : undefined} onClick={() => { setRead(r => [...r, n.id]); toast(`Opening ${n.meta.split(' · ')[0]}`); }} />)}
@@ -197,7 +197,7 @@ function ScreenPlan({ height }) {
             ? <IFS.Table rowHeight={52} onRowClick={r => (r.id === 'INV-4108' ? go('record') : toast(`Opening ${r.name}`))}
                 columns={[{ key: 'name', title: 'Investment', width: '1fr' }, { key: 'id', title: 'ID', width: 120 },
                   { key: 'status', title: 'Status', type: 'custom', width: 160, render: r => <IFS.Indicator type={r.status.type} size="s">{r.status.label}</IFS.Indicator> },
-                  { key: 'spend', title: 'Total spend', type: 'custom', align: 'end', width: 120, render: r => IFS.format.money(r.spend) },
+                  { key: 'spend', title: 'Total spend', kind: 'currency', width: 120 }, /* F-14 A: the kit's currency column */
                   { key: 'start', title: 'Start', type: 'custom', width: 120, render: r => IFS.format.date(r.start, { style: 'month' }) }]}
                 rows={INVESTMENTS} />
             : <IFS.RegionState cause="empty-container" heading="Scenarios" body="This view isn’t part of this prototype." />}
@@ -226,7 +226,8 @@ function ScreenRecord({ height }) {
   const crumbs = [{ label: 'Plan', href: '#plan' }, { label: 'All portfolios', href: '#plan' }, { label: 'Electrical', href: '#plan' },
     { label: 'Electrical distribution', href: '#plan' }, { label: 'Substations', href: '#plan' }, { label: 'North substation upgrade' }];
   const header = <IFS.EntityHeader title="North substation upgrade" id="INV-4108" onBack={() => go('plan')} backLabel="Back to Electrical distribution"
-    onTitleMenu={() => { setPanel(false); setActivity(o => !o); }}
+    titleMenu={[{ label: 'Activity', onClick: () => { setPanel(false); setActivity(true); } } /* F-28 B: the title menu, Activity first (opens the panel) */,
+      { label: 'Duplicate', onClick: () => toast('“North substation upgrade” duplicated') }, { label: 'Rename', onClick: () => toast('Renaming isn’t part of this prototype') }]}
     status={<IFS.Indicator size="xs" type="neutral">Draft</IFS.Indicator>}
     center={<IFS.StageProgress current={1} steps={['Idea', 'Shape', 'Refine', 'Review', 'Approved'].map(label => ({ label }))} />}
     actions={<>
@@ -256,7 +257,7 @@ function ScreenRecord({ height }) {
               { title: 'Value', value: '18,420', description: 'value framework score', descriptionPosition: 'inline' },
               { title: 'Start', value: 'Jul 2027' }, { title: 'In service', value: 'Dec 2029' }]} />
             <p className="t-body-m-regular soft t-measure">Replaces two transformers at the north substation and adds a second incoming line, so the area keeps power when one line fails.
-              Use the title menu ▾ for the record’s activity (an over panel) and System confidence for a push panel. Only one right panel is open at a time.</p>
+              Use the title menu ▾ › Activity for the record’s activity (an over panel) and System confidence for a push panel. Only one right panel is open at a time.</p>
           </> : <IFS.RegionState cause="empty-container" heading={REC_NAV.find(n => n.id === page).label} body="This page isn’t part of this prototype." />}
         </IFS.Stack>
       </div>

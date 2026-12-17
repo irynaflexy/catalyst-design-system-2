@@ -23,17 +23,13 @@ html, body, #root { margin: 0; height: 100%; background: var(--color-surface-can
 .fill > .canvas { position: relative; flex: 1 1 auto; min-height: 0; }
 .node { position: absolute; } /* node positions on the canvas are layout geometry */
 .notice { padding: var(--space-200) var(--layout-page-margin) 0; }
-/* The "Not in DS" marker: a dashed box that says what the kit is missing (head-start brief). */
-.not-in-ds { box-sizing: border-box; border: var(--border-width-default) dashed var(--color-border-strong); border-radius: var(--radius-card);
-  padding: var(--space-300); display: flex; flex-direction: column; gap: var(--space-100); color: var(--color-text-soft); }
-.not-in-ds strong { color: var(--color-text); }
 </style>
 </head>
 <body>
 <div id="root"></div>
 <script type="text/babel" data-presets="react">
 /* Activity, versions and Timeline: first full-screen prototype (head start, Dec 15). Kit components only; this file lays them out.
-   Screens (hash): #library (Value › Strategy frameworks, row ⋯ › Activity) · #framework-<id> (the record; title ▾ opens Activity)
+   Screens (hash): #library (Value › Strategy frameworks, row ⋯ › Activity) · #framework-<id> (the record; title ▾ › Activity)
    · #compare-<id> (Compare with a baseline) · #timeline (Plan › an investment › Activity tab: the Timeline page with its two presets).
    The gear in the nav bar opens Display settings (Dark / Light, density). ~light in the address also works. */
 const { useState, useEffect } = React;
@@ -52,6 +48,9 @@ const STAGE_SCREEN = { value: 'library', plan: 'timeline' };
 const go = id => { location.hash = id; };
 const navStage = v => (STAGE_SCREEN[v] ? go(STAGE_SCREEN[v]) : toast('This stage isn’t part of this prototype'));
 const ME = { name: 'Alex Rivera', initials: 'AR', type: 'blue' };
+// F-28 B (kit 2.1.1): the entity title ▾ opens a menu of the record's actions, Activity first (it opens the Activity panel).
+const titleMenu = (name, onActivity, onDuplicate) => [{ label: 'Activity', onClick: onActivity },
+  { label: 'Duplicate', onClick: onDuplicate || (() => toast(`“${name}” duplicated`)) }, { label: 'Rename', onClick: () => toast('Renaming isn’t part of this prototype') }];
 
 function DisplaySettings({ open, onClose }) {
   const { Modal, RadioGroup, Stack } = IFS;
@@ -246,7 +245,7 @@ function Framework({ r, readOnly, h, nav, openActivity, actions, setRestore }) {
     header={<>
       <IFS.EntityHeader title={r.name} id={r.id.toUpperCase()} onBack={() => (readOnly ? go(`framework-${r.id}`) : go('library'))}
         backLabel={readOnly ? `Back to ${(r.versions.find(v => v.current) || {}).title || 'the current version'}` : 'Back to Strategy frameworks'}
-        onTitleMenu={() => openActivity(r.id)} status={status}
+        titleMenu={titleMenu(r.name, () => openActivity(r.id), () => actions.duplicate(r, r.versions.find(v => v.current) || r.versions[0]))} status={status}
         views={viewsFor('map', v => v === 'compare' && go(`compare-${r.id}`))}
         center={draft && !readOnly ? <IFS.StageProgress current={0} steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} /> : undefined}
         actions={<><IFS.CollaboratorsButton accepted={2} invited={3} onClick={() => toast('Collaboration is its own pattern')} />
@@ -274,7 +273,7 @@ function Framework({ r, readOnly, h, nav, openActivity, actions, setRestore }) {
 function Compare({ r, h, nav, openActivity, baseline, setBaseline }) {
   const cur = (r.versions.find(v => v.current) || r.versions[0] || { title: 'Current' }).title;
   return <IFS.AppShell height={h} title={`${r.name} · Compare`} module="Value" navBar={nav}
-    header={<IFS.EntityHeader title={r.name} id={r.id.toUpperCase()} onBack={() => go('library')} backLabel="Back to Strategy frameworks" onTitleMenu={() => openActivity(r.id)}
+    header={<IFS.EntityHeader title={r.name} id={r.id.toUpperCase()} onBack={() => go('library')} backLabel="Back to Strategy frameworks" titleMenu={titleMenu(r.name, () => openActivity(r.id))}
       status={<IFS.Indicator type={r.status.type} size="xs">{r.status.label}</IFS.Indicator>}
       views={viewsFor('compare', v => v === 'map' && go(`framework-${r.id}`))} actions={<IFS.CooperChip />} />}
     bottom={<IFS.ContextBar documents={{ label: '12 documents', icon: 'system-file', onClick: () => toast('Documents are their own pattern') }}
@@ -298,7 +297,8 @@ const INV_VERSIONS = [
 ];
 const INV_STAGES = [
   { id: 'tech', label: 'Technical review', steps: [appr('jl', 'jl', 'Asset planning', 'success', IFS.format.date(daysAgo(2))), appr('dw', 'dw', 'Operations lead', 'success', IFS.format.date(daysAgo(2)))] },
-  { id: 'fin', label: 'Financial review', steps: [appr('mo', 'mo', 'Finance lead', 'rejected', IFS.format.date(daysAgo(1)), 'Add the FY29 cost breakdown before I can approve.'), appr('pn', 'pn', 'Strategy lead', 'awaiting')] },
+  { id: 'fin', label: 'Financial review', steps: [appr('mo', 'mo', 'Finance lead', 'rejected', IFS.format.date(daysAgo(1)), 'Add the FY29 cost breakdown before I can approve.'),
+    { ...appr('pn', 'pn', 'Strategy lead', 'awaiting'), replaced: { name: 'Chris Ford', avatar: { initials: 'CF', type: 'blue' } } /* F-23 A: Priya replaced Chris */ }] },
   { id: 'exec', label: 'Executive review', steps: [appr('ig', 'ig', 'Executive sponsor', 'empty')] },
 ];
 function TimelinePage({ h, nav, openActivity }) {
@@ -313,7 +313,7 @@ function TimelinePage({ h, nav, openActivity }) {
   ]} /> }));
   return <IFS.AppShell height={h} title="North substation upgrade · Activity" module="Plan" navBar={nav}
     header={<IFS.EntityHeader title="North substation upgrade" id="INV-2207" onBack={() => toast('Back to Investments')} backLabel="Back to Investments"
-      onTitleMenu={() => openActivity('inv')} status={<IFS.Indicator type="warning" size="xs">Pending approval</IFS.Indicator>}
+      titleMenu={titleMenu('North substation upgrade', () => openActivity('inv'))} status={<IFS.Indicator type="warning" size="xs">Pending approval</IFS.Indicator>}
       center={<IFS.StageProgress current={3} steps={['Initial', 'Long term planning', 'Short term planning', 'Approve'].map(label => ({ label }))} />}
       actions={<><IFS.CollaboratorsButton accepted={4} invited={4} onClick={() => toast('Collaboration is its own pattern')} /><IFS.CommentButton onClick={() => toast('Comments are their own pattern')} /></>} />}
     bottom={<IFS.ContextBar documents={{ label: '3 documents', icon: 'system-file', onClick: () => toast('Documents are their own pattern') }}
@@ -325,14 +325,8 @@ function TimelinePage({ h, nav, openActivity }) {
         <div className="timeline-col"><IFS.Stack gap="stack">
           <IFS.SegmentedControl size="m" aria-label="Timeline" value={preset} onChange={setPreset}
             options={[{ value: 'versions', label: 'Version history', counter: INV_VERSIONS.length }, { value: 'approvals', label: 'Approval chain', counter: INV_STAGES.reduce((n, s) => n + s.steps.length, 0) }]} />
-          {preset === 'versions' ? <IFS.VersionHistory versions={versions} /> : <IFS.Stack gap="section">
-            {INV_STAGES.map(s => <IFS.Stack key={s.id} gap="200" as="section" aria-labelledby={`st-${s.id}`}>
-              <h2 id={`st-${s.id}`} className="t-heading-h4-semibold" style={{ margin: 0 }}>{s.label}</h2>
-              <IFS.ApprovalChain steps={s.steps.map(x => ({ ...x, actions: false }))} />
-            </IFS.Stack>)}
-            <div className="not-in-ds" role="note"><strong className="t-label-l-medium">Not in DS: approval stages as groups of the timeline</strong>
-              <span className="t-body-m-regular">The stages above are headings stacked by hand. The approval table groups stages itself (name, status, done/total, locked); the timeline preset has no stage grouping and no replaced-reviewer look yet.</span></div>
-          </IFS.Stack>}
+          {preset === 'versions' ? <IFS.VersionHistory versions={versions} />
+            : <IFS.ApprovalChain stages={INV_STAGES} /> /* F-22 B: one group row per stage; a fully approved stage starts folded. Display-only, no actions (F-24 A) */}
         </IFS.Stack></div>
       </>}
     </div>

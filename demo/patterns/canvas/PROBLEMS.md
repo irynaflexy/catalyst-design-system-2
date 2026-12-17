@@ -108,3 +108,6 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#framework`, 
 - P-14 (check.mjs false alarm on slot classes) still stands.
 
 Fix the 8 items now?
+
+### Applied Dec 16 (kit 2.1.1)
+- F-28: the EntityHeader title ▾ is a `titleMenu` (Activity, Duplicate, Rename) instead of `onTitleMenu`. Resolved (kit 2.1.1, F-28, owner Dec 16).

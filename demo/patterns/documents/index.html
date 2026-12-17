@@ -19,11 +19,6 @@ html, body, #root { margin: 0; height: 100%; background: var(--color-surface-can
 .muted { margin: 0; color: var(--color-text-soft); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--layout-page-gap); } /* two content cards side by side when they fit */
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200); }
-.not-in-ds-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--space-300); }
-/* The "Not in DS" marker: a dashed box that says what the kit is missing (head-start brief). */
-.not-in-ds { box-sizing: border-box; border: var(--border-width-default) dashed var(--color-border-strong); border-radius: var(--radius-card);
-  padding: var(--space-300); display: flex; flex-direction: column; gap: var(--space-100); color: var(--color-text-soft); }
-.not-in-ds strong { color: var(--color-text); }
 </style>
 </head>
 <body>
@@ -91,11 +86,13 @@ function RecordPage({ id, height, onSettings }) {
   const { AppShell, NavBar, EntityHeader, StageProgress, Indicator, Button, LinkButton, ContextBar, DocumentsContext, DocumentsDropArea, DocumentsFeedback,
     Card, Stack, Checkbox, InlineNotification, CollaboratorsButton, CommentButton } = IFS;
   const s = SITUATIONS[id];
+  // useDocuments defaults: formats PDF DOCX XLSX PPTX TXT CSV and 25 MB (shown before upload, F-18 A), readMs 1500 ("Cooper is reading…", F-17 B).
   const c = IFS.useDocuments({ defaultDocuments: s.docs, editable: s.editable, required: s.required,
     onOpen: doc => toast(`Opening ${doc.name} in a new window`), onDownload: doc => toast(`Downloading ${doc.name}`) });
   const name = id === 'required' || id === 'optional' ? 'Lakeside cable renewal' : 'South feeder replacement';
   const header = <EntityHeader title={name} id={id === 'required' || id === 'optional' ? 'INV-2026-0431' : 'INV-2026-0418'}
-    onBack={() => toast('Back to Investments')} backLabel="Back to Investments" onTitleMenu={() => toast('Investment activity')}
+    onBack={() => toast('Back to Investments')} backLabel="Back to Investments" titleMenu={[{ label: 'Activity', onClick: () => toast('Activity is its own pattern') },
+      { label: 'Duplicate', onClick: () => toast(`“${name}” duplicated`) }, { label: 'Rename', onClick: () => toast('Renaming isn’t part of this prototype') }] /* F-28 B */}
     status={<Indicator type={s.status[0]} size="xs">{s.status[1]}</Indicator>}
     center={<StageProgress current={s.stage} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} />}
     actions={<><CollaboratorsButton accepted={3} invited={4} onClick={() => toast('Collaboration is its own pattern')} /><CommentButton onClick={() => toast('Comments are their own pattern')} /></>}
@@ -108,6 +105,8 @@ function RecordPage({ id, height, onSettings }) {
       prompts={['What do the documents say about cost?', 'What context is missing?']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
     <DocumentsDropArea controller={c} className="drop">
       <div className="ifs-page">
+        {/* F-19 B (kit rule 14.12): a view-only record says so at the top of the page, info, not closable. */}
+        {s.viewer && <InlineNotification type="info" title="You can view this investment" closable={false}>Only editors can make changes.</InlineNotification>}
         <Card kind="content" size="s" title="Prototype controls" description="Not part of the design: switch the record and try the upload cases."
           bottom={<Stack gap="300">
             <div className="controls">
@@ -122,14 +121,6 @@ function RecordPage({ id, height, onSettings }) {
               <Checkbox checked={c.failNext} onChange={() => c.setFailNext(!c.failNext)}>Next upload fails (network)</Checkbox>
             </div>}
           </Stack>} />
-        {s.viewer && <InlineNotification type="info" title="You can view this investment" closable={false}>
-          Only editors can add or remove documents. Ask Alex Rivera for edit access.</InlineNotification>}
-        {s.editable && <div className="not-in-ds-row">
-          <div className="not-in-ds" role="note"><strong className="t-label-l-medium">Not in DS: limits before upload</strong>
-            <span className="t-body-m-regular">Formats (PDF, DOCX, XLSX, PPTX, TXT, CSV) and the 25 MB limit should show before people pick files; today they only appear when a file is refused.</span></div>
-          <div className="not-in-ds" role="note"><strong className="t-label-l-medium">Not in DS: “Processing” row state</strong>
-            <span className="t-body-m-regular">After upload Cooper still has to read the file. The row goes straight from uploading to done, so nobody can tell which files Cooper hasn’t read yet.</span></div>
-        </div>}
         <Stack gap="100">
           <h2 className="t-heading-h2-medium" style={{ margin: 0 }}>Investment overview</h2>
           <p className="t-body-m-regular muted">Summary, key numbers, and progress. Documents live in the bar at the bottom.</p>

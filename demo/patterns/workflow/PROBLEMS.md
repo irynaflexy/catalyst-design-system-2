@@ -144,3 +144,6 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#shape`, `#re
 - P-12 can be updated: (a), (b), (d), (e) work with the keyboard; (c) fails (kit finding above).
 
 Fix the 8 items now?
+
+### Applied Dec 16 (kit 2.1.1)
+- F-28: the EntityHeader title ▾ is a `titleMenu` (Activity, Duplicate, Rename) instead of `onTitleMenu`. Resolved (kit 2.1.1, F-28, owner Dec 16).
