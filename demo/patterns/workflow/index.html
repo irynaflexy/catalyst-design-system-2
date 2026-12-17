@@ -93,7 +93,9 @@ const FRAMEWORK = 'FY28 Value framework (draft)';
 const ROLE_OF = { shape: 'ar', review: 'ar', reviewer: 'pn', owner: 'ar', side: 'ar' };
 const STAGES = ['Home', 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l => ({ value: l.toLowerCase(), label: l }));
 const STEPS = ['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }));
-const STATUS = { draft: ['gray', 'Draft'], pending: ['orange', 'Pending approval'], revisions: ['red', 'Needs revision'], ready: ['blue', 'Ready to publish'], active: ['green', 'Active'] };
+const STATUS = { draft: ['neutral', 'Draft'], pending: ['warning', 'Pending approval'], revisions: ['danger', 'Needs revision'], ready: ['info', 'Ready to publish'], active: ['success', 'Active'] };
+const $ = v => IFS.format.money(v); // money formatted at render (rule 8.32)
+const N = v => IFS.format.number(v);
 
 // ── one set of findings, used by every surface (that is the point: they repeat) ──
 const GATES = [{ id: 'obj', label: 'Objective weighting' }, { id: 'strat', label: 'Strategic alignment' }, { id: 'risk', label: 'Risk balance' }, { id: 'gov', label: 'Governance flags' }];
@@ -125,18 +127,18 @@ const CONF_ISSUES = [
 const P = t => <p className="t-body-m-regular" style={{ margin: 0, color: 'var(--color-text-soft)' }}>{t}</p>;
 const readinessFor = (blocked, notes) => ({
   summary: blocked
-    ? { title: 'Budget envelope exceeded', text: 'Portfolio value rises to $2.24B, $140M above the approved FY28 capital envelope. 38 funding-tier changes fall outside pre-approved budget lines.' }
-    : { title: 'Ready to approve', text: 'All governance checks passed and the wildfire flag was resolved by the author. Portfolio value rises 4.8% ($2.14B → $2.24B) with 1,621 investments re-scored.' },
+    ? { title: 'Budget envelope exceeded', text: `Portfolio value rises to ${$(2.24e9)}, ${$(140e6)} above the approved FY28 capital envelope. 38 planning group changes fall outside pre-approved budget lines.` }
+    : { title: 'Ready to approve', text: `All governance checks passed and the wildfire flag was resolved by the author. Portfolio value rises 4.8% (${$(2.14e9)} → ${$(2.24e9)}) with ${N(1621)} investments re-scored.` },
   readiness: blocked ? 40 : 100,
   checks: blocked
     ? [{ label: 'Objective weighting', end: 'Passed' }, { label: 'Strategic alignment', end: 'Passed' }, { label: 'Budget envelope', type: 'error', end: 'Exceeded' }, { label: 'Governance flags', end: 'Passed' }]
     : GATES.map(g => ({ label: g.label, end: 'Passed' })),
   sections: [
-    ...(blocked ? [{ id: 'budget', title: 'Budget envelope', badge: { label: 'Over by $140M', tone: 'danger' }, content: <>{P('Proposed value is above the FY28 capital envelope approved for this framework.')}
-      <IFS.ReadinessFacts rows={[['Approved envelope', '$2.10B'], ['Proposed value', '$2.24B'], ['Over by', '$140M', 'danger'], ['Needs', 'Finance committee waiver']]} /></> }] : []),
-    { id: 'impact', title: 'Portfolio impact', badge: { label: '+4.8%', tone: 'success', icon: 'arrow-caret-up-filled' }, content: <IFS.ReadinessFacts rows={[['Current', '$2.14B'], ['Proposed', '$2.24B'], ['Change', '+4.8%', 'success']]} /> },
-    { id: 'rescored', title: 'Investments re-scored', badge: '1,621', content: <IFS.ReadinessFacts rows={[['Gained', '357'], ['Lost', '519'], ['Unchanged', '745']]} /> },
-    { id: 'tiers', title: 'Funding-tier changes', badge: '38', content: <IFS.ReadinessFacts rows={[['Gained', '52'], ['Lost', '31'], ['Significant shift', '12']]} /> },
+    ...(blocked ? [{ id: 'budget', title: 'Budget envelope', badge: { label: `Over by ${$(140e6)}`, tone: 'danger' }, content: <>{P('Proposed value is above the FY28 capital envelope approved for this framework.')}
+      <IFS.ReadinessFacts rows={[['Approved envelope', $(2.1e9)], ['Proposed value', $(2.24e9)], ['Over by', $(140e6), 'danger'], ['Needs', 'Finance committee waiver']]} /></> }] : []),
+    { id: 'impact', title: 'Portfolio impact', badge: { label: '+4.8%', tone: 'success', icon: 'arrow-caret-up-filled' }, content: <IFS.ReadinessFacts rows={[['Current', $(2.14e9)], ['Proposed', $(2.24e9)], ['Change', IFS.format.change(4.8, 'percent'), 'success']]} /> },
+    { id: 'rescored', title: 'Investments re-scored', badge: N(1621), content: <IFS.ReadinessFacts rows={[['Gained', '357'], ['Lost', '519'], ['Unchanged', '745']]} /> },
+    { id: 'tiers', title: 'Planning group changes', badge: '38', content: <IFS.ReadinessFacts rows={[['Gained', '52'], ['Lost', '31'], ['Significant shift', '12']]} /> },
     { id: 'risks', title: 'Flagged risks', badge: { label: '2 resolved', tone: 'success' }, content: P('Wildfire risk over-weighted: capped at 28% by the author. Corridor 7 concentration: capped at 35%.') },
     { id: 'notes', title: 'Reviewer notes', count: notes.length, content: notes.length
       ? <IFS.Stack gap="200">{notes.map(n => <IFS.SourceCard key={n.name} type="user" user={{ name: n.name, initials: n.initials, type: n.type }}>{`“${n.text}”`}</IFS.SourceCard>)}</IFS.Stack>
@@ -150,7 +152,7 @@ const RATIONALE = [
     { key: 'ol', title: 'Outage log · high', icon: null, children: '4 sustained outages on these feeders in 90 days, against about 1 a quarter before.' },
   ] },
   { title: 'Decisions', items: [{ key: 'dec', title: 'Reliability risk review', content: 'text', children: 'Weight wildfire risk at 28% so it stays in line with the other reliability drivers.', badge: 'Balanced risk weights' }] },
-  { title: 'Considered but not included', items: [{ key: 'dw', type: 'user', user: { name: 'Dana Whitfield', initials: 'DW', type: 'light-purple' }, children: '“A 45% weight: rejected. It would starve the safety programme of capital.”' }] },
+  { title: 'Considered but not included', items: [{ key: 'dw', type: 'user', user: { name: 'Dana Whitfield', initials: 'DW', type: 'light-purple' }, children: '“A 45% weight: rejected. It would starve the safety program of capital.”' }] },
 ];
 const SC = { a: 'var(--color-data-viz-categorical-1)', b: 'var(--color-data-viz-categorical-3)', c: 'var(--color-data-viz-categorical-5)', d: 'var(--color-data-viz-categorical-7)' };
 const BENCHMARK = {
@@ -163,20 +165,20 @@ const BENCHMARK = {
 
 // ── review content (the main column on steps 2–4) ──
 const STATS = [
-  { title: 'Portfolio value', trend: '4.8%', compare: { from: '$2.14B', to: '$2.24B' } },
-  { title: 'Investments re-scored', value: '1,621', description: '357 gained · 519 lost · 745 unchanged' },
-  { title: 'Funding-tier changes', value: '38', description: '52 gained · 31 lost · 12 significant shift' },
-  { title: 'Governance flags', value: '1', description: 'Executing investment affected' },
+  { title: 'Portfolio value', trend: '4.8%', compare: { from: $(2.14e9), to: $(2.24e9) } },
+  { title: 'Investments re-scored', value: N(1621), description: '357 gained, 519 lost, 745 unchanged' },
+  { title: 'Planning group changes', value: N(38), description: '52 gained, 31 lost, 12 significant shift' },
+  { title: 'Governance flags', value: N(1), description: 'Executing investment affected' },
 ];
 const INVESTMENTS = [
-  ['Substation 12 reliability upgrade', 'Reliability', '$3.1M', '$4.4M', '+$1.3M', 'up', '2.6', '3.7', 'Biggest gainers'],
-  ['Grid hardening programme', 'Reliability', '$5.0M', '$6.2M', '+$1.2M', 'up', '2.5', '3.1', 'Biggest gainers'],
-  ['North transformer replacement', 'Asset replacement', '$2.8M', '$3.4M', '+$0.6M', 'up', '1.9', '2.3', 'Biggest gainers'],
-  ['Vegetation management', 'Safety', '$4.2M', '$2.9M', '-$1.3M', 'down', '1.6', '1.1', 'Lost the most value'],
-  ['Safety compliance retrofit', 'Cost', '$3.6M', '$3.0M', '-$0.6M', 'down', '1.7', '1.4', 'Lost the most value'],
-  ['Meter data platform', 'Cost', '$1.2M', '$1.2M', null, null, '1.4', '1.4', 'Unchanged'],
-  ['East feeder automation', 'Reliability', '$2.0M', '$2.0M', null, null, '2.1', '2.1', 'Unchanged'],
-].map(([name, type, f, t, v, dir, r1, r2, group], i) => ({ id: `i${i}`, group, name, type, total: { from: f, to: t }, ...(v ? { change: { value: v, direction: dir } } : {}), ratio: { from: r1, to: r2 } }));
+  ['Substation 12 reliability upgrade', 'Reliability', 3.1e6, 4.4e6, 1.3e6, 'up', 2.6, 3.7, 'Biggest gainers'],
+  ['Grid hardening program', 'Reliability', 5.0e6, 6.2e6, 1.2e6, 'up', 2.5, 3.1, 'Biggest gainers'],
+  ['North transformer replacement', 'Asset replacement', 2.8e6, 3.4e6, 0.6e6, 'up', 1.9, 2.3, 'Biggest gainers'],
+  ['Vegetation management', 'Safety', 4.2e6, 2.9e6, -1.3e6, 'down', 1.6, 1.1, 'Lost the most value'],
+  ['Safety compliance retrofit', 'Cost', 3.6e6, 3.0e6, -0.6e6, 'down', 1.7, 1.4, 'Lost the most value'],
+  ['Meter data platform', 'Cost', 1.2e6, 1.2e6, null, null, 1.4, 1.4, 'Unchanged'],
+  ['East feeder automation', 'Reliability', 2.0e6, 2.0e6, null, null, 2.1, 2.1, 'Unchanged'],
+].map(([name, type, f, t, v, dir, r1, r2, group], i) => ({ id: `i${i}`, group, name, type, total: { from: $(f), to: $(t) }, ...(v ? { change: { value: IFS.format.change(v, 'money'), direction: dir } } : {}), ratio: { from: IFS.format.number(r1, { decimals: 1 }), to: IFS.format.number(r2, { decimals: 1 }) } }));
 
 function ReviewContent({ evidence }) {
   const [tab, setTab] = useState('impact');
@@ -187,14 +189,14 @@ function ReviewContent({ evidence }) {
         {/* Cooper wrote this summary, so it carries the Evidence button (Evidence chain rule 1) */}
         <IFS.EvidenceButton active={evidence.key === 'summary'} onClick={evidence.toggle('summary')} label="Evidence chain: Executive summary" />
       </IFS.Inline>
-      <p className="t-body-l-regular muted">Applying this change raises Reliability’s influence by 18%, lowers Safety’s by 7% and changes the value of 876 investments.
-        3 investments move into the top funding tier; 2 safety programmes drop out of it.</p>
+      <p className="t-body-l-regular muted">Applying this change raises Reliability’s influence by 18%, lowers Safety’s by 7%, and changes the value of 876 investments.
+        3 investments move into the top planning group; 2 safety programs drop out of it.</p>
     </IFS.Stack>
     <IFS.Card kind="stat" cards={STATS} />
     <div><IFS.Tabs aria-label="Review views" value={tab} onChange={setTab} items={[{ value: 'impact', label: 'Portfolio impact' }, { value: 'alignment', label: 'Strategic alignment' }]} /></div>
-    {tab === 'impact' ? <IFS.InvestmentValueImpact /> : <IFS.RegionState cause="empty-container" heading="Strategic alignment" body="This view isn’t part of this prototype." />}
+    {tab === 'impact' ? <IFS.InvestmentValueImpact metrics={[{ title: 'Investments re-scored', value: N(1621) }, { title: 'Net value change', value: IFS.format.percent(-3.1), direction: 'down', tone: 'danger' }, { title: 'Materially impacted', value: N(225) }, { title: 'Planning group changes', value: N(38) }]} /> : <IFS.RegionState cause="empty-container" heading="Strategic alignment" body="This view isn’t part of this prototype." />}
     <IFS.TableReview rows={INVESTMENTS} defaultCollapsed={['Unchanged']} />
-    <div className="not-in-ds" role="note"><strong>Not in DS: Load more in the review table</strong>
+    <div className="not-in-ds" role="note"><strong className="t-label-l-medium">Not in DS: Load more in the review table</strong>
       <span className="t-body-m-regular">The scope asks for the review table grouped from → to with Load more. TableReview has the groups and from → to, but no Load more for a long group.</span></div>
   </div></div>;
 }
@@ -326,7 +328,7 @@ function ReviewerScreen({ shell, chain, setChain, blocked }) {
       secondaryAction={{ label: 'Cancel', onClick: () => setModal(null) }} primaryAction={{ label: 'Request revisions', onClick: revise }}>
       <IFS.Stack gap="stack">
         <p className="t-body-m-regular" style={{ margin: 0 }}>Say what needs to change. The framework goes back to Shape, marked Needs revision.</p>
-        <IFS.TextArea size="m" label="Note" value={note} onChange={setNote} placeholder="Add the FY29 cost breakdown for the wildfire programme." />
+        <IFS.TextArea size="m" label="Note" value={note} onChange={setNote} placeholder="Add the FY29 cost breakdown for the wildfire program." />
       </IFS.Stack>
     </IFS.Modal>
   </>;
@@ -369,7 +371,7 @@ function OwnerScreen({ shell, chain, setChain, phase, setPhase }) {
     </IFS.Modal>
     <IFS.Modal open={modal === 'schedule'} onOpenChange={o => !o && setModal(null)} title="Schedule publish" size="m"
       secondaryAction={{ label: 'Cancel', onClick: () => setModal(null) }} primaryAction={{ label: 'Schedule', disabled: true, disabledReason: 'Not built yet', onClick: () => {} }}>
-      <div className="not-in-ds" role="note"><strong>Not in DS: schedule publish</strong>
+      <div className="not-in-ds" role="note"><strong className="t-label-l-medium">Not in DS: schedule publish</strong>
         <span className="t-body-m-regular">Designed (date and time, scheduled state, “Scheduled · date” status) but never built. A DatePicker + TimePicker form and a Scheduled status would cover it.</span></div>
     </IFS.Modal>
   </>;
@@ -392,14 +394,14 @@ function SideScreen({ shell }) {
   const trace = IFS.useIssueReport({ issues: TRACE_ISSUES, kinds: IFS.TRACE_KINDS });
   const conf = IFS.useIssueReport({ issues: CONF_ISSUES, gates: GATES });
   const data = readinessFor(false, []);
-  const box = (label, who, node) => <IFS.Stack gap="200"><div><div className="t-heading-h4-semibold">{label}</div><p className="t-body-m-regular muted">{who}</p></div><div className="panel-box">{node}</div></IFS.Stack>;
+  const box = (label, who, node) => <IFS.Stack gap="200"><div><h3 className="t-heading-h4-semibold" style={{ margin: 0 }}>{label}</h3><p className="t-body-m-regular muted">{who}</p></div><div className="panel-box">{node}</div></IFS.Stack>;
   return <IFS.AppShell {...shell} title="Workflow surfaces side by side" module="Value"
     header={header('draft', 2, undefined)} bottom={contextBar(['Explain the value impact', 'Evaluate publish risk'])}>
     <div className="scroll"><IFS.Stack gap="page-gap">
       <IFS.Stack gap="200">
         <h2 className="t-heading-h2-medium" style={{ margin: 0 }}>Four verdicts on one framework</h2>
         <p className="t-body-m-regular muted" style={{ maxWidth: '72ch' }}>The same framework and the same findings, as each surface shows them today. The wildfire weighting shows up in all four.
-          Owner flag: align, simplify and combine where possible (PROBLEMS.md P-1).</p>
+          Owner flag: align, simplify, and combine where possible (PROBLEMS.md P-1).</p>
       </IFS.Stack>
       <div className="panels">
         {box('1 · Trace report', 'Author, right after the change on the map', <IFS.TraceReport controller={trace} type="sidebar" onUndo={() => toast('Change undone')} />)}
