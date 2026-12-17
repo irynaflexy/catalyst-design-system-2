@@ -104,6 +104,7 @@ Built from the Patterns "Chat" flows and the DS Cooper page. The kit and the rul
 - Toasts: "Objective added", "Owner assigned", "Inputs refreshed".
 - Chat line: "Objective added. Undo it from the message at the top of the screen."
 - Head-start bug: the Cooper windows sat at the bottom of the page's scrolling content, so on a short screen the chat was cut off under the context bar and jumped when the page grew or scrolled. The page now scrolls inside a frame that stays the size of the visible area, and the windows are placed in that frame.
+- The chat keeps the bottom-end corner in every size (bar, floating window, and the sidebar with history), one `--space-200` from the context bar and the window edge, as in the flows. Set in the prototype's layout CSS on the Cooper host (`--layout-float-inset`, `--cooper-compact-bottom`, `--cooper-compact-end`), no kit change. Kit finding P-15: the kit places the floating window one page margin plus `--float-bottom` up, and the sidebar one page margin in, so the window doesn't sit in the corner the flows show.
 - Also: "3 frameworks · 1 draft" → "3 frameworks, 1 draft" (no middle dot).
 
 ### New kit finding
