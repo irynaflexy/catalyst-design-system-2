@@ -22,12 +22,13 @@ const collaborationUser = avatarType => USER_OF_AVATAR[avatarType] || 16;
 // Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill.
 // Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"),
 //   x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion
-//   jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (opt-in accessible name).
+//   jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (opt-in accessible name),
+//   task (CO-P6 A, owner Dec 17; Cooper only): what Cooper is doing to the canvas right now; the name tag reads "Cooper · {task}".
 // DD-8 (Figma refresh Dec 9; WCAG 1.1.1): a cursor is decorative, hidden from screen readers; who is present is said by the avatars and
 // CollaboratorsButton. Pass `label` to make one a named image. turn (deg) rotates the pointer (LiveCursors' edge parking).
 // Users 4, 6, 11, 13, 15 use dark text (--color-text-inverse), as in Figma.
 const DARK_TEXT = []; // G2 (Nov 25): every collaboration colour takes white text (≥ 4.5:1), so no cursor uses dark text
-function CollaboratorCursor({ user = 1, name, x, y, wander, label, turn, className, style, ...rest }) {
+function CollaboratorCursor({ user = 1, name, x, y, wander, label, turn, task, className, style, ...rest }) {
   const cooper = user === 'cooper';
   const n = cooper ? 9 : Math.min(16, Math.max(1, +user || 1));
   const placed = x != null || y != null;
@@ -39,7 +40,7 @@ function CollaboratorCursor({ user = 1, name, x, y, wander, label, turn, classNa
       <span className="ifs-cursor__pill">
         {cooper && (/* owner Dec 16 (C): the round Cooper orb with its mark on top, as everywhere else; Figma's pale art strip failed the white name */
           <span className="ifs-cursor__orb"><IFS.Avatar type="cooper" size="xxs" tooltip={false} aria-hidden="true" /><IFS.Icon name="cooper-system-icon" variant="Default" size={10} className="ifs-cursor__cooper" /></span>)}
-        <span className="ifs-cursor__name">{cooper ? (name || 'Cooper') : name}</span>
+        <span className="ifs-cursor__name">{cooper ? `${name || 'Cooper'}${task ? ` · ${task}` : ''}` : name}</span>
       </span>
     </span>
   );
@@ -51,6 +52,8 @@ function CollaboratorCursor({ user = 1, name, x, y, wander, label, turn, classNa
 //   like a remote user moving, gliding 1.4 s between them: a demo-only exception, rule 5.1; pass positions instead to drive them from real
 //   presence data: each update is followed in --motion-duration-100, MP1, Nov 30), positions { [id]: { x, y, idle } }, interval (ms, simulate only).
 // The current user never sees their own cursor (inferred).
+// CO-P6 A (owner Dec 17): Cooper's cursor (a user with cooper: true or user "cooper") shows only while Cooper is changing the canvas: give it
+// `task` (on the user or its position, e.g. "Adding 3 value models"); without a task it is hidden (it fades out as a person going idle).
 // Figma refresh Dec 9: DD-5 a person off the visible layer is parked at its edge, the pointer turned toward where they are, the name kept;
 // DD-6 a cursor fades out (--motion-duration-200) when the person leaves or goes idle (`idle` on the user or the position; reduced motion:
 // no fade); DD-7 "{name} joined" / "{name} left" is announced politely, gathered over a second, never on the first render.
@@ -123,8 +126,10 @@ function LiveCursors({ users = [], simulate = true, positions, interval = 1400, 
   const cursor = (u, p, extra) => {
     if (p) lastAt.current[u.id] = p;
     const q = place(p);
-    const idle = u.idle || p.idle;
-    return <CollaboratorCursor key={u.id} name={u.name}
+    const isCooper = u.cooper || u.user === 'cooper';
+    const task = isCooper ? (p.task || u.task) : undefined;
+    const idle = u.idle || p.idle || (isCooper && !task); // CO-P6: Cooper only while it works
+    return <CollaboratorCursor key={u.id} name={u.name} task={task}
       user={u.user || (u.cooper ? 'cooper' : collaborationUser(u.avatar && u.avatar.type))} x={q.x} y={q.y} turn={q.turn}
       className={ccx(q.turn && 'ifs-cursor--parked', (idle || extra) && 'ifs-cursor--faded')}
       {...(positions ? null : { wander: true, style: { transitionDuration: `${interval}ms, var(${CURSOR_FADE})` } })} />;

@@ -42,11 +42,12 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'CollaboratorCursor', figma: 'cursor-atom (55:1645)', render: () => <div style={{ ...canvasBg, display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', gap: 'var(--space-500) var(--space-700)' }}>
     {Array.from({ length: 16 }, (_, i) => <IFS.CollaboratorCursor key={i} user={i + 1} name={`User ${i + 1}`} />)}
     <IFS.CollaboratorCursor user="cooper" />
+    <IFS.CollaboratorCursor user="cooper" task="Adding 3 value models" /* CO-P6 */ />
   </div> });
 
   IFS_GALLERY.push({ name: 'LiveCursors', figma: 'cursor-atom (55:1645) over canvas-background [patterns] (12:9653)', render: () =>
     <div style={{ ...canvasBg, height: 260, padding: 0, overflow: 'hidden' }}>
-      <IFS.LiveCursors users={[{ id: 'mc', ...MARIA }, { id: 'lg', ...LARA }, { id: 'ko', ...KATARINA }, { id: 'co', name: 'Cooper', cooper: true }]} />
+      <IFS.LiveCursors users={[{ id: 'mc', ...MARIA }, { id: 'lg', ...LARA }, { id: 'ko', ...KATARINA }, { id: 'co', name: 'Cooper', cooper: true, task: 'Adding 3 value models' /* CO-P6: shown only while Cooper changes the canvas */ }]} />
     </div> });
 
   IFS_GALLERY.push({ name: 'CollaboratorsButton', figma: 'header-pattern / collaboration [patterns] (I12:8475;4485:119305)', render: () => <>
