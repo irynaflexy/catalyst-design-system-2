@@ -62,16 +62,17 @@
 .ifs-compare-view{display:flex;flex-direction:column;gap:var(--space-stack);min-width:0}
 .ifs-compare-view__stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-stack)}
 
-/* ================= ActivityPanel (panel-organism, an over panel: rule 3.18) ================= */
+/* ================= ActivityPanel (panel-organism, docked as a push panel: rule 3.18, ACT-DOCK Dec 17) ================= */
 .ifs-activity-panel{display:flex;height:100%;width:var(--layout-region-panel);flex:none}
 /* Over panel (rule 3.18, C1, C2, C4): no scrim, the page stays usable; one --layout-float-inset in, on the floating level, so menus and popovers draw above it */
 .ifs-activity-panel--overlay,.ifs-activity-panel--contained{inset-inline-end:var(--layout-float-inset);height:auto;max-width:calc(100% - 2 * var(--layout-float-inset));
   z-index:var(--z-index-floating);box-shadow:var(--elevation-floating) /* level 2: solid edge + shadow (Q2, owner Dec 1: Cooper and over panels too) */}
 .ifs-activity-panel--overlay{position:fixed;top:calc(var(--float-top, 0px) + var(--layout-float-inset));bottom:calc(var(--float-bottom, 0px) + var(--layout-float-inset))} /* below the header, above the context bar (AppShell sets --float-top / --float-bottom) */
 .ifs-activity-panel--contained{position:absolute;inset-block:var(--layout-float-inset)} /* in from the edges of its positioned content area */
-.ifs-activity-panel--static{position:relative}
+.ifs-activity-panel--static,.ifs-activity-panel--docked{position:relative}
+.ifs-activity-panel--docked{max-width:100%} /* ACT-DOCK (owner Dec 17): in AppShell's panel slot, the content shrinks beside it; never wider than a narrow content area */
 .ifs-activity-panel > .ifs-panel{flex:1 1 auto;height:auto;
-  background:var(--color-surface-notification-tray);backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))} /* ACT-PANEL (owner Dec 14): the notification tray's panel colour in both themes (Dark: the level 2 glass, as before; Light: page 85 %, the tray's tint). It slides in as an over panel (motion.css) */
+  background:var(--color-surface-notification-tray);backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))} /* ACT-PANEL (owner Dec 14): the notification tray's panel colour in both themes (Dark: the level 2 glass, as before; Light: page 85 %, the tray's tint). Docked, it slides in with AppShell's push panel; floating, as an over panel (motion.css) */
 .ifs-activity-panel .ifs-panel__content{padding:var(--space-inset)}
 /* Figma's activity panel header carries only ✕ (no collapse toggle); see guide/figma.json › patterns › Activity & versions */
 .ifs-activity-panel .ifs-panel__toggle{visibility:hidden}

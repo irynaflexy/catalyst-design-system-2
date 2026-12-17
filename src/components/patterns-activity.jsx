@@ -213,7 +213,8 @@ const PA_VERSION_SUGGESTIONS = ['Show comments only', 'What did Cooper change au
 const PA_APPROVAL_SUGGESTIONS = ['Who hasn’t responded yet?', 'Who requested changes?', 'Who still needs to approve?'];
 
 // The record's Activity panel ("Library - Strategy Framework - Activity panel", Patterns 52:87879): panel-organism (380px, full height)
-// as an over panel (no scrim; Figma drew it over overlay Type=Base), header ACTIVITY + ✕, a segmented control M (Version history | Approval chain, only when the record has
+// docked as a push panel (ACT-DOCK, owner Dec 17: the page content shrinks and reflows beside it, rule 3.18 push; was an over panel,
+// ACT-PANEL Dec 14), header ACTIVITY + ✕, a segmented control M (Version history | Approval chain, only when the record has
 // both), the Cooper smart search that filters the current view, then the version-history timeline or the approval chain.
 // Version entries are kit VersionEntry (M marker = expand toggle; card = the version card): click the card or name to
 // open that version read-only, ⋮ for Compare / Duplicate / Rename / Restore, the caret to expand the version's full activity log.
@@ -224,11 +225,15 @@ const PA_APPROVAL_SUGGESTIONS = ['Who hasn’t responded yet?', 'Who requested c
 //   approvals — ApprovalChain steps; undefined = record has no approval chain (no segmented control); [] = empty state.
 //   K9 (owner Dec 15): no versions = "No versions yet" (as "No approval chain yet"); an empty view shows no search field or suggestions.
 //   view / defaultView ('versions'|'approvals') / onViewChange, query / defaultQuery / onQueryChange (the smart search),
-//   open / defaultOpen / onOpenChange (✕, outside click, Esc), layout overlay (fixed, an over panel: no scrim, one --layout-float-inset in,
-//   floating level; rule 3.18) | contained (the same, absolute in the nearest positioned ancestor) | static (in flow — gallery, AppShell panel), title ("Activity"), recordLabel ("framework", for copy),
+//   open / defaultOpen / onOpenChange (✕, Esc; outside click too when it floats), layout docked (ACT-DOCK, owner Dec 17: THE way on a record
+//   page: put it in AppShell's `panel` slot, `<AppShell panel={open && <ActivityPanel layout="docked" …/>}>`; AppShell pushes the content
+//   and slides the panel in; below md it does what every push panel does, rule 3.18) | overlay (fixed, an over panel: no scrim, one
+//   --layout-float-inset in, floating level; older screens, still works) | contained (the same, absolute in the nearest positioned ancestor) |
+//   static (in flow, no keys: gallery). The default stays overlay so older code that renders it on its own keeps working. title ("Activity"), recordLabel ("framework", for copy),
 //   onOpenVersion(v), onCompare(v, baseline), onDuplicate(v), onRestore(v) (after the confirm modal), onRename(v, title, previous),
 //   defaultExpanded (version ids), defaultRename { id, value, error } (gallery states).
-// Motion (M3): overlay and contained slide in from the end edge in 200 and back in 100; reduced motion fades (M4).
+// Motion (M3): docked slides in with AppShell's push panel (200); overlay and contained slide in from the end edge in 200 and back in 100;
+// reduced motion fades (M4).
 function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, approvals, view, defaultView = 'versions', onViewChange,
   query, defaultQuery = '', onQueryChange, open, defaultOpen = true, onOpenChange, layout = 'overlay', title = 'Activity', recordLabel = 'framework',
   onOpenVersion, onCompare, onDuplicate, onRestore, onRename, defaultExpanded = [], defaultRename, versionSuggestions = PA_VERSION_SUGGESTIONS,
@@ -244,17 +249,19 @@ function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, appro
   const [ren, setRen] = React.useState(defaultRename ? { id: defaultRename.id, value: defaultRename.value, error: defaultRename.error } : null);
   const [restoreOf, setRestoreOf] = React.useState(null);
   const ref = React.useRef(null);
-  const ex = IFS.useExit(isOpen && layout !== 'static', '--motion-duration-100'); // M3: over panels slide in 200, back in 100
+  const floats = layout === 'overlay' || layout === 'contained';
+  const ex = IFS.useExit(isOpen && floats, '--motion-duration-100'); // M3: over panels slide in 200, back in 100
   React.useEffect(() => {
     if (!isOpen || layout === 'static') return undefined;
     const key = e => { if (e.key === 'Escape' && !e.defaultPrevented && !restoreOf && !(ref.current && ref.current.contains(document.activeElement) && document.activeElement.closest('[role=combobox],[role=menu],input'))) { e.preventDefault() /* handled (A11Y M1, Dec 1) */; setOpen(false); } };
     // over panel (rule 3.18): no scrim, so a click outside closes it; menus, modals, toasts and snackbars it opened don't count as outside
     const down = e => { if (!restoreOf && ref.current && !ref.current.contains(e.target) && !(e.target.closest && e.target.closest('.ifs-floating,.ifs-modal,.ifs-overlay,.ifs-snackbar-stack, .ifs-snackbar-host,[role="dialog"],[role="menu"],[role="listbox"]'))) setOpen(false); };
-    document.addEventListener('keydown', key); document.addEventListener('pointerdown', down, true);
+    document.addEventListener('keydown', key); if (floats) document.addEventListener('pointerdown', down, true); // docked (push): used with the page, so a click outside doesn't close it
     return () => { document.removeEventListener('keydown', key); document.removeEventListener('pointerdown', down, true); };
   }, [isOpen, layout, restoreOf]);
   React.useEffect(() => { setApplied(q && q.trim() ? q : ''); }, [tab]);
-  if (layout !== 'static' && !ex.mounted) return null;
+  if (floats && !ex.mounted) return null;
+  if (layout === 'docked' && !isOpen) return null;
 
   const dupMsg = 'A version with this name already exists';
   const nameTaken = (id, name) => list.some(v => v.id !== id && paNorm(v.title).trim() === paNorm(name).trim());
@@ -325,7 +332,7 @@ function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, appro
 
   const panel = (
     <div ref={ref} className={paCx('ifs-activity-panel', `ifs-activity-panel--${layout}`, ex.leaving && 'is-leaving', className)} style={style}
-      role={layout === 'static' ? undefined : 'dialog'} aria-label={title}>
+      role={floats ? 'dialog' : layout === 'docked' ? 'complementary' : undefined} aria-label={title}>
       <IFS.Panel title={title} showEvidence={false}>
         {hasApprovals && <IFS.SegmentedControl size="m" fullWidth value={tab} onChange={v => setCur(v)}
           options={[{ value: 'versions', label: 'Version history' }, { value: 'approvals', label: 'Approval chain' }]} />}
@@ -346,9 +353,9 @@ function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, appro
       </IFS.Modal>
     </div>
   );
-  return panel; // over panel: no scrim in any layout (rule 3.18)
+  return panel; // no scrim in any layout (rule 3.18)
 }
-ActivityPanel.panelMode = 'over'; // AppShell panel mode by job (Nov 19): the panel is the focus, the page is context
+ActivityPanel.panelMode = 'push'; // AppShell panel mode by job (ACT-DOCK, owner Dec 17): docked, the content shrinks beside it (was over, Nov 19)
 
 Object.assign(IFS, { CompareDropdownList, CompareDropdown, CompareHeader, CompareView, ActivityPanel, filterVersions });
 export { CompareDropdownList, CompareDropdown, CompareHeader, CompareView, ActivityPanel, filterVersions };

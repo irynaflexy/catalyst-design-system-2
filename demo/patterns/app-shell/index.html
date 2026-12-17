@@ -246,7 +246,7 @@ function ScreenRecord({ height }) {
   return <>
     <IFS.AppShell height={height} title="North substation upgrade" module="Plan" navBar={navBar}
       sideNav={<IFS.SideNav title="Investment" items={REC_NAV} value={page} onSelect={setPage} />}
-      header={header} panel={pushPanel} panelMode="push"
+      header={header} panel={activity ? <IFS.ActivityPanel layout="docked" open onOpenChange={setActivity} recordLabel="investment" defaultVersions={VERSIONS}  onOpenVersion={v => toast(`Opening ${v.title}`)} onCompare={v => toast(`Comparing ${v.title}`)} onRestore={v => toast(`${v.title} restored as a new draft`)} /> /* ACT-DOCK (owner Dec 17): docked, a push panel */ : pushPanel} panelMode="push"
       bottom={<IFS.ContextBar documents={{ label: '3 documents', icon: 'system-file', onClick: () => toast('Documents') }} onUpload={() => toast('Upload')}
         prompts={['Why this alternative?', 'What if we start a year later?']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
       <div className="pg">
@@ -258,13 +258,11 @@ function ScreenRecord({ height }) {
               { title: 'Value', value: '18,420', description: 'value framework score', descriptionPosition: 'inline' },
               { title: 'Start', value: 'Jul 2027' }, { title: 'In service', value: 'Dec 2029' }]} />
             <p className="t-body-m-regular soft t-measure">Replaces two transformers at the north substation and adds a second incoming line, so the area keeps power when one line fails.
-              Use the title menu ▾ › Activity for the record’s activity (an over panel) and System confidence for a push panel. Only one right panel is open at a time.</p>
+              Use the title menu ▾ › Activity for the record’s activity or System confidence: both are push panels, so the page shrinks beside them. Only one right panel is open at a time.</p>
           </> : <IFS.RegionState cause="empty-container" heading={REC_NAV.find(n => n.id === page).label} body="This page isn’t part of this prototype." />}
         </IFS.Stack>
       </div>
     </IFS.AppShell>
-    <IFS.ActivityPanel open={activity} onOpenChange={setActivity} recordLabel="investment" defaultVersions={VERSIONS}
-      onOpenVersion={v => toast(`Opening ${v.title}`)} onCompare={v => toast(`Comparing ${v.title}`)} onRestore={v => toast(`${v.title} restored as a new draft`)} />
     {overlays}
   </>;
 }

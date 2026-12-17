@@ -12,7 +12,7 @@ Use it on every record that keeps versions (a strategy framework, an investment)
 
 There are two ways in, both showing the same history:
 
-- the **Activity panel** (`ActivityPanel`), an over panel 380 wide, from the title ▾ in the record's header or from a row's ⋯ › Activity in a library table;
+- the **Activity panel** (`ActivityPanel`), a docked panel 380 wide (the page shrinks beside it; ACT-DOCK, owner Dec 17), from the title ▾ in the record's header or from a row's ⋯ › Activity in a library table;
 - the **Timeline page**, the Activity tab inside a record, with two presets: Version history and Approval chain.
 
 Don't use it for the notifications of the whole product (use Notifications), for comments on one item (use Comments), or for the approval chain people act on, with Push and notes (that is `ApprovalChainTable`, Workflow pattern). Here the approval chain is display-only history (rule 14.9).
@@ -24,7 +24,7 @@ Live at real size inside the app frame, with **Open full screen**.
 ## 3. Parts
 
 1. **Entry points.** The title ▾ in `EntityHeader` (opens the title menu, Activity first; Activity opens the panel, rule 12.1, F-28) and the row ⋯ menu in a library `DataTable` (Activity, Compare, Duplicate, Rename).
-2. **Activity panel** (`ActivityPanel`, `layout="overlay"`). Header "Activity" and ✕, the view switch, the Cooper search, then the list. One right panel at a time (rule 3.18).
+2. **Activity panel** (`ActivityPanel`, `layout="docked"` in the AppShell `panel` slot: a push panel, the content shrinks and reflows beside it, rule 3.18; ACT-DOCK, owner Dec 17). Same fill as the notification tray, slides in, ✕ closes. Header "Activity" and ✕, the view switch, the Cooper search, then the list. One right panel at a time (rule 3.18).
 3. **View switch** (`SegmentedControl` M: Version history | Approval chain). Only when the record has both: a record with no approval chain (a study) opens straight on Version history with no switch.
 4. **Cooper search** (`Search cooper`). Filters the list in place: by author, date, status or what changed. The result is the same list with fewer items, not a chat answer.
 5. **Version entry** (`VersionEntry`). Title and the Current badge, the change note, the person who made the last change, the time; the caret opens the version's full activity log; ⋯ holds Compare, Duplicate, Rename and Restore.
@@ -63,7 +63,7 @@ Live at real size inside the app frame, with **Open full screen**.
 
 ## 7. Narrow screens
 
-- The Activity panel is 380 wide and opens over the content at every width; on a narrow screen it fills the width inside the float inset (343 at 375).
+- The Activity panel is 380 wide and docked: from md (1024) up the content shrinks beside it. Below md it does what every push panel does (rule 3.18): it sits over the end of the content, never wider than the content area.
 - The Timeline page column is at most 640 wide (a readable list) and fills the width below that.
 - At 375 the library table scrolls sideways inside its card (rule 3.22); the page doesn't.
 
@@ -97,7 +97,7 @@ Live at real size inside the app frame, with **Open full screen**.
 
 - 12.1 (the title ▾ opens the title menu; its Activity item opens the Activity panel), 3.18 (one right panel at a time)
 - 14.9 (`ApprovalChain` is display-only history; the chain people act on is `ApprovalChainTable`)
-- 3.18 (over panels), 9.17 (focus on open), 8.24 (confirm only what can't be undone), 8.28 (percentage changes in points), 8.32 (numbers formatted at render), 8.40 (Oxford comma), 2.9 (sentence case)
+- 3.18 (push panels; one right panel at a time), 9.17 (focus on open), 8.24 (confirm only what can't be undone), 8.28 (percentage changes in points), 8.32 (numbers formatted at render), 8.40 (Oxford comma), 2.9 (sentence case)
 
 ## 12. Related and later
 

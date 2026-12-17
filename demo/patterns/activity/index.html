@@ -211,7 +211,7 @@ const viewsFor = (value, onChange) => <IFS.SegmentedControl size="s" iconOnly ar
   options={[{ value: 'map', iconLeft: 'node-map', label: 'Framework map' }, { value: 'compare', iconLeft: 'compare', label: 'Compare' }]} />;
 
 // ── screens ──
-function Library({ rows, setRows, h, nav, openActivity, actions }) {
+function Library({ rows, setRows, h, nav, openActivity, actions, panel }) {
   const rowActions = (r, api) => [
     { label: 'Activity', icon: 'users-group', onClick: () => openActivity(r.id) },
     { label: 'Compare', icon: 'compare', disabled: r.versions.length < 2, reason: 'This framework has no earlier version to compare with yet', onClick: () => go(`compare-${r.id}`) },
@@ -219,7 +219,7 @@ function Library({ rows, setRows, h, nav, openActivity, actions }) {
     { label: 'Duplicate', icon: 'duplicate', onClick: () => actions.duplicate(r, r.versions[0]) },
     { label: 'Rename', icon: 'system-edit-rename', onClick: api.rename },
   ];
-  return <IFS.AppShell height={h} title="Strategy frameworks" module="Value" navBar={nav} sideNav={SIDE}
+  return <IFS.AppShell height={h} panel={panel} title="Strategy frameworks" module="Value" navBar={nav} sideNav={SIDE}
     cooper={{ prompts: ['Which frameworks wait on my approval?', 'What changed in the active framework?'], onPrompt: l => toast(`Asked Cooper: ${l}`) }}>
     <div className="page" style={{ maxWidth: 'calc(var(--layout-max-content-width-wide) + 2 * var(--layout-page-margin))' }}>
       <IFS.DataTable variant="standard" rows={rows} onRowsChange={setRows} defaultSort={{ key: 'modified', dir: 'desc' }}
@@ -239,10 +239,10 @@ function Library({ rows, setRows, h, nav, openActivity, actions }) {
   </IFS.AppShell>;
 }
 
-function Framework({ r, readOnly, h, nav, openActivity, actions, setRestore }) {
+function Framework({ r, readOnly, h, nav, openActivity, actions, setRestore, panel }) {
   const draft = r.status.label === 'Draft';
   const status = readOnly ? <IFS.Indicator type="archive" size="xs">{`${readOnly.title} · Read-only`}</IFS.Indicator> : <IFS.Indicator type={r.status.type} size="xs">{r.status.label}</IFS.Indicator>;
-  return <IFS.AppShell height={h} title={r.name} module="Value" navBar={nav}
+  return <IFS.AppShell height={h} panel={panel} title={r.name} module="Value" navBar={nav}
     header={<>
       <IFS.EntityHeader title={r.name} id={r.id.toUpperCase()} onBack={() => (readOnly ? go(`framework-${r.id}`) : go('library'))}
         backLabel={readOnly ? `Back to ${(r.versions.find(v => v.current) || {}).title || 'the current version'}` : 'Back to Strategy frameworks'}
@@ -271,9 +271,9 @@ function Framework({ r, readOnly, h, nav, openActivity, actions, setRestore }) {
   </IFS.AppShell>;
 }
 
-function Compare({ r, h, nav, openActivity, baseline, setBaseline }) {
+function Compare({ r, h, nav, openActivity, baseline, setBaseline, panel }) {
   const cur = (r.versions.find(v => v.current) || r.versions[0] || { title: 'Current' }).title;
-  return <IFS.AppShell height={h} title={`${r.name} · Compare`} module="Value" navBar={nav}
+  return <IFS.AppShell height={h} panel={panel} title={`${r.name} · Compare`} module="Value" navBar={nav}
     header={<IFS.EntityHeader title={r.name} id={r.id.toUpperCase()} onBack={() => go('library')} backLabel="Back to Strategy frameworks" titleMenu={titleMenu(r.name, () => openActivity(r.id))}
       status={<IFS.Indicator type={r.status.type} size="xs">{r.status.label}</IFS.Indicator>}
       views={viewsFor('compare', v => v === 'map' && go(`framework-${r.id}`))} actions={<IFS.CooperChip />} />}
@@ -302,7 +302,7 @@ const INV_STAGES = [
     { ...appr('pn', 'pn', 'Strategy lead', 'awaiting'), replaced: { name: 'Chris Ford', avatar: { initials: 'CF', type: 'blue' } } /* F-23 A: Priya replaced Chris */ }] },
   { id: 'exec', label: 'Executive review', steps: [appr('ig', 'ig', 'Executive sponsor', 'empty')] },
 ];
-function TimelinePage({ h, nav, openActivity }) {
+function TimelinePage({ h, nav, openActivity, panel }) {
   const [tab, setTab] = useState('activity');
   const [preset, setPreset] = useState(() => (/~approvals/.test(location.hash) ? 'approvals' : 'versions'));
   const tabs = [{ value: 'overview', label: 'Overview' }, { value: 'alternatives', label: 'Alternatives', count: 2 }, { value: 'spend', label: 'Spend forecast' },
@@ -312,7 +312,7 @@ function TimelinePage({ h, nav, openActivity }) {
     { label: 'Duplicate', icon: 'duplicate', onClick: () => toast(`Duplicated ${v.title} as a new draft investment`) },
     ...(v.badge ? [] : [{ label: 'Restore', icon: 'arrow-up', onClick: () => toast(`${v.title} restored as a new draft`, { description: 'The original history is unchanged.' }) }]),
   ]} /> }));
-  return <IFS.AppShell height={h} title="North substation upgrade · Activity" module="Plan" navBar={nav}
+  return <IFS.AppShell height={h} panel={panel} title="North substation upgrade · Activity" module="Plan" navBar={nav}
     header={<IFS.EntityHeader title="North substation upgrade" id="INV-2207" onBack={() => toast('Back to Investments')} backLabel="Back to Investments"
       titleMenu={titleMenu('North substation upgrade', () => openActivity('inv'))} status={<IFS.Indicator type="warning" size="xs">Pending approval</IFS.Indicator>}
       center={<IFS.StageProgress current={3} steps={['Initial', 'Long term planning', 'Short term planning', 'Approve'].map(label => ({ label }))} />}
@@ -361,24 +361,17 @@ function App() {
     duplicate: (r, v) => { const c = newDraft(`Copy of ${r.name}`, v, `Duplicated from ${r.name}${v ? ` · ${v.title}` : ''}.`); toast(`Duplicated as “${c.name}”`, { description: 'A new framework in Draft' }); },
     restore: (r, v) => { newDraft(`${r.name} (restored ${v.title})`, v, `Restored from ${v.title}.`); toast(`${v.title} restored as a new draft`, { description: 'The original history is unchanged.' }); },
   };
-  const nav = <Nav stage={route.s === 'timeline' ? 'plan' : 'value'} onSettings={() => setSettings(true)} />;
-  const r = fw(route.id);
-  const readOnly = route.ver ? r.versions.find(v => v.id === route.ver && !v.current) || null : null;
-  let screen;
-  if (route.s === 'framework') screen = <Framework r={r} readOnly={readOnly} h={vh} nav={nav} openActivity={setPanelFor} actions={actions} setRestore={v => setRestore({ r, v })} />;
-  else if (route.s === 'compare') screen = <Compare r={r} h={vh} nav={nav} openActivity={setPanelFor} baseline={baseline} setBaseline={setBaseline} />;
-  else if (route.s === 'timeline') screen = <TimelinePage h={vh} nav={nav} openActivity={setPanelFor} />;
-  else screen = <Library rows={rows} setRows={setRows} h={vh} nav={nav} openActivity={setPanelFor} actions={actions} />;
-
   // The Activity panel for the investment on the Timeline page reuses the page's data.
   const invRecord = { id: 'inv', name: 'North substation upgrade',
     versions: INV_VERSIONS.map((v, i) => ({ id: v.key, title: v.title, current: i === 0, description: v.description, author: v.author.avatar, time: v.time, dateTime: v.dateTime,
       activity: v.activity.map(a => ({ id: a.key, name: a.title, avatar: a.avatar, type: a.badge === 'Comment' ? 'comment' : a.badge === 'Action' ? 'action' : 'auto-action', role: a.subtitle, text: a.children, time: a.time, dateTime: a.dateTime })) })),
     approvals: INV_STAGES.flatMap(s => s.steps) };
   const pr = panelFor === 'inv' ? invRecord : panelFor && fw(panelFor);
-  return <div className="app">
-    {screen}
-    {pr && <IFS.ActivityPanel key={pr.id} layout="overlay" open onOpenChange={o => !o && setPanelFor(null)} recordLabel={pr.id === 'inv' ? 'investment' : 'framework'}
+  const nav = <Nav stage={route.s === 'timeline' ? 'plan' : 'value'} onSettings={() => setSettings(true)} />;
+  const r = fw(route.id);
+  const readOnly = route.ver ? r.versions.find(v => v.id === route.ver && !v.current) || null : null;
+  // ACT-DOCK (owner Dec 17): the Activity panel is docked (a push panel in the AppShell panel slot): the page shrinks beside it
+  const panel = pr ? <IFS.ActivityPanel key={pr.id} layout="docked" open onOpenChange={o => !o && setPanelFor(null)} recordLabel={pr.id === 'inv' ? 'investment' : 'framework'}
       versions={pr.versions} onVersionsChange={vs => setRows(rs => rs.map(x => (x.id === pr.id ? { ...x, versions: vs } : x)))}
       approvals={pr.approvals}
       onOpenVersion={v => { setPanelFor(null); if (pr.id === 'inv') { toast(`${v.title} opened read-only`); return; }
@@ -391,7 +384,15 @@ function App() {
         // Undo puts the old name back on that version (rule 8.24: reversible, so Undo, no confirmation)
         setRows(rs => rs.map(x => (x.id === pr.id ? { ...x, versions: x.versions.map(y => (y.id === v.id ? { ...y, title: prev } : y)) } : x)));
         toast(`Name changed back to “${prev}”`);
-      } } })} />}
+      } } })} /> : null;
+  let screen;
+  if (route.s === 'framework') screen = <Framework r={r} readOnly={readOnly} h={vh} panel={panel} nav={nav} openActivity={setPanelFor} actions={actions} setRestore={v => setRestore({ r, v })} />;
+  else if (route.s === 'compare') screen = <Compare r={r} h={vh} panel={panel} nav={nav} openActivity={setPanelFor} baseline={baseline} setBaseline={setBaseline} />;
+  else if (route.s === 'timeline') screen = <TimelinePage h={vh} panel={panel} nav={nav} openActivity={setPanelFor} />;
+  else screen = <Library rows={rows} setRows={setRows} h={vh} panel={panel} nav={nav} openActivity={setPanelFor} actions={actions} />;
+
+  return <div className="app">
+    {screen}
     <IFS.Modal open={!!restore} onOpenChange={o => !o && setRestore(null)} size="s" title="Restore this version?"
       secondaryAction={{ label: 'Cancel', onClick: () => setRestore(null) }}
       primaryAction={{ label: 'Restore', onClick: () => { const x = restore; setRestore(null); actions.restore(x.r, x.v); } }}>

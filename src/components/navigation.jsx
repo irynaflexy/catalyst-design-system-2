@@ -936,9 +936,9 @@ function PageTop(props) {
 // (title = the page's own name; module omitted on a module's landing page); the old title comes back on unmount.
 // Panel mode (decided Nov 19, guide/rules.md 3.18): set by the panel's JOB, not the screen.
 //   push  the content shrinks beside the panel and reflows onto its own columns: the user works with the panel and the
-//         whole page together (readiness evaluation, comments, widgets, approval chain, row / record preview). Default. The full Cooper chat is over (rule 3.18).
+//         whole page together (readiness evaluation, comments, widgets, approval chain, row / record preview, activity). Default. The full Cooper chat is over (rule 3.18).
 //   over  the panel sits over the right of the content, no scrim, the page stays usable: the panel is the focus and the page
-//         is context (evidence chain, activity). Outside click and Esc call onPanelClose.
+//         is context (evidence chain; the activity panel is push since ACT-DOCK, Dec 17). Outside click and Esc call onPanelClose.
 //   panelMode beats the panel component's own default (Component.panelMode); below md (1024) push falls back to over:
 //   the panel starts collapsed to its rail and expands over the content.
 // Side nav below md: starts as a rail and expands over the content; outside click and Esc collapse it again.

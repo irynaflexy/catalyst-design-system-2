@@ -196,9 +196,9 @@ export default IFS_GALLERY;
   const PROMPTS = ['Walk me through this framework', 'What hasn’t been updated in a while?'];
   const MAP_NODES = [['enterprise-goal', 'Enterprise goals', 5], ['value-framework', 'Value Framework v12'], ['strategic-objective', 'Strategic objectives', 5], ['value-model', 'Value models', 7], ['measure', 'Measures', 29]];
 
-  function FrameworkMap({ title, status, draft, onBack, onActivity, onDuplicate }) {
+  function FrameworkMap({ title, status, draft, onBack, onActivity, onDuplicate, panel }) {
     return (
-      <IFS.AppShell height={900} navBar={NAV} sideNav={SIDE}
+      <IFS.AppShell height={900} navBar={NAV} sideNav={SIDE} panel={panel}
         header={<>
           <div style={{ position: 'relative' }}>
             <IFS.EntityHeader title={title} onBack={onBack} backLabel="Back to Value frameworks" titleMenu={[{ label: 'Activity', icon: 'users-group', onClick: onActivity }, { divider: true },
@@ -235,8 +235,22 @@ export default IFS_GALLERY;
         IFS.snackbar({ message: `Duplicated as “${copy.name}”. New framework in Draft.` });
       },
     };
+    const pr = panelFor && fw(panelFor);
+    // ACT-DOCK (owner Dec 17): docked in each screen's AppShell panel slot, so the page shrinks beside it
+    const apPanel = pr ? <ActivityPanel key={pr.id} layout="docked" open onOpenChange={o => !o && setPanelFor(null)} defaultExpanded={expanded} defaultView={view}
+          versions={pr.versions} onVersionsChange={vs => setRows(rows.map(x => (x.id === pr.id ? { ...x, versions: vs } : x)))}
+          approvals={pr.approvals}
+          onOpenVersion={v => { setPanelFor(null); setScreen({ kind: 'map', fw: pr.id, readOnly: v.current ? null : v.title }); }}
+          onCompare={(v, base) => go.compare(pr, pr.id === 'f1' ? (v.current ? 'v3' : v.id) : 'best')}
+          onDuplicate={v => go.duplicate(pr, v)}
+          onRestore={v => {
+            const copy = { id: `r${Date.now()}`, name: `${pr.name} (restored ${v.title})`, status: { type: 'gray', label: 'Draft' }, stage: 'Input', modified: new Date(), by: { name: 'J. Parker', initials: 'JP', type: 'black' },
+              versions: [{ ...v, id: 'n1', title: 'Version 1', current: true, description: `Restored from ${v.title}.`, activity: [] }], approvals: [] };
+            setRows([copy, ...rows]); setPanelFor(null); setScreen({ kind: 'map', fw: copy.id, draft: true });
+            IFS.snackbar({ message: `${v.title} restored as a new draft. The original history is unchanged.` });
+          }} /> : null;
     const library = (
-      <IFS.AppShell height={900} navBar={NAV} sideNav={SIDE} cooper={{ prompts: PROMPTS }}>
+      <IFS.AppShell height={900} navBar={NAV} sideNav={SIDE} panel={apPanel} cooper={{ prompts: PROMPTS }}>
         <IFS.Stack gap="500" style={{ padding: 'var(--space-300)' }}>
           <IFS.DataTable variant="standard" rows={rows} onRowsChange={setRows} defaultSort={{ key: 'modified', dir: 'desc' }}
             pageTop={{ title: 'Strategy framework', actions: <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button> }}
@@ -258,11 +272,11 @@ export default IFS_GALLERY;
       const r = fw(screen.fw);
       body = <FrameworkMap title={r.name} draft={screen.draft || r.status.label === 'Draft'}
         status={screen.readOnly ? { type: 'archive', label: `${screen.readOnly} · Read-only` } : r.status}
-        onBack={() => setScreen({ kind: 'library' })} onActivity={() => setPanelFor(r.id)} onDuplicate={() => go.duplicate(r, r.versions[0])} />;
+        onBack={() => setScreen({ kind: 'library' })} onActivity={() => setPanelFor(r.id)} onDuplicate={() => go.duplicate(r, r.versions[0])} panel={apPanel} />;
     } else if (screen.kind === 'compare') {
       const r = fw(screen.fw); const curName = (r.versions.find(v => v.current) || r.versions[0]).title;
       body = (
-        <IFS.AppShell height={900} navBar={NAV} sideNav={SIDE}
+        <IFS.AppShell height={900} navBar={NAV} sideNav={SIDE} panel={apPanel}
           header={<IFS.EntityHeader title={r.name} onBack={() => setScreen({ kind: 'library' })} backLabel="Back to Value frameworks" onTitleMenu={() => setPanelFor(r.id)}
             status={<IFS.Indicator type={r.status.type} size="xs">{r.status.label}</IFS.Indicator>}
             views={<IFS.SegmentedControl size="s" value="compare" onChange={v => v !== 'compare' && setScreen({ kind: 'map', fw: r.id })}
@@ -276,22 +290,9 @@ export default IFS_GALLERY;
         </IFS.AppShell>
       );
     }
-    const pr = panelFor && fw(panelFor);
     return (
       <Screen>
         {body}
-        {pr && <ActivityPanel key={pr.id} layout="contained" open onOpenChange={o => !o && setPanelFor(null)} defaultExpanded={expanded} defaultView={view}
-          versions={pr.versions} onVersionsChange={vs => setRows(rows.map(x => (x.id === pr.id ? { ...x, versions: vs } : x)))}
-          approvals={pr.approvals}
-          onOpenVersion={v => { setPanelFor(null); setScreen({ kind: 'map', fw: pr.id, readOnly: v.current ? null : v.title }); }}
-          onCompare={(v, base) => go.compare(pr, pr.id === 'f1' ? (v.current ? 'v3' : v.id) : 'best')}
-          onDuplicate={v => go.duplicate(pr, v)}
-          onRestore={v => {
-            const copy = { id: `r${Date.now()}`, name: `${pr.name} (restored ${v.title})`, status: { type: 'gray', label: 'Draft' }, stage: 'Input', modified: new Date(), by: { name: 'J. Parker', initials: 'JP', type: 'black' },
-              versions: [{ ...v, id: 'n1', title: 'Version 1', current: true, description: `Restored from ${v.title}.`, activity: [] }], approvals: [] };
-            setRows([copy, ...rows]); setPanelFor(null); setScreen({ kind: 'map', fw: copy.id, draft: true });
-            IFS.snackbar({ message: `${v.title} restored as a new draft. The original history is unchanged.` });
-          }} />}
       </Screen>
     );
   }

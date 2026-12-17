@@ -162,3 +162,4 @@ Kit differs from the DS (component, skipped, for the DS team):
 ### Applied Dec 16 (kit 2.1.1)
 - F-22 (P-2), F-23 (P-3), F-24 (P-4), F-28 (P-8) applied; K9 (P-1) and F-26 (P-6) came with the kit. The "Not in DS" box is gone.
 - Still open: P-5 (Restore vs Duplicate), P-7 (Compare for investments), P-9 (Timeline page interpretation).
+- ACT-DOCK (owner Dec 17): the Activity panel is docked now (`layout="docked"` in the AppShell `panel` slot, role complementary, no outside-click close). The focus-on-open item above still needs a re-check in that layout.
