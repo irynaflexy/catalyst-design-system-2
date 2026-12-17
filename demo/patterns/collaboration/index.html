@@ -130,12 +130,15 @@ function FrameworkScreen({ height }) {
   return <Shell height={height} title="Network value framework"
     header={<>
       <IFS.EntityHeader title="Network value framework" id="VF-0312" onBack={() => go('library')} backLabel="Back to Value frameworks"
-        status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
+        titleMenu={[{ label: 'Activity', onClick: () => say('Activity is its own pattern') },
+          // Follow lives in the title menu, not as a button of its own (api.md: FollowButton only inside other components; P-5)
+          { label: following ? 'Unfollow' : 'Follow', onClick: () => { const f = !following; setFollowing(f);
+            say(f ? 'Following Network value framework' : 'Stopped following Network value framework', { description: f ? 'You get its updates in your notifications.' : undefined }); } }]}
+        status={<IFS.Indicator type="neutral" size="xs">Draft</IFS.Indicator>}
         center={<IFS.StageProgress current={1} steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} />}
         actions={<>
-          <IFS.FollowButton following={following} onChange={f => { setFollowing(f); say(f ? 'Following Network value framework' : 'Stopped following Network value framework', { description: f ? 'You get its updates in your notifications.' : undefined }); }} />
           <IFS.CollaboratorsMenu controller={collab} open={open} onOpenChange={setOpen} />
-          <IFS.CommentButton onClick={() => say('Comments: see the Comments prototype', { primaryAction: { label: 'Open', onClick: () => { location.href = '../comments/index.html'; } } })} />
+          <IFS.CommentButton onClick={() => say('Comments: see the Comments prototype', { primaryAction: { label: 'Open Comments prototype', onClick: () => { location.href = '../comments/index.html'; } } })} />
         </>}
         primaryAction={<IFS.Button type="primary" size="s" onClick={() => say('Review is the Workflow pattern')}>Review</IFS.Button>} />
       <div data-strip><IFS.CanvasColumns columns={COLS} /></div>
@@ -191,7 +194,8 @@ function InviteScreen({ height }) {
   const me = { ...SK, avatar: SK.avatar };
   return <Shell height={height} title="Fleet renewal framework" user={me}
     header={<IFS.EntityHeader title="Fleet renewal framework" id="VF-0298" onBack={() => go('library')} backLabel="Back to Value frameworks"
-      status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>} />}>
+      titleMenu={[{ label: 'Activity', onClick: () => say('Activity is its own pattern') }]}
+      status={<IFS.Indicator type="neutral" size="xs">Draft</IFS.Indicator>} />}>
     <div className="ifs-page">
       <IFS.Stack gap="page-gap">
         <p className="t-body-m-regular soft">Morgan Lee invited you as an editor, 2 days ago. You reach this page from the invitation notification, the reminder email or the Collaboration badge in the list.</p>
