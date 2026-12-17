@@ -76,6 +76,16 @@ const CATALOG = [
     render: () => <IFS.ColumnChart format={money} height={220} valueLabel="Capex" data={[{ label: 'Q1', value: 0.5e6 }, { label: 'Q2', value: 0.9e6 }, { label: 'Q3', value: 1.2e6 }, { label: 'Q4', value: 0.7e6 }]} /> },
 ];
 
+// What Cooper changes when asked to edit a widget (sample: made up).
+const EDITS = {
+  forecast: { ask: 'Change the “Yearly forecast” widget to show capital and opex separately',
+    done: 'Done: the “Yearly forecast” widget now shows capital and opex for each year. Undo is in the toast.',
+    render: () => <IFS.StackedColumnChart format={money} height={220} data={forecast.map(f => ({ label: f.label, capital: f.value * 0.7, opex: f.value * 0.3 }))} series={[{ key: 'capital', label: 'Capital' }, { key: 'opex', label: 'Opex' }]} /> },
+  value: { ask: 'Change the “Investment value by measure” widget to show the top 3 measures only',
+    done: 'Done: the “Investment value by measure” widget now shows the top 3 measures. Undo is in the toast.',
+    render: () => <IFS.BarChart data={valueBy.slice(0, 3)} valueLabel="Value" format={money} labelWidth={120} height={220} /> },
+};
+
 const REPORT_WIDGETS = {
   summary: { kind: 'text', title: 'Summary', render: () => <Text>Portfolio value rose 3.6% this edition. Wildfire work leads the gain; one executing investment needs a review.</Text> },
   metrics: { kind: 'metrics', title: 'Metrics', render: () => <IFS.Card kind="stat" cards={[
@@ -108,8 +118,21 @@ function Dashboard({ empty, onSettings }) {
   const chat = useRef(null);
   const [cooper, setCooper] = useState('closed');
   const [draft, setDraft] = useState(true);
-  const editWithCooper = title => () => { chat.current && chat.current.send(`Change the “${title}” widget to show capital and opex separately`); };
-  const withCooper = w => Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v.kind === 'metrics' ? v : { ...v, onEditWithCooper: editWithCooper(v.title) }]));
+  // Edit with Cooper (flow "Edit widget"): Cooper's chat opens on the widget, Cooper changes the widget on the board,
+  // and a toast with Undo says what changed. Undo puts the old widget back (rule 8.60: the user stays in control).
+  const pending = useRef(null);
+  const editWithCooper = (id, title) => () => {
+    pending.current = { id, title };
+    setCooper(c => (c === 'closed' ? 'bar' : c));
+    setTimeout(() => chat.current && chat.current.send(EDITS[id] ? EDITS[id].ask : `Edit the “${title}” widget`), 0);
+  };
+  const applyEdit = (id, title) => {
+    const edit = EDITS[id]; if (!edit) return;
+    let before;
+    setWidgets(w => { before = w[id]; return { ...w, [id]: { ...w[id], title: edit.title || w[id].title, render: edit.render } }; });
+    IFS.toast({ title: `Cooper updated the “${title}” widget`, secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => setWidgets(w => ({ ...w, [id]: before })) } });
+  };
+  const withCooper = w => Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v.kind === 'metrics' ? v : { ...v, onEditWithCooper: editWithCooper(k, v.title) }]));
   const [widgets, setWidgets] = useState(() => withCooper(empty ? {} : BASE));
   const [layout, setLayout] = useState(empty ? { sections: [{ id: 'page', rows: [] }] }
     : { sections: [{ id: 'page', rows: [{ id: 'r0', items: ['metrics'], widths: null }, { id: 'r1', items: ['details', 'summary'], widths: null }, { id: 'r2', items: ['forecast', 'value'], widths: null }] }] });
@@ -119,7 +142,7 @@ function Dashboard({ empty, onSettings }) {
   const seq = useRef(0);
   useEffect(() => { if (!drawer) return; const k = e => { if (e.key === 'Escape') setDrawer(false); }; document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [drawer]); // Esc closes the drawer (the drawer doesn't do it itself, P-6)
   const E = IFS.widgetLayoutEngine(widgets);
-  const define = it => setWidgets(w => ({ ...w, [it.id]: { kind: it.kind, title: it.title, bare: it.bare, render: it.render, onEditWithCooper: editWithCooper(it.title) } }));
+  const define = it => setWidgets(w => ({ ...w, [it.id]: { kind: it.kind, title: it.title, bare: it.bare, render: it.render, onEditWithCooper: editWithCooper(it.id, it.title) } }));
   const add = it => {
     const prev = { layout, catalog };
     define(it);
@@ -186,9 +209,15 @@ function Dashboard({ empty, onSettings }) {
       <div className="drawer-at"><WidgetsDrawer open onOpenChange={setDrawer} items={catalog} onAdd={add} onGrab={grab} style={{ blockSize: '100%' }} /></div>
     </>}
     <div className="cooper-host"><CooperChat size={cooper} onSizeChange={setCooper} apiRef={chat} defaultMode="text"
-      answer={q => ({ steps: ['Reading the widget data', 'Choosing a chart'], title: 'Widget change',
-        text: /widget/i.test(q) ? 'I can split this chart into capital and opex. Changing a widget from the chat isn’t built yet, so nothing on the board has changed.' : 'A stacked column chart of risk by driver would fit the empty space in the last row. Open Widgets to add one.',
-        sources: [{ label: 'Investment forecast, version 3' }], followUps: ['Which widgets are out of date?'] })} /></div>
+      answer={q => {
+        const p = pending.current; pending.current = null;
+        if (p && EDITS[p.id]) {
+          setTimeout(() => applyEdit(p.id, p.title), 2400); // the board changes when Cooper's answer is done
+          return { steps: ['Reading the widget data', 'Changing the widget'], title: `Edit “${p.title}”`, text: EDITS[p.id].done, sources: [{ label: 'Investment forecast, version 3' }], followUps: ['Which widgets are out of date?'] };
+        }
+        if (p) return { steps: ['Reading the widget'], title: `Edit “${p.title}”`, text: 'What should change in this widget: the data it shows, the chart type, or the period?', followUps: ['Show the last 3 years only', 'Show it as a table'] };
+        return { steps: ['Reading the overview', 'Choosing a chart'], title: 'Chart suggestion', text: 'A stacked column chart of risk by driver would fit the empty space in the last row. Open Widgets to add one.', sources: [{ label: 'Investment forecast, version 3' }], followUps: ['Which widgets are out of date?'] };
+      }} /></div>
     </>
   );
 }

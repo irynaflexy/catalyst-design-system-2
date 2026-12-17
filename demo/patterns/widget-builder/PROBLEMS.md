@@ -146,4 +146,37 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#dashboard`, 
 - P-3 is confirmed (forward Tab never reaches ⋯) and can move from "not checked" to a known fail.
 - P-12 "focus order after the drawer closes": focus never enters the drawer, so add the drawer focus finding above.
 
-Fix the 7 items now?
+## Decided (Dec 17)
+
+Built as the rules and the design say (the kit and `guide/rules.md` win over Figma; Figma decides behaviour where the rules are silent).
+
+**P-8 · Edit with Cooper · Built at pattern level (design).** The flow "Edit widget": Cooper's chat opens on the widget ("Edit “Yearly forecast”"), Cooper changes the widget on the board, and the toast "Cooper updated the “Yearly forecast” widget" offers Undo, which puts the old widget back. In the prototype Yearly forecast splits into capital and opex, and Investment value by measure keeps the top 3; other widgets get Cooper's question ("the data, the chart type, or the period?"). No Keep / Discard step: the design applies the change and offers Undo. Rule 8.60 asks for a confirm before Cooper changes data or reaches people; here the person asked for this exact change with Edit with Cooper, and it changes only how the widget shows the data, so it follows the rule's "after acting" part: one line in the chat and a toast with Undo. For the DS team to confirm. The flow's copper ring on the changed widget for 5 s is not built: see P-15.
+
+**P-11 · Draft-only edit · Kept.** Read-only shows the info strip "This investment is active" with Create draft; the flow has no other wording.
+
+**P-2 · Drag from the whole header · Skipped (component).** Rule 10.x (Nov 25) decides the whole header; the flow (older) says only ⋮⋮ starts a drag; the `WidgetFrame` code drags from ⋮⋮. Needs `grabProps` on the header: component change, on hold.
+
+## Fixed from the Alloy check (Dec 17)
+
+All "To fix" items above: pie slices take the categorical slots (no family names); Draft is a neutral Indicator; "FY27–FY28"; toast titles are 2–5 words with the rest as description ("Investment published" + "The layout is read-only now."); Oxford commas; "isn’t"; stat values formatted at render with `IFS.format`; "Tier changes" → "Planning group changes" (word list, rule 8.43); "301 gained, 402 lost" without the middle dot.
+
+## Skipped: needs a component change
+
+Component changes are on hold this round. Logged, not worked around: P-1 (one-column reflow below md; shown as a "Not in DS" note), P-2 (drag from the whole header), P-3 and the WidgetBoard tab-order finding (⋯ unreachable by forward Tab), P-4 (submenu caret), P-5 (toast over the Widgets button and under the drawer), P-6 (drawer Esc; the prototype adds its own), P-7 (drawer previews), P-9 (no rule for widget states), P-10 (no board-level empty slot), the drawer focus finding, and "Ask Cooper about this widget" with the same name on every widget.
+
+**P-13 · Share · Backlog (scope).** The flow opens "Share layout with users" (people list with checkboxes, Cancel / Share); the kit's ⋯ Share copies a link. Sharing is Backlog in the scope ("Personal or several saved dashboards; sharing"), so the kit behaviour stays.
+
+**P-14 · Toast timing.** The flow: toasts close after 4 s, the timer pauses on hover, and after that a change is undone through Activity › Revert. For the DS team to confirm against the kit's toast timing.
+
+**P-15 · Cooper ring on a changed widget (component).** The flow marks a widget Cooper created or changed with the copper ring for 5 s. `WidgetFrame` has no `cooper` prop and `WidgetBoard` passes none, so the pattern can't show it. Suggestion: a `cooper` flag per widget in `widgets`, passed to the frame and drawn as the Cooper ring (`--border-width-emphasis`, the border-width table in rules.md).
+
+## Figma check (Dec 17)
+
+Flows (Widgets modal with search, hover, drag and add; widget actions: resize S/M/L and by drag, change position, remove, share; generate a widget and edit a widget with Cooper, by text and voice) and the "Widget resize, drag&drop — rules & states" board; the DS component page "Dashboard building" (widget library card, preview, Widgets drawer, resize list).
+
+- Matches the kit: the Widgets drawer (title, "Find a suitable widget by description" search, cards with title, description, preview and Add; drag in); ⋮⋮, Edit with Cooper and ⋯ on widget hover; ⋯ Resize S/M/L, Share, Remove; remove with Undo ("“Yearly forecast” widget removed"); the grid rules (3 columns, 1/3 · 1/2 · 2/3 · 3/3, rows of 1–3, Auto widths, last widget fills, same height in a row, charts never 1/3, metrics 3/3, blocked drops with a reason (kit: "Row is full: 3 widgets at most"; flow: "Row is full — max 3 widgets"), "Minimum / Maximum width reached", Esc cancels, insert line then drop zone after ~300 ms, Undo after a move). The kit's `WidgetBoard` implements this board.
+- Figma vs kit (kit wins, noted): drag only from ⋮⋮ (rule: whole header, P-2); widget titles in capitals (kit: sentence case, H4, rule 2.9); Share opens a people dialog (kit: copy link, P-13); the copper ring after Cooper (not in the kit, P-15).
+- Generate widget (Cooper adds a new widget from a prompt, with voice) is covered by the same Cooper chat; the prompt "Suggest a chart for the risk drivers" answers with a suggestion and points to Widgets.
+
+Checked Dec 17: axe (WCAG 2.2 A + AA) 0 issues on `#dashboard`, `#report`, `#empty` in Dark and Light, `#dashboard` at 600 and `#report` at 375, no sideways page scroll. Flows: Widgets › Add (toast with Undo), Esc closes the drawer, Edit with Cooper (change + Undo), Publish (read-only, no handles). `node tools/color-lint.mjs` and `node tools/check-direction.mjs` clean.
+
