@@ -286,6 +286,7 @@ function BarShell({ kind, label, left, showCooper = true, prompts, onPrompt, sho
 // pages with no entity float the orb instead); "explore" is deprecated until 3.0 (warns once: use MapBar).
 // Narrow widths (e.g. 600px): the left side shrinks first (the coverage bar), then the prompts hide; the FAB and buttons never get cut.
 let ctxBaseWarned = false, ctxExploreWarned = false, bottomSheetWarned = false, mapBarWarned = false;
+let ctxPromptsWarned = false;
 function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false,
   inProgress = false, coverage = 0, cooperContext = true, documents, onUpload, left, className, ...rest }) {
   if (type === 'explore') {
@@ -314,7 +315,10 @@ function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = 
       </div>
     );
   }
-  return <BarShell kind={base ? 'base' : 'documents'} label={base ? 'Cooper' : 'Context'} left={leftSide} showCooper={showCooper} prompts={prompts} onPrompt={onPrompt}
+  if (prompts.length > COOPER_FLOAT_MAX_PROMPTS && !ctxPromptsWarned && typeof console !== 'undefined') { // the same cap as CooperFloat (owner Dec 18)
+    ctxPromptsWarned = true; console.warn(`IFS.ContextBar: at most ${COOPER_FLOAT_MAX_PROMPTS} prompts; showing the first ${COOPER_FLOAT_MAX_PROMPTS} of ${prompts.length}.`);
+  }
+  return <BarShell kind={base ? 'base' : 'documents'} label={base ? 'Cooper' : 'Context'} left={leftSide} showCooper={showCooper} prompts={prompts.slice(0, COOPER_FLOAT_MAX_PROMPTS)} onPrompt={onPrompt}
     showPrompts={showPrompts} onCooper={onCooper} cooperIndicator={cooperIndicator} className={className} {...rest} />;
 }
 

@@ -83,10 +83,10 @@
 /* FIX P-15 (Dec 17): an open access / role list paints above the next rows (its select is lifted while open; each select is its own
    stacking context), and inside the glass Collaborators panel it takes the solid level 2 twin: a glass list can't blur inside a glass panel */
 .ifs-collab-row--clickable > .ifs-role-select:has(.ifs-role-select__list),.ifs-role-select:has(.ifs-role-select__list),.ifs-role-filter:has(.ifs-role-filter__list){z-index:var(--z-index-popover)}
-/* The role filter list grows to its longest role, so a role never wraps onto two lines (rows are a fixed 28 high); 10rem at least,
+/* The role filter and role select lists grow to their longest role, so a role never wraps onto two lines (rows are a fixed 28 high); 10rem at least,
    never wider than the window */
-.ifs-role-filter__list{width:max-content;min-width:10rem;max-width:calc(100vw - 2 * var(--layout-float-inset))}
-.ifs-role-filter__option > span{white-space:nowrap}
+.ifs-role-select__list,.ifs-role-filter__list{width:max-content;min-width:10rem;max-width:calc(100vw - 2 * var(--layout-float-inset))} /* Role select too (owner Dec 18) */
+.ifs-role-select__option > span,.ifs-role-filter__option > span{white-space:nowrap}
 .ifs-collab-panel :is(.ifs-role-select__list,.ifs-role-filter__list){background:var(--color-surface-elevation-1-solid);backdrop-filter:none;-webkit-backdrop-filter:none}
 .ifs-role-select__option,.ifs-role-filter__option{display:flex;align-items:center;gap:var(--space-100);box-sizing:border-box;height:var(--size-28);
   padding:var(--space-100) var(--space-200);border-radius:var(--radius-control);color:var(--color-text-soft);cursor:pointer;
@@ -101,7 +101,7 @@
 
 /* ---- RoleFilter (icon-button Secondary M + multiple-select-list-molecule) ---- */
 .ifs-role-filter{position:relative;flex:none}
-.ifs-role-filter__list{top:0;inset-inline-end:0;width:10rem}
+.ifs-role-filter__list{top:0;inset-inline-end:0} /* its width: the rule above (it used to reset to 10rem here, after it) */
 .ifs-role-filter__option{gap:var(--space-200)}
 .ifs-role-filter__option .ifs-checkbox{pointer-events:none}
 
