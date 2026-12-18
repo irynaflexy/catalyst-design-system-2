@@ -1,4 +1,0 @@
-import{I as a}from"./patterns-cooper-CmxibxQj.js";import{I as n}from"./theme-light-D2NwzUqc.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=a.find(r=>r.name==="VoiceMessageInput"),g={title:"More components/Cooper/VoiceMessageInput",component:n.VoiceMessageInput,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** voice-message-input-molecule [patterns] (67:107207)"}}}},e={name:"All variants & states",render:()=>i.render()};var s,t,o;e.parameters={...e.parameters,docs:{...(s=e.parameters)==null?void 0:s.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(o=(t=e.parameters)==null?void 0:t.docs)==null?void 0:o.source}}};const I=["AllVariants"];export{e as AllVariants,I as __namedExportsOrder,g as default};

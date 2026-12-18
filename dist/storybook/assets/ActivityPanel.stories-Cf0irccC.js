@@ -1,4 +1,0 @@
-import{I as n}from"./patterns-activity-evPBdYE4.js";import{I as i}from"./theme-light-D2NwzUqc.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const o=n.find(s=>s.name==="ActivityPanel"),v={title:"Pattern helpers/Activity & versions/ActivityPanel",component:i.ActivityPanel,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** panel-organism — Activity [patterns] (52:83780)"}}}},t={name:"All variants & states",render:()=>o.render()};var e,r,a;t.parameters={...t.parameters,docs:{...(e=t.parameters)==null?void 0:e.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(a=(r=t.parameters)==null?void 0:r.docs)==null?void 0:a.source}}};const y=["AllVariants"];export{t as AllVariants,y as __namedExportsOrder,v as default};

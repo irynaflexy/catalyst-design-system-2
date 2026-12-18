@@ -1,4 +1,0 @@
-import{I as s}from"./patterns-table-REVSlsUu.js";import{I as n}from"./theme-light-D2NwzUqc.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const c=s.find(t=>t.name==="SearchModal"),h={title:"More components/Table/SearchModal",component:n.SearchModal,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** search-modal [patterns] (95:21781)"}}}},r={name:"All variants & states",render:()=>c.render()};var e,a,o;r.parameters={...r.parameters,docs:{...(e=r.parameters)==null?void 0:e.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(o=(a=r.parameters)==null?void 0:a.docs)==null?void 0:o.source}}};const u=["AllVariants"];export{r as AllVariants,u as __namedExportsOrder,h as default};

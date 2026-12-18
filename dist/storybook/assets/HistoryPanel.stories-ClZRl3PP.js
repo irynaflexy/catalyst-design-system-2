@@ -1,4 +1,0 @@
-import{I as a}from"./patterns-cooper-CmxibxQj.js";import{I as n}from"./theme-light-D2NwzUqc.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=a.find(s=>s.name==="HistoryPanel"),y={title:"More components/Cooper/HistoryPanel",component:n.HistoryPanel,tags:["autodocs"],parameters:{docs:{description:{component:'**Figma:** history-panel-molecule "chat history" [patterns] (12:264137)'}}}},r={name:"All variants & states",render:()=>i.render()};var e,t,o;r.parameters={...r.parameters,docs:{...(e=r.parameters)==null?void 0:e.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(o=(t=r.parameters)==null?void 0:t.docs)==null?void 0:o.source}}};const A=["AllVariants"];export{r as AllVariants,A as __namedExportsOrder,y as default};

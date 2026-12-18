@@ -1,4 +1,0 @@
-import{I as o}from"./patterns-nav-bar-JMSkSDJz.js";import{I as n}from"./theme-light-D2NwzUqc.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const d=o.find(s=>s.name==="NavBar: collapsed by width"),b={title:"Pattern helpers/Nav bar/NavBar: collapsed by width",component:n["NavBar: collapsed by width"],tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** nav-bar-organism Type=Default ↔ Collapsed / Collapsed opened (3412:29453)"}}}},a={name:"All variants & states",render:()=>d.render()};var e,r,t;a.parameters={...a.parameters,docs:{...(e=a.parameters)==null?void 0:e.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(t=(r=a.parameters)==null?void 0:r.docs)==null?void 0:t.source}}};const u=["AllVariants"];export{a as AllVariants,u as __namedExportsOrder,b as default};

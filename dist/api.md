@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.1.2, generated 2026-12-17. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.1.2, generated 2026-12-18. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -2089,6 +2089,7 @@ CO-P6 A (owner Dec 17): Cooper's cursor (a user with cooper: true or user "coope
 Figma refresh Dec 9: DD-5 a person off the visible layer is parked at its edge, the pointer turned toward where they are, the name kept;
 DD-6 a cursor fades out (--motion-duration-200) when the person leaves or goes idle (`idle` on the user or the position; reduced motion:
 no fade); DD-7 "{name} joined" / "{name} left" is announced politely, gathered over a second, never on the first render.
+Dec 17: near the end or bottom edge a cursor's name tag flips to the other side of the pointer, so the layer never clips it.
 `function LiveCursors({ users = [], simulate = true, positions, interval = 1400, className, style })`
 
 ### CollaboratorsButton
@@ -2137,7 +2138,7 @@ Props: roles, value (array; empty = All) / onChange.
 **Tier:** Pattern helper
 ───────────────────────────── CollaboratorsPanel ─────────────────────────────
 Pattern component: popover-organism "Collaborators" (small popover width, 320; Nov 19, was 360) opened from CollaboratorsButton.
-Default: IN PROJECT (owner first, then joined) · AWAITING · SUGGESTED PEOPLE BY COOPER. Search "Invite by name or role…" + role filter:
+Default: IN PROJECT (owner first, then joined) · AWAITING · SUGGESTED PEOPLE BY COOPER. Search (named "Invite by name or role", placeholder "Search by name or role") + role filter:
   focused and empty → Suggested + Recently; typing → RESULTS (name or job role, filtered by role); nothing → empty-state-organism with
   suggestion chips that fill the query. Hovering a person who can be invited shows "+"; clicking opens InviteCollaboratorModal.
 Props: controller (useCollaboration), open / onOpenChange, trigger (default CollaboratorsButton), onInvite(person), onOpen(person),

@@ -1,0 +1,4 @@
+import{I as s}from"./patterns-cooper-B7Mpna72.js";import{I as n}from"./theme-light-BI8F-zi5.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const m=s.find(o=>o.name==="ChatHeader"),u={title:"More components/Cooper/ChatHeader",component:n.ChatHeader,tags:["autodocs"],parameters:{docs:{description:{component:'**Figma:** chat-header-molecule "chat header" [patterns] (12:263805)'}}}},e={name:"All variants & states",render:()=>m.render()};var r,a,t;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(t=(a=e.parameters)==null?void 0:a.docs)==null?void 0:t.source}}};const A=["AllVariants"];export{e as AllVariants,A as __namedExportsOrder,u as default};

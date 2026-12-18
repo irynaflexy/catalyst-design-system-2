@@ -1,0 +1,4 @@
+import{I as n}from"./patterns-cooper-B7Mpna72.js";import{I as s}from"./theme-light-BI8F-zi5.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const m=n.find(a=>a.name==="ConfirmDeleteCard"),C={title:"More components/Cooper/ConfirmDeleteCard",component:s.ConfirmDeleteCard,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** confirm-delete-card-molecule [patterns] (67:129201)"}}}},e={name:"All variants & states",render:()=>m.render()};var r,t,o;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(o=(t=e.parameters)==null?void 0:t.docs)==null?void 0:o.source}}};const u=["AllVariants"];export{e as AllVariants,u as __namedExportsOrder,C as default};
