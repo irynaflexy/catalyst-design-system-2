@@ -29,7 +29,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 // Screens (hash): #list (Value › Strategy frameworks: PageHeader, side nav two levels, floating Cooper)
 //                 #plan (Plan folder tree in the side nav, PageHeader, a table of investments)
 //                 #record (inside one investment: EntityHeader with StageProgress, breadcrumb, the entity's own side nav, context bar, push + over panels)
-//                 #map (Explore: map header, an over panel; no bar, MapBar retired Dec 17)
+//                 #map (Explore: the Map pattern's frame: map header, the map rail and slots, no side nav, the Cooper button only)
 //                 #settings (Settings: opened from the avatar; Profile and Display & accessibility)
 // Add ~w760 (or any width, e.g. ~w600) to the hash to see the shell in a narrower frame: #record~w760.
 // All names and numbers are made up.
@@ -273,28 +273,42 @@ const PINS = [
   { id: 'p3', name: 'Transformer T-103', x: 540, y: 200, risk: 'neutral' }, { id: 'p4', name: 'Transformer T-104', x: 700, y: 320, risk: 'danger' },
   { id: 'p5', name: 'Transformer T-105', x: 860, y: 240, risk: 'neutral' },
 ];
-const RISK = { danger: 'High risk', warning: 'Medium risk', neutral: 'Low risk' };
+const RISK = { danger: 'High risk', warning: 'Moderate risk', neutral: 'Low risk' }; // High / Moderate / Low (owner's designer, Dec 18)
+// Explore is the Map pattern's frame (Dec 18): no side nav; the map rail (Assets, Study library | Study) and the panels sit in map slots (rule 13);
+// map tools bottom start; only the Cooper button at the bottom end (no prompt chips on the map). The full flows are in the Map pattern.
 function ScreenMap({ height }) {
   const { navBar, overlays, trayOpen } = useShellChrome('explore');
-  const [view, setView] = useState({ x: 0, y: 40, zoom: 1 });
+  const [view, setView] = useState({ x: 420, y: 120, zoom: 1 }); // the pins start in the gap beside the Assets panel (rule 13.10)
   const [picked, setPicked] = useState(null);
-  const [panelOpen, setPanelOpen] = useState(true);
+  const [panel, setPanel] = useState('assets');
+  const open = id => setPanel(p => (p === id ? null : id));
   return <>
     <IFS.AppShell height={height} title="Map" module="Explore" navBar={navBar}
-      sideNav={<IFS.SideNav title="Explore" defaultCollapsed defaultValue="map" items={[{ id: 'map', label: 'Map' }, { id: 'studies', label: 'Study library' }]} onSelect={id => id !== 'map' && toast('The Study library isn’t part of this prototype')} />}
       header={<IFS.EntityHeader variant="map" search={{ placeholder: 'Search assets', onSubmit: v => toast(`Searching the map: ${v}`) }} onFilter={() => toast('Map filters')}
-        collaborators="3/5" onCollaborators={() => toast('Collaborators')} onComments={() => toast('Comments')} />}
-      panelMode="over" onPanelClose={() => setPanelOpen(false)}
-      panel={panelOpen ? <IFS.Panel title="Assets" onClose={() => setPanelOpen(false)} showEvidence={false}>
-        <IFS.Tree role="tree" aria-label="Assets" items={PINS.map(p => ({ id: p.id, label: `${p.name} · ${RISK[p.risk]}` }))} value={picked || undefined} onSelect={setPicked} />
-      </IFS.Panel> : null}
-      cooper={{ prompts: ['What drives the risk here?', 'Compare with last year'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') } /* MapBar retired (owner Dec 17): map pages float the orb and prompts */}>
-      <div className="map-wrap">
+        collaborators="3/5" onCollaborators={() => toast('Collaborators')} onComments={() => toast('Comments')} />}>
+      <div className={IFS.cx('ifs-slots map-wrap', panel && 'has-left')} data-base-map="dark">
         <IFS.CanvasBackground view={view} onViewChange={setView} aria-label="Asset map" summary={`${PINS.length} transformers, 2 at high risk`} style={{ position: 'absolute', inset: 0 }}>
-          {PINS.map(p => <div key={p.id} style={{ position: 'absolute', left: p.x, top: p.y, transform: 'translate(-50%, -100%)' }}>
+          {PINS.map(p => <div key={p.id} style={{ position: 'absolute', insetInlineStart: p.x, insetBlockStart: p.y, transform: 'translate(-50%, -100%)' }}>
             <IFS.MapPin status={p.risk} icon="asset-type-transformer" label={`${p.name}, ${RISK[p.risk]}`} selected={picked === p.id} onSelectedChange={on => setPicked(on ? p.id : null)} />
           </div>)}
         </IFS.CanvasBackground>
+        <div className="ifs-slot-tools">
+          <IFS.MapToolbar aria-label="Map panels">
+            <IFS.MapToolCluster label="Panels">
+              <IFS.MapToolButton icon="asset-structure" label="Assets" active={panel === 'assets'} onClick={() => open('assets')} />
+              <IFS.MapToolButton icon="system-library" label="Study library" onClick={() => toast('The Study library is shown in the Map pattern')} />
+              <IFS.MapToolDivider />
+              <IFS.MapToolButton icon="system-book" label="Study" disabled disabledReason="No study is open" />
+            </IFS.MapToolCluster>
+          </IFS.MapToolbar>
+        </div>
+        {panel === 'assets' && <div className="ifs-slot-left"><IFS.Panel title="Assets" onClose={() => setPanel(null)} showEvidence={false}>
+          <IFS.Tree role="tree" aria-label="Assets" items={PINS.map(p => ({ id: p.id, label: `${p.name} · ${RISK[p.risk]}` }))} value={picked || undefined} onSelect={setPicked} />
+        </IFS.Panel></div>}
+        <div className="ifs-slot-tools-bottom">
+          <IFS.MapToolbar onAction={id => toast(id === 'layers' ? 'Layers' : id === 'settings' ? 'Map display settings' : `Map: ${id}`)} onToolChange={t => t && toast('Selecting on the map is shown in the Map pattern')} />
+        </div>
+        <div className="ifs-slot-fab"><IFS.FtaButton onClick={() => toast('Opening Cooper')} indicator={false} /></div>
       </div>
     </IFS.AppShell>
     {overlays}
