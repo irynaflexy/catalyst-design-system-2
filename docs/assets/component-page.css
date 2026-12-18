@@ -150,4 +150,8 @@
 /* Anatomy on the kit's own render (charts, chat panels): pictures stacked above the list, room above each for the pins */
 .cp-anat--kit { grid-template-columns: minmax(0, 1fr); }
 .cp-anat__pics { display: flex; flex-direction: column; gap: var(--space-400); }
+.cp-anat__shot { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-400); } /* a picture and its own descriptions: side by side when they fit, else the descriptions go under it */
+.cp-anat__shot > .cp-anat__kit { flex: 0 1 auto; min-inline-size: 0; max-inline-size: 100%; }
+.cp-anat__shot > .cp-anat__list { flex: 1 1 14rem; padding-block-start: var(--space-100); } /* 14rem: the narrowest a description reads well; beside the picture it starts level with the pins */
+.cp-anat__list--side li::before { content: attr(data-n); counter-increment: none; } /* the part's own number, so a repeated part keeps it */
 .cp-anat__kit { position: relative; display: block; padding-block-start: calc(var(--size-control-xs) + 2.5rem); overflow: hidden; } /* 2.5rem: the pin line plus a little air (picture geometry) */

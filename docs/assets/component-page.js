@@ -286,6 +286,21 @@
       const num = new Map();
       spec.parts.forEach((p, i) => { const li = list && list.querySelector(`[data-part="${i}"]`); if (!found.has(i)) { if (li) li.remove(); } else num.set(i, num.size + 1); });
       const place = () => shots.forEach(s => pinIn(s.pic, s.root, s.parts.map(([i, el]) => ({ el, n: num.get(i) }))));
+      // Each picture carries its own descriptions beside it (or under it when the column is too narrow), so nobody scrolls between the
+      // pins and the list; a part shown in two pictures (the loading and empty states) is described beside both. The shared list goes.
+      if (list) {
+        shots.forEach(s => {
+          const row = document.createElement('div');
+          row.className = 'cp-anat__shot';
+          s.pic.before(row);
+          row.appendChild(s.pic);
+          const side = document.createElement('ol');
+          side.className = 'cp-anat__list cp-anat__list--side';
+          s.parts.forEach(([i]) => { const li = list.querySelector(`[data-part="${i}"]`); if (!li) return; const c = li.cloneNode(true); c.dataset.n = num.get(i); side.appendChild(c); });
+          if (side.children.length) row.appendChild(side);
+        });
+        list.remove();
+      }
       requestAnimationFrame(() => setTimeout(place, 80));
       const ro = new ResizeObserver(() => place());
       shots.forEach(s => ro.observe(s.pic));
