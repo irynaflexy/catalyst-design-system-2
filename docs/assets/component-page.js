@@ -213,7 +213,7 @@
 
   /* ---------- kit anatomy (Dec 10): charts and chat panels, pinned on the kit's own render ----------
      data-kit-anatomy = { root, parts: [{ name, sel, own }] } (gen-components.mjs KIT_ANATOMY). The main picture is the root (card or
-     panel) of the gallery example with the most parts; each part found elsewhere (own: the loading and empty states) gets its own
+     panel) of the gallery example with the most parts; each own part (the tooltip, the loading and empty states) gets its own
      picture. Parts the component doesn't have leave the list, and the rest are numbered in order. */
   const ka = document.querySelector('[data-kit-anatomy]');
   const kaEntry = ka && ((window.CATALYST_GALLERY || {})[ka.dataset.gallery] || [])[+ka.dataset.index];
@@ -266,6 +266,8 @@
       const best = roots.reduce((a, r) => (!a || score(r) > score(a) ? r : a), null);
       if (best && score(best)) {
         isolate(main, best);
+        // owner Dec 18: an own part inside the main picture (the tooltip covers the chart) is hidden there and gets its own picture.
+        spec.parts.forEach(p => { if (p.own) best.querySelectorAll(p.sel).forEach(el => { el.style.display = 'none'; }); });
         const ps = spec.parts.map((p, i) => i).filter(i => !spec.parts[i].own && best.querySelector(spec.parts[i].sel));
         ps.forEach(i => found.add(i));
         shots.push({ pic: main, root: best, parts: ps.map(i => [i, best.querySelector(spec.parts[i].sel)]) });
