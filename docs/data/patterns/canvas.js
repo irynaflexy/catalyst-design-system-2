@@ -26,7 +26,7 @@ window.CATALYST_PAGE = (function () {
   const tools = h('div', { style: { position: 'absolute', insetInlineStart: 'var(--space-400)', insetBlockEnd: 'var(--space-400)', display: 'flex', alignItems: 'flex-end', gap: 'var(--space-200)' } },
     h(I.ValueMapButton, { type: 'shape', onFit: noop, onExpand: noop, onCollapse: noop }),
     h(I.ToolGroup, { label: 'Zoom', items: [{ value: 'in', icon: 'system-plus', label: 'Zoom in' }, { value: 'out', icon: 'system-minus', label: 'Zoom out' }] }));
-  const map = () => box('22rem', h(I.CanvasBackground, { 'aria-label': 'Canvas', summary: '4 nodes in 3 columns: Cost savings links to Operating cost and Energy use; Operating cost links to Fleet renewal.', overlay: tools },
+  const map = () => box('22rem', h(I.CanvasBackground, { fixed: true /* the example stays still, as the Sankey, so nothing pans out of view */, 'aria-label': 'Canvas', summary: '4 nodes in 3 columns: Cost savings links to Operating cost and Energy use; Operating cost links to Fleet renewal.', overlay: tools },
     h(I.CanvasConnector, { from: { x: 240, y: 99 }, to: { x: 300, y: 59 } }),
     h(I.CanvasConnector, { from: { x: 240, y: 99 }, to: { x: 300, y: 159 }, highlighted: true }),
     h(I.CanvasConnector, { from: { x: 500, y: 159 }, to: { x: 560, y: 159 }, highlighted: true }),
@@ -72,7 +72,7 @@ window.CATALYST_PAGE = (function () {
           text: 'One heading per column with the zoom ruler; a column that folds has one Expand / Collapse toggle on its heading.',
           render: () => h(Strip) },
         { name: 'Canvas with nodes', code: '<IFS.CanvasBackground summary="…" overlay={<controls />}>\n  <IFS.NodeCard … />  <IFS.CanvasConnector from={…} to={…} highlighted />\n</IFS.CanvasBackground>',
-          text: 'Nodes in columns on the dotted ground, joined by connectors; the selected node’s path is highlighted and the rest dims. Drag to pan, Ctrl or ⌘ and the wheel to zoom.',
+          text: 'Nodes in columns on the dotted ground, joined by connectors; the selected node’s path is highlighted and the rest dims. On a screen the canvas pans and zooms; this example stays still and fits, so every node stays in view.',
           render: () => map() },
         { name: 'Node types', code: 'type="enterprise-goal" · "value-framework" · "strategic-objective" · "value-model" · "measure" · "subnode" · "document"',
           text: 'One type per column: five coloured types for the levels, a neutral subnode and a linked document.',

@@ -416,6 +416,7 @@ const CANVAS_PROBE_SKIP = "[aria-modal=true], .ifs-modal-layer, .ifs-overlay, .i
 // Entering comment mode is announced. Wheel and pinch still pan and zoom.
 // fixed: a still canvas, for a small example that must keep its content in view (docs, an empty state, a picture in a panel): no drag, wheel,
 // pinch or arrow-key pan or zoom, the wheel scrolls the page as usual, and it isn't a focus stop or an application (a labelled group).
+// It keeps its content in view: as drawn when it fits, scaled down from the top start corner when it is wider or taller than the canvas.
 function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zoom: 1 }, onViewChange, minZoom = 0.25, maxZoom = 2,
   children, overlay, apiRef, summary, commentMode, onCommentPlace, onCommentModeChange, fixed, className, style, onPointerDown: ownDown, onKeyDown: ownKey, ...rest }) {
   const summaryId = 'ifs-canvas-summary-' + React.useId().replace(/:/g, '');
@@ -466,6 +467,31 @@ function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zo
       setV({ zoom: z, x: (r.width - width * z) / 2 - x * z, y: (r.height - height * z) / 2 - y * z });
     },
   }), [setV, zoomAt]);
+  // fixed: the still canvas keeps what it shows in view, as the Sankey lays itself out to its width. Content that already fits stays where it
+  // was drawn (clear of the overlay tools); content that doesn't is scaled down (never up) to fit, from the top start corner, again whenever
+  // the canvas resizes. Measured from the world's own elements, in world px.
+  React.useEffect(() => {
+    const node = el.current; if (!fixed || !node) return undefined;
+    const world = node.querySelector('.ifs-canvas__world'); if (!world) return undefined;
+    let raf = 0;
+    const fitAll = () => {
+      raf = 0; const cur = vRef.current, w0 = world.getBoundingClientRect(), r = node.getBoundingClientRect();
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      world.querySelectorAll('*').forEach(c => { const b = c.getBoundingClientRect(); if (!b.width && !b.height) return;
+        x0 = Math.min(x0, b.left); y0 = Math.min(y0, b.top); x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom); });
+      if (!isFinite(x0) || !r.width) return;
+      const bx = (x0 - w0.left) / cur.zoom, by = (y0 - w0.top) / cur.zoom, bw = (x1 - x0) / cur.zoom, bh = (y1 - y0) / cur.zoom;
+      const pad = canvasSizePx('--size-24', 24); // follows the text size
+      if (x0 >= r.left && y0 >= r.top && x1 <= r.right && y1 <= r.bottom) return; // all in view as drawn: leave it
+      const z = Math.min(1, (r.width - pad * 2) / bw, (r.height - pad * 2) / bh);
+      setV({ zoom: z, x: pad - bx * z, y: pad - by * z });
+    };
+    const later = () => { if (!raf) raf = requestAnimationFrame(fitAll); };
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(later) : null;
+    if (ro) ro.observe(node);
+    later();
+    return () => { if (ro) ro.disconnect(); if (raf) cancelAnimationFrame(raf); };
+  }, [fixed]);
   // A canvas that a panel covers completely (an `over` Cooper panel or a trace drawer in a narrow window) is `inert`: its nodes and tools
   // leave the Tab order, so focus never lands on something hidden (WCAG 2.4.11; rules 9.15, 13.11; final check A11Y H11, Nov 30).
   // Probed at nine points whenever the canvas resizes or the page around it changes; the canvas's own changes (panning) are skipped.
@@ -647,7 +673,8 @@ function SankeyHeader({ abbr, fromLabel, toLabel, from, to, className, ...rest }
 //   nodes   = [{ id, column, label, from, to, change, type: default|measure|source, count?, color?: violet|green }]
 //             type=source draws the tall coloured source block (first column, e.g. "6 Goals").
 //   links   = [{ source, target, value }]  — band colour follows the source block it descends from.
-//   height (chart body px, default 575), onNodeClick(node), showFit + onFit (value-map-button Input in the corner).
+//   height (chart body px, default 575), onNodeClick(node), showFit + onFit (value-map-button Input in the corner; opt-in: Fit is the
+//   screen's view command, not part of the Sankey, so it shows only when a screen asks for it).
 // Figma refresh Dec 9:
 //   NV-14 compact (Figma Expanded=False: the 24-high strip) and the zoom ruler under the strip (ruler, default true), as CanvasColumns.
 //   DV-10 focus highlights a node's path as hover does; a source block is a tab stop. DV-11 nodes are buttons with onNodeClick.
@@ -656,7 +683,7 @@ function SankeyHeader({ abbr, fromLabel, toLabel, from, to, className, ...rest }
 //   (no click).
 const SANKEY_INK = { violet: 'var(--color-text-inverse)' /* KF-3 B (owner Dec 16): ink by theme, black in Dark, white in Light (black on the darker Light violet was 3.25) */, green: 'var(--color-text-on-solid)' };
 const SANKEY_COLOR = { violet: 'var(--color-data-viz-sequential-violet-4)' /* nearest role to the old violet-data-3 (2.0.7 palette) */, green: 'var(--color-data-viz-categorical-7)' /* a series colour, not the status green (rules 10.1, 10.7): categorical slot 7, teal dark; the prop value keeps its name */ };
-function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClick, showFit = true, onFit, compact, ruler = true, className, ...rest }) {
+function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClick, showFit = false, onFit, compact, ruler = true, className, ...rest }) {
   const ref = React.useRef(null);
   const [w, setW] = React.useState(1200);
   const [hover, setHover] = React.useState(null);
