@@ -1150,7 +1150,14 @@ function BarChart(props) {
     rows: data.map((d, i) => Object.assign({ id: i, label: d.label, v: format(d.value), t: tgtOf(d) != null ? format(tgtOf(d)) : IFS.format.empty(), r: d.reference != null ? format(d.reference) : IFS.format.empty() }, rangeRow(d, format), ...refRows(refs, format))) };
   const a = p.active != null ? data[p.active] : null;
   const tf = tipFormat(props, format);
-  const valX = d => (trackMax != null ? X(trackMax) : X(d.value)) + 8; // DV-3/4: with a track the value sits at the track's end
+  // DV-3/4: with a track the value sits at the track's end. Never over a mark (rule 10.4: no overlap): the value starts 8 after the last mark
+  // on its row (the bar or track end, the reference tick, the target line, the range), and after any reference line that would cross it.
+  const valX = d => {
+    let x = Math.max(trackMax != null ? X(trackMax) : X(d.value), d.reference != null ? X(d.reference) + 1 : 0, tgtOf(d) != null ? X(tgtOf(d)) + 2 : 0, rangeOf(d) ? X(rangeOf(d)[1]) : 0) + 8;
+    const w = p.measure(format(d.value));
+    refs.map(r => X(Number(r.value))).sort((m, n) => m - n).forEach(rx => { if (rx >= x - 4 && rx <= x + w + 4) x = rx + 1 + 8; });
+    return x;
+  };
   const tip = a && { anchor: { x0, x1: Math.max(X(Math.max(a.value, a.reference ?? 0, tgtOf(a) ?? 0)), valX(a) - 8) + valW - 12, y: cy(p.active) - bh / 2 },
     content: tipFrom(a, { title: a.label, items: [{ label: valueLabel, value: tf(a.value), color: a.color != null ? a.color : color, shape: 'square' }, ...(tgtOf(a) != null ? [{ label: targetLabel, value: tf(tgtOf(a)), color: PLAN_INK, shape: 'line' }] : []), ...(a.reference != null ? [{ label: referenceLabel, value: tf(a.reference), color: WHITE, shape: 'line' }] : []),
       ...(rangeOf(a) ? [{ label: rangeLabel, value: `${tf(rangeOf(a)[0])} – ${tf(rangeOf(a)[1])}`, color: 'band', shape: 'square' }] : [])] }, tooltip, p.active) };
