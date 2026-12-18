@@ -1,4 +1,0 @@
-import{I as s}from"./patterns-approval-D92Wzasr.js";import{I as n}from"./theme-light-B9F_2AuW.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=s.find(o=>o.name==="TableReview"),A={title:"More components/Approval chain/TableReview",component:n.TableReview,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** table-review (12:122378)"}}}},e={name:"All variants & states",render:()=>i.render()};var r,a,t;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(t=(a=e.parameters)==null?void 0:a.docs)==null?void 0:t.source}}};const b=["AllVariants"];export{e as AllVariants,b as __namedExportsOrder,A as default};

@@ -1,4 +1,0 @@
-import{I as o}from"./patterns-documents-ct5nM3B8.js";import{I as n}from"./theme-light-B9F_2AuW.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const m=o.find(s=>s.name==="VerticalBarChartItem"),u={title:"More components/Documents/VerticalBarChartItem",component:n.VerticalBarChartItem,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** vertical-bar-chart-item (c06b1d19) [patterns] (12:107877)"}}}},r={name:"All variants & states",render:()=>m.render()};var t,e,a;r.parameters={...r.parameters,docs:{...(t=r.parameters)==null?void 0:t.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(a=(e=r.parameters)==null?void 0:e.docs)==null?void 0:a.source}}};const V=["AllVariants"];export{r as AllVariants,V as __namedExportsOrder,u as default};

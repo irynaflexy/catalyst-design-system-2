@@ -1,9 +1,0 @@
-import{I as n}from"./patterns-table-ChwTzboX.js";import{I as o}from"./theme-light-B9F_2AuW.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(r=>r.name==="Pattern: Table states"),b={title:"Examples/Table/Table states",component:o["Pattern: Table states"],tags:["autodocs"],parameters:{docs:{description:{component:`**Figma:** empty states [patterns] (190:231737)
-
-## Table pattern
-
-
-Any list of records: filters with counts, search, sort, ranking, rename, row preview, columns, editable cells. The full pattern (parts, rules, states, narrow screens, accessibility) is on its page: \`guide/patterns/table.md\` (R16, owner Dec 17: the pattern page is the one source; this line and the link stay here).`}},layout:"fullscreen"}},e={name:"All variants & states",render:()=>i.render()};var t,s,a;e.parameters={...e.parameters,docs:{...(t=e.parameters)==null?void 0:t.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(a=(s=e.parameters)==null?void 0:s.docs)==null?void 0:a.source}}};const f=["AllVariants"];export{e as AllVariants,f as __namedExportsOrder,b as default};

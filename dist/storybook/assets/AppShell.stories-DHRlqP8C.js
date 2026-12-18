@@ -1,0 +1,4 @@
+import{I as s}from"./navigation-D_fnhJwh.js";import{I as n}from"./theme-light-ejShuXDN.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const p=s.find(o=>o.name==="AppShell"),u={title:"Navigation/AppShell",component:n.AppShell,tags:["autodocs"],parameters:{docs:{description:{component:'**Figma:** not a Figma component — layout of "Map - Overview - Default" (4484:116532)'}}}},e={name:"All variants & states",render:()=>p.render()};var r,t,a;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(a=(t=e.parameters)==null?void 0:t.docs)==null?void 0:a.source}}};const S=["AllVariants"];export{e as AllVariants,S as __namedExportsOrder,u as default};

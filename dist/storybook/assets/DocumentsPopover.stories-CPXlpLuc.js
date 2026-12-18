@@ -1,4 +1,0 @@
-import{I as a}from"./patterns-documents-ct5nM3B8.js";import{I as n}from"./theme-light-B9F_2AuW.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const m=a.find(s=>s.name==="DocumentsPopover"),v={title:"Pattern helpers/Documents/DocumentsPopover",component:n.DocumentsPopover,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** popover-organism with file-card rows [patterns] (168:426540)"}}}},e={name:"All variants & states",render:()=>m.render()};var r,o,t;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(t=(o=e.parameters)==null?void 0:o.docs)==null?void 0:t.source}}};const f=["AllVariants"];export{e as AllVariants,f as __namedExportsOrder,v as default};
