@@ -1695,7 +1695,7 @@ function RoundChart(props) {
           return (
             <g key={i}>
               <path d={arcPath(cx, cy, r0, R, a0, a1)} fill={dvColor(color(d))} fillOpacity={d.opacity}
-                className={IFS.cx('ifs-chart__slice', markCls(p, on, d.label), on && 'ifs-chart__slice--on')} />
+                className={IFS.cx('ifs-chart__slice', markCls(p, on, d.label))} />
               {onRing(arcs[i]) && <text x={cx + lr * Math.sin(m)} y={cy - lr * Math.cos(m)} dy="0.35em" textAnchor="middle" className={IFS.cx('ifs-chart__slice-label', markCls(p, on, d.label))} /* as the treemap: the % dims with its slice */
                 style={{ fill: inkOn(dvColor(color(d)), p.ref.current) }}>{pct(d.value)}%</text>}
             </g>
@@ -2260,7 +2260,7 @@ function TreemapChart(props) {
           return (
             <g key={`${t.d.label}-${i}`}>
               <rect x={t.x} y={t.y} width={w} height={h} rx={R_MARK} fill={f}
-                className={IFS.cx('ifs-chart__cell', markCls(p, on, groupsIn && groupsIn.length ? groups[t.g].key : undefined), on && 'ifs-chart__cell--on')} />
+                className={IFS.cx('ifs-chart__cell', markCls(p, on, groupsIn && groupsIn.length ? groups[t.g].key : undefined))} /* owner Dec 18: no outline on hover, the others dim (as every chart) */ />
               {showLabel && <text x={t.x + TILE_PAD} y={t.y + TILE_PAD + lineH / 2} dy="0.35em" className={IFS.cx('ifs-chart__tile-label', markCls(p, on, groupsIn && groupsIn.length ? groups[t.g].key : undefined))} style={{ fill: ink }}>{t.d.label}</text>}
               {showValue && <text x={t.x + TILE_PAD} y={t.y + TILE_PAD + lineH * 1.5} dy="0.35em" className={IFS.cx('ifs-chart__tile-value', markCls(p, on, groupsIn && groupsIn.length ? groups[t.g].key : undefined))} style={{ fill: ink }}>{format(t.d.value)}</text>}
             </g>
