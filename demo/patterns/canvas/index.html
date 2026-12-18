@@ -599,7 +599,7 @@ function FlowScreen({ height }) {
         <IFS.SegmentedControl size="s" value={mode} onChange={setMode} aria-label="Show as" options={[{ value: 'chart', label: 'Chart', iconLeft: 'capital-flow' }, { value: 'table', label: 'Table', iconLeft: 'system-table' }]} />
       </IFS.Inline>
       {mode === 'chart'
-        ? <IFS.Sankey {...SK} height={h} onNodeClick={n => setPicked(n)} />
+        ? <IFS.Sankey {...SK} showFit height={h} onNodeClick={n => setPicked(n)} />
         : <IFS.Table columns={[{ key: 'from', title: 'From', sortable: true }, { key: 'to', title: 'To', sortable: true }, { key: 'share', title: 'Share of value', type: 'number', sortable: true }]} rows={rows} stickyHeader maxHeight={h} />}
     </div></IFS.CommentLayer>
     <IFS.Drawer open={!!picked} onOpenChange={o => !o && setPicked(null)} title={picked ? picked.label : ''}>

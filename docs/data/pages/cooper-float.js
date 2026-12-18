@@ -13,7 +13,7 @@ window.CATALYST_PAGE = (function () {
     },
     rows: {
       variants: [
-        { name: 'With prompts', code: 'prompts={[…]}', text: 'Suggested questions next to the Cooper button.', render: () => box(h(I.CooperFloat, { prompts: ['Compare to last year'] })) },
+        { name: 'With prompts', code: 'prompts={[…]}', text: 'Up to two suggested questions next to the Cooper button; any more are not shown.', render: () => box(h(I.CooperFloat, { prompts: ['Compare to last year'] })) },
         { name: 'Button only', code: 'showPrompts={false}', text: 'Only the Cooper button, when the prompts would cover content.', render: () => box(h(I.CooperFloat, { prompts: ['Compare to last year'], showPrompts: false })) },
         { name: 'New insight', code: 'cooperIndicator', text: 'The dot on the button: Cooper has something new.', render: () => box(h(I.CooperFloat, { cooperIndicator: true })) },
       ],

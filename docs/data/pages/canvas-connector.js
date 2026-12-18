@@ -4,12 +4,13 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const box = (blk, node) => h('div', { style: { position: 'relative', inlineSize: '100%', blockSize: blk, borderRadius: 'var(--radius-card)', overflow: 'hidden' } }, node);
   const at = (x, y, node) => h('div', { style: { left: x, top: y } }, node);
-  const line = hl => box('8rem', h(I.CanvasBackground, { 'aria-label': 'Canvas' }, h(I.CanvasConnector, { from: { x: 24, y: 24 }, to: { x: 210, y: 100 }, highlighted: hl })));
+  // fixed: the example canvas stays still, so the nodes and the connector between them never pan out of view
+  const line = hl => box('8rem', h(I.CanvasBackground, { 'aria-label': 'Canvas', fixed: true }, h(I.CanvasConnector, { from: { x: 24, y: 24 }, to: { x: 210, y: 100 }, highlighted: hl })));
   return {
     name: 'CanvasConnector',
     try: {
       wide: true,
-      render: () => box('16rem', h(I.CanvasBackground, { 'aria-label': 'Canvas' },
+      render: () => box('16rem', h(I.CanvasBackground, { 'aria-label': 'Canvas', fixed: true },
         h(I.CanvasConnector, { from: { x: 260, y: 79 }, to: { x: 360, y: 159 }, highlighted: true }),
         h(I.CanvasConnector, { from: { x: 260, y: 79 }, to: { x: 360, y: 39 } }),
         at(60, 40, h(I.NodeCard, { type: 'value-framework', badge: 'Goal', title: 'Cost savings', caption: 'Draft' })),

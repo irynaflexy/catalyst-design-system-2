@@ -213,7 +213,7 @@
 
   /* ---------- kit anatomy (Dec 10): charts and chat panels, pinned on the kit's own render ----------
      data-kit-anatomy = { root, parts: [{ name, sel, own }] } (gen-components.mjs KIT_ANATOMY). The main picture is the root (card or
-     panel) of the gallery example with the most parts; each part found elsewhere (own: the loading and empty states) gets its own
+     panel) of the gallery example with the most parts; each own part (the tooltip, the loading and empty states) gets its own
      picture. Parts the component doesn't have leave the list, and the rest are numbered in order. */
   const ka = document.querySelector('[data-kit-anatomy]');
   const kaEntry = ka && ((window.CATALYST_GALLERY || {})[ka.dataset.gallery] || [])[+ka.dataset.index];
@@ -266,6 +266,8 @@
       const best = roots.reduce((a, r) => (!a || score(r) > score(a) ? r : a), null);
       if (best && score(best)) {
         isolate(main, best);
+        // owner Dec 18: an own part inside the main picture (the tooltip covers the chart) is hidden there and gets its own picture.
+        spec.parts.forEach(p => { if (p.own) best.querySelectorAll(p.sel).forEach(el => { el.style.display = 'none'; }); });
         const ps = spec.parts.map((p, i) => i).filter(i => !spec.parts[i].own && best.querySelector(spec.parts[i].sel));
         ps.forEach(i => found.add(i));
         shots.push({ pic: main, root: best, parts: ps.map(i => [i, best.querySelector(spec.parts[i].sel)]) });
@@ -286,6 +288,21 @@
       const num = new Map();
       spec.parts.forEach((p, i) => { const li = list && list.querySelector(`[data-part="${i}"]`); if (!found.has(i)) { if (li) li.remove(); } else num.set(i, num.size + 1); });
       const place = () => shots.forEach(s => pinIn(s.pic, s.root, s.parts.map(([i, el]) => ({ el, n: num.get(i) }))));
+      // Each picture carries its own descriptions beside it (or under it when the column is too narrow), so nobody scrolls between the
+      // pins and the list; a part shown in two pictures (the loading and empty states) is described beside both. The shared list goes.
+      if (list) {
+        shots.forEach(s => {
+          const row = document.createElement('div');
+          row.className = 'cp-anat__shot';
+          s.pic.before(row);
+          row.appendChild(s.pic);
+          const side = document.createElement('ol');
+          side.className = 'cp-anat__list cp-anat__list--side';
+          s.parts.forEach(([i]) => { const li = list.querySelector(`[data-part="${i}"]`); if (!li) return; const c = li.cloneNode(true); c.dataset.n = num.get(i); side.appendChild(c); });
+          if (side.children.length) row.appendChild(side);
+        });
+        list.remove();
+      }
       requestAnimationFrame(() => setTimeout(place, 80));
       const ro = new ResizeObserver(() => place());
       shots.forEach(s => ro.observe(s.pic));

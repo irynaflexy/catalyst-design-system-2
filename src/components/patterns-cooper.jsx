@@ -162,13 +162,15 @@ function VoiceMessageInput({ state = 'default', onAttach, onKeyboard, onStop, at
 
 // Figma: speaking-control-molecule (agent-window header) — Cooper reads its message aloud; pause/resume.
 // Props: speaking / defaultSpeaking / onSpeakingChange.
+// The button is a player control: pause (two bars) while speaking, play (the triangle) to resume. Not a speaker or volume icon, which
+// reads as mute / unmute (owner review Dec 18).
 function SpeakingControl({ speaking, defaultSpeaking = true, onSpeakingChange, className, ...rest }) {
   const [on, setOn] = useCtl(speaking, defaultSpeaking, onSpeakingChange);
   return (
-    <span className={IFS.cx('ifs-speaking', className)} {...rest}>
+    <span className={IFS.cx('ifs-speaking', on && 'ifs-speaking--on', className)} {...rest}> {/* --on: the wave moves while Cooper speaks */}
       <span className="ifs-speaking__wave"><IFS.Icon name={on ? 'system-sound-waves-ai-speaking' : 'system-sound-waves-ai-paused'} size={16} /></span>
       <span className="ifs-speaking__label">{on ? 'Speaking' : 'Paused'}</span>
-      <Btn icon={on ? 'player-pause-fiiled' : 'system-volume-on'} label={on ? 'Pause' : 'Resume speaking'} size="s" onClick={() => setOn(!on)} />
+      <Btn icon={on ? 'player-pause-fiiled' : 'player-play-filled'} label={on ? 'Pause' : 'Resume speaking'} size="s" onClick={() => setOn(!on)} />
     </span>
   );
 }

@@ -18,6 +18,9 @@ window.CATALYST_PAGE = (function () {
         { name: 'Own fill', code: 'fill="var(--color-data-viz-…)"', text: 'Any data-viz colour token, such as a sequential step.', render: () => row(item(1, { fill: 'var(--color-data-viz-sequential-azure-3)' }, '$26.9M')) },
         { name: 'Without label', code: 'number={false}', text: 'No label and no padding, so the width follows the data.', render: () => row(item(1, { color: 1, number: false })) },
       ],
+      states: [
+        { name: 'Hover', code: 'state="hover"', text: 'As every chart: the others in its row dim. The pointer gives the same look.', render: () => row(item(52, { color: 1 }, '52%'), item(31, { color: 3, state: 'hover' }, '31%'), item(17, { color: 5 }, '17%')) },
+      ],
     },
   };
 })();

@@ -100,12 +100,14 @@ function MapPinPole({ symbol = 'pin', number = '235', showNumber = true, pin = t
 /* ------------------------------------------------------------------------------------------ */
 // Figma: bar-chart-item (key 44fcce06…; Patterns copy 12:107849). One filled segment of a bar chart.
 // Props: color 1–12 (the categorical slot, 2.0.6 D8: one measure = slot 1; a colour per bar only for meaning or one highlight), fill (a data-viz
-// colour token — overrides color; the label ink is measured on it either way, owner Dec 11), number (Figma bool, show the label, default true), children = label (default "40%").
+// colour token — overrides color; the label ink is measured on it either way, owner Dec 11), number (Figma bool, show the label, default true), children = label (default "40%"),
+// state 'hover' (forced, for docs; the pointer gives the same look). Hover as every chart (owner Dec 18, no outline): the other
+// segments of its row dim (as charts.css .ifs-chart__mark--dim).
 // A label that doesn't fit its segment is dropped, never cut (rule 10.11, rule 2.12; final check A11Y H9): it stays for screen readers, and
 // the screen keeps the value visible elsewhere: the chart's table view, or a `.ifs-bar-values` line under the row, which shows in a narrow
 // content area (A11Y H4, Dec 1; a `title` alone is mouse only). A segment with no label shown drops its padding too (.ifs-bar-item--bare), so
 // widths follow the data. The fit is checked against the padded room (--bar-pad), so dropping the padding never flips it back.
-function BarChartItem({ color = 1, fill, number = true, children = '40%', className, style, ...rest }) {
+function BarChartItem({ color = 1, fill, number = true, children = '40%', state, className, style, ...rest }) {
   const ref = React.useRef(null), labelRef = React.useRef(null);
   const [fits, setFits] = React.useState(true);
   // 8-B1 C (owner Dec 11): the label ink is measured on the bar's own colour, white (--color-text-on-solid) or black (--color-text-on-solid-dark),
@@ -139,7 +141,7 @@ function BarChartItem({ color = 1, fill, number = true, children = '40%', classN
     return () => ro.disconnect();
   }, [number, children]);
   return (
-    <div ref={ref} className={cx('ifs-bar-item', `ifs-bar-item--c${color}`, (!number || !fits) && 'ifs-bar-item--bare', className)} style={{ ...(fill ? { '--bar-fill': fill } : null), ...(ink ? { '--bar-ink': ink } : null), ...style }} {...rest}>
+    <div ref={ref} className={cx('ifs-bar-item', `ifs-bar-item--c${color}`, (!number || !fits) && 'ifs-bar-item--bare', state === 'hover' && 'ifs-bar-item--hover', className)} style={{ ...(fill ? { '--bar-fill': fill } : null), ...(ink ? { '--bar-ink': ink } : null), ...style }} {...rest}>
       {number && <span ref={labelRef} className={fits ? 'ifs-bar-item__label' : 'ifs-sr-only'}>{children}</span>}
     </div>
   );
@@ -149,7 +151,8 @@ function BarChartItem({ color = 1, fill, number = true, children = '40%', classN
 // (2px gap and padding). Figma default-1 / default-2 are sample stacks; active adds the selected ring (page-coloured ring gap + white; not focus, rule 7.3).
 // Props: segments = [{ value, color, fill, label }] top → bottom (heights ∝ value; label shown when given),
 // value = column total as a share of `max` (height of the filled part; default: full), max, height (default 200), width (104),
-// active / defaultActive / onActiveChange (click toggles, renders a button when onActiveChange or onClick is set), state selected (forced; 'active' still works).
+// active / defaultActive / onActiveChange (click toggles, renders a button when onActiveChange or onClick is set), state selected (forced; 'active' still works)
+// or hover (forced, for docs). Hover as every chart (owner Dec 18, no outline): the other columns beside it dim.
 function VerticalBarChartItem({ segments = [{ value: 1, color: 1 }], value, max, height = 200, width = 104, active, defaultActive = false, onActiveChange,
   onClick, state, label, className, style, ...rest }) {
   const [act, setAct] = useCtl(active, defaultActive, onActiveChange);
@@ -160,7 +163,7 @@ function VerticalBarChartItem({ segments = [{ value: 1, color: 1 }], value, max,
   return (
     <Tag type={interactive ? 'button' : undefined} role={!interactive && label ? 'img' : undefined} /* A11Y M5: a labelled bar is an image */ aria-pressed={interactive ? !!isAct : undefined} aria-label={label}
       onClick={interactive ? e => { setAct(!act, e); onClick && onClick(e); } : undefined}
-      className={cx('ifs-vbar', isAct && 'ifs-vbar--selected', className)} style={{ width, height, ...style }} {...rest}>
+      className={cx('ifs-vbar', isAct && 'ifs-vbar--selected', state === 'hover' && 'ifs-vbar--hover', className)} style={{ width, height, ...style }} {...rest}>
       <span style={{ flex: `${1 - share} 1 0` }} aria-hidden="true" />
       {segments.map((s, i) => (
         <BarChartItem key={i} color={s.color || 1} fill={s.fill} number={s.label != null} style={{ '--seg': s.value * share }}>{s.label}</BarChartItem>

@@ -8,7 +8,7 @@ window.CATALYST_PAGE = (function () {
     name: 'CanvasBackground',
     try: {
       wide: true,
-      render: () => box('18rem', h(I.CanvasBackground, {
+      render: () => box('18rem', h(I.CanvasBackground, { fixed: true /* the example stays still, as the Sankey, so nothing pans out of view */,
         summary: '2 nodes: Cost savings links to Operating cost.', 'aria-label': 'Canvas',
         overlay: h('div', { style: { position: 'absolute', insetInlineStart: 'var(--space-400)', insetBlockEnd: 'var(--space-400)' } }, h(I.ValueMapButton, { type: 'shape' })),
       },
@@ -19,8 +19,8 @@ window.CATALYST_PAGE = (function () {
     },
     rows: {
       variants: [
-        { name: 'Ground plane', text: 'Only the canvas: drag to pan, Ctrl or ⌘ and the wheel to zoom.', render: () => box('10rem', h(I.CanvasBackground, { 'aria-label': 'Empty canvas' })) },
-        { name: 'With overlay', code: 'overlay={…}', text: 'Fixed tools on top that do not pan or zoom with the content.', render: () => box('10rem', h(I.CanvasBackground, { 'aria-label': 'Canvas with tools',
+        { name: 'Ground plane', text: 'Only the canvas: drag to pan, Ctrl or ⌘ and the wheel to zoom.', render: () => box('10rem', h(I.CanvasBackground, { /* left pannable: it holds nothing that could pan out of view */ 'aria-label': 'Empty canvas' })) },
+        { name: 'With overlay', code: 'overlay={…}', text: 'Fixed tools on top that do not pan or zoom with the content.', render: () => box('10rem', h(I.CanvasBackground, { fixed: true /* the example stays still, as the Sankey, so nothing pans out of view */, 'aria-label': 'Canvas with tools',
           overlay: h('div', { style: { position: 'absolute', insetInlineStart: 'var(--space-300)', insetBlockStart: 'var(--space-300)' } }, h(I.ValueMapButton, { type: 'input' })) })) },
       ],
     },

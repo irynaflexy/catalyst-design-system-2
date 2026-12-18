@@ -286,6 +286,7 @@ function BarShell({ kind, label, left, showCooper = true, prompts, onPrompt, sho
 // pages with no entity float the orb instead); "explore" is deprecated until 3.0 (warns once: use MapBar).
 // Narrow widths (e.g. 600px): the left side shrinks first (the coverage bar), then the prompts hide; the FAB and buttons never get cut.
 let ctxBaseWarned = false, ctxExploreWarned = false, bottomSheetWarned = false, mapBarWarned = false;
+let ctxPromptsWarned = false;
 function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false,
   inProgress = false, coverage = 0, cooperContext = true, documents, onUpload, left, className, ...rest }) {
   if (type === 'explore') {
@@ -314,7 +315,10 @@ function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = 
       </div>
     );
   }
-  return <BarShell kind={base ? 'base' : 'documents'} label={base ? 'Cooper' : 'Context'} left={leftSide} showCooper={showCooper} prompts={prompts} onPrompt={onPrompt}
+  if (prompts.length > COOPER_FLOAT_MAX_PROMPTS && !ctxPromptsWarned && typeof console !== 'undefined') { // the same cap as CooperFloat (owner Dec 18)
+    ctxPromptsWarned = true; console.warn(`IFS.ContextBar: at most ${COOPER_FLOAT_MAX_PROMPTS} prompts; showing the first ${COOPER_FLOAT_MAX_PROMPTS} of ${prompts.length}.`);
+  }
+  return <BarShell kind={base ? 'base' : 'documents'} label={base ? 'Cooper' : 'Context'} left={leftSide} showCooper={showCooper} prompts={prompts.slice(0, COOPER_FLOAT_MAX_PROMPTS)} onPrompt={onPrompt}
     showPrompts={showPrompts} onCooper={onCooper} cooperIndicator={cooperIndicator} className={className} {...rest} />;
 }
 
@@ -366,11 +370,19 @@ function BottomSheet({ type = 'base', ...props }) {
 
 // 4-E2 (owner Dec 9): on a page with no entity the orb and prompts float at the bottom end (PromptButton M + FtaButton), no bar.
 // AppShell renders it from its `cooper` prop and gives the content bottom padding so nothing hides under it.
+// At most two prompts (owner review Dec 18): more crowd the corner and cover content; the first two are shown and a console warning names
+// the rest once.
+const COOPER_FLOAT_MAX_PROMPTS = 2;
+let cooperFloatWarned = false;
 function CooperFloat({ prompts = [], onPrompt, showPrompts = true, onCooper, cooperIndicator = false, className }) {
+  if (prompts.length > COOPER_FLOAT_MAX_PROMPTS && !cooperFloatWarned && typeof console !== 'undefined') {
+    cooperFloatWarned = true; console.warn(`IFS.CooperFloat: at most ${COOPER_FLOAT_MAX_PROMPTS} prompts; showing the first ${COOPER_FLOAT_MAX_PROMPTS} of ${prompts.length}.`);
+  }
+  const shown = prompts.slice(0, COOPER_FLOAT_MAX_PROMPTS);
   return (
     <div role="region" aria-label="Cooper" className={IFS.cx('ifs-cooper-corner', className)}>
-      {showPrompts && prompts.length > 0 && <div role="group" aria-label="Suggested questions" className="ifs-cooper-corner__prompts">
-        {prompts.map(p => <PromptButton key={p} size="m" onClick={() => onPrompt && onPrompt(p)}>{p}</PromptButton>)}
+      {showPrompts && shown.length > 0 && <div role="group" aria-label="Suggested questions" className="ifs-cooper-corner__prompts">
+        {shown.map(p => <PromptButton key={p} size="m" onClick={() => onPrompt && onPrompt(p)}>{p}</PromptButton>)}
       </div>}
       <FtaButton indicator={cooperIndicator} onClick={onCooper} />
     </div>

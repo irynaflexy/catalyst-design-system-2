@@ -5,6 +5,7 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const stack = [{ value: 28, color: 1 }, { value: 18, color: 3 }, { value: 11, color: 5 }];
   const col = extra => h(I.VerticalBarChartItem, { segments: stack, label: 'FY27', ...extra });
+  const cols = (...c) => h('div', { style: { display: 'flex', gap: 'var(--space-200)', alignItems: 'flex-end' } }, ...c);
   return {
     name: 'Vertical bar chart item',
     try: {
@@ -18,6 +19,7 @@ window.CATALYST_PAGE = (function () {
         { name: 'With labels', code: 'segments label', text: 'Each segment names its value inside.', render: () => col({ segments: stack.map(s => ({ ...s, label: '$' + s.value + 'M' })) }) },
       ],
       states: [
+        { name: 'Hover', code: 'state="hover"', text: 'As every chart: the columns beside it dim. The pointer gives the same look.', render: () => cols(col({ label: 'FY26', height: 160 }), col({ state: 'hover' }), col({ label: 'FY28', height: 180 })) },
         { name: 'Selected', code: 'state="selected"', text: 'The picked column, with a ring around it.', render: () => col({ state: 'selected' }) },
       ],
     },
