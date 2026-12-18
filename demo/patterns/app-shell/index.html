@@ -281,7 +281,7 @@ function ScreenMap({ height }) {
   const [panelOpen, setPanelOpen] = useState(true);
   return <>
     <IFS.AppShell height={height} title="Map" module="Explore" navBar={navBar}
-      sideNav={<IFS.SideNav title="Explore" defaultCollapsed defaultValue="map" items={[{ id: 'map', label: 'Map' }, { id: 'studies', label: 'Studies' }]} onSelect={id => id !== 'map' && toast('Studies aren’t part of this prototype')} />}
+      sideNav={<IFS.SideNav title="Explore" defaultCollapsed defaultValue="map" items={[{ id: 'map', label: 'Map' }, { id: 'studies', label: 'Study library' }]} onSelect={id => id !== 'map' && toast('The Study library isn’t part of this prototype')} />}
       header={<IFS.EntityHeader variant="map" search={{ placeholder: 'Search assets', onSubmit: v => toast(`Searching the map: ${v}`) }} onFilter={() => toast('Map filters')}
         collaborators="3/5" onCollaborators={() => toast('Collaborators')} onComments={() => toast('Comments')} />}
       panelMode="over" onPanelClose={() => setPanelOpen(false)}
