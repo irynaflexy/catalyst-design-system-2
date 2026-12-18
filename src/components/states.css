@@ -151,8 +151,13 @@
 .ifs-context-bar__prompts > *{flex:none}
 /* Narrow (Nov 19): the prompts hide; the Cooper button stays */
 @container (max-width:719px){.ifs-context-bar__prompts{display:none}}
-/* Sideways scroll when space runs out (no visible bar); 4px inner padding keeps focus rings (--focus-ring, 1 out) unclipped */
-.ifs-context-bar__scroller{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:var(--space-100);margin:calc(-1 * var(--space-100))} /* a spacing step (final check TK-24) */
+/* Sideways scroll when space runs out (no visible bar). The scroll box clips, so its inner padding is as big as what the prompts draw outside
+   their edge: the level 2 shadow (--elevation-floating-shadow, 0 4 8: 4 above, 8 at the sides, 12 below) and the focus ring (1 out). The same
+   negative margin takes it back, so the bar keeps its size (audit Dec 17: the prompt shadows were cut off at 4). The padding is not a click
+   target: only the prompts take the pointer, so the box never blocks what sits under its edge. */
+.ifs-context-bar__scroller{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;pointer-events:none;
+  padding:var(--space-100) var(--space-200) var(--space-300);margin:calc(-1 * var(--space-100)) calc(-1 * var(--space-200)) calc(-1 * var(--space-300))} /* spacing steps (final check TK-24) */
+.ifs-context-bar__scroller > *{pointer-events:auto}
 .ifs-context-bar__scroller::-webkit-scrollbar{display:none}
 .ifs-context-bar__left{display:flex;align-items:center;gap:var(--space-300);flex:0 1 auto}
 .ifs-context-bar__left > *{flex:none}
