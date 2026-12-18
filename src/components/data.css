@@ -261,7 +261,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 /* 5-C (owner Dec 9): the stretched target, one real button / link on the title over the whole card; the other parts sit above it */
 .ifs-content-card__open{all:unset;cursor:pointer}
 .ifs-content-card__open::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.ifs-content-card--stretched :is(.ifs-content-card__slot,.ifs-content-card__buttons,.ifs-content-card__head > :not(.ifs-content-card__title):not(.ifs-content-card__lead):not(.ifs-content-card__meta):not(.ifs-icon)){position:relative;z-index:1}
+.ifs-content-card--stretched :is(.ifs-content-card__slot,.ifs-content-card__buttons,.ifs-content-card__head > :not(.ifs-content-card__title):not(.ifs-content-card__lead):not(.ifs-content-card__meta):not(.ifs-icon):not(.ifs-counter):not(.ifs-badge)){position:relative;z-index:1}
 .ifs-content-card--stretched:has(.ifs-content-card__open:focus-visible){--ring:var(--focus-ring)}
 .ifs-content-card:focus-visible,.ifs-content-card[data-state=focus]{outline:none;--ring:var(--focus-ring)} /* S2: focus is the ring only, no fill */
 /* Cooper (content-card-organism State=Cooper, 12:6669 / 12:6715), not focus: a 4px OUTSIDE gradient stroke with a 2px OUTSIDE
@@ -291,6 +291,13 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-content-card__lead > .ifs-icon{flex:none;color:var(--color-icon)}
 .ifs-content-card__desc{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
 .ifs-content-card__slot{display:flex;gap:var(--space-150)}
+/* Ranked (owner Dec 18, was HomeRowCard): rank + badge above the title, value-over-label numbers under the text, as the Home list drew them. */
+.ifs-content-card__rank{display:flex;align-items:center;gap:var(--space-150)}
+.ifs-content-card__metrics{display:flex;flex-wrap:wrap;column-gap:var(--space-600);row-gap:var(--space-stack)}
+.ifs-content-card__metric{display:flex;flex-direction:column;gap:var(--space-100);min-width:0}
+.ifs-content-card__metric-value{white-space:nowrap;color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);font-variant-numeric:var(--font-numeric)}
+.ifs-content-card__metric-label{white-space:nowrap;color:var(--color-text-softer);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
+.ifs-content-card__meta--value{color:var(--color-text);font-variant-numeric:var(--font-numeric)} /* row: the cost reads as a value, not soft meta */
 .ifs-content-card__slot>*{min-width:0} /* kit finding (Dec 8): the slot is a flex row, so a wrapper grew to its widest content (six MultiSelect tags: 768 in a 328 card) and MultiSelect counted +N against the wrong width (3-F) */
 .ifs-content-card__buttons{display:flex;gap:var(--space-200)}
 .ifs-content-card__buttons > .ifs-button{flex:1 1 0;min-width:0}

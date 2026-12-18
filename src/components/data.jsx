@@ -412,6 +412,8 @@ function StatCardOne({ size = 'm', title, value, description, descriptionPositio
 // Props: size m|s, title, description (show-description), avatar = Avatar props (show-avatar, L 40),
 // control = node (show-checkbox / show-radio-button / show-switch → pass IFS.Checkbox etc.), iconRight = icon name (Figma arrow-right),
 // iconLeft = icon name before the title (show-icon-left; Figma default arrow-caret-right-filled),
+// rank, badge, metrics [{ value, label }] (owner Dec 18, the Home item; was HomeRowCard): rank (Counter S) and stage badge (White S) above the
+//   title, the numbers under the text (value over label). row: the thin one-line version (rank · title · badge … first value · arrow), no description.
 // meta = short read-only info at the end of the title row (a count, a date, time left, a value; Body/M secondary, truncates first; rule 14.17),
 // iconButton = { icon, label, onClick } (show-icon-button), top / bottom = slot nodes (with no title/description/avatar/control/icons
 // the title block is skipped, so a slots-only card holds just its slots),
@@ -431,7 +433,7 @@ function StatCardOne({ size = 'm', title, value, description, descriptionPositio
 // item stacked in a list inside a panel, drawer, popover or tray: fill on hover, no box); selected, drag and the focus ring keep their marks.
 // Card kind="content" (CN-5, owner Dec 14). IFS.ContentCard is a deprecated alias until 3.0 (same props; warns once per page load).
 let ccUid = 0;
-function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction,
+function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, rank, badge, metrics, row,
   selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, edge = true, style, className, ...rest }) {
   const ref = React.useRef(null);
   const textRef = React.useRef(null);
@@ -439,6 +441,11 @@ function ContentCard({ size = 'm', title, description, meta, avatar, control, ic
   const bsize = size === 's' ? 's' : 'm';
   const movable = !!draggable && !loading;
   const plain = typeof title === 'string' || typeof title === 'number' ? String(title) : null;
+  // Ranked (owner Dec 18: the Home item is a variant of this card, was HomeRowCard): rank (Counter S) and badge (White S) above the
+  // title, metrics [{ value, label }] under the text. row: the thin one-line version — rank · title · badge … the first value · arrow.
+  const ranked = rank != null || badge != null;
+  const nums = Array.isArray(metrics) && metrics.length ? metrics : null;
+  const rowMeta = row && meta == null && nums ? nums[0].value : meta;
   const hasMain = loading || title != null || description != null || avatar || control || iconLeft || iconRight || iconButton;
   const stretch = !loading && title != null && (href || (onClick && (movable || tertiaryAction || primaryAction || iconButton || control || top || bottom)));
   const pressed = onClick && !href && selected != null ? !!selected : undefined;
@@ -477,6 +484,7 @@ function ContentCard({ size = 'm', title, description, meta, avatar, control, ic
       className={IFS.cx('ifs-content-card', `ifs-content-card--${size}`, stretch && 'ifs-content-card--stretched', selected && 'ifs-content-card--selected', cooper && 'ifs-content-card--cooper', loading && 'ifs-content-card--loading ifs-sk',
         movable && 'ifs-content-card--movable', (dragging || mv.picked) && 'is-dragging', !edge && 'ifs-card--no-edge', className)}
       style={mv.style ? { ...style, ...mv.style } : style} onFocus={focusTip} onBlur={blurTip} {...rest}>
+      {ranked && !row && !loading && <div className="ifs-content-card__rank">{rank != null && <IFS.Counter size="s">{rank}</IFS.Counter>}{badge != null && <IFS.Badge color="white" size="s">{badge}</IFS.Badge>}</div>}
       {top && <div className="ifs-content-card__slot">{top}</div>}
       {hasMain && <div className="ifs-content-card__main">
         {avatar && !loading && <Avatar size="l" {...avatar} />}
@@ -486,19 +494,22 @@ function ContentCard({ size = 'm', title, description, meta, avatar, control, ic
             <span className="ifs-skeleton-bar ifs-sk" style={{ width: '41%', height: 'var(--size-16)' }} />
           </> : <>
             <div className="ifs-content-card__head">
+              {row && rank != null && <IFS.Counter size="s">{rank}</IFS.Counter>}
               {iconLeft
                 ? <span className="ifs-content-card__lead"><IFS.Icon name={iconLeft} size={16} />{titleSpan}</span>
                 : titleSpan}
-              {meta != null && <span className="ifs-content-card__meta">{meta}</span>}
+              {row && badge != null && <IFS.Badge color="white" size="s">{badge}</IFS.Badge>}
+              {rowMeta != null && <span className={IFS.cx('ifs-content-card__meta', row && nums && meta == null && 'ifs-content-card__meta--value')}>{rowMeta}</span>}
               {controlNode}
               {iconRight && <IFS.Icon name={iconRight} size={16} />}
               {iconButton && IFS.IconButton && <IFS.IconButton type="ghost" size="s" {...iconButton} onClick={e => { e.stopPropagation(); iconButton.onClick && iconButton.onClick(e); }} />}
             </div>
-            {description != null && <div className="ifs-content-card__desc">{description}</div>}
+            {description != null && !row && <div className="ifs-content-card__desc">{description}</div>}
           </>}
         </div>
       </div>}
       {cut && plain != null && IFS.Tooltip && <IFS.Tooltip anchor={textRef} content={plain} active={tipOn} when={IFS.isTruncated} />}
+      {nums && !row && !loading && <div className="ifs-content-card__metrics">{nums.map((m, i) => <div key={m.label ?? i} className="ifs-content-card__metric"><span className="ifs-content-card__metric-value">{m.value}</span><span className="ifs-content-card__metric-label">{m.label}</span></div>)}</div>}
       {bottom && <div className="ifs-content-card__slot">{bottom}</div>}
       {(tertiaryAction || primaryAction) && (
         <div className="ifs-content-card__buttons">
@@ -1094,7 +1105,7 @@ function DetailList({ items = [], className, ...rest }) {
 }
 
 const CARD_KINDS = { content: ContentCard, stat: StatCard, notification: NotificationCard };
-// One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | notification (version: legacy, owner Dec 18). edge (CARD-CONTENT, owner Dec 17;
+// One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | notification (version: kept only for older screens, owner Dec 18). edge (CARD-CONTENT, owner Dec 17;
 // content and stat): true (default) draws the card edge, false none (items stacked in a list inside a panel, drawer, popover or tray). A thin wrapper: each kind renders
 // the existing component with the same props, so the props are those of its old entry (ContentCard, StatCard, HomeRowList, FileCard,
 // VersionCard, NotificationCard). kind="home-row" is the Home priorities list (HomeRowList: the top item large, the rest compact rows).

@@ -1,0 +1,4 @@
+import{I as o}from"./patterns-cooper-CJjUKgaL.js";import{I as n}from"./theme-light-OCx87umI.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const p=o.find(a=>a.name==="TextMessageInput"),g={title:"More components/Cooper/TextMessageInput",component:n.TextMessageInput,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** text-message-input-molecule [patterns] (67:120307)"}}}},e={name:"All variants & states",render:()=>p.render()};var t,s,r;e.parameters={...e.parameters,docs:{...(t=e.parameters)==null?void 0:t.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(r=(s=e.parameters)==null?void 0:s.docs)==null?void 0:r.source}}};const I=["AllVariants"];export{e as AllVariants,I as __namedExportsOrder,g as default};

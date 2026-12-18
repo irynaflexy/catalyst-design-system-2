@@ -1,0 +1,4 @@
+import{I as s}from"./patterns-comments-qUSDde0E.js";import{I as a}from"./theme-light-OCx87umI.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const m=s.find(r=>r.name==="CommentMentionMenu"),M={title:"Pattern helpers/Comments/CommentMentionMenu",component:a.CommentMentionMenu,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** popover-organism + content-card-organism, Mention active [patterns] (12:45774)"}}}},e={name:"All variants & states",render:()=>m.render()};var n,t,o;e.parameters={...e.parameters,docs:{...(n=e.parameters)==null?void 0:n.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(o=(t=e.parameters)==null?void 0:t.docs)==null?void 0:o.source}}};const g=["AllVariants"];export{e as AllVariants,g as __namedExportsOrder,M as default};

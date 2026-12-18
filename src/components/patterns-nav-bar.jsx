@@ -25,6 +25,8 @@ function ExploreHeader(props) {
 }
 
 // Figma: home-row-card-organism (key c497ce96…; Patterns copy 244:117301). One ranked item on the Home list.
+// Deprecated (owner Dec 18): the Home item is now the default Card with rank, badge and metrics (row for the thin one-line version);
+// this keeps working until 3.0.
 // Type=Primary (132 tall at every density: the top item; copper→white gradient stroke, metrics under the text, media on the right) |
 // Secondary (80 tall at every density: metrics in their own columns). State Default | Hover | Loading | Focus.
 // Props: type primary|secondary, rank (counter-atom S), title, badge (label → badge-atom White S), description,
@@ -242,6 +244,8 @@ function HomeRowCard({ type = 'secondary', rank, title, badge, description, metr
   );
 }
 
+// Deprecated (owner Dec 18): the Home item is now the default Card with rank, badge and metrics (row for the thin one-line version);
+// this keeps working until 3.0.
 // Figma: home-row-card-organism (244:117301), layout 3 (HOME-ROW, owner Dec 14; reference home-layouts-dec14.html). The Home priorities
 // list = Card kind="home-row": the top item a large card (HomeRowCard type="lead"), items 2 onward compact one-line rows in one list box
 // (HomeRowCard type="compact"). The whole item is one link; the arrow is only a sign; the drag handle and ⋯ stay their own buttons.

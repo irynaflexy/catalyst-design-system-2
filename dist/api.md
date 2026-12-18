@@ -1139,7 +1139,7 @@ also the popover title). The group is role="group"; each visible avatar keeps it
 
 ### Card
 **Tier:** Component
-One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | notification (version: legacy, owner Dec 18). edge (CARD-CONTENT, owner Dec 17;
+One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | notification (version: kept only for older screens, owner Dec 18). edge (CARD-CONTENT, owner Dec 17;
 content and stat): true (default) draws the card edge, false none (items stacked in a list inside a panel, drawer, popover or tray). A thin wrapper: each kind renders
 the existing component with the same props, so the props are those of its old entry (ContentCard, StatCard, HomeRowList, FileCard,
 VersionCard, NotificationCard). kind="home-row" is the Home priorities list (HomeRowList: the top item large, the rest compact rows).
@@ -1172,6 +1172,8 @@ Figma: content-card-organism (3643:32067)
 Props: size m|s, title, description (show-description), avatar = Avatar props (show-avatar, L 40),
 control = node (show-checkbox / show-radio-button / show-switch → pass IFS.Checkbox etc.), iconRight = icon name (Figma arrow-right),
 iconLeft = icon name before the title (show-icon-left; Figma default arrow-caret-right-filled),
+rank, badge, metrics [{ value, label }] (owner Dec 18, the Home item; was HomeRowCard): rank (Counter S) and stage badge (White S) above the
+  title, the numbers under the text (value over label). row: the thin one-line version (rank · title · badge … first value · arrow), no description.
 meta = short read-only info at the end of the title row (a count, a date, time left, a value; Body/M secondary, truncates first; rule 14.17),
 iconButton = { icon, label, onClick } (show-icon-button), top / bottom = slot nodes (with no title/description/avatar/control/icons
 the title block is skipped, so a slots-only card holds just its slots),
@@ -1190,7 +1192,7 @@ rule 10.2). Where a card lands is the screen's job. A draggable card with onClic
 Edge (CARD-CONTENT, owner Dec 17): edge (default true) = the card edge (today's look); edge={false} = no edge at rest, hover or pressed (a row-like
 item stacked in a list inside a panel, drawer, popover or tray: fill on hover, no box); selected, drag and the focus ring keep their marks.
 Card kind="content" (CN-5, owner Dec 14). IFS.ContentCard is a deprecated alias until 3.0 (same props; warns once per page load).
-`function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, edge = true, style, className, ...rest })`
+`function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, rank, badge, metrics, row, selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, edge = true, style, className, ...rest })`
 
 ### Table
 **Tier:** Component
@@ -2757,6 +2759,8 @@ Examples (read before using any component below — shows the data shapes props 
 **Tier:** Component
 **In handovers:** placed 164× (Command) · usual: Type secondary 84%
 Figma: home-row-card-organism (; Patterns copy 244:117301). One ranked item on the Home list.
+Deprecated (owner Dec 18): the Home item is now the default Card with rank, badge and metrics (row for the thin one-line version);
+this keeps working until 3.0.
 Type=Primary (132 tall at every density: the top item; copper→white gradient stroke, metrics under the text, media on the right) |
 Secondary (80 tall at every density: metrics in their own columns). State Default | Hover | Loading | Focus.
 Props: type primary|secondary, rank (counter-atom S), title, badge (label → badge-atom White S), description,
@@ -2781,6 +2785,8 @@ never a button. The drag handle (onMove) and ⋯ (menu) stay their own buttons b
 
 ### HomeRowList
 **Tier:** Component
+Deprecated (owner Dec 18): the Home item is now the default Card with rank, badge and metrics (row for the thin one-line version);
+this keeps working until 3.0.
 Figma: home-row-card-organism (244:117301), layout 3 (HOME-ROW, owner Dec 14; reference home-layouts-dec14.html). The Home priorities
 list = Card kind="home-row": the top item a large card (HomeRowCard type="lead"), items 2 onward compact one-line rows in one list box
 (HomeRowCard type="compact"). The whole item is one link; the arrow is only a sign; the drag handle and ⋯ stay their own buttons.
@@ -2793,6 +2799,8 @@ item and three rows as skeletons), label (the list's name for screen readers, de
 
 ### SideNavTree
 **Tier:** Pattern helper
+Deprecated (owner Dec 18): the Home item is now the default Card with rank, badge and metrics (row for the thin one-line version);
+this keeps working until 3.0.
 Figma: home-row-card-organism (244:117301), layout 3 (HOME-ROW, owner Dec 14; reference home-layouts-dec14.html). The Home priorities
 list = Card kind="home-row": the top item a large card (HomeRowCard type="lead"), items 2 onward compact one-line rows in one list box
 (HomeRowCard type="compact"). The whole item is one link; the arrow is only a sign; the drag handle and ⋯ stay their own buttons.
