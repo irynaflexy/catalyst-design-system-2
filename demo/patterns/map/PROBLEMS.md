@@ -194,6 +194,7 @@ Checked against the Explore handover's Navigation section (Floating bar, Zoom, R
 - **P-15 · Group names on the map:** come from the map library, styled with tokens (as P-1 b). Not drawn in the prototype.
 - **P-16 · Role-based context:** later (Backlog).
 - **One pull request** grows by parts.
+- **No Cooper prompts on the map.** The prompt chips beside the Cooper button are removed; the button stays, and the prompts show inside the Cooper chat. **Built.**
 
 ### Kit findings (Dec 18)
 

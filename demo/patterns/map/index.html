@@ -432,7 +432,7 @@ function MapScreen({ preview, mapState, setMapState }) {
           {layersPopover && <div className="ifs-slot-popover">{layersPopover}</div>}
           <div className="ifs-slot-fab">
             <Inline gap="200" align="center">
-              {cooper === 'closed' && !study && !rightOpen && prompts.map(p => <PromptButton key={p} size="m" onClick={() => askCooper(p)}>{p}</PromptButton>)}
+              {/* No Cooper prompts on the map (owner's designer, Dec 18): only the Cooper button; the prompts show inside the chat */}
               <FtaButton onClick={() => setCooper('bar')} indicator={false} />
             </Inline>
           </div>

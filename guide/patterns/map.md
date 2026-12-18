@@ -28,7 +28,8 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 4. **Pins and clusters** (`MapPinDot`). An asset is a dot in its risk colour: danger, warning or neutral (the map only flags risk, so pins have no success or info). Zoomed out, assets merge into clusters with a compact count (`IFS.format.number(n, { compact: true })`: 12k).
 5. **Map tools** (`MapToolbar` in `.ifs-slot-tools-bottom`). Zoom in and out, Lasso and Select area, Layers and map settings.
 6. **Map actions** (`CircularMenu`). A two-finger tap on the trackpad (or right click) opens it where it lands: Reset north, Center region, Globe width, Copy coordinate.
-7. **Data credit.** The map library's attribution. Where it sits is still open (rule 15).
+7. **Cooper button** (`FtaButton`, bottom end). Opens Cooper; no prompt chips sit on the map, the prompts are inside the chat.
+8. **Data credit.** The map library's attribution. Where it sits is still open (rule 15).
 
 ## 4. Kinds
 
