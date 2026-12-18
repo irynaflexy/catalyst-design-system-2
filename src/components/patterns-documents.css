@@ -86,6 +86,10 @@ button.ifs-pin-defect{cursor:pointer}
 /* No label shown (dropped, or number=false): no padding either, so the padding is never a minimum width and segment widths follow the data
    (A11Y H4, Dec 1: at 320 five segments of 40 / 35 / 13 / 7 / 5 % all came out 16 wide) */
 .ifs-bar-item--bare{padding-inline:0}
+/* Hover, as the treemap tile (charts.css .ifs-chart__cell--on / .ifs-chart__mark--dim): the hovered segment is outlined in the reference colour and
+   the other segments of its row dim, solid, never transparent. --hover is the forced state for docs. In a vertical bar the column hovers instead. */
+.ifs-bar-item:is(:hover,.ifs-bar-item--hover):not(.ifs-vbar > *){box-shadow:inset 0 0 0 var(--border-width-selected) var(--color-data-viz-reference)}
+:is(:has(> .ifs-bar-item:hover),:has(> .ifs-bar-item--hover)):not(.ifs-vbar) > .ifs-bar-item:not(:hover,.ifs-bar-item--hover){filter:var(--color-data-viz-dim-filter)}
 /* The values of a row of bar items as visible text, for a narrow content area where in-bar labels drop (rule 10.11; A11Y H4, Dec 1):
    hidden from 600 up (the bars carry their labels there), shown below it. Body/M in --color-text-soft. */
 .ifs-bar-values{display:none;margin:0;margin-block-start:var(--space-100);color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
@@ -111,6 +115,14 @@ button.ifs-pin-defect{cursor:pointer}
 button.ifs-vbar{cursor:pointer}
 .ifs-vbar--selected,.ifs-vbar[data-state=selected]{box-shadow:0 0 0 var(--border-width-default) var(--color-ring-gap),0 0 0 var(--border-width-selected) var(--color-border-selected)} /* not focus (rule 7.3): a selected ring on the page-coloured ring gap, like the selected chip (was the focus blue; audit Nov 30); B1: Figma 1.5 snaps to 1 */
 .ifs-vbar:focus-visible{box-shadow:var(--focus-ring)}
+/* Hover, as the treemap: the hovered column is outlined in the reference colour (thinner than the selected ring, and with no gap) and the other
+   columns beside it dim. A selected column keeps its selected ring. --hover is the forced state for docs. */
+.ifs-vbar:is(:hover,.ifs-vbar--hover):not(.ifs-vbar--selected,[data-state=selected],:focus-visible){box-shadow:0 0 0 var(--border-width-default) var(--color-data-viz-reference)}
+:is(:has(> .ifs-vbar:hover),:has(> .ifs-vbar--hover)) > .ifs-vbar:not(:hover,.ifs-vbar--hover){filter:var(--color-data-viz-dim-filter)}
+@media (forced-colors:active){
+  .ifs-bar-item:is(:hover,.ifs-bar-item--hover):not(.ifs-vbar > *),.ifs-vbar:is(:hover,.ifs-vbar--hover):not(.ifs-vbar--selected,[data-state=selected],:focus-visible){box-shadow:none;outline:var(--border-width-selected) solid Highlight}
+  :is(:has(> .ifs-bar-item:hover),:has(> .ifs-bar-item--hover)):not(.ifs-vbar) > .ifs-bar-item:not(:hover,.ifs-bar-item--hover),:is(:has(> .ifs-vbar:hover),:has(> .ifs-vbar--hover)) > .ifs-vbar:not(:hover,.ifs-vbar--hover){filter:none;opacity:.4} /* as the charts in forced colours */
+}
 
 /* ================= Documents pattern ================= */
 /* Row = FileCard + Menu (DocumentRow); the list is full width. */
