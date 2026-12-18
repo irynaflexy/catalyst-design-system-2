@@ -50,7 +50,19 @@
 .cp-when .d-list { max-inline-size: none; }
 
 /* ---------- variants, sizes, states: one row per item, the visual beside its words ---------- */
-.cp-rows { display: flex; flex-direction: column; border-radius: var(--radius-card); border: var(--border-width-default) solid var(--color-border-soft); overflow: hidden; }
+.cp-rows { display: flex; flex-direction: column; border-radius: var(--radius-card); border: var(--border-width-default) solid var(--color-border-soft); }
+/* Menus, lists and popovers that open from an example must show in full, so the table doesn't clip (it had overflow: hidden for its
+   corners): the corner cells take the rounding instead. Two columns: picture start, text end; one column (wide rows, narrow screens):
+   picture on top, text below. */
+.cp-rows { --cp-r: calc(var(--radius-card) - var(--border-width-default)); }
+.cp-row:first-child > .cp-row__visual { border-start-start-radius: var(--cp-r); }
+.cp-row:first-child > .cp-row__text { border-start-end-radius: var(--cp-r); }
+.cp-row:last-child > .cp-row__visual { border-end-start-radius: var(--cp-r); }
+.cp-row:last-child > .cp-row__text { border-end-end-radius: var(--cp-r); }
+.cp-rows--wide .cp-row:first-child > .cp-row__visual { border-start-end-radius: var(--cp-r); }
+.cp-rows--wide .cp-row:last-child > .cp-row__visual { border-end-start-radius: 0; }
+.cp-rows--wide .cp-row:last-child > .cp-row__text { border-end-start-radius: var(--cp-r); }
+.cp-rows--wide .cp-row__visual:has([aria-expanded="true"]) { overflow: visible; } /* a wide picture scrolls sideways, but not while a menu from it is open */
 .cp-row { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(15rem, 1fr); align-items: stretch; } /* example 50 : text 50 (owner Dec 16; was the example capped at 18rem, about 25 : 75 on a wide screen) */
 /* Dec 11: wide rows (spec rowsWide: true) for tables, panels and trays: the picture takes the full width, its name and line below. */
 .cp-rows--wide .cp-row { grid-template-columns: minmax(0, 1fr); }
@@ -66,7 +78,9 @@
 
 /* States: one strip of the variant picked beside the heading */
 .cp-states { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-300); }
-.cp-state { display: flex; flex-direction: column; border-radius: var(--radius-card); border: var(--border-width-default) solid var(--color-border-soft); overflow: hidden; }
+.cp-state { display: flex; flex-direction: column; border-radius: var(--radius-card); border: var(--border-width-default) solid var(--color-border-soft); }
+.cp-state__visual { border-start-start-radius: calc(var(--radius-card) - var(--border-width-default)); border-start-end-radius: calc(var(--radius-card) - var(--border-width-default)); } /* the corners round here, not by clipping, so menus show in full */
+.cp-state__text { border-end-start-radius: calc(var(--radius-card) - var(--border-width-default)); border-end-end-radius: calc(var(--radius-card) - var(--border-width-default)); }
 .cp-state__visual { display: flex; align-items: center; justify-content: center; min-block-size: 6rem; padding: var(--space-400); background: var(--color-surface-page); }
 .cp-state__text { display: flex; flex-direction: column; gap: var(--space-50); padding: var(--space-300) var(--space-400) var(--space-400); background: var(--color-surface-raised); flex: 1; }
 .cp-state__text b { font: var(--font-label-m-medium); letter-spacing: var(--font-label-m-medium-tracking); color: var(--color-text); }
@@ -138,6 +152,10 @@
 @media (max-width: 56rem) {
   .cp-play__pair, .cp-when, .cp-anat, .cp-wfs, .cp-format, .cp-related { grid-template-columns: minmax(0, 1fr); }
   .cp-row { grid-template-columns: minmax(0, 1fr); }
+  .cp-row:first-child > .cp-row__visual { border-start-end-radius: var(--cp-r); }
+  .cp-row:first-child > .cp-row__text { border-start-end-radius: 0; }
+  .cp-row:last-child > .cp-row__visual { border-end-start-radius: 0; }
+  .cp-row:last-child > .cp-row__text { border-end-start-radius: var(--cp-r); }
   .cp-states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
