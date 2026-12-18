@@ -2097,8 +2097,8 @@ function HeatmapChart(props) {
             <React.Fragment key={`${i}-${j}`}>
               <rect x={x(j)} y={y(i)} width={cell} height={cellH} rx={R_MARK}
                 fill={fill} fillOpacity={color && v != null ? op(v) : undefined}
-                className={IFS.cx('ifs-chart__cell', on && 'ifs-chart__cell--on')} />
-              {fc && v != null && <text x={x(j) + cell / 2} y={y(i) + cellH / 2} dy="0.35em" textAnchor="middle" className="ifs-chart__cell-value"
+                className={IFS.cx('ifs-chart__cell', markCls(p, on))} /* owner Dec 18: no outline; the other cells dim, as every chart */ />
+              {fc && v != null && <text x={x(j) + cell / 2} y={y(i) + cellH / 2} dy="0.35em" textAnchor="middle" className={IFS.cx('ifs-chart__cell-value', markCls(p, on))}
                 style={{ fill: inkOn(fill, p.ref.current) }}>{format(v)}</text>}
             </React.Fragment>
           );

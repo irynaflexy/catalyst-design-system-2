@@ -101,8 +101,8 @@ function MapPinPole({ symbol = 'pin', number = '235', showNumber = true, pin = t
 // Figma: bar-chart-item (key 44fcce06…; Patterns copy 12:107849). One filled segment of a bar chart.
 // Props: color 1–12 (the categorical slot, 2.0.6 D8: one measure = slot 1; a colour per bar only for meaning or one highlight), fill (a data-viz
 // colour token — overrides color; the label ink is measured on it either way, owner Dec 11), number (Figma bool, show the label, default true), children = label (default "40%"),
-// state 'hover' (forced, for docs; the pointer gives the same look). Hover as the treemap tile: the hovered segment is outlined and the other
-// segments of its row dim (charts.css .ifs-chart__cell--on and .ifs-chart__mark--dim).
+// state 'hover' (forced, for docs; the pointer gives the same look). Hover as every chart (owner Dec 18, no outline): the other
+// segments of its row dim (as charts.css .ifs-chart__mark--dim).
 // A label that doesn't fit its segment is dropped, never cut (rule 10.11, rule 2.12; final check A11Y H9): it stays for screen readers, and
 // the screen keeps the value visible elsewhere: the chart's table view, or a `.ifs-bar-values` line under the row, which shows in a narrow
 // content area (A11Y H4, Dec 1; a `title` alone is mouse only). A segment with no label shown drops its padding too (.ifs-bar-item--bare), so
@@ -152,7 +152,7 @@ function BarChartItem({ color = 1, fill, number = true, children = '40%', state,
 // Props: segments = [{ value, color, fill, label }] top → bottom (heights ∝ value; label shown when given),
 // value = column total as a share of `max` (height of the filled part; default: full), max, height (default 200), width (104),
 // active / defaultActive / onActiveChange (click toggles, renders a button when onActiveChange or onClick is set), state selected (forced; 'active' still works)
-// or hover (forced, for docs). Hover as the treemap: the hovered column is outlined and the other columns beside it dim.
+// or hover (forced, for docs). Hover as every chart (owner Dec 18, no outline): the other columns beside it dim.
 function VerticalBarChartItem({ segments = [{ value: 1, color: 1 }], value, max, height = 200, width = 104, active, defaultActive = false, onActiveChange,
   onClick, state, label, className, style, ...rest }) {
   const [act, setAct] = useCtl(active, defaultActive, onActiveChange);

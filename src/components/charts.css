@@ -215,9 +215,8 @@ button.ifs-chart__legend-more:focus-visible,.ifs-dv-header__subtitle[tabindex]:f
 .ifs-chart__mark--dim{filter:var(--color-data-viz-dim-filter)} /* the other marks dim (Dark darkens, Light mixes 55% with the card), solid, never transparent, so gridlines never show through */
 .ifs-chart__end-label{font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking);fill:var(--color-text-soft)} /* D4: line names at the line ends */
 .ifs-chart__point--on{stroke:var(--color-surface-page);stroke-width:2}
-.ifs-chart__cell--on{stroke:var(--color-data-viz-reference);stroke-width:1.5} /* heatmap only: it never dims, so the outline is its hover */
-/* owner Dec 18: a label on a slice or tile dims with it. The dim filter changed the text and the mark alike, so the label kept its contrast and read as not dimmed; faded instead (.4, as the forced-colours dim). */
-:is(.ifs-chart__slice-label,.ifs-chart__tile-label).ifs-chart__mark--dim{filter:none;opacity:.4}
+/* owner Dec 18: a label on a slice, tile or heatmap cell dims with it (no chart outlines its hovered mark). The dim filter changed the text and the mark alike, so the label kept its contrast and read as not dimmed; faded instead (.4, as the forced-colours dim). */
+:is(.ifs-chart__slice-label,.ifs-chart__tile-label,.ifs-chart__cell-value).ifs-chart__mark--dim{filter:none;opacity:.4}
 /* Not reviewed yet (owner Dec 10, DV-7 / DV-8; beta tag removed Dec 14): box plot and treemap marks. Whiskers and the outlier ring take the series colour (set in
    charts.jsx); the median is the reference colour across the box (the card-colour gap colour on the white peer box) */
 .ifs-chart__whisker{stroke-width:var(--border-width-default)}
@@ -326,7 +325,6 @@ button.ifs-chart__legend-more:focus-visible,.ifs-dv-header__subtitle[tabindex]:f
   .ifs-chart__plot--active .ifs-chart__mark:not(.ifs-chart__mark--dim) .ifs-chart__line{stroke:Highlight}
   .ifs-chart svg .ifs-chart__mark--dim{filter:none;opacity:.4}
   .ifs-chart svg .ifs-chart__cell{stroke:CanvasText;stroke-width:var(--border-width-default)}
-  .ifs-chart svg .ifs-chart__cell--on{stroke:Highlight;stroke-width:var(--border-width-selected)}
   .ifs-chart svg .ifs-chart__cell-value{font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking)}
   .ifs-dv-bar{background:Canvas;box-shadow:inset 0 0 0 var(--border-width-selected) CanvasText}
   .ifs-dv-bar .ifs-dv-value{color:CanvasText}

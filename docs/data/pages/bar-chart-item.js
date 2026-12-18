@@ -19,7 +19,7 @@ window.CATALYST_PAGE = (function () {
         { name: 'Without label', code: 'number={false}', text: 'No label and no padding, so the width follows the data.', render: () => row(item(1, { color: 1, number: false })) },
       ],
       states: [
-        { name: 'Hover', code: 'state="hover"', text: 'As the treemap: the hovered segment is outlined and the others in its row dim. The pointer gives the same look.', render: () => row(item(52, { color: 1 }, '52%'), item(31, { color: 3, state: 'hover' }, '31%'), item(17, { color: 5 }, '17%')) },
+        { name: 'Hover', code: 'state="hover"', text: 'As every chart: the others in its row dim. The pointer gives the same look.', render: () => row(item(52, { color: 1 }, '52%'), item(31, { color: 3, state: 'hover' }, '31%'), item(17, { color: 5 }, '17%')) },
       ],
     },
   };
