@@ -18,11 +18,11 @@
 .ifs-tl-item__rail{display:flex;flex-direction:column;align-items:center;flex:none}
 .ifs-tl-item__content{display:flex;flex-direction:column;gap:var(--space-100);flex:1;min-width:0;padding-bottom:var(--space-inset)}
 .ifs-tl-item__slot{display:flex;flex-direction:column;gap:var(--space-200);min-width:0}
-.ifs-tl-item__top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-200);min-width:0}
+.ifs-tl-item__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--space-100) var(--space-200);min-width:0} /* rule 2.12: the time is never cut and nothing overlaps; when the name, badge and time don't fit on one line, the time moves onto the next */
 .ifs-tl-item__top:empty{display:none}
-.ifs-tl-item__head{display:flex;flex-direction:column;gap:var(--space-100);flex:1;min-width:0}
+.ifs-tl-item__head{display:flex;flex-direction:column;gap:var(--space-100);flex:1 1 auto;min-width:0} /* auto, not 0: its content width decides when the time wraps */
 .ifs-tl-item__head:empty{display:none}
-.ifs-tl-item__row{display:flex;align-items:center;gap:var(--space-100);min-height:var(--size-24)}
+.ifs-tl-item__row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-100);min-height:var(--size-24);min-width:0} /* rule 2.12: the name comes first; with no room left the badge (flex:none) moves under it, and a name still too long ends in "…" */
 .ifs-tl-item__title{color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
 .ifs-tl-item__subtitle{color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
 .ifs-tl-item__body{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */

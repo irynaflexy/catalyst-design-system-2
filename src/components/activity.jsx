@@ -75,7 +75,7 @@ function TimelineItem({ marker, avatar, icon, markerSize = 's', connector = 'sol
               <div className="ifs-tl-item__head">
                 {(title != null || badgeProps) && (
                   <div className="ifs-tl-item__row">
-                    {title != null && <span className="ifs-tl-item__title">{title}</span>}
+                    {title != null && <IFS.Truncate className="ifs-tl-item__title">{title}</IFS.Truncate>}{/* rule 2.12: a name is one line, "…" and the full name in a tooltip */}
                     {badgeProps && <IFS.Badge color="white" size="m" {...badgeProps} />}
                   </div>
                 )}
