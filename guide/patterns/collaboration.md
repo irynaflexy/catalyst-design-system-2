@@ -25,7 +25,7 @@ Live at real size inside the app frame, with **Open full screen**: the framework
 5. **Reminder** (the bell on an Awaiting row). Sends the invite again; then, for 24 hours, the row shows the bell as an icon-only button with "Notified" in its tooltip and accessible name, and the job role keeps its one line (CO-P13, from the kit).
 6. **Invite and edit modal** (`InviteCollaboratorModal`). The person, their access, and the brief by Cooper, which the owner can edit before it goes. Opening an Awaiting row opens the same modal to edit the brief (Save).
 7. **Remove modal** (`RemoveCollaboratorModal`). "Remove this collaborator?" with the person and what they lose: "They lose access to {record}." (`CollaboratorsMenu recordName`, CO-P14).
-8. **Live cursors** (`LiveCursors`). The cursors of the others who are online; someone off the visible area is parked at its edge, pointing to where they are. Cooper's cursor shows only while Cooper changes the canvas, and its tag says what it is doing: "Cooper · Adding a value model" (`task`, CO-P6).
+8. **Live cursors** (`LiveCursors`). The cursors of the others who are online; someone off the visible area is parked at its edge, pointing to where they are. Near the end or bottom edge the name tag flips to the other side of the pointer, so it is never cut off. Cooper's cursor shows only while Cooper changes the canvas, and its tag says what it is doing: "Cooper · Adding a value model" (`task`, CO-P6).
 9. **Collaboration badge** (`CollaborationBadge`, in a library table cell). What waits for you on that record: a reply, a review, an invite to accept.
 10. **Follow** (the title menu ▾ on the record, "Follow" / "Unfollow"). Updates on the record go to your notifications.
 

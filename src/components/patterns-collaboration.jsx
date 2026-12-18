@@ -57,6 +57,7 @@ function CollaboratorCursor({ user = 1, name, x, y, wander, label, turn, task, c
 // Figma refresh Dec 9: DD-5 a person off the visible layer is parked at its edge, the pointer turned toward where they are, the name kept;
 // DD-6 a cursor fades out (--motion-duration-200) when the person leaves or goes idle (`idle` on the user or the position; reduced motion:
 // no fade); DD-7 "{name} joined" / "{name} left" is announced politely, gathered over a second, never on the first render.
+// Dec 17: near the end or bottom edge a cursor's name tag flips to the other side of the pointer, so the layer never clips it.
 const CURSOR_FADE = '--motion-duration-200';
 function LiveCursors({ users = [], simulate = true, positions, interval = 1400, className, style }) {
   const ref = React.useRef(null);
@@ -115,6 +116,17 @@ function LiveCursors({ users = [], simulate = true, positions, interval = 1400, 
   }, [key]);
   React.useEffect(() => () => clearTimeout(sayTimer.current), []);
   const at = positions || pos;
+  // Name tag room (Dec 17): each tag's measured size, so a cursor near the end or bottom edge flips its tag to the other side and the
+  // tag stays inside the layer (the layer clips). Set only when a size changes.
+  const [tags, setTags] = React.useState({});
+  React.useLayoutEffect(() => {
+    const el = ref.current; if (!el) return;
+    const m = {}; let diff = false;
+    el.querySelectorAll('[data-cursor]').forEach(c => { const p = c.querySelector('.ifs-cursor__pill'); if (!p) return;
+      const id = c.getAttribute('data-cursor'), o = tags[id]; m[id] = { w: p.offsetWidth, h: p.offsetHeight };
+      if (!o || o.w !== m[id].w || o.h !== m[id].h) diff = true; });
+    if (diff || Object.keys(m).length !== Object.keys(tags).length) setTags(m);
+  });
   const edge = 16; // the pointer art's box (--size-16): a parked cursor stays fully inside the layer
   const place = p => {
     if (!size || !size.w) return { x: p.x, y: p.y, turn: 0 };
@@ -129,9 +141,12 @@ function LiveCursors({ users = [], simulate = true, positions, interval = 1400, 
     const isCooper = u.cooper || u.user === 'cooper';
     const task = isCooper ? (p.task || u.task) : undefined;
     const idle = u.idle || p.idle || (isCooper && !task); // CO-P6: Cooper only while it works
-    return <CollaboratorCursor key={u.id} name={u.name} task={task}
+    const t = tags[u.id], room = size && size.w && t;
+    const flipX = room && q.x + edge + t.w > size.w && q.x - t.w >= 0; // tag would pass the end edge: it goes before the pointer
+    const flipY = room && q.y + edge + t.h > size.h && q.y - t.h >= 0; // tag would pass the bottom edge: it goes above the pointer
+    return <CollaboratorCursor key={u.id} data-cursor={u.id} name={u.name} task={task}
       user={u.user || (u.cooper ? 'cooper' : collaborationUser(u.avatar && u.avatar.type))} x={q.x} y={q.y} turn={q.turn}
-      className={ccx(q.turn && 'ifs-cursor--parked', (idle || extra) && 'ifs-cursor--faded')}
+      className={ccx(q.turn && 'ifs-cursor--parked', flipX && 'ifs-cursor--flip-x', flipY && 'ifs-cursor--flip-y', (idle || extra) && 'ifs-cursor--faded')}
       {...(positions ? null : { wander: true, style: { transitionDuration: `${interval}ms, var(${CURSOR_FADE})` } })} />;
   };
   return (
