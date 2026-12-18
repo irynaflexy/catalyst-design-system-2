@@ -28,6 +28,36 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 /* P-17: the search suggestions sit inside the map header, whose own blur stops theirs (a nested backdrop-filter only sees the header), so the panel
    text showed through. Solid surface here until the kit moves the popover out of the header. */
 .ifs-entity-header--map .ifs-search-modal{background:var(--color-surface-elevation-1-solid);backdrop-filter:none}
+/* Free Explore details: the wide end panel (--layout-region-panel-l, P-20), tabs on top, then the aspect list and the content scrolling apart (handover). */
+.ifs-slots.det-wide{--slot-top-r:calc(var(--slot-inset) + var(--layout-region-panel-l) + var(--layout-page-gap));--slot-bottom-r:var(--slot-top-r)}
+.ifs-slots.det-wide .det-slot{width:auto;gap:var(--layout-page-gap)}
+.det-slot > .det-panel:not(.ifs-panel--collapsed){inline-size:var(--layout-region-panel-l);max-inline-size:100%}
+.det-panel .ifs-panel__content{overflow:hidden;display:flex;flex-direction:column;min-block-size:0}
+.det-body{display:flex;flex-direction:column;gap:var(--space-300);flex:1;min-block-size:0}
+.det-tabpanel{flex:1;min-block-size:0;display:flex}
+.det-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--space-400);flex:1;min-block-size:0}
+.det-split--wide{grid-template-columns:minmax(0,1fr)}
+.det-side{display:flex;flex-direction:column;min-block-size:0;border-inline-end:var(--border-width-default) solid var(--color-border-soft);padding-inline-end:var(--space-200)}
+.det-side__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200);padding-block-end:var(--space-200)}
+.det-side__list{flex:1;min-block-size:0;overflow:auto}
+.det-main{min-block-size:0;overflow:auto;flex:1}
+.det-main__show{padding-block-end:var(--space-300)}
+.det-title{display:flex;align-items:center;gap:var(--space-200)}
+.det-title__text{display:flex;flex-direction:column}
+.det-sec + .det-sec{border-block-start:var(--border-width-default) solid var(--color-border-soft);padding-block-start:var(--space-300)}
+.det-sec__h{margin:0}
+.det-sec__toggle{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--space-100);cursor:pointer;color:var(--color-text-soft);font:inherit;border-radius:var(--radius-control);padding-block:var(--space-100)}
+.det-sec__toggle:focus-visible{box-shadow:var(--focus-ring)}
+.det-sec__body{padding-block:var(--space-200)}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-200)}
+.thumb{all:unset;box-sizing:border-box;aspect-ratio:4/3;display:grid;place-items:center;border-radius:var(--radius-control);background:var(--color-surface-secondary);border:var(--border-width-default) solid var(--color-border-soft);cursor:pointer;color:var(--color-icon-soft)}
+.thumb:hover{background:var(--color-surface-raised-hover)}
+.thumb:focus-visible{box-shadow:var(--focus-ring)}
+.lightbox__stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-300)}
+.lightbox__img{min-block-size:22rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-200)}
+.lightbox--big .lightbox__img{min-block-size:60vh}
+.lightbox--big{inline-size:calc(100vw - 2 * var(--layout-page-margin));max-inline-size:none}
+.lightbox__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-300);inline-size:100%}
 /* P-14: the map's circular menu opens where the two-finger tap (right click) lands; the kit's CircularMenu is centred on that point */
 .circle-at{position:absolute;z-index:3;transform:translate(-50%,-50%)}
 [dir="rtl"] .circle-at{transform:translate(50%,-50%)}
@@ -61,7 +91,58 @@ GROUPS.forEach(g => {
   }));
 });
 const ASSETS = GROUPS.flatMap(g => g.assets);
+// Free Explore (handover, Dec 18): containers, figures and records behind the details panel. All made up.
+const NETWORK = { kind: 'network', id: 'root', label: 'Distribution network', code: 'NET-01' };
+const MAKERS = ['Northfield Electric', 'Bayline Power', 'Crestmont Works'];
+const SCORE = { danger: [520, 280], warning: [300, 190], neutral: [80, 200] };      // risk score bands in the mock: Low < 300 · Moderate 300–500 · High > 500 (client-configured)
+ASSETS.forEach((a, i) => {
+  a.kind = 'asset'; a.code = `ST-${1000 + i * 13}`;
+  a.score = SCORE[a.risk][0] + (i * 37) % SCORE[a.risk][1];
+  a.cond = { danger: 22 + (i * 7) % 18, warning: 45 + (i * 5) % 20, neutral: 70 + (i * 3) % 25 }[a.risk];
+  a.fail = { danger: 18 + (i * 5) % 20, warning: 8 + (i * 3) % 9, neutral: 1 + (i * 2) % 5 }[a.risk];
+  a.maker = MAKERS[i % 3]; a.built = a.inService - 1;
+  a.photos = [1, 2, 3, 4].map(n => ({ name: `${a.id.toLowerCase()}-field-photo-${n}.jpg`, date: new Date(2026, 6 - n, 2 + n * 3, 11, n), by: `Field crew ${1 + (i + n) % 4}` }));
+  a.records = [
+    { name: `Inspection report ${a.id}.pdf`, date: new Date(2026, 9, 4 + i % 20) },
+    { name: `Maintenance plan ${a.id}.pdf`, date: new Date(2026, 2, 10 + i % 15) },
+    { name: `${a.type} datasheet.pdf`, date: new Date(2019, 4, 1 + i % 25) },
+  ];
+  a.history = [
+    { title: 'Condition reading', time: new Date(2026, 10, 2 + i % 25), text: `Condition ${a.cond}%` },
+    { title: 'Inspection', time: new Date(2026, 9, 4 + i % 20), text: a.risk === 'danger' ? 'Defects found; follow-up raised' : 'No defects found' },
+    { title: 'Work order closed', time: new Date(2025, 5, 12 + i % 15), text: 'Routine maintenance' },
+  ];
+});
+GROUPS.forEach(g => { g.kind = 'group'; g.code = `GRP-${g.prefix}`; });
+const band = score => (score > 500 ? 'danger' : score >= 300 ? 'warning' : 'neutral');
+const BAND_WORD = { danger: 'High', warning: 'Moderate', neutral: 'Low' };
+// Aspects come from the client's asset model, by type (handover); General first on every type.
+const ASPECTS = {
+  Transformer: ['General', 'Windings', 'Bushings', 'Cooling', 'Tap changer', 'Oil', 'Protection', 'Drawings and permits', 'Images'],
+  Pole: ['General', 'Supports', 'Insulators', 'Guying', 'Attachments', 'Grounding', 'Drawings and permits', 'Images'],
+  Breaker: ['General', 'Contacts', 'Mechanism', 'Insulation', 'Protection relays', 'Drawings and permits', 'Images'],
+  'Cable segment': ['General', 'Conductor', 'Insulation', 'Joints', 'Terminations', 'Drawings and permits', 'Images'],
+};
+const membersOf = o => (o.kind === 'network' ? GROUPS : o.kind === 'group' ? o.assets : []);
+const assetsUnder = o => (o.kind === 'network' ? ASSETS : o.kind === 'group' ? o.assets : [o]);
+const parentOf = o => (o.kind === 'asset' ? GROUPS.find(g => g.id === o.group) : o.kind === 'group' ? NETWORK : null);
+const resolve = ref => ref && (ref.kind === 'network' ? NETWORK : ref.kind === 'group' ? GROUPS.find(g => g.id === ref.id) : ASSETS.find(a => a.id === ref.id));
+const refOf = o => ({ kind: o.kind, id: o.id });
+const sameRef = (a, b) => !!a && !!b && a.kind === b.kind && a.id === b.id;
+const figures = o => { const list = assetsUnder(o);
+  return { score: Math.max(...list.map(a => a.score)), atRisk: list.filter(a => a.risk === 'danger').length, total: list.length,
+    cond: Math.round(list.reduce((n, a) => n + a.cond, 0) / list.length), fail: Math.max(...list.map(a => a.fail)), since: Math.min(...list.map(a => a.inService)) }; };
 const byId = id => ASSETS.find(a => a.id === id);
+// A collapsible section of the details panel (no disclosure part in the kit: P-19). Which are closed is a per-user preference (handover).
+const SecCtx = React.createContext({ closed: [], toggle: () => {} });
+function Section({ k, title, children }) {
+  const { closed, toggle } = React.useContext(SecCtx); const open = !closed.includes(k); const id = `sec-${k}`;
+  return <section className="det-sec" aria-labelledby={`${id}-h`}>
+    <h3 id={`${id}-h`} className="det-sec__h"><button type="button" className="det-sec__toggle" aria-expanded={open} aria-controls={id} onClick={() => toggle(k)}>
+      <IFS.Icon name={open ? 'arrow-caret-down-filled' : 'arrow-caret-right-filled'} size={16} /><span className="t-label-m-medium">{title}</span></button></h3>
+    {open && <div id={id} className="det-sec__body">{children}</div>}
+  </section>;
+}
 const worst = list => (list.some(a => a.risk === 'danger') ? 'danger' : list.some(a => a.risk === 'warning') ? 'warning' : 'neutral');
 const LAYERS = ['Assets', 'Feeders', 'Substations', 'Flood zones', 'Wildfire risk', 'Vegetation corridors', 'Outages, last 30 days'];
 /* Studies: s3 was "Ageing poles" (US spelling, rule 8.9) */
@@ -90,11 +171,26 @@ function Nids({ children, style, className }) { return <div className={IFS.cx('n
 
 // ---------- the map screen ----------
 function MapScreen({ preview, mapState, setMapState }) {
-  const { CircularMenu, AppShell, NavBar, EntityHeader, CanvasBackground, MapPin, MapPinDot, MapToolbar, MapToolCluster, MapToolButton, Panel, Tree, FloatingBar,
+  const { CircularMenu, Tabs, TabPanel, DetailList, Breadcrumb, LineChart, Timeline, DocumentRow, Modal, IconButton, Tooltip, EvidenceChainDrawer, AppShell, NavBar, EntityHeader, CanvasBackground, MapPin, MapPinDot, MapToolbar, MapToolCluster, MapToolButton, Panel, Tree, FloatingBar,
     Indicator, Inline, Stack, Popover, Checkbox, ReadinessFacts, Pager, Table, Button, LinkButton, RegionState, InlineNotification, InlineLoading,
     FilterPanel, PromptButton, FtaButton, CooperChat, Card, Slider, SegmentedControl, Counter } = IFS;
   const contRef = useRef(null);
   const api = useRef(null);
+  // Free Explore: the open details. stack = panels, top shown (a member's panel opens over its group's, handover);
+  // walk = what the arrows page through (a selection or search results), one object at a time.
+  const [stack, setStack] = useState([]);
+  const [walk, setWalk] = useState(null);
+  const [tab, setTab] = useState('details');
+  const [aspect, setAspect] = useState('General');
+  const [detailsOpen, setDetailsOpen] = useState(true);  // collapsed to its rail while Evidence chain is open (handover)
+  const [evidence, setEvidence] = useState(null);        // { title } — what the Evidence chain was opened from
+  const [lightbox, setLightbox] = useState(null);        // { files, i, owner }
+  const [lightboxBig, setLightboxBig] = useState(false);
+  // Per-user view preferences (handover): the aspect list shown or hidden, and which sections are collapsed. Not part of the record.
+  const pref = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+  const savePref = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const [aspectsShown, setAspectsShown] = useState(() => pref('map-aspects-shown', true));
+  const [closedSecs, setClosedSecs] = useState(() => pref('map-sections-closed', []));
   const [circle, setCircle] = useState(null); // P-14: { x, y, lat, lng } where the two-finger tap or right click landed
   const chat = useRef(null);
   const [view, setView] = useState({ x: 40, y: 40, zoom: 0.7 });
@@ -171,13 +267,25 @@ function MapScreen({ preview, mapState, setMapState }) {
     return () => document.removeEventListener('pointerdown', away, true);
   }, [circle]);
 
-  const select = (ids, { details = true } = {}) => {
+  const openDetails = (o, list) => {
+    setStack([refOf(o)]); setWalk(list && list.length > 1 ? list.map(refOf) : null);
+    setTab('details'); setAspect('General'); setDetailsOpen(true); setEvidence(null);
+    setEnd('details'); if (cooperFull) setCooper('closed');
+  };
+  const closeDetails = () => { setStack([]); setWalk(null); setEvidence(null); setEnd(null); };
+  // Lasso / area (handover): a fully selected group shows the group's details; a partly selected group shows each selected asset.
+  const objectsFor = ids => GROUPS.flatMap(g => { const inG = g.assets.filter(a => ids.includes(a.id)); return !inG.length ? [] : inG.length === g.assets.length ? [g] : inG; });
+  const viewSelection = (ids = sel) => { const list = objectsFor(ids); if (list.length) openDetails(list[0], list); };
+  const select = (ids, { details = false } = {}) => {
     setSel(ids); setPage(1);
-    if (details && ids.length) { setEnd('details'); if (cooperFull) setCooper('closed'); }
+    if (details && ids.length) viewSelection(ids);
     IFS.announce(ids.length === 1 ? `${byId(ids[0]).name} selected` : `${ids.length} assets selected`);
   };
-  const clear = () => { setSel([]); setEnd(null); }; // rule 13.8: clearing the selection closes the selected bar and the details
+  const clear = () => { setSel([]); closeDetails(); }; // rule 13.8: clearing the selection closes the selected bar and the details
   const openStart = id => setStart(s => (s === id ? null : id));
+  // Study area (= Study, handover): opens the study for the selected assets. Navigation, not a toggle; the rail's Study reaches the open one.
+  const openStudyArea = () => { setStudy({ id: 'area', name: `Study area: ${IFS.format.plural(sel.length, { one: '# asset', other: '# assets' })}`, horizon: 'FY2027–FY2036', assetIds: [...sel], groups: [] });
+    setStart('study'); closeDetails(); };
   const onCooperSize = s => { setCooper(s); if (s === 'full') setEnd(null); };
   const askCooper = q => { setEnd(null); chat.current && chat.current.send(q); setTimeout(() => setCooper('full'), 0); };
   const notHere = what => IFS.snackbar({ message: `${what} isn’t part of this prototype` });
@@ -215,10 +323,12 @@ function MapScreen({ preview, mapState, setMapState }) {
   const treeItems = [{ id: 'root', label: 'Distribution network', children: GROUPS.map(g => ({ id: g.id, label: riskLabel(g.label, worst(g.assets.filter(a => visible.includes(a)))),
     children: g.assets.filter(a => visible.includes(a)).map(a => ({ id: a.id, label: riskLabel(a.name, a.risk), folder: false })) }))
     .filter(g => g.children.length) }];
-  const pickTree = id => {
+  // From the hierarchy (handover, entry points): a row selects it and opens its details; the map flies to it.
+  const pickTree = (id, list) => {
+    if (id === 'root') { openDetails(NETWORK); fly(ASSETS, CLUSTER_ZOOM - 0.1); return; }
     const g = GROUPS.find(x => x.id === id);
-    if (g) { const ids = g.assets.filter(a => visible.includes(a)).map(a => a.id); select(ids); fly(g.assets, 1.3); return; }
-    const a = byId(id); if (a) { select([a.id]); fly([a], 1.4); }
+    if (g) { select(g.assets.filter(a => visible.includes(a)).map(a => a.id)); openDetails(g, list); fly(g.assets, 1.3); return; }
+    const a = byId(id); if (a) { select([a.id]); openDetails(a, list); fly([a], 1.4); }
   };
   const noResults = !loading && !dataDown && visible.length === 0;
   // List view (handover, Hierarchy: List / Risk tabs): grouped by asset type; types ordered by their highest risk, assets by risk.
@@ -255,7 +365,7 @@ function MapScreen({ preview, mapState, setMapState }) {
       {matches.length
         ? <Stack gap="200"><div className="t-body-m-regular muted">{matches.length === 1 ? '1 asset' : `${matches.length} assets`} for “{query}”</div>
             <Tree role="tree" aria-label="Search results" icons size="s" items={matches.map(a => ({ id: a.id, label: `${a.name} · ${a.groupLabel}`, folder: false }))}
-              value={selAssets.length === 1 ? sel[0] : undefined} onSelect={pickTree} /></Stack>
+              value={selAssets.length === 1 ? sel[0] : undefined} onSelect={id => pickTree(id, matches)} /></Stack>
         : <RegionState cause="no-results" heading={`No results for “${query}”`} body="Check the spelling, or search by asset ID or group."
             secondaryAction={{ label: 'Clear search', onClick: () => { setQuery(''); setStart('hierarchy'); } }} />}
     </Panel>
@@ -266,7 +376,7 @@ function MapScreen({ preview, mapState, setMapState }) {
         rows={STUDIES.map(s => ({ ...s, name: { text: s.name, description: s.horizon } }))} onRowClick={r => { const row = STUDIES.find(x => x.id === r.id); setStudy(row); setStart('study'); setEnd(null); if (cooperFull) setCooper('closed'); fly(GROUPS.filter(g => row.groups.includes(g.id)).flatMap(g => g.assets), 1.1); }} />
     </Panel>
   );
-  const studyAssets = study ? ASSETS.filter(a => study.groups.includes(a.group)) : [];
+  const studyAssets = study ? ASSETS.filter(a => study.assetIds ? study.assetIds.includes(a.id) : study.groups.includes(a.group)) : [];
   const atRisk = studyAssets.filter(a => a.risk === 'danger' || (a.risk === 'warning' && year >= 2033));
   const studyPanel = study && (
     <Panel title={study.name} showEvidence={false} expanded={!studyFolded}
@@ -288,36 +398,152 @@ function MapScreen({ preview, mapState, setMapState }) {
   const startPanel = { hierarchy, search: results, studies, study: studyPanel }[start];
 
   const one = selAssets[Math.min(page, selAssets.length) - 1];
-  const facts = a => [['Type', a.type], ['Group', a.groupLabel], ['In service', String(a.inService)], ['Condition', a.condition],
-    { label: 'Risk', value: RISK[a.risk].label, tone: a.risk === 'danger' ? 'danger' : undefined }];
-  const details = end === 'details' && selAssets.length > 0 && (
-    <Panel title={selGroup ? selGroup.label : selAssets.length === 1 ? one.name : `${selAssets.length} selected assets`} showEvidence={false} onClose={() => setEnd(null)}>
-      <Stack gap="400">
-        {selGroup ? <>
-          <ReadinessFacts rows={[['Assets', String(selGroup.assets.length)], ['High risk', String(selGroup.assets.filter(a => a.risk === 'danger').length)],
-            ['Moderate risk', String(selGroup.assets.filter(a => a.risk === 'warning').length)], ['Oldest in service', String(Math.min(...selGroup.assets.map(a => a.inService)))]]} />
-          <Table columns={[{ key: 'name', title: 'Asset' }, { key: 'st', title: 'Risk', type: 'status' }]} onRowClick={row => { select([row.id]); fly([byId(row.id)], 1.4); }}
-            rows={selGroup.assets.map(a => ({ id: a.id, name: a.name, st: { type: RISK[a.risk].ind, label: RISK[a.risk].label } }))} />
-        </> : <>
-          {selAssets.length > 1 && <Pager page={page} total={selAssets.length} item="asset" onChange={p => { setPage(p); fly([selAssets[p - 1]], view.zoom); }} />}
-          {selAssets.length > 1 && <div className="t-heading-h4-semibold">{one.name}</div>}
-          <ReadinessFacts rows={facts(one)} />
-        </>}
-        <Inline gap="200" wrap>
-          <Button type="cooper" size="s" iconLeft="system-brain" onClick={() => askCooper(`What’s driving the risk at ${selGroup ? selGroup.label : one.name}?`)}>Ask Cooper about this</Button>
-          <LinkButton href="#map" size="s" onClick={e => { e.preventDefault(); notHere('The asset record'); }}>Open asset record</LinkButton>
-        </Inline>
-      </Stack>
+
+  // ---------- details panel (Free Explore) ----------
+  const top = resolve(stack[stack.length - 1]);
+  const below = stack.length > 1 ? resolve(stack[stack.length - 2]) : null;
+  const walkAt = walk && top ? walk.findIndex(r => sameRef(r, top)) : -1;
+  const goWalk = n => { const o = resolve(walk[n - 1]); setStack([refOf(o)]); setTab('details'); setAspect('General'); fly(assetsUnder(o), o.kind === 'asset' ? 1.4 : 1.3); };
+  const pushMember = o => { setStack(st => [...st, refOf(o)]); setTab('details'); setAspect('General'); fly(assetsUnder(o), o.kind === 'asset' ? 1.4 : 1.3); };
+  const back = () => { const was = top; setStack(st => st.slice(0, -1)); setTab('details'); setAspect(was.id); }; // the member stays picked (handover)
+  // Breadcrumb (handover): names the parent of what the open panel shows; clicking it closes this panel and opens the parent's.
+  const parent = top && parentOf(top);
+  const goUp = () => { setStack([refOf(parent)]); setWalk(null); setTab('details'); setAspect(top.id); fly(assetsUnder(parent), 1.3); }; // the level we came from stays picked in the parent's list
+  const toggleSec = k => setClosedSecs(cs => { const n = cs.includes(k) ? cs.filter(x => x !== k) : [...cs, k]; savePref('map-sections-closed', n); return n; });
+  const scoreValue = sc => <span className="row-risk"><span>{IFS.format.number(sc)}</span><Indicator size="s" type={band(sc)}>{BAND_WORD[band(sc)]}</Indicator></span>;
+  const lifeData = o => { const f = figures(o); return ['−6 mo', 'Now', '+3 mo', '+6 mo', '+12 mo', '+21 mo'].map((label, k) => ({ label, cond: Math.max(0, f.cond - [-6, 0, 3, 6, 12, 21][k] * (100 - f.cond) / 60) })); };
+  const general = o => { const f = figures(o); const isAsset = o.kind === 'asset';
+    return <Stack gap="400">
+      <Section k="risk" title="Risk and condition">
+        <Card kind="stat" rows={2} cards={[
+          { size: 's', title: 'Risk score', value: scoreValue(f.score) },
+          isAsset ? { size: 's', title: 'Condition', value: `${f.cond}%` } : { size: 's', title: 'At-risk assets', value: `${f.atRisk}/${f.total}` },
+          isAsset ? { size: 's', title: 'Age', value: IFS.format.plural(2026 - o.inService, { one: '# year', other: '# years' }) } : { size: 's', title: 'Condition', value: `${f.cond}%` },
+          { size: 's', title: 'Failure likelihood', value: `${f.fail}%` },
+        ]} />
+      </Section>
+      <Section k="life" title="Lifecycle">
+        <Stack gap="300">
+          <DetailList items={[{ label: 'Status', value: <Indicator size="s" type="success">{`Active since ${IFS.format.date(new Date(f.since, 3, 23))}`}</Indicator> },
+            { label: 'In service', value: isAsset ? String(o.inService) : `Since ${f.since}` }]} />
+          <LineChart title="Condition forecast" height={160} data={lifeData(o)} series={[{ key: 'cond', label: 'Condition' }]} forecastFrom={1} zeroBased
+            references={[{ value: 20, label: 'Failure' }]} format={v => `${Math.round(v)}%`} endLabels={false} />
+        </Stack>
+      </Section>
+      <Section k="identity" title="Identity">
+        <DetailList items={isAsset
+          ? [{ label: 'Type', value: o.type }, { label: 'Manufacturer', value: o.maker }, { label: 'Production year', value: String(o.built) }, { label: 'Location', value: o.groupLabel }, { label: 'ID', value: o.code }]
+          : [{ label: 'Type', value: o.kind === 'network' ? 'Network' : `${o.type} group` }, { label: 'Members', value: IFS.format.plural(membersOf(o).length, { one: '# member', other: '# members' }) },
+             { label: 'Assets', value: IFS.format.number(f.total) }, { label: 'ID', value: o.code }]} />
+      </Section>
+    </Stack>; };
+  const aspectBody = (o, name) => name === 'General' ? general(o)
+    : name === 'Images' ? <Section k="images" title="Images"><div className="thumbs">{o.photos.map((ph, k) => <button key={ph.name} type="button" className="thumb"
+        aria-label={`Open ${ph.name}`} onClick={() => setLightbox({ files: o.photos, i: k, owner: o })}><IFS.Icon name="system-image" size={24} /></button>)}</div></Section>
+    : <Section k={`aspect-${name}`} title={name}><DetailList items={[{ label: 'Condition', value: `${Math.min(99, o.cond + name.length)}%` },
+        { label: 'Last inspected', value: IFS.format.date(o.history[1].time) }, { label: 'Notes', value: null }]} /></Section>;
+  // Container (group or network): the list is General + its members; picking a member shows its summary, View details opens its own panel.
+  const memberSummary = m => { const f = figures(m);
+    return <Stack gap="400">
+      <div className="t-heading-h4-semibold">{m.kind === 'asset' ? m.name : m.label}</div>
+      <Card kind="stat" rows={2} cards={[{ size: 's', title: 'Risk score', value: scoreValue(f.score) }, { size: 's', title: m.kind === 'asset' ? 'Condition' : 'At-risk assets', value: m.kind === 'asset' ? `${f.cond}%` : `${f.atRisk}/${f.total}` }]} />
+      <div><Button type="secondary" size="s" onClick={() => pushMember(m)}>View details</Button></div>
+    </Stack>; };
+  const sideItems = o => o.kind === 'asset'
+    ? (ASPECTS[o.type] || ['General']).map(a => ({ id: a, label: a, folder: false }))
+    : [{ id: 'General', label: 'General', folder: false }, ...membersOf(o).map(m => ({ id: m.id, folder: false, label: riskLabel(m.kind === 'asset' ? m.name : m.label, m.kind === 'asset' ? m.risk : worst(m.assets)) }))];
+  const detailsTab = o => { const picked = o.kind !== 'asset' && aspect !== 'General' ? membersOf(o).find(m => m.id === aspect) : null;
+    return <div className={IFS.cx('det-split', !aspectsShown && 'det-split--wide')}>
+      {aspectsShown && <nav className="det-side" aria-label={o.kind === 'asset' ? 'Asset hierarchy' : 'Members'}>
+        <div className="det-side__head"><span className="t-label-s-medium muted">{o.kind === 'asset' ? 'Asset hierarchy' : 'Members'}</span>
+          <IconButton icon="arrow-bar-right" label="Hide list" type="ghost" size="s" onClick={() => { setAspectsShown(false); savePref('map-aspects-shown', false); }} /></div>
+        <div className="det-side__list ifs-scroll"><Tree size="s" aria-label={o.kind === 'asset' ? 'Aspects' : 'Members'} items={sideItems(o)} value={aspect} onSelect={setAspect} /></div>
+      </nav>}
+      <div className="det-main ifs-scroll">
+        {!aspectsShown && <div className="det-main__show"><Button type="tertiary" size="s" iconLeft="arrow-bar-left" onClick={() => { setAspectsShown(true); savePref('map-aspects-shown', true); }}>
+          {o.kind === 'asset' ? 'Show asset hierarchy' : 'Show members'}</Button></div>}
+        {picked ? memberSummary(picked) : o.kind === 'asset' ? aspectBody(o, aspect) : general(o)}
+      </div>
+    </div>; };
+  // Documentation and History: a container's tabs list its own records and its members', each row naming the asset (handover).
+  const docsOf = o => assetsUnder(o).flatMap(a => a.records.map(r => ({ ...r, owner: a })));
+  const photosOf = o => assetsUnder(o).slice(0, 3).flatMap(a => a.photos.map(ph => ({ ...ph, owner: a })));
+  const histOf = o => assetsUnder(o).flatMap(a => a.history.map(h => ({ ...h, owner: a }))).sort((x, y) => y.time - x.time).slice(0, 12);
+  const docsTab = o => { const docs = docsOf(o), photos = photosOf(o);
+    return <div className="det-main ifs-scroll"><Stack gap="400">
+      <Section k="records" title="Records">{docs.length ? <Stack gap="100">{docs.slice(0, 12).map(d => <DocumentRow key={d.owner.id + d.name} editable={false}
+          doc={{ name: d.name, date: o.kind === 'asset' ? IFS.format.date(d.date) : `${d.owner.name} · ${IFS.format.date(d.date)}`, status: 'done' }}
+          onOpen={() => setLightbox({ files: docs.map(x => ({ ...x, by: 'Records' })), i: docs.indexOf(d), owner: d.owner })}
+          onDownload={() => IFS.toast({ title: `Downloading ${d.name}` })} />)}</Stack>
+        : <RegionState cause="empty-container" heading="No records yet" body="Records filed against this asset show here." />}</Section>
+      <Section k="photos" title="Field photos"><div className="thumbs">{photos.map((ph, k) => <button key={ph.name} type="button" className="thumb" aria-label={`Open ${ph.name}`}
+        onClick={() => setLightbox({ files: photos, i: k, owner: ph.owner })}><IFS.Icon name="system-image" size={24} /></button>)}</div></Section>
+    </Stack></div>; };
+  const historyTab = o => { const h = histOf(o);
+    return <div className="det-main ifs-scroll">{h.length ? <Timeline items={h.map((e, k) => ({ key: k, icon: 'system-clock-time', title: e.title,
+        subtitle: o.kind === 'asset' ? undefined : e.owner.name, time: IFS.format.date(e.time), dateTime: e.time.toISOString(), children: e.text }))} />
+      : <RegionState cause="empty-container" heading="No history yet" body="Inspections, condition readings and work orders show here." />}</div>; };
+  const detailsTitle = top && <span className="det-title">
+    {below && <IconButton icon="arrow-chevron-left" label={`Back to ${below.label || below.name}`} type="ghost" size="s" onClick={back} />}
+    <span className="det-title__text"><span>{top.kind === 'asset' ? top.name : top.label}</span><span className="t-body-s-regular muted">{top.code}</span></span></span>;
+  const details = end === 'details' && top && (
+    <Panel className="det-panel" title={detailsTitle} showEvidence onEvidence={() => { setEvidence({ title: top.kind === 'asset' ? top.name : top.label }); setDetailsOpen(false); }}
+      expanded={detailsOpen} onExpandedChange={setDetailsOpen}
+      actions={<>
+        {walk && <Pager page={walkAt + 1} total={walk.length} item={top.kind === 'asset' ? 'asset' : 'item'} onChange={goWalk} />}
+        <IconButton icon="system-close" label="Close details" type="ghost" size="s" onClick={closeDetails} />
+      </>}>
+      <SecCtx.Provider value={{ closed: closedSecs, toggle: toggleSec }}><div className="det-body">
+        <Tabs id="det" value={tab} onChange={setTab} items={[{ value: 'details', label: 'Details' },
+          { value: 'docs', label: 'Documentation', count: docsOf(top).length }, { value: 'history', label: 'History', count: histOf(top).length }]} />
+        <TabPanel tabsId="det" value={tab} className="det-tabpanel">
+          {tab === 'details' ? detailsTab(top) : tab === 'docs' ? docsTab(top) : historyTab(top)}
+        </TabPanel>
+      </div></SecCtx.Provider>
     </Panel>
   );
+  const evidenceDrawer = end === 'details' && top && evidence && (
+    <EvidenceChainDrawer open floating={false} title={`Evidence chain: ${evidence.title}`} value={top.kind === 'asset' ? 70 + top.cond % 25 : 82}
+      onOpenChange={v => { if (!v) { setEvidence(null); setDetailsOpen(true); } }}
+      rationale={[{ title: 'How the figures were reached', items: [
+        { title: 'Condition model', description: `Condition ${figures(top).cond}% from the last ${top.kind === 'asset' ? 'reading' : 'readings of its members'}`, source: 'Asset health model' },
+        { title: 'Inspection records', description: 'Defects and their severity', source: 'Inspections, last 24 months' }] }]}
+      benchmark={null} />
+  );
+  // Lightbox (handover): over the screen; arrows (and ← →) wrap through the owner's files; Download saves the open one; Esc / ✕ / backdrop close.
+  const lb = lightbox && lightbox.files[lightbox.i];
+  useEffect(() => {
+    if (!lightbox) return;
+    const k = e => { if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.closest('input, textarea, [role="slider"]')) { e.preventDefault(); stepLb((e.key === 'ArrowRight') !== (document.dir === 'rtl') ? 1 : -1); } };
+    document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k);
+  }, [!!lightbox]);
+  const stepLb = d => setLightbox(l => ({ ...l, i: (l.i + d + l.files.length) % l.files.length }));
+  const lightboxModal = lightbox && <Modal open size="l" className={IFS.cx('lightbox', lightboxBig && 'lightbox--big')} title={lb.name}
+      onOpenChange={o => { if (!o) { setLightbox(null); setLightboxBig(false); } }}
+      footer={<div className="lightbox__bar">
+        <span className="t-body-s-regular muted">{`${(lb.owner || lightbox.owner).name} · ${IFS.format.dateTime(lb.date)} · ${lb.by || ''}`}</span>
+        <Inline gap="200" align="center">
+          <span className="t-label-m-medium">{`${lightbox.i + 1} of ${lightbox.files.length}`}</span>
+          <IconButton icon={lightboxBig ? 'arrow-window-minimize' : 'arrow-window-maximize'} label={lightboxBig ? 'Window size' : 'Expand'} type="tertiary" size="s" onClick={() => setLightboxBig(b => !b)} />
+          <IconButton icon="system-download" label="Download" type="tertiary" size="s" onClick={() => IFS.toast({ title: `Downloading ${lb.name}` })} />
+        </Inline></div>}>
+      <div className="lightbox__stage">
+        <IconButton icon="arrow-chevron-left" label="Previous file" type="secondary" size="m" onClick={() => stepLb(-1)} />
+        <Nids className="lightbox__img"><span>{/\.pdf$/.test(lb.name) ? 'document preview with its own paging' : 'photo'}</span><span>{lb.name}</span></Nids>
+        <IconButton icon="arrow-chevron-right" label="Next file" type="secondary" size="m" onClick={() => stepLb(1)} />
+      </div>
+    </Modal>;
 
   const counts = ['danger', 'warning', 'neutral'].map(r => [r, selAssets.filter(a => a.risk === r).length]).filter(([, n]) => n);
+  // Selected bar (handover): where the selection sits, how many, the high-risk count; View details (until the details are open) and Study area.
+  const selHome = selAssets.length && selAssets.every(a => a.group === selAssets[0].group) ? selAssets[0].groupLabel : NETWORK.label;
+  const highSel = selAssets.filter(a => a.risk === 'danger').length;
   const selectedBar = sel.length > 0 && !tool && (
-    <FloatingBar inline open category={selGroup ? 'Group' : 'Assets'} categoryIcon="map-tool-bar-select-area"
-      item={selGroup ? selGroup.label : sel.length === 1 ? one.name : `${sel.length} assets selected`}
-      badge={<Inline gap="200">{counts.map(([r, n]) => <Indicator key={r} size="xs" type={RISK[r].ind}>{`${n} ${RISK[r].short}`}</Indicator>)}</Inline>}
-      secondaryAction={{ label: 'View details', onClick: () => { setEnd('details'); if (cooperFull) setCooper('closed'); } }}
-      primaryAction={{ label: 'Create idea', onClick: () => IFS.snackbar({ message: `Idea created from ${sel.length === 1 ? '1 asset' : `${sel.length} assets`}` }) }}
+    <FloatingBar inline open category={selHome} categoryIcon="chat-folder"
+      item={sel.length === 1 ? one.name : `Selected ${IFS.format.number(sel.length)}`}
+      badge={highSel ? <Indicator size="xs" type="danger">{`${highSel} high`}</Indicator> : undefined}
+      secondaryAction={end === 'details' ? undefined : { label: 'View details', onClick: () => viewSelection() }}
+      primaryAction={{ label: 'Study area', onClick: openStudyArea }}
       onClose={clear} />
   );
   const drawBar = tool && (
@@ -357,15 +583,15 @@ function MapScreen({ preview, mapState, setMapState }) {
     ? GROUPS.map(g => { const list = g.assets.filter(a => visible.includes(a)); if (!list.length) return null;
         const high = list.filter(a => a.risk === 'danger').length;
         return <div key={g.id} className="pin-at" style={{ insetInlineStart: g.cx, insetBlockStart: g.cy, transform: 'translate(-50%, -50%)' }}>
-          <MapPinDot size="l" status={worst(list)} counter={IFS.format.number(list.length, { compact: true })} label={`${g.label}: ${IFS.format.plural(list.length, { one: '# asset', other: '# assets' })}, ${high} high risk. Zoom in`}
-            onClick={() => fly(g.assets, 1.3)} />
+          <MapPinDot size="l" status={worst(list)} counter={IFS.format.number(list.length, { compact: true })} label={`${g.label}: ${IFS.format.plural(list.length, { one: '# asset', other: '# assets' })}, ${high} high risk. Zoom in and show details`}
+            onClick={() => { fly(g.assets, 1.3); openDetails(g); }} />
         </div>; })
     : visible.map(a => <div key={a.id} className="pin-at" style={{ insetInlineStart: a.x, insetBlockStart: a.y, transform: 'translate(-50%, -100%)' }}>
-        <MapPin status={a.risk} icon={a.icon} label={`${a.name}, ${RISK[a.risk].label}`} selected={sel.includes(a.id)} dimmed={sel.length > 0 && !sel.includes(a.id)}
-          onSelectedChange={on => (on ? select([a.id]) : clear())} />
+        <MapPin status={a.risk} icon={a.icon} label={`${a.name}, ${RISK[a.risk].label}`} selected={sel.includes(a.id) || (top && top.kind === 'asset' && top.id === a.id)} dimmed={sel.length > 0 && !sel.includes(a.id)}
+          onSelectedChange={on => { if (on) { openDetails(a); fly([a], view.zoom); } else closeDetails(); }} />
       </div>);
 
-  const slotsClass = IFS.cx('ifs-slots map-region', startPanel && !studyFolded && 'has-left', start === 'study' && !studyFolded && 'has-left-l', rightOpen && 'has-right', preview && 'has-exit');
+  const slotsClass = IFS.cx('ifs-slots map-region', details && 'det-wide', details && evidence && 'det-ev', startPanel && !studyFolded && 'has-left', start === 'study' && !studyFolded && 'has-left-l', rightOpen && 'has-right', preview && 'has-exit');
   const prompts = ['What’s driving the risk here?', 'Which assets are past 50 years?'];
 
   return (
@@ -375,7 +601,10 @@ function MapScreen({ preview, mapState, setMapState }) {
       header={<EntityHeader variant="map" filtersApplied={risk.length > 0} onFilter={() => setFilterOpen(o => !o)}
         search={{ placeholder: 'Search assets', suggestions: ['Which assets are high risk?', 'Breakers in Riverside district'],
           onSubmit: v => { setQuery(v || ''); setStart('search'); } }}
-        collaborators="2/4" onCollaborators={() => notHere('Collaborators')} onComments={() => notHere('Comments')} />}>
+        collaborators="2/4" onCollaborators={() => notHere('Collaborators')} onComments={() => notHere('Comments')}>
+        {/* Breadcrumb (handover): the parent of what the open panel shows; none at the top. Kit: the map header has no slot before the search (P-18). */}
+        {details && parent && <nav aria-label="Breadcrumb" className="ifs-breadcrumb"><IFS.Crumb type="previous" icon onClick={goUp}>{parent.label}</IFS.Crumb></nav>}
+      </EntityHeader>}>
       {mapDown
         ? <RegionState cause="error" size="full" heading="The map didn’t load" body={`Last synced ${IFS.format.dateTime(new Date(2026, 11, 15, 9, 12))}`}
             primaryAction={{ label: 'Try again', onClick: () => setMapState('loading') }} />
@@ -410,7 +639,7 @@ function MapScreen({ preview, mapState, setMapState }) {
             </MapToolbar>
           </div>
           {startPanel && <div className="ifs-slot-left" style={studyFolded ? { inlineSize: 'auto' } : undefined}>{startPanel}</div>}
-          {details && <div className="ifs-slot-right">{details}</div>}
+          {details && <div className="ifs-slot-right det-slot">{details}{evidenceDrawer}</div>}
           {topSlot && <div className="ifs-slot-top">{topSlot}</div>}
           {start === 'study' && study && <div className="ifs-slot-bottom"><div className="ifs-slot-fill">
             <Nids><span>horizon bar (rule 13.5); built here from the kit Slider</span>
@@ -436,6 +665,7 @@ function MapScreen({ preview, mapState, setMapState }) {
               <FtaButton onClick={() => setCooper('bar')} indicator={false} />
             </Inline>
           </div>
+          {lightboxModal}
           <CooperChat size={cooper} onSizeChange={onCooperSize} apiRef={chat} answer={mapAnswer} prompts={prompts} />
         </div>}
     </AppShell>

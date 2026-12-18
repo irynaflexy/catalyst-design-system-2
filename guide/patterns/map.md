@@ -6,7 +6,7 @@
 - **Size:** Whole screen
 - **Prototype:** `demo/patterns/map/index.html` (`#map` the map, `#preview` the map opened from another screen; `~light` in the address for Light, `~loading`, `~data-error` or `~map-error` for the states)
 
-This page is written in four parts. Part 1, the map frame and navigation, is below. Parts 2 (selecting assets), 3 (studies) and 4 (the map elsewhere) fill in the sections marked "Not written yet".
+This page is written in four parts. Parts 1 (the map frame and navigation) and 2 (Free Explore: selecting assets and their details) are below. Parts 3 (studies) and 4 (the map elsewhere) fill in the sections marked "Not written yet".
 
 ## 1. When to use
 
@@ -29,7 +29,14 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 5. **Map tools** (`MapToolbar` in `.ifs-slot-tools-bottom`). Zoom in and out, Lasso and Select area, Layers and map settings.
 6. **Map actions** (`CircularMenu`). A two-finger tap on the trackpad (or right click) opens it where it lands: Reset north, Center region, Globe width, Copy coordinate.
 7. **Cooper button** (`FtaButton`, bottom end). Opens Cooper; no prompt chips sit on the map, the prompts are inside the chat.
-8. **Data credit.** The map library's attribution. Where it sits is still open (rule 15).
+8. **Selected bar** (`FloatingBar` in the top slot). Where the selection sits, "Selected N" and the high-risk count, then **View details** and **Study area** (opens the study for the selection).
+9. **Details panel** (`Panel`, the end slot at the large panel width). The name and ID, Evidence chain, collapse, close, and the arrows (`Pager`) when a selection or search results are paged one by one. `Tabs` Details, Documentation, History.
+   - **Details:** the aspect list (`Tree`; for a group: General and its members) beside the content: Risk and condition (`StatCard`s), Lifecycle (`DetailList`, `LineChart`), Identity (`DetailList`). Sections fold.
+   - **Documentation:** records (`DocumentRow`) and field photos. **History:** `Timeline` of inspections, readings and work orders.
+10. **Breadcrumb** (`Crumb` in the map header). The parent of what the panel shows; it walks up one level.
+11. **Evidence chain** (`EvidenceChainDrawer`), docked beside the details.
+12. **Lightbox** (`Modal size="l"`). One file at a time, with arrows, position, Expand and Download.
+13. **Data credit.** The map library's attribution. Where it sits is still open (rule 15).
 
 ## 4. Kinds
 
@@ -46,13 +53,21 @@ Part 1:
 
 5. Two-finger tap on the map for its actions; Copy coordinate shows the coordinate in a toast.
 
-Selecting, search results and the details panel: not written yet (part 2).
+Free Explore (part 2):
+
+6. Pick a row in the hierarchy, a search result or a pin: its details open on the end side and the map flies to it. Search results page one by one with the arrows.
+7. Click a cluster: the map zooms to its members and the group's details open. Nothing is selected.
+8. Draw with Lasso or Select area: the selected bar counts what you caught. **View details** shows a fully caught group as the group and the other assets one by one. **Study area** opens a study for them.
+9. In a group, pick a member and press **View details**: its panel opens over the group's. **Back** returns to the group with the member still picked. The breadcrumb walks up a level.
+10. The Evidence chain button docks Evidence beside the details and folds them; expand them to see both.
+11. In Documentation or Images, open a file: the lightbox shows it; arrows or ← → move through that asset's files and wrap round.
 
 ## 6. States
 
 - **Loading assets:** the map shows; the panel and a card over the map say "Loading assets…" (`InlineLoading`) until the pins come in.
 - **Asset data didn't load:** the panel says so with Try again, and a warning over the map says pins and the hierarchy are missing; the base map still works.
 - **The map didn't load:** the map area shows the error with Try again.
+- **No records or history:** Documentation and History show an empty state; Evidence's Rationale is never empty.
 - **No study open:** the Study rail button is disabled, and its tooltip says why.
 
 Dark and Light: the panels and tools are map glass, and follow the theme, never the base map.
@@ -67,18 +82,21 @@ Not written yet.
 - A pin and a tree row are named by the asset, then the risk ("Transformer HC-01, high risk"), never the colour. The risk dot in a row is hidden from screen readers; the words are read instead.
 - The rail and the map tools are buttons with labels and tooltips; the disabled Study button keeps focus and says why.
 - Map actions open from the keyboard with the menu key or Shift+F10, in the middle of the map; arrows move between them, Esc closes and focus goes back.
+- The details tabs, the aspect list and the section toggles are on the keyboard path; a section toggle says whether it is open. The lightbox arrows also answer ← →; Esc closes it and focus goes back.
 - The Assets panel is the keyboard and screen-reader way to every asset on the map.
 
 ## 9. Writing
 
 - Panel titles in sentence case with the count beside them: "Assets 29", not "ASSETS 29".
 - Risk words: high, moderate, low.
-- Compact counts on clusters (12k); the full count in the cluster's name ("12,034 assets").
+- Compact figures only where they are read at a glance (clusters: 12K); counters in full (1,284 assets); risk scores as whole numbers with their band: "758 · High".
+- Section titles in sentence case: "Risk and condition", not "RISK & CONDITION".
 
 ## 10. Do and don't
 
 - **Do** show risk only on what is at risk. **Don't** put a grey dot on every low-risk row: it hides the ones that matter.
 - **Do** keep panels in their slots. **Don't** let people drag or resize panels on the map: they cover it in a different place every time (rule 13.1).
+- **Do** open details for a cluster without selecting it. **Don't** select assets the person only wanted to look at: selection is the lasso's job.
 - **Do** give every map a list. **Don't** make the map the only way to find an asset (rule 9.24).
 
 ## 11. Rules
@@ -89,4 +107,4 @@ Not written yet.
 
 Related: Canvas, Table, Global search, Cooper.
 
-Later: the cluster issue badge with its breakdown on hover, role-based context (Asset manager or Investment owner). See `demo/patterns/map/PROBLEMS.md`.
+Later: the details panel width as a per-user preference, Cooper's analysis of a lasso selection (part 4), the cluster issue badge with its breakdown on hover, role-based context (Asset manager or Investment owner). See `demo/patterns/map/PROBLEMS.md`.

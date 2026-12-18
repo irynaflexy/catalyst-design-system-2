@@ -206,3 +206,40 @@ Checked against the Explore handover's Navigation section (Floating bar, Zoom, R
 
 - axe (WCAG 2.2 A + AA) on `#map` with the tree, the list and the High tab: only the NavBar user menu finding above.
 - Flows: Tree view and List view; risk tabs filter the list and the counts match; the Study rail button is disabled until a study is open.
+
+## Part 2 of 4: Free Explore (Flexy, Dec 18)
+
+Checked against the Explore handover's Free Explore section (Entry points to asset details, Single asset details, Group (container) details and their dev notes).
+
+### Built
+
+- **Entry points.** A hierarchy row selects it and opens its details; the map flies to it. A search result opens it, and the arrows page through all results. Lasso or area: the selected bar shows where the selection sits, "Selected N", the high-risk count, **View details** and **Study area**; View details shows a fully selected group as the group, and each asset of a partly selected group on its own, one at a time with the arrows (`Pager`). A cluster zooms to its members and opens the group's details **without selecting** them; a pin opens its asset's details.
+- **Selected bar.** **Create idea** is gone; **Study area** opens the study for the selected assets (navigation, not a toggle). View details hides once the details are open.
+- **Details panel** (end slot, wide: `--layout-region-panel-l`). Header: the name and its ID, Evidence chain, collapse, close; Back on a member's panel. Tabs **Details / Documentation / History** with counts.
+  - **Details:** the aspect list on the start side (driven by the asset type: General, then the type's aspects; Images opens the lightbox), scrolling apart from the content; it can be hidden, and whether it shows is remembered per user. General: **Risk and condition** (`StatCard`s: risk score as a whole number with its band, "758 · High"; condition; age; failure likelihood), **Lifecycle** (status, in service, condition forecast `LineChart` with the failure line), **Identity** (`DetailList`). Each section collapses, remembered per user.
+  - **Documentation:** records (`DocumentRow`) and field photos; **History:** what happened in the field (`Timeline`: inspections, condition readings, work orders; no versions). Both have empty states.
+- **Group (container) details.** The same panel: risk score, at-risk assets "2/8", condition, failure likelihood; the list is General plus the members. Picking a member shows its summary with **View details**, which opens the member's panel over the group's with Back; Back returns with the member still picked. Its Documentation and History list the group's and its members' records, each naming its asset.
+- **Breadcrumb** in the map header: the parent of what the panel shows ("‹ Hillcrest substation" on an asset, "‹ Distribution network" on a group, none at the top). Clicking it opens the parent's panel with the level you came from picked.
+- **Evidence chain** (`EvidenceChainDrawer`) docks beside the details; opening it folds the details to their rail, expanding them again shows both side by side; closing it brings the details back.
+- **Lightbox.** Header with the file name, footer with the asset, date, author, "2 of 4", Expand and Download; arrows and ← → wrap; ✕, Esc or the backdrop close it and the panel is as it was.
+
+### Handover vs kit (kit wins, nothing to build)
+
+- Section titles in capitals ("RISK & CONDITION", "ASSET HIERARCHY"): sentence case (rule 2.9).
+- Risk score drawn as "32M" in the frames: a plain whole number, never abbreviated (the handover's own number note).
+- The details panel width as a per-user preference: panels are fixed in their slots (P-3, owner Dec 18).
+- Cooper analysing a lasso selection, then clearing it (handover): the Cooper part (part 4).
+
+### Kit findings (part 2)
+
+- **P-18 · Map header has no place before the search.** The handover's breadcrumb sits before the search; `EntityHeader variant="map"` only takes children after the filter, so the crumb sits there. Proposal: a `back` / `breadcrumb` slot at the start.
+- **P-19 · No collapsible section part.** The details sections fold; built from a heading button with `aria-expanded` (pattern CSS, tokens). Proposal: a `Disclosure` / section header part.
+- **P-20 · The end slot has one width (380).** The details need the large panel width; pattern CSS widens it with `--layout-region-panel-l`. Proposal: `.has-right-l`, like `.has-left-l`.
+- **P-21 · `Panel` can't both collapse and close.** With `onClose` it never collapses; the details need both, so ✕ sits in `actions` (before the Evidence button). Proposal: let `onClose` and `collapsible` work together, ✕ last.
+- **P-22 · No lightbox.** Built from `Modal size="l"` with a "Not in DS" stage; Expand widens it. Proposal: a lightbox part (stage, arrows, position, download, expand, document paging).
+- **P-23 · Evidence chain docked on the map.** `EvidenceChainDrawer floating={false}` sits in the end slot beside the details. Rule for the map says the drawer floats top-end; the handover docks it. Proposal: say "docked beside the details on Free Explore" in the Evidence rule.
+
+### Checks (part 2)
+
+- axe (WCAG 2.2 A + AA), Dark and Light, 1440, 1024 and 700 wide, with an asset, a group, a member, the network, Evidence chain and the lightbox open: only the NavBar user menu finding (part 1).
+- Flows: hierarchy → asset; group → member → View details → Back (member kept); breadcrumb up; Evidence open, details folded, close; area select → View details → arrows; lightbox ← → wrap, Esc.
