@@ -1,4 +1,0 @@
-import{I as n}from"./patterns-trace-FlnGTyMN.js";import{I as o}from"./theme-light-BI8F-zi5.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(a=>a.name==="IssueAnswerField"),A={title:"Pattern helpers/Readiness panel/IssueAnswerField",component:o.IssueAnswerField,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** text-field-organism State=Typing [patterns] (30:77533)"}}}},e={name:"All variants & states",render:()=>i.render()};var s,r,t;e.parameters={...e.parameters,docs:{...(s=e.parameters)==null?void 0:s.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(t=(r=e.parameters)==null?void 0:r.docs)==null?void 0:t.source}}};const I=["AllVariants"];export{e as AllVariants,I as __namedExportsOrder,A as default};

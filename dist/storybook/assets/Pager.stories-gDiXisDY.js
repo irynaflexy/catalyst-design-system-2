@@ -1,9 +1,0 @@
-import{I as n}from"./navigation-CbtuZdve.js";import{I as o}from"./theme-light-BI8F-zi5.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(s=>s.name==="Pager"),g={title:"Navigation/Pager",component:o.Pager,tags:["autodocs"],parameters:{docs:{description:{component:`**Figma:** pagination-organism (3497:9660)
-
-
-Use: A record pager for item-by-item content (the Readiness panel's questions). Never for tables (rule 14.6).
-
-Notes (2.0.7): \`item\` (default "issue") names what it pages: buttons "Previous {item}" / "Next {item}", and a screen-reader count "{Item} 1 of 2" (the visible "1 / 2" is hidden from it). At an end the button is \`aria-disabled\` (focus stays on it, a click does nothing; NV-10).`}}}},e={name:"All variants & states",render:()=>i.render()};var t,a,r;e.parameters={...e.parameters,docs:{...(t=e.parameters)==null?void 0:t.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(r=(a=e.parameters)==null?void 0:a.docs)==null?void 0:r.source}}};const f=["AllVariants"];export{e as AllVariants,f as __namedExportsOrder,g as default};

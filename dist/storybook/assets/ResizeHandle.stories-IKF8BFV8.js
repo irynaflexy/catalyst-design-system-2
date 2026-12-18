@@ -1,4 +1,0 @@
-import{I as n}from"./patterns-widget-builder-Co_8mXo-.js";import{I as o}from"./theme-light-BI8F-zi5.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(a=>a.name==="ResizeHandle"),z={title:"More components/Widget builder/ResizeHandle",component:o.ResizeHandle,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** resize-handle [patterns] (413:44028)"}}}},e={name:"All variants & states",render:()=>i.render()};var r,s,t;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(t=(s=e.parameters)==null?void 0:s.docs)==null?void 0:t.source}}};const A=["AllVariants"];export{e as AllVariants,A as __namedExportsOrder,z as default};

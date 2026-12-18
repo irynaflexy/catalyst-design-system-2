@@ -13,7 +13,7 @@
 .ifs-smart-search__lead>.ifs-icon{flex:none}
 .ifs-smart-search__input{
   flex:1;min-width:0;margin:0;padding:0;border:0;outline:none;background:none;text-overflow:ellipsis;
-  color:var(--color-text);caret-color:var(--color-cooper-text);
+  color:var(--color-text);caret-color:var(--color-text);
   font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */;
 }
 .ifs-smart-search__input::placeholder{color:var(--color-text-placeholder);opacity:1}

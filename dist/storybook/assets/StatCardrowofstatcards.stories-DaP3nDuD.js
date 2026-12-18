@@ -1,4 +1,0 @@
-import{I as o}from"./patterns-widget-builder-Co_8mXo-.js";import{I as n}from"./theme-light-BI8F-zi5.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const d=o.find(e=>e.name==="StatCard: row of stat cards"),S={title:"Pattern helpers/Widget builder/StatCard: row of stat cards",component:n["StatCard: row of stat cards"],tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** stat-cards-row [patterns] (12:104002); was StatCardsRow"}}}},t={name:"All variants & states",render:()=>d.render()};var r,a,s;t.parameters={...t.parameters,docs:{...(r=t.parameters)==null?void 0:r.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(s=(a=t.parameters)==null?void 0:a.docs)==null?void 0:s.source}}};const w=["AllVariants"];export{t as AllVariants,w as __namedExportsOrder,S as default};

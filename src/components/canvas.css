@@ -51,7 +51,7 @@
 /* Typing (Figma Pressed/Typing): the focus ring stays on while typing. */
 .ifs-add-node--typing{cursor:text;justify-content:flex-start;background:var(--color-background-neutral-soft-inverse);outline:0;
   box-shadow:var(--focus-ring);backdrop-filter:blur(var(--blur-glass-soft))}
-.ifs-add-node__input{flex:1;min-width:0;margin:0;padding:0;border:0;outline:0;background:none;color:var(--color-text);caret-color:var(--color-cooper-text);
+.ifs-add-node__input{flex:1;min-width:0;margin:0;padding:0;border:0;outline:0;background:none;color:var(--color-text);caret-color:var(--color-text);
   font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
 .ifs-add-node__input::placeholder{color:var(--color-text-placeholder)}
 .ifs-add-node__stack{display:flex;gap:var(--space-100);flex:none}
@@ -121,7 +121,7 @@
 .ifs-node-card__title{color:var(--nc-title);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ifs-node-card__caption,.ifs-node-card__role{color:var(--nc-caption);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ifs-node-card--user .ifs-node-card__role{color:var(--color-text-soft)}
-.ifs-node-card__input{width:100%;margin:0;padding:0;border:0;outline:0;background:none;color:var(--nc-title);caret-color:var(--color-cooper-text);
+.ifs-node-card__input{width:100%;margin:0;padding:0;border:0;outline:0;background:none;color:var(--nc-title);caret-color:var(--color-text);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
 .ifs-node-card__top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200)}
 .ifs-node-card__person{display:flex;align-items:center;gap:var(--space-200);min-width:0}

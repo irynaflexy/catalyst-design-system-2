@@ -1,4 +1,0 @@
-import{I as n}from"./patterns-cooper-B7Mpna72.js";import{I as s}from"./theme-light-BI8F-zi5.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const m=n.find(r=>r.name==="ChatCompactPanel"),f={title:"More components/Cooper/ChatCompactPanel",component:s.ChatCompactPanel,tags:["autodocs"],parameters:{docs:{description:{component:'**Figma:** chat-compact-panel-organism "floating-window" [patterns] (12:263560)'}}}},a={name:"All variants & states",render:()=>m.render()};var t,e,o;a.parameters={...a.parameters,docs:{...(t=a.parameters)==null?void 0:t.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(o=(e=a.parameters)==null?void 0:e.docs)==null?void 0:o.source}}};const g=["AllVariants"];export{a as AllVariants,g as __namedExportsOrder,f as default};

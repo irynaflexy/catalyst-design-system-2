@@ -1,4 +1,0 @@
-import{I as s}from"./patterns-approval-BuqHVXjV.js";import{I as o}from"./theme-light-BI8F-zi5.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const m=s.find(n=>n.name==="InvestmentValueImpact"),u={title:"More components/Approval chain/InvestmentValueImpact",component:o.InvestmentValueImpact,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** Investment-value-impact (12:121973)"}}}},e={name:"All variants & states",render:()=>m.render()};var t,a,r;e.parameters={...e.parameters,docs:{...(t=e.parameters)==null?void 0:t.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(r=(a=e.parameters)==null?void 0:a.docs)==null?void 0:r.source}}};const v=["AllVariants"];export{e as AllVariants,v as __namedExportsOrder,u as default};

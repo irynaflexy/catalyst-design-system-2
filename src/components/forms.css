@@ -39,7 +39,7 @@ legend.ifs-field__label{padding:0;float:none}
 .ifs-field--m .ifs-field__control{gap:var(--space-150);height:var(--size-control-m);padding:var(--space-150) var(--space-200);border-radius:var(--radius-control)}
 .ifs-field__input{
   flex:1;min-width:0;margin:0;padding:0;border:0;outline:none;background:none;
-  color:var(--color-text);caret-color:var(--color-cooper-text);
+  color:var(--color-text);caret-color:var(--color-text);
   font:var(--font-body-l-regular);letter-spacing:var(--font-body-l-regular-tracking) /* Body/L/regular */;
   text-overflow:ellipsis;
 }
@@ -113,7 +113,7 @@ legend.ifs-field__label{padding:0;float:none}
 .ifs-search--has-action{padding-inline-end:var(--space-100)}
 .ifs-search__input{
   flex:1;min-width:0;margin:0;padding:0;border:0;outline:none;background:none;
-  color:var(--color-text);caret-color:var(--color-cooper-text);text-overflow:ellipsis;
+  color:var(--color-text);caret-color:var(--color-text);text-overflow:ellipsis;
   font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */;
 }
 .ifs-search__input::placeholder{color:var(--color-text-placeholder);opacity:1}

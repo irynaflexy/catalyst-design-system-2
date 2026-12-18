@@ -1,4 +1,0 @@
-import{I as n}from"./patterns-cooper-B7Mpna72.js";import{I as s}from"./theme-light-BI8F-zi5.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(o=>o.name==="ChatLink"),k={title:"More components/Cooper/ChatLink",component:s.ChatLink,tags:["autodocs"],parameters:{docs:{description:{component:'**Figma:** chat-link-molecule "chat-link-item" [patterns] (12:265109)'}}}},t={name:"All variants & states",render:()=>i.render()};var e,r,a;t.parameters={...t.parameters,docs:{...(e=t.parameters)==null?void 0:e.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(a=(r=t.parameters)==null?void 0:r.docs)==null?void 0:a.source}}};const u=["AllVariants"];export{t as AllVariants,u as __namedExportsOrder,k as default};

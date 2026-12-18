@@ -1,4 +1,0 @@
-import{I as o}from"./patterns-table-Dy_jjTh4.js";import{I as a}from"./theme-light-BI8F-zi5.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=o.find(s=>s.name==="ColumnSettings"),g={title:"Pattern helpers/Table/ColumnSettings",component:a.ColumnSettings,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** Table configuration — Columns [patterns] (95:119449)"}}}},t={name:"All variants & states",render:()=>i.render()};var e,r,n;t.parameters={...t.parameters,docs:{...(e=t.parameters)==null?void 0:e.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(n=(r=t.parameters)==null?void 0:r.docs)==null?void 0:n.source}}};const S=["AllVariants"];export{t as AllVariants,S as __namedExportsOrder,g as default};

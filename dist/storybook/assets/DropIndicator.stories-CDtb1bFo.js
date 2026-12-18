@@ -1,0 +1,4 @@
+import{I as n}from"./patterns-widget-builder-CDD4ncvJ.js";import{I as s}from"./theme-light-B9F_2AuW.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(a=>a.name==="DropIndicator"),u={title:"More components/Widget builder/DropIndicator",component:s.DropIndicator,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** drop-indicator-atom [patterns] (413:43575)"}}}},r={name:"All variants & states",render:()=>i.render()};var o,t,e;r.parameters={...r.parameters,docs:{...(o=r.parameters)==null?void 0:o.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(e=(t=r.parameters)==null?void 0:t.docs)==null?void 0:e.source}}};const A=["AllVariants"];export{r as AllVariants,A as __namedExportsOrder,u as default};
