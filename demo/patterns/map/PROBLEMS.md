@@ -187,10 +187,10 @@ Checked against the Explore handover's Navigation section (Floating bar, Zoom, R
 
 ### Open questions for the owner (part 1)
 
-- **P-14 · Right-click wheel on the map** (Reset north, Center region, Globe width, Copy coordinate, then a toast). It is a radial context menu: not in the kit or the rules. Options: a) Now, as a kit `Menu` at the pointer (same four actions, not radial); b) Backlog. Suggestion: b; Center region and Globe width are close to the toolbar's Fit.
-- **P-15 · Cluster issue badge** (handover pin logic: a grey dot with the count and a red or yellow badge with the number of affected assets; the whole dot coloured only when every asset is affected). `MapPinDot` has no badge (P-2), so the prototype still colours the whole dot with the worst risk. Needs the kit badge.
-- **P-16 · Group names on the map** ("Whistler Company", "Distribution" under the cluster dots) and group zones that stay hoverable. The kit has no map label part. Suggestion: map labels come from the map library, styled with tokens (as P-1 b).
-- **P-17 · Role-based context** (handover): Asset manager sees assets first, Investment owner sees investments first, and the default view centres on the role's area. Is the investment-first Explore part of this pattern (part 4), or later?
+- **P-14 · Right-click wheel on the map** (follows up the note in P-9: Reset north, Center region, Globe width, Copy coordinate, then a toast). It is a radial context menu: not in the kit or the rules. Options: a) Now, as a kit `Menu` at the pointer (same four actions, not radial); b) Backlog. Suggestion: b; Center region and Globe width are close to the toolbar's Fit.
+- **P-2 again · Cluster issue badge.** The Navigation pin logic confirms P-2: the prototype still colours the whole dot with the worst risk until `MapPinDot` gets a badge.
+- **P-15 · Group names on the map** (the group's name under its cluster dot) and group zones that stay hoverable. The kit has no map label part. Suggestion: map labels come from the map library, styled with tokens (as P-1 b).
+- **P-16 · Role-based context** (handover): Asset manager sees assets first, Investment owner sees investments first, and the default view centres on the role's area. Is the investment-first Explore part of this pattern (part 4), or later?
 
 ### Kit finding (Dec 18)
 
