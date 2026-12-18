@@ -366,11 +366,19 @@ function BottomSheet({ type = 'base', ...props }) {
 
 // 4-E2 (owner Dec 9): on a page with no entity the orb and prompts float at the bottom end (PromptButton M + FtaButton), no bar.
 // AppShell renders it from its `cooper` prop and gives the content bottom padding so nothing hides under it.
+// At most two prompts (owner review Dec 18): more crowd the corner and cover content; the first two are shown and a console warning names
+// the rest once.
+const COOPER_FLOAT_MAX_PROMPTS = 2;
+let cooperFloatWarned = false;
 function CooperFloat({ prompts = [], onPrompt, showPrompts = true, onCooper, cooperIndicator = false, className }) {
+  if (prompts.length > COOPER_FLOAT_MAX_PROMPTS && !cooperFloatWarned && typeof console !== 'undefined') {
+    cooperFloatWarned = true; console.warn(`IFS.CooperFloat: at most ${COOPER_FLOAT_MAX_PROMPTS} prompts; showing the first ${COOPER_FLOAT_MAX_PROMPTS} of ${prompts.length}.`);
+  }
+  const shown = prompts.slice(0, COOPER_FLOAT_MAX_PROMPTS);
   return (
     <div role="region" aria-label="Cooper" className={IFS.cx('ifs-cooper-corner', className)}>
-      {showPrompts && prompts.length > 0 && <div role="group" aria-label="Suggested questions" className="ifs-cooper-corner__prompts">
-        {prompts.map(p => <PromptButton key={p} size="m" onClick={() => onPrompt && onPrompt(p)}>{p}</PromptButton>)}
+      {showPrompts && shown.length > 0 && <div role="group" aria-label="Suggested questions" className="ifs-cooper-corner__prompts">
+        {shown.map(p => <PromptButton key={p} size="m" onClick={() => onPrompt && onPrompt(p)}>{p}</PromptButton>)}
       </div>}
       <FtaButton indicator={cooperIndicator} onClick={onCooper} />
     </div>
