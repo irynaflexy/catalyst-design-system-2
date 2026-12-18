@@ -4,12 +4,14 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const ROLES = ['Finance lead', 'Project manager', 'Portfolio analyst', 'Reviewer'];
+  const ROLES = ['Finance lead', 'Project manager', 'Planning engineer', 'Portfolio analyst', 'Reviewer'];
   function Filter() {
     const [v, setV] = React.useState(['Finance lead']);
     const ref = React.useRef(null);
     React.useEffect(() => { const b = ref.current && ref.current.querySelector('button'); if (b) b.click(); }, []);
-    return h('div', { ref, style: { display: 'flex', justifyContent: 'flex-end', inlineSize: '12rem', minBlockSize: '13rem' } },
+    // Try it draws the filter twice (Dark and Light): a click inside one copy doesn't reach the page, so it doesn't close the other copy's
+    // list (a click anywhere else on the page still closes both, as on a screen)
+    return h('div', { ref, onMouseDown: e => e.nativeEvent.stopPropagation(), style: { display: 'flex', justifyContent: 'flex-end', inlineSize: '12rem', minBlockSize: '13rem' } },
       h(I.RoleFilter, { roles: ROLES, value: v, onChange: setV }));
   }
   return {
