@@ -330,3 +330,32 @@ Checked against the Explore handover's Studies Library section: From Study libra
 ### Rail (owner's designer, Dec 18)
 
 - The rail is **Assets** (`asset-structure`), **Study library** (`system-library`; with nothing saved it opens on its empty state, owner's designer Dec 18), a divider, then **Study** (`system-book`): the open study's lenses, which the app calls Study. Was Assets / Study library / Study with tree, lens and book icons and no divider.
+
+## Map tools: Layers, Map display, Lasso and Select area (Flexy, Dec 18)
+
+Checked against the Explore handover's Layers section (Map display: style, 2D / 3D, place labels, administrative boundaries, parcels, 3D buildings, relief and trees; Map layers: layer groups) and Draw / zone selection (lasso and box tools).
+
+### Built
+
+- **Layer groups** (Layers tool): Signal layers and Surface layers; each group with the number of layers it holds (never changes), a status line ("All layers on", "1/5 layers on", "0/1 layer on") and a switch. The switch turns every layer on or off and stays on while any layer is on; switching off and on again turns them all on. The row opens the group's layers beside it, whatever the group holds (a group of one too). Each layer: name, description, switch, and its own **opacity** (`Slider`, 0–100%; 0% is still on, and a layer switched off and on keeps its opacity). Closing the panel hides the controls, not the layers. The map key sits under the groups (rule 13.9). Here *Assets › Asset pins* shows or hides the pins and its opacity applies to them, and *Environmental › Flood zones* draws a flood band; the rest stand for the client's services.
+- **Map display** (Map settings tool): **3D / 2D**; **map style** Standard, Satellite, Street (radio cards; the container's `data-base-map` follows: dark, imagery, light, so the glass follows rule 1.x); switches with descriptions for 3D buildings, 3D relief, 3D trees (disabled in 2D, "Switch to 3D to show it"), Location labels (group names on the map), Administrative boundaries (dashed outlines), Parcels & ownership.
+- **Lasso:** "Start selecting" on the bar while the tool is on; the free-form path draws as you drag, and assets inside light up as you go ("3 assets inside"). On release the path goes, the area stays highlighted as a smooth shape with **edit points**: drag a point to reshape (the selection follows), and the **+** between two points adds one. "Analyzing selected area…", then the selected bar.
+- **Select area (box):** the same with a rectangle and its four corner points.
+- Only one panel per side: opening Layers or Map display closes the start panel, and the other way round (rule 13.1).
+
+### Handover vs kit
+
+- Titles in capitals ("LAYER GROUPS", "MAP DISPLAY", "OPACITY"): sentence case.
+- The opacity popover over the map: the opacity slider opens under its layer, in the panel, so it never covers the map or another panel.
+- Time-driven layers moving with the timeline: the layer list doesn't mark them; which layers are time-driven comes from the data (handover).
+
+### Kit findings
+
+- **P-31 · No layer-group part.** `card-layer-organism` (rule 14.16) is still not coded; the groups, status lines and the layer column are built from `Switch`, `Counter`, `Slider` and tokens. Proposal: code the layer card and a two-column layer panel.
+- **P-32 · No map-draw overlay.** P-1 a/b stands: the lasso path, the area and its edit points are an SVG in map space built here with tokens (`--color-background-info-soft`, `--color-border-accent-blue`). The map library will draw the real ones; the kit needs a token spec for path, fill and points.
+- **P-33 · The popover slot is one width.** The layer panel with its open group needs about 46rem; pattern CSS widens `.ifs-slot-popover`. Proposal: a wide popover slot.
+
+### Checks
+
+- axe (WCAG 2.2 A + AA), Dark and Light: Layer groups, an open group with opacity, Map display, a drawn selection: no new findings.
+- Flows: group switch off (pins go, "0/5 layers on") and on ("All layers on"); open a group, change an opacity; Street and Satellite styles; 2D disables the 3D switches; lasso → live count → release → Analyzing → selected; drag an edit point; add a point.

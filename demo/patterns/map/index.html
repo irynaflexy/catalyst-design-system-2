@@ -19,7 +19,49 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .map-fill{position:absolute;inset:0}
 /* "Not in DS" marker: a dashed box that says what the kit is missing (head-start brief) */
 .nids{box-sizing:border-box;border:var(--border-width-default) dashed var(--color-border-strong);border-radius:var(--radius-control);padding:var(--space-200);color:var(--color-text-soft)}
-.draw-layer{position:absolute;inset:0;cursor:crosshair;touch-action:none}
+.draw-layer{position:absolute;inset:0;cursor:crosshair;touch-action:none;z-index:1}
+/* drawn area (map space): live path while drawing, then the area with its edit points (handover, Draw / zone selection) */
+.map-svg{position:absolute;inset-block-start:0;inset-inline-start:0;inline-size:1px;block-size:1px;overflow:visible;pointer-events:none}
+.map-svg--top{z-index:2}
+.sel-area{fill:var(--color-background-info-soft);stroke:var(--color-border-accent-blue);stroke-width:2px;vector-effect:non-scaling-stroke}
+.sel-area--drawing{stroke-dasharray:6 4;fill-opacity:.6}
+.sel-dot{fill:var(--color-surface-primary-inverse);stroke:var(--color-border-accent-blue);stroke-width:2px;vector-effect:non-scaling-stroke;pointer-events:all;cursor:grab}
+.sel-dot:hover,.sel-dot.is-on{fill:var(--color-border-accent-blue)}
+.sel-add{fill:transparent;stroke:var(--color-border-accent-blue);stroke-width:1px;vector-effect:non-scaling-stroke;opacity:0;pointer-events:all;cursor:copy}
+.sel-add:hover{opacity:1}
+.flood-band{fill:var(--color-background-info-soft);stroke:var(--color-border-info-soft)}
+.boundary{fill:none;stroke:var(--color-border-strong);stroke-dasharray:8 6;vector-effect:non-scaling-stroke}
+.place-label{position:absolute;transform:translateX(-50%);white-space:nowrap;color:var(--color-text-soft);pointer-events:none}
+[dir="rtl"] .place-label{transform:translateX(50%)}
+/* base map style stand-ins (the real styles are the map library's) */
+.map-style--street .map-fill{background-color:var(--color-surface-primary-inverse)}
+.map-style--street .place-label{color:var(--color-text-soft-inverse)}
+.map-style--satellite .map-fill{background-color:var(--color-background-accent-dark-green-strong)}
+/* layer groups: groups on the start, the open group's layers beside them */
+.ifs-slot-popover.slot-pop--wide{width:min(46rem,calc(100% - 2 * var(--slot-inset)))}
+.layers-pop{inline-size:100%}
+.layers{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-300);max-block-size:60vh}
+.layers--open{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.layers__groups,.layers__list{display:flex;flex-direction:column;gap:var(--space-300);overflow:auto;min-block-size:0}
+.layers__list{border-inline-start:var(--border-width-default) solid var(--color-border-soft);padding-inline-start:var(--space-300)}
+.lg-row{display:flex;align-items:center;gap:var(--space-200);border-radius:var(--radius-control);padding-inline-end:var(--space-200)}
+.lg-row:hover,.lg-row.is-open{background:var(--color-surface-raised-hover)}
+.lg-row__open{all:unset;box-sizing:border-box;flex:1;min-inline-size:0;display:flex;flex-direction:column;gap:var(--space-50, 2px);padding:var(--space-200);cursor:pointer;border-radius:var(--radius-control)}
+.lg-row__open:focus-visible{box-shadow:var(--focus-ring)}
+.lg-head{display:flex;align-items:center;gap:var(--space-200)}
+.layer{display:flex;flex-direction:column;gap:var(--space-100);padding-block:var(--space-200);border-block-end:var(--border-width-default) solid var(--color-border-soft)}
+.layer__top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-200)}
+.layer__text{display:flex;flex-direction:column;min-inline-size:0}
+.layer__desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.layers__key{padding-block-start:var(--space-300);border-block-start:var(--border-width-default) solid var(--color-border-soft)}
+.disp-row{justify-content:space-between}
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-200)}
+.style-card{all:unset;box-sizing:border-box;block-size:var(--space-1200, 3rem);display:flex;align-items:flex-end;padding:var(--space-200);border-radius:var(--radius-control);border:var(--border-width-default) solid var(--color-border-soft);cursor:pointer;color:var(--color-text)}
+.style-card--standard{background:var(--color-surface-secondary)}
+.style-card--satellite{background:var(--color-background-accent-dark-green-strong);color:var(--color-text-on-solid)}
+.style-card--street{background:var(--color-surface-primary-inverse);color:var(--color-text-inverse)}
+.style-card.is-on{border-color:var(--color-border-selected);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-selected)}
+.style-card:focus-visible{box-shadow:var(--focus-ring)}
 .draw-rect{position:absolute;pointer-events:none}
 .pin-at{position:absolute}
 .filter-at{position:absolute;inset-block-start:var(--slot-inset);inset-inline-start:var(--slot-l);z-index:var(--z-index-popover)}
@@ -107,6 +149,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .lib__row:hover .lib__time,.lib__row:focus-within .lib__time{display:none}
 .lib__edit{display:flex;align-items:center;gap:var(--space-100);inline-size:100%;padding:var(--space-100)}
 .lib__edit > :first-child{flex:1}
+.cooper-match > .ifs-content-card{background:var(--color-surface-overlay);backdrop-filter:blur(var(--blur-glass))} /* map glass over a map (rule on glass); the card alone was see-through */
 .cooper-match{position:absolute;z-index:3;inset-block-start:var(--slot-inset);inset-inline-end:var(--slot-inset);inline-size:min(24rem,calc(100% - 2 * var(--slot-inset)))}
 /* P-14: the map's circular menu opens where the two-finger tap (right click) lands; the kit's CircularMenu is centred on that point */
 .circle-at{position:absolute;z-index:3;transform:translate(-50%,-50%)}
@@ -194,7 +237,6 @@ function Section({ k, title, children }) {
   </section>;
 }
 const worst = list => (list.some(a => a.risk === 'danger') ? 'danger' : list.some(a => a.risk === 'warning') ? 'warning' : 'neutral');
-const LAYERS = ['Assets', 'Feeders', 'Substations', 'Flood zones', 'Wildfire risk', 'Vegetation corridors', 'Outages, last 30 days'];
 /* Studies: s3 was "Ageing poles" (US spelling, rule 8.9) */
 // Studies (handover, Study): a study = its assets, its lenses and its horizon. Lenses and sources are made up.
 const HORIZON = [2026, 2045];
@@ -218,6 +260,31 @@ const STUDY_ISSUES = [
     solutions: [{ id: 'a', title: 'Use last year’s readings', recommended: true }, { id: 'b', title: 'Leave them out of the study' }] },
   { id: 'sw1', kind: 'warning', gate: 'model', title: 'Heat-days model ends in 2040', description: 'Extreme heat after 2040 is extrapolated.', okay: true },
 ];
+// Layers (handover, Map layers: layer groups). The real layers come from the client's services; these are made-up examples.
+const LAYER_GROUPS = [
+  { id: 'live', kind: 'Signal layers', name: 'Live & space', layers: [['Live intelligence', 'Real-time weather alerts, wildfires, quakes and grid alerts'], ['Public cameras', 'Live public camera feeds near the network'],
+    ['Camera viewsheds', 'What the public cameras can see; blind spots stay clear'], ['Live outages (county)', 'Customers out, by county, in real time'], ['Geoelectric field', 'Field direction and intensity driving induced currents'],
+    ['Satellites (3D)', 'Earth-observation and weather satellites in orbit'], ['Near-real-time imagery', 'Satellite imagery from the last few hours']] },
+  { id: 'assets', kind: 'Surface layers', name: 'Assets', layers: [['Asset pins', 'Every asset as a pin in its risk colour'], ['Feeders', 'Feeder lines between substations'], ['Substations', 'Substation footprints'], ['Poles', 'Pole locations'], ['Underground cables', 'Buried cable routes']] },
+  { id: 'ref', kind: 'Surface layers', name: 'Reference data (live)', layers: [['Roads', 'Road network'], ['Rail', 'Rail lines'], ['Water bodies', 'Rivers and lakes'], ['Land use', 'Zoning and land cover'], ['Population density', 'People per square kilometre']] },
+  { id: 'risk', kind: 'Surface layers', name: 'Asset risk', layers: [['Risk score', 'Each asset’s risk score as a surface'], ['Condition', 'Condition from the last readings'], ['Failure likelihood', 'Chance of failure this year'], ['Age', 'Years in service'], ['Criticality', 'How much depends on the asset'], ['Consequence of failure', 'Customers and cost if it fails'], ['Risk trend', 'How the risk is moving']] },
+  { id: 'env', kind: 'Surface layers', name: 'Environmental', layers: [['Flood zones', 'Areas that flood in a 1-in-100-year event'], ['Wildfire risk', 'Wildfire hazard potential'], ['Vegetation corridors', 'Vegetation near lines'], ['Heat days', 'Days above the cooling rating'], ['Wind exposure', 'Peak gust exposure'], ['Critical habitat', 'Protected habitat areas']] },
+  { id: 'pred', kind: 'Surface layers', name: 'Predictions', layers: [['Failure forecast', 'Where failures are expected'], ['Load growth', 'Expected load growth by feeder'], ['Outage forecast', 'Expected outages next season'], ['Storm path', 'Forecast storm tracks'], ['Degradation', 'Expected condition loss']] },
+  { id: 'inv', kind: 'Surface layers', name: 'Investment groups', layers: [['Investment groups', 'Investments drawn over their assets']] },
+  { id: 'scen', kind: 'Surface layers', name: 'Scenarios', layers: [['Scenarios', 'The open scenario’s changes on the map']] },
+];
+LAYER_GROUPS.forEach(g => { g.layers = g.layers.map(([name, description], i) => ({ id: `${g.id}-${i}`, name, description })); });
+const LAYERS_ON = ['live-0', 'live-1', 'live-2', 'live-3', 'live-4', 'live-5', 'live-6', 'assets-0', 'ref-0', 'ref-1', 'ref-2', 'risk-0', 'env-0', 'pred-0'];
+const DISPLAY_TOGGLES = [['buildings', '3D buildings', 'Extruded building shapes for urban density context', true], ['relief', '3D relief', 'Terrain elevation to show slopes and ridges', true],
+  ['trees', '3D trees', 'Extruded forest canopy for vegetation context', true], ['labels', 'Location labels', 'City names, neighbourhoods and points of interest', true],
+  ['boundaries', 'Administrative boundaries', 'County, state and utility service territory borders', true], ['parcels', 'Parcels & ownership', 'Parcels with owner, assessed value and easements', false]];
+// Point in polygon (map space), for the lasso and the area
+const inPoly = (p, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j];
+  if ((a.y > p.y) !== (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) c = !c; } return c; };
+// A smooth closed path through the points (Catmull-Rom as cubic Béziers): the lasso's edit points sit on it.
+const smoothPath = pts => { const n = pts.length; if (n < 3) return ''; let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 0; i < n; i++) { const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    d += ` C ${p1.x + (p2.x - p0.x) / 6} ${p1.y + (p2.y - p0.y) / 6}, ${p2.x - (p3.x - p1.x) / 6} ${p2.y - (p3.y - p1.y) / 6}, ${p2.x} ${p2.y}`; } return d + ' Z'; };
 const HEAT_STEPS = ['negative-3', 'negative-2', 'negative-1', 'midpoint', 'positive-1', 'positive-2', 'positive-3']; // the heat map's diverging steps, low → high
 const SUGGESTED_LENSES = [['ev', 4], ['wildfire', 3], ['veg', 0]];
 const newLens = (key, source) => ({ id: `${key}-${Math.random().toString(36).slice(2, 6)}`, key, name: LENS_LIB[key].name, on: true, source: source || LENS_LIB[key].sources[0].value });
@@ -298,8 +365,17 @@ function MapScreen({ preview, mapState, setMapState }) {
   const [tool, setTool] = useState(null);
   const [drag, setDrag] = useState(null);
   const [layersOpen, setLayersOpen] = useState(false);
-  const [layers, setLayers] = useState(['Assets', 'Feeders', 'Wildfire risk']);
-  const [layerQ, setLayerQ] = useState('');
+  const [displayOpen, setDisplayOpen] = useState(false);
+  const [layerOn, setLayerOn] = useState(LAYERS_ON);      // per layer; closing the panel keeps them (handover)
+  const [opacity, setOpacity] = useState({});            // per layer, 0–100; 0% is still on
+  const [openGroup, setOpenGroup] = useState(null);
+  const [opacityFor, setOpacityFor] = useState(null);
+  const [mapStyle, setMapStyle] = useState('standard');  // standard | satellite | street
+  const [dim3, setDim3] = useState('3d');
+  const [display, setDisplay] = useState(() => Object.fromEntries(DISPLAY_TOGGLES.map(([k, , , on]) => [k, on])));
+  const [shape, setShape] = useState(null);              // the drawn area in map space: { kind: 'lasso' | 'box', pts }
+  const [live, setLive] = useState([]);                  // assets inside while drawing
+  const [analyzing, setAnalyzing] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [risk, setRisk] = useState([]);
   const [query, setQuery] = useState('');
@@ -385,8 +461,8 @@ function MapScreen({ preview, mapState, setMapState }) {
     if (details && ids.length) viewSelection(ids);
     IFS.announce(ids.length === 1 ? `${byId(ids[0]).name} selected` : `${ids.length} assets selected`);
   };
-  const clear = () => { setSel([]); closeDetails(); }; // rule 13.8: clearing the selection closes the selected bar and the details
-  const openStart = id => setStart(s => (s === id ? null : id));
+  const clear = () => { setSel([]); setShape(null); closeDetails(); }; // rule 13.8: clearing the selection closes the selected bar and the details
+  const openStart = id => { setStart(s => (s === id ? null : id)); setLayersOpen(false); setDisplayOpen(false); };
   // Study area (= Study, handover): opens the study for the selected assets. Navigation, not a toggle; the rail's Study reaches the open one.
   const openStudy = st => { setStudy(st); setStart('study'); setStudyTab('lenses'); setLensView('overview'); setRenaming(null); setAdding(null); closeDetails(); if (cooperFull) setCooper('closed');
     fly(ASSETS.filter(a => st.assetIds.includes(a.id)), 1.2); };
@@ -414,24 +490,41 @@ function MapScreen({ preview, mapState, setMapState }) {
       if (e.key !== 'Escape') return;
       if (tool) { setTool(null); setDrag(null); }
       else if (layersOpen) setLayersOpen(false);
+      else if (displayOpen) setDisplayOpen(false);
       else if (filterOpen) setFilterOpen(false);
       else if (narrow && end) setEnd(null);
     };
     document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k);
-  }, [tool, layersOpen, filterOpen, narrow, end]);
+  }, [tool, layersOpen, displayOpen, filterOpen, narrow, end]);
 
   // Area select (the box). The lasso tool uses the same box here: a free-form path is not in the kit.
+  // Lasso and Select area (handover, Draw / zone selection): assets inside light up while you draw; on release the free-form path goes and the
+  // area stays highlighted with its edit points (drag a point; the + between two points adds one); then "Analyzing…" and the selection.
   const local = e => { const r = contRef.current.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  const drawDown = e => { const p = local(e); e.currentTarget.setPointerCapture(e.pointerId); setDrag({ x0: p.x, y0: p.y, x1: p.x, y1: p.y }); };
-  const drawMove = e => { if (!drag) return; const p = local(e); setDrag(d => ({ ...d, x1: p.x, y1: p.y })); };
+  const toMap = p => ({ x: (p.x - view.x) / view.zoom, y: (p.y - view.y) / view.zoom });
+  const boxPts = (a, b) => [{ x: a.x, y: a.y }, { x: b.x, y: a.y }, { x: b.x, y: b.y }, { x: a.x, y: b.y }];
+  const hitsIn = pts => visible.filter(a => inPoly(a, pts)).map(a => a.id);
+  const drawDown = e => { const p = toMap(local(e)); e.currentTarget.setPointerCapture(e.pointerId); setDrag({ kind: tool, start: p, pts: [p] }); setLive([]); };
+  const drawMove = e => { if (!drag) return; const p = toMap(local(e));
+    setDrag(d => { const pts = d.kind === 'area' ? boxPts(d.start, p) : (Math.hypot(p.x - d.pts[d.pts.length - 1].x, p.y - d.pts[d.pts.length - 1].y) * view.zoom > 5 ? [...d.pts, p] : d.pts);
+      if (pts.length > 2) setLive(hitsIn(pts)); return { ...d, pts }; }); };
+  const finishSelect = (pts, hitPts = pts) => { const hit = hitsIn(hitPts);
+    if (!hit.length) { setShape(null); IFS.snackbar({ message: 'No assets in that area' }); return; }
+    setAnalyzing(true); setTimeout(() => { setAnalyzing(false); select(hit); }, 900); };
   const drawUp = () => {
-    if (!drag) return;
-    const w = s => ({ x: (s.x - view.x) / view.zoom, y: (s.y - view.y) / view.zoom });
-    const a = w({ x: Math.min(drag.x0, drag.x1), y: Math.min(drag.y0, drag.y1) }), b = w({ x: Math.max(drag.x0, drag.x1), y: Math.max(drag.y0, drag.y1) });
-    const hit = visible.filter(p => p.x >= a.x && p.x <= b.x && p.y >= a.y && p.y <= b.y).map(p => p.id);
-    setDrag(null); setTool(null);
-    if (hit.length) select(hit); else IFS.snackbar({ message: 'No assets in that area' });
+    if (!drag) return; const d = drag; setDrag(null); setTool(null); setLive([]);
+    if (d.pts.length < 3) return;
+    // the path goes; the area keeps a handful of edit points
+    const pts = d.kind === 'area' ? d.pts : Array.from({ length: Math.min(8, d.pts.length) }, (_, k) => d.pts[Math.floor(k * d.pts.length / Math.min(8, d.pts.length))]);
+    setShape({ kind: d.kind, pts }); finishSelect(pts, d.pts); // what was inside the drawn path is what gets selected
   };
+  const [handle, setHandle] = useState(null);
+  const handleDown = (e, i) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); setHandle(i); };
+  const handleMove = e => { if (handle == null) return; const p = toMap(local(e)); setShape(sh => ({ ...sh, pts: sh.pts.map((q, k) => (k === handle ? p : q)) })); };
+  const handleUp = () => { if (handle == null) return; setHandle(null); const hit = hitsIn(shape.pts); setSel(hit); IFS.announce(`${hit.length} assets selected`); };
+  const addPoint = (e, i) => { e.stopPropagation(); setShape(sh => { const a = sh.pts[i], b = sh.pts[(i + 1) % sh.pts.length]; const pts = [...sh.pts]; pts.splice(i + 1, 0, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }); return { ...sh, kind: 'lasso', pts }; }); };
+  const drawnPath = sh => (sh.kind === 'area' ? `M ${sh.pts.map(p => `${p.x} ${p.y}`).join(' L ')} Z` : smoothPath(sh.pts));
+
 
   // ---------- slots content ----------
   // A row's risk: the kit's xs dot (decorative) plus the words for screen readers, so colour is never the only signal (WCAG 1.4.1).
@@ -871,33 +964,75 @@ function MapScreen({ preview, mapState, setMapState }) {
   );
   const drawBar = tool && (
     <FloatingBar inline open category={tool === 'lasso' ? 'Lasso select' : 'Select area'} categoryIcon={tool === 'lasso' ? 'map-tool-bar-lasso' : 'map-tool-bar-select-area'}
-      item="Drag on the map to draw an area" secondaryAction={{ label: 'Cancel', onClick: () => { setTool(null); setDrag(null); } }} onClose={() => { setTool(null); setDrag(null); }} />
+      item={live.length ? `${pl(live.length, 'asset', 'assets')} inside` : 'Start selecting'} onClose={() => { setTool(null); setDrag(null); setLive([]); }} />
   );
+  const analyzingBar = analyzing && <Card size="s" top={<InlineLoading>Analyzing selected area…</InlineLoading>} />;
   const topSlot = dataDown
     ? <div className="ifs-slot-fill"><InlineNotification type="warning" title="Asset data didn’t load" action="Try again" onAction={() => setMapState('loading')} closable={false}>The base map works; pins and the hierarchy are missing.</InlineNotification></div>
     : loading ? <Card size="s" top={<InlineLoading>Loading assets…</InlineLoading>} />
-    : drawBar || selectedBar || studyBar;
+    : drawBar || analyzingBar || selectedBar || studyBar;
 
-  const shownLayers = LAYERS.filter(l => !layerQ || l.toLowerCase().includes(layerQ.toLowerCase()));
+  // Layer groups (handover): the counter is how many layers the group holds; the status line is how many are on; the group switch turns all on
+  // or all off and stays on while any layer is on; the row opens the group's layers (whatever it holds); each layer has its switch, its
+  // description and its own opacity (0% is still on). Closing the panel hides the controls, not the layers.
+  const groupOn = g => g.layers.filter(l => layerOn.includes(l.id)).length;
+  const toggleGroup = g => setLayerOn(on => (groupOn(g) ? on.filter(id => !id.startsWith(`${g.id}-`)) : [...new Set([...on, ...g.layers.map(l => l.id)])]));
+  const toggleLayer = l => setLayerOn(on => (on.includes(l.id) ? on.filter(x => x !== l.id) : [...on, l.id]));
+  const statusOf = g => { const n = groupOn(g); return n === g.layers.length && n > 1 ? 'All layers on' : `${n}/${g.layers.length} ${g.layers.length === 1 ? 'layer' : 'layers'} on`; };
+  const og = LAYER_GROUPS.find(g => g.id === openGroup);
   const layersPopover = layersOpen && (
-    <Popover inline open title="Layers" count={layers.length} search="Search layers" searchValue={layerQ} onSearchChange={setLayerQ}
-      onOpenChange={o => !o && setLayersOpen(false)}>
+    <Popover inline open title="Layer groups" onOpenChange={o => { if (!o) { setLayersOpen(false); setOpenGroup(null); } }} className="layers-pop">
+      <div className={IFS.cx('layers', og && 'layers--open')}>
+        <div className="layers__groups">
+          {['Signal layers', 'Surface layers'].map(kind => <Stack key={kind} gap="100">
+            <span className="t-label-s-medium muted">{kind}</span>
+            {LAYER_GROUPS.filter(g => g.kind === kind).map(g => <div key={g.id} className={IFS.cx('lg-row', openGroup === g.id && 'is-open')}>
+              <button type="button" className="lg-row__open" aria-expanded={openGroup === g.id} onClick={() => setOpenGroup(o => (o === g.id ? null : g.id))}>
+                <span className="row-risk"><span className="t-label-m-medium">{g.name}</span><Counter>{g.layers.length}</Counter></span>
+                <span className="t-body-s-regular muted">{statusOf(g)}</span>
+                {dataDown && g.id === 'assets' && <span className="t-body-s-regular" style={{ color: 'var(--color-text-warning)' }}>Didn’t load</span>}
+              </button>
+              <Switch size="s" checked={groupOn(g) > 0} onChange={() => toggleGroup(g)} aria-label={`Show ${g.name}`} className="lg-row__switch" />
+            </div>)}
+          </Stack>)}
+          <Stack gap="200" className="layers__key">
+            <span className="t-label-s-medium muted">Map key</span>
+            {['danger', 'warning', 'neutral'].map(r => <Inline key={r} gap="200" align="center"><MapPinDot size="s" type="icon" icon="status-neutral-filled" status={r} label={RISK[r].label} /><span className="t-body-s-regular">{RISK[r].label}</span></Inline>)}
+            <Inline gap="200" align="center"><MapPinDot size="m" status="neutral" counter="8" label="Cluster of 8 assets" /><span className="t-body-s-regular">Cluster: number of assets</span></Inline>
+            {start === 'study' && study && <Stack gap="100"><span className="t-body-s-regular">Study heat map: lower to higher risk</span>
+              <div className="heat-key" aria-hidden="true">{HEAT_STEPS.map(k => <span key={k} style={{ background: `var(--color-data-viz-diverging-${k})` }} />)}</div></Stack>}
+          </Stack>
+        </div>
+        {og && <div className="layers__list" role="group" aria-label={`${og.name} layers`}>
+          <div className="lg-head"><IconButton icon="arrow-bar-left" label={`Close ${og.name}`} type="ghost" size="s" onClick={() => setOpenGroup(null)} /><span className="t-label-m-medium">{og.name}</span></div>
+          {og.layers.map(l => { const on = layerOn.includes(l.id); const op = opacity[l.id] ?? 80;
+            return <div key={l.id} className="layer">
+              <div className="layer__top">
+                <span className="layer__text"><span className="t-label-m-medium">{l.name}</span><span className="t-body-s-regular muted layer__desc">{l.description}</span></span>
+                <Switch size="s" checked={on} onChange={() => toggleLayer(l)} aria-label={`Show ${l.name}`} />
+              </div>
+              <div className="layer__op">
+                <Button type="tertiary" size="s" iconLeft="map-layers" aria-expanded={opacityFor === l.id} onClick={() => setOpacityFor(x => (x === l.id ? null : l.id))}>{`Opacity ${op}%`}</Button>
+              </div>
+              {opacityFor === l.id && <Slider label={`${l.name} opacity`} min={0} max={100} step={5} value={op} formatValue={v => `${v}%`} onChange={v => setOpacity(o => ({ ...o, [l.id]: v }))} />}
+            </div>; })}
+        </div>}
+      </div>
+    </Popover>
+  );
+  // Map display (map settings tool, handover): 3D / 2D, the base map style, and the map's own layers (3D, labels, boundaries, parcels).
+  const displayPopover = displayOpen && (
+    <Popover inline open title="Map display" onOpenChange={o => !o && setDisplayOpen(false)}>
       <Stack gap="400">
-        <Stack gap="100">
-          {shownLayers.map(l => <Inline key={l} gap="200" align="center">
-            <Checkbox checked={layers.includes(l)} onChange={on => setLayers(s => (on ? [...s, l] : s.filter(x => x !== l)))}>{l}</Checkbox>
-            {dataDown && l === 'Assets' && <IFS.Icon name="status-warning-triangle-filled" size={16} title="Didn’t load" style={{ color: 'var(--color-icon-warning)' }} />}
-          </Inline>)}
-          {!shownLayers.length && <div className="t-body-m-regular muted">No results for “{layerQ}”</div>}
-        </Stack>
-        <Stack gap="200">
-          <div className="t-label-m-medium">Map key</div>
-          {['danger', 'warning', 'neutral'].map(r => <Inline key={r} gap="200" align="center"><MapPinDot size="s" type="icon" icon="status-neutral-filled" status={r} label={RISK[r].label} /><span className="t-body-m-regular">{RISK[r].label}</span></Inline>)}
-          <Inline gap="200" align="center"><MapPinDot size="m" status="neutral" counter="8" label="Cluster of 8 assets" /><span className="t-body-m-regular">Cluster: number of assets</span></Inline>
-          {start === 'study' && study && <Stack gap="100"><span className="t-body-m-regular">Study heat map: lower to higher risk</span>
-            <div className="heat-key" aria-hidden="true">{HEAT_STEPS.map(k => <span key={k} style={{ background: `var(--color-data-viz-diverging-${k})` }} />)}</div></Stack>}
-        </Stack>
-        <Nids>layer cards (card-layer-organism, rule 14.16) and the map data credit; where the credit sits is open (rule 15)</Nids>
+        <Inline gap="200" align="center" className="disp-row"><span className="t-label-m-medium">Display</span>
+          <SegmentedControl size="s" value={dim3} onChange={setDim3} aria-label="Display" options={[{ value: '3d', label: '3D', icon: 'cube' }, { value: '2d', label: '2D', icon: 'map' }].map(o => ({ value: o.value, label: o.label }))} /></Inline>
+        <div className="styles" role="radiogroup" aria-label="Map style">
+          {[['standard', 'Standard'], ['satellite', 'Satellite'], ['street', 'Street']].map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={mapStyle === v}
+            className={IFS.cx('style-card', `style-card--${v}`, mapStyle === v && 'is-on')} onClick={() => setMapStyle(v)}><span className="t-label-s-medium">{l}</span></button>)}
+        </div>
+        <Stack gap="300">{DISPLAY_TOGGLES.map(([k, label, desc]) => { const is3 = /^(buildings|relief|trees)$/.test(k);
+          return <Switch key={k} size="s" checked={display[k] && !(is3 && dim3 === '2d')} disabled={is3 && dim3 === '2d'} description={is3 && dim3 === '2d' ? 'Switch to 3D to show it' : desc}
+            onChange={() => setDisplay(d => ({ ...d, [k]: !d[k] }))}>{label}</Switch>; })}</Stack>
       </Stack>
     </Popover>
   );
@@ -919,17 +1054,38 @@ function MapScreen({ preview, mapState, setMapState }) {
       </Stack>} />
   </div>;
 
+  // ---------- map layers (stand-ins for the map library's layers) ----------
+  const pinsOn = layerOn.includes('assets-0'), pinsOpacity = (opacity['assets-0'] ?? 80) / 80;
+  const box = g => { const xs = g.assets.map(a => a.x), ys = g.assets.map(a => a.y); return { x: Math.min(...xs) - 50, y: Math.min(...ys) - 70, w: Math.max(...xs) - Math.min(...xs) + 100, h: Math.max(...ys) - Math.min(...ys) + 110 }; };
+  const mapLayers = <>
+    {layerOn.includes('env-0') && <svg className="map-svg" aria-hidden="true" style={{ opacity: (opacity['env-0'] ?? 80) / 100 }}>
+      <path className="flood-band" d="M -400 380 C 0 300, 300 470, 600 400 S 1100 330, 1500 430 L 1500 520 C 1100 430, 900 520, 600 500 S 0 400, -400 470 Z" /></svg>}
+    {display.boundaries && <svg className="map-svg" aria-hidden="true">{GROUPS.map(g => { const b = box(g); return <rect key={g.id} className="boundary" x={b.x} y={b.y} width={b.w} height={b.h} rx="24" />; })}</svg>}
+    {display.labels && GROUPS.map(g => { const b = box(g); return <span key={g.id} className="place-label t-label-m-medium" style={{ insetInlineStart: b.x + b.w / 2, insetBlockStart: b.y + b.h + 6 }}>{g.label}</span>; })}
+  </>;
+  const shapeSvg = (drag || shape) && <svg className="map-svg map-svg--top" onPointerMove={handleMove} onPointerUp={handleUp}>
+    {drag && drag.pts.length > 1 && <path className={IFS.cx('sel-area', 'sel-area--drawing')} d={drag.kind === 'area' ? `M ${drag.pts.map(p => `${p.x} ${p.y}`).join(' L ')} Z` : `M ${drag.pts.map(p => `${p.x} ${p.y}`).join(' L ')}`} />}
+    {!drag && shape && <>
+      <path className="sel-area" d={drawnPath(shape)} />
+      {!analyzing && shape.pts.map((p, i) => { const q = shape.pts[(i + 1) % shape.pts.length];
+        return <g key={i}>
+          <circle className="sel-add" cx={(p.x + q.x) / 2} cy={(p.y + q.y) / 2} r={5 / view.zoom} onPointerDown={e => addPoint(e, i)}><title>Add a point</title></circle>
+          <circle className={IFS.cx('sel-dot', handle === i && 'is-on')} cx={p.x} cy={p.y} r={6 / view.zoom} onPointerDown={e => handleDown(e, i)}><title>Move this point</title></circle>
+        </g>; })}
+    </>}
+  </svg>;
+
   // ---------- pins ----------
   const clusters = view.zoom < CLUSTER_ZOOM;
   const pins = clusters
-    ? GROUPS.map(g => { const list = g.assets.filter(a => visible.includes(a)); if (!list.length) return null;
+    ? !pinsOn ? null : GROUPS.map(g => { const list = g.assets.filter(a => visible.includes(a)); if (!list.length) return null;
         const high = list.filter(a => pinRisk(a) === 'danger').length;
         return <div key={g.id} className="pin-at" style={{ insetInlineStart: g.cx, insetBlockStart: g.cy, transform: 'translate(-50%, -50%)' }}>
           <MapPinDot size="l" status={worst(list.map(a => ({ risk: pinRisk(a) })))} counter={IFS.format.number(list.length, { compact: true })} label={`${g.label}: ${IFS.format.plural(list.length, { one: '# asset', other: '# assets' })}, ${high} high risk. Zoom in and show details`}
             onClick={() => { fly(g.assets, 1.3); openDetails(g); }} />
         </div>; })
-    : visible.map(a => <div key={a.id} className="pin-at" style={{ insetInlineStart: a.x, insetBlockStart: a.y, transform: 'translate(-50%, -100%)' }}>
-        <MapPin status={pinRisk(a)} icon={a.icon} label={`${a.name}, ${RISK[pinRisk(a)].label}`} selected={sel.includes(a.id) || (top && top.kind === 'asset' && top.id === a.id)} dimmed={(sel.length > 0 && !sel.includes(a.id)) || (start === 'study' && study && !study.assetIds.includes(a.id))}
+    : !pinsOn ? null : visible.map(a => <div key={a.id} className="pin-at" style={{ insetInlineStart: a.x, insetBlockStart: a.y, transform: 'translate(-50%, -100%)', opacity: Math.min(1, pinsOpacity) }}>
+        <MapPin status={pinRisk(a)} icon={a.icon} label={`${a.name}, ${RISK[pinRisk(a)].label}`} selected={sel.includes(a.id) || live.includes(a.id) || (top && top.kind === 'asset' && top.id === a.id)} dimmed={(sel.length > 0 && !sel.includes(a.id)) || (start === 'study' && study && !study.assetIds.includes(a.id))}
           onSelectedChange={on => { if (on) { openDetails(a); fly([a], view.zoom); } else closeDetails(); }} />
       </div>);
 
@@ -974,19 +1130,18 @@ function MapScreen({ preview, mapState, setMapState }) {
       {mapDown
         ? <RegionState cause="error" size="full" heading="The map didn’t load" body={`Last synced ${IFS.format.dateTime(new Date(2026, 11, 15, 9, 12))}`}
             primaryAction={{ label: 'Try again', onClick: () => setMapState('loading') }} />
-        : <div ref={contRef} className={slotsClass} data-base-map="dark"
+        : <div ref={contRef} className={IFS.cx(slotsClass, `map-style--${mapStyle}`)} data-base-map={{ standard: 'dark', satellite: 'imagery', street: 'light' }[mapStyle]}
             onContextMenu={e => { if (e.target.closest('.ifs-slot-left, .ifs-slot-right, .ifs-slot-top, .ifs-slot-bottom, .ifs-slot-tools, .ifs-slot-tools-bottom, .circle-at')) return; openCircle(e); }}>
           <CanvasBackground apiRef={api} view={view} onViewChange={setView} minZoom={MIN_ZOOM} maxZoom={MAX_ZOOM} className="map-fill" aria-label="Asset map"
             summary={`${visible.length} assets in ${GROUPS.length} groups${sel.length ? `, ${sel.length} selected` : ''}. Use the asset hierarchy to reach every asset.`}
             onPointerDown={() => { if (narrow && end) setEnd(null); }}>
-            {heat}{pins}
+            {heat}{mapLayers}{pins}{shapeSvg}
           </CanvasBackground>
           {circle && <div className="circle-at" style={{ insetInlineStart: circle.x, insetBlockStart: circle.y }}>
             <CircularMenu aria-label="Map actions" actions={circleActions} autoFocus
               onSelect={() => setCircle(null)} onClose={() => setCircle(null)} />
           </div>}
           {tool && <div className="draw-layer" onPointerDown={drawDown} onPointerMove={drawMove} onPointerUp={drawUp} aria-hidden="true">
-            {drag && <Nids className="draw-rect" style={{ insetInlineStart: Math.min(drag.x0, drag.x1), insetBlockStart: Math.min(drag.y0, drag.y1), inlineSize: Math.abs(drag.x1 - drag.x0), blockSize: Math.abs(drag.y1 - drag.y0) }}>{tool === 'lasso' ? 'lasso path (drawn as a box here)' : 'area outline'}</Nids>}
           </div>}
           {filterOpen && <div className="filter-at">
             <FilterPanel inline kind="simple" title="Risk" options={['danger', 'warning', 'neutral'].map(v => ({ value: v, label: RISK[v].label }))}
@@ -1011,18 +1166,19 @@ function MapScreen({ preview, mapState, setMapState }) {
           {topSlot && <div className="ifs-slot-top">{topSlot}</div>}
           {horizonBar && <div className="ifs-slot-bottom"><div className="ifs-slot-fill">{horizonBar}</div></div>}
           <div className="ifs-slot-tools-bottom">
-            <MapToolbar tool={tool} onToolChange={t => { setTool(t); setLayersOpen(false); }}
-              zoomInDisabled={view.zoom >= MAX_ZOOM - 0.001} zoomOutDisabled={view.zoom <= MIN_ZOOM + 0.001} openPanel={layersOpen ? 'layers' : null}
+            <MapToolbar tool={tool} onToolChange={t => { setTool(t); setLayersOpen(false); setDisplayOpen(false); if (t) { setShape(null); } }}
+              zoomInDisabled={view.zoom >= MAX_ZOOM - 0.001} zoomOutDisabled={view.zoom <= MIN_ZOOM + 0.001} openPanel={layersOpen ? 'layers' : displayOpen ? 'settings' : null}
               onAction={id => {
                 const c = contRef.current.getBoundingClientRect(); const cx = c.width / 2, cy = c.height / 2;
                 const zoomTo = z => { z = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z)); setView(v => ({ zoom: z, x: cx - (cx - v.x) * z / v.zoom, y: cy - (cy - v.y) * z / v.zoom })); };
                 if (id === 'zoom-in') zoomTo(view.zoom * 1.25);
                 else if (id === 'zoom-out') zoomTo(view.zoom / 1.25);
-                else if (id === 'layers') setLayersOpen(o => !o);
-                else if (id === 'settings') notHere('Map display settings');
+                else if (id === 'layers') { setLayersOpen(o => !o); setDisplayOpen(false); if (!layersOpen) setStart(null); } // one panel per side (rule 13.1)
+                else if (id === 'settings') { setDisplayOpen(o => !o); setLayersOpen(false); if (!displayOpen) setStart(null); }
               }} />
           </div>
-          {layersPopover && <div className="ifs-slot-popover">{layersPopover}</div>}
+          {layersPopover && <div className={IFS.cx('ifs-slot-popover', openGroup && 'slot-pop--wide')}>{layersPopover}</div>}
+          {displayPopover && <div className="ifs-slot-popover">{displayPopover}</div>}
           <div className="ifs-slot-fab">
             <Inline gap="200" align="center">
               {/* No Cooper prompts on the map (owner's designer, Dec 18): only the Cooper button; the prompts show inside the chat */}

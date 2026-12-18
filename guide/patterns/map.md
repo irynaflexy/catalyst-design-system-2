@@ -26,7 +26,7 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
    - **Tree view** (`Tree`). The assets by where they sit: network, group, asset. A row shows its risk as a `MapPinDot size="xs"`; low risk shows no dot, so the eye goes to what needs it. A group takes the highest risk below it.
    - **List view.** Risk tabs (`SegmentedControl` All risk, High, Moderate, Low, each with its count), then the assets grouped by type with a count, highest risk first.
 4. **Pins and clusters** (`MapPinDot`). An asset is a dot in its risk colour: danger, warning or neutral (the map only flags risk, so pins have no success or info). Zoomed out, assets merge into clusters with a compact count (`IFS.format.number(n, { compact: true })`: 12k).
-5. **Map tools** (`MapToolbar` in `.ifs-slot-tools-bottom`). Zoom in and out, Lasso and Select area, Layers and map settings.
+5. **Map tools** (`MapToolbar` in `.ifs-slot-tools-bottom`). Zoom in and out; **Lasso** and **Select area** (draw an area: what is inside lights up as you draw; the area stays with edit points to reshape it); **Layers** (layer groups with their switches, status lines, each layer's opacity, and the map key); **Map settings** (Map display: 3D or 2D, Standard / Satellite / Street, and the map's own layers).
 6. **Map actions** (`CircularMenu`). A two-finger tap on the trackpad (or right click) opens it where it lands: Reset north, Center region, Globe width, Copy coordinate.
 7. **Cooper button** (`FtaButton`, bottom end). Opens Cooper; no prompt chips sit on the map, the prompts are inside the chat.
 8. **Selected bar** (`FloatingBar` in the top slot). Where the selection sits, "Selected N" and the high-risk count, then **View details** and **Study area** (opens the study for the selection).
@@ -99,6 +99,7 @@ Not written yet.
 - The map region is named for what and where, with a summary that updates with the filters (rule 9.24).
 - A pin and a tree row are named by the asset, then the risk ("Transformer HC-01, high risk"), never the colour. The risk dot in a row is hidden from screen readers; the words are read instead.
 - The rail and the map tools are buttons with labels and tooltips; the disabled Study button keeps focus and says why.
+- Layer groups and Map display are dialogs from their tool buttons; every switch and the opacity slider is on the keyboard path; Esc closes them. The drawn area's edit points are a pointer aid: the selection is also made from the hierarchy and the list.
 - Map actions open from the keyboard with the menu key or Shift+F10, in the middle of the map; arrows move between them, Esc closes and focus goes back.
 - The details tabs, the aspect list and the section toggles are on the keyboard path; a section toggle says whether it is open. The lightbox arrows also answer ← →; Esc closes it and focus goes back.
 - The Assets panel is the keyboard and screen-reader way to every asset on the map.
