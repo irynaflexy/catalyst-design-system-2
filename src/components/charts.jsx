@@ -1696,7 +1696,7 @@ function RoundChart(props) {
             <g key={i}>
               <path d={arcPath(cx, cy, r0, R, a0, a1)} fill={dvColor(color(d))} fillOpacity={d.opacity}
                 className={IFS.cx('ifs-chart__slice', markCls(p, on, d.label))} />
-              {onRing(arcs[i]) && <text x={cx + lr * Math.sin(m)} y={cy - lr * Math.cos(m)} dy="0.35em" textAnchor="middle" className="ifs-chart__slice-label"
+              {onRing(arcs[i]) && <text x={cx + lr * Math.sin(m)} y={cy - lr * Math.cos(m)} dy="0.35em" textAnchor="middle" className={IFS.cx('ifs-chart__slice-label', markCls(p, on, d.label).includes('--dim') && 'ifs-chart__mark--dim')} /* the % dims with its slice, so the hovered slice stands out */
                 style={{ fill: inkOn(dvColor(color(d)), p.ref.current) }}>{pct(d.value)}%</text>}
             </g>
           );
