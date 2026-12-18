@@ -7,16 +7,16 @@ window.CATALYST_PAGE = (function () {
   return {
     name: 'Issue list item',
     try: {
-      render: () => wrap(h(I.IssueListItem, { number: 1, title: 'Weighting is no longer balanced', onClick: noop })),
-      code: '<IFS.IssueListItem number={1} title="Weighting is no longer balanced" onClick={…} />',
+      render: () => wrap(h(I.IssueListItem, { number: 1, title: 'Budget is above the limit', onClick: noop })),
+      code: '<IFS.IssueListItem number={1} title="Budget is above the limit" onClick={…} />',
     },
     rows: {
       variants: [
-        { name: 'Open', text: 'Still to fix. A click opens it.', render: () => wrap(h(I.IssueListItem, { number: 2, title: 'Measures are not set up', onClick: noop })) },
-        { name: 'Resolved', code: 'resolved', text: 'Fixed: a green check follows the title.', render: () => wrap(h(I.IssueListItem, { number: 3, title: 'Units don’t match', resolved: true, onClick: noop })) },
+        { name: 'Open', text: 'Still to fix. A click opens it.', render: () => wrap(h(I.IssueListItem, { number: 2, title: 'Cost estimate is missing', onClick: noop })) },
+        { name: 'Resolved', code: 'resolved', text: 'Fixed: a green check follows the title.', render: () => wrap(h(I.IssueListItem, { number: 3, title: 'Currencies don’t match', resolved: true, onClick: noop })) },
       ],
       states: [
-        { name: 'Hover', code: 'state="hover"', text: 'The row lights up under the pointer.', render: () => wrap(h(I.IssueListItem, { number: 1, title: 'Weighting is no longer balanced', onClick: noop, state: 'hover' })) },
+        { name: 'Hover', code: 'state="hover"', text: 'The row lights up under the pointer.', render: () => wrap(h(I.IssueListItem, { number: 1, title: 'Budget is above the limit', onClick: noop, state: 'hover' })) },
       ],
     },
   };

@@ -7,8 +7,8 @@ window.CATALYST_PAGE = (function () {
   return {
     name: 'Icon',
     try: {
-      render: () => h(I.Icon, { name: 'asset-type-substation', size: 24, title: 'Substation' }),
-      code: '<IFS.Icon name="asset-type-substation" size={24} title="Substation" />',
+      render: () => h(I.Icon, { name: 'system-calendar-date', size: 24, title: 'Calendar' }),
+      code: '<IFS.Icon name="system-calendar-date" size={24} title="Calendar" />',
     },
     rows: {
       variants: [
@@ -17,7 +17,7 @@ window.CATALYST_PAGE = (function () {
         { name: 'Arrow', code: 'name="arrow-…"', text: 'Direction, carets and trends.', render: () => row(['arrow-chevron-down', 'arrow-right', 'arrow-trend-up', 'arrow-refresh']) },
         { name: 'Asset type', code: 'name="asset-type-…"', text: 'The kinds of asset on maps and in lists.', render: () => row(['asset-type-substation', 'asset-type-transformer', 'asset-type-pole', 'asset-type-wind-turbine']) },
         { name: 'Map and risk', code: 'name="map-…"', text: 'Map tools, layers and hazards.', render: () => row(['map-layers', 'map-pin', 'map-risk-wildfire', 'map-risk-flood']) },
-        { name: 'With a name', code: 'title="Substation"', text: 'An icon that carries meaning alone gets a title for screen readers.', render: () => h(I.Icon, { name: 'asset-type-substation', size: 24, title: 'Substation' }) },
+        { name: 'With a name', code: 'title="Calendar"', text: 'An icon that carries meaning alone gets a title for screen readers.', render: () => h(I.Icon, { name: 'system-calendar-date', size: 24, title: 'Calendar' }) },
       ],
       sizes: [
         { name: '12', code: 'size={12}', text: 'Inside small parts, such as counters and tags.', render: () => h(I.Icon, { name: 'system-calendar-date', size: 12 }) },

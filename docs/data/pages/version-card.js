@@ -3,13 +3,13 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '24rem' } }, node);
-  const ITEMS = [{ name: '2026 capital plan v2', meta: 'A. Singh · No date set' }];
+  const ITEMS = [{ name: 'FY2026 budget, version 2', meta: 'Alex Kim · No date set' }];
   const card = extra => wrap(h(I.Card, Object.assign({ kind: 'version', items: ITEMS }, extra)));
   return {
     name: 'VersionCard',
     try: {
       render: () => card({}),
-      code: '<IFS.Card kind="version" items={[{ name: "2026 capital plan v2", meta: "A. Singh · No date set" }]} />',
+      code: '<IFS.Card kind="version" items={[{ name: "FY2026 budget, version 2", meta: "Alex Kim · No date set" }]} />',
     },
     rows: {
       states: [

@@ -8,20 +8,20 @@ window.CATALYST_PAGE = (function () {
   return {
     name: 'Readiness section',
     try: {
-      render: () => sec({ title: 'Budget check', badge: { label: 'Over by $140M', tone: 'danger' }, defaultOpen: true },
-        h(React.Fragment, null, h('p', null, 'Proposed spend is over the FY27 capital budget approved for this plan.'),
-          facts([['Approved FY27 budget', '$2.10B'], ['Proposed spend', '$2.24B'], ['Over by', '$140M', 'danger']]))),
-      code: '<IFS.ReadinessSection title="Budget check" badge={{ label: \'Over by $140M\', tone: \'danger\' }} defaultOpen>…</IFS.ReadinessSection>',
+      render: () => sec({ title: 'Budget check', badge: { label: 'Over by $140K', tone: 'danger' }, defaultOpen: true },
+        h(React.Fragment, null, h('p', null, 'The proposed cost is over the approved budget for this project.'),
+          facts([['Approved budget', '$2.10M'], ['Proposed cost', '$2.24M'], ['Over by', '$140K', 'danger']]))),
+      code: '<IFS.ReadinessSection title="Budget check" badge={{ label: \'Over by $140K\', tone: \'danger\' }} defaultOpen>…</IFS.ReadinessSection>',
     },
     rows: {
       variants: [
         { name: 'With badge', code: 'badge="1,621"', text: 'A plain number or word that sums up the section.', render: () => sec({ title: 'Re-scored', badge: '1,621' }, facts([['Gained', '357']])) },
         { name: 'With toned badge', code: "badge={{ label, tone: 'success', icon }}", text: 'A result that helps or blocks approval, with its colour and icon.', render: () => sec({ title: 'Portfolio impact', badge: { label: '+4.8%', tone: 'success', icon: 'arrow-caret-up-filled' } }, facts([['Change', '+4.8%', 'success']])) },
-        { name: 'With counter', code: 'count={2}', text: 'How many items are inside, such as reviewer notes.', render: () => sec({ title: 'Reviewer notes', count: 2 }, facts([['K. Duval', 'Check the FY28 split.']])) },
+        { name: 'With counter', code: 'count={2}', text: 'How many items are inside, such as reviewer notes.', render: () => sec({ title: 'Reviewer notes', count: 2 }, facts([['Alex Kim', 'Can we move the start date to Q2?']])) },
       ],
       states: [
-        { name: 'Closed', text: 'Only the title row; the caret opens it. The default.', render: () => sec({ title: 'Budget check', badge: { label: 'Over by $140M', tone: 'danger' } }, facts([['Over by', '$140M', 'danger']])) },
-        { name: 'Open', code: 'defaultOpen', text: 'The facts behind the result show under the title.', render: () => sec({ title: 'Portfolio impact', badge: { label: '+4.8%', tone: 'success', icon: 'arrow-caret-up-filled' }, defaultOpen: true }, facts([['Current', '$2.14B'], ['Proposed', '$2.24B'], ['Change', '+4.8%', 'success']])) },
+        { name: 'Closed', text: 'Only the title row; the caret opens it. The default.', render: () => sec({ title: 'Budget check', badge: { label: 'Over by $140K', tone: 'danger' } }, facts([['Over by', '$140K', 'danger']])) },
+        { name: 'Open', code: 'defaultOpen', text: 'The facts behind the result show under the title.', render: () => sec({ title: 'Portfolio impact', badge: { label: '+4.8%', tone: 'success', icon: 'arrow-caret-up-filled' }, defaultOpen: true }, facts([['Current', '$2.14M'], ['Proposed', '$2.24M'], ['Change', '+4.8%', 'success']])) },
       ],
     },
   };

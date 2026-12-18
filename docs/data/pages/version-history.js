@@ -3,12 +3,12 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '22rem' } }, node);
-  const AUTHOR = { name: 'J. Carter', avatar: { initials: 'JC', type: 'dark-orange' } };
+  const AUTHOR = { name: 'Alex Kim', avatar: { initials: 'AK', type: 'dark-orange' } };
   const ACT = [
-    { key: 'a', avatar: { initials: 'AP', type: 'blue' }, title: 'Ada Park', badge: 'Action', time: '5:10 PM · May 9', children: 'Approved.' },
+    { key: 'a', avatar: { initials: 'SL', type: 'blue' }, title: 'Sam Lee', badge: 'Action', time: '5:10 PM · May 9', children: 'Approved.' },
     { key: 'b', avatar: { type: 'cooper', name: 'Cooper' }, title: 'Cooper', badge: 'Auto-action', time: '5:12 PM · May 9', children: 'Set this version as active.' },
   ];
-  const v = (extra) => Object.assign({ key: 'v3', title: 'Version 3', description: 'Adjusted the reliability targets.', author: AUTHOR, time: '2:40 PM · May 10' }, extra);
+  const v = (extra) => Object.assign({ key: 'v3', title: 'Version 3', description: 'Adjusted the Q3 budget.', author: AUTHOR, time: '2:40 PM · May 10' }, extra);
   const vh = versions => wrap(h(I.VersionHistory, { versions }));
   return {
     name: 'VersionHistory',

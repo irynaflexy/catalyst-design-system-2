@@ -6,7 +6,7 @@ window.CATALYST_PAGE = (function () {
   // The controller's feedback list, as IFS.useDocuments fills it after a rejected upload.
   const ONE = [{ id: 'f1', kind: 'alert', title: 'Can’t add “Site photos.zip”', body: 'Supported formats are PDF, DOCX, XLSX, PPTX, TXT and CSV.' }];
   const MANY = [{ id: 'f2', kind: 'alert', title: '4 of 6 files added', body: '2 files were skipped: unsupported format or too large.',
-    details: [{ name: 'Site photos.zip', why: 'Unsupported format.' }, { name: 'Drone survey.pdf', why: 'The file is 40 MB, the limit is 25 MB.' }] }];
+    details: [{ name: 'Site photos.zip', why: 'Unsupported format.' }, { name: 'Vendor proposal.pdf', why: 'The file is 40 MB, the limit is 25 MB.' }] }];
   // In place: the feedback is drawn where it stands instead of in the page's toast stack.
   const InPlace = ({ feedback }) => {
     const host = I.snackbarHost; I.snackbarHost = null;

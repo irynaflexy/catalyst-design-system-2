@@ -3,7 +3,7 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const DOCS = [{ id: 'd1', name: 'Substation upgrade business case.pdf', date: 'Jan 15, 2026' }, { id: 'd2', name: 'Q3 forecast.xlsx', date: 'Jan 12, 2026' }];
+  const DOCS = [{ id: 'd1', name: 'Q3 budget review.pdf', date: 'Jan 15, 2026' }, { id: 'd2', name: 'Cost estimate.xlsx', date: 'Jan 12, 2026' }];
   function Bar({ editable = true, required = false, docs = DOCS }) {
     const c = I.useDocuments({ defaultDocuments: docs, editable, required });
     return h(I.ContextBar, { style: { position: 'relative' }, left: h(I.DocumentsContext, { controller: c }) });

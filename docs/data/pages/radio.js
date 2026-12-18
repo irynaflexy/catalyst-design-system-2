@@ -3,32 +3,32 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const OPT = [{ value: 'value', label: 'Value' }, { value: 'risk', label: 'Risk reduction' }, { value: 'cost', label: 'Lowest cost' }];
-  const one = (p, label) => h('div', { role: 'radiogroup', 'aria-label': 'Optimize for' }, h(I.Radio, Object.assign({ name: 'r-' + Math.random().toString(36).slice(2), value: 'value', onChange: () => {} }, p), label));
+  const OPT = [{ value: 'option-1', label: 'Option 1' }, { value: 'option-2', label: 'Option 2' }, { value: 'option-3', label: 'Option 3' }];
+  const one = (p, label) => h('div', { role: 'radiogroup', 'aria-label': 'Rank projects by' }, h(I.Radio, Object.assign({ name: 'r-' + Math.random().toString(36).slice(2), value: 'option-1', onChange: () => {} }, p), label));
   return {
     name: 'Radio',
     try: {
-      render: () => h(I.RadioGroup, { label: 'Optimize for', description: 'What the optimizer ranks first.', defaultValue: 'value', options: OPT }),
-      code: '<IFS.RadioGroup label="Optimize for" description="What the optimizer ranks first." defaultValue="value" options={[{ value: "value", label: "Value" }, …]} />',
+      render: () => h(I.RadioGroup, { label: 'Rank projects by', description: 'Sets the order of the project list.', defaultValue: 'option-1', options: OPT }),
+      code: '<IFS.RadioGroup label="Rank projects by" description="Sets the order of the project list." defaultValue="option-1" options={[{ value: "option-1", label: "Option 1" }, …]} />',
     },
     rows: {
       variants: [
-        { name: 'With label', code: 'children', text: 'The circle and its label; click either to pick it. The default.', render: () => one({ checked: true }, 'Value') },
-        { name: 'With description', code: 'description="…"', text: 'A hint under the label says what picking it means.', render: () => one({ checked: true, description: 'Ranks investments by the value they add.' }, 'Value') },
-        { name: 'Bare circle', code: 'aria-label="…"', text: 'Only the circle, where a row already names it.', render: () => one({ checked: true, 'aria-label': 'Value' }) },
+        { name: 'With label', code: 'children', text: 'The circle and its label; click either to pick it. The default.', render: () => one({ checked: true }, 'Option 1') },
+        { name: 'With description', code: 'description="…"', text: 'A hint under the label says what picking it means.', render: () => one({ checked: true, description: 'Puts the highest expected benefit first.' }, 'Option 1') },
+        { name: 'Bare circle', code: 'aria-label="…"', text: 'Only the circle, where a row already names it.', render: () => one({ checked: true, 'aria-label': 'Option 1' }) },
       ],
       states: [
-        { name: 'Unselected', text: 'Not picked.', render: () => one({ checked: false }, 'Risk reduction') },
-        { name: 'Selected', code: 'checked', text: 'Picked; one per group.', render: () => one({ checked: true }, 'Value') },
-        { name: 'Hover', code: 'state="hover"', text: 'The circle darkens under the pointer.', render: () => one({ checked: false, state: 'hover' }, 'Risk reduction') },
-        { name: 'Pressed', code: 'state="pressed"', text: 'While held.', render: () => one({ checked: false, state: 'pressed' }, 'Risk reduction') },
-        { name: 'Focus', code: 'state="focus"', text: 'Keyboard focus shows the focus ring; arrows move the pick.', render: () => one({ checked: true, state: 'focus' }, 'Value') },
-        { name: 'Error', code: 'error="…" (on RadioGroup)', text: 'The group shows the message; the circles take the danger edge.', render: () => h(I.RadioGroup, { label: 'Optimize for', required: true, error: 'Choose what to optimize for.', direction: 'horizontal', options: OPT.slice(0, 2) }) },
-        { name: 'Disabled', code: 'disabled', text: 'Shown but not pickable.', render: () => one({ checked: false, disabled: true }, 'Lowest cost') },
+        { name: 'Unselected', text: 'Not picked.', render: () => one({ checked: false }, 'Option 2') },
+        { name: 'Selected', code: 'checked', text: 'Picked; one per group.', render: () => one({ checked: true }, 'Option 1') },
+        { name: 'Hover', code: 'state="hover"', text: 'The circle darkens under the pointer.', render: () => one({ checked: false, state: 'hover' }, 'Option 2') },
+        { name: 'Pressed', code: 'state="pressed"', text: 'While held.', render: () => one({ checked: false, state: 'pressed' }, 'Option 2') },
+        { name: 'Focus', code: 'state="focus"', text: 'Keyboard focus shows the focus ring; arrows move the pick.', render: () => one({ checked: true, state: 'focus' }, 'Option 1') },
+        { name: 'Error', code: 'error="…" (on RadioGroup)', text: 'The group shows the message; the circles take the danger edge.', render: () => h(I.RadioGroup, { label: 'Rank projects by', required: true, error: 'Choose how to rank projects.', direction: 'horizontal', options: OPT.slice(0, 2) }) },
+        { name: 'Disabled', code: 'disabled', text: 'Shown but not pickable.', render: () => one({ checked: false, disabled: true }, 'Option 3') },
       ],
     },
     parts: {
-      RadioGroup: { code: '<IFS.RadioGroup direction="horizontal" … />', text: 'The group: one name, one pick, the label and hint above.', render: () => h(I.RadioGroup, { label: 'Scenario', direction: 'horizontal', defaultValue: 'base', options: [{ value: 'base', label: 'Base plan' }, { value: 'stretch', label: 'Stretch plan' }] }) },
+      RadioGroup: { code: '<IFS.RadioGroup direction="horizontal" … />', text: 'The group: one name, one pick, the label and hint above.', render: () => h(I.RadioGroup, { label: 'Forecast', direction: 'horizontal', defaultValue: 'option-1', options: [{ value: 'option-1', label: 'Option 1' }, { value: 'option-2', label: 'Option 2' }] }) },
     },
   };
 })();

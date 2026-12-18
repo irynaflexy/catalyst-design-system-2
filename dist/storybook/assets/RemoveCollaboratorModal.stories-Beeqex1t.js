@@ -1,4 +1,0 @@
-import{I as s}from"./patterns-collaboration-BU_YwusR.js";import{I as n}from"./theme-light-F6ZD9nBf.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const l=s.find(t=>t.name==="RemoveCollaboratorModal"),b={title:"Pattern helpers/Collaboration/RemoveCollaboratorModal",component:n.RemoveCollaboratorModal,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** modal-organism Remove this collaborator? [patterns] (12:12281)"}}}},o={name:"All variants & states",render:()=>l.render()};var r,a,e;o.parameters={...o.parameters,docs:{...(r=o.parameters)==null?void 0:r.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(e=(a=o.parameters)==null?void 0:a.docs)==null?void 0:e.source}}};const R=["AllVariants"];export{o as AllVariants,R as __namedExportsOrder,b as default};

@@ -1,5 +1,5 @@
 /* Value label page spec (Dec 11). Try it = one label (Dark and Light side by side); rows = named variants and states, each with
-   its prop and one line. Capital-planning values. Every visual is the real kit (IFS.*). */
+   its prop and one line. Sample values. Every visual is the real kit (IFS.*). */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;

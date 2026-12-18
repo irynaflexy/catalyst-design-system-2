@@ -5,11 +5,11 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '26rem' } }, node);
   const STEPS = [
-    { key: 'a', state: 'success', name: 'Ada Park', position: 'Investment owner', avatar: { initials: 'AP', type: 'purple' }, date: 'May 9', comment: 'Business case is complete.' },
-    { key: 'b', state: 'awaiting', name: 'Lee Chan', position: 'Finance lead', avatar: { initials: 'LC', type: 'light-purple' } },
-    { key: 'c', state: 'empty', name: 'Tom Nguyen', position: 'Portfolio manager', avatar: { initials: 'TN', type: 'blue' } },
+    { key: 'a', state: 'success', name: 'Alex Kim', position: 'Project manager', avatar: { initials: 'AK', type: 'purple' }, date: 'May 9', comment: 'Business case is complete.' },
+    { key: 'b', state: 'awaiting', name: 'Sam Lee', position: 'Finance lead', avatar: { initials: 'SL', type: 'light-purple' } },
+    { key: 'c', state: 'empty', name: 'Jordan Patel', position: 'Sponsor', avatar: { initials: 'JP', type: 'blue' } },
   ];
-  const one = step => wrap(h(I.ApprovalChain, { steps: [Object.assign({ key: 's', name: 'Lee Chan', position: 'Finance lead', avatar: { initials: 'LC', type: 'light-purple' } }, step)] }));
+  const one = step => wrap(h(I.ApprovalChain, { steps: [Object.assign({ key: 's', name: 'Sam Lee', position: 'Finance lead', avatar: { initials: 'SL', type: 'light-purple' } }, step)] }));
   return {
     name: 'ApprovalChain',
     try: {

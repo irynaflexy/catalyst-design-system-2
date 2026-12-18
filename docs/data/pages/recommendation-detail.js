@@ -7,9 +7,9 @@ window.CATALYST_PAGE = (function () {
     name: 'Recommendation detail',
     try: {
       render: () => h(I.AgentWindow, { onAsk: () => {}, onClose: () => {} },
-        h(I.RecommendationDetail, { title: 'Add waste reduction objective', description: 'Improves resource efficiency and strengthens sustainability across the portfolio.',
-          impact: [{ label: 'Total capital', value: '$1.24B', delta: '0.2%' }, { label: 'Risk coverage', value: '94%', delta: '3%' }], onBack: () => {}, onDecline: () => {}, onApply: () => {} })),
-      code: '<IFS.RecommendationDetail title="Add waste reduction objective" description="…" impact={[…]} onBack={…} onDecline={…} onApply={…} />',
+        h(I.RecommendationDetail, { title: 'Add a contingency reserve', description: 'Covers cost overruns on projects at risk.',
+          impact: [{ label: 'Total cost', value: '$1.24M', delta: '0.2%' }, { label: 'Projects on track', value: '94%', delta: '3%' }], onBack: () => {}, onDecline: () => {}, onApply: () => {} })),
+      code: '<IFS.RecommendationDetail title="Add a contingency reserve" description="…" impact={[…]} onBack={…} onDecline={…} onApply={…} />',
     },
   };
 })();

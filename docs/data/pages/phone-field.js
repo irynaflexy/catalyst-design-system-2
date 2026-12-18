@@ -4,13 +4,13 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '22rem' } }, node);
-  const pf = p => wrap(h(I.PhoneField, Object.assign({ label: 'Site contact' }, p)));
+  const pf = p => wrap(h(I.PhoneField, Object.assign({ label: 'Project contact' }, p)));
   const NUM = '(604)555-0142';
   return {
     name: 'PhoneField',
     try: {
-      render: () => pf({ description: 'We call this number about outages.', defaultValue: NUM }),
-      code: '<IFS.PhoneField label="Site contact" description="We call this number about outages." defaultValue="(604)555-0142" />',
+      render: () => pf({ description: 'We call this number about schedule changes.', defaultValue: NUM }),
+      code: '<IFS.PhoneField label="Project contact" description="We call this number about schedule changes." defaultValue="(604)555-0142" />',
     },
     rows: {
       variants: [

@@ -3,14 +3,14 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%' } }, node);
-  const one = [{ key: 'domain', label: 'Domain', options: ['Water', 'Power', 'Gas'], value: 'Power' }];
+  const one = [{ key: 'domain', label: 'Region', options: ['Option 1', 'Option 2', 'Option 3'], value: 'Option 2' }];
   return {
     rowsWide: true,
     name: 'MapBar',
     try: {
       wide: true,
-      render: () => wrap(h(I.MapBar, { lastSync: 'Today 08:40', prompts: ['Which feeders are overloaded?'] })),
-      code: '<IFS.MapBar lastSync="Today 08:40" prompts={["Which feeders are overloaded?"]} />',
+      render: () => wrap(h(I.MapBar, { lastSync: 'Today 08:40', prompts: ['Which projects are behind schedule?'] })),
+      code: '<IFS.MapBar lastSync="Today 08:40" prompts={["Which projects are behind schedule?"]} />',
     },
     rows: {
       variants: [

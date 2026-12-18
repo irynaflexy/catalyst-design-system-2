@@ -4,14 +4,14 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const P = (id, name, title, type, initials, extra) => Object.assign({ id, name, title, initials, avatar: { type } }, extra);
-  const OWNER = P('jl', 'Jordan Lee', 'Planning manager', 'black', 'JL', { status: 'owner', access: 'owner', online: true });
-  const ANA = P('ar', 'Ana Ruiz', 'Asset manager', 'dark-pink', 'AR', { status: 'joined', access: 'editor', online: true });
-  const SAM = P('sp', 'Sam Patel', 'Planning engineer', 'green', 'SP', { status: 'awaiting', access: 'editor', notifiedAt: Date.now() });
-  const LENA = P('lf', 'Lena Fischer', 'Cost estimator', 'yellow', 'LF');
-  const OMAR = P('oh', 'Omar Haddad', 'Field team lead', 'blue', 'OH');
-  const PRIYA = P('pn', 'Priya Nair', 'Asset manager', 'orange', 'PN');
+  const OWNER = P('jl', 'Jordan Patel', 'Project manager', 'black', 'JP', { status: 'owner', access: 'owner', online: true });
+  const ANA = P('ar', 'Alex Kim', 'Portfolio analyst', 'dark-pink', 'AK', { status: 'joined', access: 'editor', online: true });
+  const SAM = P('sp', 'Sam Lee', 'Finance lead', 'green', 'SL', { status: 'awaiting', access: 'editor', notifiedAt: Date.now() });
+  const LENA = P('lf', 'Taylor Brooks', 'Reviewer', 'yellow', 'TB');
+  const OMAR = P('oh', 'Morgan Chen', 'Sponsor', 'blue', 'MC');
+  const PRIYA = P('pn', 'Riley Davis', 'Portfolio analyst', 'orange', 'RD');
   const directory = [LENA, OMAR, PRIYA];
-  const roles = ['Asset manager', 'Planning engineer', 'Cost estimator', 'Field team lead'];
+  const roles = ['Portfolio analyst', 'Finance lead', 'Reviewer', 'Sponsor'];
   function Panel({ people, suggested, q }) {
     const c = I.useCollaboration({ people, suggested, directory, recent: [PRIYA], roles });
     return h(I.CollaboratorsPanel, { inline: true, controller: c, defaultQuery: q, onInvite: () => {}, onOpen: () => {}, onRemove: () => {}, onPush: () => {} });
@@ -27,7 +27,7 @@ window.CATALYST_PAGE = (function () {
       variants: [
         { name: 'Owner only', text: 'Nobody invited yet; Cooper suggests who to add.', render: () => h(Panel, { people: [OWNER], suggested: [LENA, OMAR] }) },
         { name: 'With collaborators', text: 'People with access, then those awaiting, then suggestions.', render: () => h(Panel, { people: [OWNER, ANA, SAM], suggested: [LENA] }) },
-        { name: 'Search results', code: 'defaultQuery="Asset"', text: 'Typing a name or role lists the matching people to invite.', render: () => h(Panel, { people: [OWNER, ANA], suggested: [], q: 'Asset' }) },
+        { name: 'Search results', code: 'defaultQuery="Analyst"', text: 'Typing a name or role lists the matching people to invite.', render: () => h(Panel, { people: [OWNER, ANA], suggested: [], q: 'Analyst' }) },
         { name: 'No results', code: 'defaultQuery="Hafs"', text: 'Nothing matches: suggestions fill the search.', render: () => h(Panel, { people: [OWNER, ANA], suggested: [], q: 'Hafs' }) },
       ],
     },

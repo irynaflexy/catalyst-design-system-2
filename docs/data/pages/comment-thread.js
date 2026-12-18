@@ -3,11 +3,11 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '25rem' } }, node);
-  const ME = { name: 'Jordan Lee', avatar: { initials: 'JL', type: 'black' } };
+  const ME = { name: 'Jordan Patel', avatar: { initials: 'JP', type: 'black' } };
   const T = [
-    { id: 1, name: 'Ana Ruiz', time: '2 days ago', avatar: { initials: 'AR', type: 'dark-pink' }, text: 'Should the outage risk model use the 2026 failure data?' },
-    { id: 2, name: 'Sam Patel', time: '1 hour ago', avatar: { initials: 'SP', type: 'green' }, text: '@Jordan Lee can you confirm before we send for approval?', mentions: ['Jordan Lee'] },
-    { id: 3, name: 'Jordan Lee', time: 'Just now', avatar: ME.avatar, text: 'Yes, I updated it this morning.', you: true },
+    { id: 1, name: 'Alex Kim', time: '2 days ago', avatar: { initials: 'AK', type: 'dark-pink' }, text: 'Can we move the start date to Q2?' },
+    { id: 2, name: 'Sam Lee', time: '1 hour ago', avatar: { initials: 'SL', type: 'green' }, text: '@Jordan Patel can you confirm before we send it for approval?', mentions: ['Jordan Patel'] },
+    { id: 3, name: 'Jordan Patel', time: 'Just now', avatar: ME.avatar, text: 'Yes, I updated the budget this morning.', you: true },
   ];
   const t = p => wrap(h(I.CommentThread, Object.assign({ number: '#42', defaultComments: T, currentUser: ME, onClose: () => {} }, p)));
   return {
@@ -15,7 +15,7 @@ window.CATALYST_PAGE = (function () {
     rowsWide: true, // drawn at real size, full-width rows
     try: {
       render: () => t({}),
-      code: '<IFS.CommentThread number="#42" defaultComments={comments} currentUser={{ name: \'Jordan Lee\', avatar: { initials: \'JL\', type: \'black\' } }} onClose={…} />',
+      code: '<IFS.CommentThread number="#42" defaultComments={comments} currentUser={{ name: \'Jordan Patel\', avatar: { initials: \'JP\', type: \'black\' } }} onClose={…} />',
     },
     rows: {
       variants: [
@@ -26,8 +26,8 @@ window.CATALYST_PAGE = (function () {
       ],
     },
     parts: {
-      Comment: { code: '<IFS.Comment name="Ana Ruiz" time="2 days ago" avatar={{ initials: \'AR\', type: \'dark-pink\' }}>…</IFS.Comment>', text: 'One reply: the author, when, and the text with any @mentions.',
-        render: () => wrap(h(I.Comment, { name: 'Ana Ruiz', time: '2 days ago', avatar: { initials: 'AR', type: 'dark-pink' } }, 'Should the outage risk model use the 2026 failure data?')) },
+      Comment: { code: '<IFS.Comment name="Alex Kim" time="2 days ago" avatar={{ initials: \'AK\', type: \'dark-pink\' }}>…</IFS.Comment>', text: 'One reply: the author, when, and the text with any @mentions.',
+        render: () => wrap(h(I.Comment, { name: 'Alex Kim', time: '2 days ago', avatar: { initials: 'AK', type: 'dark-pink' } }, 'Can we move the start date to Q2?')) },
     },
   };
 })();

@@ -2,13 +2,13 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const PEOPLE = ['Ava Lind', 'Ben Okafor', 'Chloe Martin', 'Dev Patel', 'Emma Rossi', 'Farid Haddad', 'Grace Kim'].map(name => ({ name, type: 'auto' }));
-  const g = extra => h(I.AvatarGroup, Object.assign({ label: 'Collaborators', people: PEOPLE }, extra));
+  const PEOPLE = ['Alex Kim', 'Sam Lee', 'Jordan Patel', 'Taylor Brooks', 'Morgan Chen', 'Riley Davis', 'Casey Wong'].map(name => ({ name, type: 'auto' }));
+  const g = extra => h(I.AvatarGroup, Object.assign({ label: 'Project team', people: PEOPLE }, extra));
   return {
     name: 'AvatarGroup',
     try: {
       render: () => g({}),
-      code: '<IFS.AvatarGroup label="Collaborators" people={people} />',
+      code: '<IFS.AvatarGroup label="Project team" people={people} />',
     },
     rows: {
       variants: [

@@ -3,20 +3,22 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '18rem' } }, node);
-  const card = p => wrap(h(I.Card, Object.assign({ kind: 'stat', title: 'Total budget', value: '$48.2M', description: 'Across 36 investments', trend: '3%' }, p)));
+  const card = p => wrap(h(I.Card, Object.assign({ kind: 'stat', title: 'Total budget', value: '$48.2M', description: 'Across 36 projects', trend: '3% over plan', trendTone: 'bad' }, p)));
   return {
     name: 'StatCard',
     try: {
       render: () => card({}),
-      code: '<IFS.Card kind="stat" title="Total budget" value="$48.2M" description="Across 36 investments" trend="3%" />',
+      code: '<IFS.Card kind="stat" title="Total budget" value="$48.2M" description="Across 36 projects" trend="3% over plan" trendTone="bad" />',
     },
     rows: {
       variants: [
         { name: 'Description below', code: 'descriptionPosition="below"', text: 'The description under the value, for page layouts.', render: () => card({ trend: undefined }) },
         { name: 'Description inline', code: 'descriptionPosition="inline"', text: 'The description beside the value; the one look on dashboards.', render: () => card({ descriptionPosition: 'inline' }) },
-        { name: 'Compare', code: 'compare={{ from, to }}', text: 'Two values joined by an arrow, such as current to proposed.', render: () => wrap(h(I.Card, { kind: 'stat', title: 'Portfolio value', trend: '4.8%', compare: { from: '$2.14B', to: '$2.24B', fromLabel: 'Current', toLabel: 'Proposed' } })) },
-        { name: 'Trend down', code: 'trendDirection="down"', text: 'The trend points down.', render: () => card({ title: 'Open risks', value: '18', description: 'Since last quarter', trend: '12%', trendDirection: 'down' }) },
-        { name: 'With badge', code: 'badge={…}', text: 'A badge when the value needs attention.', render: () => card({ title: 'Q3 forecast', value: '$5.6M', description: 'Of $5M budget', trend: undefined, badge: { children: 'Over' } }) },
+        { name: 'Compare', code: 'compare={{ from, to }}', text: 'Two values joined by an arrow, such as current to proposed.', render: () => wrap(h(I.Card, { kind: 'stat', title: 'Portfolio value', trend: '4.8%', trendTone: 'good', compare: { from: '$2.14B', to: '$2.24B', fromLabel: 'Current', toLabel: 'Proposed' } })) },
+        { name: 'Trend over plan', code: 'trendTone="bad"', text: 'Red when the change misses a target, cap or plan, whichever way the arrow points.', render: () => card({}) },
+        { name: 'Trend down', code: 'trendDirection="down" trendTone="good"', text: 'The trend points down. Green when the change is an improvement, such as fewer projects at risk.', render: () => card({ title: 'Projects at risk', value: '18', description: 'Since last quarter', trend: '12%', trendDirection: 'down', trendTone: 'good' }) },
+        { name: 'Trend, no judgement', code: 'trend', text: 'Grey when there is nothing to judge the change against.', render: () => card({ title: 'Projects', value: '36', description: 'In this portfolio', trend: '4', trendTone: undefined }) },
+        { name: 'With badge', code: 'badge={…}', text: 'A badge when the value needs attention.', render: () => card({ title: 'Q3 spend', value: '$5.6M', description: 'Of $5M budget', trend: undefined, badge: { children: 'Over' } }) },
       ],
       sizes: [
         { name: 'M', code: 'size="m"', text: 'The default, and the only size on dashboards.', render: () => card({ size: 'm' }) },

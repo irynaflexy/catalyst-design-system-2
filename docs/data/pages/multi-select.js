@@ -5,18 +5,18 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '22rem' } }, node);
   const room = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '22rem', paddingBlockEnd: 'calc(var(--size-control-m) * 7)' } }, node);
-  const REGIONS = ['North region', 'South region', 'East region', 'West region', 'Coastal region', 'Mountain region', 'Central region'];
+  const REGIONS = ['Option 1', 'Option 2', 'Option 3', 'Option 4', 'Option 5', 'Option 6', 'Option 7'];
   const ms = p => h(I.MultiSelect, Object.assign({ label: 'Regions', options: REGIONS }, p));
-  const TWO = ['North region', 'Coastal region'];
+  const TWO = ['Option 1', 'Option 5'];
   return {
     name: 'MultiSelect',
     try: {
-      render: () => wrap(ms({ description: 'The investment shows in each region’s plan.', defaultValue: TWO })),
-      code: '<IFS.MultiSelect label="Regions" description="The investment shows in each region’s plan." options={regions} defaultValue={["North region", "Coastal region"]} />',
+      render: () => wrap(ms({ description: 'The project shows in each region you pick.', defaultValue: TWO })),
+      code: '<IFS.MultiSelect label="Regions" description="The project shows in each region you pick." options={options} defaultValue={["Option 1", "Option 5"]} />',
     },
     rows: {
       variants: [
-        { name: 'Default', code: 'variant="default"', text: 'Picks show as tags in the field; past the room, “+N”.', render: () => wrap(ms({ defaultValue: ['North region', 'South region', 'East region', 'West region', 'Coastal region', 'Central region'] })) },
+        { name: 'Default', code: 'variant="default"', text: 'Picks show as tags in the field; past the room, “+N”.', render: () => wrap(ms({ defaultValue: ['Option 1', 'Option 2', 'Option 3', 'Option 4', 'Option 5', 'Option 7'] })) },
         { name: 'Searchable', code: 'searchable', text: 'Type in the field to narrow a long list.', render: () => wrap(ms({ searchable: true, defaultValue: TWO })) },
         { name: 'Quiet', code: 'variant="quiet"', text: 'Text-style trigger for toolbars; shows “N selected”.', render: () => ms({ variant: 'quiet', defaultValue: TWO }) },
       ],

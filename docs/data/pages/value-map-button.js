@@ -10,7 +10,7 @@ window.CATALYST_PAGE = (function () {
     },
     rows: {
       variants: [
-        { name: 'Shape', code: 'type="shape"', text: 'Collapse all, expand all and fit, for the framework map. The default.', render: () => h(I.ValueMapButton, { type: 'shape' }) },
+        { name: 'Shape', code: 'type="shape"', text: 'Collapse all, expand all and fit, for a map of nodes. The default.', render: () => h(I.ValueMapButton, { type: 'shape' }) },
         { name: 'Fit only', code: 'type="input"', text: 'Only fit, for a chart such as the Sankey.', render: () => h(I.ValueMapButton, { type: 'input' }) },
       ],
     },

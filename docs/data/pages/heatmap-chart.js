@@ -1,22 +1,22 @@
 /* Heatmap chart page spec (Dec 11). Try it = one chart (Dark above Light); rows = named variants and states, each with its prop
-   and one line. Capital-planning data, data-viz colours only. Every visual is the real kit (IFS.*). */
+   and one line. Neutral sample data, data-viz colours only. Every visual is the real kit (IFS.*). */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const row = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '36rem' } }, node);
   const fill = node => h('div', { style: { inlineSize: '100%' } }, node);
-  const rows = ['Transformers', 'Overhead lines', 'Substations', 'Underground cable', 'Poles'];
+  const rows = ['Operations', 'Technology', 'Facilities', 'Finance', 'Customer service'];
   const columns = ['FY24', 'FY25', 'FY26', 'FY27', 'FY28', 'FY29', 'FY30', 'FY31'];
   const values = rows.map((r, i) => columns.map((c, j) => Math.round(20 + 9 * j * (0.4 + (5 - i) * 0.15) + ((i * 7 + j * 3) % 5) * 3)));
   const base = { lowLabel: 'Lower risk', highLabel: 'Higher risk', valueLabel: 'risk score' };
-  const mini = extra => row(h(I.HeatmapChart, { title: 'Risk score by asset class and year', rows, columns, values, ...base, movable: false, ...extra }));
+  const mini = extra => row(h(I.HeatmapChart, { title: 'Project risk by department and year', rows, columns, values, ...base, movable: false, ...extra }));
   return {
     name: 'Heatmap chart',
     rowsWide: true,
     try: {
       wide: true,
-      render: () => fill(h(I.HeatmapChart, { title: 'Risk score by asset class and year', rows, columns, values, ...base })),
-      code: '<IFS.HeatmapChart title="Risk score by asset class and year" rows={assetClasses} columns={years} values={scores} lowLabel="Lower risk" highLabel="Higher risk" valueLabel="risk score" />',
+      render: () => fill(h(I.HeatmapChart, { title: 'Project risk by department and year', rows, columns, values, ...base })),
+      code: '<IFS.HeatmapChart title="Project risk by department and year" rows={departments} columns={years} values={scores} lowLabel="Lower risk" highLabel="Higher risk" valueLabel="risk score" />',
     },
     rows: {
       variants: [

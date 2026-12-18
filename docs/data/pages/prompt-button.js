@@ -3,10 +3,10 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const p = (props, label = 'Compare to peers') => h(I.PromptButton, props, label);
+  const p = (props, label = 'Compare to last quarter') => h(I.PromptButton, props, label);
   return {
     name: 'Prompt button',
-    try: { render: () => p({ size: 'm' }), code: '<IFS.PromptButton onClick={…}>Compare to peers</IFS.PromptButton>' },
+    try: { render: () => p({ size: 'm' }), code: '<IFS.PromptButton onClick={…}>Compare to last quarter</IFS.PromptButton>' },
     rows: {
       sizes: [
         { name: 'L', code: 'size="l"', text: 'Suggested questions in the empty Cooper chat panel.', render: () => p({ size: 'l' }, 'What changed in the Q3 forecast?') },

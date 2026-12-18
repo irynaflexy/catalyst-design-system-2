@@ -3,10 +3,10 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '24rem' } }, node);
-  const prog = p => wrap(h(I.CooperProgress, Object.assign({ step: 2, total: 3, label: 'Comparing budgets across portfolios' }, p)));
+  const prog = p => wrap(h(I.CooperProgress, Object.assign({ step: 2, total: 3, label: 'Comparing budgets across projects' }, p)));
   return {
     name: 'Cooper progress',
-    try: { render: () => prog({}), code: '<IFS.CooperProgress step={2} total={3} label="Comparing budgets across portfolios" />' },
+    try: { render: () => prog({}), code: '<IFS.CooperProgress step={2} total={3} label="Comparing budgets across projects" />' },
     rows: {
       states: [
         { name: 'Running', code: 'live', text: 'The line shimmers while Cooper works on the step.', render: () => prog({}) },

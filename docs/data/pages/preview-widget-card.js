@@ -7,15 +7,15 @@ window.CATALYST_PAGE = (function () {
   return {
     name: 'Preview widget card',
     try: {
-      render: () => card('strategic-objectives', 'Yearly investment forecast'),
-      code: '<IFS.PreviewWidgetCard type="strategic-objectives" title="Yearly investment forecast" />',
+      render: () => card('strategic-objectives', 'Yearly spend forecast'),
+      code: '<IFS.PreviewWidgetCard type="strategic-objectives" title="Yearly spend forecast" />',
     },
     rows: {
       variants: [
-        { name: 'Columns', code: 'type="strategic-objectives"', text: 'A column chart preview. The default.', render: () => card('strategic-objectives', 'Spend by fiscal year') },
-        { name: 'Donut', code: 'type="framework-coverage"', text: 'A donut with its legend.', render: () => card('framework-coverage', 'Draft forecast by year') },
-        { name: 'Table', code: 'type="portfolio"', text: 'Rows of values against peers.', render: () => card('portfolio', 'Value by measure') },
-        { name: 'Bars', code: 'type="investment-value"', text: 'Horizontal bars, one per measure.', render: () => card('investment-value', 'Capex by quarter') },
+        { name: 'Columns', code: 'type="strategic-objectives"', text: 'A column chart preview. The default.', render: () => card('strategic-objectives', 'Spend by year') },
+        { name: 'Donut', code: 'type="framework-coverage"', text: 'A donut with its legend.', render: () => card('framework-coverage', 'Budget by category') },
+        { name: 'Table', code: 'type="portfolio"', text: 'Rows of values against peers.', render: () => card('portfolio', 'Cost by project') },
+        { name: 'Bars', code: 'type="investment-value"', text: 'Horizontal bars, one per project.', render: () => card('investment-value', 'Benefit by project') },
       ],
     },
   };

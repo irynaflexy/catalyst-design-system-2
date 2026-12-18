@@ -1,19 +1,19 @@
 /* Legend page spec (Dec 11). Try it = one legend (Dark and Light side by side); rows = named variants, each with its prop and
-   one line. Capital-planning words, data-viz colours only. Every visual is the real kit (IFS.*). */
+   one line. Neutral sample labels, data-viz colours only. Every visual is the real kit (IFS.*). */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '22rem' } }, node);
   const items = [
-    { key: 'renewal', label: 'Renewal', color: 1, value: '$24.0M' },
-    { key: 'growth', label: 'Growth', color: 2, value: '$16.0M' },
-    { key: 'compliance', label: 'Compliance', color: 3, value: '$9.0M' },
+    { key: 'renewal', label: 'Operations', color: 1, value: '$24.0M' },
+    { key: 'growth', label: 'Technology', color: 2, value: '$16.0M' },
+    { key: 'compliance', label: 'Facilities', color: 3, value: '$9.0M' },
   ];
   return {
     name: 'Legend',
     try: {
       render: () => wrap(h(I.Legend, { items })),
-      code: '<IFS.Legend items={[{ key: \'renewal\', label: \'Renewal\', color: 1, value: \'$24.0M\' }, { key: \'growth\', label: \'Growth\', color: 2, value: \'$16.0M\' }, { key: \'compliance\', label: \'Compliance\', color: 3, value: \'$9.0M\' }]} />',
+      code: '<IFS.Legend items={[{ key: \'renewal\', label: \'Operations\', color: 1, value: \'$24.0M\' }, { key: \'growth\', label: \'Technology\', color: 2, value: \'$16.0M\' }, { key: \'compliance\', label: \'Facilities\', color: 3, value: \'$9.0M\' }]} />',
     },
     rows: {
       variants: [

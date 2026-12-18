@@ -216,7 +216,7 @@
   "label": "Evidence strength",
   "slug": "evidence-strength",
   "pattern": "workflow",
-  "purpose": "Strength of evidence behind a Cooper recommendation, mapped to Reject/Review/Approve.",
+  "purpose": "Strength of evidence behind a Cooper recommendation, in three bands: Low / Medium / High confidence (WF-P1, were Reject / Review / Approve).",
   "notes": [
    "Bands take the status icon roles <code>--color-icon-danger</code> / <code>-warning</code> / <code>-success</code> in both themes; the pointer sits right above the active band, its tip touching the band's top edge (8-E1 B)."
   ],
@@ -234,7 +234,7 @@
    {
     "name": "min",
     "def": "50",
-    "note": "left end of the Reject band, default 50"
+    "note": "left end of the Low band, default 50"
    },
    {
     "name": "title",
@@ -244,7 +244,7 @@
    {
     "name": "labels",
     "def": "",
-    "note": "[reject, review, approve] captions."
+    "note": "[low, medium, high] captions (WF-P1, were Reject / Review / Approve)."
    },
    {
     "name": "className",
@@ -328,7 +328,7 @@
   "label": "Add node button",
   "slug": "add-node-button",
   "pattern": "canvas",
-  "purpose": "Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon.",
+  "purpose": "Creating a new (grey, provisional) subnode on a node canvas; confirmed via its check icon.",
   "notes": [
    "Edge (AC-U5, WCAG 1.4.11): the dashed edge at rest is <code>--color-border-input-strong</code> (4.04 Dark, 3.54 Light on the page, was <code>--color-border</code>, 2.04 / 1.26); hover <code>--color-border-input-strong-hover</code>, at least as strong; disabled keeps <code>--color-border</code>."
   ],
@@ -400,9 +400,9 @@
   "label": "Node hover actions",
   "slug": "node-hover-actions",
   "pattern": "canvas",
-  "purpose": "Contextual control shown on hover over a framework node; the action depends on node type/state (collapsed → Expand, expanded → Collapse).",
+  "purpose": "Contextual control shown on hover over a canvas node; the action depends on node type/state (collapsed → Expand, expanded → Collapse).",
   "notes": [
-   "Shown by <code>NodeCard hoverActions</code>: beside the node on its end side while the pointer is on the node or the menu and while focus is in the card; a short grace lets the pointer cross the gap; Esc closes it (focus back to the node). Keyboard (<a href=\"../kit/guide/rules.html#r-9-7\">rule 9.7</a>): one tab stop, ↑ / ↓, Home / End, Enter or Space runs an action. Rows are 24 high (Figma's &quot;32&quot; is a slip, figma-differences)."
+   "Shown by <code>NodeCard hoverActions</code>: under the node, lined up with its start (CV-P18 A, was beside the node on its end side), while the pointer is on the node or the menu and while focus is in the card; a short grace lets the pointer cross the gap; Esc closes it (focus back to the node). Keyboard (<a href=\"../kit/guide/rules.html#r-9-7\">rule 9.7</a>): one tab stop, ↑ / ↓, Home / End, Enter or Space runs an action. Rows are 24 high (Figma's &quot;32&quot; is a slip, figma-differences)."
   ],
   "props": [
    {
@@ -452,7 +452,7 @@
   "label": "Canvas background",
   "slug": "canvas-background",
   "pattern": "canvas",
-  "purpose": "The infinite, pannable, zoomable ground plane for map-first and node-graph views (Value framework, Explore map).",
+  "purpose": "The infinite, pannable, zoomable ground plane for map-first and node-graph views (a node graph, a map).",
   "notes": [
    "Links (<code>CanvasConnector</code>, 9-L1 C): at rest <code>--color-border-connector</code> (the lowest step that passes 3:1 on the canvas), highlighted <code>--color-border-connector-on</code> (one step stronger); while a path is highlighted the others take <code>--color-border-connector-dimmed</code> (two steps lower, below 3:1 on purpose).",
    "<code>baseMap</code> dark | light | imagery: what the map image is, so map glass picks black 40 (matches the theme) or black 85 (doesn't); an <code>image</code> with no <code>baseMap</code> is undeclared and takes the safe black 85 (<a href=\"../kit/guide/rules.html#r-4-2\">rule 4.2</a>).",
@@ -515,6 +515,21 @@
     "note": "(Figma refresh): a text summary of what the canvas shows (text or node, e.g. &quot;12 nodes in 3 columns, 2 with errors&quot;), visually hidden and the canvas's description (aria-describedby, WCAG 1.1.1). baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-surface-map-glass (black 40), not matching"
    },
    {
+    "name": "commentMode",
+    "def": "",
+    "note": "(CM-P12, pairs with CommentLayer on other screens, SCOPE): the comment cursor; a click places a comment instead of panning: onCommentPlace({ x, y, target }) in world px (where to draw the CommentPin); Enter on a focused node places it at the node's top-left corner (target = the node), Enter on the canvas itself at the middle of the view; Esc calls onCommentModeChange(false)."
+   },
+   {
+    "name": "onCommentPlace",
+    "def": "",
+    "note": "({ x, y, target }) in world px (where to draw the CommentPin); Enter on a focused node places it at the node's top-left corner (target = the node), Enter on the canvas itself at the middle of the view; Esc calls onCommentModeChange(false)."
+   },
+   {
+    "name": "onCommentModeChange",
+    "def": "",
+    "note": "false"
+   },
+   {
     "name": "className",
     "def": "",
     "note": "passed to the root element"
@@ -523,6 +538,16 @@
     "name": "style",
     "def": "",
     "note": "passed to the root element"
+   },
+   {
+    "name": "onPointerDown",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onKeyDown",
+    "def": "",
+    "note": ""
    }
   ]
  },
@@ -2092,7 +2117,7 @@
    {
     "name": "speed",
     "def": "40",
-    "note": "(ms per streamed word, default 40, 0 = instant), position {right,bottom} for bar/compact (default: --cooper-compact-end / --cooper-compact-bottom)"
+    "note": "(ms per streamed word, default 40, 0 = instant), position {right,bottom} for bar/compact (default: --cooper-compact-end / --cooper-compact-bottom, 16 each: CP-P15)"
    },
    {
     "name": "position /* ltr",
@@ -2101,8 +2126,8 @@
    },
    {
     "name": "fullInset",
-    "def": "var(--layout-float-inset)",
-    "note": "space around the full panel; default the page margin, the same inset as Explore's map tools, <a href=\"../kit/guide/rules.html#r-13-3\">rule 13.3</a>; Nov 20"
+    "def": "var(--space-400)",
+    "note": "space around the full panel; default --space-400, 16: CP-P15 C, owner, the same 16 as the bar and the floating window; was the page margin"
    },
    {
     "name": "title",
@@ -2356,7 +2381,7 @@
   "label": "Comment pin",
   "slug": "comment-pin",
   "pattern": "comments",
-  "purpose": "Canvas anchor for a thread, attached to an entity; hover = preview only, click opens the thread.",
+  "purpose": "The anchor of a thread, on a canvas node or on any spot of a page (SCOPE); hover = preview only, click opens the thread.",
   "notes": [],
   "props": [
    {
@@ -2411,7 +2436,7 @@
   "label": "Comment drawer card",
   "slug": "comment-drawer-card",
   "pattern": "comments",
-  "purpose": "A thread entry in the Comments panel/drawer list.",
+  "purpose": "A thread entry in the Comments panel list.",
   "notes": [],
   "props": [
    {
@@ -2617,7 +2642,7 @@
    {
     "name": "onClose",
     "def": "",
-    "note": ""
+    "note": "✕; without it the panel folds to its rail"
    },
    {
     "name": "currentUser",
@@ -2648,7 +2673,7 @@
   "pattern": "collaboration",
   "purpose": "Shows where other people are working, live.",
   "notes": [
-   "Figma refresh: cursors are hidden from screen readers (<code>label</code> makes one a named image); a person off the visible layer is parked at its edge with the pointer turned toward them; a cursor fades out when the person leaves or goes idle (<code>idle</code>, reduced motion: no fade); &quot;{name} joined&quot; / &quot;{name} left&quot; is announced politely, gathered over a second."
+   "Figma refresh: cursors are hidden from screen readers (<code>label</code> makes one a named image); a person off the visible layer is parked at its edge with the pointer turned toward them; a cursor fades out when the person leaves or goes idle (<code>idle</code>, reduced motion: no fade); &quot;{name} joined&quot; / &quot;{name} left&quot; is announced politely, gathered over a second. Cooper's cursor (CO-P6 A) shows only while Cooper is changing the canvas: give the Cooper user (or its position) a <code>task</code>, and the name tag reads &quot;Cooper · {task}&quot; (e.g. &quot;Cooper · Adding 3 value models&quot;); without a task it is hidden."
   ],
   "props": [
    {
@@ -2798,7 +2823,7 @@
    {
     "name": "push",
     "def": "",
-    "note": "available | notified (awaiting rows: bell icon-button / disabled &quot;Notified&quot;)"
+    "note": "available | notified (awaiting rows: the bell icon-button, after a reminder the same bell, icon only, named &quot;Notified&quot; in its accessible name and tooltip, soft-disabled with the 24-hour reason: CO-P13, was a &quot;Notified&quot; text button)"
    },
    {
     "name": "onPush",
@@ -2963,7 +2988,7 @@
    {
     "name": "open",
     "def": "",
-    "note": "."
+    "note": ""
    },
    {
     "name": "defaultOpen",
@@ -2974,6 +2999,11 @@
     "name": "onOpenChange",
     "def": "",
     "note": ""
+   },
+   {
+    "name": "recordName",
+    "def": "",
+    "note": "CO-P14, owner the remove dialog says &quot;They lose access to {recordName}.&quot;, e.g. &quot;this framework&quot; or the record's name; without it &quot;They lose access.&quot;"
    }
   ]
  },
@@ -3074,6 +3104,51 @@
     "name": "inline",
     "def": "",
     "note": ""
+   }
+  ]
+ },
+ {
+  "name": "CommentLayer",
+  "label": "Comment layer",
+  "slug": "comment-layer",
+  "pattern": "comments",
+  "purpose": "Comments on any page area (SCOPE, its sections, table rows, not only the canvas).",
+  "notes": [],
+  "props": [
+   {
+    "name": "active",
+    "def": "",
+    "note": "comment mode on: the comment cursor; a click places a pin instead of doing what it normally does"
+   },
+   {
+    "name": "onActiveChange",
+    "def": "",
+    "note": "(false) (Esc leaves comment mode)"
+   },
+   {
+    "name": "onPlace",
+    "def": "",
+    "note": "({ x, y, target }) (x / y = px from the layer's top-left corner, plus its scroll, so the pin stays on its spot, target = the element under the click, or the focused item for Enter: the screen stores what the thread is about)"
+   },
+   {
+    "name": "pins",
+    "def": "[]",
+    "note": "[{ id, x, y,...CommentPin props }] (each drawn with its sharp corner on x / y)"
+   },
+   {
+    "name": "children",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
    }
   ]
  },
@@ -3373,22 +3448,22 @@
    {
     "name": "open",
     "def": "",
-    "note": "✕, outside click, Esc"
+    "note": "✕, Esc; outside click too when it floats"
    },
    {
     "name": "defaultOpen",
     "def": "true",
-    "note": "✕, outside click, Esc"
+    "note": "✕, Esc; outside click too when it floats"
    },
    {
     "name": "onOpenChange",
     "def": "",
-    "note": "✕, outside click, Esc"
+    "note": "✕, Esc; outside click too when it floats"
    },
    {
     "name": "layout",
     "def": "overlay",
-    "note": "overlay (fixed, an over panel: no scrim, one --layout-float-inset in, floating level, <a href=\"../kit/guide/rules.html#r-3-18\">rule 3.18</a>) | contained (the same, absolute in the nearest positioned ancestor) | static (in flow — gallery, AppShell panel)"
+    "note": "docked (ACT-DOCK, <code>&lt;AppShell panel={open &amp;&amp; &lt;ActivityPanel layout=&quot;docked&quot; …/&gt;}&gt;</code>, AppShell pushes the content and slides the panel in, below md it does what every push panel does, <a href=\"../kit/guide/rules.html#r-3-18\">rule 3.18</a>) | overlay (fixed, an over panel: no scrim, one --layout-float-inset in, floating level, older screens, still works) | contained (the same, a"
    },
    {
     "name": "title",
@@ -3674,55 +3749,9 @@
   "label": "Readiness evaluation",
   "slug": "readiness-evaluation",
   "pattern": "workflow",
-  "purpose": "Pattern helper: Readiness Evaluation sidebar content — built from ProgressRing, Status (kind readiness), ReadinessSection (place it in IFS.Panel).",
+  "purpose": "ReadinessEvaluation: deprecated (2.1.2, WF-P1, works until 3.0, warns once): use IFS.ReadinessPanel variant=&quot;review&quot;.",
   "notes": [],
-  "props": [
-   {
-    "name": "summary",
-    "def": "",
-    "note": "{ title, text }"
-   },
-   {
-    "name": "readiness",
-    "def": "",
-    "note": "0–100; omit to hide the head"
-   },
-   {
-    "name": "readinessLabel",
-    "def": "Approval readiness",
-    "note": "default &quot;Approval readiness&quot;"
-   },
-   {
-    "name": "checks",
-    "def": "[]",
-    "note": "[{ label, type done|warning, end }] (Status kind=&quot;readiness&quot; rows, <code>right</code> still works, deprecated until 3.0)"
-   },
-   {
-    "name": "sections",
-    "def": "[]",
-    "note": "[{ id, title, badge, count, content }]"
-   },
-   {
-    "name": "openSections",
-    "def": "",
-    "note": "array of ids"
-   },
-   {
-    "name": "defaultOpenSections",
-    "def": "[]",
-    "note": "array of ids"
-   },
-   {
-    "name": "onOpenSectionsChange",
-    "def": "",
-    "note": "array of ids"
-   },
-   {
-    "name": "className",
-    "def": "",
-    "note": "passed to the root element"
-   }
-  ]
+  "props": []
  },
  {
   "name": "ApprovalChainPanel",
@@ -4235,11 +4264,86 @@
   ]
  },
  {
+  "name": "EvidenceChainPanel",
+  "label": "Evidence chain panel",
+  "slug": "evidence-chain-panel",
+  "pattern": "workflow",
+  "purpose": "Part of the workflow family.",
+  "notes": [],
+  "props": [
+   {
+    "name": "open",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultOpen",
+    "def": "true",
+    "note": ""
+   },
+   {
+    "name": "onOpenChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "value",
+    "def": "87",
+    "note": ""
+   },
+   {
+    "name": "thresholds",
+    "def": "[70, 90]",
+    "note": ""
+   },
+   {
+    "name": "tab",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultTab",
+    "def": "rationale",
+    "note": ""
+   },
+   {
+    "name": "onTabChange",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "rationale",
+    "def": "[]",
+    "note": ""
+   },
+   {
+    "name": "benchmark",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "title",
+    "def": "Evidence chain",
+    "note": ""
+   },
+   {
+    "name": "className",
+    "def": "",
+    "note": "passed to the root element"
+   },
+   {
+    "name": "style",
+    "def": "",
+    "note": "passed to the root element"
+   }
+  ]
+ },
+ {
   "name": "EvidenceChainDrawer",
   "label": "Evidence chain drawer",
   "slug": "evidence-chain-drawer",
   "pattern": "workflow",
-  "purpose": "Why a Cooper value is trusted: strength, rationale, sources and peers.",
+  "purpose": "Why a Cooper value is trusted: strength, rationale, sources and peers. A drawer on the map and canvas, a docked panel elsewhere.",
   "notes": [],
   "props": [
    {
@@ -4260,7 +4364,7 @@
    {
     "name": "value",
     "def": "87",
-    "note": "confidence %"
+    "note": "glass box"
    },
    {
     "name": "thresholds",
@@ -4270,7 +4374,7 @@
    {
     "name": "tab",
     "def": "",
-    "note": "('rationale') / onTabChange"
+    "note": "Rationale = EvidenceSection list (<code>rationale</code> = [{ title, items: [SourceCard props] }]) — never empty; Peer benchmark = PeerBenchmark props (<code>benchmark</code>, null/{ empty: true} → empty state, tab stays selectable)."
    },
    {
     "name": "defaultTab",
@@ -4300,7 +4404,7 @@
    {
     "name": "floating",
     "def": "true",
-    "note": "slide-in animation"
+    "note": "(slide-in animation); placement is the screen's job: it floats top-end, one --layout-float-inset in (below the header, components.md Evidence rule 2)."
    },
    {
     "name": "className",
@@ -4534,78 +4638,56 @@
   "label": "System confidence",
   "slug": "system-confidence",
   "pattern": "workflow",
-  "purpose": "Pattern helper: System Confidence panel — built from Panel, ContentCard, ConfidenceGates, IssueKindSwitch, IssueNavigator.",
+  "purpose": "Part of the workflow family.",
   "notes": [],
-  "props": [
-   {
-    "name": "controller",
-    "def": "",
-    "note": ""
-   },
-   {
-    "name": "title",
-    "def": "System confidence",
-    "note": ""
-   },
-   {
-    "name": "expanded",
-    "def": "",
-    "note": "collapsed → 48px rail with status dot"
-   },
-   {
-    "name": "defaultExpanded",
-    "def": "true",
-    "note": "collapsed → 48px rail with status dot"
-   },
-   {
-    "name": "onExpandedChange",
-    "def": "",
-    "note": "collapsed → 48px rail with status dot"
-   },
-   {
-    "name": "onEvidence",
-    "def": "",
-    "note": "round Cooper button"
-   },
-   {
-    "name": "accept",
-    "def": "",
-    "note": "upload types"
-   },
-   {
-    "name": "className",
-    "def": "",
-    "note": "passed to the root element"
-   },
-   {
-    "name": "style",
-    "def": "",
-    "note": "passed to the root element"
-   }
-  ]
+  "props": []
  },
  {
   "name": "TraceReport",
   "label": "Trace report",
   "slug": "trace-report",
   "pattern": "workflow",
-  "purpose": "Pattern helper: Trace Report — built from Drawer / Panel, IssueKindSwitch, IssueNavigator, Button.",
+  "purpose": "Part of the workflow family.",
+  "notes": [],
+  "props": []
+ },
+ {
+  "name": "ReadinessPanel",
+  "label": "Readiness panel",
+  "slug": "readiness-panel",
+  "pattern": "workflow",
+  "purpose": "The Evidence chain stays its own surface.",
   "notes": [],
   "props": [
    {
-    "name": "controller",
+    "name": "variant",
+    "def": "check",
+    "note": "check | change | review"
+   },
+   {
+    "name": "entity",
     "def": "",
     "note": ""
    },
    {
-    "name": "type",
-    "def": "drawer",
-    "note": "drawer|sidebar"
+    "name": "title",
+    "def": "",
+    "note": ""
    },
    {
-    "name": "title",
-    "def": "Trace report",
+    "name": "readinessLabel",
+    "def": "Readiness",
     "note": ""
+   },
+   {
+    "name": "controller",
+    "def": "",
+    "note": "check, change: useIssueReport"
+   },
+   {
+    "name": "type",
+    "def": "",
+    "note": "change"
    },
    {
     "name": "expanded",
@@ -4621,6 +4703,11 @@
     "name": "onExpandedChange",
     "def": "",
     "note": ""
+   },
+   {
+    "name": "onEvidence",
+    "def": "",
+    "note": "check, review"
    },
    {
     "name": "onUndo",
@@ -4629,6 +4716,46 @@
    },
    {
     "name": "accept",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "dot",
+    "def": "",
+    "note": "review: the collapsed rail's status dot"
+   },
+   {
+    "name": "summary",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "readiness",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "checks",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "sections",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "openSections",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "defaultOpenSections",
+    "def": "",
+    "note": ""
+   },
+   {
+    "name": "onOpenSectionsChange",
     "def": "",
     "note": ""
    },
@@ -4850,7 +4977,12 @@
    {
     "name": "bare",
     "def": "",
-    "note": "body has no padding — kit charts bring their own; a single component child gets <code>bare</code> too, so a kit chart drops its own frame and header: DataVizCard bare"
+    "note": "(body has no padding — kit charts bring their own, a single component child gets <code>bare</code> too, so a kit chart drops its own frame and header: DataVizCard bare). cooper (WB-P15 A): set it when Cooper has just made or changed this widget (true, or any value that changes with each change, e.g. a counter or time stamp): the Cooper ring (--color-cooper-border at --border-width-emphasis, the same signal as"
+   },
+   {
+    "name": "cooper",
+    "def": "",
+    "note": "(WB-P15 A): set it when Cooper has just made or changed this widget (true, or any value that changes with each change, e.g. a counter or time stamp): the Cooper ring (--color-cooper-border at --border-width-emphasis, the same signal as Cooper on canvas cards) shows for 5 s, then fades; a new value starts it again."
    },
    {
     "name": "className",
@@ -4875,22 +5007,22 @@
    {
     "name": "value",
     "def": "",
-    "note": "layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] } widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare } } render gets { state } and returns the widget body; <code>bare</code> = body brings its own padding (kit charts). kind 'metrics' renders render without a frame (a stat-cards block: 3/3"
+    "note": "layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] } widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare, cooper } } (cooper: passed to WidgetFrame, the WB-P15 ring) render gets { state } and returns the widget body; <code>bare</code> = body brings its own padding (kit charts). kind 'metrics'"
    },
    {
     "name": "defaultValue",
     "def": "",
-    "note": "layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] } widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare } } render gets { state } and returns the widget body; <code>bare</code> = body brings its own padding (kit charts). kind 'metrics' renders render without a frame (a stat-cards block: 3/3, no han"
+    "note": "layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] } widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare, cooper } } (cooper: passed to WidgetFrame, the WB-P15 ring) render gets { state } and returns the widget body; <code>bare</code> = body brings its own padding (kit charts). kind 'metrics' renders"
    },
    {
     "name": "onChange",
     "def": "",
-    "note": "layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] } widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare } } render gets { state } and returns the widget body; <code>bare</code> = body brings its own padding (kit charts). kind 'metrics' renders render without a frame (a stat-cards block: 3/3, no handle, not dragga"
+    "note": "layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] } widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare, cooper } } (cooper: passed to WidgetFrame, the WB-P15 ring) render gets { state } and returns the widget body; <code>bare</code> = body brings its own padding (kit charts). kind 'metrics' renders render withou"
    },
    {
     "name": "widgets",
     "def": "",
-    "note": "{ [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare } } render gets { state } and returns the widget body; <code>bare</code> = body brings its own padding (kit charts). kind 'metrics' renders render without a frame (a stat-cards block: 3/3, no handle, not draggable). editable (Draft, default true: handles, ⋮⋮ and menus)."
+    "note": "{ [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare, cooper } } (cooper: passed to WidgetFrame, the WB-P15 ring) render gets { state } and returns the widget body; <code>bare</code> = body brings its own padding (kit charts). kind 'metrics' renders render without a frame (a stat-cards block: 3/3, no handle, not draggable). editable (Draft, default true: handles, ⋮⋮ and menus)."
    },
    {
     "name": "editable",
@@ -4900,12 +5032,12 @@
    {
     "name": "moveMessage",
     "def": "",
-    "note": "(widget) / removeMessage(widget) → toast title"
+    "note": "(widget) / removeMessage(widget) → snackbar message"
    },
    {
     "name": "removeMessage",
     "def": "",
-    "note": "(widget) → toast title"
+    "note": "(widget) → snackbar message"
    },
    {
     "name": "onRemove",
@@ -4935,22 +5067,22 @@
   ]
  },
  {
-  "name": "WidgetsDrawer",
-  "label": "Widgets drawer",
-  "slug": "widgets-drawer",
+  "name": "WidgetsPanel",
+  "label": "Widgets panel",
+  "slug": "widgets-panel",
   "pattern": "widget-builder",
-  "purpose": "The drawer of widgets that can be added to a board.",
+  "purpose": "Each card can be added (+ Add) or dragged onto the board.",
   "notes": [],
   "props": [
    {
     "name": "open",
     "def": "",
-    "note": ""
+    "note": "✕ closes"
    },
    {
     "name": "onOpenChange",
     "def": "",
-    "note": ""
+    "note": "✕ closes"
    },
    {
     "name": "items",
@@ -4988,5 +5120,14 @@
     "note": "passed to the root element"
    }
   ]
+ },
+ {
+  "name": "WidgetsDrawer",
+  "label": "Widgets drawer",
+  "slug": "widgets-drawer",
+  "pattern": "widget-builder",
+  "purpose": "The docked panel of widgets that can be added to a board (WidgetsPanel, DRAWER-STD).",
+  "notes": [],
+  "props": []
  }
 ]

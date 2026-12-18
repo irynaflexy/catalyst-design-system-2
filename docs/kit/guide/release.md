@@ -20,6 +20,11 @@ Decided Nov 25, 2026 (G7). One page: what each kind of release may change, how l
 | 2.0.17 | Dec 11 | The owner's Dec 11 evening answers: Light table card white 30, a whole example Form and a Label component, required examples on every field, Chip kinds, Badge for categories, the prototype and check skills, and the docs site's public / review split |
 | 2.1.0 | Dec 14 | The owner's Dec 14 round (below); the first release judged by this policy (SemVer from here; KP2, decided Nov 30) |
 | 2.1.1 | Dec 16 | The owner's Dec 15 answers and the Dec 16 review (component groups 9–12, the pattern team's proposals F-1…F-31, the first six pattern pages; full list: README › 2.1.1), plus the Dec 15 answers: elevation one step down, CooperChip open look and dialog semantics, Cooper and mic icons balanced, comment fields in the text field style, Cooper entry details, kit fixes K1, K3, K5, K8. Numbered 2.1.1 by the owner's choice (Dec 15), although it holds decided visual changes |
+| 2.1.2 | Dec 17 | The owner's Dec 17 decisions: the Snackbar for the result of your own action, one Readiness panel, comments on any page area, docked panels in place of drawers off the map and canvas, solid floating surfaces over light content, and the pattern team's six merged pattern prototypes (full list: README › 2.1.2). Numbered 2.1.2 by the owner's choice, although it adds components and changes the look |
+
+## 2.1.2 (Dec 17)
+
+The owner's Dec 17 decisions (full list: README › 2.1.2). Numbered as a patch by the owner's choice; under this policy the new components would make it a minor. Old names keep working until 3.0 and warn once: `SystemConfidence`, `TraceReport`, `ReadinessEvaluation` → `ReadinessPanel`; `WidgetsDrawer` → `WidgetsPanel`.
 
 ## 2.1.1 (Dec 16)
 

@@ -7,8 +7,8 @@ window.CATALYST_PAGE = (function () {
   return {
     name: 'TimePicker',
     try: {
-      render: () => tp({ description: 'When the outage window opens.', defaultValue: '09:30' }),
-      code: '<IFS.TimePicker label="Start time" description="When the outage window opens." defaultValue="09:30" />',
+      render: () => tp({ description: 'When the budget review starts.', defaultValue: '09:30' }),
+      code: '<IFS.TimePicker label="Start time" description="When the budget review starts." defaultValue="09:30" />',
     },
     rows: {
       variants: [

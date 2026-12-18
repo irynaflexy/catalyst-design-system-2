@@ -7,16 +7,16 @@ window.CATALYST_PAGE = (function () {
   return {
     name: 'ToastNotification',
     try: {
-      render: () => wrap(h(I.ToastNotification, { title: 'Optimization completed', primaryAction: { label: 'View results' }, onClose: () => {} })),
-      code: '<IFS.ToastNotification title="Optimization completed" primaryAction={{ label: "View results" }} onClose={…} />',
+      render: () => wrap(h(I.ToastNotification, { title: 'Budget review completed', primaryAction: { label: 'View results' }, onClose: () => {} })),
+      code: '<IFS.ToastNotification title="Budget review completed" primaryAction={{ label: "View results" }} onClose={…} />',
     },
     rows: {
       variants: [
-        { name: 'Your own action', code: 'title', text: 'The result of something you just did.', render: () => wrap(h(I.ToastNotification, { title: 'Scenario saved', onClose: () => {} })) },
-        { name: 'With undo', code: 'secondaryAction={{ label: "Undo", iconLeft: "arrow-back-up" }}', text: 'Lets you take the action back while the toast shows.', render: () => wrap(h(I.ToastNotification, { title: '3 investments deferred', secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up' }, onClose: () => {} })) },
-        { name: 'Someone else’s event', code: 'avatar={{ name: "Mia Chen" }}', text: 'Done by another person; it stays in the tray after it closes.', render: () => wrap(h(I.ToastNotification, { avatar: { name: 'Mia Chen', initials: 'MC' }, title: 'Mia Chen approved Substation rebuild', onClose: () => {} })) },
+        { name: 'Your own action', code: 'title', text: 'The result of something you just did.', render: () => wrap(h(I.ToastNotification, { title: 'Changes saved', onClose: () => {} })) },
+        { name: 'With undo', code: 'secondaryAction={{ label: "Undo", iconLeft: "arrow-back-up" }}', text: 'Lets you take the action back while the toast shows.', render: () => wrap(h(I.ToastNotification, { title: 'Project removed', secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up' }, onClose: () => {} })) },
+        { name: 'Someone else’s event', code: 'avatar={{ name: "Morgan Chen" }}', text: 'Done by another person; it stays in the tray after it closes.', render: () => wrap(h(I.ToastNotification, { avatar: { name: 'Morgan Chen', initials: 'MC' }, title: 'Morgan Chen approved the Q3 budget request', onClose: () => {} })) },
         { name: 'With body line', code: 'children', text: 'One line under the title, only when it helps.', render: () => wrap(h(I.ToastNotification, { status: 'error', title: 'Upload refused', onClose: () => {} }, 'The file is over 50 MB.')) },
-        { name: 'Warning', code: 'status="warning"', text: 'Something didn’t go as planned. Stays until closed.', render: () => wrap(h(I.ToastNotification, { status: 'warning', title: 'Item can’t be added here', onClose: () => {} })) },
+        { name: 'Warning', code: 'status="warning"', text: 'Something didn’t go as planned. Stays until closed.', render: () => wrap(h(I.ToastNotification, { status: 'warning', title: 'Project can’t be added here', onClose: () => {} })) },
         { name: 'Error', code: 'status="error"', text: 'Your action failed. Stays until closed.', render: () => wrap(h(I.ToastNotification, { status: 'error', title: 'Upload failed', primaryAction: { label: 'Try again' }, onClose: () => {} })) },
       ],
     },

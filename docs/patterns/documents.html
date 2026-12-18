@@ -18,15 +18,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612171947">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
+<link rel="stylesheet" href="../assets/light.css?v=202612172354">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612171947">
-<link rel="stylesheet" href="../assets/components.css?v=202612171947">
-<link rel="stylesheet" href="../assets/patterns.css?v=202612171947">
-<link rel="stylesheet" href="../assets/guide.css?v=202612171947">
+<link rel="stylesheet" href="../assets/site.css?v=202612172354">
+<link rel="stylesheet" href="../assets/components.css?v=202612172354">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612172354">
+<link rel="stylesheet" href="../assets/guide.css?v=202612172354">
 </head>
 <body data-root="../" data-page="documents" data-section="patterns">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -37,8 +38,9 @@
 <div class="d-content">
 <header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a> · Records</div><h1>Documents</h1><p class="d-lead">The files on one record that give Cooper its context.</p>
     <div class="d-meta"><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span class="d-softer" title="Takes one area of a screen, so the page shows it live at real size inside the app frame.">Part of a screen</span></div></header>
-    <section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">Prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/documents/index.html" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
-      <p class="d-soft">The pattern team’s clickable prototype, built with the kit. Draft: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/documents/index.html" title="Documents prototype" loading="lazy"></iframe></section>
+    <!-- @showcase --><section class="d-section d-pat-showcase" aria-labelledby="types"><h2 id="types">Types</h2>
+      <p class="d-soft">The documents parts on their own: the entry point, the list, the drop area and the empty states. Drawn live with the kit; the code under each name matches what you see.</p>
+      <div data-spec-rows="types"><p class="d-softer">The examples load with JavaScript.</p></div></section><!-- /@showcase -->
     <div class="d-guide d-pattern-guide"><h2 id="when-to-use"><a class="d-anchor" href="#when-to-use">When to use</a></h2>
 <p>Use it on every page inside one record (an investment, a framework): the documents live in the context bar at the bottom, as "Cooper's context" (<a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>).</p>
 <p>Don't use it as a file manager: there are no folders and no file versions. A record with changed documents gets a new record version instead. Pages with no record have no context bar and no documents.</p>
@@ -66,21 +68,25 @@
 <p><b>Related:</b> Nav bar and app shell (the context bar), Cooper, Collaboration (roles). Components: <a href="../components/context-bar.html"><code>ContextBar</code></a>, <a href="../patterns/documents.html#part-documents-context"><code>DocumentsContext</code></a>, <a href="../patterns/documents.html#part-document-row"><code>DocumentRow</code></a>, <a href="../components/popover.html"><code>Popover</code></a>.</p>
 <p><b>Later (Backlog):</b> upload progress and cancel per file, a preview inside the app, duplicate file names.</p></div>
     <p class="d-soft d-guide__src">From the kit’s <code>guide/patterns/documents.md</code>; the kit’s file is the source.</p>
+    <!-- @proto --><section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">In context: the full prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/documents/index.html" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
+      <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen, with the app around it. Draft: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/documents/index.html" title="Documents prototype" loading="lazy"></iframe></section><!-- /@proto -->
     <!-- @all-parts --><section class="d-section" aria-labelledby="all-parts"><h2 id="all-parts">All parts</h2><p class="d-soft">The working parts of this pattern. They are used inside it, not placed on their own; each keeps its code name in the kit.</p><div class="d-part" id="part-document-row"><h3>Document row <code>IFS.DocumentRow</code></h3><p class="d-soft">Pattern: DocumentRow — one document in the list: FileCard (middle-truncated name with tooltip) + a ⋮ Menu or a Download button.</p><details class="d-code-more"><summary>Props</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>doc</code></td><td><span class="d-softer">—</span></td><td>{ name, date, status done|uploading|processing|error }</td></tr><tr><td><code>editable</code></td><td><code>true</code></td><td>more menu with Download / Remove; false = Download icon only</td></tr><tr><td><code>onOpen</code></td><td><span class="d-softer">—</span></td><td>click / Enter: preview in a separate window</td></tr><tr><td><code>onDownload</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onRemove</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onRetry</code></td><td><span class="d-softer">—</span></td><td>error row: &quot;Try again&quot;</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details></div><div class="d-part" id="part-documents-popover"><h3>Documents popover <code>IFS.DocumentsPopover</code></h3><p class="d-soft">The documents of a record in a popover: open, remove and upload.</p><details class="d-code-more"><summary>Props</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>documents</code></td><td><code>[]</code></td><td>rows</td></tr><tr><td><code>count</code></td><td><span class="d-softer">—</span></td><td>usable documents; default = done rows</td></tr><tr><td><code>editable</code></td><td><code>true</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onOpen</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onDownload</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onRemove</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onRetry</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>searchThreshold</code></td><td><code>10</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>defaultQuery</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>width</code></td><td><code>300</code></td><td>300</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>entity</code></td><td><code>investment</code></td><td>default &quot;investment&quot;</td></tr><tr><td><code>readOnlyNote</code></td><td><span class="d-softer">—</span></td><td>replaces the text, false hides it.</td></tr></tbody></table></div></details></div><div class="d-part" id="part-documents-context"><h3>Documents context <code>IFS.DocumentsContext</code></h3><p class="d-soft">Cooper’s context in the bottom bar: the record’s documents and upload.</p><details class="d-code-more"><summary>Props</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>controller</code></td><td><span class="d-softer">—</span></td><td>(useDocuments)</td></tr><tr><td><code>popoverOffset</code></td><td><code>12</code></td><td>px from the bar's left edge, default 12</td></tr><tr><td><code>title</code></td><td><code>Cooper’s context</code></td><td>default &quot;Cooper’s context&quot;</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details></div><div class="d-part" id="part-documents-drop-area"><h3>Documents drop area <code>IFS.DocumentsDropArea</code></h3><p class="d-soft">Lets people drop files anywhere on the page to upload them.</p><details class="d-code-more"><summary>Props</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>controller</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details></div><div class="d-part" id="part-documents-feedback"><h3>Documents feedback <code>IFS.DocumentsFeedback</code></h3><p class="d-soft">Upload progress and results under the page header.</p><details class="d-code-more"><summary>Props</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>controller</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>top</code></td><td><span class="d-softer">—</span></td><td>(px from the window top, default = the bottom of the page or Explore header, IFS.floatTop).</td></tr></tbody></table></div></details></div></section><!-- /@all-parts -->
   <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612171947"></script>
-<script src="../data/components.js?v=202612171947"></script>
+<script src="../data/tokens.js?v=202612172354"></script>
+<script src="../data/components.js?v=202612172354"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612171947"></script>
-<script src="../assets/shell.js?v=202612171947"></script>
-<script src="../assets/gallery.js?v=202612171947"></script>
-<script src="../assets/components.js?v=202612171947"></script>
-<script src="../assets/patterns.js?v=202612171947"></script>
+<script src="../assets/decided-icons.js?v=202612172354"></script>
+<script src="../assets/shell.js?v=202612172354"></script>
+<script src="../assets/gallery.js?v=202612172354"></script>
+<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/../data/patterns/documents.js"></script>
+<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/patterns.js?v=202612172354"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* Waterfall chart page spec (Dec 11). Try it = one chart (Dark above Light); rows = named variants and states, each with its
-   prop and one line. Capital-planning data, data-viz colours only. Every visual is the real kit (IFS.*). */
+   prop and one line. Neutral sample data, data-viz colours only. Every visual is the real kit (IFS.*). */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
@@ -10,7 +10,7 @@ window.CATALYST_PAGE = (function () {
     { label: 'Approved', value: 120e6, total: true }, { label: 'Scope added', value: 18e6 }, { label: 'Savings', value: -9e6 },
     { label: 'Deferrals', value: -14e6 }, { label: 'Inflation', value: 7e6 }, { label: 'Forecast', total: true },
   ];
-  const value = [{ label: 'Baseline', value: 80e6, total: true }, { label: 'New', value: 26e6 }, { label: 'Dropped', value: -11e6 }, { label: 'Plan', total: true }];
+  const value = [{ label: 'Baseline', value: 80e6, total: true }, { label: 'New benefits', value: 26e6 }, { label: 'Lost benefits', value: -11e6 }, { label: 'Total', total: true }];
   const mini = extra => row(h(I.WaterfallChart, { title: 'Budget bridge FY26', data: bridge, better: 'decrease', format: money, movable: false, ...extra }));
   return {
     name: 'Waterfall chart',
@@ -23,7 +23,7 @@ window.CATALYST_PAGE = (function () {
     rows: {
       variants: [
         { name: 'Cost bridge', code: 'better="decrease"', text: 'For a cost or risk: decreases take the better colour.', render: () => mini() },
-        { name: 'Value bridge', code: 'better="increase"', text: 'For a value: increases take the better colour. The default.', render: () => mini({ title: 'Value bridge FY26', data: value, better: 'increase' }) },
+        { name: 'Value bridge', code: 'better="increase"', text: 'For a value: increases take the better colour. The default.', render: () => mini({ title: 'Benefit bridge FY26', data: value, better: 'increase' }) },
         { name: 'No good or bad', code: 'better="none"', text: 'When neither direction is better; every step is still signed.', render: () => mini({ better: 'none' }) },
       ],
       states: [

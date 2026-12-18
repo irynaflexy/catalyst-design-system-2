@@ -4,9 +4,9 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const recs = [
-    { id: 'r1', group: 'Strategic objectives', title: 'Add waste reduction objective', description: 'Improves resource efficiency and strengthens sustainability across the portfolio.', impact: [{ label: 'Total capital', value: '$1.24B', delta: '0.2%' }, { label: 'Risk coverage', value: '94%', delta: '3%' }] },
-    { id: 'r2', group: 'Measures', title: 'Add carbon intensity measure', description: 'Captures environmental impact directly at the portfolio level.', impact: [{ label: 'Portfolio benefit score', value: '2.5', delta: '0.3' }, { label: 'Risk coverage', value: '92%', delta: '1%' }] },
-    { id: 'r3', group: 'Value models', title: 'Refine investment prioritization', description: 'Weights long-lead procurement risk so delayed assets rank correctly.', impact: [{ label: 'Total capital', value: '$1.21B', delta: '0.1%' }, { label: 'Risk coverage', value: '95%', delta: '2%' }] },
+    { id: 'r1', group: 'Budget', title: 'Add a contingency reserve', description: 'Holds 10% of the budget for unplanned costs.', impact: [{ label: 'Total budget', value: '$1.24B', delta: '0.2%' }, { label: 'Projects on track', value: '94%', delta: '3%' }] },
+    { id: 'r2', group: 'Schedule', title: 'Track supplier delays', description: 'Flags projects whose suppliers are running late.', impact: [{ label: 'Benefit score', value: '2.5', delta: '0.3' }, { label: 'Projects on track', value: '92%', delta: '1%' }] },
+    { id: 'r3', group: 'Scoring', title: 'Refine project ranking', description: 'Weights delivery risk so delayed projects rank correctly.', impact: [{ label: 'Total budget', value: '$1.21B', delta: '0.1%' }, { label: 'Projects on track', value: '95%', delta: '2%' }] },
   ];
   return {
     name: 'Cooper recommendations',

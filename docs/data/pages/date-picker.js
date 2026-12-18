@@ -11,8 +11,8 @@ window.CATALYST_PAGE = (function () {
   return {
     name: 'DatePicker',
     try: {
-      render: () => wrap(dp({ description: 'When the approval must be done.', defaultValue: DUE })),
-      code: '<IFS.DatePicker label="Due date" description="When the approval must be done." defaultValue={new Date(2027, 2, 18)} />',
+      render: () => wrap(dp({ description: 'When the budget review must be done.', defaultValue: DUE })),
+      code: '<IFS.DatePicker label="Due date" description="When the budget review must be done." defaultValue={new Date(2027, 2, 18)} />',
     },
     rows: {
       variants: [
@@ -32,7 +32,7 @@ window.CATALYST_PAGE = (function () {
         { name: 'Focus', code: 'state="focus"', text: 'Keyboard focus shows the focus ring.', render: () => wrap(dp({ state: 'focus' })) },
         { name: 'Open', code: 'defaultOpen', text: 'The calendar under the field, today and the picked day marked.', render: () => room(dp({ defaultOpen: true, defaultValue: DUE })) },
         { name: 'Error', code: 'error="…"', text: 'A date it cannot read, or outside min and max, shows the field error.', render: () => wrap(dp({ error: 'Enter a date, for example Mar 18, 2027.' })) },
-        { name: 'Warning', code: 'warning="…"', text: 'A triangle and message; saving is still allowed.', render: () => wrap(dp({ defaultValue: DUE, warning: 'This is after the board meeting. You can still save.' })) },
+        { name: 'Warning', code: 'warning="…"', text: 'A triangle and message; saving is still allowed.', render: () => wrap(dp({ defaultValue: DUE, warning: 'This is after the quarter closes. You can still save.' })) },
         { name: 'Disabled', code: 'disabled', text: 'Does not apply right now.', render: () => wrap(dp({ disabled: true })) },
         { name: 'Required', code: 'required', text: 'The asterisk after the label; a date must be set.', render: () => wrap(dp({ required: true })) },
       ],

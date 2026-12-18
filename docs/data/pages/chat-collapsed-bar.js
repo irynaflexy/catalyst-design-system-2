@@ -17,7 +17,7 @@ window.CATALYST_PAGE = (function () {
       states: [
         { name: 'Hover', code: 'state="hover"', text: 'Shows the control that expands it to a floating window.', render: () => bar({ type: 'voice', state: 'hover', onExpand: () => {} }) },
         { name: 'Speaking', code: 'speech="…"', text: 'What the person says replaces the placeholder.', render: () => bar({ type: 'voice', speech: 'Show the Q3 forecast' }) },
-        { name: 'Typing multi-line', code: 'value="…"', text: 'Text over one line switches to the taller layout.', render: () => bar({ type: 'text', defaultValue: 'Which investments in the Q3 forecast are over budget?' }) },
+        { name: 'Typing multi-line', code: 'value="…"', text: 'Text over one line switches to the taller layout.', render: () => bar({ type: 'text', defaultValue: 'Which projects in the Q3 forecast are over budget?' }) },
       ],
     },
   };

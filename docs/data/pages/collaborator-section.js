@@ -4,9 +4,9 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '20rem' } }, node);
   const P = (id, name, title, type, initials, extra) => Object.assign({ id, name, title, initials, avatar: { type } }, extra);
-  const ANA = P('ar', 'Ana Ruiz', 'Asset manager', 'dark-pink', 'AR', { status: 'joined', access: 'editor', online: true });
-  const OMAR = P('oh', 'Omar Haddad', 'Field team lead', 'blue', 'OH', { status: 'joined', access: 'viewer' });
-  const LENA = P('lf', 'Lena Fischer', 'Cost estimator', 'yellow', 'LF', { status: 'suggested' });
+  const ANA = P('ar', 'Sam Lee', 'Finance lead', 'dark-pink', 'SL', { status: 'joined', access: 'editor', online: true });
+  const OMAR = P('oh', 'Morgan Chen', 'Project manager', 'blue', 'MC', { status: 'joined', access: 'viewer' });
+  const LENA = P('lf', 'Taylor Brooks', 'Portfolio analyst', 'yellow', 'TB', { status: 'suggested' });
   const row = p => h(I.CollaboratorRow, { key: p.id, person: p, onOpen: () => {}, onRemove: () => {}, onAdd: () => {}, onRoleChange: () => {} });
   return {
     name: 'CollaboratorSection',

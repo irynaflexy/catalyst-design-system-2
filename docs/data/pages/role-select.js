@@ -5,8 +5,8 @@ window.CATALYST_PAGE = (function () {
   return {
     name: 'RoleSelect',
     try: {
-      render: () => h(I.RoleSelect, { defaultValue: 'editor', onChange: () => {}, onRemove: () => {}, label: 'Ana Ruiz access' }),
-      code: '<IFS.RoleSelect defaultValue="editor" onChange={role => …} onRemove={…} label="Ana Ruiz access" />',
+      render: () => h(I.RoleSelect, { defaultValue: 'editor', onChange: () => {}, onRemove: () => {}, label: 'Alex Kim access' }),
+      code: '<IFS.RoleSelect defaultValue="editor" onChange={role => …} onRemove={…} label="Alex Kim access" />',
     },
     rows: {
       variants: [

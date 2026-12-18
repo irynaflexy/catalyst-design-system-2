@@ -14,10 +14,10 @@ window.CATALYST_PAGE = (function () {
       variants: [
         { name: 'Info', code: 'type="info"', text: 'In progress or for your information.', render: () => ind('info', 'In review') },
         { name: 'Success', code: 'type="success"', text: 'Done or approved.', render: () => ind('success', 'Approved') },
-        { name: 'Warning', code: 'type="warning"', text: 'Needs attention soon. The default.', render: () => ind('warning', 'Over budget') },
+        { name: 'Warning', code: 'type="warning"', text: 'Needs attention soon. The default.', render: () => ind('warning', 'At risk') },
         { name: 'Danger', code: 'type="danger"', text: 'Failed, blocked or rejected.', render: () => ind('danger', 'Rejected') },
         { name: 'Neutral', code: 'type="neutral"', text: 'No judgement, such as Draft.', render: () => ind('neutral', 'Draft') },
-        { name: 'Accent', code: 'type="accent"', text: 'A highlighted stage, such as Shaping.', render: () => ind('accent', 'Shaping') },
+        { name: 'Accent', code: 'type="accent"', text: 'A highlighted stage, such as Planning.', render: () => ind('accent', 'Planning') },
         { name: 'Cooper', code: 'type="cooper"', text: 'Set or suggested by Cooper.', render: () => ind('cooper', 'Suggested') },
         { name: 'Archive', code: 'type="archive"', text: 'Archived or closed.', render: () => ind('archive', 'Archived') },
         { name: 'Dot only', code: 'label="Approved"', text: 'No text; the label is read by screen readers.', render: () => h(I.Indicator, { type: 'success', label: 'Approved' }) },

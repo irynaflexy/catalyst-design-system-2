@@ -13,7 +13,7 @@ window.CATALYST_PAGE = (function () {
     rows: {
       variants: [
         { name: 'Risk, resolved', code: 'kind="risk" type="success"', text: 'A risk that no longer needs action. Click the chip to see it.', render: () => risk({ type: 'success' }) },
-        { name: 'Risk, moderate', code: 'kind="risk" type="warning"', text: 'Moderate risk on an investment or asset.', render: () => risk({ type: 'warning' }) },
+        { name: 'Risk, moderate', code: 'kind="risk" type="warning"', text: 'Moderate risk that needs watching.', render: () => risk({ type: 'warning' }) },
         { name: 'Risk, critical', code: 'kind="risk" type="danger"', text: 'Critical risk that needs action.', render: () => risk({ type: 'danger' }) },
         { name: 'Readiness', code: 'kind="readiness"', text: 'A row: what is checked and how it stands.', render: () => wrap(h(I.Status, { kind: 'readiness', type: 'in-progress', end: '3 of 5' }, 'Business case')) },
         { name: 'Readiness, with issues', code: 'indicators={[…]}', text: 'The row counts open issues by type: blockers, then warnings.', render: () => wrap(h(I.Status, { kind: 'readiness', type: 'warning', indicators: [{ type: 'danger', label: '1' }, { type: 'warning', label: '2' }] }, 'Costs')) },

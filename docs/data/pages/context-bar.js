@@ -17,7 +17,7 @@ window.CATALYST_PAGE = (function () {
     rows: {
       variants: [
         { name: 'In progress', code: 'inProgress coverage={40}', text: 'A coverage bar while Cooper builds its context.', render: () => bar({ inProgress: true, coverage: 40 }) },
-        { name: 'Read-only', code: 'no onUpload', text: 'On an active framework: no upload button.', render: () => wrap(h(I.ContextBar, { documents: docs })) },
+        { name: 'Read-only', code: 'no onUpload', text: 'On a read-only record: no upload button.', render: () => wrap(h(I.ContextBar, { documents: docs })) },
         { name: 'No Cooper', code: 'showCooper={false}', text: 'Without the orb, for example while the Cooper chat is open.', render: () => bar({ showCooper: false }) },
       ],
     },

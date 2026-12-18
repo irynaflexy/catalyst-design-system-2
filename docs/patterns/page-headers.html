@@ -18,15 +18,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612171947">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
+<link rel="stylesheet" href="../assets/light.css?v=202612172354">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612171947">
-<link rel="stylesheet" href="../assets/components.css?v=202612171947">
-<link rel="stylesheet" href="../assets/patterns.css?v=202612171947">
-<link rel="stylesheet" href="../assets/guide.css?v=202612171947">
+<link rel="stylesheet" href="../assets/site.css?v=202612172354">
+<link rel="stylesheet" href="../assets/components.css?v=202612172354">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612172354">
+<link rel="stylesheet" href="../assets/guide.css?v=202612172354">
 </head>
 <body data-root="../" data-page="page-headers" data-section="patterns">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -37,8 +38,9 @@
 <div class="d-content">
 <header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a> · Screen frame</div><h1>Page headers</h1><p class="d-lead">Which page gets which header: PageHeader on broad pages, EntityHeader inside one entity, and its map variant on the map. Part of Nav bar and app shell.</p>
     <div class="d-meta"><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span class="d-softer" title="Takes one area of a screen, so the page shows it live at real size inside the app frame.">Part of a screen</span></div></header>
-    <section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">Prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html#record" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
-      <p class="d-soft">The pattern team’s clickable prototype, built with the kit. Draft: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html#record" title="Page headers prototype" loading="lazy"></iframe></section>
+    <!-- @showcase --><section class="d-section d-pat-showcase" aria-labelledby="types"><h2 id="types">Types</h2>
+      <p class="d-soft">Each header kind alone, without the page under it. Drawn live with the kit; the code under each name matches what you see.</p>
+      <div data-spec-rows="types"><p class="d-softer">The examples load with JavaScript.</p></div></section><!-- /@showcase -->
     <div class="d-guide d-pattern-guide"><h2 id="when-to-use"><a class="d-anchor" href="#when-to-use">When to use</a></h2>
 <p>Every page has one header at the top of its content. Pick it by the page (<a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>).</p>
 <p>Never stack two headers: no <a href="../components/entity-header.html"><code>EntityHeader</code></a> above a <a href="../components/page-header.html"><code>PageHeader</code></a> (<a href="../kit/guide/rules.html#r-12-2">rule 12.2</a>).</p>
@@ -66,20 +68,24 @@
 <p><b>Related:</b> Nav bar and app shell, Table. Components: <a href="../components/page-header.html"><code>PageHeader</code></a>, <a href="../components/entity-header.html"><code>EntityHeader</code></a>, <a href="../components/stage-progress.html"><code>StageProgress</code></a>, <a href="../components/breadcrumb.html"><code>Breadcrumb</code></a>.</p>
 <p><b>Later:</b> nothing planned.</p></div>
     <p class="d-soft d-guide__src">From the kit’s <code>guide/patterns/page-headers.md</code>; the kit’s file is the source.</p>
+    <!-- @proto --><section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">In context: the full prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html#record" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
+      <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen, with the app around it. Draft: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html#record" title="Page headers prototype" loading="lazy"></iframe></section><!-- /@proto -->
     <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612171947"></script>
-<script src="../data/components.js?v=202612171947"></script>
+<script src="../data/tokens.js?v=202612172354"></script>
+<script src="../data/components.js?v=202612172354"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612171947"></script>
-<script src="../assets/shell.js?v=202612171947"></script>
-<script src="../assets/gallery.js?v=202612171947"></script>
-<script src="../assets/components.js?v=202612171947"></script>
-<script src="../assets/patterns.js?v=202612171947"></script>
+<script src="../assets/decided-icons.js?v=202612172354"></script>
+<script src="../assets/shell.js?v=202612172354"></script>
+<script src="../assets/gallery.js?v=202612172354"></script>
+<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/../data/patterns/page-headers.js"></script>
+<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/patterns.js?v=202612172354"></script>
 </body>
 </html>

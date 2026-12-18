@@ -5,8 +5,8 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const noop = () => {};
   const ITEMS = [
-    { key: 'a', title: 'Feeder condition assessment', onOpen: noop, children: '“7 feeder sections show worsening condition.”', badge: 'Aging asset risk increasing' },
-    { key: 'b', title: 'Network capacity study', onOpen: noop, children: '“Feeder loading is close to its limits.”', badge: 'Limited network flexibility' },
+    { key: 'a', title: 'Cost estimate review', onOpen: noop, children: '“Three vendor quotes came in 18% over the estimate.”', badge: 'Cost risk rising' },
+    { key: 'b', title: 'Resourcing plan', onOpen: noop, children: '“The delivery team is fully booked until Q3.”', badge: 'Limited team capacity' },
   ];
   return {
     name: 'Evidence section',

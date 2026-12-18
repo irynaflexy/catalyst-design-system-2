@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612171947">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
+<link rel="stylesheet" href="../assets/light.css?v=202612172354">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612171947">
-<link rel="stylesheet" href="../assets/components.css?v=202612171947">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
+<link rel="stylesheet" href="../assets/site.css?v=202612172354">
+<link rel="stylesheet" href="../assets/components.css?v=202612172354">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
 </head>
 <body data-root="../" data-page="menu-button" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#actions">1 · Actions</a></div>
     <h1>Menu button</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.1.1)</span><span>Made with <code>IFS.Menu trigger</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span>Made with <code>IFS.Menu trigger</code></span></div>
     <p class="d-lead">A button that opens a menu of actions or choices. It has one more state than a button: open, while its menu stays open.</p>
     <div id="review-slot" data-component="MenuButton"></div>
   </header>
@@ -59,7 +59,7 @@
       <div class="cp-when__col cp-when__col--yes">
         <h3><span data-live-icon="yes"></span>When to use</h3>
         <ul class="d-list">
-          <li>One button leads to several related actions or choices: “Create ▾” with investment, scenario, value framework (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</li>
+          <li>One button leads to several related actions or choices: “Create ▾” with project, task, report (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</li>
           <li>The overflow ⋯ “More actions” of a row, card or header: one <a href="menu.html">Menu</a> for every overflow (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>).</li>
         </ul>
       </div>
@@ -186,10 +186,10 @@
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
     <p class="d-soft">Copy the line under the playground, or start from these:</p>
-    <div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.Menu label="Create" items={[{ label: 'Investment' }, { label: 'Scenario' }, { label: 'Value framework' }]}
-  trigger={&lt;IFS.Button type="secondary" iconRight="arrow-caret-down-filled"&gt;Create&lt;/IFS.Button&gt;} /&gt;
+    <div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.Menu label="Menu button" items={[{ label: 'Item 1' }, { label: 'Item 2' }, { label: 'Item 3' }]}
+  trigger={&lt;IFS.Button type="secondary" iconRight="arrow-caret-down-filled"&gt;Menu button&lt;/IFS.Button&gt;} /&gt;
 
-&lt;IFS.Menu more="More actions" items={[{ label: 'Rename' }, { label: 'Duplicate' }, { divider: true }, { label: 'Delete', danger: true }]} /&gt;</code></pre></div>
+&lt;IFS.Menu more="More actions" items={[{ label: 'Item 1' }, { label: 'Item 2' }, { divider: true }, { label: 'Danger item', danger: true }]} /&gt;</code></pre></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
@@ -219,23 +219,23 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612171947"></script>
-<script src="../data/components.js?v=202612171947"></script>
+<script src="../data/tokens.js?v=202612172354"></script>
+<script src="../data/components.js?v=202612172354"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612171947"></script>
-<script src="../assets/shell.js?v=202612171947"></script>
-<script src="../assets/gallery.js?v=202612171947"></script>
-<script src="../assets/curated.js?v=202612171947"></script>
-<script src="../assets/components.js?v=202612171947"></script>
+<script src="../assets/decided-icons.js?v=202612172354"></script>
+<script src="../assets/shell.js?v=202612172354"></script>
+<script src="../assets/gallery.js?v=202612172354"></script>
+<script src="../assets/curated.js?v=202612172354"></script>
+<script src="../assets/components.js?v=202612172354"></script>
 <script src="../assets/../data/pages/menu-button.js"></script>
-<script src="../assets/button-family.js?v=202612171947"></script>
-<script src="../assets/component-page.js?v=202612171947"></script>
+<script src="../assets/button-family.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612172354"></script>
 </body>
 </html>

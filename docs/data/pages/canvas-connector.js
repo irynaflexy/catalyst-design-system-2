@@ -9,12 +9,12 @@ window.CATALYST_PAGE = (function () {
     name: 'CanvasConnector',
     try: {
       wide: true,
-      render: () => box('16rem', h(I.CanvasBackground, { 'aria-label': 'Value framework canvas' },
+      render: () => box('16rem', h(I.CanvasBackground, { 'aria-label': 'Canvas' },
         h(I.CanvasConnector, { from: { x: 260, y: 79 }, to: { x: 360, y: 159 }, highlighted: true }),
         h(I.CanvasConnector, { from: { x: 260, y: 79 }, to: { x: 360, y: 39 } }),
-        at(60, 40, h(I.NodeCard, { type: 'value-framework', badge: 'Framework', title: 'Value framework 2027', caption: 'Draft' })),
-        at(360, 0, h(I.NodeCard, { type: 'strategic-objective', badge: 'Objective', title: 'Affordability', caption: '2 value models' })),
-        at(360, 120, h(I.NodeCard, { type: 'strategic-objective', badge: 'Objective', title: 'Grid reliability', caption: '4 value models', selected: true })))),
+        at(60, 40, h(I.NodeCard, { type: 'value-framework', badge: 'Goal', title: 'Cost savings', caption: 'Draft' })),
+        at(360, 0, h(I.NodeCard, { type: 'strategic-objective', badge: 'Driver', title: 'Energy use', caption: '2 projects' })),
+        at(360, 120, h(I.NodeCard, { type: 'strategic-objective', badge: 'Driver', title: 'Operating cost', caption: '4 projects', selected: true })))),
       code: '<IFS.CanvasConnector from={{ x: 260, y: 79 }} to={{ x: 360, y: 159 }} highlighted />',
     },
     rows: {

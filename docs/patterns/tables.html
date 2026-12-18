@@ -18,15 +18,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612171947">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
+<link rel="stylesheet" href="../assets/light.css?v=202612172354">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612171947">
-<link rel="stylesheet" href="../assets/components.css?v=202612171947">
-<link rel="stylesheet" href="../assets/patterns.css?v=202612171947">
-<link rel="stylesheet" href="../assets/guide.css?v=202612171947">
+<link rel="stylesheet" href="../assets/site.css?v=202612172354">
+<link rel="stylesheet" href="../assets/components.css?v=202612172354">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612172354">
+<link rel="stylesheet" href="../assets/guide.css?v=202612172354">
 </head>
 <body data-root="../" data-page="tables" data-section="patterns">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -37,8 +38,9 @@
 <div class="d-content">
 <header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a> · Records</div><h1>Table</h1><p class="d-lead">Any list of records: filters with counts, search, sort, ranking, preview and columns.</p>
     <div class="d-meta"><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span class="d-softer" title="Takes one area of a screen, so the page shows it live at real size inside the app frame.">Part of a screen</span></div></header>
-    <section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">Prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/table/index.html" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
-      <p class="d-soft">The pattern team’s clickable prototype, built with the kit. Draft: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/table/index.html" title="Table prototype" loading="lazy"></iframe></section>
+    <!-- @showcase --><section class="d-section d-pat-showcase" aria-labelledby="types"><h2 id="types">Types</h2>
+      <p class="d-soft">Every kind of table in the system, on its own: from a bare table to the data table with its toolbar. Drawn live with the kit; the code under each name matches what you see.</p>
+      <div data-spec-rows="types"><p class="d-softer">The examples load with JavaScript.</p></div></section><!-- /@showcase -->
     <div class="d-guide d-pattern-guide"><h2 id="when-to-use"><a class="d-anchor" href="#when-to-use">When to use</a></h2>
 <p>Use a table for any list of records people scan, compare or act on (<a href="../kit/guide/rules.html#r-14-7">rule 14.7</a>). Tables never paginate: they scroll, and tabs with counts filter them (<a href="../kit/guide/rules.html#r-14-6">rule 14.6</a>).</p>
 <p>Don't use a table to compare 2 to 4 alternatives side by side: use Card columns. Don't use a card or grid view instead of a table.</p>
@@ -64,23 +66,27 @@
 <p>3.22, 3.23, 8.32, 14.5, 14.6, 14.7, 14.12.</p>
 <h2 id="related-and-later"><a class="d-anchor" href="#related-and-later">Related and later</a></h2>
 <p><b>Related:</b> Global search, Activity. Components: <a href="../components/table.html#with-toolbar"><code>DataTable</code></a>, <a href="../components/table.html"><code>Table</code></a>, <a href="../components/table.html#table-toolbar"><code>TableToolbar</code></a>, <a href="../components/table.html#column-filter"><code>ColumnFilter</code></a>, <a href="../patterns/tables.html#part-record-preview"><code>RecordPreview</code></a>.</p>
-<p><b>Later (Backlog):</b> the Columns drawer (show, hide and reorder columns), column resize, a pinned first column, a totals row, export to CSV or Excel, virtual scrolling, saved views, columns folding under the row on narrow screens.</p></div>
+<p><b>Later (Backlog):</b> the Columns popover under the columns button (show, hide and reorder columns; DRAWER-STD, owner Dec 17: a popover, not a drawer; built in <code>DataTable configurable</code>), column resize, a pinned first column, a totals row, export to CSV or Excel, virtual scrolling, saved views, columns folding under the row on narrow screens.</p></div>
     <p class="d-soft d-guide__src">From the kit’s <code>guide/patterns/table.md</code>; the kit’s file is the source.</p>
+    <!-- @proto --><section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">In context: the full prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/table/index.html" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
+      <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen, with the app around it. Draft: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/table/index.html" title="Table prototype" loading="lazy"></iframe></section><!-- /@proto -->
     <!-- @all-parts --><section class="d-section" aria-labelledby="all-parts"><h2 id="all-parts">All parts</h2><p class="d-soft">The working parts of this pattern. They are used inside it, not placed on their own; each keeps its code name in the kit.</p><div class="d-part" id="part-truncated-text"><h3>Truncated text <code>IFS.TruncatedText</code></h3><p class="d-soft">A long name that shortens to fit, with the full name in a tooltip.</p><details class="d-code-more"><summary>Props</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>full text (string)</td></tr><tr><td><code>mode</code></td><td><code>end</code></td><td>end|middle|start|wrap|segment (a table-level, per-tenant setting)</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>tooltip</code></td><td><code>true</code></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div></details></div><div class="d-part" id="part-filter-panel"><h3>Filter panel <code>IFS.FilterPanel</code></h3><p class="d-soft">The filter surface for a map or a special table that needs filters beyond its columns (<a href="../kit/guide/rules.html#r-14-5">rule 14.5</a>, tables filter with their column filters).</p><details class="d-code-more"><summary>How it behaves</summary><ul class="d-list d-soft"><li>Kinds: <code>column</code> (the column filter, same props as <a href="../components/table.html#column-filter"><code>ColumnFilter</code></a>, SO-U5) · <code>simple</code> (chips, instant, &quot;All&quot; first) · <code>categories</code> (labelled chip groups, instant: groups combine as AND, multi groups as OR, a single group returns to its <code>defaultValue</code> such as Sort by &quot;Newest&quot;, an active group has its own ✕, a group with <code>kind: 'sort'</code> is a sort, not a filter: it never adds to the count) · <code>fields</code> (instant, was deferred, SO-18: <code>children(values, set, errors)</code> draws the fields, a pick applies at once, a typed value on Enter or leaving the field, <code>validate</code> errors show and keep an invalid value from applying, Enter moves focus to the first, <a href="../kit/guide/rules.html#r-14-4">rule 14.4</a>, no Apply or Reset).</li><li>Common: header with the count (filter values only, sorts never count) and Clear all, a scrolling body under the fixed header with edge shadows (<code>maxHeight</code>), the count and <code>resultCount</code> said politely.</li></ul></details></div><div class="d-part" id="part-record-preview"><h3>Record preview <code>IFS.RecordPreview</code></h3><p class="d-soft">A side panel with a record’s details, opened from a table row.</p><details class="d-code-more"><summary>Props</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td>record code</td></tr><tr><td><code>onDetails</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>preview content</td></tr><tr><td><code>width</code></td><td><code>var(--layout-region-panel)</code></td><td>default 380</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details></div></section><!-- /@all-parts -->
   <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612171947"></script>
-<script src="../data/components.js?v=202612171947"></script>
+<script src="../data/tokens.js?v=202612172354"></script>
+<script src="../data/components.js?v=202612172354"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612171947"></script>
-<script src="../assets/shell.js?v=202612171947"></script>
-<script src="../assets/gallery.js?v=202612171947"></script>
-<script src="../assets/components.js?v=202612171947"></script>
-<script src="../assets/patterns.js?v=202612171947"></script>
+<script src="../assets/decided-icons.js?v=202612172354"></script>
+<script src="../assets/shell.js?v=202612172354"></script>
+<script src="../assets/gallery.js?v=202612172354"></script>
+<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/../data/patterns/tables.js"></script>
+<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/patterns.js?v=202612172354"></script>
 </body>
 </html>

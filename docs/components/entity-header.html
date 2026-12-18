@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612171947">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
+<link rel="stylesheet" href="../assets/light.css?v=202612172354">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612171947">
-<link rel="stylesheet" href="../assets/components.css?v=202612171947">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
+<link rel="stylesheet" href="../assets/site.css?v=202612172354">
+<link rel="stylesheet" href="../assets/components.css?v=202612172354">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
 </head>
 <body data-root="../" data-page="entity-header" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">3 · Navigation</a></div>
     <h1>Entity header</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.1)</span><span><code>IFS.EntityHeader</code></span><span>Figma: explore-header (key ae9026ad…</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.EntityHeader</code></span><span>Figma: explore-header (Patterns copy 12:175111): the bar under the nav bar on the Explore map; its</span></div>
     <p class="d-lead">The thin header inside one entity: back, title, ID, status, progress and actions; variant=&quot;map&quot; is the Explore map bar.</p>
     <div id="review-slot" data-component="EntityHeader"></div>
   </header>
@@ -95,7 +95,7 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>variant</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.EntityHeader</code></summary><div class="d-kitnotes"><p>EntityHeader variant=&quot;map&quot; — Figma: explore-header (key ae9026ad…, Patterns copy 12:175111): the bar under the nav bar on the Explore map; its</p><p>height follows the tallest part + 4 top and bottom, so 36 / 32 / 32. Start (Figma &quot;Content right slot&quot;): smart-search-organism (248 wide, small</p><p>control height --size-control-s, &quot;Search&quot;) + icon-button-filter (round, same height, beside the search, NV-19: 5-P1's in-field filter is IFS.Search only). End (&quot;container-left&quot;): collaborators button (Button</p><p>Tertiary S, users-group, &quot;3/5&quot;) + icon-button-comment.</p><p>Props: search = IFS.Search cooper props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,</p><p>default &quot;3/5&quot;; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).</p><p>NV-18 (Figma refresh): cooper = a CooperChip node, placed first on the end side (before collaborators and comments).</p><pre class="d-code"><code>function EntityHeader({ variant, ...props })</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.EntityHeader</code></summary><div class="d-kitnotes"><p>EntityHeader variant=&quot;map&quot; — Figma: explore-header (Patterns copy 12:175111): the bar under the nav bar on the Explore map; its</p><p>height follows the tallest part + 4 top and bottom, so 36 / 32 / 32. Start (Figma &quot;Content right slot&quot;): smart-search-organism (248 wide, small</p><p>control height --size-control-s, &quot;Search&quot;) + icon-button-filter (round, same height, beside the search, NV-19: 5-P1's in-field filter is IFS.Search only). End (&quot;container-left&quot;): collaborators button (Button</p><p>Tertiary S, users-group, &quot;3/5&quot;) + icon-button-comment.</p><p>Props: search = IFS.Search cooper props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,</p><p>default &quot;3/5&quot;; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).</p><p>NV-18 (Figma refresh): cooper = a CooperChip node, placed first on the end side (before collaborators and comments).</p><pre class="d-code"><code>function EntityHeader({ variant, ...props })</code></pre></div></details>
   </section>
 
 
@@ -108,28 +108,28 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>EntityHeader variant=&quot;map&quot; — Figma: explore-header (key ae9026ad…, Patterns copy 12:175111): the bar under the nav bar on the Explore map; its</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>EntityHeader variant=&quot;map&quot; — Figma: explore-header (Patterns copy 12:175111): the bar under the nav bar on the Explore map; its</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612171947"></script>
-<script src="../data/components.js?v=202612171947"></script>
+<script src="../data/tokens.js?v=202612172354"></script>
+<script src="../data/components.js?v=202612172354"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612171947"></script>
-<script src="../assets/shell.js?v=202612171947"></script>
-<script src="../assets/gallery.js?v=202612171947"></script>
-<script src="../assets/curated.js?v=202612171947"></script>
-<script src="../assets/components.js?v=202612171947"></script>
+<script src="../assets/decided-icons.js?v=202612172354"></script>
+<script src="../assets/shell.js?v=202612172354"></script>
+<script src="../assets/gallery.js?v=202612172354"></script>
+<script src="../assets/curated.js?v=202612172354"></script>
+<script src="../assets/components.js?v=202612172354"></script>
 <script src="../assets/../data/pages/entity-header.js"></script>
-<script src="../assets/component-page.js?v=202612171947"></script>
+<script src="../assets/component-page.js?v=202612172354"></script>
 </body>
 </html>

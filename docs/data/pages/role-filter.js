@@ -4,9 +4,9 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const ROLES = ['Asset manager', 'Planning engineer', 'Cost estimator', 'Field team lead'];
+  const ROLES = ['Finance lead', 'Project manager', 'Portfolio analyst', 'Reviewer'];
   function Filter() {
-    const [v, setV] = React.useState(['Asset manager']);
+    const [v, setV] = React.useState(['Finance lead']);
     const ref = React.useRef(null);
     React.useEffect(() => { const b = ref.current && ref.current.querySelector('button'); if (b) b.click(); }, []);
     return h('div', { ref, style: { display: 'flex', justifyContent: 'flex-end', inlineSize: '12rem', minBlockSize: '13rem' } },
@@ -16,7 +16,7 @@ window.CATALYST_PAGE = (function () {
     name: 'RoleFilter',
     try: {
       render: () => h(Filter),
-      code: '<IFS.RoleFilter roles={[\'Asset manager\', \'Planning engineer\', …]} value={roles} onChange={setRoles} />',
+      code: '<IFS.RoleFilter roles={[\'Finance lead\', \'Project manager\', …]} value={roles} onChange={setRoles} />',
     },
   };
 })();

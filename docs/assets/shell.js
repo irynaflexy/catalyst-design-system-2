@@ -126,12 +126,13 @@
       { id: 'tables', label: 'Table', href: 'patterns/tables.html', built: true },
       { id: 'forms', label: 'Forms', href: 'patterns/forms.html', built: true },
       { id: 'documents', label: 'Documents', href: 'patterns/documents.html', built: true }, { id: 'activity', label: 'Activity, versions and Timeline', href: 'patterns/activity.html', built: true },
-      { id: 'workflow', label: 'Workflow', href: 'patterns/workflow.html', built: true } ] },
+      { id: 'workflow', label: 'Workflow', href: 'patterns/workflow.html', built: true },
+      { id: 'readiness-panel', label: 'Readiness panel', href: 'patterns/readiness-panel.html', built: true, indent: true } ] },
     { sub: 'Working together', items: [{ id: 'comments', label: 'Comments', href: 'patterns/comments.html', built: true }, { id: 'collaboration', label: 'Collaboration', href: 'patterns/collaboration.html', built: true }] },
     { sub: 'Workspaces', items: [
       { id: 'explore', label: 'Explore', href: 'patterns/explore.html', built: true },
       { id: 'canvas', label: 'Canvas', href: 'patterns/canvas.html', built: true }, { id: 'widget-builder', label: 'Widget builder', href: 'patterns/widget-builder.html', built: true } ] },
-    { sub: 'Cooper', items: [{ id: 'cooper', label: 'Cooper', href: 'patterns/cooper.html', built: true }] },
+    { sub: 'Cooper', items: [{ id: 'cooper', label: 'Cooper', href: 'patterns/cooper.html', built: true }, { id: 'evidence-chain', label: 'Evidence chain', href: 'patterns/evidence-chain.html', built: true }] },
   ];
   // The section list. NAV keeps the shape the foundation pages read (a "Foundations" group with subs).
   const NAV = [

@@ -5,9 +5,9 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const noop = () => {};
   const CHAIN = [
-    { id: 'rp', name: 'R. Patel', role: 'Investment owner', avatar: { type: 'black' }, status: 'success' },
-    { id: 'lm', name: 'L. Moreno', role: 'Asset manager', avatar: { type: 'purple' }, status: 'awaiting' },
-    { id: 'kd', name: 'K. Duval', role: 'Finance lead', avatar: { type: 'orange' }, status: 'empty' },
+    { id: 'rp', name: 'Jordan Patel', role: 'Project manager', avatar: { type: 'black' }, status: 'success' },
+    { id: 'lm', name: 'Sam Lee', role: 'Finance lead', avatar: { type: 'purple' }, status: 'awaiting' },
+    { id: 'kd', name: 'Alex Kim', role: 'Sponsor', avatar: { type: 'orange' }, status: 'empty' },
   ];
   const table = () => h(I.ApprovalChainTable, { defaultApprovers: CHAIN, currentUserId: 'rp', ownerId: 'rp' });
   // Rows are full width (rowsWide): each panel is drawn at its real size.

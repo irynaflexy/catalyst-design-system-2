@@ -4,12 +4,12 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '20rem' } }, node);
   const GROUPS = [
-    { title: 'Top benchmarks', items: [{ value: 'best', label: 'Best in class' }, { value: 'peer', label: 'Peer average' }] },
-    { title: 'Versions', items: [{ value: 'v3', label: 'Version 3', status: { type: 'archive', label: 'Archived' } }, { value: 'v2', label: 'Version 2', status: { type: 'archive', label: 'Archived' } }] },
-    { title: 'All frameworks', items: [{ value: 'fy27', label: 'FY27 Capital framework', status: { type: 'gray', label: 'Draft' }, badge: 'Shape' }] },
+    { title: 'Group 1', items: [{ value: 'best', label: 'Option 1' }, { value: 'peer', label: 'Option 2' }] },
+    { title: 'Group 2', items: [{ value: 'v3', label: 'Option 3', status: { type: 'archive', label: 'Archived' } }, { value: 'v2', label: 'Option 4', status: { type: 'archive', label: 'Archived' } }] },
+    { title: 'Group 3', items: [{ value: 'fy27', label: 'Option 5', status: { type: 'gray', label: 'Draft' }, badge: 'Shape' }] },
   ];
   const SHORT = GROUPS.slice(0, 2);
-  const LOCKED = [GROUPS[0], { title: 'Versions', items: [GROUPS[1].items[0], { ...GROUPS[1].items[1], disabled: true }] }];
+  const LOCKED = [GROUPS[0], { title: 'Group 2', items: [GROUPS[1].items[0], { ...GROUPS[1].items[1], disabled: true }] }];
   const list = (p, groups = SHORT) => wrap(h(I.CompareDropdownList, { inline: true, groups, style: { inlineSize: '100%', minInlineSize: 0 }, ...p }));
   return {
     name: 'Compare dropdown list',

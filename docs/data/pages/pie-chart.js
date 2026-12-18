@@ -1,5 +1,5 @@
 /* Pie chart page spec (Dec 11). Try it = one chart (Dark above Light); rows = named variants and states, each with its prop
-   and one line. Capital-planning data, data-viz colours only. Every visual is the real kit (IFS.*). */
+   and one line. Neutral sample data, data-viz colours only. Every visual is the real kit (IFS.*). */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
@@ -7,17 +7,17 @@ window.CATALYST_PAGE = (function () {
   const fill = node => h('div', { style: { inlineSize: '100%' } }, node);
   const money = v => I.format.money(v);
   const data = [
-    { label: 'Transformers', value: 48.6e6 }, { label: 'Overhead lines', value: 34.6e6 }, { label: 'Substations', value: 26.9e6 },
+    { label: 'Operations', value: 48.6e6 }, { label: 'Technology', value: 34.6e6 }, { label: 'Facilities', value: 26.9e6 },
     { label: 'Other', value: 17.9e6, color: 'other' },
   ];
-  const mini = extra => row(h(I.PieChart, { title: 'Spend share by asset class', data, valueLabel: 'Spend', format: money, movable: false, ...extra }));
+  const mini = extra => row(h(I.PieChart, { title: 'Spend by category', data, valueLabel: 'Spend', format: money, movable: false, ...extra }));
   return {
     name: 'Pie chart',
     rowsWide: true,
     try: {
       wide: true,
-      render: () => fill(h(I.PieChart, { title: 'Spend share by asset class', data, valueLabel: 'Spend', format: money })),
-      code: '<IFS.PieChart title="Spend share by asset class" data={spend} valueLabel="Spend" format={v => IFS.format.money(v)} />',
+      render: () => fill(h(I.PieChart, { title: 'Spend by category', data, valueLabel: 'Spend', format: money })),
+      code: '<IFS.PieChart title="Spend by category" data={data} valueLabel="Spend" format={v => IFS.format.money(v)} />',
     },
     rows: {
       variants: [

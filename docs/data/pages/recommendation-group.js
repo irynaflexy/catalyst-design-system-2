@@ -7,10 +7,10 @@ window.CATALYST_PAGE = (function () {
     name: 'Recommendation group',
     try: {
       render: () => h('div', { className: 'ifs-cooper-surface', style: { inlineSize: '100%', maxInlineSize: '22rem', padding: 'var(--space-300)', borderRadius: 'var(--radius-floating)' } },
-        h(I.RecommendationGroup, { title: 'Value models' },
-          h(I.RecommendationItem, { title: 'Refine investment prioritization' }),
-          h(I.RecommendationItem, { title: 'Update risk calculation inputs' }))),
-      code: '<IFS.RecommendationGroup title="Value models">\n  <IFS.RecommendationItem title="Refine investment prioritization" … />\n  <IFS.RecommendationItem title="Update risk calculation inputs" … />\n</IFS.RecommendationGroup>',
+        h(I.RecommendationGroup, { title: 'Budget' },
+          h(I.RecommendationItem, { title: 'Rebalance spend across quarters' }),
+          h(I.RecommendationItem, { title: 'Review projects at risk' }))),
+      code: '<IFS.RecommendationGroup title="Budget">\n  <IFS.RecommendationItem title="Rebalance spend across quarters" … />\n  <IFS.RecommendationItem title="Review projects at risk" … />\n</IFS.RecommendationGroup>',
     },
   };
 })();

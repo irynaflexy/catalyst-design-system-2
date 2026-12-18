@@ -1,5 +1,5 @@
 /* Button page spec for the component page template (draft Dec 9). Every visual is the real kit (IFS.*).
-   Labels come from the kit's own rules and demo ("Send for approval", "Save draft", "Create", "Ask Cooper"). */
+   Top examples name the part ("Primary button", "Button"); icon buttons keep the action their icon shows (owner Dec 17); placement wireframes and do/don't pairs keep real-use labels. */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
@@ -8,11 +8,11 @@ window.CATALYST_PAGE = (function () {
 
   // One label and icon per variant, used by the playground, the variant rows and the states strip
   const V = {
-    primary: { label: 'Send for approval', icon: 'system-check' },
-    secondary: { label: 'Save draft', icon: 'system-download' },
-    tertiary: { label: 'Export', icon: 'system-download' },
-    ghost: { label: 'Cancel', icon: 'system-close' },
-    cooper: { label: 'Ask Cooper', icon: null }, // no arrow: the arrow at the end is LinkButton's (Dec 10)
+    primary: { label: 'Primary button', icon: 'system-check' },
+    secondary: { label: 'Secondary button', icon: 'system-download' },
+    tertiary: { label: 'Tertiary button', icon: 'system-download' },
+    ghost: { label: 'Ghost button', icon: 'system-close' },
+    cooper: { label: 'Cooper button', icon: null }, // no arrow: the arrow at the end is LinkButton's (Dec 10)
   };
   const VARIANTS = [{ value: 'primary', label: 'Primary' }, { value: 'secondary', label: 'Secondary' }, { value: 'tertiary', label: 'Tertiary' }, { value: 'ghost', label: 'Ghost' }, { value: 'cooper', label: 'Cooper' }];
 
@@ -31,7 +31,7 @@ window.CATALYST_PAGE = (function () {
         return h(I.Button, {
           type: p.type, size: p.size, loading: p.loading,
           iconLeft: p.icon && v.icon ? v.icon : undefined,
-          disabled: p.disabled, disabledReason: p.disabled ? 'Only portfolio owners can send for approval' : undefined,
+          disabled: p.disabled, disabledReason: p.disabled ? 'Only the project owner can do this' : undefined,
           onClick: () => act(`Pressed “${v.label}”`),
         }, v.label);
       },
@@ -41,7 +41,7 @@ window.CATALYST_PAGE = (function () {
         if (p.size !== 'm') a.push(`size="${p.size}"`);
         if (p.icon && v.icon) a.push(`iconLeft="${v.icon}"`);
         if (p.loading) a.push('loading');
-        if (p.disabled) a.push('disabled disabledReason="Only portfolio owners can send for approval"');
+        if (p.disabled) a.push('disabled disabledReason="Only the project owner can do this"');
         return `<IFS.Button ${a.join(' ')} onClick={…}>${v.label}</IFS.Button>`;
       },
     },
@@ -61,16 +61,16 @@ window.CATALYST_PAGE = (function () {
       'io-st-hover': () => IB({ state: 'hover' }),
       'io-st-pressed': () => IB({ state: 'pressed' }),
       'io-st-focus': () => IB({ state: 'focus', tooltip: false }),
-      'io-st-disabled': () => IB({ disabled: true, disabledReason: 'Only portfolio owners can change the settings' }),
+      'io-st-disabled': () => IB({ disabled: true, disabledReason: 'Only admins can change the settings' }),
       'io-st-loading': () => IB({ loading: true }),
       'v-primary': () => h(I.Button, { type: 'primary' }, V.primary.label),
       'v-secondary': () => h(I.Button, { type: 'secondary' }, V.secondary.label),
       'v-tertiary': () => h(I.Button, { type: 'tertiary', iconLeft: 'system-download' }, V.tertiary.label),
       'v-ghost': () => h(I.Button, { type: 'ghost' }, V.ghost.label),
       'v-cooper': () => h(I.Button, { type: 'cooper' }, V.cooper.label),
-      's-l': () => h(I.Button, { type: 'secondary', size: 'l', iconLeft: 'system-plus' }, 'Create'),
-      's-m': () => h(I.Button, { type: 'secondary', size: 'm', iconLeft: 'system-plus' }, 'Create'),
-      's-s': () => h(I.Button, { type: 'secondary', size: 's', iconLeft: 'system-plus' }, 'Create'),
+      's-l': () => h(I.Button, { type: 'secondary', size: 'l', iconLeft: 'system-plus' }, 'Button'),
+      's-m': () => h(I.Button, { type: 'secondary', size: 'm', iconLeft: 'system-plus' }, 'Button'),
+      's-s': () => h(I.Button, { type: 'secondary', size: 's', iconLeft: 'system-plus' }, 'Button'),
 
       // Placement wireframes: only the buttons are real, the rest are grey blocks
       'wf-modal': () => row(h(I.Button, { type: 'secondary', size: 'l' }, 'Cancel'), h(I.Button, { type: 'primary', size: 'l' }, 'Delete')),
@@ -84,17 +84,17 @@ window.CATALYST_PAGE = (function () {
       default: 'secondary',
       variants: VARIANTS,
       items: [
-        { name: 'Rest', text: 'Its own fill.', render: t => h(I.Button, { type: t }, 'Save draft') },
-        { name: 'Hover', text: 'The kit’s hover layer on its fill (rule 7.1).', render: t => h(I.Button, { type: t, state: 'hover' }, 'Save draft') },
-        { name: 'Pressed', text: 'While held; quiet types soften the label.', render: t => h(I.Button, { type: t, state: 'pressed' }, 'Save draft') },
-        { name: 'Focus', text: 'One 2 px ring on the edge, keyboard only (rule 7.3).', render: t => h(I.Button, { type: t, state: 'focus' }, 'Save draft') },
-        { name: 'Disabled', text: 'Only with a reason in a tooltip (rule 9.10).', render: t => h(I.Button, { type: t, disabled: true, disabledReason: 'Only portfolio owners can save' }, 'Save draft') },
-        { name: 'Loading', text: 'The loader takes the icon’s place.', render: t => h(I.Button, { type: t, loading: true }, 'Saving') },
+        { name: 'Rest', text: 'Its own fill.', render: t => h(I.Button, { type: t }, 'Button') },
+        { name: 'Hover', text: 'The kit’s hover layer on its fill (rule 7.1).', render: t => h(I.Button, { type: t, state: 'hover' }, 'Button') },
+        { name: 'Pressed', text: 'While held; quiet types soften the label.', render: t => h(I.Button, { type: t, state: 'pressed' }, 'Button') },
+        { name: 'Focus', text: 'One 2 px ring on the edge, keyboard only (rule 7.3).', render: t => h(I.Button, { type: t, state: 'focus' }, 'Button') },
+        { name: 'Disabled', text: 'Only with a reason in a tooltip (rule 9.10).', render: t => h(I.Button, { type: t, disabled: true, disabledReason: 'Only the project owner can do this' }, 'Button') },
+        { name: 'Loading', text: 'The loader takes the icon’s place.', render: t => h(I.Button, { type: t, loading: true }, 'Button') },
       ],
     },
 
     anatomy: {
-      render: () => h(I.Button, { type: 'secondary', size: 'm', iconLeft: 'system-plus', tabIndex: -1, 'aria-hidden': true }, 'Create'),
+      render: () => h(I.Button, { type: 'secondary', size: 'm', iconLeft: 'system-plus', tabIndex: -1, 'aria-hidden': true }, 'Button'),
       parts: [
         { selector: '.ifs-button', below: true, at: 'start' },
         { selector: '.ifs-button > :first-child' },
@@ -108,7 +108,7 @@ window.CATALYST_PAGE = (function () {
       { kind: 'dont', cap: 'Two Primary buttons side by side', why: 'Neither reads as the main action.',
         render: () => row(h(I.Button, { type: 'primary' }, 'Save draft'), h(I.Button, { type: 'primary' }, 'Send for approval')) },
       { kind: 'do', cap: 'Start with a verb that says what happens', why: 'Sentence case, no end punctuation (rules 8.10, 8.17).',
-        render: () => row(h(I.Button, { type: 'secondary', iconLeft: 'system-plus' }, 'Create scenario')) },
+        render: () => row(h(I.Button, { type: 'secondary', iconLeft: 'system-plus' }, 'Create item')) },
       { kind: 'dont', cap: 'A label that doesn’t name the action', why: '“OK” or “Yes” makes people read the whole screen to know what happens.',
         render: () => row(h(I.Button, { type: 'secondary' }, 'OK')) },
     ],

@@ -3,15 +3,15 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '24rem' } }, node);
-  const Q = 'Which investments in the Q3 forecast are over budget, and by how much?';
+  const Q = 'Which projects in the Q3 forecast are over budget, and by how much?';
   const msg = (p, text = Q) => wrap(h(I.UserMessage, p, text));
   return {
     name: 'User message',
     rowsWide: true, // wider than the 18rem picture column: drawn at real size
-    try: { render: () => msg({ onEdit: () => {}, onCopy: () => {} }), code: '<IFS.UserMessage onEdit={…} onCopy={…}>Which investments in the Q3 forecast are over budget, and by how much?</IFS.UserMessage>' },
+    try: { render: () => msg({ onEdit: () => {}, onCopy: () => {} }), code: '<IFS.UserMessage onEdit={…} onCopy={…}>Which projects in the Q3 forecast are over budget, and by how much?</IFS.UserMessage>' },
     rows: {
       variants: [
-        { name: 'Inline', code: 'size="inline"', text: 'A short, one-line question: a pill. Chosen for short text.', render: () => msg({}, 'Show my portfolios') },
+        { name: 'Inline', code: 'size="inline"', text: 'A short, one-line question: a pill. Chosen for short text.', render: () => msg({}, 'Show my projects') },
         { name: 'Multi-line', code: 'size="multi"', text: 'Longer text wraps in a box with smaller corners.', render: () => msg({}) },
       ],
       states: [

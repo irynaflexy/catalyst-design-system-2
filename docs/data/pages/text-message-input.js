@@ -5,7 +5,7 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const glass = node => h('div', { className: 'ifs-cooper-surface', style: { inlineSize: '100%', maxInlineSize: '24rem', padding: 'var(--space-300)', borderRadius: 'var(--radius-floating)' } }, node);
   const input = p => glass(h(I.TextMessageInput, Object.assign({ onSend: () => {}, onAttach: () => {}, onVoice: () => {} }, p)));
-  const files = [{ id: 'a', name: 'Board directive.pdf', meta: 'PDF · 240 KB' }];
+  const files = [{ id: 'a', name: 'Q3 budget review.pdf', meta: 'PDF · 240 KB' }];
   return {
     name: 'Text message input',
     rowsWide: true, // wider than the 18rem picture column: drawn at real size
@@ -16,8 +16,8 @@ window.CATALYST_PAGE = (function () {
       ],
       states: [
         { name: 'Default', text: 'Empty: the placeholder and the microphone.', render: () => input({}) },
-        { name: 'Typing', code: 'value="…"', text: 'The send arrow appears once there is text.', render: () => input({ defaultValue: 'Show the Q3 forecast' }) },
-        { name: 'Multi-line', code: 'state="multi"', text: 'Longer text wraps; the buttons move below it.', render: () => input({ defaultValue: 'Which investments in the Q3 forecast are over budget, and by how much?' }) },
+        { name: 'Typing', code: 'value="…"', text: 'The send arrow appears once there is text.', render: () => input({ defaultValue: 'Show projects at risk' }) },
+        { name: 'Multi-line', code: 'state="multi"', text: 'Longer text wraps; the buttons move below it.', render: () => input({ defaultValue: 'Which projects in the Q3 forecast are over budget, and by how much?' }) },
         { name: 'Analyzing', code: 'analyzing', text: 'While Cooper works, send becomes Stop.', render: () => input({ analyzing: true, onStop: () => {} }) },
       ],
     },

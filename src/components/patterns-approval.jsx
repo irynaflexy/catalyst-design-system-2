@@ -269,9 +269,9 @@ function ReadinessEvaluationImpl({ summary, readiness, readinessLabel = 'Approva
 }
 
 let readinessEvalWarned = false;
-// ReadinessEvaluation: deprecated (2.1.1, WF-P1, owner Dec 17; works until 3.0, warns once): use IFS.ReadinessPanel variant="review".
+// ReadinessEvaluation: deprecated (2.1.2, WF-P1, owner Dec 17; works until 3.0, warns once): use IFS.ReadinessPanel variant="review".
 function ReadinessEvaluation(props) {
-  if (!readinessEvalWarned && typeof console !== 'undefined') { readinessEvalWarned = true; console.warn('[IFS] ReadinessEvaluation is deprecated (2.1.1, WF-P1; works until 3.0): use IFS.ReadinessPanel variant="review" with entity (title "{Entity} readiness").'); }
+  if (!readinessEvalWarned && typeof console !== 'undefined') { readinessEvalWarned = true; console.warn('[IFS] ReadinessEvaluation is deprecated (2.1.2, WF-P1; works until 3.0): use IFS.ReadinessPanel variant="review" with entity (title "{Entity} readiness").'); }
   return <ReadinessEvaluationImpl {...props} />;
 }
 

@@ -8,7 +8,7 @@ window.CATALYST_PAGE = (function () {
     const ref = React.useRef(null);
     React.useEffect(() => {
       const el = ref.current && ref.current.querySelector('.ifs-docs-drop'); if (!el) return;
-      const dt = new DataTransfer(); dt.items.add(new File(['x'], 'Q3 forecast.xlsx'));
+      const dt = new DataTransfer(); dt.items.add(new File(['x'], 'Cost estimate.xlsx'));
       const r = el.getBoundingClientRect(); const at = { bubbles: true, cancelable: true, dataTransfer: dt, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 };
       el.dispatchEvent(new DragEvent('dragenter', at)); el.dispatchEvent(new DragEvent('dragover', at));
     }, []);
@@ -17,7 +17,7 @@ window.CATALYST_PAGE = (function () {
   function Area({ drag }) {
     const c = I.useDocuments({ defaultDocuments: [] });
     const body = h(I.DocumentsDropArea, { controller: c },
-      h(I.Card, { title: 'Substation upgrade', description: 'Replace two transformers at the north substation before the FY27 peak.' }));
+      h(I.Card, { title: 'Fleet renewal', description: 'Replace 40 delivery vans with electric models by Q4.' }));
     return drag ? h(Dragged, null, body) : h('div', { style: { inlineSize: '100%' } }, body);
   }
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '24rem' } }, node);

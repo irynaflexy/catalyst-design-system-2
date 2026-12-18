@@ -3,12 +3,12 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '18rem' } }, node);
-  const stat = () => h(I.Card, { kind: 'stat', size: 's', title: 'Total capex', value: '$4.2M', trend: '4%' });
+  const stat = () => h(I.Card, { kind: 'stat', size: 's', title: 'Total spend', value: '$4.2M', trend: '4%' });
   return {
     name: 'Skeleton',
     try: {
-      render: () => wrap(h(I.Skeleton, { loading: true, delay: 0, label: 'budget', skeleton: h(I.Card, { kind: 'stat', size: 's', loading: true }) }, stat())),
-      code: '<IFS.Skeleton loading label="budget" skeleton={<IFS.Card kind="stat" size="s" loading />}><IFS.Card kind="stat" size="s" title="Total capex" value="$4.2M" trend="4%" /></IFS.Skeleton>',
+      render: () => wrap(h(I.Skeleton, { loading: true, delay: 0, label: 'spend', skeleton: h(I.Card, { kind: 'stat', size: 's', loading: true }) }, stat())),
+      code: '<IFS.Skeleton loading label="spend" skeleton={<IFS.Card kind="stat" size="s" loading />}><IFS.Card kind="stat" size="s" title="Total spend" value="$4.2M" trend="4%" /></IFS.Skeleton>',
     },
     rows: {
       variants: [
@@ -22,8 +22,8 @@ window.CATALYST_PAGE = (function () {
         { name: 'M', code: 'shape="field" size="m"', text: 'The height of an M field.', render: () => wrap(h(I.Skeleton, { shape: 'field', size: 'm' })) },
       ],
       states: [
-        { name: 'Loading', code: 'loading', text: 'The skeleton stands in for the content.', render: () => wrap(h(I.Skeleton, { loading: true, delay: 0, label: 'budget', skeleton: h(I.Card, { kind: 'stat', size: 's', loading: true }) }, stat())) },
-        { name: 'Loaded', code: 'loading={false}', text: 'The content replaces the skeleton.', render: () => wrap(h(I.Skeleton, { loading: false, label: 'budget', skeleton: h(I.Card, { kind: 'stat', size: 's', loading: true }) }, stat())) },
+        { name: 'Loading', code: 'loading', text: 'The skeleton stands in for the content.', render: () => wrap(h(I.Skeleton, { loading: true, delay: 0, label: 'spend', skeleton: h(I.Card, { kind: 'stat', size: 's', loading: true }) }, stat())) },
+        { name: 'Loaded', code: 'loading={false}', text: 'The content replaces the skeleton.', render: () => wrap(h(I.Skeleton, { loading: false, label: 'spend', skeleton: h(I.Card, { kind: 'stat', size: 's', loading: true }) }, stat())) },
       ],
     },
   };

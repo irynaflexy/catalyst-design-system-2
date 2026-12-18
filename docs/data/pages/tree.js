@@ -1,20 +1,20 @@
-/* Tree page spec (Dec 11). Rows at any depth: the side nav rows, the Plan folder tree, a tree in a panel or picker. */
+/* Tree page spec (Dec 11). Rows at any depth: the side nav rows, a folder tree, a tree in a panel or picker. Neutral labels Dec 17. */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '20rem' } }, node);
   const ITEMS = [
-    { id: 'capital', label: 'Capital plan 2027', children: [{ id: 'mains', label: 'Water mains' }, { id: 'plant', label: 'Treatment plant upgrades' }] },
-    { id: 'grid', label: 'Grid reliability', children: [{ id: 'subs', label: 'Substations', children: [{ id: 'north', label: 'North substation' }] }, { id: 'feeders', label: 'Feeders' }] },
-    { id: 'fleet', label: 'Fleet renewal' },
+    { id: 'group-1', label: 'Group 1', children: [{ id: 'item-1', label: 'Item 1' }, { id: 'item-2', label: 'Item 2' }] },
+    { id: 'group-2', label: 'Group 2', children: [{ id: 'group-3', label: 'Group 3', children: [{ id: 'item-3', label: 'Item 3' }] }, { id: 'item-4', label: 'Item 4' }] },
+    { id: 'item-5', label: 'Item 5' },
   ];
-  const SHORT = [{ id: 'capital', label: 'Capital plan 2027', children: [{ id: 'mains', label: 'Water mains' }, { id: 'plant', label: 'Treatment plant' }] }];
-  const tree = p => wrap(h(I.Tree, Object.assign({ 'aria-label': 'Portfolios', items: SHORT, defaultValue: 'mains', defaultExpanded: ['capital'] }, p)));
+  const SHORT = [{ id: 'group-1', label: 'Group 1', children: [{ id: 'item-1', label: 'Item 1' }, { id: 'item-2', label: 'Item 2' }] }];
+  const tree = p => wrap(h(I.Tree, Object.assign({ 'aria-label': 'Items', items: SHORT, defaultValue: 'item-1', defaultExpanded: ['group-1'] }, p)));
   return {
     name: 'Tree',
     try: {
-      render: () => wrap(h(I.Tree, { 'aria-label': 'Portfolios', icons: true, items: ITEMS, defaultValue: 'mains', defaultExpanded: ['capital', 'grid'] })),
-      code: '<IFS.Tree aria-label="Portfolios" icons items={[…]} defaultValue="mains" defaultExpanded={["capital", "grid"]} />',
+      render: () => wrap(h(I.Tree, { 'aria-label': 'Items', icons: true, items: ITEMS, defaultValue: 'item-1', defaultExpanded: ['group-1', 'group-2'] })),
+      code: '<IFS.Tree aria-label="Items" icons items={[…]} defaultValue="item-1" defaultExpanded={["group-1", "group-2"]} />',
     },
     rows: {
       variants: [
@@ -28,12 +28,12 @@ window.CATALYST_PAGE = (function () {
       ],
       states: [
         { name: 'Closed group', code: 'defaultExpanded={[]}', text: 'Only the group row shows; its caret opens it.', render: () => tree({ defaultExpanded: [] }) },
-        { name: 'Disabled row', code: 'disabled: true', text: 'A row that cannot open right now.', render: () => wrap(h(I.Tree, { 'aria-label': 'Portfolios', defaultValue: 'mains', items: [{ id: 'mains', label: 'Water mains' }, { id: 'archive', label: 'Archived plans', disabled: true }] })) },
-        { name: 'Cooper recommended', code: 'cooper: true', text: 'Cooper suggests this row.', render: () => wrap(h(I.Tree, { 'aria-label': 'Portfolios', defaultValue: 'mains', items: [{ id: 'mains', label: 'Water mains' }, { id: 'risk', label: 'High-risk assets', cooper: true }] })) },
+        { name: 'Disabled row', code: 'disabled: true', text: 'A row that cannot open right now.', render: () => wrap(h(I.Tree, { 'aria-label': 'Items', defaultValue: 'item-1', items: [{ id: 'item-1', label: 'Item 1' }, { id: 'item-2', label: 'Item 2', disabled: true }] })) },
+        { name: 'Cooper recommended', code: 'cooper: true', text: 'Cooper suggests this row.', render: () => wrap(h(I.Tree, { 'aria-label': 'Items', defaultValue: 'item-1', items: [{ id: 'item-1', label: 'Item 1' }, { id: 'item-2', label: 'Item 2', cooper: true }] })) },
       ],
     },
     parts: {
-      SideNavTree: { code: '<IFS.SideNav icons items={[…]} />', text: 'The old Plan folder tree, kept until 3.0. Write SideNav with icons, or Tree.', render: () => tree({ icons: true }) },
+      SideNavTree: { code: '<IFS.SideNav icons items={[…]} />', text: 'The old folder tree, kept until 3.0. Write SideNav with icons, or Tree.', render: () => tree({ icons: true }) },
     },
   };
 })();

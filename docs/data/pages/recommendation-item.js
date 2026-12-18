@@ -4,11 +4,11 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const glass = node => h('div', { className: 'ifs-cooper-surface', style: { inlineSize: '100%', maxInlineSize: '22rem', padding: 'var(--space-300)', borderRadius: 'var(--radius-floating)' } }, node);
-  const rec = { title: 'Add waste reduction objective', description: 'Improves resource efficiency and strengthens sustainability across the portfolio.', impact: [{ label: 'Total capital', value: '$1.24B', delta: '0.2%' }, { label: 'Risk coverage', value: '94%', delta: '3%' }], action: { label: 'Explore', onClick: () => {} } };
+  const rec = { title: 'Add a contingency reserve', description: 'Covers cost overruns on projects at risk.', impact: [{ label: 'Total cost', value: '$1.24M', delta: '0.2%' }, { label: 'Projects on track', value: '94%', delta: '3%' }], action: { label: 'Action', onClick: () => {} } };
     return {
     name: 'Recommendation item',
     rowsWide: true, // wider than the 18rem picture column: drawn at real size
-    try: { render: () => glass(h(I.RecommendationItem, Object.assign({ defaultExpanded: true }, rec))), code: '<IFS.RecommendationItem title="Add waste reduction objective" description="…" impact={[…]} defaultExpanded action={{ label: \'Explore\', onClick: … }} />' },
+    try: { render: () => glass(h(I.RecommendationItem, Object.assign({ defaultExpanded: true }, rec))), code: '<IFS.RecommendationItem title="Add a contingency reserve" description="…" impact={[…]} defaultExpanded action={{ label: \'Action\', onClick: … }} />' },
     rows: {
       states: [
         { name: 'Collapsed', text: 'Only the title; the caret opens it.', render: () => glass(h(I.RecommendationItem, rec)) },

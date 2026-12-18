@@ -5,9 +5,9 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '24rem' } }, node);
   const ITEMS = [
-    { key: 'a', avatar: { initials: 'JC', type: 'dark-orange' }, title: 'J. Carter', badge: 'Comment', subtitle: 'Portfolio manager', time: '3:42 PM · May 12', children: 'Sent the investment for approval.' },
-    { key: 'b', avatar: { type: 'cooper', name: 'Cooper' }, title: 'Cooper', badge: 'Auto-action', time: '3:42 PM · May 12', children: 'Moved the previous plan to archived.' },
-    { key: 'c', avatar: { initials: 'AP', type: 'blue' }, title: 'Ada Park', badge: 'Action', subtitle: 'Finance lead', time: '5:10 PM · May 9', children: 'Approved the Q3 forecast.' },
+    { key: 'a', avatar: { initials: 'AK', type: 'dark-orange' }, title: 'Alex Kim', badge: 'Comment', subtitle: 'Project manager', time: '3:42 PM · May 12', children: 'Sent the Q3 budget request for approval.' },
+    { key: 'b', avatar: { type: 'cooper', name: 'Cooper' }, title: 'Cooper', badge: 'Auto-action', time: '3:42 PM · May 12', children: 'Moved the previous draft to archived.' },
+    { key: 'c', avatar: { initials: 'SL', type: 'blue' }, title: 'Sam Lee', badge: 'Action', subtitle: 'Finance lead', time: '5:10 PM · May 9', children: 'Approved the Q3 budget request.' },
   ];
   const col = node => h('div', { style: { display: 'flex', flexDirection: 'column', blockSize: '5rem', inlineSize: 'var(--space-600)' } }, node);
   return {
@@ -24,10 +24,10 @@ window.CATALYST_PAGE = (function () {
       ],
     },
     parts: {
-      TimelineItem: { code: '<IFS.TimelineItem avatar={…} title="Ada Park" badge="Action" subtitle="Finance lead" time="5:10 PM · May 9">Approved the Q3 forecast.</IFS.TimelineItem>', text: 'One entry: marker, connector and content.',
+      TimelineItem: { code: '<IFS.TimelineItem avatar={…} title="Sam Lee" badge="Action" subtitle="Finance lead" time="5:10 PM · May 9">Approved the Q3 budget request.</IFS.TimelineItem>', text: 'One entry: marker, connector and content.',
         render: () => wrap(h('div', { role: 'list', 'aria-label': 'Activity' }, h(I.TimelineItem, Object.assign({}, ITEMS[2], { connector: 'none' })))) },
       TimelineMarker: { code: '<IFS.TimelineMarker size="m"><IFS.Avatar … /></IFS.TimelineMarker>', text: 'The slot at the start of an entry: a caret, an avatar or a status icon.',
-        render: () => h('div', { style: { display: 'flex', alignItems: 'center', gap: 'var(--space-400)' } }, h(I.TimelineMarker, { size: 's' }), h(I.TimelineMarker, { size: 'm' }, h(I.Avatar, { size: 'm', initials: 'JC', type: 'dark-orange' }))) },
+        render: () => h('div', { style: { display: 'flex', alignItems: 'center', gap: 'var(--space-400)' } }, h(I.TimelineMarker, { size: 's' }), h(I.TimelineMarker, { size: 'm' }, h(I.Avatar, { size: 'm', initials: 'AK', type: 'dark-orange' }))) },
       TimelineConnector: { code: '<IFS.TimelineConnector type="dash" />', text: 'The line between two entries: solid or dashed.',
         render: () => h('div', { style: { display: 'flex', gap: 'var(--space-600)' } }, col(h(I.TimelineConnector)), col(h(I.TimelineConnector, { type: 'dash' }))) },
     },

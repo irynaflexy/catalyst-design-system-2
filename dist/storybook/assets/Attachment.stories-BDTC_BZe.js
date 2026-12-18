@@ -1,0 +1,4 @@
+import{I as s}from"./patterns-cooper-CmxibxQj.js";import{I as n}from"./theme-light-D2NwzUqc.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const m=s.find(o=>o.name==="Attachment"),h={title:"More components/Cooper/Attachment",component:n.Attachment,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** attachments [patterns] (16:18042)"}}}},t={name:"All variants & states",render:()=>m.render()};var e,r,a;t.parameters={...t.parameters,docs:{...(e=t.parameters)==null?void 0:e.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(a=(r=t.parameters)==null?void 0:r.docs)==null?void 0:a.source}}};const u=["AllVariants"];export{t as AllVariants,u as __namedExportsOrder,h as default};

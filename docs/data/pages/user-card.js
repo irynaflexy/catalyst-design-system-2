@@ -3,13 +3,13 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '24rem' } }, node);
-  const card = extra => wrap(h(I.UserCard, Object.assign({ name: 'Ada Park', position: 'Planning engineer', avatar: { initials: 'AP', type: 'green' }, onEdit: () => {} }, extra)));
+  const card = extra => wrap(h(I.UserCard, Object.assign({ name: 'Sam Lee', position: 'Project manager', avatar: { initials: 'SL', type: 'green' }, onEdit: () => {} }, extra)));
   return {
     name: 'UserCard',
     rowsWide: true,
     try: {
       render: () => card({}),
-      code: '<IFS.UserCard name="Ada Park" position="Planning engineer" avatar={{ initials: "AP" }} onEdit={…} />',
+      code: '<IFS.UserCard name="Sam Lee" position="Project manager" avatar={{ initials: "SL" }} onEdit={…} />',
     },
     rows: {
       variants: [

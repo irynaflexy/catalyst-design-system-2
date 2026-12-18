@@ -2,16 +2,16 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const TABS = ['All', 'My work', 'Mentions', 'Follows'].map(l => ({ value: l, label: l }));
+  const TABS = ['All', 'Tab 1', 'Tab 2', 'Tab 3'].map(l => ({ value: l, label: l }));
   const CARDS = [
-    { key: 'a', tag: 'My work', avatar: { initials: 'JC' }, title: 'J. Carter changed estimated cost', details: '$2M → $4M (+100%)', meta: 'INV-0842 · Cost range', time: '11:20' },
-    { key: 'b', tag: 'Mentions', avatar: { initials: 'AK' }, title: 'A. Kim mentioned you', details: 'Can you check the Q3 forecast?', meta: 'INV-0910 · Comments', time: '10:43' },
-    { key: 'c', tag: 'Follows', avatar: { type: 'cooper' }, title: 'Cooper updated energization date', details: 'Mar 2027 → Jun 2027', meta: 'INV-0842 · Timing', time: '8:45', read: true },
+    { key: 'a', tag: 'Tab 1', avatar: { initials: 'JP' }, title: 'J. Patel approved the budget request', details: 'Q3 budget request for $1.2M', meta: 'PRJ-1024 · Budget', time: '11:20' },
+    { key: 'b', tag: 'Tab 2', avatar: { initials: 'AK' }, title: 'A. Kim mentioned you', details: 'Can we move the start date to Q2?', meta: 'PRJ-1031 · Comments', time: '10:43' },
+    { key: 'c', tag: 'Tab 3', avatar: { type: 'cooper' }, title: 'Cooper updated the forecast', details: '$2.0M → $2.4M (+20%)', meta: 'PRJ-1024 · Forecast', time: '8:45', read: true },
   ];
   const tray = (props, cards, fit) => h('div', { style: Object.assign({ display: 'flex', blockSize: '30rem' }, fit ? { inlineSize: '100%' } : null) },
     h(I.NotificationTray, Object.assign({ inline: true, tabs: TABS, defaultTab: 'All', onMarkAllRead: () => {}, onFilter: () => {} }, props),
       (cards || CARDS).map(c => h(I.Card, Object.assign({ kind: 'notification', onClick: () => {} }, c)))));
-  const empty = h(I.RegionState, { cause: 'empty-container', icon: null, heading: 'No notifications', body: 'Updates on your work, mentions and follows show up here.' });
+  const empty = h(I.RegionState, { cause: 'empty-container', icon: null, heading: 'No notifications', body: 'Updates on your projects, mentions and follows show up here.' });
   return {
     name: 'NotificationTray',
     rowsWide: true,

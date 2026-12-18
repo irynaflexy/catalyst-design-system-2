@@ -17,7 +17,7 @@ window.CATALYST_PAGE = (function () {
         { name: 'Fills the width', code: 'columns (unset)', text: 'As many columns as fit its container. The default.', render: () => wrap(h(I.IconPicker, { label: 'Folder icon', defaultValue: 'system-briefcase' })) },
         { name: 'Fixed columns', code: 'columns={3}', text: 'A set number of columns, whatever the width.', render: () => h(I.IconPicker, { label: 'Folder icon', columns: 3, icons: ['chat-folder', 'system-book', 'system-briefcase', 'system-building', 'system-calendar-date', 'system-bulb'], defaultValue: 'system-briefcase' }) },
         { name: 'Bare', code: 'bare', text: 'No padding of its own, inside a Popover that already has it.', render: () => h(I.IconPicker, { label: 'Folder icon', bare: true, columns: 4, defaultValue: 'chat-folder' }) },
-        { name: 'Own icon set', code: "icons={['asset-type-substation', …]}", text: 'Only the icons the screen offers.', render: () => h(I.IconPicker, { label: 'Asset icon', defaultValue: 'asset-type-substation', icons: ['asset-type-substation', 'asset-type-transformer', 'asset-type-pole', 'asset-type-cable', 'asset-type-tower'] }) },
+        { name: 'Own icon set', code: "icons={['asset-type-substation', …]}", text: 'Only the icons the screen offers.', render: () => h(I.IconPicker, { label: 'Project icon', defaultValue: 'asset-type-substation', icons: ['asset-type-substation', 'asset-type-transformer', 'asset-type-pole', 'asset-type-cable', 'asset-type-tower'] }) },
       ],
       states: [
         { name: 'Rest', text: 'An icon that can be picked (the book).', render: () => pair({}) },

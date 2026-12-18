@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readiness Panel – Patterns – Alloy Design System</title>
+<meta name="description" content="The system’s verdict on one record: is it ready to move on, and can it be trusted? One panel in three variants: check, change and review.">
+<!-- share -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alloy Design System">
+<meta property="og:title" content="Readiness Panel – Alloy Design System">
+<meta property="og:description" content="The system’s verdict on one record: is it ready to move on, and can it be trusted? One panel in three variants: check, change and review.">
+<meta property="og:url" content="https://shinyc01.github.io/catalyst-design-system-2/docs/patterns/readiness-panel.html">
+<meta property="og:image" content="https://shinyc01.github.io/catalyst-design-system-2/docs/assets/share/patterns--readiness-panel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /share -->
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612172354">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612172354">
+<link rel="stylesheet" href="../assets/components.css?v=202612172354">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612172354">
+<link rel="stylesheet" href="../assets/guide.css?v=202612172354">
+</head>
+<body data-root="../" data-page="readiness-panel" data-section="patterns">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="comfortable"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="comfortable"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="comfortable">
+<div class="d-content">
+<header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a> · Records</div><h1>Readiness panel</h1><p class="d-lead">The system’s verdict on one record: is it ready to move on, and can it be trusted? One panel in three variants: check, change and review.</p>
+    <div class="d-meta"><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span class="d-softer" title="Takes one area of a screen, so the page shows it live at real size inside the app frame.">Part of a screen</span></div></header>
+    <!-- @showcase --><section class="d-section d-pat-showcase" aria-labelledby="types"><h2 id="types">Types</h2>
+      <p class="d-soft">The three variants of the panel on their own, without the screen they open on. Drawn live with the kit; the code under each name matches what you see.</p>
+      <div data-spec-rows="types"><p class="d-softer">The examples load with JavaScript.</p></div></section><!-- /@showcase -->
+    <div class="d-guide d-pattern-guide"><h2 id="when-to-use"><a class="d-anchor" href="#when-to-use">When to use</a></h2>
+<p>Use it on any entity that has to pass checks before it moves on: a value framework, an investment, a plan (portfolio), an asset on the map. The title names the entity, not the step: "Framework readiness", "Investment readiness", "Plan readiness", "Asset readiness". The next step (approval, optimization) is content inside the panel, not a variant.</p>
+<p>Don't use it to explain one value Cooper wrote (use the Evidence chain, <a href="evidence-chain.html"><code>evidence-chain.md</code></a>), for a standing audit of everything (it is about this entity, now), for the record's history (use Activity), or for messages about other people's work (use Notifications).</p>
+<h2 id="the-pattern"><a class="d-anchor" href="#the-pattern">The pattern</a></h2>
+<p>Live at real size inside the app frame, with <b>Open full screen</b>: each variant on the screen it belongs to, and the three side by side (<code>#side</code>).</p>
+<h2 id="parts"><a class="d-anchor" href="#parts">Parts</a></h2>
+<ol class="d-list d-list--num"><li><b>Panel</b> (<a href="../patterns/workflow.html#part-readiness-panel"><code>ReadinessPanel</code></a>). The right-hand panel (pushed side panel, <a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>), every variant (DRAWER-STD, owner Dec 17: the change variant was a floating drawer over a canvas). Title "{Entity} readiness" (<code>entity</code>, or <code>title</code> to override). Collapses to the rail; never closes while blocking questions are open.</li><li><b>Readiness summary</b> (check and review). The readiness % (<a href="../components/progress-indicator.html#ring"><code>ProgressRing</code></a>) and one row per gate (<a href="../patterns/workflow.html#part-confidence-gates"><code>ConfidenceGates</code></a>: a <code>Status kind="readiness"</code> per gate with XS <a href="../components/indicator.html"><code>Indicator</code></a>s and tooltips). Shared by both variants; the label defaults to "Readiness" (<code>readinessLabel</code>).</li><li><b>Severity switch</b> (<a href="../patterns/workflow.html#part-issue-kind-switch"><code>IssueKindSwitch</code></a>, <a href="../components/segmented-control.html"><code>SegmentedControl</code></a> M with counters). Blocking, Warnings, Gaps; a severity with no questions hides.</li><li><b>Question card</b> (<a href="../patterns/workflow.html#part-issue-navigator"><code>IssueNavigator</code></a>). One question at a time with ‹ › and "1 / 2 (0% resolved)", or the whole list (All). Title (H3) and description, then the answers the case needs: solutions (<a href="../patterns/workflow.html#part-issue-solution"><code>IssueSolution</code></a>, Cooper's pick first), My answer and Upload file (<a href="../patterns/workflow.html#part-issue-answer-field"><code>IssueAnswerField</code></a>), or <b>Mark as reviewed</b>.</li><li><b>Review sections</b> (review). A short verdict, then sections that open one at a time (<a href="../patterns/workflow.html#part-readiness-section"><code>ReadinessSection</code></a>, <a href="../patterns/workflow.html#part-readiness-facts"><code>ReadinessFacts</code></a>): impact, re-scored items, flagged risks, reviewer notes (<code>SourceCard type="user"</code>).</li><li><b>Undo</b> (change). Tertiary L in the footer: takes the change back.</li><li><b>Evidence button</b> (check and review, <code>onEvidence</code>). Opens the Evidence chain in the panel's place.</li><li><b>State</b> (<code>useIssueReport({ issues, gates, kinds, onResolvedAll })</code>). One controller per panel; <code>READINESS_KINDS</code> is the default severity list.</li></ol>
+<h2 id="kinds"><a class="d-anchor" href="#kinds">Kinds</a></h2>
+<div class="d-table-wrap"><table class="d-table d-guide__table"><thead><tr><th scope="col">Variant</th><th scope="col">Who</th><th scope="col">When</th><th scope="col">Shows</th><th scope="col">Closes</th></tr></thead><tbody><tr><td><code>check</code></td><td>Author</td><td>On a work step, before sending (Review)</td><td>Readiness summary, then the questions to answer to move on</td><td>Collapses</td></tr><tr><td><code>change</code></td><td>Author</td><td>Right after a change the system thinks is wrong</td><td>No summary: the questions the change raised, with Undo. A docked panel in <code>AppShell panel</code>, on a canvas too (the canvas narrows); <code>type="drawer"</code> (the old floating drawer) works until 3.0 and warns once</td><td>Only when everything is resolved, or Undo; collapses to its rail</td></tr><tr><td><code>review</code></td><td>Reviewer</td><td>On the approval step</td><td>The same readiness summary, then impact, Cooper's recommendation and the decision</td><td>Collapses</td></tr></tbody></table></div>
+<p>One word for a finding on every variant: a <b>question</b>, with a severity: <b>blocking</b> (must be answered to move on), <b>warning</b> (should be checked), <b>gap</b> (missing information). The old names <a href="../patterns/workflow.html#part-system-confidence"><code>SystemConfidence</code></a>, <a href="../patterns/workflow.html#part-trace-report"><code>TraceReport</code></a> and <a href="../patterns/workflow.html#part-readiness-evaluation"><code>ReadinessEvaluation</code></a> still work until 3.0 and warn once.</p>
+<h2 id="how-it-works"><a class="d-anchor" href="#how-it-works">How it works</a></h2>
+<ol class="d-list d-list--num"><li><b>A change goes wrong (change).</b> The author changes something; the panel opens by itself with the blocking questions first. Choosing a solution applies it ("Applied", with Undo on the card); when every blocking question is answered the panel closes. Undo in the footer takes the change back.</li><li><b>Check before sending (check).</b> The summary shows readiness by gate and what is still open. Each question has solutions, My answer or Upload file, or Mark as reviewed. Send for approval always works (<a href="../kit/guide/rules.html#r-14-4">rule 14.4</a>): with questions still open it goes to the first one and announces how many are left; at 100% every gate is Passed and it sends.</li><li><b>Decide (review).</b> The reviewer reads the verdict and the sections, then approves or requests revisions in the page header (Workflow pattern). The panel is built from the case's data: no fixed template.</li><li><b>Answering a question.</b> Pick a solution ("Applied"), save My answer or upload a file (a skeleton row, then "Answered"), or select Mark as reviewed. Blocking questions count as "resolved", warnings and gaps as "reviewed". An answered question gets a check; its gate turns Passed when all its questions are answered; the % and the counters update. Undo on an Applied / Answered card (on hover) reopens it.</li><li><b>Ask why.</b> The evidence button opens the Evidence chain in the panel's place; ✕ or Esc closes it and focus goes back to the button.</li></ol>
+<h2 id="states"><a class="d-anchor" href="#states">States</a></h2>
+<ul class="d-list"><li><b>Check:</b> blocking questions and warnings; one severity only (no switch); all answered, ready to send (100%, every gate Passed).</li><li><b>Change:</b> blocking, warnings and gaps; one severity left (the switch hides); everything resolved (closes).</li><li><b>Review:</b> ready (for example 100%, "Ready to approve"); blocked (for example 40%, "Budget envelope exceeded", a red gate and an extra section).</li><li><b>Collapsed:</b> the rail, with a status dot (<code>dot</code>): red while blocking questions are open, none when all is OK.</li><li>Every state in Dark and Light.</li></ul>
+<h2 id="narrow-screens"><a class="d-anchor" href="#narrow-screens">Narrow screens</a></h2>
+<ul class="d-list"><li>Below 1024 the panel opens over the content (<a href="../kit/guide/rules.html#r-3-19">rule 3.19</a>).</li><li>The question card's solutions stack; the ‹ › pager stays on one line.</li></ul>
+<h2 id="accessibility"><a class="d-anchor" href="#accessibility">Accessibility</a></h2>
+<ul class="d-list"><li>The panel never traps focus; the change variant collapses instead of closing.</li><li>Send for approval with open questions moves focus to the first open question's heading and announces the count.</li><li>The severity switch is one tab stop with arrow keys; ‹ › are disabled at the ends.</li><li>Severities and gates carry words ("Blocking", "Passed", "Exceeded"), never colour alone (WCAG 1.4.1).</li><li>Known kit issue (logged in the Workflow PROBLEMS.md): choosing a solution in the change variant drops focus to the page.</li></ul>
+<h2 id="writing"><a class="d-anchor" href="#writing">Writing</a></h2>
+<ul class="d-list"><li>Title: "{Entity} readiness", never the step ("Approval readiness" only fits investments).</li><li>Question titles say what is wrong in a few words: "Weighting is no longer balanced", "Wildfire risk over-weighted".</li><li>Solutions start with a verb and say the effect: "Cap the wildfire weight at 28%", "Keeps this year's strategic alignment".</li><li>One word for a finding: "question". Never "issue", "error" or "finding" on screen.</li></ul>
+<h2 id="do-and-dont"><a class="d-anchor" href="#do-and-dont">Do and don't</a></h2>
+<ul class="d-list"><li><b>Do</b> name the entity in the title. <b>Don't</b> name the step or the next action.</li><li><b>Do</b> keep the change variant open until its blocking questions are answered. <b>Don't</b> let people dismiss a question the system raised.</li><li><b>Do</b> show only the gates, checks and metrics that exist for this case. <b>Don't</b> pad the panel with a fixed template.</li><li><b>Do</b> use the review variant for someone deciding on another person's work. <b>Don't</b> give a reviewer the check variant, or use the change variant as a standing audit.</li></ul>
+<h2 id="rules"><a class="d-anchor" href="#rules">Rules</a></h2>
+<ul class="d-list"><li>3.18 (one right panel at a time; where panels open), 3.19 (panels over the content below 1024), 13.1 (panels on a canvas or map go in slots)</li><li>14.4 (Send for approval always works), 9.10 (show only the controls the case needs), 9.17 (focus on open and close)</li><li>1.1 (status colours: danger = blocking, warning = warnings, neutral = gaps), 8.60 (Cooper suggests, people confirm)</li></ul>
+<h2 id="related-and-later"><a class="d-anchor" href="#related-and-later">Related and later</a></h2>
+<ul class="d-list"><li><b>Related:</b> Workflow (the flow around it: compare, review table, which panel opens when), Evidence chain (why Cooper wrote a value), Canvas (the change variant over the map), Activity (what happened).</li><li><b>Later:</b> not planned yet.</li></ul></div>
+    <p class="d-soft d-guide__src">From the kit’s <code>guide/patterns/readiness-panel.md</code>; the kit’s file is the source.</p>
+    <!-- @proto --><section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">In context: the full prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/workflow/index.html#side" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
+      <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen, with the app around it. Draft: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/workflow/index.html#side" title="Readiness panel prototype" loading="lazy"></iframe></section><!-- /@proto -->
+    <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612172354"></script>
+<script src="../data/components.js?v=202612172354"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612172354"></script>
+<script src="../assets/shell.js?v=202612172354"></script>
+<script src="../assets/gallery.js?v=202612172354"></script>
+<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/../data/patterns/readiness-panel.js"></script>
+<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/patterns.js?v=202612172354"></script>
+</body>
+</html>

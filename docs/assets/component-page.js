@@ -125,25 +125,30 @@
         h('ul', null, rows.map(r => h('li', { key: r.name }, h('b', null, r.name), ' ', h('code', null, r.code))))))));
   }
 
+  // A row is its picture, then its words; spec rowsTextFirst: true puts the words first, on screen and in reading order.
+  const rowParts = (visual, text) => S.rowsTextFirst ? [text, visual] : [visual, text];
+
   /* ---------- a part from the spec (Dec 11): one named example ---------- */
   document.querySelectorAll('[data-spec-part]').forEach(host => {
     const r = (S.parts || {})[host.dataset.specPart];
     if (!r) return;
     draw(host, h('div', { className: 'cp-rows' + (S.rowsWide ? ' cp-rows--wide' : '') }, h('div', { className: 'cp-row' },
-      h('div', { className: 'cp-row__visual', 'data-sample': '' }, h(Boundary, null, r.render())),
-      h('div', { className: 'cp-row__text' },
-        h('span', { className: 'cp-row__name' }, r.name || host.dataset.specPart, r.code ? ' ' : null, r.code ? h('code', null, r.code) : null),
-        r.text ? h('p', null, r.text) : null))));
+      ...rowParts(
+        h('div', { className: 'cp-row__visual', 'data-sample': '' }, h(Boundary, null, r.render())),
+        h('div', { className: 'cp-row__text' },
+          h('span', { className: 'cp-row__name' }, r.name || host.dataset.specPart, r.code ? ' ' : null, r.code ? h('code', null, r.code) : null),
+          r.text ? h('p', null, r.text) : null)))));
   });
 
   /* ---------- Variants / Sizes / States rows from the spec (Dec 11): each row named, with its prop and one line ---------- */
   document.querySelectorAll('[data-spec-rows]').forEach(host => {
     const rows = (S.rows || {})[host.dataset.specRows] || [];
     draw(host, h('div', { className: 'cp-rows' + (S.rowsWide ? ' cp-rows--wide' : '') }, rows.map(r => h('div', { key: r.name, className: 'cp-row' },
-      h('div', { className: 'cp-row__visual', 'data-sample': '', inert: host.dataset.specRows === 'states' ? '' : undefined }, h(Boundary, null, r.render())),
-      h('div', { className: 'cp-row__text' },
-        h('span', { className: 'cp-row__name' }, r.name, r.code ? ' ' : null, r.code ? h('code', null, r.code) : null),
-        r.text ? h('p', null, r.text) : null)))));
+      ...rowParts(
+        h('div', { className: 'cp-row__visual', 'data-sample': '', inert: host.dataset.specRows === 'states' ? '' : undefined }, h(Boundary, null, r.render())),
+        h('div', { className: 'cp-row__text' },
+          h('span', { className: 'cp-row__name' }, r.name, r.code ? ' ' : null, r.code ? h('code', null, r.code) : null),
+          r.text ? h('p', null, r.text) : null))))));
   });
 
   /* ---------- live visuals ---------- */

@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.1.1, generated 2026-12-17. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.1.2, generated 2026-12-17. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -20,7 +20,8 @@ IFS.shortcutAllowed(event) → boolean                         // the check ever
 IFS.focusGlobalSearch() → boolean                         // what "/" does: focus (or click) the page's global search — rule 9.18
 IFS.cooperHotkey · IFS.isCooperShortcut(event)              // 'Ctrl+.' or '⌘.' by platform, and the check for it — rule 9.18
 IFS.announce(text, { assertive })                            // the two live regions — rule 9.19
-IFS.toast({ title, description, primaryAction, secondaryAction, duration, announce }) → id · toast.dismiss(id) · toast.command()  // rule 14.12
+IFS.snackbar({ message, action: { label, onClick, iconLeft }, duration, announce }) → id · snackbar.dismiss(id)  // your own action: one line, bottom centre, only the latest (TOAST-P, rule 14.12)
+IFS.toast({ title, description, primaryAction, secondaryAction, duration, announce }) → id · toast.dismiss(id) · toast.command()  // from others or the system: top end (rule 14.12)
 IFS.useToastTiming({ action, duration, onClose }) → hold handlers  // a pattern's own toast, same timing (useSnackbarTiming: old name)
 ```
 
@@ -236,7 +237,7 @@ composerProps (passed to CommentComposer), editingId (gallery: opens the editor 
 Unresolved: header ⋯ (Copy link) + ✓ Resolve + ✕. Resolved (Patterns 12:44840): ⋯ (Unresolve, Copy link) + ✕, every author
 avatar Inactive; text is not dimmed and the composer stays.
 Your own reply's ⋯ = Edit / Delete (12:46616). Edit → inline editor with Cancel / Send (12:47187). Delete → modal
-"Delete this comment?" (12:47578) → toast "Comment deleted" with Undo (Patterns "Comment deleted").
+"Delete this comment?" (12:47578) → snackbar "Comment deleted" with Undo (TOAST-P) (Patterns "Comment deleted").
 `function CommentThread({ number = '#00', comments, defaultComments = [], onCommentsChange, currentUser = { name: 'You' }, resolved, defaultResolved = false, onResolvedChange, onClose, onMenu, menuItems, onCopyLink, mentionables, onMention, renderMentionMenu, cooperSuggestion, composerProps, editingId, className, style, ...rest })`
 
 ### UserCard
@@ -343,7 +344,9 @@ The tooltip hides while the button's own menu or popover is open (aria-expanded=
 AC-4: loading = the loader (system-loader 16) in place of the icon, aria-busy, clicks ignored, "{label}, loading" announced once.
 AC-5: disabledReason (rule 9.10), as on Button: with `disabled` it stays focusable (aria-disabled), the tooltip shows the label and the
 reason, and the reason is its description at all times (a hidden copy, aria-describedby). With no disabledReason it warns once (AC-U6, as Button).
-`const IconButton = React.forwardRef(function IconButton({ icon, iconVariant, label, type = 'ghost', size = 's', shape = 'square', state, className, tooltip, hotkey, tooltipColor, loading, disabled, disabledReason, onClick, ...rest }, ref)`
+tooltipBeside (FIX P-21, Dec 17): the tooltip opens beside the button (end side, else start side) instead of above it, e.g. in a
+vertical tool group, where a bubble above would cover the next button (ToolGroup sets it).
+`const IconButton = React.forwardRef(function IconButton({ icon, iconVariant, label, type = 'ghost', size = 's', shape = 'square', state, className, tooltip, tooltipBeside, hotkey, tooltipColor, loading, disabled, disabledReason, onClick, ...rest }, ref)`
 
 ### EvidenceButton
 **Tier:** Component
@@ -508,7 +511,7 @@ Props:
   checkbox + checked/defaultChecked/onCheckedChange (Figma Checkbox), editing + onRename(title)/onCancelEdit (Figma Edit),
   cooper (Cooper ring), outOfFocus (dimmed), disabled, loading (= Skeleton).
   state hover|drag|select|cooper|focus|cooper-drag|out-of-focus|disabled|checkbox|edit|loading forces a Figma State (gallery).
-  hoverActions (AC-15, Figma refresh Dec 9): the node's action menu (NodeHoverActions) beside the card: a type ("expand", "collapse",
+  hoverActions (AC-15, Figma refresh Dec 9): the node's action menu (NodeHoverActions) under the card, start-aligned (CV-P18 A, owner Dec 17; was beside it): a type ("expand", "collapse",
   "isolate-path", "submodel") or NodeHoverActions props ({ type, actions, onAction }). It shows while the pointer is on the node or the
   menu and while focus is inside the card, stays through a short grace (--motion-duration-100, rule 14.11) so the pointer can cross the
   gap, and closes on Esc (focus back to the node) and when the pointer and focus leave.
@@ -555,7 +558,11 @@ visually hidden and the canvas's description (aria-describedby; WCAG 1.1.1).
 baseMap dark|light|imagery (G3, Nov 25): what the map image is, so map glass picks its fill (data-base-map; foundations/layout.css):
 matching the theme → --color-surface-map-glass (black 40), not matching → --color-surface-overlay (black 85). With an image and no
 baseMap the map is "undeclared" and takes the safe black 85 (user decision, Nov 25). Without an image (a node canvas) no attribute. Put the same attribute on the map container that holds the slots.
-`function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zoom: 1 }, onViewChange, minZoom = 0.25, maxZoom = 2, children, overlay, apiRef, summary, className, style, ...rest })`
+commentMode (CM-P12, owner Dec 17; pairs with CommentLayer on other screens, SCOPE): the comment cursor; a click places a comment instead
+of panning: onCommentPlace({ x, y, target }) in world px (where to draw the CommentPin); Enter on a focused node places it at the node's
+top-left corner (target = the node), Enter on the canvas itself at the middle of the view; Esc calls onCommentModeChange(false).
+Entering comment mode is announced. Wheel and pinch still pan and zoom.
+`function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zoom: 1 }, onViewChange, minZoom = 0.25, maxZoom = 2, children, overlay, apiRef, summary, commentMode, onCommentPlace, onCommentModeChange, className, style, onPointerDown: ownDown, onKeyDown: ownKey, ...rest })`
 
 ### CanvasConnector
 **Tier:** Component
@@ -1014,8 +1021,9 @@ The track is --color-border, shared with ProgressBar (owner Dec 10, 6-R1 E).
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: evidence-strength-bar-molecule (67:6634)
-Props: value (%), thresholds = [review, approve] (default [70, 90]), min (left end of the Reject band, default 50), title,
-labels = [reject, review, approve] captions. Type (Reject|Review|Approve) follows the value: the active band is drawn solid.
+Props: value (%), thresholds = [review, approve] (default [70, 90]), min (left end of the Low band, default 50), title,
+labels = [low, medium, high] captions (WF-P1, owner Dec 17: Low / Medium / High confidence; were Reject / Review / Approve). The type
+follows the value: the active band is drawn solid.
 8-E1 B (owner Dec 14): bands in --color-icon-danger / -warning / -success; the pointer's tip touches the active band's top edge (charts.css).
 `function EvidenceStrength({ value = 0, thresholds = [70, 90], min = 50, title = 'Evidence strength', labels, className, ...rest })`
 
@@ -1145,6 +1153,7 @@ Figma: stat-card-organism (3643:35055)
 Card kind="stat" (CN-5, owner Dec 14). IFS.StatCard is a deprecated alias until 3.0 (same props; warns once per page load).
 Props: size m|s (default m, rule 2.6, Nov 25: M everywhere and the only size on dashboards and in the widget builder, there with the description inline; s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case
 Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. "3 %"; show-trend), trendDirection up|down,
+trendTone good|bad (colours the trend by what it means, not by its direction: over a cost cap is bad, less risk is good; none = no judgement, the quiet grey),
 badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading, edge (default true; false = no edge, CARD-CONTENT),
 compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;
 without `from` only the `to` column shows). Screen readers (CD-5, WCAG 1.4.1): the trend is read "Up 3 %" / "Down 3 %" and the compare
@@ -1230,6 +1239,9 @@ F-14 A (owner Dec 16): type (or kind) "currency": a number shown with IFS.format
 F-11 B (owner Dec 16): editable (column) = true or { kind text|number|money|select (default from the column type; options = Select
   options → select), options, min, max, step, currency, validate(value, row) → message | null } + onCellEdit(row, key, value) on Table.
   DD-12 behaviour (owner Dec 14, Carbon's inline edit): Enter or double-click edits, Enter or blur saves, Esc cancels, no ✓ / ✕.
+  F5 A (owner Dec 17): F2 edits too, and typing a character on a text or number cell starts the edit with that character (type-to-edit,
+  as spreadsheets and the WAI-ARIA grid). B3 A (owner Dec 17): a 16 pencil (system-edit-rename, --color-icon-soft) at the end of an editable
+  cell shows on hover and focus, so the cell reads as editable before it is clicked.
   Any editable column makes the table an ARIA grid (role grid / gridcell, one cell in the tab order, arrows move between cells, Home / End
   to the row's ends, Ctrl+Home / End to the first / last cell); entering edit mode is announced; Enter on a cell that can't be edited
   opens the row (onRowClick). Clicks in an editable cell never open the row. Non-editable cells are aria-readonly.
@@ -1765,7 +1777,11 @@ item (2.0.7: the noun paged through, default "issue": "Previous issue" / "Next i
 Figma: canvas-container-atom (1440:5305) — one column heading of the canvas header. Optional action = { icon, label, onClick }.
 NV-11 (Figma refresh Dec 9): the label is a heading (role="heading", aria-level from CanvasColumns `headingLevel`, default 2, or its own
 `level`). NV-12: a cut name gets the kit Tooltip with the full name on hover and focus, and is focusable only while it is cut (as a stage).
-`function CanvasColumn({ children, action, level, className, ...rest })`
+CV-P15 C refined (owner Dec 17): a column that folds (more than one node) has ONE button on its heading, always in the same place:
+pass expanded (is the column open?) + onExpandedChange(next). Closed: "Expand {name}" with the Expand all icon (ecosystem); open:
+"Collapse {name}" with the Collapse all icon (node); aria-expanded says which. Collapse all / Expand all in the canvas controls stay;
+the level node's own Expand stays. `action` still takes any other single button.
+`function CanvasColumn({ children, action, expanded, onExpandedChange, level, className, ...rest })`
 
 ### CanvasColumns
 **Tier:** Component
@@ -1798,7 +1814,8 @@ Figma: global-header (69:3736) / nav-bar-organism (3412:29453) Type=Default, Col
 One bar (2.0.3: replaces NavBarCollapsed and ResponsiveNavBar). It collapses by its own width: below collapseBelow (px,
 default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton ghost S, A6 Dec 9; was secondary) that
 opens a Menu of the stages with a check on the current one. The stage value is the same in both looks.
-Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false; omit = by width),
+Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A; default = the Catalyst stages; NEUTRAL, owner Dec 17: pass
+neutral tabs for docs examples, e.g. [{ value: 'p1', label: 'Page 1' }, …], the first look on the site), value / defaultValue / onChange, collapsed (force true/false; omit = by width),
 collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default "Stages"),
 logo (node; defaults to IFS.Logo), logoHref / onLogo (owner Dec 16: the logo is a link to Home, rule 14.1; with no logoHref it selects the
 first stage, Home, like its tab; onLogo(event) replaces that; named “IFS Copperleaf, Home”; a button when there is no address), onSearch, onSettings (M4, owner Dec 17: the settings gear is no longer in the bar; with no userMenu,
@@ -1810,7 +1827,7 @@ user = { initials, name } or avatar (node), userMenu = Menu items (the initials 
 ### EntityHeader
 **Tier:** Component
 **In handovers:** placed 1,023× (Build, Value, Plan, Command) · usual: status progress bar 67%
-EntityHeader variant="map" — Figma: explore-header (key ae9026ad…; Patterns copy 12:175111): the bar under the nav bar on the Explore map; its
+EntityHeader variant="map" — Figma: explore-header (; Patterns copy 12:175111): the bar under the nav bar on the Explore map; its
 height follows the tallest part + 4 top and bottom, so 36 / 32 / 32. Start (Figma "Content right slot"): smart-search-organism (248 wide, small
 control height --size-control-s, "Search") + icon-button-filter (round, same height; beside the search, owner Dec 10, NV-19: 5-P1's in-field filter is IFS.Search only). End ("container-left"): collaborators button (Button
 Tertiary S, users-group, "3/5") + icon-button-comment.
@@ -1822,8 +1839,8 @@ NV-18 (Figma refresh Dec 9): cooper = a CooperChip node, placed first on the end
 ### PageHeader
 **Tier:** Component
 **In handovers:** placed 405× (Value, Command, Plan) · usual: Type default 100%
-Figma: page-top (244:117279, key c5e4c474…) — component set in IFS Design System Patterns (KmmVU2D0kqWr0dC1xXNzWw); variant
-Type=Default 244:117280 and the older standalone copy 95:18889 both carry key 771d8425…. Not found in the published IFS Design System library.
+Figma: page-top (244:117279) — component set in IFS Design System Patterns (Figma); variant
+Type=Default 244:117280 and the older standalone copy 95:18889 both carry. Not found in the published IFS Design System library.
 PageHeader (B1, owner Dec 9; was PageTop until 2.0.12, which stays a deprecated alias until 3.0 and warns once; before 2.0.12 the name
 PageHeader meant the thin header, now EntityHeader). The page intro on a library / list page (a single object's page uses EntityHeader instead). Column, gap 20:
   title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),
@@ -1837,8 +1854,8 @@ With neither description nor eyebrow the title row is 32 tall and centred (the B
 
 ### PageTop
 **Tier:** Component
-Figma: page-top (244:117279, key c5e4c474…) — component set in IFS Design System Patterns (KmmVU2D0kqWr0dC1xXNzWw); variant
-Type=Default 244:117280 and the older standalone copy 95:18889 both carry key 771d8425…. Not found in the published IFS Design System library.
+Figma: page-top (244:117279) — component set in IFS Design System Patterns (Figma); variant
+Type=Default 244:117280 and the older standalone copy 95:18889 both carry. Not found in the published IFS Design System library.
 PageHeader (B1, owner Dec 9; was PageTop until 2.0.12, which stays a deprecated alias until 3.0 and warns once; before 2.0.12 the name
 PageHeader meant the thin header, now EntityHeader). The page intro on a library / list page (a single object's page uses EntityHeader instead). Column, gap 20:
   title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),
@@ -1864,9 +1881,9 @@ title + module + product (rule 9.27, WCAG 2.4.2): set the browser tab title "{ti
 (title = the page's own name; module omitted on a module's landing page); the old title comes back on unmount.
 Panel mode (decided Nov 19, guide/rules.md 3.18): set by the panel's JOB, not the screen.
   push  the content shrinks beside the panel and reflows onto its own columns: the user works with the panel and the
-        whole page together (readiness evaluation, comments, widgets, approval chain, row / record preview). Default. The full Cooper chat is over (rule 3.18).
+        whole page together (readiness evaluation, comments, widgets, approval chain, row / record preview, activity). Default. The full Cooper chat is over (rule 3.18).
   over  the panel sits over the right of the content, no scrim, the page stays usable: the panel is the focus and the page
-        is context (evidence chain, activity). Outside click and Esc call onPanelClose.
+        is context (evidence chain; the activity panel is push since ACT-DOCK, Dec 17). Outside click and Esc call onPanelClose.
   panelMode beats the panel component's own default (Component.panelMode); below md (1024) push falls back to over:
   the panel starts collapsed to its rail and expands over the content.
 Side nav below md: starts as a rail and expands over the content; outside click and Esc collapse it again.
@@ -1924,7 +1941,8 @@ Props: groups / value / defaultValue / onChange (the compare-dropdown), stats [{
 ### ActivityPanel
 **Tier:** Pattern helper
 The record's Activity panel ("Library - Strategy Framework - Activity panel", Patterns 52:87879): panel-organism (380px, full height)
-as an over panel (no scrim; Figma drew it over overlay Type=Base), header ACTIVITY + ✕, a segmented control M (Version history | Approval chain, only when the record has
+docked as a push panel (ACT-DOCK, owner Dec 17: the page content shrinks and reflows beside it, rule 3.18 push; was an over panel,
+ACT-PANEL Dec 14), header ACTIVITY + ✕, a segmented control M (Version history | Approval chain, only when the record has
 both), the Cooper smart search that filters the current view, then the version-history timeline or the approval chain.
 Version entries are kit VersionEntry (M marker = expand toggle; card = the version card): click the card or name to
 open that version read-only, ⋮ for Compare / Duplicate / Rename / Restore, the caret to expand the version's full activity log.
@@ -1935,11 +1953,15 @@ Props:
   approvals — ApprovalChain steps; undefined = record has no approval chain (no segmented control); [] = empty state.
   K9 (owner Dec 15): no versions = "No versions yet" (as "No approval chain yet"); an empty view shows no search field or suggestions.
   view / defaultView ('versions'|'approvals') / onViewChange, query / defaultQuery / onQueryChange (the smart search),
-  open / defaultOpen / onOpenChange (✕, outside click, Esc), layout overlay (fixed, an over panel: no scrim, one --layout-float-inset in,
-  floating level; rule 3.18) | contained (the same, absolute in the nearest positioned ancestor) | static (in flow — gallery, AppShell panel), title ("Activity"), recordLabel ("framework", for copy),
+  open / defaultOpen / onOpenChange (✕, Esc; outside click too when it floats), layout docked (ACT-DOCK, owner Dec 17: THE way on a record
+  page: put it in AppShell's `panel` slot, `<AppShell panel={open && <ActivityPanel layout="docked" …/>}>`; AppShell pushes the content
+  and slides the panel in; below md it does what every push panel does, rule 3.18) | overlay (fixed, an over panel: no scrim, one
+  --layout-float-inset in, floating level; older screens, still works) | contained (the same, absolute in the nearest positioned ancestor) |
+  static (in flow, no keys: gallery). The default stays overlay so older code that renders it on its own keeps working. title ("Activity"), recordLabel ("framework", for copy),
   onOpenVersion(v), onCompare(v, baseline), onDuplicate(v), onRestore(v) (after the confirm modal), onRename(v, title, previous),
   defaultExpanded (version ids), defaultRename { id, value, error } (gallery states).
-Motion (M3): overlay and contained slide in from the end edge in 200 and back in 100; reduced motion fades (M4).
+Motion (M3): docked slides in with AppShell's push panel (200); overlay and contained slide in from the end edge in 200 and back in 100;
+reduced motion fades (M4).
 `function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, approvals, view, defaultView = 'versions', onViewChange, query, defaultQuery = '', onQueryChange, open, defaultOpen = true, onOpenChange, layout = 'overlay', title = 'Activity', recordLabel = 'framework', onOpenVersion, onCompare, onDuplicate, onRestore, onRename, defaultExpanded = [], defaultRename, versionSuggestions = PA_VERSION_SUGGESTIONS, approvalSuggestions = PA_APPROVAL_SUGGESTIONS, className, style })`
 
 ### filterVersions
@@ -1955,7 +1977,7 @@ Examples (read before using any component below — shows the data shapes props 
 ### InvestmentValueImpact
 **Tier:** Component
 **In handovers:** placed 36× (Value) · usual: Investment-value-impact (92%)
-Figma: Investment-value-impact (12:121973, key fabd8e0b; IFS DS now publishes it as "review-data-visualisation") — the
+Figma: Investment-value-impact (12:121973; IFS DS now publishes it as "review-data-visualisation") — the
 review card: chart header, metric strip (dividers between), a caption, a distribution column chart and an info-hint legend.
 Props: title, metrics = [{ title, value, direction up|down, tone danger|success }], description,
 bins = [{ label, value, tone loss|unchanged|gain, step 3|4|5 (colour depth), color (override) }], max (axis top, default 250),
@@ -1968,7 +1990,7 @@ each with its label and value always showing, in the same loss / no change / gai
 ### TableReview
 **Tier:** Component
 **In handovers:** placed 34× (Value) · usual: Property 1=Default (97%)
-Figma: table-review (12:122378, key 8bd2618e; IFS DS now publishes it as "review-investment-table") — the grouped investment
+Figma: table-review (12:122378; IFS DS now publishes it as "review-investment-table") — the grouped investment
 table on review screens: Investment, Type (white badge), Total value (from → to), Value change (▲/▼), Value / cost ratio (from → to).
 Built on the kit Table (grouping, sorting, filter icons). Property 1=Default shows the "Unchanged" group collapsed; Variant2 expanded.
 Props: rows = [{ id, group, name, type, total: { from, to }, change: { value, direction up|down }, ratio: { from, to } }],
@@ -2001,12 +2023,8 @@ count (counter instead of a badge), open / defaultOpen / onOpenChange, children 
 
 ### ReadinessEvaluation
 **Tier:** Pattern helper
-Pattern helper: Readiness Evaluation sidebar content — built from ProgressRing, Status (kind readiness), ReadinessSection (place it in IFS.Panel). Figma: a content card (summary title + text, then
-"Approval readiness" with a 16px progress ring and status-readiness rows) followed by ReadinessSections.
-Props: summary = { title, text }, readiness (0–100; omit to hide the head), readinessLabel (default "Approval readiness"),
-checks = [{ label, type done|warning, end }] (Status kind="readiness" rows; `right` still works, deprecated until 3.0), sections = [{ id, title, badge, count, content }],
-openSections / defaultOpenSections / onOpenSectionsChange (array of ids).
-`function ReadinessEvaluation({ summary, readiness, readinessLabel = 'Approval readiness', checks = [], sections = [], openSections, defaultOpenSections = [], onOpenSectionsChange, className, ...rest })`
+ReadinessEvaluation: deprecated (2.1.2, WF-P1, owner Dec 17; works until 3.0, warns once): use IFS.ReadinessPanel variant="review".
+`function ReadinessEvaluation(props)`
 
 ### ApprovalChainPanel
 **Tier:** Pattern helper
@@ -2030,7 +2048,7 @@ Props:
     note: { text, authorId } | null, comment, lastNotified, pushedAt (ms), replaced: { name, avatar } (previous reviewer), action: { label, icon, onClick } }]
   currentUserId (adds "(You)", decides note rights), ownerId (the investment owner; owner = currentUserId === ownerId),
   view compact | full, details (full view: force the COMMENT / LAST NOTIFIED / action columns; default = when any row has that data), filterable (default: more than 3 approvers), onPush(approver) (owner's manual reminder on an awaiting row:
-  shows the "Reminder sent" toast, stamps Last notified, then "Notified" + live countdown tooltip for pushCooldownHours, default 24),
+  shows the "Reminder sent" snackbar, stamps Last notified, then "Notified" + live countdown tooltip for pushCooldownHours, default 24),
   onNoteChange(approver, note|null, previous).
   stages (Nov 20, several approval stages on one page): [{ id, label, approvers, locked, note, collapsed }] instead of approvers;
     onStagesChange(stages). Built on the Table's groups: one group row per stage (caret, name, status + done/total at the end),
@@ -2048,14 +2066,15 @@ Examples (read before using any component below — shows the data shapes props 
 **Tier:** Component
 **In handovers:** placed 59× (Value, Build, Explore, Plan) · usual: user cooper 100%
 ───────────────────────────── cursor-atom ─────────────────────────────
-Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill.
+Figma: cursor-atom (55:1645) — live multiplayer cursor: cursor-pointer + name pill.
 Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"),
   x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion
-  jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (opt-in accessible name).
+  jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (opt-in accessible name),
+  task (CO-P6 A, owner Dec 17; Cooper only): what Cooper is doing to the canvas right now; the name tag reads "Cooper · {task}".
 DD-8 (Figma refresh Dec 9; WCAG 1.1.1): a cursor is decorative, hidden from screen readers; who is present is said by the avatars and
 CollaboratorsButton. Pass `label` to make one a named image. turn (deg) rotates the pointer (LiveCursors' edge parking).
 Users 4, 6, 11, 13, 15 use dark text (--color-text-inverse), as in Figma.
-`function CollaboratorCursor({ user = 1, name, x, y, wander, label, turn, className, style, ...rest })`
+`function CollaboratorCursor({ user = 1, name, x, y, wander, label, turn, task, className, style, ...rest })`
 
 ### LiveCursors
 **Tier:** Pattern helper
@@ -2065,6 +2084,8 @@ Props: users [{ id, name, avatar: { type } | user, idle }], simulate (default tr
   like a remote user moving, gliding 1.4 s between them: a demo-only exception, rule 5.1; pass positions instead to drive them from real
   presence data: each update is followed in --motion-duration-100, MP1, Nov 30), positions { [id]: { x, y, idle } }, interval (ms, simulate only).
 The current user never sees their own cursor (inferred).
+CO-P6 A (owner Dec 17): Cooper's cursor (a user with cooper: true or user "cooper") shows only while Cooper is changing the canvas: give it
+`task` (on the user or its position, e.g. "Adding 3 value models"); without a task it is hidden (it fades out as a person going idle).
 Figma refresh Dec 9: DD-5 a person off the visible layer is parked at its edge, the pointer turned toward where they are, the name kept;
 DD-6 a cursor fades out (--motion-duration-200) when the person leaves or goes idle (`idle` on the user or the position; reduced motion:
 no fade); DD-7 "{name} joined" / "{name} left" is announced politely, gathered over a second, never on the first render.
@@ -2095,7 +2116,8 @@ avatar M (dashed "Awaiting" avatar while the invite is open; online dot = risk-a
 then one control on the right.
 Props: person { id, name, initials, title (job role), avatar: Avatar props, access, status owner|joined|awaiting|suggested|directory, online, you },
   control owner | role | add | none (default from status), onOpen (row click: open the brief), onAdd, onRoleChange(role), onRemove,
-  push available | notified (awaiting rows: bell icon-button / disabled "Notified"), onPush, state hover (forced, gallery).
+  push available | notified (awaiting rows: the bell icon-button; after a reminder the same bell, icon only, named "Notified" in its
+  accessible name and tooltip, soft-disabled with the 24-hour reason: CO-P13, owner Dec 17; was a "Notified" text button), onPush, state hover (forced, gallery).
 `function CollaboratorRow({ person, control, onOpen, onAdd, onRoleChange, onRemove, push, onPush, state, className })`
 
 ### CollaboratorSection
@@ -2126,9 +2148,10 @@ Props: controller (useCollaboration), open / onOpenChange, trigger (default Coll
 **Tier:** Pattern helper
 ───────────────────────────── CollaboratorsMenu ─────────────────────────────
 Pattern component: the drop-in for EntityHeader actions. CollaboratorsButton + CollaboratorsPanel + invite / edit-brief / remove
-modals + the push toast, all wired to one useCollaboration controller.
-Props: controller, defaultOpen, open / onOpenChange.
-`function CollaboratorsMenu({ controller: c, open, defaultOpen = false, onOpenChange })`
+modals + the push snackbar, all wired to one useCollaboration controller.
+Props: controller, defaultOpen, open / onOpenChange, recordName (CO-P14, owner Dec 17: the remove dialog says "They lose access to {recordName}.",
+e.g. "this framework" or the record's name; without it "They lose access.").
+`function CollaboratorsMenu({ controller: c, open, defaultOpen = false, onOpenChange, recordName })`
 
 ### InviteCollaboratorModal
 **Tier:** Pattern helper
@@ -2152,7 +2175,7 @@ Pattern component: modal-organism "Remove this collaborator?": person card (avat
 
 ### collaborationUser
 **Tier:** Pattern helper
-`const collaborationUser = avatarType => USER_OF_AVATAR[avatarType] || 16;  // ───────────────────────────── cursor-atom ───────────────────────────── // Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill. // Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"), //   x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion //   jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (opt-in accessible name). // DD-8 (Figma refresh Dec 9; WCAG 1.1.1): a cursor is decorative, hidden from screen readers; who is present is said by the avatars and // CollaboratorsButton. Pass `label` to make one a named image. turn (deg) rotates the pointer (LiveCursors' edge p`
+`const collaborationUser = avatarType => USER_OF_AVATAR[avatarType] || 16;  // ───────────────────────────── cursor-atom ───────────────────────────── // Figma: cursor-atom (55:1645) — live multiplayer cursor: cursor-pointer + name pill. // Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"), //   x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion //   jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (opt-in accessible name), //   task (CO-P6 A, owner Dec 17; Cooper only): what Cooper is doing to the canvas right now; the name tag reads "Cooper · {task}". // DD-8 (Figma refresh Dec 9; WCAG 1.1.1): a cursor is decorative, hidden from screen readers; who is present is said by`
 
 ## patterns-comments
 
@@ -2161,8 +2184,8 @@ Examples (read before using any component below — shows the data shapes props 
 ### CommentPin
 **Tier:** Component
 **In handovers:** placed 143× (Value, Build) · usual: Type unread 69%
-Figma: comment-pin-organism (260:47160) — key 6c7355bd…; Patterns copy 12:30494.
-The canvas anchor of a thread. Teardrop pill (sharp bottom-left corner = the anchor point) holding up to three Avatar M.
+Figma: comment-pin-organism (260:47160); Patterns copy 12:30494.
+The anchor of a thread: on a canvas node or, with CommentLayer, on any spot of a page (SCOPE, owner Dec 17). Teardrop pill (sharp bottom-left corner = the anchor point) holding up to three Avatar M.
 4+ authors: the first three faces, then a "+N" chip (11-B A, owner Dec 16). Props: type unread|read|cooper (Figma Type: blue / elevation-1 + blur / Cooper accent), avatars = [Avatar props] (1–3:
 Figma show-2nd-avatar / show-3rd-avatar), count (number shown on one Inactive avatar instead of authors — the screens'
 roll-up pin on a collapsed node), preview = { name, time, text, replies } (Figma State=Hover card: hover/focus shows it,
@@ -2173,7 +2196,7 @@ Place it with its bottom-left corner on the anchor: style={{ position:'absolute'
 ### CommentDrawerCard
 **Tier:** Component
 **In handovers:** placed 551× (Build, Value, Command, Plan) · usual: type new 64%
-Figma: comment-drawer-card (1231:170874) — key 548d968e…; Patterns copy 12:30656. One thread row in the Comments drawer.
+Figma: comment-drawer-card (1231:170874); Patterns copy 12:30656. One thread row in the Comments drawer.
 Props: type new|read|resolved|cooper (Figma Type: New = unread, blue dot; Read/Resolved = Inactive avatar; Cooper = author +
 Cooper avatar and the "Need review" indicator), number ("#56"), place (where it is anchored, e.g. "Value models"),
 name, time, children = the first comment (truncated to three lines; replies are never shown in the row),
@@ -2196,13 +2219,14 @@ unresolved = ⋯ (Copy link) + ✓ + ✕; own reply ⋯ = Edit / Delete; the com
 
 ### CommentsPanel
 **Tier:** Pattern helper
-Pattern helper: Comments drawer list — built from Drawer + SegmentedControl + Search cooper + CommentDrawerCard + RegionState.
-The Comments panel (Figma "Map - Overview - Comments panel unresolved" 12:34047): kit Drawer titled "Comments" with an
+Pattern helper: Comments panel list — built from Panel + SegmentedControl + Search cooper + CommentDrawerCard + RegionState.
+The Comments panel (Figma "Map - Overview - Comments panel unresolved" 12:34047): a docked kit Panel (DRAWER-STD, owner Dec 17: was a Drawer;
+the AppShell push panel, the page reflows beside it) titled "Comments" with an
 Unresolved | Resolved SegmentedControl, the Cooper search (Search cooper) "Search comments", and one CommentDrawerCard per thread,
 newest first. Rows never expand: a click opens the thread's callout on the canvas (onOpen).
 Props: threads [{ id, number, place, type: action|question|info, unread, resolved, comments }], filter / defaultFilter /
 onFilterChange ('unresolved' | 'resolved'), selectedId, onOpen(thread), onResolve(thread), onUnresolve(thread),
-onCopyLink(thread), onClose, currentUser (marks "(you)"), search(threads, query) (default searchComments), style, className.
+onCopyLink(thread), onClose (✕; without it the panel folds to its rail), currentUser (marks "(you)"), search(threads, query) (default searchComments), style, className.
 Empty states (RegionState, section): all resolved → "All comments have been resolved / Ready to proceed to review.";
 search without match → No results for “<query>” + "You might be looking for" chip; nothing resolved yet → inferred copy.
 `function CommentsPanel({ threads = [], filter, defaultFilter = 'unresolved', onFilterChange, selectedId, onOpen, onResolve, onUnresolve, onCopyLink, onClose, currentUser = { name: 'You' }, search = searchComments, className, style })`
@@ -2223,6 +2247,25 @@ status, time, element or content — as the same list with fewer items. This sta
 query against author, number, place, type, time and text. Returns { results, suggestion } — suggestion = the closest term
 found in the comments when nothing matches (Figma "You might be looking for").
 `function searchComments(threads = [], query = '')`
+
+### CommentLayer
+**Tier:** Pattern helper
+CommentLayer (SCOPE, owner Dec 17): the comment layer over any page area (an investment record, its sections, table rows), so a pin
+anchors to a spot on the page, not only to a canvas node. Wrap the area; it is position: relative.
+Props: active (comment mode on: the comment cursor; a click places a pin instead of doing what it normally does), onActiveChange(false)
+  (Esc leaves comment mode), onPlace({ x, y, target }) (x / y = px from the layer's top-left corner, plus its scroll, so the pin stays on its spot; target = the element under the click, or the focused item for Enter: the screen stores what
+  the thread is about), pins = [{ id, x, y, ...CommentPin props }] (each drawn with its sharp corner on x / y), children.
+Keyboard: with comment mode on, Enter on a focused item inside places the pin at the item's top-left corner. Entering comment mode is
+announced. The comment button in the entity header (CommentButton) switches the mode, as on a canvas.
+`function CommentLayer({ active, onActiveChange, onPlace, pins = [], children, className, style, ...rest })`
+
+### commentCursor
+**Tier:** Pattern helper
+SCOPE (owner Dec 17): comments act the same on every screen, canvas or not: comment mode, click a spot, a pin is placed there, the
+same thread and panel. CM-P12 (Dec 17): CanvasBackground commentMode does the same on a canvas, in world coordinates.
+commentCursor(): the CSS cursor for comment mode, the kit's cursor-comment art with its point (bottom start corner, where the pin's
+sharp corner lands) as the hotspot; crosshair if the icon set isn't loaded.
+`function commentCursor()`
 
 ## patterns-cooper
 
@@ -2488,10 +2531,10 @@ Streaming → Answered; Stop interrupts (keeps the user message; partial answer 
 Props: size / defaultSize / onSizeChange ('closed'|'bar'|'compact'|'full'), mode / defaultMode ('voice'|'text'),
 messages / defaultMessages / onMessagesChange ([{ id, role:'user'|'cooper', text, status, ... }]), answer(q) → answer data
 (default canned answers), prompts (empty-state chips in the full panel), renderPanel (wrap the full panel, e.g. with HistoryPanel),
-onHistory, historyOpen, speed (ms per streamed word, default 40; 0 = instant), position {right,bottom} for bar/compact (default: --cooper-compact-end / --cooper-compact-bottom),
-fullInset (space around the full panel; default the page margin, the same inset as Explore's map tools, rule 13.3; Nov 20), title / defaultTitle / onTitleChange, onNewChat,
+onHistory, historyOpen, speed (ms per streamed word, default 40; 0 = instant), position {right,bottom} for bar/compact (default: --cooper-compact-end / --cooper-compact-bottom, 16 each: CP-P15),
+fullInset (space around the full panel; default --space-400, 16: CP-P15 C, owner Dec 17, the same 16 as the bar and the floating window; was the page margin), title / defaultTitle / onTitleChange, onNewChat,
 apiRef receives { send(question), setSize(size) } — e.g. context-bar prompt chips send straight into the chat.
-`function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultMode = 'voice', onModeChange, messages, defaultMessages = [], onMessagesChange, answer, prompts = ['Highlight all my transformers for me in this area', 'I want to explore flood risks along the coast', 'What happens if I don’t act?'], onHistory, historyOpen, renderPanel, speed = 40, position /* ltr: prop keys {right, bottom}; applied as inset-inline-end */, fullInset = 'var(--layout-float-inset)', title, defaultTitle = 'New chat', onTitleChange, onNewChat, apiRef, className })`
+`function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultMode = 'voice', onModeChange, messages, defaultMessages = [], onMessagesChange, answer, prompts = ['Highlight all my transformers for me in this area', 'I want to explore flood risks along the coast', 'What happens if I don’t act?'], onHistory, historyOpen, renderPanel, speed = 40, position /* ltr: prop keys {right, bottom}; applied as inset-inline-end */, fullInset = 'var(--space-400)', title, defaultTitle = 'New chat', onTitleChange, onNewChat, apiRef, className })`
 
 ## patterns-documents
 
@@ -2501,7 +2544,7 @@ Examples (read before using any component below — shows the data shapes props 
 **Tier:** Component
 **In handovers:** placed 2,394× (Explore, Build, Command) · usual: higlight no 100% · size xs 74% · status success 78% · type te 83% · Icon false 100%
 ------------------------------------------------------------------------------------------ 
-Figma: map-pin-dot (key d2686af3…; Patterns copy 12:107153, Figma set name "dot-pin").
+Figma: map-pin-dot (; Patterns copy 12:107153, Figma set name "dot-pin").
 A round status marker: counts on clusters (text) or a status glyph (icon) at map points.
 Props: size l (32) | m (24) | s (16) | xs (8), status danger|warning|neutral (C1 word; Nov 24: the map only flags risk, red high,
 yellow medium, grey low; old-name aliases: error draws danger, success and info draw neutral),
@@ -2514,7 +2557,7 @@ scale (the transform scale of a scaled map preview the pin sits in, default 1): 
 ### MapPinDefect
 **Tier:** Component
 **In handovers:** placed 57× (Command) · usual: Type cyclone 100%
-Figma: map-pin-defect (key 91cf9e42…; Patterns copy 12:106855, set name "Defect").
+Figma: map-pin-defect (; Patterns copy 12:106855, set name "Defect").
 A weather/hazard defect at a point. Props: type cyclone|flood|heat|storm (icon map-risk-<type>),
 state confirmed (red) | unconfirmed (amber) | monitoring (green), label, onClick (renders a button).
 `function MapPinDefect({ type = 'cyclone', state = 'confirmed', label, onClick, className, ...rest })`
@@ -2522,7 +2565,7 @@ state confirmed (red) | unconfirmed (amber) | monitoring (green), label, onClick
 ### MapPinFlow
 **Tier:** Component
 **In handovers:** placed 1,513× (Explore, Build) · usual: Type default 96%
-Figma: Electric Flow Direction Indicator (key a6c2010c…; Patterns copy 12:107306) — "map-pin-flow".
+Figma: Electric Flow Direction Indicator (; Patterns copy 12:107306) — "map-pin-flow".
 The small arrowhead drawn along a circuit to show the direction power flows. Props: type default|error,
 rotate (degrees; the arrow points right at 0), label.
 `function MapPinFlow({ type = 'default', rotate = 0, label = 'Flow direction', className, style, ...rest })`
@@ -2530,7 +2573,7 @@ rotate (degrees; the arrow points right at 0), label.
 ### MapPinPole
 **Tier:** Component
 **In handovers:** placed 1,948× (Explore, Build, Command) · usual: Symbol pin 89%
-Figma: map-pin-pole (key b548a660…; Patterns copy 12:107120, set name "Pole").
+Figma: map-pin-pole (; Patterns copy 12:107120, set name "Pole").
 A labelled asset on a circuit: a symbol above a number / name label.
 Props: symbol pin|defect|dot|hierarchy-pin, number (Figma Number, the label), showNumber (default true),
 pin (Figma bool "Pin": false hides the symbol — numbered poles along a route), selected / defaultSelected / onSelectedChange,
@@ -2543,7 +2586,7 @@ defect = MapPinDefect props (symbol=defect), state default|selected (forced, gal
 **Tier:** Component
 **In handovers:** placed 3,190× (Plan, Build) · usual: color 5 87%
 ------------------------------------------------------------------------------------------ 
-Figma: bar-chart-item (key 44fcce06…; Patterns copy 12:107849). One filled segment of a bar chart.
+Figma: bar-chart-item (; Patterns copy 12:107849). One filled segment of a bar chart.
 Props: color 1–12 (the categorical slot, 2.0.6 D8: one measure = slot 1; a colour per bar only for meaning or one highlight), fill (a data-viz
 colour token — overrides color; the label ink is measured on it either way, owner Dec 11), number (Figma bool, show the label, default true), children = label (default "40%").
 A label that doesn't fit its segment is dropped, never cut (rule 10.11, rule 2.12; final check A11Y H9): it stays for screen readers, and
@@ -2555,7 +2598,7 @@ widths follow the data. The fit is checked against the padded room (--bar-pad), 
 ### VerticalBarChartItem
 **Tier:** Component
 **In handovers:** placed 15× (Value) · usual: state=default-1 (40%)
-Figma: vertical-bar-chart-item (key c06b1d19…; Patterns copy 12:107877). A stacked column of bar-chart-items
+Figma: vertical-bar-chart-item (; Patterns copy 12:107877). A stacked column of bar-chart-items
 (2px gap and padding). Figma default-1 / default-2 are sample stacks; active adds the selected ring (page-coloured ring gap + white; not focus, rule 7.3).
 Props: segments = [{ value, color, fill, label }] top → bottom (heights ∝ value; label shown when given),
 value = column total as a share of `max` (height of the filled part; default: full), max, height (default 200), width (104),
@@ -2617,8 +2660,8 @@ Pattern: DocumentsFeedback — top-right stack under the page header (place it i
 Errors = an error ToastNotification (A17, Dec 9: status="error", the icon before the title; was an error Alert floating in the stack); they keep role=alert,
 don't auto-dismiss and close on ✕ or on the user's next action.
 "Several files, some rejected" adds "See details" (a modal listing each rejected file and why).
-Removal = snackbar-organism "Document removed" + Undo through IFS.toast: the one toast timing (rule 14.12: at least
-10 s, then until the next command; hover / focus hold it), announced once, and it replaces any other action toast; ✕ dismisses.
+Removal = a Snackbar "Document removed" + Undo through IFS.snackbar (TOAST-P, Dec 17: the result of the person's own action, bottom
+centre): the one timing (rule 14.12: at least 10 s, then until the next command; hover / focus hold it), announced once; only the latest shows.
 Props: controller, top (px from the window top; default = the bottom of the page or Explore header, IFS.floatTop()). C3: one place with the toast stack.
 `function DocumentsFeedback({ controller: c, top })`
 
@@ -2667,24 +2710,32 @@ empty (true → "Peer benchmark isn't available" empty state; no action — noth
 emptyHeading / emptyBody to override the copy.
 `function PeerBenchmark({ description, summary = [], scope, empty, emptyHeading = 'Peer benchmark isn’t available', emptyBody = 'There are too few comparable ideas to compare fairly. Cooper won’t show a benchmark it can’t stand behind.', className, ...rest })`
 
+### EvidenceChainPanel
+**Tier:** Pattern helper
+`function EvidenceChainPanel({ open, defaultOpen = true, onOpenChange, value = 87, thresholds = [70, 90], tab, defaultTab = 'rationale', onTabChange, rationale = [], benchmark, title = 'Evidence chain', className, style })`
+
 ### EvidenceChainDrawer
 **Tier:** Pattern helper
 ------------------------------------------------------------------------------------------ 
 Figma: drawer-organism "Evidence chain" (Patterns 31:76682; same content in modal-organism 297:76633 on the empty-state frames).
-The floating drawer that shows the sources and reasoning steps behind one Cooper value (glass box).
-Header "Evidence chain" + ✕; content: EvidenceStrength (no title; captions <70% Reject · {value}% Review · >90% Approve),
+The sources and reasoning steps behind one Cooper value (glass box). Two shells, one content (DRAWER-STD, owner Dec 17):
+  EvidenceChainPanel   the docked panel (AppShell push panel, the page reflows beside it; one right panel at a time, rule 3.18): it takes
+                       the place of the panel it was opened from (Readiness, a form's side panel). Everywhere except the map and the canvas.
+  EvidenceChainDrawer  the drawer, only on the spatial surfaces (map, canvas): on the canvas it opens beside the node details panel (CV-P16 B).
+Header "Evidence chain" + ✕; content: EvidenceStrength (no title; captions <70% Low · {value}% Medium · >90% High, WF-P1),
 SegmentedControl M Rationale | Peer benchmark, then the tab:
   Rationale = EvidenceSection list (`rationale` = [{ title, items: [SourceCard props] }]) — never empty;
   Peer benchmark = PeerBenchmark props (`benchmark`; null/{ empty: true} → empty state, tab stays selectable).
-Props: open / defaultOpen / onOpenChange (✕ and Esc close), value (confidence %), thresholds,
-tab / defaultTab ('rationale') / onTabChange, title, floating (slide-in animation), className, style.
-Placement is the screen's job: it floats top-end, one --layout-float-inset in (C4, Nov 23: the page margin, below the header; components.md Evidence rule 2).
+Props (both): open / defaultOpen / onOpenChange (✕ and Esc close), value (confidence %), thresholds,
+tab / defaultTab ('rationale') / onTabChange, rationale, benchmark, title, className, style. Drawer only: floating (slide-in animation);
+placement is the screen's job: it floats top-end, one --layout-float-inset in (C4, Nov 23: the page margin, below the header; components.md Evidence rule 2).
 `function EvidenceChainDrawer({ open, defaultOpen = true, onOpenChange, value = 87, thresholds = [70, 90], tab, defaultTab = 'rationale', onTabChange, rationale = [], benchmark, title = 'Evidence chain', floating = true, className, style })`
 
 ### evidenceZone
 **Tier:** Pattern helper
 ------------------------------------------------------------------------------------------ 
-Confidence zones (Figma dev note 31:79279): <70 % Reject, 70–90 % Review, >90 % Approve. Boundaries follow EvidenceStrength
+Confidence zones (Figma dev note 31:79279): <70 % Reject, 70–90 % Review, >90 % Approve; labelled Low / Medium / High confidence since
+WF-P1 (owner Dec 17: the bar says how sure Cooper is, not a decision). zone ids stay reject / review / approve for code. Boundaries follow EvidenceStrength
 (value < 70 reject, 70 to 90 review, over 90 approve; exactly 90 is Review) so the bar and the behaviour never disagree. Returns { zone, label, autoApply, behaviour } for a value. Thresholds are the EvidenceStrength defaults.
 `function evidenceZone(value, thresholds = [70, 90])`
 
@@ -2700,7 +2751,7 @@ Examples (read before using any component below — shows the data shapes props 
 ### HomeRowCard
 **Tier:** Component
 **In handovers:** placed 164× (Command) · usual: Type secondary 84%
-Figma: home-row-card-organism (key c497ce96…; Patterns copy 244:117301). One ranked item on the Home list.
+Figma: home-row-card-organism (; Patterns copy 244:117301). One ranked item on the Home list.
 Type=Primary (132 tall at every density: the top item; copper→white gradient stroke, metrics under the text, media on the right) |
 Secondary (80 tall at every density: metrics in their own columns). State Default | Hover | Loading | Focus.
 Props: type primary|secondary, rank (counter-atom S), title, badge (label → badge-atom White S), description,
@@ -2799,10 +2850,14 @@ J-1 (owner Dec 14): this is IFS.Search cooper. SmartSearch is a deprecated alias
 ───────────────────────────── search-modal ─────────────────────────────
 Figma: search-modal (d983e4df9bce16881c039833e232fa5916931330) — the suggestion list under the smart search.
 Props: title (default "Suggested questions"), items = strings or { label, type, query } or results { label, code, description, icon, status }
-(the two-line result row, F-7 A, owner Dec 16; href: the row is a real link, CO-11), activeIndex, onSelect(label, index, event), maxHeight (Figma scroll bar 248), id (listbox id for aria-controls),
+(the two-line result row, F-7 A, owner Dec 16; href: the row is a real link, CO-11; query: bold the match, F2), activeIndex, onSelect(label, index, event), maxHeight (Figma scroll bar 248), id (listbox id for aria-controls; options get `${id}-opt-${i}`), optionId(i), group, query,
 inline (F-8 A, owner Dec 16): in flow, filling its container with no frame, fill or glass of its own, e.g. the result groups of a global search
 inside a Popover (was a 462 framed box, so screens took the frame off from outside). Without inline it is the framed list under Search cooper.
-`function SearchModal({ title = 'Suggested questions', items = [], activeIndex = -1, onSelect, maxHeight = 248, inline, id, className, style })`
+Combobox pattern (F3F4 A, owner Dec 17; WAI-ARIA combobox): the options are never tab stops (tabIndex -1); the field keeps focus and
+moves the active option with ↑ ↓, naming it with aria-activedescendant = optionId(i) (default `${id}-opt-${i}`, so give each list an id).
+group: the list is one group (role="group", named by its title) inside a listbox the screen draws around several groups, e.g. the
+global search's result groups (one listbox, one tab stop). query (F2): bold the typed words in every result name (or per item: query).
+`function SearchModal({ title = 'Suggested questions', items = [], activeIndex = -1, onSelect, maxHeight = 248, inline, id, optionId, group, query, className, style })`
 
 ### SearchCard
 **Tier:** Component
@@ -2816,6 +2871,9 @@ record's ID after the name on line 1 (text softer), icon = a 16 type icon at the
 Each line ends in an ellipsis on its own, so the name is never squeezed by the detail.
 href (CO-11, owner Dec 17): a result that opens a record page is a real link (<a role="option" href>): a left click opens it, a right click
 gives the browser's link menu; onClick still runs (a screen can preventDefault on a plain click to route itself).
+query (F2 A, owner Dec 17) on a result row: the parts of the name that match the typed words are semibold (.ifs-search-card__match,
+rule 2.8 exception), all in the text colour. Every typed word, longest first; a one-letter word matches only the start of a word
+("A" bolds the A in "North substation A", not every a); longer words match anywhere. Only a plain-text name is marked.
 `function SearchCard({ type = 'suggest', query, children, description, code, icon, status, active, state, href, className, ...rest })`
 
 ### FollowButton
@@ -2881,13 +2939,14 @@ Props: children = full text (string), mode end|middle|start|wrap|segment (a tabl
 ───────────────────────────── Table toolbar ─────────────────────────────
 The bar above the table (Figma table-card "Frame" row, 40px): filter (SegmentedControl M with counts inside a table card,
 or Tabs with counts on library pages), search (IFS.Search cooper), onConfigure → divider + Tertiary S icon-button system-filter-settings
-(opens the column settings). Props: filter, search, onConfigure, configureLabel, actions (extra nodes before the divider).
-`function TableToolbar({ filter, search, onConfigure, configureLabel = 'Table configuration', actions, className })`
+(opens the column settings). Props: filter, search, onConfigure, configureLabel, actions (extra nodes before the divider),
+configure (node: replaces the settings button after the divider; DataTable passes its Columns popover, DRAWER-STD).
+`function TableToolbar({ filter, search, onConfigure, configure, configureLabel = 'Table configuration', actions, className })`
 
 ### ColumnSettings
 **Tier:** Pattern helper
 ───────────────────────────── Column settings ─────────────────────────────
-Content of the "Columns" drawer (Figma Table configuration): Cooper search for a column by description, "Shown in table"
+Content of the "Columns" popover (Figma Table configuration; DRAWER-STD, owner Dec 17: a popover under the settings button, was a drawer): Cooper search for a column by description, "Shown in table"
 (drag to reorder, eye to hide — the column hides at once but stays listed), "Suggested by Cooper" (+ adds the column).
 Props: columns [{ key, title, hidden }] in table order, onChange(columns), suggestions [{ key, title }], onAdd(suggestion),
 searchSuggestions (strings for the Cooper search list), findColumn(query) → Promise|array of suggestions (default: title match).
@@ -2923,7 +2982,7 @@ Props:
   collaboration: handled by columns with render → CollaborationBadge.
   editable (column, F-11 B, owner Dec 16) = Table's editable cells (Enter or double-click edits, Enter or blur saves, Esc cancels); the saved
     value goes into the rows (onRowsChange) and onCellEdit(row, key, value). Don't make the name column editable: it renames by double-click.
-  configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns drawer (Backlog scope, F-16 A, owner Dec 16: not on launch screens),
+  configurable { suggestions: [{ key, title, ...column, value(row) }] } → toolbar settings button + Columns popover under it (DRAWER-STD, owner Dec 17: was a drawer) (Backlog scope, F-16 A, owner Dec 16: not on launch screens),
   title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),
   K4 (owner Dec 15): passed through to Table as they are: expandable (+ childrenKey, expanded, defaultExpanded, onExpandedChange, expandLabel),
     stickyHeader (the rows scroll under the header inside maxHeight, default 600), groupBy, groupInfo, groupOrder, headerPerGroup,
@@ -2957,7 +3016,7 @@ solutions → "Solutions" list; upload / answer → the action buttons; okay →
 status = { applied (solution id), answer (text), file (name), uploading, viewed } — any of the first four (or viewed)
 resolves the issue. gates = [{ id, label }] for the readiness rows; an issue with `gate` counts against that gate.
 Returns state + actions; pass it as `controller` to the components below.
-`function useIssueReport({ issues = [], kinds = CONFIDENCE_KINDS, gates = [], defaultKind, uploadDelay = 1200, onResolvedAll } = {})`
+`function useIssueReport({ issues: given = [], kinds = CONFIDENCE_KINDS, gates = [], defaultKind, uploadDelay = 1200, onResolvedAll } = {})`
 
 ### IssueSolution
 **Tier:** Pattern helper
@@ -3004,31 +3063,48 @@ Pattern helper: approval-readiness gates — built from ProgressRing, Status (ki
 
 ### SystemConfidence
 **Tier:** Pattern helper
-Pattern helper: System Confidence panel — built from Panel, ContentCard, ConfidenceGates, IssueKindSwitch, IssueNavigator. Patterns (30:72985) — the author's right-hand panel on Review screens: approval readiness
-(gates) and the open questions / warnings to walk through. Panel (sidebar-organism) holding one content card.
-Props: controller, title, expanded / defaultExpanded / onExpandedChange (collapsed → 48px rail with status dot),
-onEvidence (round Cooper button), accept (upload types).
-`function SystemConfidence({ controller: c, title = 'System confidence', expanded, defaultExpanded = true, onExpandedChange, onEvidence, accept, className, style })`
+`function SystemConfidence(props) { trWarn('SystemConfidence', 'check'); return <SystemConfidenceImpl {...props} />; }`
 
 ### TraceReport
 **Tier:** Pattern helper
-Pattern helper: Trace Report — built from Drawer / Panel, IssueKindSwitch, IssueNavigator, Button. Patterns (12:176606 drawer, 12:176205 sidebar) — appears after a change the system considers
-incorrect. type drawer = floating drawer-organism over a canvas (collapse only, never closes); sidebar = Panel (collapse
-to rail). onUndo adds the footer "Undo" (Tertiary L) that reverts the change. Closes itself: the parent unmounts it when
-controller.allResolved (use useIssueReport onResolvedAll).
-Props: controller, type drawer|sidebar, title, expanded / defaultExpanded / onExpandedChange, onUndo, accept, className, style.
-`function TraceReport({ controller: c, type = 'drawer', title = 'Trace report', expanded, defaultExpanded = true, onExpandedChange, onUndo, accept, className, style })`
+`function TraceReport(props) { trWarn('TraceReport', 'change'); return <TraceReportImpl {...props} />; }`
+
+### ReadinessPanel
+**Tier:** Pattern helper
+───────────────────────────── ReadinessPanel ─────────────────────────────
+WF-P1 (owner Dec 17, the owner's own option): System confidence, Trace report and Readiness evaluation are ONE component, the Readiness
+panel: is this entity ready to move on, and can it be trusted? The Evidence chain stays its own surface. Variants:
+  check  (author)   the readiness summary (%, gates), then the questions to answer to move on (was SystemConfidence)
+  change (author)   no summary: the questions a change raised, with Undo (was TraceReport); a docked panel (DRAWER-STD, owner Dec 17; type drawer = the
+                    old floating drawer, deprecated, warns once)
+  review (reviewer) the same readiness summary, then impact, Cooper's recommendation and the decision (was ReadinessEvaluation): summary,
+                    readiness, checks, sections, openSections / defaultOpenSections / onOpenSectionsChange
+title names the entity, not the step: entity "Investment" → "Investment readiness" ("Plan readiness" for a portfolio, "Asset readiness" on a
+map). The next step (approval, optimization) is content, not a variant. Shared parts: the readiness summary (ConfidenceGates, readinessLabel,
+default "Readiness") and the question card (IssueNavigator; one word "question", severity blocking / warning / gap: READINESS_KINDS).
+Props: variant check | change | review, entity, title, controller (check, change: useIssueReport), readinessLabel, expanded / defaultExpanded /
+onExpandedChange, onEvidence (check, review), onUndo, type (change), accept, dot (review: the collapsed rail's status dot), className, style,
+and the review props above.
+SystemConfidence, TraceReport and ReadinessEvaluation still work until 3.0 and warn once.
+`function ReadinessPanel({ variant = 'check', entity, title, readinessLabel = 'Readiness', controller, type, expanded, defaultExpanded = true, onExpandedChange, onEvidence, onUndo, accept, dot, summary, readiness, checks, sections, openSections, defaultOpenSections, onOpenSectionsChange, className, style })`
 
 ### CONFIDENCE_KINDS
 **Tier:** Pattern helper
 ------------------------------------------------------------------------------------------ 
 Default issue kinds. value = issue.kind; indicator = Indicator type in the readiness rows; progress = word after the
 percentage in the pager ("resolved" for issues that need a fix, "reviewed" for read-and-acknowledge ones, matching **Mark as reviewed**).
-`const CONFIDENCE_KINDS = [ { value: 'question', label: 'Open questions', indicator: 'red', tooltip: 'Errors', progress: 'resolved', dot: 'error' }, { value: 'warning', label: 'Warnings', indicator: 'orange', tooltip: 'Warnings', progress: 'reviewed', dot: 'warning' }, ]; const TRACE_KINDS = [ { value: 'error', label: 'Errors', indicator: 'red', tooltip: 'Errors', progress: 'resolved', dot: 'error' }, { value: 'warning', label: 'Warnings', indicator: 'orange', tooltip: 'Warnings', progress: 'resolved', dot: 'warning' }, { value: 'note', label: 'Notes', indicator: 'gray', tooltip: 'Notes', progress: 'reviewed' }, ];  const isDone = s => !!(s && (s.applied || s.answer || s.file || s.viewed)); `
+`const CONFIDENCE_KINDS = [ { value: 'question', label: 'Open questions', indicator: 'red', tooltip: 'Errors', progress: 'resolved', dot: 'error' }, { value: 'warning', label: 'Warnings', indicator: 'orange', tooltip: 'Warnings', progress: 'reviewed', dot: 'warning' }, ]; const TRACE_KINDS = [ { value: 'error', label: 'Errors', indicator: 'red', tooltip: 'Errors', progress: 'resolved', dot: 'error' }, { value: 'warning', label: 'Warnings', indicator: 'orange', tooltip: 'Warnings', progress: 'resolved', dot: 'warning' }, { value: 'note', label: 'Notes', indicator: 'gray', tooltip: 'Notes', progress: 'reviewed' }, ];  // WF-P1 (owner Dec 17): one word for a finding on every readiness surface, a "question", with a severity: blocking (must be answered to // move on), warning (should be checked), gap (missing information). READINESS_KINDS is the ReadinessPanel default; issues whose kind uses`
 
 ### TRACE_KINDS
 **Tier:** Pattern helper
-`const TRACE_KINDS = [ { value: 'error', label: 'Errors', indicator: 'red', tooltip: 'Errors', progress: 'resolved', dot: 'error' }, { value: 'warning', label: 'Warnings', indicator: 'orange', tooltip: 'Warnings', progress: 'resolved', dot: 'warning' }, { value: 'note', label: 'Notes', indicator: 'gray', tooltip: 'Notes', progress: 'reviewed' }, ];  const isDone = s => !!(s && (s.applied || s.answer || s.file || s.viewed));  // Pattern helper: issue-report state hook — built on React state (no Figma component). Controller for both panels. Issues: [{ id, kind, title, description, gate, solutions: [{ id, title, description, // recommended }], upload, answer, okay, status }]. The card layout follows the data (Figma "the system decides"): // solutions → "Solutions" list; upload / answer → the action buttons; okay → a single **Mark as reviewed** button (acknowledges a non-blocking warning or n`
+`const TRACE_KINDS = [ { value: 'error', label: 'Errors', indicator: 'red', tooltip: 'Errors', progress: 'resolved', dot: 'error' }, { value: 'warning', label: 'Warnings', indicator: 'orange', tooltip: 'Warnings', progress: 'resolved', dot: 'warning' }, { value: 'note', label: 'Notes', indicator: 'gray', tooltip: 'Notes', progress: 'reviewed' }, ];  // WF-P1 (owner Dec 17): one word for a finding on every readiness surface, a "question", with a severity: blocking (must be answered to // move on), warning (should be checked), gap (missing information). READINESS_KINDS is the ReadinessPanel default; issues whose kind uses // the older words keep working (question / error → blocking, note → gap). const READINESS_KINDS = [ { value: 'blocking', label: 'Blocking', indicator: 'red', tooltip: 'Blocking questions', progress: 'resolved', dot: 'error' }, { value: 'warning', label: 'Warnings', indica`
+
+### READINESS_KINDS
+**Tier:** Pattern helper
+WF-P1 (owner Dec 17): one word for a finding on every readiness surface, a "question", with a severity: blocking (must be answered to
+move on), warning (should be checked), gap (missing information). READINESS_KINDS is the ReadinessPanel default; issues whose kind uses
+the older words keep working (question / error → blocking, note → gap).
+`const READINESS_KINDS = [ { value: 'blocking', label: 'Blocking', indicator: 'red', tooltip: 'Blocking questions', progress: 'resolved', dot: 'error' }, { value: 'warning', label: 'Warnings', indicator: 'orange', tooltip: 'Warnings', progress: 'reviewed', dot: 'warning' }, { value: 'gap', label: 'Gaps', indicator: 'gray', tooltip: 'Gaps', progress: 'reviewed' }, ]; const READINESS_ALIAS = { question: 'blocking', error: 'blocking', note: 'gap', blocking: 'question', gap: 'note' }; const isDone = s => !!(s && (s.applied || s.answer || s.file || s.viewed));  // Pattern helper: issue-report state hook — built on React state (no Figma component). Controller for both panels. Issues: [{ id, kind, title, description, gate, solutions: [{ id, title, description, // recommended }], upload, answer, okay, status }]. The card layout follows the data (Figma "the system decides"): // solutions → "Soluti`
 
 ## patterns-widget-builder
 
@@ -3043,17 +3119,19 @@ Examples (read before using any component below — shows the data shapes props 
 **Tier:** Component
 **In handovers:** only inside other components (38×); don't place on its own
 ------------------------------------------------------------------------------------------ 
-Figma: preview-widget-card-organism (key c30262b5a98acb4175dc9c5a891d9198ce782de6; Patterns copy 331:492728)
+Figma: preview-widget-card-organism (; Patterns copy 331:492728)
 The thumbnail inside a widget card: a 7px sentence-case heading over a skeleton of the chart the widget adds.
 Figma draws the skeleton as a raster image; here it is drawn with blank blocks (no data, never focusable).
 Props: type strategic-objectives | framework-coverage | portfolio | investment-value, title (heading; defaults per type).
+The type keys stay as they are (Figma Number=1…4); the default headings are neutral (NEUTRAL, owner Dec 17): pass title for the real one.
+The entity word comes from the organisation setting (IFS.term, USER-SETTINGS row 15: investment, or project), so these are built at render.
 `function PreviewWidgetCard({ type = 'strategic-objectives', title, className, ...rest })`
 
 ### WidgetCard
 **Tier:** Component
 **In handovers:** placed 38× (Build, Value) · usual: Number 1 100%
 ------------------------------------------------------------------------------------------ 
-Figma: widget-card-organism (key 7e67813d92e4e29cec4c7b5b790211a2cdcf1531; Patterns copy 331:492745)
+Figma: widget-card-organism (; Patterns copy 331:492745)
 One entry in the Widgets drawer: title, description, "+ Add" (Secondary S) and a preview.
 Figma Number=1…4 picks the preview (PreviewWidgetCard type); State=Drag is the card lifted under the cursor.
 CARD-WIDGET B (owner Dec 17): with onGrab (a card you can grab) it takes the card set: hover fill + hover edge, pressed fill (state hover|pressed in the gallery).
@@ -3066,7 +3144,7 @@ state default | drag, badge (Badge props; Figma badge-atom, hidden by default), 
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 ------------------------------------------------------------------------------------------ 
-Figma: resize-handle (key 190c6106f062702dcf8eefb3cab150c14bc6d4ed; Patterns copy 413:44028)
+Figma: resize-handle (; Patterns copy 413:44028)
 "Arrows show only the directions that are still possible" (Figma description).
 Props: arrows both | right | left (Figma Both / Right only / Left only), none (no arrows: dragging, or nothing possible).
 22×64: a 3px white/500 bar with the arrows centred on it.
@@ -3076,7 +3154,7 @@ Props: arrows both | right | left (Figma Both / Right only / Left only), none (n
 **Tier:** Component
 **In handovers:** placed 4× (Build) · usual: Property 1=Default (100%)
 ------------------------------------------------------------------------------------------ 
-Figma: drop-indicator-atom (key f78ffb9697f561fefbb73cd30090fb5e9adc8501; Patterns copy 413:43575)
+Figma: drop-indicator-atom (; Patterns copy 413:43575)
 The thin purple line that marks where a dragged widget would land: a 4px ring + 1px line (--color-border-accent-purple).
 Props: orientation horizontal (between rows → new row; Figma's only variant) | vertical (inside a row → insert; the
 pattern notes ask for it — drawn as the same atom turned 90°).
@@ -3099,7 +3177,10 @@ widget ⋮ menu. Figma draws widgets as content-card-organism (Size M) with this
 Props: title, children (body), state hover | drag | ghost (forced), menu = [{ label, icon, onClick, disabled, items }],
 onEditWithCooper, onCooper, grabProps (spread on the ⋮⋮ handle), bare (body has no padding — kit charts bring their own; a single
 component child gets `bare` too, so a kit chart drops its own frame and header: DataVizCard bare).
-`function WidgetFrame({ title, children, state, menu, onEditWithCooper, onCooper, grabProps, bare, className, style, ...rest })`
+cooper (WB-P15 A, owner Dec 17): set it when Cooper has just made or changed this widget (true, or any value that changes with each
+change, e.g. a counter or time stamp): the Cooper ring (--color-cooper-border at --border-width-emphasis, the same signal as Cooper on
+canvas cards) shows for 5 s, then fades; a new value starts it again. Reduced motion: no fade.
+`function WidgetFrame({ title, children, state, menu, onEditWithCooper, onCooper, grabProps, bare, cooper, className, style, ...rest })`
 
 ### WidgetBoard
 **Tier:** Pattern helper
@@ -3107,27 +3188,32 @@ component child gets `bare` too, so a kit chart drops its own frame and header: 
 Pattern: WidgetBoard — widgets on a 3-column grid in rows of 1–3, with the Widget Builder rules:
 Auto / Fill widths (1/3 · 1/2 · 2/3 · 3/3), same height in a row, resize by edge handles (snap, limits, reflow),
 drag & drop by ⋮⋮ (indicator line → drop zone after 300 ms, blocked rows with tooltips, Esc cancels), ⋮ menu
-(Move, Resize S/M/L, Share, Remove), toast with Undo. A dashboard is one untitled section; a report has many titled sections.
+(Move, Resize S/M/L, Share, Remove), snackbar with Undo (TOAST-P). A dashboard is one untitled section; a report has many titled sections.
 Props:
   value / defaultValue / onChange(layout) — layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] }
-  widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare } }
+  widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare, cooper } } (cooper: passed to WidgetFrame, the WB-P15 ring)
     render gets { state } and returns the widget body; `bare` = body brings its own padding (kit charts).
     kind 'metrics' renders render() without a frame (a stat-cards block: 3/3, no handle, not draggable).
   editable (Draft; default true: handles, ⋮⋮ and menus). During every drag both show at once: the raised ghost card follows
   the pointer (source faded to 30%) and the "Drop here to place" zone marks the current drop target.
-  moveMessage(widget) / removeMessage(widget) → toast title, onRemove(id), external = { id, kind, title, pointer } to drop
+  moveMessage(widget) / removeMessage(widget) → snackbar message, onRemove(id), external = { id, kind, title, pointer } to drop
   a widget that comes from outside (Widgets drawer), onExternalDrop(id, placed:boolean).
 Imperative-free: everything is state; undo restores the previous layout.
 `function WidgetBoard({ value, defaultValue, onChange, widgets, editable = true, moveMessage, removeMessage, onRemove, external, onExternalDrop, className, style })`
 
-### WidgetsDrawer
+### WidgetsPanel
 **Tier:** Pattern helper
 ------------------------------------------------------------------------------------------ 
-Pattern: WidgetsDrawer — "Widgets" side drawer: smart search (filters by title/description) + WidgetCard list.
-Each card can be added (+ Add) or dragged onto the board (the drawer steps aside while dragging).
-Props: open / onOpenChange, items = [{ id, title, description, preview, kind }], onAdd(item), onGrab(item, event),
-title (default "Widgets"), description, searching (forced "searching" state, gallery).
-`function WidgetsDrawer({ open, onOpenChange, items = [], onAdd, onGrab, title = 'Widgets', description = 'You can add or drag widgets below to your dashboards.', className, style })`
+Pattern: WidgetsPanel — the "Widgets" docked panel (DRAWER-STD, owner Dec 17: was a drawer; the AppShell push panel, the board reflows
+beside it, one right panel at a time, rule 3.18): smart search (filters by title/description) + WidgetCard list.
+Each card can be added (+ Add) or dragged onto the board. Put it in AppShell `panel`.
+Props: open / onOpenChange (✕ closes), items = [{ id, title, description, preview, kind }], onAdd(item), onGrab(item, event),
+title (default "Widgets"), description. WidgetsDrawer is the old name: works until 3.0 and warns once.
+`function WidgetsPanel({ open, onOpenChange, items = [], onAdd, onGrab, title = 'Widgets', description = 'You can add or drag widgets below to your dashboards.', className, style })`
+
+### WidgetsDrawer
+**Tier:** Pattern helper
+`function WidgetsDrawer(props)`
 
 ### widgetLayoutEngine
 **Tier:** Pattern helper
@@ -3141,7 +3227,7 @@ Examples (read before using any component below — shows the data shapes props 
 **Tier:** Component
 **In handovers:** placed 82× (Build, Value, Command, Explore, Plan) · usual: State=Default (54%)
 Figma: single-select-list-molecule (445715ff…, 153:62054) of single-select-list-atom (1e822b07…, 153:61939), Size S (32):
-4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 85; SP6 Nov 30, Q1 Dec 1), the solid level 2 edge --color-border-floating (Q2, Dec 1), --blur-80;
+4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 85 + white 8; SP6 Nov 30, Q1 Dec 1, S s1 Dec 17), the solid level 2 edge --color-border-floating (Q2, Dec 1), --blur-80;
 rows Body/M/regular in --color-text at rest, on hover and when picked (3-E4, owner Dec 8); hover = --color-state-menu-hover (Dark white 20, Light the normal hover).
 Menu is the one shared list (owner Dec 8): menu buttons open it; Select, MultiSelect and Combobox open the same list look (OptionList above), with the same
 option variants (1 line, or 2 lines with a description, the check on the first line: 3-E, 3-E5), group titles (12 bold capitals, 3-E2) and a divider before each new group.
@@ -3472,7 +3558,8 @@ hoverable); `active` shows it at once while true (keyboard focus on a field, the
 time (IFS.isTruncated for a cut-off value). Default side (owner Dec 10, FB-U1): above the anchor (type "bottom", arrow at the start), below
 it when there is no room; pass type="top" for below (a screen picks another side when the bubble would cover what people need to read).
 beside (SC-2, owner Dec 8): an element (or a function that returns it), such as the select list: the bubble sits beside it on its end
-side, level with the anchor, so it covers no other rows; with no room there it falls back to below / above. onBubbleHover(bool) tells a
+side, level with the anchor, so it covers no other rows; with no room there it falls back to below / above. besideStart (FIX P-21,
+Dec 17): with no room on the end side, try the start side before below / above (a vertical tool group at the window's end edge). onBubbleHover(bool) tells a
 host that tracks hover itself (listen={false}) when the pointer is on the bubble, so the bubble stays hoverable (WCAG 1.4.13).
 FB-6 (Figma refresh Dec 9): while shown, the anchored bubble adds its id to the anchor's aria-describedby (removed when it hides), except
 when its text is the anchor's accessible name already; describe={false} turns this off (IconButton: the tooltip is its label).
@@ -3496,7 +3583,9 @@ the status icon (16) ALWAYS shows (owner Dec 10, 6-A: error and warning must not
 deprecated until 3.0 (accepted and ignored), action = button label (Secondary S, owner Dec 10: never Primary, rule 14.2; absent = show-button off), onAction,
 closable (default false: no ✕, owner Dec 15, K3; rule 14.12: it stays until resolved) shows the close icon-button (Figma show-close-icon), onClose. Look K (J's tint and faint line + a soft glow outside) and the aligned layout (owner Dec 10); the status icon is 16 (owner Dec 10: 12
 looked too small). The classes stay .ifs-alert*.
-`function InlineNotification({ type: t = 'error', title, children, showIcon /* deprecated (owner Dec 10, 6-A): ignored, the icon always shows */, action, onAction, onClose, closable = false /* owner Dec 15, K3 */, className, ...rest })`
+secondaryAction (CO-P1 A, owner Dec 17) = a second button { label, onClick }, Tertiary S, after the Secondary one (e.g. an invitee on the
+read-only record: "Accept" Secondary + "Decline" Tertiary); only with action.
+`function InlineNotification({ type: t = 'error', title, children, showIcon /* deprecated (owner Dec 10, 6-A): ignored, the icon always shows */, action, onAction, secondaryAction, onClose, closable = false /* owner Dec 15, K3 */, className, ...rest })`
 
 ### Alert
 **Tier:** Component
@@ -3507,9 +3596,10 @@ Alert: the old name of InlineNotification (owner Dec 9, A17), deprecated until 3
 ### ToastNotification
 **Tier:** Component
 **In handovers:** placed 59× (Build, Value, Command, Explore) · usual: Property 1=primary (69%)
-Figma: snackbar-organism (3795:29459); renamed ToastNotification (owner Dec 10). IFS.Snackbar is a deprecated alias until 3.0.
-The toast notification (A17, owner Dec 9): the result of your own action (a title, e.g. "Optimization completed", an optional action
-such as Undo) or something done elsewhere or by someone else (avatar + title; when it closes by itself it stays in the tray as a NotificationCard).
+Figma: snackbar-organism (3795:29459); renamed ToastNotification (owner Dec 10). IFS.Snackbar is a new, separate component since TOAST-P
+(owner Dec 17: the result of the person's own action, one line, bottom centre; below); called with toast props it still renders this.
+The toast notification (A17, owner Dec 9; TOAST-P, Dec 17): a message from the system (a title, e.g. "Optimization completed", an optional action)
+or something done elsewhere or by someone else (avatar + title; when it closes by itself it stays in the tray as a NotificationCard).
 Props: title (Label/M/medium; no place or time), avatar = Avatar props (someone else's event; size m, 32),
 status warning|error (the status icon, 16, before the text; default none, no bar or glow: option A, muted),
 secondaryAction / primaryAction = { label, onClick } (both Secondary S since Dec 10: a notification never adds a Primary, rule 14.2;
@@ -3520,14 +3610,17 @@ progress = { value 0–100, valueText (e.g. "520 of 1,240", replaces the %), ind
 (its accessible name is the title; announced politely at 25 / 50 / 75 / 100 %), onCancel adds a Secondary S "Cancel" (cancelLabel) before
 any other action. Through IFS.toast it stays until the job ends (the page closes it or shows the result toast) or the user closes it;
 IFS.toast.update(id, { progress }) moves the bar.
-Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The ToastNotification has no live role of its own (G5): the
+Use IFS.toast({...same props, duration}) to show one top-end, beside (never on) an open end-side panel, drawer, popover or Cooper window (timing: rule 14.12). The ToastNotification has no live role of its own (G5): the
 message reaches screen readers through IFS.announce (the always-present live regions, rule 9.19), so it is never read twice or missed.
 `function ToastNotification({ title, children, avatar, status: s, secondaryAction, primaryAction, progress, onCancel, cancelLabel = 'Cancel', onClose, showClose = true, className, ...rest })`
 
 ### Snackbar
 **Tier:** Component
-Snackbar: the old name of ToastNotification (owner Dec 10), deprecated until 3.0 (warns once): use ToastNotification.
 `function Snackbar(props)`
+
+### snackbar
+**Tier:** Component
+`function surfSnackbar(opts = {})`
 
 ### toast
 **Tier:** Component
@@ -3550,8 +3643,9 @@ restart (FB-12): a changing value starts the timer again from the full time (IFS
 
 ### useSnackbar
 **Tier:** Component
-useSnackbar: the old name of useToast, kept as an alias.
-`function useSnackbar() { return useToast(); }`
+useSnackbar (TOAST-P, Dec 17): const show = useSnackbar(); show({ message: 'Widget removed', action: { label: 'Undo', onClick } }).
+It was the old name of useToast: called with toast props it still shows a toast notification (deprecated until 3.0).
+`function useSnackbar() { return surfSnackbar; }`
 
 ### useSnackbarTiming
 **Tier:** Component

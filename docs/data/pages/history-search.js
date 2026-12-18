@@ -3,11 +3,11 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const chats = [
-    { id: 'c1', title: 'Risk register review', time: 'Now', group: 'today' },
-    { id: 'c2', title: 'Substation upgrade risks', time: '6h ago', group: 'today' },
-    { id: 'c3', title: 'Asset risk by region', time: '2d ago', group: 'week' },
-    { id: 'c4', title: 'Q3 forecast review', time: '3d ago', group: 'week' },
-    { id: 'c5', title: 'Flood risk on the coast', time: 'Mar 20', group: 'earlier' },
+    { id: 'c1', title: 'Risk review', time: 'Now', group: 'today' },
+    { id: 'c2', title: 'Fleet renewal risks', time: '6h ago', group: 'today' },
+    { id: 'c3', title: 'Risk by department', time: '2d ago', group: 'week' },
+    { id: 'c4', title: 'Q3 budget review', time: '3d ago', group: 'week' },
+    { id: 'c5', title: 'Schedule risk on Data platform', time: 'Mar 20', group: 'earlier' },
   ];
   return {
     name: 'History search',

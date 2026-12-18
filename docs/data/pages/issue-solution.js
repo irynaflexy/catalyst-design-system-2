@@ -4,19 +4,19 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const noop = () => {};
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '22rem' } }, node);
-  const REC = { title: 'Rebalance all objective weights', description: 'Spread the weights so the total returns to 100%.', recommended: true };
-  const PLAIN = { title: 'Add without a weight', description: 'Save it as a draft and set the weight before publishing.' };
+  const REC = { title: 'Reduce the budget to the limit', description: 'Lower the budget so it matches the approved amount.', recommended: true };
+  const PLAIN = { title: 'Save without a budget', description: 'Save it as a draft and add the budget before approval.' };
   return {
     name: 'Issue solution',
     try: {
       render: () => wrap(h(I.IssueSolution, { ...REC, onSelect: noop })),
-      code: '<IFS.IssueSolution title="Rebalance all objective weights" description="Spread the weights so the total returns to 100%." recommended onSelect={…} />',
+      code: '<IFS.IssueSolution title="Reduce the budget to the limit" description="Lower the budget so it matches the approved amount." recommended onSelect={…} />',
     },
     rows: {
       variants: [
         { name: 'Recommended', code: 'recommended', text: 'Cooper’s pick, marked with the Cooper icon and colour.', render: () => wrap(h(I.IssueSolution, { ...REC, onSelect: noop })) },
         { name: 'Plain', text: 'Another way to fix the issue.', render: () => wrap(h(I.IssueSolution, { ...PLAIN, onSelect: noop })) },
-        { name: 'Title only', code: 'no description', text: 'When the title says it all.', render: () => wrap(h(I.IssueSolution, { title: 'Cap the corridor at 35%', onSelect: noop })) },
+        { name: 'Title only', code: 'no description', text: 'When the title says it all.', render: () => wrap(h(I.IssueSolution, { title: 'Cap the budget at $1.2M', onSelect: noop })) },
       ],
       states: [
         { name: 'Hover', code: 'state="hover"', text: 'The card is one click: it applies the fix.', render: () => wrap(h(I.IssueSolution, { ...PLAIN, onSelect: noop, state: 'hover' })) },

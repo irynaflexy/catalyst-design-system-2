@@ -738,7 +738,7 @@ function WidgetsPanel({ open, onOpenChange, items = [], onAdd, onGrab, title = '
 WidgetsPanel.panelMode = 'push'; // AppShell panel mode by job (Nov 19): used together with the whole page
 let wdWarned = false;
 function WidgetsDrawer(props) {
-  if (!wdWarned && typeof console !== 'undefined') { wdWarned = true; console.warn('[IFS] WidgetsDrawer is deprecated (2.1.1, DRAWER-STD; works until 3.0): use IFS.WidgetsPanel in AppShell panel.'); }
+  if (!wdWarned && typeof console !== 'undefined') { wdWarned = true; console.warn('[IFS] WidgetsDrawer is deprecated (2.1.2, DRAWER-STD; works until 3.0): use IFS.WidgetsPanel in AppShell panel.'); }
   return <WidgetsPanel {...props} />;
 }
 WidgetsDrawer.panelMode = 'push';

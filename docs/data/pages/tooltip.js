@@ -26,7 +26,7 @@ window.CATALYST_PAGE = (function () {
         { name: 'At the end', code: 'type="left"', text: 'The arrow is at the start; the bubble sits after the trigger.', render: () => pair({ type: 'left', content: 'Filter' }, 'end', 'system-filter', 'Filter') },
         { name: 'At the start', code: 'type="right"', text: 'The arrow is at the end; the bubble sits before the trigger.', render: () => pair({ type: 'right', content: 'Filter' }, 'start', 'system-filter', 'Filter') },
         { name: 'Arrow at a corner', code: 'arrow="left"', text: 'Lines the arrow up with a trigger near an edge.', render: () => h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--space-100)', padding: 'var(--space-300)', borderRadius: 'var(--radius-card)', background: 'var(--color-surface-raised)' } },
-          h(I.Tooltip, { inline: true, arrow: 'left', content: 'Search investments' }), h(I.IconButton, { icon: 'system-search', label: 'Search investments', type: 'secondary', tooltip: false })) },
+          h(I.Tooltip, { inline: true, arrow: 'left', content: 'Search projects' }), h(I.IconButton, { icon: 'system-search', label: 'Search projects', type: 'secondary', tooltip: false })) },
       ],
     },
   };

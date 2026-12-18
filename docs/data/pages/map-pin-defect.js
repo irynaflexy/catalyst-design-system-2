@@ -11,8 +11,8 @@ window.CATALYST_PAGE = (function () {
     rows: {
       variants: [
         { name: 'Cyclone', code: 'type="cyclone"', text: 'Cyclone damage. The default.', render: () => h(I.MapPinDefect, { label: 'Cyclone damage' }) },
-        { name: 'Flood', code: 'type="flood"', text: 'Flooding at the asset.', render: () => h(I.MapPinDefect, { type: 'flood', label: 'Flooding' }) },
-        { name: 'Heat', code: 'type="heat"', text: 'Heat stress on the asset.', render: () => h(I.MapPinDefect, { type: 'heat', label: 'Heat stress' }) },
+        { name: 'Flood', code: 'type="flood"', text: 'Flooding at this point.', render: () => h(I.MapPinDefect, { type: 'flood', label: 'Flooding' }) },
+        { name: 'Heat', code: 'type="heat"', text: 'Heat stress at this point.', render: () => h(I.MapPinDefect, { type: 'heat', label: 'Heat stress' }) },
         { name: 'Storm', code: 'type="storm"', text: 'Storm damage.', render: () => h(I.MapPinDefect, { type: 'storm', label: 'Storm damage' }) },
         { name: 'Confirmed', code: 'state="confirmed"', text: 'Checked on site, in red. The default.', render: () => h(I.MapPinDefect, { type: 'storm', label: 'Storm damage, confirmed' }) },
         { name: 'Unconfirmed', code: 'state="unconfirmed"', text: 'Reported but not yet checked, in amber.', render: () => h(I.MapPinDefect, { type: 'storm', state: 'unconfirmed', label: 'Storm damage, unconfirmed' }) },

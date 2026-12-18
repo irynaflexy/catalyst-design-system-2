@@ -1,5 +1,5 @@
 /* IconButton page spec (Dec 10 page format, as Button). Every visual is the real kit (IFS.IconButton). Icons and names from the
-   kit gallery and rule 14.15 ("Settings", "Filter", "More actions", "Lasso select"). The open state is MenuButton's page. */
+   kit gallery; labels (the tooltip and aria-label) name the action the icon shows (rule 14.15: "Settings", "Filter", "More actions", "Lasso select"; owner Dec 17). The open state is MenuButton's page. */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
@@ -17,14 +17,14 @@ window.CATALYST_PAGE = (function () {
         { prop: 'disabled', label: 'Disabled', kind: 'switch', default: false },
       ],
       render: (p, act) => B({ type: p.type, size: p.size, shape: p.circle ? 'circle' : undefined, loading: p.loading, disabled: p.disabled,
-        disabledReason: p.disabled ? 'Only portfolio owners can change the settings' : undefined, onClick: () => act('Pressed “Settings”') }),
+        disabledReason: p.disabled ? 'Only project owners can change the settings' : undefined, onClick: () => act('Pressed “Settings”') }),
       code: p => {
         const a = ['icon="system-settings"', 'label="Settings"'];
         if (p.type !== 'ghost') a.push(`type="${p.type}"`);
         if (p.size !== 's') a.push(`size="${p.size}"`);
         if (p.circle) a.push('shape="circle"');
         if (p.loading) a.push('loading');
-        if (p.disabled) a.push('disabled disabledReason="Only portfolio owners can change the settings"');
+        if (p.disabled) a.push('disabled disabledReason="Only project owners can change the settings"');
         return `<IFS.IconButton ${a.join(' ')} onClick={…} />`;
       },
     },
@@ -47,7 +47,7 @@ window.CATALYST_PAGE = (function () {
         { name: 'Hover', text: 'The kit’s hover layer (rule 7.1); a Ghost icon turns full colour.', render: t => B({ type: t, state: 'hover' }) },
         { name: 'Pressed', text: 'While held; quiet types soften the icon.', render: t => B({ type: t, state: 'pressed' }) },
         { name: 'Focus', text: 'One 2 px ring on the edge, keyboard only (rule 7.3); the tooltip shows at once.', render: t => B({ type: t, state: 'focus', tooltip: false }) },
-        { name: 'Disabled', text: 'Only with a reason: the tooltip gives the name and why (rule 9.10).', render: t => B({ type: t, disabled: true, disabledReason: 'Only portfolio owners can change the settings' }) },
+        { name: 'Disabled', text: 'Only with a reason: the tooltip gives the name and why (rule 9.10).', render: t => B({ type: t, disabled: true, disabledReason: 'Only project owners can change the settings' }) },
         { name: 'Loading', text: 'The loader takes the icon’s place.', render: t => B({ type: t, loading: true }) },
       ],
     },

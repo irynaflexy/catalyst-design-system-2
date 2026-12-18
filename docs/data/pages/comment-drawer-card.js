@@ -3,15 +3,15 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '24rem' } }, node);
-  const TEXT = 'Should the outage risk model use the 2026 failure data?';
-  const card = p => wrap(h(I.CommentDrawerCard, Object.assign({ type: 'read', number: '#42', place: 'Value models', name: 'Ana Ruiz', time: '2 days ago', avatar: { initials: 'AR', type: 'dark-pink' },
+  const TEXT = 'Can we move the start date to Q2?';
+  const card = p => wrap(h(I.CommentDrawerCard, Object.assign({ type: 'read', number: '#42', place: 'Budget', name: 'Alex Kim', time: '2 days ago', avatar: { initials: 'AK', type: 'dark-pink' },
     onResolve: () => {}, menu: [{ copy: true }] }, p), TEXT));
   return {
     name: 'CommentDrawerCard',
     rowsWide: true, // drawn at real size, full-width rows
     try: {
       render: () => card({ type: 'new', actionRequired: true, onClick: () => {} }),
-      code: '<IFS.CommentDrawerCard type="new" number="#42" place="Value models" name="Ana Ruiz" time="2 days ago" avatar={{ initials: \'AR\', type: \'dark-pink\' }} actionRequired onClick={…} onResolve={…}>…</IFS.CommentDrawerCard>',
+      code: '<IFS.CommentDrawerCard type="new" number="#42" place="Budget" name="Alex Kim" time="2 days ago" avatar={{ initials: \'AK\', type: \'dark-pink\' }} actionRequired onClick={…} onResolve={…}>…</IFS.CommentDrawerCard>',
     },
     rows: {
       variants: [

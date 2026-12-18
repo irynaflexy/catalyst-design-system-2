@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612171947">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
+<link rel="stylesheet" href="../assets/light.css?v=202612172354">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612171947">
-<link rel="stylesheet" href="../assets/components.css?v=202612171947">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
+<link rel="stylesheet" href="../assets/site.css?v=202612172354">
+<link rel="stylesheet" href="../assets/components.css?v=202612172354">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
 </head>
 <body data-root="../" data-page="tree" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">3 · Navigation</a></div>
     <h1>Tree</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.1)</span><span><code>IFS.Tree</code></span><span>Figma: navigation-panel-atom Type=Subtitle — section heading with optional &quot;</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Tree</code></span><span>Figma: navigation-panel-atom Type=Subtitle — section heading with optional &quot;</span></div>
     <p class="d-lead">Nested rows that open and close: the side nav pages and the Plan folder tree.</p>
     <div id="review-slot" data-component="Tree"></div>
   </header>
@@ -55,7 +55,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A tree anywhere: the side nav rows, the Plan folder tree, a tree in a panel or picker. Any depth; <code>icons</code> (folder icons, all or none per level: <code>true</code>, or an array by depth). Size: <code>s</code> (default, <code>--size-control-m</code> rows) everywhere; <code>m</code> (<code>--size-nav-row</code>) for a tree next to SideNav rows.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Folders, two variants: <b>no page of its own</b> (an item with <code>children</code> and no <code>href</code>): the whole row, caret included, is one button that opens and closes it; <b>its own page</b> (<code>children</code> + <code>href</code>): the name opens the page, only the caret opens and closes it.</li><li>States, caret, indent and guide line: <a href="../kit/guide/rules.html#r-7-1">rule 7.1</a> (nav rows). On a folder with its own page the caret is its own button, as tall as the row (<code>aria-expanded</code>, &quot;Expand {name}&quot; / &quot;Collapse {name}&quot;); the folder icon sits <code>--space-50</code> low to meet the label's visual centre. Keyboard: in navigation rows are links or buttons and carets are buttons (Tab order); <code>role=&quot;tree&quot;</code> gives the ARIA tree pattern for a data tree (one tab stop, ↑ ↓ move, → open / in, ← close / up, Home / End, Enter or Space picks).</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A tree anywhere: the side nav rows, a folder tree, a tree in a panel or picker. Any depth; <code>icons</code> (folder icons, all or none per level: <code>true</code>, or an array by depth). Size: <code>s</code> (default, <code>--size-control-m</code> rows) everywhere; <code>m</code> (<code>--size-nav-row</code>) for a tree next to SideNav rows.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Folders, two variants: <b>no page of its own</b> (an item with <code>children</code> and no <code>href</code>): the whole row, caret included, is one button that opens and closes it; <b>its own page</b> (<code>children</code> + <code>href</code>): the name opens the page, only the caret opens and closes it.</li><li>States, caret, indent and guide line: <a href="../kit/guide/rules.html#r-7-1">rule 7.1</a> (nav rows). On a folder with its own page the caret is its own button, as tall as the row (<code>aria-expanded</code>, &quot;Expand {name}&quot; / &quot;Collapse {name}&quot;); the folder icon sits <code>--space-50</code> low to meet the label's visual centre. Keyboard: in navigation rows are links or buttons and carets are buttons (Tab order); <code>role=&quot;tree&quot;</code> gives the ARIA tree pattern for a data tree (one tab stop, ↑ ↓ move, → open / in, ← close / up, Home / End, Enter or Space picks).</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -121,22 +121,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612171947"></script>
-<script src="../data/components.js?v=202612171947"></script>
+<script src="../data/tokens.js?v=202612172354"></script>
+<script src="../data/components.js?v=202612172354"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612171947"></script>
-<script src="../assets/shell.js?v=202612171947"></script>
-<script src="../assets/gallery.js?v=202612171947"></script>
-<script src="../assets/curated.js?v=202612171947"></script>
-<script src="../assets/components.js?v=202612171947"></script>
+<script src="../assets/decided-icons.js?v=202612172354"></script>
+<script src="../assets/shell.js?v=202612172354"></script>
+<script src="../assets/gallery.js?v=202612172354"></script>
+<script src="../assets/curated.js?v=202612172354"></script>
+<script src="../assets/components.js?v=202612172354"></script>
 <script src="../assets/../data/pages/tree.js"></script>
-<script src="../assets/component-page.js?v=202612171947"></script>
+<script src="../assets/component-page.js?v=202612172354"></script>
 </body>
 </html>

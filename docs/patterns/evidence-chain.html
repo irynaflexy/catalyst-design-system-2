@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Chain – Patterns – Alloy Design System</title>
+<meta name="description" content="Cooper’s glass box: the sources and reasoning behind one value Cooper wrote, and how sure Cooper is.">
+<!-- share -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alloy Design System">
+<meta property="og:title" content="Evidence Chain – Alloy Design System">
+<meta property="og:description" content="Cooper’s glass box: the sources and reasoning behind one value Cooper wrote, and how sure Cooper is.">
+<meta property="og:url" content="https://shinyc01.github.io/catalyst-design-system-2/docs/patterns/evidence-chain.html">
+<meta property="og:image" content="https://shinyc01.github.io/catalyst-design-system-2/docs/assets/share/patterns--evidence-chain.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /share -->
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612172354">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612172354">
+<link rel="stylesheet" href="../assets/components.css?v=202612172354">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612172354">
+<link rel="stylesheet" href="../assets/guide.css?v=202612172354">
+</head>
+<body data-root="../" data-page="evidence-chain" data-section="patterns">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="comfortable"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="comfortable"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="comfortable">
+<div class="d-content">
+<header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a> · Cooper</div><h1>Evidence chain</h1><p class="d-lead">Cooper’s glass box: the sources and reasoning behind one value Cooper wrote, and how sure Cooper is.</p>
+    <div class="d-meta"><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span class="d-softer" title="Takes one area of a screen, so the page shows it live at real size inside the app frame.">Part of a screen</span></div></header>
+    <!-- @showcase --><section class="d-section d-pat-showcase" aria-labelledby="types"><h2 id="types">Types</h2>
+      <p class="d-soft">The evidence button, the strength meter, the sections and the drawer, on their own. Drawn live with the kit; the code under each name matches what you see.</p>
+      <div data-spec-rows="types"><p class="d-softer">The examples load with JavaScript.</p></div></section><!-- /@showcase -->
+    <div class="d-guide d-pattern-guide"><h2 id="when-to-use"><a class="d-anchor" href="#when-to-use">When to use</a></h2>
+<p>Use it on every field, block, card or node value Cooper filled in, at every confidence level: people check why Cooper wrote it before they rely on it.</p>
+<p>Don't use it for content people typed, as a document viewer (use Documents), or for whether a whole entity is ready to move on (use the Readiness panel, <a href="readiness-panel.html"><code>readiness-panel.md</code></a>).</p>
+<h2 id="the-pattern"><a class="d-anchor" href="#the-pattern">The pattern</a></h2>
+<p>Live at real size inside the app frame, with <b>Open full screen</b>: opened from a card and from a side panel.</p>
+<h2 id="parts"><a class="d-anchor" href="#parts">Parts</a></h2>
+<ol class="d-list d-list--num"><li><b>Evidence button</b> (<a href="../components/button.html#evidence-button"><code>EvidenceButton</code></a>). Circle Tertiary S with <code>cooper-evidence-icon</code> (16), which loops while hovered or focused. In a card header through <code>DataVizCard header.slot</code> or <code>Card iconButton</code>; on a panel through <code>Panel showEvidence onEvidence</code>.</li><li><b>Panel or drawer</b> (DRAWER-STD, owner Dec 17). Off the map and canvas: <a href="../patterns/workflow.html#part-evidence-chain-panel"><code>EvidenceChainPanel</code></a>, a docked push panel (the page reflows beside it). On the map and the canvas only: <a href="../patterns/workflow.html#part-evidence-chain-drawer"><code>EvidenceChainDrawer</code></a>, beside the details panel. Title "Evidence chain", ✕ only.</li><li><b>Confidence bar</b> (<a href="../patterns/workflow.html#part-evidence-strength"><code>EvidenceStrength</code></a>, no title). How sure Cooper is, with its zone: under 70% Low confidence, 70–90% Medium confidence, over 90% High confidence (<code>evidenceZone(value)</code>).</li><li><b>Tabs</b> (<a href="../components/segmented-control.html"><code>SegmentedControl</code></a> M, full width). Rationale | Peer benchmark.</li><li><b>Rationale</b> (<a href="../patterns/workflow.html#part-evidence-section"><code>EvidenceSection</code></a>s of <a href="../patterns/workflow.html#part-source-card"><code>SourceCard</code></a>s). Why it's flagged → Decisions → Considered but not included.</li><li><b>Source card</b> (<a href="../patterns/workflow.html#part-source-card"><code>SourceCard</code></a>). <code>type="file"</code>: a Tertiary S button with the source name that opens the source; <code>type="user"</code>: avatar and name, for a person's input; <code>content="quote"</code> an excerpt with a start rule, <code>content="text"</code> a paragraph; an optional <code>finding</code> as the card title, first; the source last.</li><li><b>Peer benchmark</b> (<a href="../patterns/workflow.html#part-peer-benchmark"><code>PeerBenchmark</code></a>). Description, summary rows, "Typical scope" with <a href="../components/data-viz-card.html#legend-swatch"><code>LegendSwatch</code></a> and <a href="../components/vertical-bar-chart-item.html"><code>VerticalBarChartItem</code></a>; <a href="../components/region-state.html"><code>RegionState</code></a> when there's too little data.</li></ol>
+<h2 id="kinds"><a class="d-anchor" href="#kinds">Kinds</a></h2>
+<div class="d-table-wrap"><table class="d-table d-guide__table"><thead><tr><th scope="col">Opened from</th><th scope="col">Where it opens</th></tr></thead><tbody><tr><td>A card or a value on the page</td><td>The docked panel (<a href="../patterns/workflow.html#part-evidence-chain-panel"><code>EvidenceChainPanel</code></a> in <code>AppShell panel</code>): the content shrinks beside it; it takes the place of any open right panel (<a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>)</td></tr><tr><td>A side panel (the Readiness panel, a form's side panel)</td><td>The docked panel in that panel's place; closing it brings the panel back</td></tr><tr><td>A canvas node's details panel, or the map</td><td>The drawer (<a href="../patterns/workflow.html#part-evidence-chain-drawer"><code>EvidenceChainDrawer</code></a>) beside the details panel, one <code>--layout-float-inset</code> in; there are no Details / Evidence tabs inside the panel (CV-P16 B, owner Dec 17)</td></tr></tbody></table></div>
+<h2 id="how-it-works"><a class="d-anchor" href="#how-it-works">How it works</a></h2>
+<ol class="d-list d-list--num"><li><b>Open.</b> The evidence button opens the chain for that value; the button shows as expanded.</li><li><b>Switch.</b> Another value's button switches the chain; there is one chain at a time.</li><li><b>Read.</b> Rationale first; Peer benchmark compares records of the same type, age band and duty. The tab choice stays while the chain is open.</li><li><b>Close.</b> The same button, ✕ or Esc closes it, and focus goes back to the button.</li><li><b>What the zone means.</b> Low confidence: Cooper doesn't apply the value; a person decides. Medium: Cooper fills it in and waits for a person. High: applied automatically; the chain stays available.</li></ol>
+<h2 id="states"><a class="d-anchor" href="#states">States</a></h2>
+<ul class="d-list"><li><b>Low, Medium, High confidence:</b> the same layout; only the marker and the behaviour change. Exactly 90 is Medium; High starts above 90.</li><li><b>No peer data:</b> "Peer benchmark isn't available", no action; the tab stays and can be selected. Rationale is never empty.</li><li>Every state in Dark and Light.</li></ul>
+<h2 id="narrow-screens"><a class="d-anchor" href="#narrow-screens">Narrow screens</a></h2>
+<ul class="d-list"><li>Below 1024 the docked panel opens over the content (<a href="../kit/guide/rules.html#r-3-19">rule 3.19</a>); on the canvas the drawer keeps its float inset and covers the content under it.</li><li>The benchmark chart scrolls inside its section rather than the page scrolling sideways.</li></ul>
+<h2 id="accessibility"><a class="d-anchor" href="#accessibility">Accessibility</a></h2>
+<ul class="d-list"><li>Esc closes the panel or drawer and focus returns to its evidence button.</li><li>The button's accessible name says which value it explains ("Evidence chain: Executive summary").</li><li>The zone is in words as well as the marker (WCAG 1.4.1).</li><li>On open, focus goes to the panel's title (<a href="../kit/guide/rules.html#r-9-17">rule 9.17</a>); the canvas drawer still focuses its container (Workflow PROBLEMS.md).</li></ul>
+<h2 id="writing"><a class="d-anchor" href="#writing">Writing</a></h2>
+<ul class="d-list"><li>Zone words: Low confidence, Medium confidence, High confidence. Never Reject / Review / Approve: the bar says how sure Cooper is, not a decision (WF-P1, owner Dec 17).</li><li>Section titles: "Why it's flagged", "Decisions", "Considered but not included".</li></ul>
+<h2 id="do-and-dont"><a class="d-anchor" href="#do-and-dont">Do and don't</a></h2>
+<ul class="d-list"><li><b>Do</b> put the evidence button on every value Cooper wrote. <b>Don't</b> put it on values people typed.</li><li><b>Do</b> show the button at every confidence level. <b>Don't</b> hide it because confidence is high.</li><li><b>Do</b> dock the panel beside the content (the drawer only on the map and canvas). <b>Don't</b> open it as a modal with a scrim, or float a drawer over a page.</li></ul>
+<h2 id="rules"><a class="d-anchor" href="#rules">Rules</a></h2>
+<ul class="d-list"><li>3.18 (where panels open, one right panel at a time, Drawer only on map and canvas), 8.60 (Cooper suggests, people confirm), 9.6 (Esc closes drawers and popovers), 9.17 (focus on open and close)</li><li>Sections: separated by a 1px top rule, <code>--space-inset</code> above their content, <code>--space-stack</code> between their parts, a Label/M/medium title; cards 8 apart.</li></ul>
+<h2 id="related-and-later"><a class="d-anchor" href="#related-and-later">Related and later</a></h2>
+<ul class="d-list"><li><b>Related:</b> Readiness panel (its evidence button), Workflow (the flow), Canvas (node details), Documents (Cooper's sources), Cooper.</li><li><b>Later:</b> rate Cooper's evidence (Workflow backlog).</li></ul></div>
+    <p class="d-soft d-guide__src">From the kit’s <code>guide/patterns/evidence-chain.md</code>; the kit’s file is the source.</p>
+    <!-- @proto --><section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">In context: the full prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/workflow/index.html#side" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
+      <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen, with the app around it. Draft: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/workflow/index.html#side" title="Evidence chain prototype" loading="lazy"></iframe></section><!-- /@proto -->
+    <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612172354"></script>
+<script src="../data/components.js?v=202612172354"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612172354"></script>
+<script src="../assets/shell.js?v=202612172354"></script>
+<script src="../assets/gallery.js?v=202612172354"></script>
+<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/../data/patterns/evidence-chain.js"></script>
+<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/patterns.js?v=202612172354"></script>
+</body>
+</html>

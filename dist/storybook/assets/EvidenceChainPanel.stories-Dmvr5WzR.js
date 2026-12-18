@@ -1,0 +1,4 @@
+import{I as s}from"./patterns-evidence-C4tPiRpj.js";import{I as o}from"./theme-light-D2NwzUqc.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=s.find(t=>t.name==="EvidenceChainPanel"),v={title:"Pattern helpers/Evidence chain/EvidenceChainPanel",component:o.EvidenceChainPanel,tags:["autodocs"],parameters:{docs:{description:{component:'**Figma:** drawer-organism "Evidence chain" [patterns] (31:76682), as a docked panel (DRAWER-STD)'}}}},e={name:"All variants & states",render:()=>i.render()};var a,n,r;e.parameters={...e.parameters,docs:{...(a=e.parameters)==null?void 0:a.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(r=(n=e.parameters)==null?void 0:n.docs)==null?void 0:r.source}}};const h=["AllVariants"];export{e as AllVariants,h as __namedExportsOrder,v as default};

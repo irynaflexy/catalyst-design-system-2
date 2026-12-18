@@ -3,11 +3,11 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '25rem' } }, node);
-  const ME = { name: 'Jordan Lee', avatar: { initials: 'JL', type: 'black' } };
-  const people = [{ name: 'Ana Ruiz', role: 'Asset manager', avatar: { initials: 'AR', type: 'dark-pink' } }, { name: 'Sam Patel', role: 'Planning engineer', avatar: { initials: 'SP', type: 'green' } }];
+  const ME = { name: 'Jordan Patel', avatar: { initials: 'JP', type: 'black' } };
+  const people = [{ name: 'Alex Kim', role: 'Portfolio analyst', avatar: { initials: 'AK', type: 'dark-pink' } }, { name: 'Sam Lee', role: 'Finance lead', avatar: { initials: 'SL', type: 'green' } }];
   const C = [
-    { id: 'a', name: 'Ana Ruiz', time: '2 days ago', avatar: people[0].avatar, text: 'Should the outage risk model use the 2026 failure data?' },
-    { id: 'b', name: 'Sam Patel', time: '1 hour ago', avatar: people[1].avatar, text: 'Yes, the 2025 data misses the winter storms.' },
+    { id: 'a', name: 'Alex Kim', time: '2 days ago', avatar: people[0].avatar, text: 'Can we move the start date to Q2?' },
+    { id: 'b', name: 'Sam Lee', time: '1 hour ago', avatar: people[1].avatar, text: 'Yes, the supplier confirmed the new date.' },
   ];
   const thread = (extra) => Object.assign({ id: 't42', number: '#42', comments: C }, extra);
   // A thread that keeps its own state, as the page's thread store would (useCommentThreads).

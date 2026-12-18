@@ -4,17 +4,17 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '20rem' } }, node);
   const P = (id, name, title, type, initials, extra) => Object.assign({ id, name, title, initials, avatar: { type } }, extra);
-  const OWNER = P('jl', 'Jordan Lee', 'Planning manager', 'black', 'JL', { status: 'owner', online: true, you: true });
-  const ANA = P('ar', 'Ana Ruiz', 'Asset manager', 'dark-pink', 'AR', { status: 'joined', access: 'editor', online: true });
-  const SAM = P('sp', 'Sam Patel', 'Planning engineer', 'green', 'SP', { status: 'awaiting', access: 'viewer' });
-  const LENA = P('lf', 'Lena Fischer', 'Cost estimator', 'yellow', 'LF', { status: 'suggested' });
+  const OWNER = P('jl', 'Alex Kim', 'Sponsor', 'black', 'AK', { status: 'owner', online: true, you: true });
+  const ANA = P('ar', 'Sam Lee', 'Finance lead', 'dark-pink', 'SL', { status: 'joined', access: 'editor', online: true });
+  const SAM = P('sp', 'Jordan Patel', 'Project manager', 'green', 'JP', { status: 'awaiting', access: 'viewer' });
+  const LENA = P('lf', 'Taylor Brooks', 'Portfolio analyst', 'yellow', 'TB', { status: 'suggested' });
   const row = (person, p) => wrap(h(I.CollaboratorRow, Object.assign({ person, onOpen: () => {}, onRemove: () => {}, onAdd: () => {}, onRoleChange: () => {} }, p)));
   return {
     name: 'CollaboratorRow',
     rowsWide: true, // drawn at real size, full-width rows
     try: {
       render: () => row(ANA),
-      code: '<IFS.CollaboratorRow person={{ name: \'Ana Ruiz\', title: \'Asset manager\', status: \'joined\', access: \'editor\', online: true, … }} onOpen={…} onRoleChange={…} onRemove={…} />',
+      code: '<IFS.CollaboratorRow person={{ name: \'Sam Lee\', title: \'Finance lead\', status: \'joined\', access: \'editor\', online: true, … }} onOpen={…} onRoleChange={…} onRemove={…} />',
     },
     rows: {
       variants: [

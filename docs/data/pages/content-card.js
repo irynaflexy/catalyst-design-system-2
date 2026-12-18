@@ -4,20 +4,20 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const noop = () => {};
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '22rem' } }, node);
-  const base = { title: 'Substation upgrade', description: 'Replaces two transformers at the north yard.' };
+  const base = { title: 'Fleet renewal', description: 'Replaces 40 delivery vans with electric models.' };
   const card = p => wrap(h(I.Card, Object.assign({}, base, p)));
   return {
     name: 'ContentCard',
     try: {
-      render: () => card({ meta: '$4.2M', iconRight: 'arrow-right', onClick: noop }),
-      code: '<IFS.Card title="Substation upgrade" description="Replaces two transformers at the north yard." meta="$4.2M" iconRight="arrow-right" onClick={…} />',
+      render: () => card({ meta: '$4.2M', onClick: noop }),
+      code: '<IFS.Card title="Fleet renewal" description="Replaces 40 delivery vans with electric models." meta="$4.2M" onClick={…} />',
     },
     rows: {
       variants: [
         { name: 'Plain', code: 'title description', text: 'A title and one line of description.', render: () => card({}) },
-        { name: 'With avatar', code: 'avatar={…}', text: 'A person or team, with their role.', render: () => wrap(h(I.Card, { avatar: { name: 'Alex Lee', type: 'blue' }, title: 'Alex Lee', description: 'Asset manager' })) },
+        { name: 'With avatar', code: 'avatar={…}', text: 'A person or team, with their role.', render: () => wrap(h(I.Card, { avatar: { name: 'Alex Kim', type: 'blue' }, title: 'Alex Kim', description: 'Project manager' })) },
         { name: 'With control', code: 'control={<IFS.Checkbox />}', text: 'A checkbox, radio or switch to pick the card; the title names it.', render: () => card({ control: h(I.Checkbox, null) }) },
-        { name: 'With buttons', code: 'tertiaryAction primaryAction', text: 'Up to two buttons at the bottom of the card.', render: () => card({ tertiaryAction: { children: 'Details' }, primaryAction: { children: 'Select' } }) },
+        { name: 'With buttons', code: 'tertiaryAction primaryAction', text: 'Up to two buttons at the bottom of the card.', render: () => card({ tertiaryAction: { children: 'Tertiary button' }, primaryAction: { children: 'Primary button' } }) },
         { name: 'With icon', code: 'iconLeft', text: 'An icon before the title.', render: () => card({ iconLeft: 'system-briefcase' }) },
       ],
       sizes: [

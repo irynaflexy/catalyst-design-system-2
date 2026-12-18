@@ -3,20 +3,20 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const body = () => [
-    h('h3', { key: 't', className: 't-heading-h2-medium', style: { margin: 0, marginBlockEnd: 'var(--space-150)', color: 'var(--color-text)' } }, 'Feeder replacement, circuit 17C'),
-    h(I.Indicator, { key: 'i', type: 'accent' }, 'Shaping'),
-    h('p', { key: 'p', className: 't-body-l-regular', style: { color: 'var(--color-text-soft)' } }, 'Seven ageing feeders serve about 9,400 customers. Reliability risk is rising.')];
-  const pv = extra => h('div', { style: { display: 'flex', blockSize: '16rem' } }, h(I.RecordPreview, Object.assign({ id: 'INV-2026-0912', onClose: () => {} }, extra), body()));
+    h('h3', { key: 't', className: 't-heading-h2-medium', style: { margin: 0, marginBlockEnd: 'var(--space-150)', color: 'var(--color-text)' } }, 'Fleet renewal'),
+    h(I.Indicator, { key: 'i', type: 'accent' }, 'In review'),
+    h('p', { key: 'p', className: 't-body-l-regular', style: { color: 'var(--color-text-soft)' } }, 'Replaces 40 delivery vans over two years. Fuel and repair costs are rising.')];
+  const pv = extra => h('div', { style: { display: 'flex', blockSize: '16rem' } }, h(I.RecordPreview, Object.assign({ id: 'PRJ-1024', onClose: () => {} }, extra), body()));
   return {
     name: 'RecordPreview',
     rowsWide: true,
     try: {
       render: () => h('div', { style: { display: 'flex', blockSize: '20rem' } },
-        h(I.RecordPreview, { id: 'INV-2026-0912', onDetails: () => {}, onClose: () => {} },
-          h('h3', { className: 't-heading-h2-medium', style: { margin: 0, marginBlockEnd: 'var(--space-150)', color: 'var(--color-text)' } }, 'Feeder replacement, circuit 17C'),
-          h(I.Indicator, { type: 'accent' }, 'Shaping'),
-          h('p', { className: 't-body-l-regular', style: { color: 'var(--color-text-soft)' } }, 'Seven ageing feeders serve about 9,400 customers. Reliability risk is rising.'))),
-      code: '<IFS.RecordPreview id="INV-2026-0912" onDetails={…} onClose={…}>…</IFS.RecordPreview>',
+        h(I.RecordPreview, { id: 'PRJ-1024', onDetails: () => {}, onClose: () => {} },
+          h('h3', { className: 't-heading-h2-medium', style: { margin: 0, marginBlockEnd: 'var(--space-150)', color: 'var(--color-text)' } }, 'Fleet renewal'),
+          h(I.Indicator, { type: 'accent' }, 'In review'),
+          h('p', { className: 't-body-l-regular', style: { color: 'var(--color-text-soft)' } }, 'Replaces 40 delivery vans over two years. Fuel and repair costs are rising.'))),
+      code: '<IFS.RecordPreview id="PRJ-1024" onDetails={…} onClose={…}>…</IFS.RecordPreview>',
     },
     rows: {
       variants: [

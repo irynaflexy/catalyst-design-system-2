@@ -13,7 +13,7 @@ window.CATALYST_PAGE = (function () {
       variants: [
         { name: 'Danger', code: 'status="danger"', text: 'High risk, in red. The default.', render: () => dot({}) },
         { name: 'Warning', code: 'status="warning"', text: 'Medium risk, in yellow.', render: () => dot({ status: 'warning', label: '12 warnings' }) },
-        { name: 'Neutral', code: 'status="neutral"', text: 'Low risk, in grey.', render: () => dot({ status: 'neutral', label: '12 assets' }) },
+        { name: 'Neutral', code: 'status="neutral"', text: 'Low risk, in grey.', render: () => dot({ status: 'neutral', label: '12 projects' }) },
         { name: 'Icon', code: 'type="icon"', text: 'A status glyph instead of a count.', render: () => dot({ type: 'icon', label: 'Fault' }) },
         { name: 'Highlight', code: 'highlight', text: 'A glow ring that draws the eye to one point.', render: () => dot({ highlight: true }) },
       ],

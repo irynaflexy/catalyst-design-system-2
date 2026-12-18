@@ -4,10 +4,10 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const Q = 'Which investments in the Q3 forecast are over budget?';
-  const seeded = [{ id: 'u0', role: 'user', text: Q }, { id: 'c0', role: 'cooper', status: 'answered', text: 'Three investments are over budget, by $1.9M in total. The substation upgrade accounts for most of it.', followUps: ['Show the substation upgrade'] }];
+  const Q = 'Which projects are over budget this quarter?';
+  const seeded = [{ id: 'u0', role: 'user', text: Q }, { id: 'c0', role: 'cooper', status: 'answered', text: 'Three projects are over budget, by $1.9M in total. Fleet renewal accounts for most of it.', followUps: ['Show Fleet renewal'] }];
   const box = (node, block) => h('div', { style: { position: 'relative', inlineSize: '100%', blockSize: block } }, node);
-  const chat = (p, block) => box(h(I.CooperChat, Object.assign({ defaultMode: 'text', speed: 0, defaultMessages: seeded, defaultTitle: 'Q3 forecast review' }, p)), block);
+  const chat = (p, block) => box(h(I.CooperChat, Object.assign({ defaultMode: 'text', speed: 0, defaultMessages: seeded, defaultTitle: 'Q3 budget review' }, p)), block);
   return {
     name: 'Cooper chat',
     rowsWide: true, // the windows are wider than the 18rem picture column: drawn at real size

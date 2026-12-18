@@ -3,8 +3,8 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const GROUPS = [
-    { title: 'Top benchmarks', items: [{ value: 'best', label: 'Best in class' }, { value: 'peer', label: 'Peer average' }] },
-    { title: 'Versions', items: [{ value: 'v3', label: 'Version 3', status: { type: 'archive', label: 'Archived' } }, { value: 'v2', label: 'Version 2', status: { type: 'archive', label: 'Archived' } }] },
+    { title: 'Group 1', items: [{ value: 'best', label: 'Option 1' }, { value: 'peer', label: 'Option 2' }] },
+    { title: 'Group 2', items: [{ value: 'v3', label: 'Option 3', status: { type: 'archive', label: 'Archived' } }, { value: 'v2', label: 'Option 4', status: { type: 'archive', label: 'Archived' } }] },
   ];
   const box = (node, tall) => h('div', { style: { inlineSize: '100%', maxInlineSize: '15rem', minBlockSize: tall ? '22rem' : undefined, alignSelf: 'flex-start' } }, node);
   const dd = (p, tall) => box(h(I.CompareDropdown, { groups: GROUPS, width: 240, ...p }), tall);

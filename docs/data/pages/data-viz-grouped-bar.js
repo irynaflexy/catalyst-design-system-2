@@ -16,8 +16,8 @@ window.CATALYST_PAGE = (function () {
         { name: 'Side by side', code: 'type="vertical"', text: 'Segments next to each other, sized by their values.', render: () => gb({ type: 'vertical', values: [52, 31, 17] }) },
         { name: 'Stacked', code: 'type="horizontal"', text: 'Segments stacked top to bottom.', render: () => gb({ type: 'horizontal', values: [52, 31, 17] }, { blockSize: 'calc(var(--size-80) * 2.5)' }) },
         { name: 'With values', code: 'showValues', text: 'Each segment shows its value inside.', render: () => gb({ type: 'vertical', showValues: true, values: [52, 31, 17] }) },
-        { name: 'Progress', code: 'progress value max', text: 'A meter: one value against a maximum on a neutral track.', render: () => gb({ progress: true, value: 64, max: 100, showValues: true, label: 'Plan delivered' }) },
-        { name: 'Upright progress', code: 'progress type="vertical"', text: 'The same meter, filling from the bottom up.', render: () => gb({ progress: true, type: 'vertical', value: 64, max: 100, label: 'Plan delivered' }, { inlineSize: 'var(--size-32)', blockSize: 'var(--size-80)' }) },
+        { name: 'Progress', code: 'progress value max', text: 'A meter: one value against a maximum on a neutral track.', render: () => gb({ progress: true, value: 64, max: 100, showValues: true, label: 'Budget used' }) },
+        { name: 'Upright progress', code: 'progress type="vertical"', text: 'The same meter, filling from the bottom up.', render: () => gb({ progress: true, type: 'vertical', value: 64, max: 100, label: 'Budget used' }, { inlineSize: 'var(--size-32)', blockSize: 'var(--size-80)' }) },
       ],
     },
   };

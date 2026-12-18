@@ -4,11 +4,11 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const CHAIN = [
-    { id: 'rp', name: 'R. Patel', role: 'Investment owner', avatar: { type: 'black' }, status: 'success', comment: 'Ready from my side.', lastNotified: 'Mar 2, 2026' },
-    { id: 'lm', name: 'L. Moreno', role: 'Asset manager', avatar: { type: 'purple' }, status: 'awaiting', note: { text: 'Please confirm the cost range before you sign off.', authorId: 'rp' },
-      comment: 'The cost range needs a clearer benchmark.', lastNotified: 'Mar 4, 2026' },
-    { id: 'kd', name: 'K. Duval', role: 'Finance lead', avatar: { type: 'orange' }, status: 'revisions', comment: 'Update the FY28 split.', lastNotified: 'Mar 4, 2026' },
-    { id: 'ts', name: 'T. Soren', role: 'Portfolio owner', avatar: { type: 'blue' }, status: 'empty' },
+    { id: 'rp', name: 'Jordan Patel', role: 'Project manager', avatar: { type: 'black' }, status: 'success', comment: 'Ready from my side.', lastNotified: 'Mar 2, 2026' },
+    { id: 'lm', name: 'Sam Lee', role: 'Finance lead', avatar: { type: 'purple' }, status: 'awaiting', note: { text: 'Please confirm the cost estimate before you sign off.', authorId: 'rp' },
+      comment: 'The cost estimate needs a clearer source.', lastNotified: 'Mar 4, 2026' },
+    { id: 'kd', name: 'Alex Kim', role: 'Sponsor', avatar: { type: 'orange' }, status: 'revisions', comment: 'Update the FY28 split.', lastNotified: 'Mar 4, 2026' },
+    { id: 'ts', name: 'Taylor Brooks', role: 'Reviewer', avatar: { type: 'blue' }, status: 'empty' },
   ];
   const STAGES = [
     { id: 's1', label: 'Technical review', approvers: CHAIN.slice(0, 2) },

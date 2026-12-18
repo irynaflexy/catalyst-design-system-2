@@ -3,18 +3,18 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '18rem' } }, node);
-  const file = extra => wrap(h(I.Card, Object.assign({ kind: 'file', name: 'Q3 forecast.pdf', date: 'Jan 15, 2026', onDownload: () => {} }, extra)));
+  const file = extra => wrap(h(I.Card, Object.assign({ kind: 'file', name: 'Q3 budget review.pdf', date: 'Jan 15, 2026', onDownload: () => {} }, extra)));
   return {
     name: 'FileCard',
     try: {
       render: () => file({}),
-      code: '<IFS.Card kind="file" name="Q3 forecast.pdf" date="Jan 15, 2026" onDownload={…} />',
+      code: '<IFS.Card kind="file" name="Q3 budget review.pdf" date="Jan 15, 2026" onDownload={…} />',
     },
     rows: {
       variants: [
         { name: 'File', code: 'name date', text: 'A document on an item; Download shows on hover and focus.', render: () => file({}) },
-        { name: 'Long name', code: 'name', text: 'Cuts in the middle so the file type stays; the full name shows in a tooltip.', render: () => file({ name: 'Substation upgrade business case, board version, final.pdf' }) },
-        { name: 'With menu', code: 'actions={<IFS.Menu … />}', text: 'More actions in a menu instead of the download button.', render: () => file({ onDownload: undefined, active: true, actions: h(I.Menu, { more: true, label: 'More actions', items: [{ label: 'Download', icon: 'system-download' }, { label: 'Remove', icon: 'system-trash-delete', destructive: true }] }) }) },
+        { name: 'Long name', code: 'name', text: 'Cuts in the middle so the file type stays; the full name shows in a tooltip.', render: () => file({ name: 'Fleet renewal business case, board version, final.pdf' }) },
+        { name: 'With menu', code: 'actions={<IFS.Menu … />}', text: 'More actions in a menu instead of the download button.', render: () => file({ onDownload: undefined, active: true, actions: h(I.Menu, { more: true, label: 'More actions', items: [{ label: 'Item 1', icon: 'system-download' }, { label: 'Item 2', icon: 'system-trash-delete', destructive: true }] }) }) },
       ],
       states: [
         { name: 'Rest', text: 'Ready to open.', render: () => file({}) },

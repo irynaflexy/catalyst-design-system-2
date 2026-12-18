@@ -3,10 +3,10 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const Q = 'Which investments in the Q3 forecast are over budget?';
-  const A = 'Three investments are over budget, by $1.9M in total. The substation upgrade accounts for most of it.';
+  const Q = 'Which projects in the Q3 forecast are over budget?';
+  const A = 'Three projects are over budget, by $1.9M in total. The fleet renewal accounts for most of it.';
   const panel = (p, kids) => h(I.ChatCompactPanel, Object.assign({ type: 'text', onSend: () => {}, onNewChat: () => {}, onHistory: () => {}, onResize: () => {}, onClose: () => {} }, p), kids);
-  const convo = () => [h(I.UserMessage, { key: 'u' }, Q), h(I.CooperMessage, { key: 'c', status: 'answered', text: A, followUps: ['Show the substation upgrade'] })];
+  const convo = () => [h(I.UserMessage, { key: 'u' }, Q), h(I.CooperMessage, { key: 'c', status: 'answered', text: A, followUps: ['Show the fleet renewal'] })];
   return {
     name: 'Chat compact panel',
     rowsWide: true, // wider than the 18rem picture column: drawn at real size

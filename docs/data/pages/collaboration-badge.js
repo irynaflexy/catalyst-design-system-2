@@ -2,18 +2,18 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const req = { name: 'Ana Ruiz', role: 'Asset planning', time: '2h ago', text: '“Added the outage history you asked for.”', meta: 'Substation upgrade · replied' };
-  const AR = { initials: 'AR', type: 'dark-pink' };
+  const req = { name: 'Riley Davis', role: 'Project manager', time: '2h ago', text: '“Added the cost estimate you asked for.”', meta: 'Fleet renewal · replied' };
+  const AR = { initials: 'RD', type: 'dark-pink' };
   return {
     name: 'CollaborationBadge',
     try: {
       render: () => h(I.CollaborationBadge, { label: 'View reply', avatar: AR, request: req, onOpen: () => {} }),
-      code: '<IFS.CollaborationBadge label="View reply" avatar={{ initials: \'AR\', type: \'dark-pink\' }} request={request} onOpen={…} />',
+      code: '<IFS.CollaborationBadge label="View reply" avatar={{ initials: \'RD\', type: \'dark-pink\' }} request={request} onOpen={…} />',
     },
     rows: {
       variants: [
-        { name: 'One request', text: 'Names the action you are asked for, with who asked.', render: () => h(I.CollaborationBadge, { label: 'Review alternative B', avatar: AR, request: req }) },
-        { name: 'Several requests', code: 'count={3}', text: 'A counter when more than one request is waiting; the tooltip shows the newest.', render: () => h(I.CollaborationBadge, { label: 'Review alternative B', avatar: AR, count: 3, request: req }) },
+        { name: 'One request', text: 'Names the action you are asked for, with who asked.', render: () => h(I.CollaborationBadge, { label: 'Review the budget request', avatar: AR, request: req }) },
+        { name: 'Several requests', code: 'count={3}', text: 'A counter when more than one request is waiting; the tooltip shows the newest.', render: () => h(I.CollaborationBadge, { label: 'Review the budget request', avatar: AR, count: 3, request: req }) },
       ],
     },
   };

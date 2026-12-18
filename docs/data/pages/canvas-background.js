@@ -9,12 +9,12 @@ window.CATALYST_PAGE = (function () {
     try: {
       wide: true,
       render: () => box('18rem', h(I.CanvasBackground, {
-        summary: '2 nodes: Value framework 2027 links to Grid reliability.', 'aria-label': 'Value framework canvas',
+        summary: '2 nodes: Cost savings links to Operating cost.', 'aria-label': 'Canvas',
         overlay: h('div', { style: { position: 'absolute', insetInlineStart: 'var(--space-400)', insetBlockEnd: 'var(--space-400)' } }, h(I.ValueMapButton, { type: 'shape' })),
       },
         h(I.CanvasConnector, { from: { x: 260, y: 119 }, to: { x: 360, y: 119 } }),
-        at(60, 80, h(I.NodeCard, { type: 'value-framework', badge: 'Framework', title: 'Value framework 2027', caption: 'Draft' })),
-        at(360, 80, h(I.NodeCard, { type: 'strategic-objective', badge: 'Objective', title: 'Grid reliability', caption: '4 value models' })))),
+        at(60, 80, h(I.NodeCard, { type: 'value-framework', badge: 'Goal', title: 'Cost savings', caption: 'Draft' })),
+        at(360, 80, h(I.NodeCard, { type: 'strategic-objective', badge: 'Driver', title: 'Operating cost', caption: '4 projects' })))),
       code: '<IFS.CanvasBackground summary="2 nodes: …" overlay={<IFS.ValueMapButton type="shape" />}>{nodes and connectors}</IFS.CanvasBackground>',
     },
     rows: {

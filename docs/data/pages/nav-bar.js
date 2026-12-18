@@ -2,7 +2,7 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const user = { initials: 'AL', name: 'Alex Lee' };
+  const user = { initials: 'AK', name: 'Alex Kim' };
   const wrap = node => h('div', { style: { inlineSize: '100%' } }, node);
   const bar = p => wrap(h(I.NavBar, Object.assign({ defaultValue: 'value', user }, p)));
   return {
@@ -11,7 +11,7 @@ window.CATALYST_PAGE = (function () {
     try: {
       wide: true,
       render: () => wrap(h(I.NavBar, { defaultValue: 'value', hasNotifications: true, user })),
-      code: '<IFS.NavBar defaultValue="value" hasNotifications user={{ initials: "AL", name: "Alex Lee" }} />',
+      code: '<IFS.NavBar defaultValue="value" hasNotifications user={{ initials: "AK", name: "Alex Kim" }} />',
     },
     rows: {
       variants: [
@@ -25,9 +25,9 @@ window.CATALYST_PAGE = (function () {
     },
     parts: {
       NavBarItem: {
-        code: '<IFS.NavBarItem active>Value</IFS.NavBarItem>',
+        code: '<IFS.NavBarItem active>Page 2</IFS.NavBarItem>',
         text: 'One stage tab. NavBar draws them from stages; the current stage is active.',
-        render: () => h('div', { style: { display: 'flex', gap: 'var(--space-100)' } }, h(I.NavBarItem, null, 'Home'), h(I.NavBarItem, { active: true }, 'Value'), h(I.NavBarItem, null, 'Plan')),
+        render: () => h('div', { style: { display: 'flex', gap: 'var(--space-100)' } }, h(I.NavBarItem, null, 'Page 1'), h(I.NavBarItem, { active: true }, 'Page 2'), h(I.NavBarItem, null, 'Page 3')),
       },
     },
   };

@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612171947">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
+<link rel="stylesheet" href="../assets/light.css?v=202612172354">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612171947">
-<link rel="stylesheet" href="../assets/components.css?v=202612171947">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
+<link rel="stylesheet" href="../assets/site.css?v=202612172354">
+<link rel="stylesheet" href="../assets/components.css?v=202612172354">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
 </head>
 <body data-root="../" data-page="button" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#actions">1 · Actions</a></div>
     <h1>Button</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.1.1)</span><span><code>IFS.Button</code></span><span>Figma: button</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Button</code></span><span>Figma: button</span></div>
     <p class="d-lead">A button starts an action on this screen: save, send, approve, open a dialog. Each type says how important the action is, and a container has one Primary at most.</p>
     <div id="review-slot" data-component="Button"></div>
   </header>
@@ -139,7 +139,7 @@
     <h4 id="icon-only-do-and-dont">Do and don’t</h4><div class="d-pairs" data-dd="IconButton"></div>
     <h4 id="icon-only-content">Content</h4><ul class="d-list d-soft"><li>The <code>label</code> is verb + object, the same words as its tooltip: “Delete comment”, “Open filters” (<a href="../kit/guide/rules.html#r-8-15">rules 8.15</a>, 9.2).</li></ul>
     <h4 id="icon-only-accessibility">Accessibility</h4><ul class="d-list d-soft"><li>Every icon button has a tooltip and an accessible name; the kit makes both from <code>label</code> (<a href="../kit/guide/rules.html#r-9-2">rule 9.2</a>).</li><li>The target is at least 24 by 24, even at size S (<a href="../kit/guide/rules.html#r-3-9">rule 3.9</a>).</li></ul>
-    <h4 id="icon-only-props">Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td>required</td></tr><tr><td><code>iconVariant</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>and the reason, and the reason is its description at all times (a hidden copy, aria-describedby).</td></tr><tr><td><code>type</code></td><td><code>ghost</code></td><td>ghost|primary|secondary|tertiary</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>l|m|s (default s since 2.0.7, <a href="../kit/guide/rules.html#r-6-2">rules 6.2</a> / 14.15, was m)</td></tr><tr><td><code>shape</code></td><td><code>square</code></td><td>square|circle.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>tooltip</code></td><td><span class="d-softer">—</span></td><td>is the kit IFS.Tooltip (anchored, so nothing wraps the button), not a native title: shown after the pointer wait and at once on keyboard focus, above the button. tooltip: false = no tooltip (a caller that shows its own), or a string / node to show instead of the label</td></tr><tr><td><code>hotkey</code></td><td><span class="d-softer">—</span></td><td>tooltip hotkey text</td></tr><tr><td><code>tooltipColor</code></td><td><span class="d-softer">—</span></td><td>&quot;grey&quot; on black surfaces (FB-8: ContextBar, MapBar).</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>the loader (system-loader 16) in place of the icon, aria-busy, clicks ignored, &quot;{label}</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>disabledReason</code></td><td><span class="d-softer">—</span></td><td>(<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>), as on Button: with <code>disabled</code> it stays focusable (aria-disabled), the tooltip shows the label and the reason, and the reason is its description at all times (a hidden copy, aria-describedby).</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div>
+    <h4 id="icon-only-props">Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td>required</td></tr><tr><td><code>iconVariant</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>and the reason, and the reason is its description at all times (a hidden copy, aria-describedby).</td></tr><tr><td><code>type</code></td><td><code>ghost</code></td><td>ghost|primary|secondary|tertiary</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>l|m|s (default s since 2.0.7, <a href="../kit/guide/rules.html#r-6-2">rules 6.2</a> / 14.15, was m)</td></tr><tr><td><code>shape</code></td><td><code>square</code></td><td>square|circle.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>tooltip</code></td><td><span class="d-softer">—</span></td><td>is the kit IFS.Tooltip (anchored, so nothing wraps the button), not a native title: shown after the pointer wait and at once on keyboard focus, above the button. tooltip: false = no tooltip (a caller that shows its own), or a string / node to show instead of the label</td></tr><tr><td><code>tooltipBeside</code></td><td><span class="d-softer">—</span></td><td>(FIX P-21): the tooltip opens beside the button (end side, else start side) instead of above it, e.g. in a vertical tool group, where a bubble above would cover the next button (ToolGroup sets it).</td></tr><tr><td><code>hotkey</code></td><td><span class="d-softer">—</span></td><td>tooltip hotkey text</td></tr><tr><td><code>tooltipColor</code></td><td><span class="d-softer">—</span></td><td>&quot;grey&quot; on black surfaces (FB-8: ContextBar, MapBar).</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>the loader (system-loader 16) in place of the icon, aria-busy, clicks ignored, &quot;{label}</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>disabledReason</code></td><td><span class="d-softer">—</span></td><td>(<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>), as on Button: with <code>disabled</code> it stays focusable (aria-disabled), the tooltip shows the label and the reason, and the reason is its description at all times (a hidden copy, aria-describedby).</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div>
     <h3 id="icon-button-presets">Icon button presets</h3>
     <p class="d-soft">IconButton set up for one common job, with its icon, name and behaviour already chosen. Use these instead of building the same button again; each is still its own name in the kit.</p>
     <div class="d-table-wrap"><table class="d-table"><thead><tr><th scope="col">Kind</th><th scope="col">Buttons</th><th scope="col">What changes</th></tr></thead><tbody>
@@ -240,7 +240,7 @@
 
     <h3 id="formatting">Formatting</h3>
     <ul class="cp-format">
-      <li><b>Start with a verb</b><span>“Create scenario”, “Send for approval”. The short verb (“Save”, “Delete”) when the screen already names the object (<a href="../kit/guide/rules.html#r-8-10">rule 8.10</a>).</span></li>
+      <li><b>Start with a verb</b><span>“Create project”, “Send for approval”. The short verb (“Save”, “Delete”) when the screen already names the object (<a href="../kit/guide/rules.html#r-8-10">rule 8.10</a>).</span></li>
       <li><b>Sentence case, no full stop</b><span>Only the first word and names take a capital (<a href="../kit/guide/rules.html#r-8-17">rule 8.17</a>).</span></li>
       <li><b>Say Create, not New</b><span>From the word list (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</span></li>
       <li><b>Never truncate</b><span>The row wraps instead; write a shorter label if it still doesn’t fit (<a href="../kit/guide/rules.html#r-2-12">rule 2.12</a>).</span></li>
@@ -368,24 +368,24 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612171947"></script>
-<script src="../data/components.js?v=202612171947"></script>
+<script src="../data/tokens.js?v=202612172354"></script>
+<script src="../data/components.js?v=202612172354"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612171947"></script>
-<script src="../assets/shell.js?v=202612171947"></script>
-<script src="../assets/gallery.js?v=202612171947"></script>
-<script src="../assets/curated.js?v=202612171947"></script>
-<script src="../assets/components.js?v=202612171947"></script>
-<script src="../assets/presets.js?v=202612171947"></script>
+<script src="../assets/decided-icons.js?v=202612172354"></script>
+<script src="../assets/shell.js?v=202612172354"></script>
+<script src="../assets/gallery.js?v=202612172354"></script>
+<script src="../assets/curated.js?v=202612172354"></script>
+<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/presets.js?v=202612172354"></script>
 <script src="../assets/../data/pages/button.js"></script>
-<script src="../assets/button-family.js?v=202612171947"></script>
-<script src="../assets/component-page.js?v=202612171947"></script>
+<script src="../assets/button-family.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612172354"></script>
 </body>
 </html>

@@ -3,20 +3,20 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-const GATES = [{ id: 'obj', label: 'Objective weighting' }, { id: 'align', label: 'Strategic alignment' }, { id: 'risk', label: 'Risk balance' }, { id: 'gov', label: 'Governance flags' }];
+const GATES = [{ id: 'obj', label: 'Weighting' }, { id: 'align', label: 'Alignment' }, { id: 'risk', label: 'Risk balance' }, { id: 'gov', label: 'Governance' }];
   const FIX = [
-    { id: 's1', title: 'Rebalance all objective weights', description: 'Spread the weights so the total returns to 100%.', recommended: true },
-    { id: 's2', title: 'Use Cooper’s suggested weight', description: 'Apply a weight based on the current objectives.' },
+    { id: 's1', title: 'Rebalance all weights', description: 'Spread the weights so the total returns to 100%.', recommended: true },
+    { id: 's2', title: 'Use Cooper’s suggested weight', description: 'Apply a weight based on the current projects.' },
   ];
   const CONF = [
-    { id: 'q1', kind: 'question', gate: 'risk', title: 'Wildfire risk over-weighted', description: 'The new weighting pulls capital into ignition mitigation.', solutions: FIX, upload: true, answer: true },
-    { id: 'q2', kind: 'question', gate: 'gov', title: 'Corridor spend above the cap', description: '41% of capital sits in one corridor, 6 points over the cap.', solutions: FIX, answer: true },
-    { id: 'w1', kind: 'warning', gate: 'gov', title: 'Investments will be re-scored', description: 'Investments using this framework are re-scored when it is published.', okay: true },
+    { id: 'q1', kind: 'question', gate: 'risk', title: 'Technology over-weighted', description: 'The new weighting pulls most of the budget into Technology.', solutions: FIX, upload: true, answer: true },
+    { id: 'q2', kind: 'question', gate: 'gov', title: 'Facilities spend above the cap', description: '41% of the budget sits in one category, 6 points over the cap.', solutions: FIX, answer: true },
+    { id: 'w1', kind: 'warning', gate: 'gov', title: 'Projects will be re-scored', description: 'Projects using these weights are re-scored when they are published.', okay: true },
   ];
   const TRACE = [
-    { id: 'e1', kind: 'error', title: 'Weighting is no longer balanced', description: 'Adding this objective takes the total weight above 100%.', solutions: FIX },
-    { id: 'e2', kind: 'error', title: 'Measures are not set up', description: 'The objective has no measures, so it adds no value.', solutions: [{ id: 'a', title: 'Set up measures now', description: 'Link at least one measure.', recommended: true }] },
-    { id: 'w1', kind: 'warning', title: 'Reports may need updating', description: 'Dashboards don’t include this objective yet.', okay: true },
+    { id: 'e1', kind: 'error', title: 'Weighting is no longer balanced', description: 'Adding this category takes the total weight above 100%.', solutions: FIX },
+    { id: 'e2', kind: 'error', title: 'Scoring is not set up', description: 'The category has no scoring criteria, so it adds no benefit.', solutions: [{ id: 'a', title: 'Set up scoring now', description: 'Add at least one criterion.', recommended: true }] },
+    { id: 'w1', kind: 'warning', title: 'Reports may need updating', description: 'Dashboards don’t include this category yet.', okay: true },
     { id: 'n1', kind: 'note', title: 'Saved as a new draft version', description: 'Version history has the change.', okay: true },
   ];
   const DONE = CONF.map(x => ({ ...x, status: x.okay ? { viewed: true } : { applied: 's1' } }));

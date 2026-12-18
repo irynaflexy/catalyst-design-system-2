@@ -13,15 +13,15 @@
     h('span', { className: 'd-softer', style: { minWidth: '10rem', font: 'var(--font-label-s-medium)' } }, label), ...items);
   const col = { display: 'flex', flexDirection: 'column', gap: 'var(--space-400)' };
   const preview = h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-300)', alignItems: 'center' } },
-    h(LinkButton, null, 'Open investment'), h(LinkButton, { type: 'primary' }, 'Start planning'), h(LinkButton, { external: true }, 'IFS help centre'));
+    h(LinkButton, null, 'Link'), h(LinkButton, { type: 'primary' }, 'Primary link'), h(LinkButton, { external: true }, 'External link'));
   const examples = h('div', { style: col },
-    row('Move (default, Ghost)', h(LinkButton, null, 'Open investment'), h(LinkButton, { state: 'hover' }, 'Open investment'), h(LinkButton, { state: 'pressed' }, 'Open investment'), h(LinkButton, { state: 'focus' }, 'Open investment'), h(LinkButton, { disabled: true }, 'Open investment')),
-    row('Action on another page', h(LinkButton, null, 'Edit budget')),
-    row('Main call to action', h(LinkButton, { type: 'primary' }, 'Start planning')),
-    row('Outside page', h(LinkButton, { external: true }, 'IFS help centre')),
-    row('Back (not decided)', h(LinkButton, { back: true }, 'Back to scenarios')),
-    row('Sizes l / m / s', h(LinkButton, { size: 'l' }, 'Open investment'), h(LinkButton, { size: 'm' }, 'Open investment'), h(LinkButton, { size: 's' }, 'Open investment')),
-    row('Next to an action', h(Button, { type: 'secondary', size: 'm', iconLeft: 'system-edit-rename' }, 'Edit'), h(LinkButton, null, 'Open investment')));
+    row('Move (default, Ghost)', h(LinkButton, null, 'Link'), h(LinkButton, { state: 'hover' }, 'Link'), h(LinkButton, { state: 'pressed' }, 'Link'), h(LinkButton, { state: 'focus' }, 'Link'), h(LinkButton, { disabled: true }, 'Link')),
+    row('Action on another page', h(LinkButton, null, 'Link')),
+    row('Main call to action', h(LinkButton, { type: 'primary' }, 'Primary link')),
+    row('Outside page', h(LinkButton, { external: true }, 'External link')),
+    row('Back (not decided)', h(LinkButton, { back: true }, 'Back')),
+    row('Sizes l / m / s', h(LinkButton, { size: 'l' }, 'Link'), h(LinkButton, { size: 'm' }, 'Link'), h(LinkButton, { size: 's' }, 'Link')),
+    row('Next to an action', h(Button, { type: 'secondary', size: 'm', iconLeft: 'system-edit-rename' }, 'Secondary button'), h(LinkButton, null, 'Link')));
   const mount = (id, el) => { const n = document.getElementById(id); if (n) ReactDOM.createRoot(n).render(el); };
   mount('lb-preview', preview); mount('lb-examples', examples);
 })();

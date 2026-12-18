@@ -5,12 +5,12 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Map Toolbar – Components – Alloy Design System</title>
-<meta name="description" content="Map toolbar: The Explore map's floating tool bar.">
+<meta name="description" content="Map toolbar: A floating tool bar over a map.">
 <!-- share -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alloy Design System">
 <meta property="og:title" content="Map Toolbar – Alloy Design System">
-<meta property="og:description" content="Map toolbar: The Explore map's floating tool bar.">
+<meta property="og:description" content="Map toolbar: A floating tool bar over a map.">
 <meta property="og:url" content="https://shinyc01.github.io/catalyst-design-system-2/docs/components/map-toolbar.html">
 <meta property="og:image" content="https://shinyc01.github.io/catalyst-design-system-2/docs/assets/share/components--map-toolbar.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612171947">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612171947">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612171947">
+<link rel="stylesheet" href="../assets/light.css?v=202612172354">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612171947">
-<link rel="stylesheet" href="../assets/components.css?v=202612171947">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612171947">
+<link rel="stylesheet" href="../assets/site.css?v=202612172354">
+<link rel="stylesheet" href="../assets/components.css?v=202612172354">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
 </head>
 <body data-root="../" data-page="map-toolbar" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,8 +38,8 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">8 · Canvas and map</a></div>
     <h1>Map toolbar</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 16, 2026 (kit 2.1.1)</span><span><code>IFS.MapToolbar</code></span><span>Figma: explore-map-button = map-tool-bar-organism</span></div>
-    <p class="d-lead">The Explore map's floating tool bar.</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.MapToolbar</code></span><span>Figma: explore-map-button = map-tool-bar-organism</span></div>
+    <p class="d-lead">A floating tool bar over a map.</p>
     <div id="review-slot" data-component="MapToolbar"></div>
   </header>
 
@@ -55,7 +55,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>The Explore map's floating tool bar.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Its clusters keep their hairline dividers; a new group of tools is a <a href="tool-group.html">ToolGroup</a> (entry <code>tool group</code>). On a map the clusters take map glass (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li><li>Keyboard: one tab stop for the whole stack; ↑ / ↓ move across every cluster, Home / End (WAI-ARIA toolbar, <a href="../kit/guide/rules.html#r-9-15">rule 9.15</a>). <code>zoomInDisabled</code> / <code>zoomOutDisabled</code> at the zoom limit (AC-14: <code>true</code> or a reason, the button stays focusable and its tooltip says why). <code>openPanel</code> (&quot;layers&quot; | &quot;settings&quot;): Layers and Map settings carry <code>aria-haspopup=&quot;dialog&quot;</code> + <code>aria-expanded</code> and take the open look while their panel is open (AC-A2); <a href="map-toolbar.html#map-tool-button">MapToolButton</a> takes <code>haspopup</code> + <code>expanded</code> for custom tools.</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A floating tool bar over a map.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Its clusters keep their hairline dividers; a new group of tools is a <a href="tool-group.html">ToolGroup</a> (entry <code>tool group</code>). On a map the clusters take map glass (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li><li>Keyboard: one tab stop for the whole stack; ↑ / ↓ move across every cluster, Home / End (WAI-ARIA toolbar, <a href="../kit/guide/rules.html#r-9-15">rule 9.15</a>). <code>zoomInDisabled</code> / <code>zoomOutDisabled</code> at the zoom limit (AC-14: <code>true</code> or a reason, the button stays focusable and its tooltip says why). <code>openPanel</code> (&quot;layers&quot; | &quot;settings&quot;): Layers and Map settings carry <code>aria-haspopup=&quot;dialog&quot;</code> + <code>aria-expanded</code> and take the open look while their panel is open (AC-A2); <a href="map-toolbar.html#map-tool-button">MapToolButton</a> takes <code>haspopup</code> + <code>expanded</code> for custom tools.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -127,22 +127,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.1: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612171947"></script>
-<script src="../data/components.js?v=202612171947"></script>
+<script src="../data/tokens.js?v=202612172354"></script>
+<script src="../data/components.js?v=202612172354"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612171947"></script>
-<script src="../assets/shell.js?v=202612171947"></script>
-<script src="../assets/gallery.js?v=202612171947"></script>
-<script src="../assets/curated.js?v=202612171947"></script>
-<script src="../assets/components.js?v=202612171947"></script>
+<script src="../assets/decided-icons.js?v=202612172354"></script>
+<script src="../assets/shell.js?v=202612172354"></script>
+<script src="../assets/gallery.js?v=202612172354"></script>
+<script src="../assets/curated.js?v=202612172354"></script>
+<script src="../assets/components.js?v=202612172354"></script>
 <script src="../assets/../data/pages/map-toolbar.js"></script>
-<script src="../assets/component-page.js?v=202612171947"></script>
+<script src="../assets/component-page.js?v=202612172354"></script>
 </body>
 </html>

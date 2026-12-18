@@ -7,13 +7,13 @@ window.CATALYST_PAGE = (function () {
   return {
     name: 'Issue answer field',
     try: {
-      render: () => wrap(h(I.IssueAnswerField, { autoFocus: false, defaultValue: 'Cap at 30% for new investments only', onSubmit: noop, onCancel: noop })),
-      code: '<IFS.IssueAnswerField defaultValue="Cap at 30% for new investments only" onSubmit={…} onCancel={…} />',
+      render: () => wrap(h(I.IssueAnswerField, { autoFocus: false, defaultValue: 'Move the start date to Q2', onSubmit: noop, onCancel: noop })),
+      code: '<IFS.IssueAnswerField defaultValue="Move the start date to Q2" onSubmit={…} onCancel={…} />',
     },
     rows: {
       states: [
         { name: 'Empty', text: 'Opened for an answer; ✓ or Enter sends it, ✕ or Esc cancels.', render: () => wrap(h(I.IssueAnswerField, { autoFocus: false, onSubmit: noop, onCancel: noop })) },
-        { name: 'Typing', code: 'value', text: 'An answer written in, ready to send.', render: () => wrap(h(I.IssueAnswerField, { autoFocus: false, defaultValue: 'Keep the FY27 weighting', onSubmit: noop, onCancel: noop })) },
+        { name: 'Typing', code: 'value', text: 'An answer written in, ready to send.', render: () => wrap(h(I.IssueAnswerField, { autoFocus: false, defaultValue: 'Keep the current budget', onSubmit: noop, onCancel: noop })) },
       ],
     },
   };

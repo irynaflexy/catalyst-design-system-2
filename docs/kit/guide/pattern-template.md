@@ -13,7 +13,7 @@ The size decides how section 2, "The pattern", shows it.
 | Size | Patterns | How the page shows it |
 |---|---|---|
 | **Whole screen** | Nav bar and app shell, Explore, Canvas, Widget builder, Cooper | The whole screen live, with an **Open full screen** button, plus an **Open prototype** button in the header that opens the full-screen prototype (`demo/patterns/<pattern>/index.html`) in a new tab. Number the parts on the screen and use the same numbers in Parts. |
-| **Part of a screen** | Table, Forms, Global search, Documents, Activity, Workflow, Comments, Collaboration, Page headers | Live at real size inside the app frame (nav bar, and side nav where the pattern sits beside one), with **Open full screen**. |
+| **Part of a screen** | Table, Forms, Global search, Documents, Activity, Workflow, Readiness panel, Evidence chain, Comments, Collaboration, Page headers | Live at real size inside the app frame (nav bar, and side nav where the pattern sits beside one), with **Open full screen**. |
 | **Small** | Notifications | Each kind live and inline, next to one line on when it shows. |
 
 Never shrink a whole screen into a small box on the page: show it live at a readable size and let people open it full screen.

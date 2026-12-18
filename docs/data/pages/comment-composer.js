@@ -3,20 +3,20 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '24rem' } }, node);
-  const me = { initials: 'JL', type: 'black' };
+  const me = { initials: 'JP', type: 'black' };
   const people = [
-    { name: 'Ana Ruiz', role: 'Asset manager', avatar: { initials: 'AR', type: 'dark-pink' } },
-    { name: 'Sam Patel', role: 'Planning engineer', avatar: { initials: 'SP', type: 'green' } },
-    { name: 'Lena Fischer', role: 'Cost estimator', avatar: { initials: 'LF', type: 'yellow' } },
+    { name: 'Alex Kim', role: 'Portfolio analyst', avatar: { initials: 'AK', type: 'dark-pink' } },
+    { name: 'Sam Lee', role: 'Finance lead', avatar: { initials: 'SL', type: 'green' } },
+    { name: 'Taylor Brooks', role: 'Reviewer', avatar: { initials: 'TB', type: 'yellow' } },
   ];
-  const LONG = 'Can we move the transformer replacement to Q3? The outage window in Q2 clashes with the feeder upgrade.';
+  const LONG = 'Can we move the start date to Q2? The supplier can’t deliver the equipment before April.';
   const c = p => wrap(h(I.CommentComposer, p));
   return {
     name: 'CommentComposer',
     rowsWide: true, // drawn at real size, full-width rows
     try: {
       render: () => c({ avatar: me, mentionables: people, onSubmit: () => {} }),
-      code: '<IFS.CommentComposer avatar={{ initials: \'JL\', type: \'black\' }} mentionables={people} onSubmit={text => …} />',
+      code: '<IFS.CommentComposer avatar={{ initials: \'JP\', type: \'black\' }} mentionables={people} onSubmit={text => …} />',
     },
     rows: {
       variants: [

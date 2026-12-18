@@ -302,7 +302,7 @@ function TraceReportImpl({ controller: c, type = 'sidebar', title = 'Trace repor
   const isExp = expanded !== undefined ? expanded : inner;
   const setExp = v => { if (expanded === undefined) setInner(v); onExpandedChange && onExpandedChange(v); };
   const footer = onUndo && <div className="ifs-trc-report__footer"><IFS.Button type="tertiary" size="l" iconLeft="arrow-back-up" onClick={onUndo}>Undo</IFS.Button></div>;
-  if (type === 'drawer' && !trDrawerWarned && typeof console !== 'undefined') { trDrawerWarned = true; console.warn('[IFS] ReadinessPanel variant="change" type="drawer" is deprecated (2.1.1, DRAWER-STD; works until 3.0): the change variant is a docked panel; leave type out and put it in AppShell panel.'); }
+  if (type === 'drawer' && !trDrawerWarned && typeof console !== 'undefined') { trDrawerWarned = true; console.warn('[IFS] ReadinessPanel variant="change" type="drawer" is deprecated (2.1.2, DRAWER-STD; works until 3.0): the change variant is a docked panel; leave type out and put it in AppShell panel.'); }
   if (type !== 'drawer') {
     return (
       <IFS.Panel title={title} expanded={isExp} onExpandedChange={setExp} dot={c.dot || undefined} showEvidence={false}
@@ -356,7 +356,7 @@ function ReadinessPanel({ variant = 'check', entity, title, readinessLabel = 'Re
 ReadinessPanel.panelMode = 'push'; // AppShell panel mode by job: used together with the whole page
 
 const trWarned = {};
-const trWarn = (old, variant) => { if (!trWarned[old] && typeof console !== 'undefined') { trWarned[old] = true; console.warn(`[IFS] ${old} is deprecated (2.1.1, WF-P1; works until 3.0): use IFS.ReadinessPanel variant="${variant}" with entity (title "{Entity} readiness").`); } };
+const trWarn = (old, variant) => { if (!trWarned[old] && typeof console !== 'undefined') { trWarned[old] = true; console.warn(`[IFS] ${old} is deprecated (2.1.2, WF-P1; works until 3.0): use IFS.ReadinessPanel variant="${variant}" with entity (title "{Entity} readiness").`); } };
 function SystemConfidence(props) { trWarn('SystemConfidence', 'check'); return <SystemConfidenceImpl {...props} />; }
 function TraceReport(props) { trWarn('TraceReport', 'change'); return <TraceReportImpl {...props} />; }
 TraceReport.panelMode = 'push'; // AppShell panel mode by job (Nov 19): used together with the whole page

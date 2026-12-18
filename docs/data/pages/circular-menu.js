@@ -4,10 +4,10 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const ACTS = [
-    { direction: 'top', label: 'Add child', hotkey: '⌘1' },
-    { direction: 'right', label: 'Link', hotkey: '⌘2' },
-    { direction: 'bottom', label: 'Collapse', hotkey: '⌘3' },
-    { direction: 'left', label: 'Details', hotkey: '⌘4' },
+    { direction: 'top', label: 'Action 1', hotkey: '⌘1' },
+    { direction: 'right', label: 'Action 2', hotkey: '⌘2' },
+    { direction: 'bottom', label: 'Action 3', hotkey: '⌘3' },
+    { direction: 'left', label: 'Action 4', hotkey: '⌘4' },
   ];
   const menu = (p, acts) => h(I.CircularMenu, Object.assign({ actions: acts || ACTS, 'aria-label': 'Node actions' }, p));
   const cm = menu;
@@ -17,7 +17,7 @@ window.CATALYST_PAGE = (function () {
     rowsWide: true, // the kit draws it at a fixed width, wider than the picture column
     try: {
       render: () => menu({}),
-      code: '<IFS.CircularMenu actions={[{ direction: "top", label: "Add child", hotkey: "⌘1", onSelect: … }, …]} />',
+      code: '<IFS.CircularMenu actions={[{ direction: "top", label: "Action 1", hotkey: "⌘1", onSelect: … }, …]} />',
     },
     rows: {
       variants: [
@@ -27,10 +27,10 @@ window.CATALYST_PAGE = (function () {
       ],
       states: [
         { name: 'Rest', text: 'Every action ready, with its hotkey.', render: () => cm({}) },
-        { name: 'Hover', code: 'hover="right"', text: 'The wedge toward the action under the pointer lights up (Link).', render: () => cm({ hover: 'right' }) },
-        { name: 'Pressed', code: "{ state: 'pressed' }", text: 'While an action is held (Link).', render: () => cm({}, withState({ state: 'pressed' })) },
-        { name: 'Focus', code: "{ state: 'focus' }", text: 'Keyboard focus; arrows move by direction (Link).', render: () => cm({}, withState({ state: 'focus' })) },
-        { name: 'Disabled', code: '{ disabled: true }', text: 'An action that does not apply right now (Link).', render: () => cm({}, withState({ disabled: true })) },
+        { name: 'Hover', code: 'hover="right"', text: 'The wedge toward the action under the pointer lights up (Action 2).', render: () => cm({ hover: 'right' }) },
+        { name: 'Pressed', code: "{ state: 'pressed' }", text: 'While an action is held (Action 2).', render: () => cm({}, withState({ state: 'pressed' })) },
+        { name: 'Focus', code: "{ state: 'focus' }", text: 'Keyboard focus; arrows move by direction (Action 2).', render: () => cm({}, withState({ state: 'focus' })) },
+        { name: 'Disabled', code: '{ disabled: true }', text: 'An action that does not apply right now (Action 2).', render: () => cm({}, withState({ disabled: true })) },
       ],
     },
     parts: {

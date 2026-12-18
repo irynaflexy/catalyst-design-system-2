@@ -10,18 +10,18 @@ window.CATALYST_PAGE = (function () {
     rowsWide: true,
     name: 'Panel',
     try: {
-      render: () => box(h(I.Panel, { title: 'Readiness evaluation' }, body('3 of 5 checks passed. Add a cost estimate to finish.')), true),
-      code: '<IFS.Panel title="Readiness evaluation">…</IFS.Panel>',
+      render: () => box(h(I.Panel, { title: 'Readiness check' }, body('3 of 5 checks passed. Add a cost estimate to finish.')), true),
+      code: '<IFS.Panel title="Readiness check">…</IFS.Panel>',
     },
     rows: {
       variants: [
-        { name: 'Collapsed', code: 'expanded={false}', text: 'A 48 px rail with only the expand button.', render: () => box(h(I.Panel, { title: 'Readiness evaluation', defaultExpanded: false })) },
-        { name: 'With close', code: 'onClose', text: 'A ✕ instead of the fold button; the panel then never folds.', render: () => box(h(I.Panel, { title: 'Details', showEvidence: false, onClose: noop }, body('Pole replacement'))) },
-        { name: 'With actions', code: 'actions={…}', text: 'The panel’s own buttons in its header.', render: () => box(h(I.Panel, { title: 'Comments', showEvidence: false, actions: h(I.Button, { type: 'tertiary', size: 's', iconLeft: 'system-plus' }, 'Add') }, body('No comments yet.'))) },
+        { name: 'Collapsed', code: 'expanded={false}', text: 'A 48 px rail with only the expand button.', render: () => box(h(I.Panel, { title: 'Readiness check', defaultExpanded: false })) },
+        { name: 'With close', code: 'onClose', text: 'A ✕ instead of the fold button; the panel then never folds.', render: () => box(h(I.Panel, { title: 'Project details', showEvidence: false, onClose: noop }, body('Warehouse expansion'))) },
+        { name: 'With actions', code: 'actions={…}', text: 'The panel’s own buttons in its header.', render: () => box(h(I.Panel, { title: 'Comments', showEvidence: false, actions: h(I.Button, { type: 'tertiary', size: 's', iconLeft: 'system-plus' }, 'Button') }, body('No comments yet.'))) },
       ],
       states: [
-        { name: 'Errors', code: 'dot="error"', text: 'A red dot on the rail: errors or open questions inside.', render: () => box(h(I.Panel, { title: 'Readiness evaluation', defaultExpanded: false, dot: 'error' })) },
-        { name: 'Warnings', code: 'dot="warning"', text: 'An orange dot on the rail: only warnings inside.', render: () => box(h(I.Panel, { title: 'Readiness evaluation', defaultExpanded: false, dot: 'warning' })) },
+        { name: 'Errors', code: 'dot="error"', text: 'A red dot on the rail: errors or open questions inside.', render: () => box(h(I.Panel, { title: 'Readiness check', defaultExpanded: false, dot: 'error' })) },
+        { name: 'Warnings', code: 'dot="warning"', text: 'An orange dot on the rail: only warnings inside.', render: () => box(h(I.Panel, { title: 'Readiness check', defaultExpanded: false, dot: 'warning' })) },
       ],
     },
   };

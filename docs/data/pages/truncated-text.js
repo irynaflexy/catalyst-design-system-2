@@ -2,13 +2,13 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const NAME = 'Substation transformer replacement and feeder backup tie, phase 2';
+  const NAME = 'Fleet renewal: electric vans and depot charging upgrade, phase 2';
   const t = mode => h('div', { className: 't-body-m-regular', style: { inlineSize: '100%', maxInlineSize: '14rem', color: 'var(--color-text)' } }, h(I.TruncatedText, { mode }, NAME));
   return {
     name: 'TruncatedText',
     try: {
       render: () => t('end'),
-      code: '<IFS.TruncatedText mode="end">Substation transformer replacement and feeder backup tie, phase 2</IFS.TruncatedText>',
+      code: '<IFS.TruncatedText mode="end">Fleet renewal: electric vans and depot charging upgrade, phase 2</IFS.TruncatedText>',
     },
     rows: {
       variants: [

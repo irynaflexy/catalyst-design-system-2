@@ -4,12 +4,12 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const text = t => h('p', { className: 't-body-l-regular', style: { margin: 0 } }, t);
-  const DATA = [{ label: 'Reliability', value: 38 }, { label: 'Safety', value: 31 }, { label: 'Environment', value: 22 }];
+  const DATA = [{ label: 'Operations', value: 38 }, { label: 'Technology', value: 31 }, { label: 'Facilities', value: 22 }];
   const WIDGETS = {
-    reliability: { kind: 'text', title: 'Reliability', render: () => text('Reliability gained 5 points of value share this quarter.') },
-    peer: { kind: 'text', title: 'Peer position', render: () => text('Top quartile on reliability value per dollar.') },
-    risk: { kind: 'text', title: 'Risk note', render: () => text('Retained risk is down $0.4M.') },
-    exec: { kind: 'chart', title: 'Execution by objective', bare: true, render: () => h(I.BarChart, { data: DATA, valueLabel: 'Executing %', format: v => v + '%', height: 160 }) },
+    reliability: { kind: 'text', title: 'Budget', render: () => text('Spend is on track with the Q3 budget.') },
+    peer: { kind: 'text', title: 'Schedule', render: () => text('Two projects moved to Q4.') },
+    risk: { kind: 'text', title: 'Risk note', render: () => text('Projects at risk are down from 5 to 3.') },
+    exec: { kind: 'chart', title: 'Delivery by category', bare: true, render: () => h(I.BarChart, { data: DATA, valueLabel: 'Delivered %', format: v => v + '%', height: 160 }) },
   };
   const LAYOUT = { sections: [{ id: 'perf', title: 'Performance', rows: [{ id: 'r1', items: ['reliability', 'peer'], widths: null }, { id: 'r2', items: ['risk', 'exec'], widths: null }] }] };
   return {

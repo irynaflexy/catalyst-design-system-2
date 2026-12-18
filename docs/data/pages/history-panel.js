@@ -4,10 +4,10 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const chats = [
-    { id: 'c1', title: 'Q3 forecast review', time: '3h ago', group: 'today' },
-    { id: 'c2', title: 'Substation upgrade risks', time: '6h ago', group: 'today' },
-    { id: 'c3', title: 'Budget reallocation options', time: '3d ago', group: 'week' },
-    { id: 'c4', title: 'Asset condition summary', time: 'Mar 26', group: 'earlier' },
+    { id: 'c1', title: 'Q3 budget review', time: '3h ago', group: 'today' },
+    { id: 'c2', title: 'Fleet renewal risks', time: '6h ago', group: 'today' },
+    { id: 'c3', title: 'Vendor cost options', time: '3d ago', group: 'week' },
+    { id: 'c4', title: 'Spend summary', time: 'Mar 26', group: 'earlier' },
   ];
   const folders = [{ id: 'f1', name: 'Strategy', count: 4, icon: 'chat-folder' }, { id: 'f2', name: 'Board prep', count: 2, icon: 'system-briefcase' }];
   const smart = { reminders: 2, recommendations: 3, trash: 1 };

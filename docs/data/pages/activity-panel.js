@@ -4,29 +4,29 @@ window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const P = {
-    rp: { name: 'R. Patel', initials: 'RP', type: 'orange' },
-    lm: { name: 'L. Moreno', initials: 'LM', type: 'green' },
-    kd: { name: 'K. Duval', initials: 'KD', type: 'purple' },
+    rp: { name: 'Jordan Patel', initials: 'JP', type: 'orange' },
+    lm: { name: 'Sam Lee', initials: 'SL', type: 'green' },
+    kd: { name: 'Alex Kim', initials: 'AK', type: 'purple' },
     cooper: { name: 'Cooper', type: 'cooper' },
   };
   const act = (id, who, type, role, text, time) => ({ id, name: P[who].name, avatar: P[who], type, role, text, time });
   const VERSIONS = [
-    { id: 'v3', title: 'Version 3', current: true, description: 'Published and set as the active framework.', author: P.rp, time: '3:42 PM · May 12',
+    { id: 'v3', title: 'Version 3', current: true, description: 'Published and set as the active budget.', author: P.rp, time: '3:42 PM · May 12',
       activity: [
-        act('a1', 'rp', 'action', 'Administrator', 'Published this version.', '3:42 PM'),
-        act('a2', 'cooper', 'auto-action', null, 'Re-scored 12 investments after the weighting change.', '3:43 PM'),
-        act('a3', 'kd', 'comment', 'Asset planner', 'Weights now match the FY27 budget guidance.', '1:10 PM'),
+        act('a1', 'rp', 'action', 'Finance lead', 'Published this version.', '3:42 PM'),
+        act('a2', 'cooper', 'auto-action', null, 'Recalculated 12 project totals after the rate change.', '3:43 PM'),
+        act('a3', 'kd', 'comment', 'Reviewer', 'Totals now match the FY27 budget guidance.', '1:10 PM'),
       ] },
-    { id: 'v2', title: 'Version 2', description: 'Raised the reliability weighting.', author: P.lm, time: '11:15 AM · May 6',
-      activity: [act('b1', 'lm', 'action', 'Portfolio owner', 'Raised the reliability weighting from 30% to 35%.', '11:15 AM')] },
-    { id: 'v1', title: 'Version 1', description: 'First draft of the framework.', author: P.rp, time: '9:02 AM · May 2',
-      activity: [act('c1', 'rp', 'action', 'Administrator', 'Created the framework.', '9:02 AM')] },
+    { id: 'v2', title: 'Version 2', description: 'Raised the contingency.', author: P.lm, time: '11:15 AM · May 6',
+      activity: [act('b1', 'lm', 'action', 'Project manager', 'Raised the contingency from 5% to 8%.', '11:15 AM')] },
+    { id: 'v1', title: 'Version 1', description: 'First draft of the budget.', author: P.rp, time: '9:02 AM · May 2',
+      activity: [act('c1', 'rp', 'action', 'Finance lead', 'Created the budget.', '9:02 AM')] },
   ];
   const APPROVALS = [
-    { key: 'lm', state: 'success', name: 'L. Moreno', position: 'Portfolio owner', avatar: P.lm, date: '5:10 PM · May 9' },
-    { key: 'kd', state: 'awaiting', name: 'K. Duval', position: 'Asset planner', avatar: P.kd, date: 'Requested May 10' },
+    { key: 'lm', state: 'success', name: 'Sam Lee', position: 'Project manager', avatar: P.lm, date: '5:10 PM · May 9' },
+    { key: 'kd', state: 'awaiting', name: 'Alex Kim', position: 'Reviewer', avatar: P.kd, date: 'Requested May 10' },
   ];
-  const panel = p => h(I.ActivityPanel, { layout: 'static', defaultVersions: VERSIONS, approvals: APPROVALS, recordLabel: 'framework', ...p });
+  const panel = p => h(I.ActivityPanel, { layout: 'static', defaultVersions: VERSIONS, approvals: APPROVALS, recordLabel: 'record', ...p });
   const tall = node => h('div', { style: { blockSize: '40rem', display: 'flex' } }, node);
   // Rows are full width (rowsWide): each panel is drawn at its real size.
   const Fit = ({ w, hgt, children }) => h('div', { style: { inlineSize: w + 'px', maxInlineSize: '100%', blockSize: hgt ? hgt + 'px' : undefined, flex: 'none', display: 'flex' } }, children);

@@ -5,8 +5,8 @@ window.CATALYST_PAGE = (function () {
   return {
     name: 'InlineLoading',
     try: {
-      render: () => h(I.InlineLoading, null, 'Loading more investments…'),
-      code: '<IFS.InlineLoading>Loading more investments…</IFS.InlineLoading>',
+      render: () => h(I.InlineLoading, null, 'Loading more projects…'),
+      code: '<IFS.InlineLoading>Loading more projects…</IFS.InlineLoading>',
     },
     rows: {},
   };

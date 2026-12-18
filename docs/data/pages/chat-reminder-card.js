@@ -5,12 +5,12 @@ window.CATALYST_PAGE = (function () {
   const I = IFS;
   const glass = (...kids) => h('div', { className: 'ifs-cooper-surface', style: { inlineSize: '100%', maxInlineSize: 'var(--layout-region-sidenav)', padding: 'var(--space-200)', borderRadius: 'var(--radius-floating)' } },
     h('div', { className: 'ifs-history__list' }, ...kids));
-  const card = p => h(I.ChatHistoryCard, Object.assign({ kind: 'reminder', title: 'Review pump station budget', badge: 'In 4 days', due: 'May 2', onClick: () => {} }, p));
+  const card = p => h(I.ChatHistoryCard, Object.assign({ kind: 'reminder', title: 'Review the Q3 budget', badge: 'In 4 days', due: 'May 2', onClick: () => {} }, p));
   return {
     name: 'Chat reminder card',
     try: {
       render: () => glass(card({ onMore: () => {} })),
-      code: '<IFS.ChatHistoryCard kind="reminder" title="Review pump station budget" badge="In 4 days" due="May 2" onClick={…} onMore={…} />',
+      code: '<IFS.ChatHistoryCard kind="reminder" title="Review the Q3 budget" badge="In 4 days" due="May 2" onClick={…} onMore={…} />',
     },
     rows: {
       states: [

@@ -2,16 +2,16 @@
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const LENA = { id: 'lf', name: 'Lena Fischer', title: 'Cost estimator', initials: 'LF', avatar: { type: 'yellow' } };
-  const SAM = { id: 'sp', name: 'Sam Patel', title: 'Planning engineer', initials: 'SP', avatar: { type: 'green' } };
-  const BRIEF = 'Please check the cost estimates for the substation upgrade before we send the framework for approval.';
+  const LENA = { id: 'ak', name: 'Alex Kim', title: 'Finance lead', initials: 'AK', avatar: { type: 'yellow' } };
+  const SAM = { id: 'sl', name: 'Sam Lee', title: 'Project manager', initials: 'SL', avatar: { type: 'green' } };
+  const BRIEF = 'Can you check the cost estimate before we send the budget request for approval?';
   const modal = p => h('div', { style: { inlineSize: '100%' } }, h(I.InviteCollaboratorModal, Object.assign({ inline: true, open: true, person: LENA, defaultBrief: BRIEF, onCancel: () => {}, onSubmit: () => {} }, p)));
   return {
     name: 'InviteCollaboratorModal',
     rowsWide: true, // drawn at real size, full-width rows
     try: {
       render: () => modal({}),
-      code: '<IFS.InviteCollaboratorModal open person={person} defaultBrief="Please check the cost estimates…" onCancel={…} onSubmit={({ access, brief }) => …} />',
+      code: '<IFS.InviteCollaboratorModal open person={person} defaultBrief="Can you check the cost estimate…" onCancel={…} onSubmit={({ access, brief }) => …} />',
     },
     rows: {
       variants: [

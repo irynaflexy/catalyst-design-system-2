@@ -14,7 +14,7 @@ window.CATALYST_PAGE = (function () {
     rows: {
       variants: [
         { name: 'Solid', code: 'dashed={false}', text: 'A plain line, such as a baseline. The default.', render: () => wide(h(I.DataVizLine)) },
-        { name: 'Dashed', code: 'dashed', text: 'A reference line: median, target or budget cap.', render: () => wide(h(I.DataVizLine, { dashed: true })) },
+        { name: 'Dashed', code: 'dashed', text: 'A reference line: median, target or cap.', render: () => wide(h(I.DataVizLine, { dashed: true })) },
         { name: 'Vertical', code: 'orientation="vertical"', text: 'Runs top to bottom and fills its parent’s height, such as a Today line.', render: () => tall(h(I.DataVizLine, { orientation: 'vertical' })) },
       ],
     },

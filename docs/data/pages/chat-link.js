@@ -5,15 +5,15 @@ window.CATALYST_PAGE = (function () {
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '24rem' } }, node);
   return {
     name: 'Chat link',
-    try: { render: () => wrap(h(I.ChatLink, { onClick: () => {} }, 'Which measures have no owner?')), code: '<IFS.ChatLink onClick={…}>Which measures have no owner?</IFS.ChatLink>' },
+    try: { render: () => wrap(h(I.ChatLink, { onClick: () => {} }, 'Which projects have no owner?')), code: '<IFS.ChatLink onClick={…}>Which projects have no owner?</IFS.ChatLink>' },
     rows: {
       variants: [
-        { name: 'Follow-up', code: 'type="follow-up"', text: 'A suggested next question; clicking sends it. The default.', render: () => wrap(h(I.ChatLink, null, 'Which measures have no owner?')) },
-        { name: 'Source', code: 'type="source" number={1}', text: 'A numbered source the answer is based on.', render: () => wrap(h(I.ChatLink, { type: 'source', number: 1 }, 'Strategy framework coverage report')) },
+        { name: 'Follow-up', code: 'type="follow-up"', text: 'A suggested next question; clicking sends it. The default.', render: () => wrap(h(I.ChatLink, null, 'Which projects have no owner?')) },
+        { name: 'Source', code: 'type="source" number={1}', text: 'A numbered source the answer is based on.', render: () => wrap(h(I.ChatLink, { type: 'source', number: 1 }, 'Q3 budget review')) },
       ],
       states: [
-        { name: 'Rest', text: 'Ready to click.', render: () => wrap(h(I.ChatLink, null, 'Show the oldest value models')) },
-        { name: 'Hover', code: 'state="hover"', text: 'Under the pointer.', render: () => wrap(h(I.ChatLink, { state: 'hover' }, 'Show the oldest value models')) },
+        { name: 'Rest', text: 'Ready to click.', render: () => wrap(h(I.ChatLink, null, 'Show the oldest projects')) },
+        { name: 'Hover', code: 'state="hover"', text: 'Under the pointer.', render: () => wrap(h(I.ChatLink, { state: 'hover' }, 'Show the oldest projects')) },
       ],
     },
   };

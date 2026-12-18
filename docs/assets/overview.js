@@ -6,38 +6,38 @@
   if (which === 'components') {
     class Boundary extends React.Component { constructor(p) { super(p); this.state = { bad: false }; } static getDerivedStateFromError() { return { bad: true }; } render() { return this.state.bad ? null : this.props.children; } }
     const I = IFS, w = (k, el) => h('div', { style: { inlineSize: k } }, el), n = () => {};
-    const opts = [{ value: 'a', label: 'Substations' }, { value: 'b', label: 'Fleet' }];
+    const opts = [{ value: 'a', label: 'Option 1' }, { value: 'b', label: 'Option 2' }];
     const PIC = {
-      Button: () => h(I.Button, { type: 'primary' }, 'Send for approval'),
-      LinkButton: () => h(I.LinkButton, null, 'Open investment'),
+      Button: () => h(I.Button, { type: 'primary' }, 'Button'),
+      LinkButton: () => h(I.LinkButton, null, 'Link'),
       IconButton: () => h(React.Fragment, null, h(I.IconButton, { icon: 'system-search', label: 'Search' }), h(I.IconButton, { icon: 'system-settings', label: 'Settings', type: 'secondary' })),
-      SplitButton: () => h(I.SplitButton, { size: 'm', items: [{ label: 'Save as draft' }] }, 'Save'),
-      MenuButton: () => h(I.Menu, { label: 'Actions', trigger: h(I.Button, { type: 'secondary', iconRight: 'arrow-chevron-down' }, 'Actions'), items: [{ label: 'Edit' }] }), // the button-plus-menu pairing (no IFS.MenuButton)
-      TextField: () => w('14rem', h(I.TextField, { label: 'Investment name', defaultValue: 'Substation 12 refurb' })),
+      SplitButton: () => h(I.SplitButton, { size: 'm', items: [{ label: 'Item 1' }] }, 'Split button'),
+      MenuButton: () => h(I.Menu, { label: 'Menu button', trigger: h(I.Button, { type: 'secondary', iconRight: 'arrow-chevron-down' }, 'Menu button'), items: [{ label: 'Item 1' }, { label: 'Item 2' }] }), // the button-plus-menu pairing (no IFS.MenuButton)
+      TextField: () => w('14rem', h(I.TextField, { label: 'Project name', defaultValue: 'Fleet renewal' })),
       NumberField: () => w('10rem', h(I.NumberField, { label: 'Budget', format: 'currency', currency: 'USD', defaultValue: 1200000 })),
-      TextArea: () => w('11rem', h(I.TextArea, { label: 'Business case', defaultValue: 'Replace two transformers before peak load.', rows: 2 })),
+      TextArea: () => w('11rem', h(I.TextArea, { label: 'Description', defaultValue: 'Replace 40 delivery vans with electric models.', rows: 2 })),
       PhoneField: () => w('14rem', h(I.PhoneField, { label: 'Phone' })),
-      Select: () => w('12rem', h(I.Select, { label: 'Portfolio', options: opts, defaultValue: 'a', clearable: false })),
-      MultiSelect: () => w('14rem', h(I.MultiSelect, { label: 'Portfolios', options: opts, defaultValue: ['a', 'b'] })),
+      Select: () => w('12rem', h(I.Select, { label: 'Status', options: opts, defaultValue: 'a', clearable: false })),
+      MultiSelect: () => w('14rem', h(I.MultiSelect, { label: 'Teams', options: opts, defaultValue: ['a', 'b'] })),
       Combobox: () => w('12rem', h(I.Combobox, { label: 'Owner', options: opts, defaultValue: 'a' })),
       DatePicker: () => w('12rem', h(I.DatePicker, { label: 'Start date' })),
       TimePicker: () => w('10rem', h(I.TimePicker, { label: 'Start time' })),
-      Checkbox: () => h(I.Checkbox, { defaultChecked: true }, 'Include deferred'),
-      Radio: () => h(I.Radio, { checked: true, onChange: n }, 'This year'),
-      Switch: () => h(I.Switch, { defaultChecked: true }, 'Show costs'),
-      SegmentedControl: () => h(I.SegmentedControl, { defaultValue: 'm', options: [{ value: 'd', label: 'Day' }, { value: 'm', label: 'Month' }, { value: 'y', label: 'Year' }] }),
+      Checkbox: () => h(I.Checkbox, { defaultChecked: true }, 'Checkbox'),
+      Radio: () => h(I.Radio, { checked: true, onChange: n }, 'Radio'),
+      Switch: () => h(I.Switch, { defaultChecked: true }, 'Switch'),
+      SegmentedControl: () => h(I.SegmentedControl, { defaultValue: 'm', options: [{ value: 'd', label: 'Option 1' }, { value: 'm', label: 'Option 2' }, { value: 'y', label: 'Option 3' }] }),
       Slider: () => w('14rem', h(I.Slider, { label: 'Risk tolerance', defaultValue: 40 })),
-      Chip: () => h(I.Chip, null, 'Substations'),
-      ChipRow: () => h(I.ChipRow || 'div', null, h(I.Chip, null, 'Substations'), h(I.Chip, null, 'Fleet')),
+      Chip: () => h(I.Chip, null, 'Chip 1'),
+      ChipRow: () => h(I.ChipRow || 'div', null, h(I.Chip, null, 'Chip 1'), h(I.Chip, null, 'Chip 2')),
       Calendar: () => h(I.Calendar, null),
       IconPicker: () => w('12rem', h(I.IconPicker, { bare: true })),
       RequiredNote: () => h(I.RequiredNote),
-      Search: () => w('14rem', h(I.Search, { placeholder: 'Search investments' })),
+      Search: () => w('14rem', h(I.Search, { placeholder: 'Search' })),
       SmartSearch: () => w('16rem', h(I.Search, { cooper: true, placeholder: 'Ask or search' })),
       // Owner Dec 16: the pages without a spec file (Card, RadarChart, HomeRowList) get their picture here too.
-      Card: () => w('16rem', h(I.Card, { title: 'Substation 12 rebuild', description: 'Capital · FY27' })),
-      RadarChart: () => w('18rem', h(I.RadarChart, { title: 'Options', data: ['Cost', 'Risk', 'Value', 'Effort', 'Time'].map((label, i) => ({ label, a: [4, 2, 5, 3, 4][i], b: [3, 4, 3, 4, 2][i] })), series: [{ key: 'a', label: 'Rebuild' }, { key: 'b', label: 'Repair' }], max: 5 })),
-      HomeRowList: () => w('20rem', h(I.HomeRowList, { items: [{ id: 1, title: 'Substation 12 rebuild', badge: 'Approval', metrics: [{ value: '$1.2M', label: 'Cost' }] }, { id: 2, title: 'Feeder upgrade', metrics: [{ value: '$480K', label: 'Cost' }] }, { id: 3, title: 'Fleet renewal', metrics: [{ value: '$2.1M', label: 'Cost' }] }] })),
+      Card: () => w('16rem', h(I.Card, { title: 'Fleet renewal', description: 'Replace 40 delivery vans with electric models.' })),
+      RadarChart: () => w('18rem', h(I.RadarChart, { title: 'Project comparison', data: ['Cost', 'Risk', 'Benefit', 'Effort', 'Time'].map((label, i) => ({ label, a: [4, 2, 5, 3, 4][i], b: [3, 4, 3, 4, 2][i] })), series: [{ key: 'a', label: 'Fleet renewal' }, { key: 'b', label: 'Office upgrade' }], max: 5 })),
+      HomeRowList: () => w('20rem', h(I.HomeRowList, { items: [{ id: 1, title: 'Fleet renewal', badge: 'In review', metrics: [{ value: '$1.2M', label: 'Budget' }] }, { id: 2, title: 'Office upgrade', metrics: [{ value: '$480K', label: 'Budget' }] }, { id: 3, title: 'Data platform', metrics: [{ value: '$2.1M', label: 'Budget' }] }] })),
     };
     /* Owner Dec 16: every card gets a picture. The hand-made ones above first; any other card shows its own page's "Try it" example
        (S.try.render in data/pages/<page>.js), loaded when the card comes near and one at a time (each spec sets window.CATALYST_PAGE). */
@@ -111,6 +111,8 @@
       'collaboration': wire('repeat(4,1fr)', '1fr 3fr', '<i class="ov-acc"></i><i class="ov-acc"></i><i class="ov-acc"></i><i style="background:transparent"></i><i style="grid-column:1/5"></i>'),
       'canvas': wire('1fr 1fr 1fr', '1fr 1fr 1fr', '<i class="ov-acc"></i><i style="background:transparent"></i><i></i><i style="background:transparent"></i><i></i><i style="background:transparent"></i><i></i><i style="background:transparent"></i><i class="ov-acc"></i>'),
       'widget-builder': wire('2fr 1fr', '1fr 1fr', '<i class="ov-acc"></i><i></i><i></i><i></i>'),
+      'readiness-panel': wire('3fr 2fr', 'repeat(4,1fr)', ('<i style="background:transparent"></i><i></i>').repeat(1) + '<i style="background:transparent"></i><i class="ov-acc"></i>' + ('<i style="background:transparent"></i><i></i>').repeat(2)),
+      'evidence-chain': wire('2fr 3fr', 'repeat(4,1fr)', '<i class="ov-acc"></i><i style="background:transparent"></i>' + ('<i></i><i style="background:transparent"></i>').repeat(3)),
     };
     document.querySelectorAll('.d-tile').forEach(t => { const id = ((t.getAttribute('href') || t.dataset.href || '').match(/([a-z0-9-]+)\.html$/) || [])[1]; if (pics[id]) t.insertAdjacentHTML('afterbegin', pics[id]); });
   }
