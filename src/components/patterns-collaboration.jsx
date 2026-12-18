@@ -401,7 +401,7 @@ function RoleFilter({ roles = [], value = [], onChange, className }) {
 
 // ───────────────────────────── CollaboratorsPanel ─────────────────────────────
 // Pattern component: popover-organism "Collaborators" (small popover width, 320; Nov 19, was 360) opened from CollaboratorsButton.
-// Default: IN PROJECT (owner first, then joined) · AWAITING · SUGGESTED PEOPLE BY COOPER. Search "Invite by name or role…" + role filter:
+// Default: IN PROJECT (owner first, then joined) · AWAITING · SUGGESTED PEOPLE BY COOPER. Search (named "Invite by name or role", placeholder "Search by name or role") + role filter:
 //   focused and empty → Suggested + Recently; typing → RESULTS (name or job role, filtered by role); nothing → empty-state-organism with
 //   suggestion chips that fill the query. Hovering a person who can be invited shows "+"; clicking opens InviteCollaboratorModal.
 // Props: controller (useCollaboration), open / onOpenChange, trigger (default CollaboratorsButton), onInvite(person), onOpen(person),
@@ -447,7 +447,7 @@ function CollaboratorsPanel({ controller: c, open, defaultOpen, onOpenChange, tr
   const card = (
     <IFS.Popover inline title="Collaborators" showClose={!inline} width="var(--layout-popover-width)" className={ccx('ifs-collab-panel', className)} style={style}>
       <div className="ifs-collab-panel__tools">
-        <IFS.Search placeholder="Jordan Price" /* an example value only (rule 8.46) */ value={q} onChange={v => setQ(v)} aria-label="Invite by name or role"
+        <IFS.Search placeholder="Search by name or role" /* names what it searches (rule 8.46), the same words as the approval pattern's people search */ value={q} onChange={v => setQ(v)} aria-label="Invite by name or role"
           onFocus={() => { clearTimeout(blurT.current); setFocus(true); }} onBlur={() => { blurT.current = setTimeout(() => setFocus(false), IFS.motionMs('--motion-duration-200', 200)); }} /* a wait, not an animation: the suggestions stay 200 after blur, so a click on one lands before they close */ />
         <RoleFilter roles={c.roles} value={roles} onChange={setRoles} />
       </div>

@@ -78,7 +78,7 @@ Every event (invited, accepted, declined, reminded, removed, access changed) goe
 - Groups: "People with access", "Awaiting", "Suggested by Cooper"; sentence case.
 - Snackbars (the result of your own action, TOAST-P): "Reminder sent. You can send another in 24 hours."; past tense (rule 8.20).
 - Cooper's brief is labelled "Brief by Cooper" (rule 8.69).
-- The search placeholder is an example value, never a hint (rule 8.46).
+- The search placeholder names what it searches: "Search by name or role" (rule 8.46), the same words as the approval pattern's people search.
 
 ## 10. Do and don't
 
