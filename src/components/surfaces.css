@@ -145,9 +145,9 @@
 /* ---------- Modal ---------- */
 .ifs-modal-layer{position:fixed;inset:0;z-index:var(--z-index-modal);display:flex;align-items:center;justify-content:center;padding:var(--space-600) /* scrim gutter */}
 .ifs-modal{display:flex;flex-direction:column;width:var(--layout-modal-size-s);min-width:min(var(--layout-popover-width),100%);max-width:min(100%,calc(100vw - 2 * var(--layout-page-margin))) /* 5-B: every size caps at the viewport minus the page margin */;max-height:85vh;
-  border-radius:var(--radius-floating);background:var(--color-surface-secondary);color:var(--color-text);
+  border-radius:var(--radius-floating);background:var(--color-surface-elevation-1) /* owner Dec 18 (audit): the floating surface, as Drawer and Popover (was the see-through --color-surface-secondary) */;color:var(--color-text);
   box-shadow:var(--elevation-modal) /* C1 level 3 */;backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass));outline:none}
-@media (prefers-reduced-transparency: reduce){.ifs-modal{background:var(--color-surface-secondary-solid)}} /* A11Y H2 (Nov 30): no blur, so the solid twin; content under the scrim no longer shows through */
+@media (prefers-reduced-transparency: reduce){.ifs-modal{background:var(--color-surface-elevation-1-solid)}} /* A11Y H2 (Nov 30): no blur, so the solid twin (Dec 18: the floating surface's twin) */
 .ifs-modal__header{display:flex;align-items:center;gap:var(--space-stack);flex:none;padding:var(--space-inset-l) /* inset-l on all four sides, every part (Nov 19) */;box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft)}
 .ifs-modal__header .ifs-surface__title{flex:1 1 auto;color:var(--color-text)}
 .ifs-modal__body{display:flex;flex-direction:column;gap:var(--space-stack);flex:1 1 auto;min-height:0;overflow:auto;padding:var(--space-inset-l)}
