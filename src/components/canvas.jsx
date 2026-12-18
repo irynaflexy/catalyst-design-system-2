@@ -367,8 +367,9 @@ function SidebarNodeCard({ title = '{card-title}', description, cooper, dragData
       onDragEnd={e => { setDragging(false); if (onDragEnd) onDragEnd(e); }}
       className={IFS.cx('ifs-sidebar-node', isDrag && 'ifs-sidebar-node--drag', isCooper && 'ifs-sidebar-node--cooper', className)} {...rest}>
       <div className="ifs-sidebar-node__head">
-        <span className="ifs-sidebar-node__title">{title}</span>
+        {/* the drag handle sits at the start, as on every card with one */}
         <IFS.Icon name="system-drag-and-drop" size={12} className="ifs-sidebar-node__grip" />
+        <span className="ifs-sidebar-node__title">{title}</span>
       </div>
       {description != null && <div className="ifs-sidebar-node__desc">{description}</div>}
     </div>

@@ -164,7 +164,7 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ifs-sidebar-node__grip{color:var(--color-icon-softer);visibility:hidden}
 .ifs-sidebar-node:hover .ifs-sidebar-node__grip,.ifs-sidebar-node[data-state=hover] .ifs-sidebar-node__grip,.ifs-sidebar-node--drag .ifs-sidebar-node__grip{visibility:visible}
-.ifs-sidebar-node__desc{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
+.ifs-sidebar-node__desc{padding-inline-start:calc(var(--size-12) + var(--space-150)) /* lines up with the title, past the drag handle at the start */;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
 
 /* ---------- map-pin-teardrop (43:2020) ---------- */ /* px on purpose: map pins are map geometry and keep their size at any text size */
 .ifs-map-pin{--pin:var(--color-icon-map-pin-neutral);--pin-border:var(--color-icon-map-pin-neutral) /* G2 option B (Nov 25) */;--pin-bw:var(--border-width-default) /* B1: Figma 0.72 snaps to 1 */;
