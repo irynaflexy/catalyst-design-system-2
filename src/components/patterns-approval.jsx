@@ -345,7 +345,8 @@ function ApcNote({ row, canAdd, canEdit, editing, onStartEdit, onSave, onCancel,
 
 // Pattern helper: the approval chain table with note/push/filter rules — built on the kit Table (IFS.Table in a table card) with
 // Status (kind approval), Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip, RegionState. Figma draws it on this page — a table
-// with a status rail (status + dashed connector), USER (filter when > 3 approvers), NOTE, and in the full view COMMENT,
+// with a status rail (status + dashed connector), USER (filter when > 3 approvers; in the compact view the note sits under the person),
+// NOTE (full view), and in the full view COMMENT,
 // LAST NOTIFIED and an action column. Rows, header, cells, spacing and sideways scroll are the kit Table's (Nov 19); the only
 // difference is the NOTE cell: a TextArea editor, so a row grows with its note (the row height token stays the minimum).
 // Props:
@@ -437,6 +438,11 @@ function ApprovalChainTable({ approvers, defaultApprovers = [], onChange, stages
     c.style.minBlockSize = p ? `calc(${p.offsetTop + p.offsetHeight}px + var(--space-table-x))` : '';
   });
 
+  // The note: its own NOTE column in the full view; in the compact view (the narrow sidebar) it sits under the person, full size,
+  // and the row just gets taller (owner Dec 18, audit: the NOTE column used to sit off-screen behind a sideways scroll).
+  const compact = viewClass === 'compact';
+  const noteFor = r => <ApcNote row={r} canAdd={!r.note && (isOwner ? r.id !== ownerId : r.id === currentUserId)} canEdit={!!(r.note && r.note.authorId === currentUserId)}
+    editing={editing === r.id} onStartEdit={() => setEditing(r.id)} onCancel={() => setEditing(null)} onSave={saveNote(r)} onDelete={() => deleteNote(r)} />;
   const columns = [
     { key: 'status', title: <span className="ifs-sr-only">Status</span>, type: 'custom', width: 'calc(var(--size-32) + 2 * var(--space-table-x))',
       render: r => <IFS.Status kind="approval" type={r.status === 'revisions' ? 'rejected' : (r.status || 'empty')} /> },
@@ -455,10 +461,9 @@ function ApprovalChainTable({ approvers, defaultApprovers = [], onChange, stages
         {r.replaced && <IFS.Tooltip type="left" content="This reviewer was replaced by another stakeholder.">
           <span className="ifs-apc__info" tabIndex={0} role="img" aria-label={`Replaced ${r.replaced.name}`}><IFS.Icon name="system-info-hint" size={16} /></span>
         </IFS.Tooltip>}
+        {compact && (r.note || editing === r.id || (isOwner ? r.id !== ownerId : r.id === currentUserId)) && <div className="ifs-apc__below">{noteFor(r)}</div>}
       </> },
-    { key: 'note', title: 'Note', type: 'custom',
-      render: r => <ApcNote row={r} canAdd={!r.note && (isOwner ? r.id !== ownerId : r.id === currentUserId)} canEdit={!!(r.note && r.note.authorId === currentUserId)}
-        editing={editing === r.id} onStartEdit={() => setEditing(r.id)} onCancel={() => setEditing(null)} onSave={saveNote(r)} onDelete={() => deleteNote(r)} /> },
+    ...(compact ? [] : [{ key: 'note', title: 'Note', type: 'custom', render: noteFor }]),
     ...(full ? [
       { key: 'comment', title: 'Comment', type: 'custom', render: r => r.comment ? <span className="ifs-apc__text">{r.comment}</span> : null },
       { key: 'lastNotified', title: 'Last notified', type: 'custom', width: 'calc(var(--layout-table-col-short-min) * var(--layout-density-scale))',

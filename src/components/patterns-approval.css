@@ -127,7 +127,13 @@
   border-radius:var(--radius-card);color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);white-space:pre-wrap;overflow-wrap:anywhere}
 .ifs-apc__note--editable{padding-inline-end:var(--size-36)}
 .ifs-apc__note--editable:hover,.ifs-apc__note--editable:focus-within{background:var(--color-surface-raised-hover);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
-.ifs-apc--compact .ifs-apc__note-text{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden} /* inferred: the full text shows in the full view */
+/* Compact view (owner Dec 18, audit): no NOTE column; the note sits under the person, full size and never cut, in the approval
+   timeline's comment box (.ifs-approval__comment), and the row grows. The person cell wraps so the note takes its own line. */
+.ifs-apc--compact .ifs-table__td:has(> .ifs-apc__below){flex-wrap:wrap;row-gap:var(--space-200);padding-block:var(--space-200)}
+.ifs-apc__below{flex:1 0 100%;min-width:0}
+.ifs-apc__below .ifs-apc__note{margin:0;padding:var(--space-inset);background:var(--color-surface-secondary)}
+.ifs-apc__below .ifs-apc__note--editable{padding-inline-end:var(--size-36)}
+.ifs-apc__below .ifs-apc__editor{margin-block:0}
 .ifs-apc__note-menu{position:absolute;inset-block-start:var(--space-100);inset-inline-end:var(--space-100);opacity:0}
 .ifs-apc__note--editable:hover .ifs-apc__note-menu,.ifs-apc__note--editable:focus-within .ifs-apc__note-menu{opacity:1}
 .ifs-apc__editor{flex:1 1 auto;min-width:0;margin-block:var(--space-200)}
