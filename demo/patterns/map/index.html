@@ -333,6 +333,26 @@ const mapAnswer = q => ({
 function Nids({ children, style, className }) { return <div className={IFS.cx('nids t-body-s-regular', className)} style={style}>Not in DS: {children}</div>; }
 
 // ---------- the map screen ----------
+// Trace report on the map (handover, Trace report): the kit's ReadinessPanel variant "change" (Trace report folded into it, WF-P1): docked to the
+// end edge at full height, no close; it collapses to its rail and that is remembered per user; it leaves by itself once every item is resolved,
+// and comes back if one is reopened. Made-up items.
+const TRACE_ISSUES = [
+  { id: 't1', kind: 'blocking', title: 'Flood extent binds the floor at 2 km', description: 'Two spans sit inside one flood cell, so they can’t be told apart spatially. Their order comes from asset attributes, which are exact.',
+    solutions: [{ id: 'a', title: 'Swap to the vendor flood model, 30 m', recommended: true }, { id: 'b', title: 'Swap to the survey layer, 60 m' }, { id: 'c', title: 'Accept the cap' }], answer: true },
+  { id: 't2', kind: 'blocking', title: '5 spans have no clearance data', description: 'Clearance drives the vegetation and wildfire figures for these spans.',
+    solutions: [{ id: 'a', title: 'Use the typical clearance for the line type', recommended: true }, { id: 'b', title: 'Request a survey for the 5 spans' }, { id: 'c', title: 'Leave the spans out' }], answer: true },
+  { id: 't3', kind: 'blocking', title: 'Wildfire hazard comes from a vendor-tier layer', description: 'The authority layer is coarser but is the one the regulator accepts.',
+    solutions: [{ id: 'a', title: 'Keep the vendor layer and note it', recommended: true }, { id: 'b', title: 'Swap to the authority layer' }], answer: true },
+  { id: 'tw1', kind: 'warning', title: 'Two transformers use last year’s oil test', description: 'Their condition may be a little better or worse than shown.', okay: true },
+  { id: 'tw2', kind: 'warning', title: 'Pole ages come from install records', description: 'Where records are missing, the age is estimated from the feeder.', okay: true },
+];
+function TracePanel({ onDone }) {
+  const c = IFS.useIssueReport({ issues: TRACE_ISSUES, kinds: IFS.READINESS_KINDS, onResolvedAll: onDone });
+  const [exp, setExp] = useState(() => { try { return localStorage.getItem('map-trace-collapsed') !== '1'; } catch (e) { return true; } });
+  return <IFS.ReadinessPanel variant="change" entity="Asset" controller={c} expanded={exp}
+    onExpandedChange={v => { setExp(v); try { localStorage.setItem('map-trace-collapsed', v ? '0' : '1'); } catch (e) {} }} />;
+}
+
 function MapScreen({ preview, mapState, setMapState }) {
   const { MapToolDivider, SplitButton, Menu, Select, Switch, TextField, LegendSwatch, ActivityPanel, CircularMenu, Tabs, TabPanel, DetailList, Breadcrumb, LineChart, Timeline, DocumentRow, Modal, IconButton, Tooltip, EvidenceChainDrawer, AppShell, NavBar, EntityHeader, CanvasBackground, MapPin, MapPinDot, MapToolbar, MapToolCluster, MapToolButton, Panel, Tree, FloatingBar,
     Indicator, Inline, Stack, Popover, Checkbox, ReadinessFacts, Pager, Table, Button, LinkButton, RegionState, InlineNotification, InlineLoading,
@@ -354,7 +374,10 @@ function MapScreen({ preview, mapState, setMapState }) {
   const savePref = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const [aspectsShown, setAspectsShown] = useState(() => pref('map-aspects-shown', true));
   const [closedSecs, setClosedSecs] = useState(() => pref('map-sections-closed', []));
-  const [circle, setCircle] = useState(null); // P-14: { x, y, lat, lng } where the two-finger tap or right click landed
+  const [circle, setCircle] = useState(null);
+  const [traceOpen, setTraceOpen] = useState(() => !/~notrace/.test(location.hash));
+  const [traceRun, setTraceRun] = useState(0);
+  const traceDone = () => { setTraceOpen(false); IFS.snackbar({ message: 'Every open item is resolved', action: { label: 'Reopen', onClick: () => { setTraceRun(r => r + 1); setTraceOpen(true); } } }); }; // P-14: { x, y, lat, lng } where the two-finger tap or right click landed
   const chat = useRef(null);
   const [view, setView] = useState({ x: 40, y: 40, zoom: 0.7 });
   const [start, setStart] = useState('hierarchy');     // start slot: hierarchy | studies | search | study | null
@@ -406,6 +429,8 @@ function MapScreen({ preview, mapState, setMapState }) {
 
   useEffect(() => { const m = window.matchMedia('(max-width: 1099px)'); const on = () => setNarrow(m.matches); m.addEventListener('change', on); return () => m.removeEventListener('change', on); }, []);
   useEffect(() => { fly(ASSETS, CLUSTER_ZOOM - 0.1); }, []);
+  // the docked trace report narrows the map: fit the network again once it has slid in or out (rule 13.10)
+  useEffect(() => { const t = setTimeout(() => { if (!sel.length && !study) fly(ASSETS, CLUSTER_ZOOM - 0.1); }, 260); return () => clearTimeout(t); }, [traceOpen]);
   useEffect(() => { if (mapState === 'loading') { const t = setTimeout(() => setMapState('normal'), 2500); return () => clearTimeout(t); } }, [mapState]);
 
   // Camera padding (rule 13.10): centre the target in the gap the open panels leave.
@@ -1117,7 +1142,7 @@ function MapScreen({ preview, mapState, setMapState }) {
   const prompts = ['What’s driving the risk here?', 'Which assets are past 50 years?'];
 
   return (
-    <AppShell title={preview ? 'Map preview' : 'Map'} module="Explore"
+    <AppShell title={preview ? 'Map preview' : 'Map'} module="Explore" panel={traceOpen && !mapDown ? <TracePanel key={traceRun} onDone={traceDone} /> : undefined}
       navBar={<NavBar stages={STAGES} value="explore" onChange={navStage} hasNotifications user={{ initials: 'AR', name: 'Alex Rivera' }}
         onSearch={() => notHere('Global search')} onSettings={openSettings} onNotifications={() => notHere('The notification tray')} />}
       header={<EntityHeader variant="map" filtersApplied={risk.length > 0} onFilter={() => setFilterOpen(o => !o)}

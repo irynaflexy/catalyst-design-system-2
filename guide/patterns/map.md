@@ -41,7 +41,8 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 14. **Heat map** (the map library's layer; the key in Layers). Diverging colours, lower to higher risk, for the view and the year.
 15. **Horizon bar** (the bottom slot). Play, the year and the stop dot (`Slider type="range"`).
 16. **Create idea ▾ Save study** (`SplitButton` on the selected bar).
-17. **Data credit.** The map library's attribution. Where it sits is still open (rule 15).
+17. **Asset readiness** (`ReadinessPanel variant="change"`, was the Trace report). Docked to the end edge at full height while the map has open items; no close, it collapses to its rail (remembered per user) and leaves once every item is resolved.
+18. **Data credit.** The map library's attribution. Where it sits is still open (rule 15).
 
 ## 4. Kinds
 
@@ -85,6 +86,7 @@ Study (part 3):
 - **The map didn't load:** the map area shows the error with Try again.
 - **No records or history:** Documentation and History show an empty state; Evidence's Rationale is never empty.
 - **A study with no lenses:** the Overview says so and offers + to add one; the figures are the base condition.
+- **Open items:** the Asset readiness panel stays docked until every item is resolved, then leaves; it comes back if an item is reopened.
 - **No saved studies:** the Study library opens on its empty state: "No saved studies yet", with how to make one.
 - **No study open:** the Study rail button is disabled, and its tooltip says why.
 

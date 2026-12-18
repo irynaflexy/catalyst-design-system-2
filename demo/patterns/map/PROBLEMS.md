@@ -359,3 +359,23 @@ Checked against the Explore handover's Layers section (Map display: style, 2D / 
 
 - axe (WCAG 2.2 A + AA), Dark and Light: Layer groups, an open group with opacity, Map display, a drawn selection: no new findings.
 - Flows: group switch off (pins go, "0/5 layers on") and on ("All layers on"); open a group, change an opacity; Street and Satellite styles; 2D disables the 3D switches; lasso → live count → release → Analyzing → selected; drag an edit point; add a point.
+
+## Trace report on the map (Flexy, Dec 18)
+
+Checked against the Explore handover's Trace report section (panel behaviour with few and many panels, types, apply a solution, add my answer).
+
+### Built
+
+- The kit's **`ReadinessPanel variant="change"`** (Trace report and System confidence were folded into it, WF-P1, owner Dec 17), in the AppShell's docked panel: **the end edge at full height**, beside the map slots, so it never overlaps a floating panel and the map narrows. The map fits the network again when it docks.
+- **No close.** It collapses to its rail and expands again; collapsing is remembered per user. It is on screen because the map has open items; once every item is resolved it leaves by itself, and the snackbar's **Reopen** brings it back (an item reopened). `~notrace` in the address starts without it.
+- Blocking (3) and Warnings (2), the navigator (position, % resolved, arrows) in the detail view, the list view from **All** (no navigator row there; a row opens its item), solutions with Cooper's recommendation, **Add my answer**, Okay on warnings: all from the kit.
+- Works together with the details panel (asset or group), the Assets panel and Cooper.
+
+### Handover vs kit
+
+- Title "TRACE REPORT": the kit names the panel by its entity, "Asset readiness" (WF-P1, owner Dec 17: "Asset readiness" on a map). Tabs "Open questions / Warnings" are the kit's "Blocking / Warnings".
+- The handover's floating-panel rules (auto-collapse on zoom, stacking, moving panels) don't apply to it, and panels stay fixed anyway (P-3, Dec 18).
+
+### Checks
+
+- axe (WCAG 2.2 A + AA): the trace report open, its list view, with the details panel beside it: no new findings.
