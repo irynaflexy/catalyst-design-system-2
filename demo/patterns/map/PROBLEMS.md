@@ -185,14 +185,19 @@ Checked against the Explore handover's Navigation section (Floating bar, Zoom, R
 - The hierarchy panel can be dragged anywhere and resized from 320 to 624 (handover). Rule 13.1: fixed slots, one panel per side, panels don't move. Kept 13.1 (P-3, still open for the owner).
 - Panel titles in capitals ("ASSETS 926"): sentence case (rule 2.9).
 
-### Open questions for the owner (part 1)
+### Decisions (part 1, Dec 18)
 
-- **P-14 · Right-click wheel on the map** (follows up the note in P-9: Reset north, Center region, Globe width, Copy coordinate, then a toast). It is a radial context menu: not in the kit or the rules. Options: a) Now, as a kit `Menu` at the pointer (same four actions, not radial); b) Backlog. Suggestion: b; Center region and Globe width are close to the toolbar's Fit.
-- **P-2 again · Cluster issue badge.** The Navigation pin logic confirms P-2: the prototype still colours the whole dot with the worst risk until `MapPinDot` gets a badge.
-- **P-15 · Group names on the map** (the group's name under its cluster dot) and group zones that stay hoverable. The kit has no map label part. Suggestion: map labels come from the map library, styled with tokens (as P-1 b).
-- **P-16 · Role-based context** (handover): Asset manager sees assets first, Investment owner sees investments first, and the default view centres on the role's area. Is the investment-first Explore part of this pattern (part 4), or later?
+- **P-14 · Right-click wheel → the kit's `CircularMenu`.** It opens where a two-finger tap on the trackpad lands (the `contextmenu` event, so right click, the menu key and Shift+F10 open it too; from the keyboard it opens in the middle of the map). Four actions: Reset north (top), Center region (start), Globe width (end), Copy coordinate (bottom, then a toast with the coordinate). Focus goes to the first action; arrows move, Enter runs, Esc or a click elsewhere closes. **Built.** Kit note: `CircularMenu`'s usage text says "around a point on a canvas node"; proposal: add "or where a two-finger tap lands on a map".
+- **P-2 · Cluster issue badge: no badge.** The DS map pins (`map-pin-dot`: Danger, Warning, Elevated, Neutral, with a counter) have no badge either, so the cluster keeps the whole-dot colour of its worst risk. Backlog with the handover's breakdown on hover. Kit note: Figma's `map-pin-dot` has an **Elevated** status the kit doesn't.
+- **P-3 · Panels stay fixed** in their slots (rule 13.1). The handover's drag and resize (320–624) is superseded.
+- **Risk words: the design's High / Moderate / Low.** Changed in the prototype (tabs, details, screen-reader words). Kit note: `MapPinDot` status names stay danger / warning / neutral; only the words people see change. Proposal: rule 9.24 and the pins line in the rules say "moderate".
+- **P-15 · Group names on the map:** come from the map library, styled with tokens (as P-1 b). Not drawn in the prototype.
+- **P-16 · Role-based context:** later (Backlog).
+- **One pull request** grows by parts.
 
-### Kit finding (Dec 18)
+### Kit findings (Dec 18)
+
+- **P-17 · Search suggestions in the map header are see-through.** `EntityHeader variant="map"` puts the suggestions popover inside the header, which has its own `backdrop-filter`; a blur inside a blur only sees the header, so the Assets panel text shows through. Fixed here with the solid surface (`--color-surface-elevation-1-solid`, pattern CSS). Proposal: render the popover outside the header (a portal), so it gets real map glass.
 
 - **NavBar user menu name.** The avatar button is named "Alex Rivera (AR), user menu"; axe still flags label-content-name-mismatch (the visible text "AR" sits in parentheses after the name). Suggestion: "AR, Alex Rivera: user menu" (initials first). Same on every pattern with `NavBar user`.
 

@@ -25,6 +25,12 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .filter-at{position:absolute;inset-block-start:var(--slot-inset);inset-inline-start:var(--slot-l);z-index:var(--z-index-popover)}
 .muted{color:var(--color-text-soft)}
 .row-risk{display:inline-flex;align-items:center;gap:var(--space-200)}
+/* P-17: the search suggestions sit inside the map header, whose own blur stops theirs (a nested backdrop-filter only sees the header), so the panel
+   text showed through. Solid surface here until the kit moves the popover out of the header. */
+.ifs-entity-header--map .ifs-search-modal{background:var(--color-surface-elevation-1-solid);backdrop-filter:none}
+/* P-14: the map's circular menu opens where the two-finger tap (right click) lands; the kit's CircularMenu is centred on that point */
+.circle-at{position:absolute;z-index:3;transform:translate(-50%,-50%)}
+[dir="rtl"] .circle-at{transform:translate(50%,-50%)}
 </style>
 </head>
 <body>
@@ -37,7 +43,7 @@ const { useState, useRef, useEffect } = React;
 // ---------- sample data (made up) ----------
 const RISK = {
   danger: { label: 'High risk', short: 'high', ind: 'danger' },
-  warning: { label: 'Medium risk', short: 'medium', ind: 'warning' },
+  warning: { label: 'Moderate risk', short: 'moderate', ind: 'warning' }, // handover words High / Moderate / Low (owner's designer, Dec 18)
   neutral: { label: 'Low risk', short: 'low', ind: 'neutral' },
 };
 const GROUPS = [
@@ -84,11 +90,12 @@ function Nids({ children, style, className }) { return <div className={IFS.cx('n
 
 // ---------- the map screen ----------
 function MapScreen({ preview, mapState, setMapState }) {
-  const { AppShell, NavBar, EntityHeader, CanvasBackground, MapPin, MapPinDot, MapToolbar, MapToolCluster, MapToolButton, Panel, Tree, FloatingBar,
+  const { CircularMenu, AppShell, NavBar, EntityHeader, CanvasBackground, MapPin, MapPinDot, MapToolbar, MapToolCluster, MapToolButton, Panel, Tree, FloatingBar,
     Indicator, Inline, Stack, Popover, Checkbox, ReadinessFacts, Pager, Table, Button, LinkButton, RegionState, InlineNotification, InlineLoading,
     FilterPanel, PromptButton, FtaButton, CooperChat, Card, Slider, SegmentedControl, Counter } = IFS;
   const contRef = useRef(null);
   const api = useRef(null);
+  const [circle, setCircle] = useState(null); // P-14: { x, y, lat, lng } where the two-finger tap or right click landed
   const chat = useRef(null);
   const [view, setView] = useState({ x: 40, y: 40, zoom: 0.7 });
   const [start, setStart] = useState('hierarchy');     // start slot: hierarchy | studies | search | study | null
@@ -140,6 +147,30 @@ function MapScreen({ preview, mapState, setMapState }) {
       setView({ zoom: z, x: (x0 + x1) / 2 - ((minX + maxX) / 2) * z, y: r.height / 2 - ((minY + maxY) / 2) * z });
     });
   }
+  // P-14 (owner Dec 18): two-finger tap on the trackpad (the contextmenu event, also right click, the menu key and Shift+F10) opens the kit's CircularMenu.
+  const openCircle = e => {
+    const c = contRef.current; if (!c) return;
+    e.preventDefault();
+    const r = c.getBoundingClientRect();
+    const kb = e.type === 'keydown' || (e.clientX === 0 && e.clientY === 0); // keyboard: open in the middle of the map
+    const rtl = getComputedStyle(c).direction === 'rtl';
+    const x = kb ? r.width / 2 : rtl ? r.right - e.clientX : e.clientX - r.left, y = kb ? r.height / 2 : e.clientY - r.top;
+    const wx = (x - view.x) / view.zoom, wy = (y - view.y) / view.zoom; // made-up projection of the sample map
+    setCircle({ x, y, lat: (49.3 - wy / 900).toFixed(4), lng: (-123.2 + wx / 700).toFixed(4) });
+  };
+  const circleActions = circle ? [
+    { direction: 'top', label: 'Reset north', onSelect: () => IFS.toast({ title: 'North is up' }) },
+    { direction: 'left', label: 'Center region', onSelect: () => fly(visible.length ? visible : ASSETS, CLUSTER_ZOOM - 0.1) },
+    { direction: 'right', label: 'Globe width', onSelect: () => { const r = contRef.current.getBoundingClientRect(); setView(v => ({ zoom: MIN_ZOOM, x: r.width / 2 - (r.width / 2 - v.x) * MIN_ZOOM / v.zoom, y: r.height / 2 - (r.height / 2 - v.y) * MIN_ZOOM / v.zoom })); } },
+    { direction: 'bottom', label: 'Copy coordinate', onSelect: () => { const t = `${circle.lat}, ${circle.lng}`; try { navigator.clipboard && navigator.clipboard.writeText(t); } catch (e) {} IFS.toast({ title: 'Coordinate copied', description: t }); } },
+  ] : [];
+  useEffect(() => {
+    if (!circle) return;
+    const away = e => { if (!e.target.closest || !e.target.closest('.circle-at')) setCircle(null); };
+    document.addEventListener('pointerdown', away, true);
+    return () => document.removeEventListener('pointerdown', away, true);
+  }, [circle]);
+
   const select = (ids, { details = true } = {}) => {
     setSel(ids); setPage(1);
     if (details && ids.length) { setEnd('details'); if (cooperFull) setCooper('closed'); }
@@ -264,7 +295,7 @@ function MapScreen({ preview, mapState, setMapState }) {
       <Stack gap="400">
         {selGroup ? <>
           <ReadinessFacts rows={[['Assets', String(selGroup.assets.length)], ['High risk', String(selGroup.assets.filter(a => a.risk === 'danger').length)],
-            ['Medium risk', String(selGroup.assets.filter(a => a.risk === 'warning').length)], ['Oldest in service', String(Math.min(...selGroup.assets.map(a => a.inService)))]]} />
+            ['Moderate risk', String(selGroup.assets.filter(a => a.risk === 'warning').length)], ['Oldest in service', String(Math.min(...selGroup.assets.map(a => a.inService)))]]} />
           <Table columns={[{ key: 'name', title: 'Asset' }, { key: 'st', title: 'Risk', type: 'status' }]} onRowClick={row => { select([row.id]); fly([byId(row.id)], 1.4); }}
             rows={selGroup.assets.map(a => ({ id: a.id, name: a.name, st: { type: RISK[a.risk].ind, label: RISK[a.risk].label } }))} />
         </> : <>
@@ -348,12 +379,17 @@ function MapScreen({ preview, mapState, setMapState }) {
       {mapDown
         ? <RegionState cause="error" size="full" heading="The map didn’t load" body={`Last synced ${IFS.format.dateTime(new Date(2026, 11, 15, 9, 12))}`}
             primaryAction={{ label: 'Try again', onClick: () => setMapState('loading') }} />
-        : <div ref={contRef} className={slotsClass} data-base-map="dark">
+        : <div ref={contRef} className={slotsClass} data-base-map="dark"
+            onContextMenu={e => { if (e.target.closest('.ifs-slot-left, .ifs-slot-right, .ifs-slot-top, .ifs-slot-bottom, .ifs-slot-tools, .ifs-slot-tools-bottom, .circle-at')) return; openCircle(e); }}>
           <CanvasBackground apiRef={api} view={view} onViewChange={setView} minZoom={MIN_ZOOM} maxZoom={MAX_ZOOM} className="map-fill" aria-label="Asset map"
             summary={`${visible.length} assets in ${GROUPS.length} groups${sel.length ? `, ${sel.length} selected` : ''}. Use the asset hierarchy to reach every asset.`}
             onPointerDown={() => { if (narrow && end) setEnd(null); }}>
             {pins}
           </CanvasBackground>
+          {circle && <div className="circle-at" style={{ insetInlineStart: circle.x, insetBlockStart: circle.y }}>
+            <CircularMenu aria-label="Map actions" actions={circleActions} autoFocus
+              onSelect={() => setCircle(null)} onClose={() => setCircle(null)} />
+          </div>}
           {tool && <div className="draw-layer" onPointerDown={drawDown} onPointerMove={drawMove} onPointerUp={drawUp} aria-hidden="true">
             {drag && <Nids className="draw-rect" style={{ insetInlineStart: Math.min(drag.x0, drag.x1), insetBlockStart: Math.min(drag.y0, drag.y1), inlineSize: Math.abs(drag.x1 - drag.x0), blockSize: Math.abs(drag.y1 - drag.y0) }}>{tool === 'lasso' ? 'lasso path (drawn as a box here)' : 'area outline'}</Nids>}
           </div>}
