@@ -287,3 +287,32 @@ Checked against the Explore handover's Study section: tabs (Overview, Baseline, 
 
 - axe (WCAG 2.2 A + AA), Dark and Light: overview, a lens, add a lens, System confidence, Activity, a new study, the delete dialog: no findings.
 - Flows: library → study; overview → lens → source change → Undo; exclude a lens; add a lens (kind, source); Base condition; System confidence; play the horizon and pause; Save; Activity; Rename; Delete.
+
+## Part 3b: Study library (Flexy, Dec 18)
+
+Checked against the Explore handover's Studies Library section: From Study library (start, open library, study opened, edited, saved, saved to library), From asset selection (study doesn't exist / exists), From lens (selected 5, study exists or not), and the notes on saving, naming, the library, risk chips and Cooper's study match.
+
+### Built
+
+- **Study library** (rail → Study library): "Studies" with the count; each row is the name, the number of assets and how long ago it was saved, newest first. The library holds the person's own studies only, so no owner is shown. Hover or focus a row for **Rename** (inline: Enter keeps, Esc restores, the snackbar has Undo) and **Remove** (asks first: "Remove “Aging poles” study?", then the snackbar has Undo). The open study's row is highlighted. Empty state when there are none.
+- **New study from a selection:** **Study area** opens it at once, named from the selection ("Riverside district exploration", or the asset's name). It joins the library when it is first saved, at the top.
+- **Save** (Create idea ▾ Save study) doesn't navigate: you stay in the study, the panel keeps its state, a confirmation says "Riverside district exploration is saved". Saving again updates the same study and adds a version; a second row is never made. A renamed study keeps its name through later saves.
+- **The study's menu** offers Activity, Rename and **Remove** (the same confirmation and Undo as the library).
+- **Cooper's study match:** when a selection (or the search results) overlaps saved studies, Cooper says "An existing study covers 8 of 8 of these assets" (or "3 existing studies cover some of these assets", listed by coverage), each with its name, coverage, where it sits and when it was saved, and **Open study**. Dismissed per selection; hidden while a panel or Cooper is open on the end side.
+- **Search results** (one population): "12 assets match “…”"; the risk chips split the same set (All risk has no count, the chips add up to the total); the rows are grouped by type and the group counts recount with the chip; **Select N results** selects them, so the bar offers View details and Study area. "Show me all assets older than 40 years" works as a query.
+
+### Handover vs kit (kit wins)
+
+- Title "STUDIES 108" in capitals: sentence case, with a `Counter`.
+- "A toast confirms the save": the result of the person's own action is a snackbar (rule 14.12).
+- Remove's dialog title keeps the study name in quotes, sentence case.
+
+### Kit findings (part 3b)
+
+- **P-28 · Cooper's study match.** The handover shows it in Cooper's window; `CooperChat` has no message with record cards and an action. Built as a Cooper card in the end corner (`Card` + `Button`). Proposal: a Cooper message type "matching records" with an action per record.
+- **P-29 · Library row actions on hover.** Rename and Remove show on hover and focus (they are also reachable by Tab); there is no kit list row with hover actions outside `DataTable` / `DocumentRow`. Built from tokens. Proposal: a list row part with trailing actions.
+
+### Checks (part 3b)
+
+- axe (WCAG 2.2 A + AA), Dark and Light: the library, the remove dialog, the Cooper match, the search results: no findings.
+- Flows: rename in the library (Enter) and Undo; remove, confirm, Undo; group selection → Cooper match → Open study; Study area → auto name → Save → top of the library; search "older than 40 years" → chips → Select results.

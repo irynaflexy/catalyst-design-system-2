@@ -93,6 +93,21 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .heat-key{display:flex;block-size:var(--space-200);border-radius:var(--radius-control);overflow:hidden}
 .heat-key span{flex:1}
 @media (prefers-reduced-motion: reduce){.heat__cell{transition:none}}
+/* Study library rows: name · count, time at the end; rename / remove show on hover and focus */
+.lib{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-50, 2px)}
+.lib__row{position:relative;display:flex;align-items:center;border-radius:var(--radius-control)}
+.lib__row:hover,.lib__row:focus-within,.lib__row.is-open{background:var(--color-surface-raised-hover)}
+.lib__open{all:unset;box-sizing:border-box;flex:1;min-inline-size:0;display:flex;align-items:baseline;gap:var(--space-200);padding:var(--space-200);cursor:pointer;border-radius:var(--radius-control)}
+.lib__open:focus-visible{box-shadow:var(--focus-ring)}
+.lib__name{flex:0 1 auto;min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-text)}
+.lib__open > span:not(.lib__name){flex:none;white-space:nowrap}
+.lib__time{margin-inline-start:auto;white-space:nowrap}
+.lib__actions{display:none;gap:var(--space-100);padding-inline-end:var(--space-100)}
+.lib__row:hover .lib__actions,.lib__row:focus-within .lib__actions{display:inline-flex}
+.lib__row:hover .lib__time,.lib__row:focus-within .lib__time{display:none}
+.lib__edit{display:flex;align-items:center;gap:var(--space-100);inline-size:100%;padding:var(--space-100)}
+.lib__edit > :first-child{flex:1}
+.cooper-match{position:absolute;z-index:3;inset-block-start:var(--slot-inset);inset-inline-end:var(--slot-inset);inline-size:min(24rem,calc(100% - 2 * var(--slot-inset)))}
 /* P-14: the map's circular menu opens where the two-finger tap (right click) lands; the kit's CircularMenu is centred on that point */
 .circle-at{position:absolute;z-index:3;transform:translate(-50%,-50%)}
 [dir="rtl"] .circle-at{transform:translate(50%,-50%)}
@@ -206,12 +221,18 @@ const STUDY_ISSUES = [
 const HEAT_STEPS = ['negative-3', 'negative-2', 'negative-1', 'midpoint', 'positive-1', 'positive-2', 'positive-3']; // the heat map's diverging steps, low → high
 const SUGGESTED_LENSES = [['ev', 4], ['wildfire', 3], ['veg', 0]];
 const newLens = (key, source) => ({ id: `${key}-${Math.random().toString(36).slice(2, 6)}`, key, name: LENS_LIB[key].name, on: true, source: source || LENS_LIB[key].sources[0].value });
+// The Study library holds the person's own studies only (no owner shown), newest first (handover).
+const AGO = h => new Date(Date.now() - h * 3600e3);
 const STUDIES = [
-  { id: 's1', name: 'Hillcrest substation study', horizon: 'FY26–FY45', groups: ['g-hill'], lenses: [newLens('flood'), newLens('heat'), newLens('oil'), newLens('habitat')], saved: new Date(2026, 11, 18, 9, 40) },
-  { id: 's2', name: 'Flood resilience', horizon: 'FY26–FY45', groups: ['g-river', 'g-north'], lenses: [newLens('flood'), newLens('veg')], saved: new Date(2026, 11, 11, 15, 5) },
-  { id: 's3', name: 'Aging poles', horizon: 'FY26–FY45', groups: ['g-oak'], lenses: [newLens('wildfire')], saved: new Date(2026, 10, 30, 10, 20) },
+  { id: 's1', name: 'Hillcrest substation study', groups: ['g-hill'], lenses: [newLens('flood'), newLens('heat'), newLens('oil'), newLens('habitat')], saved: AGO(1) },
+  { id: 's2', name: 'Flood resilience', groups: ['g-river', 'g-north'], lenses: [newLens('flood'), newLens('veg')], saved: AGO(3) },
+  { id: 's3', name: 'Aging poles', groups: ['g-oak'], lenses: [newLens('wildfire')], saved: AGO(5) },
+  { id: 's4', name: 'Riverside breakers exploration', ids: ['RD-01', 'RD-02', 'RD-03', 'RD-10'], lenses: [newLens('heat')], saved: AGO(26) },
+  { id: 's5', name: 'North yard cables', groups: ['g-north'], lenses: [newLens('veg')], saved: AGO(50) },
+  { id: 's6', name: 'Oak Lane feeder pole replacement', ids: ['OL-01', 'OL-02', 'OL-03', 'OL-04', 'OL-05'], lenses: [newLens('wildfire'), newLens('ev')], saved: AGO(24 * 15) },
+  { id: 's7', name: 'Hillcrest transformers heat', ids: ['HC-01', 'HC-02', 'HC-05', 'HC-07'], lenses: [newLens('heat')], saved: AGO(24 * 40) },
 ];
-STUDIES.forEach(st => { st.assetIds = ASSETS.filter(a => st.groups.includes(a.group)).map(a => a.id); st.assets = st.assetIds.length;
+STUDIES.forEach(st => { st.horizon = 'FY26–FY45'; st.assetIds = st.ids || ASSETS.filter(a => st.groups.includes(a.group)).map(a => a.id); st.assets = st.assetIds.length; st.home = selHomeOf(st.assetIds.map(byId));
   st.versions = [{ id: `${st.id}-v1`, title: 'Version 1', current: true, description: `Study created with ${IFS.format.plural(st.lenses.length, { one: '# lens', other: '# lenses' })}`,
     author: { name: 'Alex Rivera', initials: 'AR' }, time: IFS.format.date(st.saved), dateTime: st.saved, activity: [] }]; });
 // The study model: a lens adds to the risk score from its first year to the end of the horizon; some assets move up a band.
@@ -292,7 +313,6 @@ function MapScreen({ preview, mapState, setMapState }) {
   const [renaming, setRenaming] = useState(null);        // { what: 'lens' | 'study', id, value }
   const [adding, setAdding] = useState(null);            // add lens: { step: 'kind' | 'source', key }
   const [studyRisk, setStudyRisk] = useState('all');
-  const [deleting, setDeleting] = useState(false);
   const [expanded, setExpanded] = useState(['root', 'g-hill']);
   const [assetView, setAssetView] = useState('tree');  // Assets panel: tree | list (Explore handover, Hierarchy: Tree/List)
   const [listRisk, setListRisk] = useState('all');      // list view: risk tab (all | danger | warning | neutral)
@@ -370,9 +390,10 @@ function MapScreen({ preview, mapState, setMapState }) {
   // Study area (= Study, handover): opens the study for the selected assets. Navigation, not a toggle; the rail's Study reaches the open one.
   const openStudy = st => { setStudy(st); setStart('study'); setStudyTab('lenses'); setLensView('overview'); setRenaming(null); setAdding(null); closeDetails(); if (cooperFull) setCooper('closed');
     fly(ASSETS.filter(a => st.assetIds.includes(a.id)), 1.2); };
-  const openStudyArea = () => { const home = selHome; const now = new Date();
-    openStudy({ id: `area-${now.getTime()}`, name: `${home} study`, horizon: 'FY26–FY45', groups: [], assetIds: [...sel], assets: sel.length, lenses: [], saved: null,
-      versions: [], unsaved: [`Study created for ${IFS.format.plural(sel.length, { one: '# asset', other: '# assets' })}`] }); };
+  // Study area: a new study for the selection, named from it ("Riverside district exploration"); it joins the library when it is first saved.
+  const openStudyArea = () => { const now = new Date(); const ids = [...sel];
+    openStudy({ id: `area-${now.getTime()}`, name: `${ids.length === 1 ? byId(ids[0]).name : selHome} exploration`, horizon: 'FY26–FY45', groups: [], assetIds: ids, assets: ids.length,
+      home: selHome, lenses: [], saved: null, versions: [], unsaved: [`Study created for ${IFS.format.plural(ids.length, { one: '# asset', other: '# assets' })}`] }); };
   // Every change applies straight away and is held as unsaved work until Save adds a version (handover, How study versions are created).
   const changeStudy = (fn, what) => setStudy(st => { const n = fn({ ...st }); n.unsaved = [...(st.unsaved || []), what]; return n; });
   const saveStudy = () => { const now = new Date(); const f = studyFigures(studyAssets, studyLenses, HORIZON[1]);
@@ -382,7 +403,7 @@ function MapScreen({ preview, mapState, setMapState }) {
       const saved = { ...st, saved: now, unsaved: [], versions: [v, ...(st.versions || []).map(x => ({ ...x, current: false }))] };
       const i = STUDIES.findIndex(x => x.id === st.id); if (i >= 0) STUDIES[i] = saved; else STUDIES.unshift(saved);
       return saved; });
-    IFS.snackbar({ message: `Study saved as a new version` }); };
+    IFS.snackbar({ message: `${study.name} is saved` }); }; // Save doesn't navigate: you stay in the study; it is in the library from now on (handover)
   const onCooperSize = s => { setCooper(s); if (s === 'full') setEnd(null); };
   const askCooper = q => { setEnd(null); chat.current && chat.current.send(q); setTimeout(() => setCooper('full'), 0); };
   const notHere = what => IFS.snackbar({ message: `${what} isn’t part of this prototype` });
@@ -456,26 +477,66 @@ function MapScreen({ preview, mapState, setMapState }) {
           </Stack>}
     </Panel>
   );
-  const matches = query ? visible.filter(a => `${a.name} ${a.groupLabel} ${a.type} ${RISK[a.risk].label}`.toLowerCase().includes(query.toLowerCase())) : [];
+  const older = /older than (\d+)/i.exec(query || '');            // "Show me all assets older than 40 years" (handover search)
+  const matches = !query ? [] : older ? visible.filter(a => 2026 - a.inService > +older[1])
+    : visible.filter(a => `${a.name} ${a.groupLabel} ${a.type} ${RISK[a.risk].label}`.toLowerCase().includes(query.toLowerCase()));
+  const toggleSec = k => setClosedSecs(cs => { const n = cs.includes(k) ? cs.filter(x => x !== k) : [...cs, k]; savePref('map-sections-closed', n); return n; });
+  const scoreValue = sc => <span className="score-val"><span>{IFS.format.number(sc)}</span><Indicator size="s" type={band(sc)}>{BAND_WORD[band(sc)]}</Indicator></span>;
+  // Search results (handover): one population drives every count: the result line, the risk chips (they sum to it; All risk has no count)
+  // and the type groups (they recount with the chip).
+  const [searchRisk, setSearchRisk] = useState('all');
+  const shownMatches = matches.filter(a => searchRisk === 'all' || a.risk === searchRisk);
+  const matchTypes = [...new Set(shownMatches.map(a => a.type))];
   const results = (
-    <Panel title="Search results" showEvidence={false} onClose={() => { setQuery(''); setStart('hierarchy'); }}>
+    <Panel title={<span className="row-risk"><span>Assets</span><Counter>{IFS.format.number(visible.length)}</Counter></span>} showEvidence={false} onClose={() => { setQuery(''); setStart('hierarchy'); }}>
       {matches.length
-        ? <Stack gap="200"><div className="t-body-m-regular muted">{matches.length === 1 ? '1 asset' : `${matches.length} assets`} for “{query}”</div>
-            <Tree role="tree" aria-label="Search results" icons size="s" items={matches.map(a => ({ id: a.id, label: `${a.name} · ${a.groupLabel}`, folder: false }))}
-              value={selAssets.length === 1 ? sel[0] : undefined} onSelect={id => pickTree(id, matches)} /></Stack>
+        ? <Stack gap="300"><div className="t-body-m-regular muted">{`${pl(matches.length, 'asset matches', 'assets match')} “${query}”`}</div>
+            <SegmentedControl size="s" value={searchRisk} onChange={setSearchRisk} aria-label="Risk"
+              options={[{ value: 'all', label: 'All risk' }, ...['danger', 'warning', 'neutral'].map(r => { const n = matches.filter(a => a.risk === r).length; return { value: r, label: BAND_WORD[r], counter: n, disabled: !n }; })]} />
+            <Tree role="tree" aria-label="Search results" size="s" expanded={matchTypes.map(t => `t-${t}`)}
+              items={matchTypes.map(t => { const rows = shownMatches.filter(a => a.type === t); return { id: `t-${t}`, folder: false, label: <span className="row-risk"><span>{`${t}s`}</span><Counter>{rows.length}</Counter></span>,
+                children: rows.map(a => ({ id: a.id, folder: false, label: riskLabel(`${a.name} · ${a.groupLabel}`, a.risk) })) }; })}
+              value={selAssets.length === 1 ? sel[0] : undefined} onSelect={id => { if (!String(id).startsWith('t-')) pickTree(id, shownMatches); }} />
+            <div><Button type="secondary" size="s" onClick={() => select(shownMatches.map(a => a.id))}>{`Select ${pl(shownMatches.length, 'result', 'results')}`}</Button></div></Stack>
         : <RegionState cause="no-results" heading={`No results for “${query}”`} body="Check the spelling, or search by asset ID or group."
             secondaryAction={{ label: 'Clear search', onClick: () => { setQuery(''); setStart('hierarchy'); } }} />}
     </Panel>
   );
-  const toggleSec = k => setClosedSecs(cs => { const n = cs.includes(k) ? cs.filter(x => x !== k) : [...cs, k]; savePref('map-sections-closed', n); return n; });
-  const scoreValue = sc => <span className="score-val"><span>{IFS.format.number(sc)}</span><Indicator size="s" type={band(sc)}>{BAND_WORD[band(sc)]}</Indicator></span>;
+  // Study library (handover): rows are name · asset count, saved how long ago; rename inline and remove on every row (all are the person's own).
+  const [, bump] = useState(0);
+  const [libEdit, setLibEdit] = useState(null);           // { id, value }
+  const [removing, setRemoving] = useState(null);         // a study to remove (asks first)
+  const renameStudy = (id, v) => { const st = STUDIES.find(x => x.id === id); const was = st.name; if (!v || v === was) return;
+    st.name = v; st.named = true; if (study && study.id === id) setStudy(o => ({ ...o, name: v, named: true })); bump(n => n + 1);
+    IFS.snackbar({ message: `Renamed to ${v}`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { st.name = was; if (study && study.id === id) setStudy(o => ({ ...o, name: was })); bump(n => n + 1); } } }); };
+  const removeStudy = st => { const i = STUDIES.indexOf(st); STUDIES.splice(i, 1); if (study && study.id === st.id) { setStudy(null); if (start === 'study') setStart('studies'); } setRemoving(null); bump(n => n + 1);
+    IFS.snackbar({ message: `${st.name} removed`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { STUDIES.splice(i, 0, st); bump(n => n + 1); } } }); };
+  const libRows = [...STUDIES].sort((a, b) => b.saved - a.saved);
   const studies = (
-    <Panel title="Study library" showEvidence={false} onClose={() => setStart(null)}>
-      <Table columns={[{ key: 'name', title: 'Study', type: 'description' }, { key: 'assets', title: 'Assets', type: 'number' }]}
-        rows={STUDIES.map(s => ({ id: s.id, assets: s.assets, name: { text: s.name, description: `${pl(s.lenses.length, 'lens', 'lenses')} · saved ${s.saved ? IFS.format.date(s.saved) : 'never'}` } }))}
-        onRowClick={r => openStudy(STUDIES.find(x => x.id === r.id))} />
+    <Panel title={<span className="row-risk"><span>Studies</span><Counter>{IFS.format.number(libRows.length)}</Counter></span>} showEvidence={false} onClose={() => setStart(null)}>
+      {libRows.length ? <ul className="lib" aria-label="Study library">{libRows.map(st => <li key={st.id} className={IFS.cx('lib__row', study && study.id === st.id && 'is-open')}>
+        {libEdit && libEdit.id === st.id
+          ? <div className="lib__edit"><TextField size="s" aria-label={`Rename ${st.name}`} autoFocus value={libEdit.value} onChange={v => setLibEdit(e => ({ ...e, value: typeof v === 'string' ? v : v.target.value }))}
+                onKeyDown={e => { if (e.key === 'Enter') { renameStudy(st.id, libEdit.value.trim()); setLibEdit(null); } if (e.key === 'Escape') { e.stopPropagation(); setLibEdit(null); } }} />
+              <IconButton icon="system-close" label="Cancel rename" type="ghost" size="s" onClick={() => setLibEdit(null)} />
+              <IconButton icon="system-check" label="Save name" type="ghost" size="s" onClick={() => { renameStudy(st.id, libEdit.value.trim()); setLibEdit(null); }} /></div>
+          : <>
+            <button type="button" className="lib__open" onClick={() => openStudy(st)}>
+              <span className="lib__name">{st.name}</span><span className="t-body-s-regular muted">{pl(st.assets, 'asset', 'assets')}</span>
+              <span className="t-body-s-regular muted lib__time">{IFS.format.relative(st.saved)}</span>
+            </button>
+            <span className="lib__actions">
+              <IconButton icon="system-edit-rename" label={`Rename ${st.name}`} type="ghost" size="s" onClick={() => setLibEdit({ id: st.id, value: st.name })} />
+              <IconButton icon="system-trash-delete" label={`Remove ${st.name}`} type="ghost" size="s" onClick={() => setRemoving(st)} />
+            </span></>}
+      </li>)}</ul>
+      : <RegionState cause="empty-container" heading="No studies yet" body="Select assets on the map and press Study area, then Save, to keep a study here." />}
     </Panel>
   );
+  const removeModal = removing && <Modal open title={`Remove “${removing.name}” study?`} onOpenChange={o => !o && setRemoving(null)}
+      secondaryAction={{ label: 'Cancel', onClick: () => setRemoving(null) }} primaryAction={{ label: 'Remove', onClick: () => removeStudy(removing) }}>
+      <p className="t-body-m-regular" style={{ margin: 0 }}>This removes the saved study and its versions from your library. You can undo it for a few seconds after.</p>
+    </Modal>;
 
   // ---------- the open study (handover, Study) ----------
   const studyAssets = study ? ASSETS.filter(a => study.assetIds.includes(a.id)) : [];
@@ -587,7 +648,7 @@ function MapScreen({ preview, mapState, setMapState }) {
         <Menu size="s" label="Study actions" align="start" trigger={<button type="button" className="study-name">{study.name}<IFS.Icon name="arrow-chevron-down" size={16} /></button>}
           items={[{ label: 'Activity', icon: 'users-group', onClick: () => { setEnd('activity'); if (cooperFull) setCooper('closed'); } },
             { label: 'Rename', icon: 'system-edit-rename', onClick: () => setRenaming({ what: 'study', id: study.id, value: study.name }) },
-            { label: 'Delete', icon: 'system-trash-delete', danger: true, onClick: () => setDeleting(true) }]} />
+            { label: 'Remove', icon: 'system-trash-delete', danger: true, onClick: () => setRemoving(STUDIES.find(x => x.id === study.id) || study) }]} />
         <span className="t-body-s-regular muted">{`${studyAssets.length === 1 ? studyAssets[0].name : selHomeOf(studyAssets)} · ${study.unsaved && study.unsaved.length ? 'unsaved changes' : study.saved ? `saved ${IFS.format.dateTime(study.saved)}` : 'not saved'}`}</span>
       </span>);
   const confidence = IFS.useIssueReport({ issues: STUDY_ISSUES, gates: STUDY_GATES, kinds: IFS.READINESS_KINDS });
@@ -630,12 +691,6 @@ function MapScreen({ preview, mapState, setMapState }) {
   );
   const activityPanel = end === 'activity' && study && <ActivityPanel layout="static" title="Activity" recordLabel="study" onOpenChange={o => !o && setEnd(null)}
     versions={[...(study.unsaved && study.unsaved.length ? [{ id: 'draft', title: 'Unsaved changes', description: study.unsaved.join('; '), author: { name: 'Alex Rivera', initials: 'AR' }, time: 'Now', activity: [] }] : []), ...(study.versions || [])]} />;
-  const deleteModal = deleting && <Modal open title={`Delete ${study.name}?`} onOpenChange={o => !o && setDeleting(false)}
-      secondaryAction={{ label: 'Cancel', onClick: () => setDeleting(false) }}
-      primaryAction={{ label: 'Delete', onClick: () => { const i = STUDIES.findIndex(x => x.id === study.id); if (i >= 0) STUDIES.splice(i, 1); const name = study.name;
-        setDeleting(false); setStudy(null); setStart('studies'); setEnd(null); IFS.snackbar({ message: `${name} deleted` }); } }}>
-      <p className="t-body-m-regular" style={{ margin: 0 }}>The study and its versions go. The assets and their records stay as they are.</p>
-    </Modal>;
   // Horizon bar (rule 13.5): play from the year to the stop dot; the map and the study follow the year.
   useEffect(() => {
     if (!playing) return;
@@ -847,6 +902,23 @@ function MapScreen({ preview, mapState, setMapState }) {
     </Popover>
   );
 
+  // Cooper matches the selection (or the search results) against the library (handover): "An existing study covers 10 of 11 of these assets";
+  // the action is always Open study; several matches are listed by coverage. Here a card in the end corner (P-28).
+  const matchSet = start === 'study' ? [] : sel.length ? sel : start === 'search' ? matches.map(a => a.id) : [];
+  const matchKey = matchSet.join(',');
+  const [matchClosed, setMatchClosed] = useState('');
+  const covering = matchSet.length > 1 ? STUDIES.map(st => ({ st, n: st.assetIds.filter(id => matchSet.includes(id)).length })).filter(x => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 3) : [];
+  const cooperMatch = covering.length > 0 && matchClosed !== matchKey && !rightOpen && cooper === 'closed' && <div className="cooper-match">
+    <Card kind="content" title={<span className="row-risk"><IFS.Icon name="system-brain" size={16} /><span>Cooper</span></span>}
+      actions={<IconButton icon="system-close" label="Dismiss" type="ghost" size="s" onClick={() => setMatchClosed(matchKey)} />}
+      bottom={<Stack gap="300">
+        <span className="t-body-m-regular">{covering.length === 1 ? `An existing study covers ${covering[0].n} of ${matchSet.length} of these assets.` : `${covering.length} existing studies cover some of these assets.`}</span>
+        {covering.map(({ st, n }) => <Card key={st.id} kind="content" size="s" title={st.name}
+          bottom={<Stack gap="200"><span className="t-body-s-regular muted">{`${n} of ${matchSet.length} assets · ${st.home} · ${IFS.format.relative(st.saved)}`}</span>
+            <Button type="secondary" size="s" onClick={() => { setMatchClosed(matchKey); openStudy(st); }}>Open study</Button></Stack>} />)}
+      </Stack>} />
+  </div>;
+
   // ---------- pins ----------
   const clusters = view.zoom < CLUSTER_ZOOM;
   const pins = clusters
@@ -893,7 +965,7 @@ function MapScreen({ preview, mapState, setMapState }) {
       navBar={<NavBar stages={STAGES} value="explore" onChange={navStage} hasNotifications user={{ initials: 'AR', name: 'Alex Rivera' }}
         onSearch={() => notHere('Global search')} onSettings={openSettings} onNotifications={() => notHere('The notification tray')} />}
       header={<EntityHeader variant="map" filtersApplied={risk.length > 0} onFilter={() => setFilterOpen(o => !o)}
-        search={{ placeholder: 'Search assets', suggestions: ['Which assets are high risk?', 'Breakers in Riverside district'],
+        search={{ placeholder: 'Search assets', suggestions: ['Show me all assets older than 40 years', 'Breakers in Riverside district'],
           onSubmit: v => { setQuery(v || ''); setStart('search'); } }}
         collaborators="2/4" onCollaborators={() => notHere('Collaborators')} onComments={() => notHere('Comments')}>
         {/* Breadcrumb (handover): the parent of what the open panel shows; none at the top. Kit: the map header has no slot before the search (P-18). */}
@@ -956,7 +1028,7 @@ function MapScreen({ preview, mapState, setMapState }) {
               <FtaButton onClick={() => setCooper('bar')} indicator={false} />
             </Inline>
           </div>
-          {lightboxModal}{deleteModal}
+          {cooperMatch}{lightboxModal}{removeModal}
           <CooperChat size={cooper} onSizeChange={onCooperSize} apiRef={chat} answer={mapAnswer} prompts={prompts} />
         </div>}
     </AppShell>
