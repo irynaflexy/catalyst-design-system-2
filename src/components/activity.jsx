@@ -435,11 +435,21 @@ function CommentComposer({ mode, defaultMode = 'text', onModeChange, value, defa
   const ref = React.useRef(null); const fieldRef = React.useRef(null);
   const [multi, setMulti] = React.useState(state === 'multi');
   const singleW = React.useRef(0);
+  // Audit Dec 17: a composer drawn while hidden (a closed tab, a collapsed panel, a part not on screen yet) has no width, so every text
+  // "didn't fit" and it stuck in Multi line, empty, its text and buttons off centre. It now waits until it has a width, and measures again
+  // when its width changes (shown, or the panel resized).
+  const [widthTick, setWidthTick] = React.useState(0);
+  React.useEffect(() => {
+    const f = fieldRef.current; if (!f || typeof ResizeObserver === 'undefined') return;
+    let w = f.clientWidth;
+    const ro = new ResizeObserver(() => { const nw = f.clientWidth; if (nw !== w) { w = nw; setWidthTick(t => t + 1); } });
+    ro.observe(f); return () => ro.disconnect();
+  }, []);
   React.useLayoutEffect(() => {
     const el = ref.current; if (!el) return;
     el.style.height = 'auto';
     el.style.height = el.scrollHeight + 'px';
-    if (state === 'multi') return;
+    if (state === 'multi' || !el.clientWidth) return;
     const t = text || '';
     // One test in both directions (the text, or the placeholder when empty, against the single-line width), so it can't flip back and forth
     const fits = s => !/\n/.test(s) && actTextWidth(el, s) <= (singleW.current || el.clientWidth) - 8;
@@ -448,7 +458,7 @@ function CommentComposer({ mode, defaultMode = 'text', onModeChange, value, defa
       singleW.current = el.clientWidth;
       if (!fits(probe)) setMulti(true);
     } else if (fits(probe)) setMulti(false);
-  }, [text, multi, state]);
+  }, [text, multi, state, widthTick]);
   // Mention picker
   const q = mentionables && mentionables.length ? actMentionQuery(text) : null;
   const matches = q == null ? [] : mentionables.filter(p => p.name.toLowerCase().includes(q.toLowerCase()));
