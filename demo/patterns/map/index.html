@@ -24,6 +24,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .pin-at{position:absolute}
 .filter-at{position:absolute;inset-block-start:var(--slot-inset);inset-inline-start:var(--slot-l);z-index:var(--z-index-popover)}
 .muted{color:var(--color-text-soft)}
+.row-risk{display:inline-flex;align-items:center;gap:var(--space-200)}
 </style>
 </head>
 <body>
@@ -56,11 +57,12 @@ GROUPS.forEach(g => {
 const ASSETS = GROUPS.flatMap(g => g.assets);
 const byId = id => ASSETS.find(a => a.id === id);
 const worst = list => (list.some(a => a.risk === 'danger') ? 'danger' : list.some(a => a.risk === 'warning') ? 'warning' : 'neutral');
-const LAYERS = ['Assets', 'Feeders', 'Substations', 'Flood zones', 'Wildfire risk', 'Vegetation corridors', 'Outages (last 30 days)'];
+const LAYERS = ['Assets', 'Feeders', 'Substations', 'Flood zones', 'Wildfire risk', 'Vegetation corridors', 'Outages, last 30 days'];
+/* Studies: s3 was "Ageing poles" (US spelling, rule 8.9) */
 const STUDIES = [
   { id: 's1', name: 'Wildfire exposure', horizon: 'FY27–FY36', assets: 14, groups: ['g-hill', 'g-river'] },
   { id: 's2', name: 'Flood resilience', horizon: 'FY27–FY40', assets: 11, groups: ['g-river', 'g-north'] },
-  { id: 's3', name: 'Ageing poles', horizon: 'FY27–FY32', assets: 6, groups: ['g-oak'] },
+  { id: 's3', name: 'Aging poles', horizon: 'FY27–FY32', assets: 6, groups: ['g-oak'] },
 ];
 const CLUSTER_ZOOM = 0.95; // below this zoom the map shows one cluster pin per group
 const MIN_ZOOM = 0.5, MAX_ZOOM = 2;
@@ -84,7 +86,7 @@ function Nids({ children, style, className }) { return <div className={IFS.cx('n
 function MapScreen({ preview, mapState, setMapState }) {
   const { AppShell, NavBar, EntityHeader, CanvasBackground, MapPin, MapPinDot, MapToolbar, MapToolCluster, MapToolButton, Panel, Tree, FloatingBar,
     Indicator, Inline, Stack, Popover, Checkbox, ReadinessFacts, Pager, Table, Button, LinkButton, RegionState, InlineNotification, InlineLoading,
-    FilterPanel, PromptButton, FtaButton, CooperChat, Card, Slider } = IFS;
+    FilterPanel, PromptButton, FtaButton, CooperChat, Card, Slider, SegmentedControl, Counter } = IFS;
   const contRef = useRef(null);
   const api = useRef(null);
   const chat = useRef(null);
@@ -105,6 +107,9 @@ function MapScreen({ preview, mapState, setMapState }) {
   const [study, setStudy] = useState(null);
   const [year, setYear] = useState(2030);
   const [expanded, setExpanded] = useState(['root', 'g-hill']);
+  const [assetView, setAssetView] = useState('tree');  // Assets panel: tree | list (Explore handover, Hierarchy: Tree/List)
+  const [listRisk, setListRisk] = useState('all');      // list view: risk tab (all | danger | warning | neutral)
+  const [typesOpen, setTypesOpen] = useState(GROUPS.map(g => `t-${g.type}`));
   // layout breakpoint: below 1100 the end panel overlays the map (rule 13)
   const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 1099px)').matches);
 
@@ -172,8 +177,12 @@ function MapScreen({ preview, mapState, setMapState }) {
   };
 
   // ---------- slots content ----------
-  const treeItems = [{ id: 'root', label: 'Distribution network', children: GROUPS.map(g => ({ id: g.id, label: g.label,
-    children: g.assets.filter(a => visible.includes(a)).map(a => ({ id: a.id, label: `${a.name} · ${RISK[a.risk].short}`, folder: false })) }))
+  // A row's risk: the kit's xs dot (decorative) plus the words for screen readers, so colour is never the only signal (WCAG 1.4.1).
+  // A group takes the highest risk below it (handover: criticality inheritance); low risk shows no dot (handover: colour only affected nodes).
+  const riskLabel = (text, r) => r === 'neutral' ? text : <span className="row-risk"><span>{text}</span>
+    <MapPinDot size="xs" status={r} aria-hidden="true" tabIndex={-1} /><span className="ifs-sr-only">, {RISK[r].label.toLowerCase()}</span></span>;
+  const treeItems = [{ id: 'root', label: 'Distribution network', children: GROUPS.map(g => ({ id: g.id, label: riskLabel(g.label, worst(g.assets.filter(a => visible.includes(a)))),
+    children: g.assets.filter(a => visible.includes(a)).map(a => ({ id: a.id, label: riskLabel(a.name, a.risk), folder: false })) }))
     .filter(g => g.children.length) }];
   const pickTree = id => {
     const g = GROUPS.find(x => x.id === id);
@@ -181,13 +190,32 @@ function MapScreen({ preview, mapState, setMapState }) {
     const a = byId(id); if (a) { select([a.id]); fly([a], 1.4); }
   };
   const noResults = !loading && !dataDown && visible.length === 0;
+  // List view (handover, Hierarchy: List / Risk tabs): grouped by asset type; types ordered by their highest risk, assets by risk.
+  const RANK = { danger: 0, warning: 1, neutral: 2 };
+  const inTab = visible.filter(a => listRisk === 'all' || a.risk === listRisk);
+  const types = [...new Set(GROUPS.map(g => g.type))]
+    .map(t => ({ t, list: inTab.filter(a => a.type === t).sort((a, b) => RANK[a.risk] - RANK[b.risk] || a.name.localeCompare(b.name)) }))
+    .filter(x => x.list.length).sort((a, b) => RANK[a.list[0].risk] - RANK[b.list[0].risk]);
+  const countOf = r => visible.filter(a => a.risk === r).length;
+  const listItems = types.map(({ t, list }) => ({ id: `t-${t}`, folder: false,
+    label: <span className="row-risk"><span>{`${t}s`}</span><Counter>{IFS.format.number(list.length)}</Counter></span>,
+    children: list.map(a => ({ id: a.id, label: riskLabel(`${a.name} · ${a.groupLabel}`, a.risk), folder: false })) }));
   const hierarchy = (
-    <Panel title="Asset hierarchy" showEvidence={false} onClose={() => setStart(null)}>
+    <Panel title={<span className="row-risk"><span>Assets</span><Counter>{IFS.format.number(visible.length)}</Counter></span>} showEvidence={false} onClose={() => setStart(null)}
+      actions={<SegmentedControl size="s" iconOnly value={assetView} onChange={setAssetView}
+        options={[{ value: 'tree', label: 'Tree view', icon: 'chat-logic-tree' }, { value: 'list', label: 'List view', icon: 'list' }]} />}>
       {loading ? <InlineLoading>Loading assets…</InlineLoading>
         : dataDown ? <RegionState cause="error" heading="Asset data didn’t load" body="The map still works. Try again to load the assets." primaryAction={{ label: 'Try again', onClick: () => setMapState('loading') }} />
         : noResults ? <RegionState cause="no-results" heading="No assets match the filters" secondaryAction={{ label: 'Clear filters', onClick: () => setRisk([]) }} />
-        : <Tree role="tree" aria-label="Asset hierarchy" icons size="s" items={treeItems} value={selAssets.length === 1 ? sel[0] : selGroup ? selGroup.id : undefined}
-            expanded={expanded} onExpandedChange={setExpanded} onSelect={pickTree} />}
+        : assetView === 'tree'
+        ? <Tree role="tree" aria-label="Asset hierarchy" icons size="s" items={treeItems} value={selAssets.length === 1 ? sel[0] : selGroup ? selGroup.id : undefined}
+            expanded={expanded} onExpandedChange={setExpanded} onSelect={pickTree} />
+        : <Stack gap="300">
+            <SegmentedControl size="s" fullWidth value={listRisk} onChange={setListRisk} aria-label="Risk"
+              options={[{ value: 'all', label: 'All risk' }, ...['danger', 'warning', 'neutral'].map(r => ({ value: r, label: RISK[r].short[0].toUpperCase() + RISK[r].short.slice(1), counter: countOf(r) }))]} />
+            <Tree role="tree" aria-label="Assets by type" size="s" items={listItems} value={selAssets.length === 1 ? sel[0] : undefined}
+              expanded={typesOpen} onExpandedChange={setTypesOpen} onSelect={id => { if (!String(id).startsWith('t-')) pickTree(id); }} />
+          </Stack>}
     </Panel>
   );
   const matches = query ? visible.filter(a => `${a.name} ${a.groupLabel} ${a.type} ${RISK[a.risk].label}`.toLowerCase().includes(query.toLowerCase())) : [];
@@ -298,7 +326,7 @@ function MapScreen({ preview, mapState, setMapState }) {
     ? GROUPS.map(g => { const list = g.assets.filter(a => visible.includes(a)); if (!list.length) return null;
         const high = list.filter(a => a.risk === 'danger').length;
         return <div key={g.id} className="pin-at" style={{ insetInlineStart: g.cx, insetBlockStart: g.cy, transform: 'translate(-50%, -50%)' }}>
-          <MapPinDot size="l" status={worst(list)} counter={String(list.length)} label={`${g.label}: ${list.length} assets, ${high} high risk. Zoom in`}
+          <MapPinDot size="l" status={worst(list)} counter={IFS.format.number(list.length, { compact: true })} label={`${g.label}: ${IFS.format.plural(list.length, { one: '# asset', other: '# assets' })}, ${high} high risk. Zoom in`}
             onClick={() => fly(g.assets, 1.3)} />
         </div>; })
     : visible.map(a => <div key={a.id} className="pin-at" style={{ insetInlineStart: a.x, insetBlockStart: a.y, transform: 'translate(-50%, -100%)' }}>
@@ -337,8 +365,11 @@ function MapScreen({ preview, mapState, setMapState }) {
           <div className="ifs-slot-tools">
             <MapToolbar aria-label="Map panels">
               <MapToolCluster label="Panels">
-                <MapToolButton icon="chat-logic-tree" label="Asset hierarchy" active={start === 'hierarchy' || start === 'search'} onClick={() => openStart('hierarchy')} />
-                <MapToolButton icon="map-lens" label="Studies" active={start === 'studies' || start === 'study'} onClick={() => openStart(study ? 'study' : 'studies')} />
+                {/* handover dev note: Assets, Study library, Study (the open study; disabled when none is open); one active, each with a tooltip */}
+                <MapToolButton icon="chat-logic-tree" label="Assets" active={start === 'hierarchy' || start === 'search'} onClick={() => openStart('hierarchy')} />
+                <MapToolButton icon="map-lens" label="Study library" active={start === 'studies'} onClick={() => openStart('studies')} />
+                <MapToolButton icon="system-book" label="Study" active={start === 'study'} disabled={!study} disabledReason="No study is open"
+                  onClick={() => study && openStart('study')} />
               </MapToolCluster>
             </MapToolbar>
           </div>

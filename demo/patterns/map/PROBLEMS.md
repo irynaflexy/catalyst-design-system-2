@@ -163,3 +163,40 @@ Kit: 2.1.1 build in the release-2012 worktree (`dist/`). Screens: `#map`, `#prev
 - P-11 doesn't cover the Light cluster-count contrast (kit) or the map key's empty toggle buttons.
 
 Fix the 5 items now?
+
+## Part 1 of 4: the map frame and navigation (Flexy, Dec 18)
+
+Map is built in four parts, one commit each, in one pull request: 1) the map frame and navigation, 2) selecting assets, 3) studies, 4) the map elsewhere (preview from Build, the card on Home). This is part 1.
+
+Checked against the Explore handover's Navigation section (Floating bar, Zoom, Right-click / context menu, Hierarchy, Search, Direct map exploration, Select assets, Investment pin, and their dev notes) and the DS pages Map toolbar and Drawer. The kit and the rules win over the drawings; the handover decides behaviour.
+
+### Built (Dec 18)
+
+- **The left rail has the three buttons of the handover:** Assets (the hierarchy and list), Study library, and Study (the study that is open; disabled with "No study is open" when none is). One is active; each has a tooltip.
+- **The Assets panel** is titled "Assets" with the number of assets, and switches between Tree view and List view (icon-only segmented control in the panel header).
+- **Tree view:** a group shows the highest risk below it (handover: criticality inheritance); a row shows its risk as the kit's dot plus the words for screen readers, and low risk shows no dot (handover: colour only affected nodes). The words " · high" no longer sit in the visible label.
+- **List view:** risk tabs All risk / High / Medium / Low with counts that add up to the rows; rows grouped by asset type with the count; types ordered by their highest risk, assets by risk (handover dev notes on the All tab and the risk tabs).
+- **Cluster counts** are compact numbers (`IFS.format.number(n, { compact: true })`: "12k", handover pin logic on zoom out).
+- Alloy check items: "Aging poles" (US spelling), "Outages, last 30 days" (no parentheses).
+
+### Handover vs kit (kit wins, nothing to build)
+
+- Risk words: the handover says High / Moderate / Low; the kit says high / medium / low (MapPinDot, decided Nov 24). Kept the kit's.
+- The hierarchy panel can be dragged anywhere and resized from 320 to 624 (handover). Rule 13.1: fixed slots, one panel per side, panels don't move. Kept 13.1 (P-3, still open for the owner).
+- Panel titles in capitals ("ASSETS 926"): sentence case (rule 2.9).
+
+### Open questions for the owner (part 1)
+
+- **P-14 · Right-click wheel on the map** (Reset north, Center region, Globe width, Copy coordinate, then a toast). It is a radial context menu: not in the kit or the rules. Options: a) Now, as a kit `Menu` at the pointer (same four actions, not radial); b) Backlog. Suggestion: b; Center region and Globe width are close to the toolbar's Fit.
+- **P-15 · Cluster issue badge** (handover pin logic: a grey dot with the count and a red or yellow badge with the number of affected assets; the whole dot coloured only when every asset is affected). `MapPinDot` has no badge (P-2), so the prototype still colours the whole dot with the worst risk. Needs the kit badge.
+- **P-16 · Group names on the map** ("Whistler Company", "Distribution" under the cluster dots) and group zones that stay hoverable. The kit has no map label part. Suggestion: map labels come from the map library, styled with tokens (as P-1 b).
+- **P-17 · Role-based context** (handover): Asset manager sees assets first, Investment owner sees investments first, and the default view centres on the role's area. Is the investment-first Explore part of this pattern (part 4), or later?
+
+### Kit finding (Dec 18)
+
+- **NavBar user menu name.** The avatar button is named "Alex Rivera (AR), user menu"; axe still flags label-content-name-mismatch (the visible text "AR" sits in parentheses after the name). Suggestion: "AR, Alex Rivera: user menu" (initials first). Same on every pattern with `NavBar user`.
+
+### Checks (part 1)
+
+- axe (WCAG 2.2 A + AA) on `#map` with the tree, the list and the High tab: only the NavBar user menu finding above.
+- Flows: Tree view and List view; risk tabs filter the list and the counts match; the Study rail button is disabled until a study is open.
