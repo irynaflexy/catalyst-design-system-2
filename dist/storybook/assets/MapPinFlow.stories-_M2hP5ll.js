@@ -1,0 +1,4 @@
+import{I as n}from"./patterns-documents-Cvq_1pKy.js";import{I as s}from"./theme-light-BvcEt6vi.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(a=>a.name==="MapPinFlow"),u={title:"More components/Documents/MapPinFlow",component:s.MapPinFlow,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** Electric Flow Direction Indicator (a6c2010c) [patterns] (12:107306)"}}}},r={name:"All variants & states",render:()=>i.render()};var e,o,t;r.parameters={...r.parameters,docs:{...(e=r.parameters)==null?void 0:e.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(t=(o=r.parameters)==null?void 0:o.docs)==null?void 0:t.source}}};const w=["AllVariants"];export{r as AllVariants,w as __namedExportsOrder,u as default};

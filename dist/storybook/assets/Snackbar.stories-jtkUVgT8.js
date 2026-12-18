@@ -1,0 +1,4 @@
+import{I as n}from"./surfaces-DJoKIMzA.js";import{I as o}from"./theme-light-BvcEt6vi.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const c=n.find(s=>s.name==="Snackbar"),u={title:"Surfaces & Feedback/Snackbar",component:o.Snackbar,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** none yet (TOAST-P, owner Dec 17; drawn on toast-cases.html)"}}}},r={name:"All variants & states",render:()=>c.render()};var a,e,t;r.parameters={...r.parameters,docs:{...(a=r.parameters)==null?void 0:a.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(t=(e=r.parameters)==null?void 0:e.docs)==null?void 0:t.source}}};const A=["AllVariants"];export{r as AllVariants,A as __namedExportsOrder,u as default};

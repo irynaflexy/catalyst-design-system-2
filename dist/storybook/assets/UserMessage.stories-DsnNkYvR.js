@@ -1,0 +1,4 @@
+import{I as o}from"./patterns-cooper-Btnw2RCZ.js";import{I as n}from"./theme-light-BvcEt6vi.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const m=o.find(t=>t.name==="UserMessage"),u={title:"More components/Cooper/UserMessage",component:n.UserMessage,tags:["autodocs"],parameters:{docs:{description:{component:'**Figma:** user-message-molecule "user-message-bubble" [patterns] (12:263541)'}}}},e={name:"All variants & states",render:()=>m.render()};var s,r,a;e.parameters={...e.parameters,docs:{...(s=e.parameters)==null?void 0:s.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(a=(r=e.parameters)==null?void 0:r.docs)==null?void 0:a.source}}};const A=["AllVariants"];export{e as AllVariants,A as __namedExportsOrder,u as default};

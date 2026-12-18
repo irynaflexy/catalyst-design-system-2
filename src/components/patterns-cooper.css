@@ -31,7 +31,7 @@
 .ifs-user-msg__actions{display:flex;align-items:center;gap:var(--space-50);opacity:0;transition:opacity var(--motion-duration-50) var(--motion-ease-standard)}
 .ifs-user-msg__time{margin-inline-end:var(--space-50);font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking);color:var(--color-text-soft);font-variant-numeric:var(--font-numeric)}
 .ifs-user-msg:hover .ifs-user-msg__actions,.ifs-user-msg:focus-within .ifs-user-msg__actions,.ifs-user-msg[data-state=hover] .ifs-user-msg__actions{opacity:1}
-.ifs-user-msg__bubble{box-sizing:border-box;padding:var(--space-150) var(--space-300);background:var(--color-background-accent-white-soft);
+.ifs-user-msg__bubble{box-sizing:border-box;padding:var(--space-150) var(--space-300);background:var(--color-background-neutral-soft);
   border-radius:var(--radius-control);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text);white-space:pre-wrap;overflow-wrap:anywhere}
 .ifs-user-msg__bubble--inline{border-radius:var(--radius-pill)}
 .ifs-user-msg__edit{flex:1;display:flex;flex-direction:column;border-radius:var(--radius-control);
@@ -41,7 +41,7 @@
 .ifs-user-msg__edit-actions{display:flex;justify-content:flex-end;gap:var(--space-100);padding:0 var(--space-200) var(--space-200)}
 
 /* ---------- text-message-input-molecule ---------- */
-.ifs-msg-input{box-sizing:border-box;display:flex;flex-direction:column;width:100%;background:var(--color-background-accent-white-soft);
+.ifs-msg-input{box-sizing:border-box;display:flex;flex-direction:column;width:100%;background:var(--color-background-neutral-soft);
   border-radius:var(--radius-pill);color:var(--color-text)}
 .ifs-msg-input--multi{border-radius:var(--radius-control)}
 .ifs-msg-input:focus-within{box-shadow:var(--focus-ring)} /* S1 */
@@ -83,7 +83,7 @@
 /* ---------- attachments (Attachments Mini chips) ---------- */
 .ifs-attachment{display:inline-flex;align-items:center;gap:var(--space-200);height:var(--size-40);max-width:12.5rem;box-sizing:border-box;padding-block:0;padding-inline:var(--space-200) var(--space-100);
   border-radius:var(--radius-control);background:var(--color-background-neutral);color:var(--color-text)}
-.ifs-attachment__icon{display:flex;align-items:center;justify-content:center;width:var(--size-24);height:var(--size-24);border-radius:var(--radius-control);background:var(--color-background-accent-white-soft);flex:none}
+.ifs-attachment__icon{display:flex;align-items:center;justify-content:center;width:var(--size-24);height:var(--size-24);border-radius:var(--radius-control);background:var(--color-background-neutral-soft);flex:none}
 .ifs-attachment__text{display:flex;flex-direction:column;min-width:0}
 .ifs-attachment__name{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ifs-attachment__meta{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-soft)} /* G2 #13 (Nov 25) */
