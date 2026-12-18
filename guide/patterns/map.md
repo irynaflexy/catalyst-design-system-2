@@ -37,7 +37,7 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 11. **Evidence chain** (`EvidenceChainDrawer`), docked beside the details.
 12. **Lightbox** (`Modal size="l"`). One file at a time, with arrows, position, Expand and Download.
 13. **Study panel** (`Panel`, the start slot at the large width). The study's name with its menu (Activity, Rename, Delete), then Lenses or System confidence (`SegmentedControl`). Lenses: the list (Overview, Base condition, the custom lenses, each with a `Switch` to include it) and the view: Risk and condition (`StatCard`s with their change against the base), Change summary, the contribution of each lens, Trajectory (`LineChart`), Assets.
-13b. **Study library** (`Panel` in the start slot). Your own studies, newest first: name, number of assets, when saved; Rename and Remove on each row.
+   - **Study library** (`Panel` in the start slot, from the rail). Your own studies, newest first: name, number of assets, when saved; Rename and Remove on each row.
 14. **Heat map** (the map library's layer; the key in Layers). Diverging colours, lower to higher risk, for the view and the year.
 15. **Horizon bar** (the bottom slot). Play, the year and the stop dot (`Slider type="range"`).
 16. **Create idea ▾ Save study** (`SplitButton` on the selected bar).
