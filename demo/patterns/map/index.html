@@ -58,6 +58,31 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .lightbox--big .lightbox__img{min-block-size:60vh}
 .lightbox--big{inline-size:calc(100vw - 2 * var(--layout-page-margin));max-inline-size:none}
 .lightbox__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-300);inline-size:100%}
+/* Study (handover): lens rows with their switch, the contribution bar (not in DS, P-24), the horizon bar */
+.lens-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200);border-radius:var(--radius-control);padding-inline-end:var(--space-200)}
+.lens-row.is-current{background:var(--color-surface-tertiary)}
+.lens-row:hover{background:var(--color-surface-raised-hover)}
+.lens-row__btn{all:unset;box-sizing:border-box;flex:1;min-inline-size:0;padding:var(--space-200);cursor:pointer;color:var(--color-text);border-radius:var(--radius-control)}
+.lens-row__btn:focus-visible{box-shadow:var(--focus-ring)}
+.lens-custom{margin-block-start:var(--space-300);padding-block-start:var(--space-300);border-block-start:var(--border-width-default) solid var(--color-border-soft)}
+.lens-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200)}
+.lens-head__title{margin:0}
+.study-name{all:unset;display:inline-flex;align-items:center;gap:var(--space-100);cursor:pointer;border-radius:var(--radius-control)}
+.study-name:focus-visible{box-shadow:var(--focus-ring)}
+.ifs-slot-left > .study-panel:not(.ifs-panel--collapsed){inline-size:100%;flex:1}
+.study-panel .ifs-panel__content{overflow:hidden;display:flex;flex-direction:column;min-block-size:0}
+.contrib{position:relative;display:flex;gap:var(--space-50, 2px);block-size:var(--space-400);margin-block-end:var(--space-400)}
+.contrib__seg{border-radius:var(--radius-control);min-inline-size:var(--space-100)}
+.contrib__tol{position:absolute;inset-block:calc(-1 * var(--space-100)) auto;border-inline-start:var(--border-width-200, 2px) solid var(--color-border-danger);block-size:calc(100% + var(--space-200))}
+.contrib__tol span{position:absolute;inset-block-start:100%;transform:translateX(-50%);white-space:nowrap;color:var(--color-text-danger)}
+[dir="rtl"] .contrib__tol span{transform:translateX(50%)}
+.horizon{display:flex;align-items:center;gap:var(--space-300);inline-size:100%;padding:var(--space-200) var(--space-300);border-radius:var(--radius-control);background:var(--color-surface-map-glass);backdrop-filter:var(--blur-glass)}
+.horizon__track{flex:1;min-inline-size:0}
+.horizon__year{white-space:nowrap;font-variant-numeric:tabular-nums}
+.risk-dot--danger{color:var(--color-icon-danger)}
+.risk-dot--warning{color:var(--color-icon-warning)}
+.sel-badge{display:inline-flex;border-radius:var(--radius-control)}
+.sel-badge:focus-visible{box-shadow:var(--focus-ring)}
 /* P-14: the map's circular menu opens where the two-finger tap (right click) lands; the kit's CircularMenu is centred on that point */
 .circle-at{position:absolute;z-index:3;transform:translate(-50%,-50%)}
 [dir="rtl"] .circle-at{transform:translate(50%,-50%)}
@@ -146,11 +171,50 @@ function Section({ k, title, children }) {
 const worst = list => (list.some(a => a.risk === 'danger') ? 'danger' : list.some(a => a.risk === 'warning') ? 'warning' : 'neutral');
 const LAYERS = ['Assets', 'Feeders', 'Substations', 'Flood zones', 'Wildfire risk', 'Vegetation corridors', 'Outages, last 30 days'];
 /* Studies: s3 was "Ageing poles" (US spelling, rule 8.9) */
-const STUDIES = [
-  { id: 's1', name: 'Wildfire exposure', horizon: 'FY27–FY36', assets: 14, groups: ['g-hill', 'g-river'] },
-  { id: 's2', name: 'Flood resilience', horizon: 'FY27–FY40', assets: 11, groups: ['g-river', 'g-north'] },
-  { id: 's3', name: 'Aging poles', horizon: 'FY27–FY32', assets: 6, groups: ['g-oak'] },
+// Studies (handover, Study): a study = its assets, its lenses and its horizon. Lenses and sources are made up.
+const HORIZON = [2026, 2045];
+const LENS_LIB = {
+  flood: { name: 'Flood risk', color: 2, first: 2029, sources: [{ value: 'regional', label: 'Regional flood model 2024', description: 'Authority, 30 m', delta: 41 }, { value: 'vendor', label: 'Vendor flood model v3', description: 'Vendor, 90 m', delta: 55 }] },
+  heat: { name: 'Extreme heat', color: 1, first: 2031, sources: [{ value: 'days', label: 'Modelled heat-days', description: 'Authority, 4 km', delta: 64 }, { value: 'down', label: 'Downscaled climate model', description: 'Research, 1 km', delta: 71 }] },
+  oil: { name: 'Oil containment', color: 3, first: 2028, sources: [{ value: 'site', label: 'Site containment survey', description: 'Field, per site', delta: 19 }] },
+  habitat: { name: 'Critical habitat', color: 4, first: 2030, sources: [{ value: 'state', label: 'State habitat register', description: 'Authority, 250 m', delta: 18 }, { value: 'eco', label: 'Ecology partner layer', description: 'Partner, 100 m', delta: 24 }] },
+  ev: { name: 'EV load growth', color: 5, first: 2030, sources: [{ value: 'forecast', label: 'Load forecast 2026', description: 'Planning, per feeder', delta: 33 }] },
+  wildfire: { name: 'Wildfire hazard', color: 6, first: 2027, sources: [{ value: 'hazard', label: 'Wildfire hazard potential', description: 'Authority, 270 m', delta: 47 }, { value: 'fireline', label: 'Vendor fire line', description: 'Vendor, 250 m', delta: 52 }] },
+  veg: { name: 'Vegetation encroachment', color: 7, first: 2028, sources: [{ value: 'lidar', label: 'Lidar corridor scan', description: 'Survey, 1 m', delta: 22 }] },
+};
+const pl = (n, one, other) => IFS.format.plural(n, { one: `# ${one}`, other: `# ${other}` });
+const selHomeOf = list => (list.length && list.every(a => a.group === list[0].group) ? list[0].groupLabel : NETWORK.label);
+// System confidence for a study (kit readiness parts: gates and questions; made up)
+const STUDY_GATES = [{ id: 'data', label: 'Data coverage' }, { id: 'src', label: 'Source quality' }, { id: 'model', label: 'Model fit' }];
+const STUDY_ISSUES = [
+  { id: 'sq1', kind: 'blocking', gate: 'src', title: 'Flood extent binds the floor at 2 km', description: 'Two spans sit inside one flood cell, so they can’t be told apart spatially. Their order comes from asset attributes, which are exact.',
+    solutions: [{ id: 'a', title: 'Swap to the vendor flood model, 90 m', recommended: true }, { id: 'b', title: 'Swap to a 60 m survey layer' }, { id: 'c', title: 'Accept the cap' }] },
+  { id: 'sq2', kind: 'blocking', gate: 'data', title: 'Two assets have no condition reading this year', description: 'Their scores use last year’s readings.',
+    solutions: [{ id: 'a', title: 'Use last year’s readings', recommended: true }, { id: 'b', title: 'Leave them out of the study' }] },
+  { id: 'sw1', kind: 'warning', gate: 'model', title: 'Heat-days model ends in 2040', description: 'Extreme heat after 2040 is extrapolated.', okay: true },
 ];
+const SUGGESTED_LENSES = [['ev', 4], ['wildfire', 3], ['veg', 0]];
+const newLens = (key, source) => ({ id: `${key}-${Math.random().toString(36).slice(2, 6)}`, key, name: LENS_LIB[key].name, on: true, source: source || LENS_LIB[key].sources[0].value });
+const STUDIES = [
+  { id: 's1', name: 'Hillcrest substation study', horizon: 'FY26–FY45', groups: ['g-hill'], lenses: [newLens('flood'), newLens('heat'), newLens('oil'), newLens('habitat')], saved: new Date(2026, 11, 18, 9, 40) },
+  { id: 's2', name: 'Flood resilience', horizon: 'FY26–FY45', groups: ['g-river', 'g-north'], lenses: [newLens('flood'), newLens('veg')], saved: new Date(2026, 11, 11, 15, 5) },
+  { id: 's3', name: 'Aging poles', horizon: 'FY26–FY45', groups: ['g-oak'], lenses: [newLens('wildfire')], saved: new Date(2026, 10, 30, 10, 20) },
+];
+STUDIES.forEach(st => { st.assetIds = ASSETS.filter(a => st.groups.includes(a.group)).map(a => a.id); st.assets = st.assetIds.length;
+  st.versions = [{ id: `${st.id}-v1`, title: 'Version 1', current: true, description: `Study created with ${IFS.format.plural(st.lenses.length, { one: '# lens', other: '# lenses' })}`,
+    author: { name: 'Alex Rivera', initials: 'AR' }, time: IFS.format.date(st.saved), dateTime: st.saved, activity: [] }]; });
+// The study model: a lens adds to the risk score from its first year to the end of the horizon; some assets move up a band.
+const srcOf = l => LENS_LIB[l.key].sources.find(x => x.value === l.source) || LENS_LIB[l.key].sources[0];
+const lensAdd = (l, y) => { const L = LENS_LIB[l.key]; return y < L.first ? 0 : Math.round(srcOf(l).delta * Math.min(1, (y - L.first + 1) / (HORIZON[1] - L.first + 1))); };
+const hit = (a, key) => [...(a.id + key)].reduce((n, c) => n + c.charCodeAt(0), 0) % 3 === 0;
+const UP = { neutral: 'warning', warning: 'danger', danger: 'danger' };
+const riskIn = (a, lenses, y) => lenses.reduce((r, l) => (y >= LENS_LIB[l.key].first && hit(a, l.key) ? UP[r] : r), a.risk);
+const baseScore = (assets, y) => Math.round(assets.reduce((n, a) => n + a.score, 0) / Math.max(1, assets.length) * (1 + 0.004 * (y - HORIZON[0])));
+const studyFigures = (assets, lenses, y) => { const base = baseScore(assets, y); const score = base + lenses.reduce((n, l) => n + lensAdd(l, y), 0);
+  const atRisk = assets.filter(a => riskIn(a, lenses, y) !== 'neutral').length;
+  return { base, score, atRisk, total: assets.length, value: atRisk * 1.55e6 + score * 4200 }; };
+const toleranceOf = assets => baseScore(assets, HORIZON[0]) + 35;
+const crossYear = (assets, lenses) => { const t = toleranceOf(assets); for (let y = HORIZON[0]; y <= HORIZON[1]; y++) if (studyFigures(assets, lenses, y).score >= t) return y; return null; };
 const CLUSTER_ZOOM = 0.95; // below this zoom the map shows one cluster pin per group
 const MIN_ZOOM = 0.5, MAX_ZOOM = 2;
 
@@ -171,7 +235,7 @@ function Nids({ children, style, className }) { return <div className={IFS.cx('n
 
 // ---------- the map screen ----------
 function MapScreen({ preview, mapState, setMapState }) {
-  const { CircularMenu, Tabs, TabPanel, DetailList, Breadcrumb, LineChart, Timeline, DocumentRow, Modal, IconButton, Tooltip, EvidenceChainDrawer, AppShell, NavBar, EntityHeader, CanvasBackground, MapPin, MapPinDot, MapToolbar, MapToolCluster, MapToolButton, Panel, Tree, FloatingBar,
+  const { SplitButton, Menu, Select, Switch, TextField, LegendSwatch, ActivityPanel, CircularMenu, Tabs, TabPanel, DetailList, Breadcrumb, LineChart, Timeline, DocumentRow, Modal, IconButton, Tooltip, EvidenceChainDrawer, AppShell, NavBar, EntityHeader, CanvasBackground, MapPin, MapPinDot, MapToolbar, MapToolCluster, MapToolButton, Panel, Tree, FloatingBar,
     Indicator, Inline, Stack, Popover, Checkbox, ReadinessFacts, Pager, Table, Button, LinkButton, RegionState, InlineNotification, InlineLoading,
     FilterPanel, PromptButton, FtaButton, CooperChat, Card, Slider, SegmentedControl, Counter } = IFS;
   const contRef = useRef(null);
@@ -208,7 +272,16 @@ function MapScreen({ preview, mapState, setMapState }) {
   const [risk, setRisk] = useState([]);
   const [query, setQuery] = useState('');
   const [study, setStudy] = useState(null);
-  const [year, setYear] = useState(2030);
+  const [year, setYear] = useState(2036);              // the horizon year the map and the study show
+  const [stopYear, setStopYear] = useState(HORIZON[1]);  // play runs from the year to here (the stop dot)
+  const [playing, setPlaying] = useState(false);
+  const [studyTab, setStudyTab] = useState('lenses');    // lenses | confidence
+  const [lensView, setLensView] = useState('overview'); // overview | base | a lens id
+  const [lensesShown, setLensesShown] = useState(true);
+  const [renaming, setRenaming] = useState(null);        // { what: 'lens' | 'study', id, value }
+  const [adding, setAdding] = useState(null);            // add lens: { step: 'kind' | 'source', key }
+  const [studyRisk, setStudyRisk] = useState('all');
+  const [deleting, setDeleting] = useState(false);
   const [expanded, setExpanded] = useState(['root', 'g-hill']);
   const [assetView, setAssetView] = useState('tree');  // Assets panel: tree | list (Explore handover, Hierarchy: Tree/List)
   const [listRisk, setListRisk] = useState('all');      // list view: risk tab (all | danger | warning | neutral)
@@ -284,8 +357,21 @@ function MapScreen({ preview, mapState, setMapState }) {
   const clear = () => { setSel([]); closeDetails(); }; // rule 13.8: clearing the selection closes the selected bar and the details
   const openStart = id => setStart(s => (s === id ? null : id));
   // Study area (= Study, handover): opens the study for the selected assets. Navigation, not a toggle; the rail's Study reaches the open one.
-  const openStudyArea = () => { setStudy({ id: 'area', name: `Study area: ${IFS.format.plural(sel.length, { one: '# asset', other: '# assets' })}`, horizon: 'FY2027–FY2036', assetIds: [...sel], groups: [] });
-    setStart('study'); closeDetails(); };
+  const openStudy = st => { setStudy(st); setStart('study'); setStudyTab('lenses'); setLensView('overview'); setRenaming(null); setAdding(null); closeDetails(); if (cooperFull) setCooper('closed');
+    fly(ASSETS.filter(a => st.assetIds.includes(a.id)), 1.2); };
+  const openStudyArea = () => { const home = selHome; const now = new Date();
+    openStudy({ id: `area-${now.getTime()}`, name: `${home} study`, horizon: 'FY26–FY45', groups: [], assetIds: [...sel], assets: sel.length, lenses: [], saved: null,
+      versions: [], unsaved: [`Study created for ${IFS.format.plural(sel.length, { one: '# asset', other: '# assets' })}`] }); };
+  // Every change applies straight away and is held as unsaved work until Save adds a version (handover, How study versions are created).
+  const changeStudy = (fn, what) => setStudy(st => { const n = fn({ ...st }); n.unsaved = [...(st.unsaved || []), what]; return n; });
+  const saveStudy = () => { const now = new Date(); const f = studyFigures(studyAssets, studyLenses, HORIZON[1]);
+    setStudy(st => { const n = (st.versions || []).length + 1; const changes = (st.unsaved || []).join('; ') || 'Saved without changes';
+      const v = { id: `${st.id}-v${n}`, title: `Version ${n}`, current: true, description: `${changes} · risk score ${IFS.format.number(f.score)}`, author: { name: 'Alex Rivera', initials: 'AR' },
+        time: IFS.format.dateTime(now), dateTime: now, activity: [] };
+      const saved = { ...st, saved: now, unsaved: [], versions: [v, ...(st.versions || []).map(x => ({ ...x, current: false }))] };
+      const i = STUDIES.findIndex(x => x.id === st.id); if (i >= 0) STUDIES[i] = saved; else STUDIES.unshift(saved);
+      return saved; });
+    IFS.snackbar({ message: `Study saved as a new version` }); };
   const onCooperSize = s => { setCooper(s); if (s === 'full') setEnd(null); };
   const askCooper = q => { setEnd(null); chat.current && chat.current.send(q); setTimeout(() => setCooper('full'), 0); };
   const notHere = what => IFS.snackbar({ message: `${what} isn’t part of this prototype` });
@@ -370,31 +456,189 @@ function MapScreen({ preview, mapState, setMapState }) {
             secondaryAction={{ label: 'Clear search', onClick: () => { setQuery(''); setStart('hierarchy'); } }} />}
     </Panel>
   );
+  const toggleSec = k => setClosedSecs(cs => { const n = cs.includes(k) ? cs.filter(x => x !== k) : [...cs, k]; savePref('map-sections-closed', n); return n; });
+  const scoreValue = sc => <span className="row-risk"><span>{IFS.format.number(sc)}</span><Indicator size="s" type={band(sc)}>{BAND_WORD[band(sc)]}</Indicator></span>;
   const studies = (
-    <Panel title="Studies" showEvidence={false} onClose={() => setStart(null)}>
+    <Panel title="Study library" showEvidence={false} onClose={() => setStart(null)}>
       <Table columns={[{ key: 'name', title: 'Study', type: 'description' }, { key: 'assets', title: 'Assets', type: 'number' }]}
-        rows={STUDIES.map(s => ({ ...s, name: { text: s.name, description: s.horizon } }))} onRowClick={r => { const row = STUDIES.find(x => x.id === r.id); setStudy(row); setStart('study'); setEnd(null); if (cooperFull) setCooper('closed'); fly(GROUPS.filter(g => row.groups.includes(g.id)).flatMap(g => g.assets), 1.1); }} />
+        rows={STUDIES.map(s => ({ id: s.id, assets: s.assets, name: { text: s.name, description: `${pl(s.lenses.length, 'lens', 'lenses')} · saved ${s.saved ? IFS.format.date(s.saved) : 'never'}` } }))}
+        onRowClick={r => openStudy(STUDIES.find(x => x.id === r.id))} />
     </Panel>
   );
-  const studyAssets = study ? ASSETS.filter(a => study.assetIds ? study.assetIds.includes(a.id) : study.groups.includes(a.group)) : [];
-  const atRisk = studyAssets.filter(a => a.risk === 'danger' || (a.risk === 'warning' && year >= 2033));
+
+  // ---------- the open study (handover, Study) ----------
+  const studyAssets = study ? ASSETS.filter(a => study.assetIds.includes(a.id)) : [];
+  const studyLenses = study ? study.lenses.filter(l => l.on) : [];      // excluded lenses stay in the list but leave the aggregate
+  const viewLens = study && study.lenses.find(l => l.id === lensView);
+  // What the map and the panel show: Overview = every included lens; Base condition = none; a lens = that lens alone (handover).
+  const viewLenses = !study ? [] : lensView === 'overview' ? studyLenses : lensView === 'base' ? [] : viewLens ? [viewLens] : studyLenses;
+  const pinRisk = a => (start === 'study' && study && study.assetIds.includes(a.id) ? riskIn(a, viewLenses, year) : a.risk);
+  const sf = study && studyFigures(studyAssets, viewLenses, year), sb = study && studyFigures(studyAssets, [], year);
+  const cross = study && crossYear(studyAssets, viewLenses), crossBase = study && crossYear(studyAssets, []);
+  const tol = study && toleranceOf(studyAssets);
+  const money = v => IFS.format.money(v, { compact: true });
+  const trend = (now, was, fmt = x => x) => now === was ? {} : { trend: fmt(Math.abs(now - was)), trendDirection: now > was ? 'up' : 'down', trendTone: now > was ? 'bad' : 'good' };
+  const rankOf = l => [...studyLenses].sort((a, b) => lensAdd(b, HORIZON[1]) - lensAdd(a, HORIZON[1])).findIndex(x => x.id === l.id) + 1;
+  const ORD = n => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
+  const tiles = () => lensView === 'base'
+    ? [{ size: 's', title: 'Risk score', value: scoreValue(sb.score) }, { size: 's', title: 'Value at stake', value: money(sb.value) },
+       { size: 's', title: 'At-risk assets', value: `${sb.atRisk}/${sb.total}` }, { size: 's', title: 'Threshold year', value: crossBase ? String(crossBase) : 'Not crossed' }]
+    : [{ size: 's', title: 'Risk score', value: scoreValue(sf.score), description: `vs. ${IFS.format.number(sb.score)}`, descriptionPosition: 'inline', ...trend(sf.score, sb.score, IFS.format.number) },
+       { size: 's', title: 'Value at stake', value: money(sf.value), description: `vs. ${money(sb.value)}`, descriptionPosition: 'inline', ...trend(sf.value, sb.value, v => `${Math.round(v / sb.value * 100)}%`) },
+       { size: 's', title: 'At-risk assets', value: `${sf.atRisk}/${sf.total}`, description: `vs. ${sb.atRisk}/${sb.total}`, descriptionPosition: 'inline', ...trend(sf.atRisk, sb.atRisk) },
+       viewLens ? { size: 's', title: 'Lens impact', value: viewLens.on ? ORD(rankOf(viewLens)) : 'Excluded', description: viewLens.on ? `of ${pl(studyLenses.length, 'lens', 'lenses')}` : undefined, descriptionPosition: 'inline' }
+         : { size: 's', title: 'Threshold year', value: cross ? String(cross) : 'Not crossed', description: crossBase ? `vs. ${crossBase}` : 'vs. not crossed', descriptionPosition: 'inline',
+             ...(cross && crossBase && cross !== crossBase ? { trend: `${Math.abs(cross - crossBase)} yrs`, trendDirection: cross < crossBase ? 'down' : 'up', trendTone: cross < crossBase ? 'bad' : 'good' } : cross && !crossBase ? { trend: 'new', trendDirection: 'up', trendTone: 'bad' } : {}) }];
+  const moved = study ? studyAssets.filter(a => riskIn(a, viewLenses, year) !== a.risk) : [];
+  const summary = () => {
+    if (lensView === 'base') return `The base condition alone: ${pl(studyAssets.length, 'asset', 'assets')} with a risk score of ${IFS.format.number(sb.score)} in ${year}, ${sb.atRisk} of them at moderate risk or above. ${crossBase ? `It crosses the tolerance of ${tol} in ${crossBase}.` : `It stays under the tolerance of ${tol} to ${HORIZON[1]}.`}`;
+    if (viewLens) { const L = LENS_LIB[viewLens.key]; const other = L.sources.find(x => x.value !== viewLens.source);
+      return `${viewLens.name} adds ${lensAdd(viewLens, year)} points to the risk score in ${year}, from ${IFS.format.number(sb.score)} to ${IFS.format.number(sf.score)}. Its first effect is in ${L.first}. It moves ${pl(moved.length, 'asset', 'assets')} up a band. Source: ${srcOf(viewLens).label}${other ? `; switching to ${other.label} would change its contribution to ${other.delta} points by ${HORIZON[1]}` : ''}.`; }
+    if (!studyLenses.length) return study.lenses.length ? 'Every lens is excluded, so the study shows the base condition.' : 'No lenses yet. Add a lens to see how it changes the risk of these assets.';
+    const top1 = [...studyLenses].sort((a, b) => lensAdd(b, year) - lensAdd(a, year))[0];
+    return `${pl(studyLenses.length, 'lens', 'lenses')} applied. Together they take the risk score from ${IFS.format.number(sb.score)} to ${IFS.format.number(sf.score)} in ${year}${cross ? ` and cross the tolerance of ${tol} in ${cross}` : ''}. Most of the movement comes from ${top1.name}. ${sf.atRisk} of ${sf.total} assets sit at moderate risk or above, ${moved.length} of them because of these lenses.`; };
+  const contribution = () => { const parts = [{ label: 'Base condition', value: sb.score, color: 'neutral' }, ...studyLenses.map(l => ({ label: l.name, value: lensAdd(l, year), color: LENS_LIB[l.key].color }))];
+    const total = parts.reduce((n, p) => n + p.value, 0) || 1;
+    return <Card kind="content" title={<span className="row-risk"><span>Risk score</span><span className="t-label-m-medium">{IFS.format.number(sf.score)}</span></span>}
+      bottom={<Stack gap="300">
+        <div className="contrib" role="img" aria-label={`Risk score ${sf.score}: ${parts.map(p => `${p.label} ${p.value}`).join(', ')}. Tolerance ${tol}.`}>
+          {parts.filter(p => p.value).map(p => <span key={p.label} className="contrib__seg" style={{ flexGrow: p.value, background: p.color === 'neutral' ? 'var(--color-background-neutral)' : `var(--color-data-viz-categorical-${p.color})` }} />)}
+          <span className="contrib__tol" style={{ insetInlineStart: `${Math.min(100, tol / total * 100)}%` }}><span className="t-label-s-medium">{`Tolerance ${tol}`}</span></span>
+        </div>
+        <Stack gap="100">{parts.map((p, k) => <LegendSwatch key={p.label} layout="row" color={p.color === 'neutral' ? 'neutral' : p.color} label={p.label} value={k ? `+${p.value}` : IFS.format.number(p.value)} />)}</Stack>
+        <span className="t-body-s-regular muted">Not in DS: the stacked contribution bar (P-24).</span>
+      </Stack>} />; };
+  const trajectory = () => { const years = [2025, 2030, 2035, 2040, 2045];
+    const series = [{ key: 'all', label: `Lenses applied (${studyLenses.length})` }, { key: 'base', label: 'Base condition', color: 'neutral' }];
+    if (viewLens) series.push({ key: 'lens', label: viewLens.name, color: LENS_LIB[viewLens.key].color });
+    return <LineChart title="Trajectory" height={180} curve="smooth" valueTicks={4}
+      data={years.map(y => ({ label: `FY${String(y).slice(2)}`, all: studyFigures(studyAssets, studyLenses, y).score, base: studyFigures(studyAssets, [], y).score, ...(viewLens ? { lens: studyFigures(studyAssets, [viewLens], y).score } : {}) }))}
+      series={lensView === 'base' ? series.slice(1, 2) : series} references={[{ value: tol, label: `Tolerance ${tol}` }]} endLabels={false} legendPosition="below" />; };
+  const assetsBlock = () => { const RANKS = { danger: 0, warning: 1, neutral: 2 };
+    const list = studyAssets.map(a => ({ a, r: riskIn(a, viewLenses, year) })).filter(x => studyRisk === 'all' || x.r === studyRisk);
+    const count = r => studyAssets.filter(a => riskIn(a, viewLenses, year) === r).length;
+    const byType = [...new Set(list.map(x => x.a.type))].map(t => ({ t, rows: list.filter(x => x.a.type === t).sort((x, y) => RANKS[x.r] - RANKS[y.r]) }));
+    return <Stack gap="300">
+      <SegmentedControl size="s" value={studyRisk} onChange={setStudyRisk} aria-label="Risk"
+        options={[{ value: 'all', label: 'All risk' }, ...['danger', 'warning', 'neutral'].map(r => ({ value: r, label: BAND_WORD[r], counter: count(r), disabled: !count(r) }))]} />
+      <Tree size="s" aria-label="Study assets" expanded={byType.map(x => `t-${x.t}`)} onSelect={id => { const a = byId(id); if (a) { openDetails(a); fly([a], 1.4); } }}
+        items={byType.map(({ t, rows }) => ({ id: `t-${t}`, folder: false, label: <span className="row-risk"><span>{`${t}s`}</span><Counter>{rows.length}</Counter></span>,
+          children: rows.map(({ a, r }) => ({ id: a.id, folder: false, label: <span className="row-risk"><span>{a.name}</span>
+            {r !== a.risk && <span className="t-body-s-regular" style={{ color: r === 'danger' ? 'var(--color-text-danger)' : 'var(--color-text-warning)' }}>{`${BAND_WORD[a.risk].toLowerCase()} → ${BAND_WORD[r].toLowerCase()}`}</span>}
+            {r !== 'neutral' && <IFS.Icon name="status-neutral-filled" size={12} className={`risk-dot risk-dot--${r}`} />}<span className="ifs-sr-only">, {RISK[r].label.toLowerCase()}</span></span> })) }))} />
+    </Stack>; };
+  const lensHeader = () => { const isRen = renaming && renaming.what === 'lens' && renaming.id === viewLens.id;
+    return <Stack gap="300">
+      <div className="lens-head">
+        {isRen
+          ? <TextField size="m" label="Lens name" autoFocus value={renaming.value} onChange={v => setRenaming(r => ({ ...r, value: typeof v === 'string' ? v : v.target.value }))}
+              onKeyDown={e => { if (e.key === 'Enter') commitRename(); if (e.key === 'Escape') { e.stopPropagation(); setRenaming(null); } }} onBlur={commitRename} />
+          : <h3 className="t-heading-h4-semibold lens-head__title">{viewLens.name}</h3>}
+        {!isRen && <Menu more label={`${viewLens.name} actions`} size="s" items={[{ label: 'Rename', icon: 'system-edit-rename', onClick: () => setRenaming({ what: 'lens', id: viewLens.id, value: viewLens.name }) },
+          { label: 'Remove', icon: 'system-trash-delete', danger: true, onClick: () => removeLens(viewLens) }]} />}
+      </div>
+      <Select label="Source" size="m" required clearable={false} value={viewLens.source} options={LENS_LIB[viewLens.key].sources.map(x => ({ value: x.value, label: x.label, description: x.description }))}
+        onChange={v => { const from = srcOf(viewLens).label; changeStudy(st => ({ ...st, lenses: st.lenses.map(l => (l.id === viewLens.id ? { ...l, source: v } : l)) }), `${viewLens.name} source changed`);
+          IFS.snackbar({ message: `${viewLens.name} now uses ${LENS_LIB[viewLens.key].sources.find(x => x.value === v).label}`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => changeStudy(st => ({ ...st, lenses: st.lenses.map(l => (l.id === viewLens.id ? { ...l, source: LENS_LIB[l.key].sources.find(x => x.label === from).value } : l)) }), `${viewLens.name} source change undone`) } }); }} />
+    </Stack>; };
+  const commitRename = () => { if (!renaming) return; const v = renaming.value.trim();
+    if (v) { if (renaming.what === 'lens') changeStudy(st => ({ ...st, lenses: st.lenses.map(l => (l.id === renaming.id ? { ...l, name: v } : l)) }), `Lens renamed to ${v}`);
+      else changeStudy(st => ({ ...st, name: v }), `Study renamed to ${v}`); }
+    setRenaming(null); };
+  const removeLens = l => { const idx = study.lenses.findIndex(x => x.id === l.id);
+    changeStudy(st => ({ ...st, lenses: st.lenses.filter(x => x.id !== l.id) }), `${l.name} lens removed`); setLensView('overview');
+    IFS.snackbar({ message: `${l.name} removed`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => changeStudy(st => { const ls = [...st.lenses]; ls.splice(idx, 0, l); return { ...st, lenses: ls }; }, `${l.name} lens restored`) } }); };
+  const toggleLens = l => changeStudy(st => ({ ...st, lenses: st.lenses.map(x => (x.id === l.id ? { ...x, on: !x.on } : x)) }), `${l.name} lens ${l.on ? 'excluded' : 'included'}`);
+  const addLens = (key, source) => { const l = newLens(key, source); changeStudy(st => ({ ...st, lenses: [...st.lenses, l] }), `${l.name} lens added`); setLensView(l.id); setAdding(null);
+    IFS.snackbar({ message: `${l.name} lens added` }); };
+  // Add a lens (handover: Cooper asks what kind, then which source, in Cooper's window). Here Cooper's two questions sit in the study's content area (P-25).
+  const addLensButton = <IconButton icon="system-plus" label="Add a lens" type="ghost" size="s" onClick={() => { setAdding({ step: 'kind' }); setRenaming(null); }} />;
+  const addLensFlow = adding && <Card kind="content" className="add-lens" title={<span className="row-risk"><IFS.Icon name="system-brain" size={16} /><span>{adding.step === 'source' ? `${LENS_LIB[adding.key].name}: which source?` : 'Add a lens'}</span></span>}
+      bottom={<Stack gap="300">
+        {adding.step === 'kind' && <>
+          <span className="t-body-m-regular">What kind of lens do you want to view these assets in?</span>
+          <Stack gap="200">{SUGGESTED_LENSES.filter(([k]) => !study.lenses.some(l => l.key === k)).map(([k, n]) => <PromptButton key={k} size="m"
+            onClick={() => (LENS_LIB[k].sources.length > 1 ? setAdding({ step: 'source', key: k }) : addLens(k))}>{n ? `${LENS_LIB[k].name} · ${n} similar studies` : LENS_LIB[k].name}</PromptButton>)}</Stack>
+          <TextField size="m" label="Or describe another lens" cooper onKeyDown={e => { if (e.key === 'Enter' && e.target.value) { const q = e.target.value; setAdding(null); askCooper(`Add a lens: ${q}`); } }} />
+        </>}
+        {adding.step === 'source' && <>
+          <span className="t-body-m-regular">Which source should it use?</span>
+          <Stack gap="200">{LENS_LIB[adding.key].sources.map(x => <PromptButton key={x.value} size="m" onClick={() => addLens(adding.key, x.value)}>{`${x.label} · ${x.description}`}</PromptButton>)}</Stack>
+        </>}
+        <div><Button type="tertiary" size="s" onClick={() => setAdding(null)}>Cancel</Button></div>
+      </Stack>} />;
+  const lensRow = (id, label, extra) => <div className={IFS.cx('lens-row', lensView === id && 'is-current')} key={id}>
+      <button type="button" className="lens-row__btn" aria-current={lensView === id ? 'true' : undefined} onClick={() => { setLensView(id); setRenaming(null); }}>{label}</button>{extra}</div>;
+  const studyTitle = study && (renaming && renaming.what === 'study'
+    ? <TextField size="m" label="Study name" autoFocus value={renaming.value} onChange={v => setRenaming(r => ({ ...r, value: typeof v === 'string' ? v : v.target.value }))}
+        onKeyDown={e => { if (e.key === 'Enter') commitRename(); if (e.key === 'Escape') { e.stopPropagation(); setRenaming(null); } }} onBlur={commitRename} />
+    : <span className="det-title__text">
+        <Menu size="s" label="Study actions" align="start" trigger={<button type="button" className="study-name">{study.name}<IFS.Icon name="arrow-chevron-down" size={16} /></button>}
+          items={[{ label: 'Activity', icon: 'users-group', onClick: () => { setEnd('activity'); if (cooperFull) setCooper('closed'); } },
+            { label: 'Rename', icon: 'system-edit-rename', onClick: () => setRenaming({ what: 'study', id: study.id, value: study.name }) },
+            { label: 'Delete', icon: 'system-trash-delete', danger: true, onClick: () => setDeleting(true) }]} />
+        <span className="t-body-s-regular muted">{`${studyAssets.length === 1 ? studyAssets[0].name : selHomeOf(studyAssets)} · ${study.unsaved && study.unsaved.length ? 'unsaved changes' : study.saved ? `saved ${IFS.format.dateTime(study.saved)}` : 'not saved'}`}</span>
+      </span>);
+  const confidence = IFS.useIssueReport({ issues: STUDY_ISSUES, gates: STUDY_GATES, kinds: IFS.READINESS_KINDS });
   const studyPanel = study && (
-    <Panel title={study.name} showEvidence={false} expanded={!studyFolded}
-      onExpandedChange={v => { if (v) { setEnd(null); if (cooperFull) setCooper('closed'); } }} onClose={() => { setStudy(null); setStart('studies'); }}>
-      <Stack gap="400">
-        <div className="t-body-m-regular muted">Horizon {study.horizon} · showing {IFS.format.fy(year)}</div>
-        <Card kind="stat" cards={[
-          { size: 'm', title: 'Assets in study', value: IFS.format.number(studyAssets.length) },
-          { size: 'm', title: `High risk by ${IFS.format.fy(year)}`, value: IFS.format.number(atRisk.length) },
-          { size: 'm', title: 'Risk cost', value: IFS.format.money(atRisk.length * 410000) },
-        ]} />
-        <Table title="Assets at risk" columns={[{ key: 'name', title: 'Asset' }, { key: 'st', title: 'Risk', type: 'status' }]}
-          rows={atRisk.map(a => ({ id: a.id, name: a.name, st: { type: RISK[year >= 2033 && a.risk === 'warning' ? 'danger' : a.risk].ind, label: year >= 2033 && a.risk === 'warning' ? 'High risk' : RISK[a.risk].label } }))}
-          onRowClick={row => { select([row.id]); fly([byId(row.id)], 1.4); }} />
-        <Nids>System confidence for a study in the end slot (rule 13.1 lists it; the kit's SystemConfidence needs an issue controller and no map example exists)</Nids>
-      </Stack>
+    <Panel className={IFS.cx('study-panel', studyTab === 'confidence' && 'study-panel--narrow')} title={studyTitle} expanded={!studyFolded}
+      onEvidence={() => notHere('The study’s Evidence chain')}
+      onExpandedChange={v => { if (v) { setEnd(null); if (cooperFull) setCooper('closed'); } }}
+      actions={<IconButton icon="system-close" label="Close study" type="ghost" size="s" onClick={() => { setStart(null); setPlaying(false); }} />}>
+      <div className="det-body">
+        <SegmentedControl fullWidth value={studyTab} onChange={setStudyTab} aria-label="Study view" options={[{ value: 'lenses', label: 'Lenses' }, { value: 'confidence', label: 'System confidence' }]} />
+        {studyTab === 'confidence'
+          ? <div className="det-main ifs-scroll"><Card kind="content" className="ifs-trc-card" title={<IFS.ConfidenceGates controller={confidence} />}
+              bottom={<div className="ifs-trc-card__issues has-kinds"><div className="ifs-trc-card__kinds"><IFS.IssueKindSwitch controller={confidence} /></div><IFS.IssueNavigator controller={confidence} /></div>} /></div>
+          : <div className={IFS.cx('det-split', !lensesShown && 'det-split--wide')}>
+          {lensesShown && <nav className="det-side" aria-label="Lenses">
+            <div className="det-side__head"><span className="t-label-s-medium muted">Lenses</span>
+              <IconButton icon="arrow-bar-right" label="Hide lenses" type="ghost" size="s" onClick={() => setLensesShown(false)} /></div>
+            <div className="det-side__list ifs-scroll">
+              {lensRow('overview', 'Overview')}{lensRow('base', 'Base condition')}
+              <div className="det-side__head lens-custom"><span className="t-label-s-medium muted">Custom</span>{addLensButton}</div>
+              {study.lenses.map(l => lensRow(l.id, <span className="row-risk"><LegendSwatch color={LENS_LIB[l.key].color} label="" aria-hidden="true" /><span className={l.on ? undefined : 'muted'}>{l.name}</span></span>,
+                <Switch checked={l.on} onChange={() => toggleLens(l)} aria-label={`Include ${l.name} in the overview`} />))}
+              {!study.lenses.length && <span className="t-body-s-regular muted">No lenses yet</span>}
+            </div>
+          </nav>}
+          <div className="det-main ifs-scroll">
+            {!lensesShown && <div className="det-main__show"><Button type="tertiary" size="s" iconLeft="arrow-bar-left" onClick={() => setLensesShown(true)}>Show lenses</Button></div>}
+            <SecCtx.Provider value={{ closed: closedSecs, toggle: toggleSec }}><Stack gap="400">
+              {addLensFlow}
+              {viewLens ? lensHeader() : <h3 className="t-heading-h4-semibold lens-head__title">{lensView === 'base' ? 'Base condition' : 'Overview'}</h3>}
+              <Section k="s-risk" title="Risk and condition"><Card kind="stat" rows={2} cards={tiles()} /></Section>
+              <Section k="s-summary" title="Change summary"><Stack gap="300"><p className="t-body-m-regular" style={{ margin: 0 }}>{summary()}</p>{lensView === 'overview' && studyLenses.length > 0 && contribution()}</Stack></Section>
+              <Section k="s-traj" title="Trajectory">{trajectory()}</Section>
+              <Section k="s-assets" title="Assets">{assetsBlock()}</Section>
+            </Stack></SecCtx.Provider>
+          </div>
+        </div>}
+      </div>
     </Panel>
   );
+  const activityPanel = end === 'activity' && study && <ActivityPanel layout="static" title="Activity" recordLabel="study" onOpenChange={o => !o && setEnd(null)}
+    versions={[...(study.unsaved && study.unsaved.length ? [{ id: 'draft', title: 'Unsaved changes', description: study.unsaved.join('; '), author: { name: 'Alex Rivera', initials: 'AR' }, time: 'Now', activity: [] }] : []), ...(study.versions || [])]} />;
+  const deleteModal = deleting && <Modal open title={`Delete ${study.name}?`} onOpenChange={o => !o && setDeleting(false)}
+      secondaryAction={{ label: 'Cancel', onClick: () => setDeleting(false) }}
+      primaryAction={{ label: 'Delete', onClick: () => { const i = STUDIES.findIndex(x => x.id === study.id); if (i >= 0) STUDIES.splice(i, 1); const name = study.name;
+        setDeleting(false); setStudy(null); setStart('studies'); setEnd(null); IFS.snackbar({ message: `${name} deleted` }); } }}>
+      <p className="t-body-m-regular" style={{ margin: 0 }}>The study and its versions go. The assets and their records stay as they are.</p>
+    </Modal>;
+  // Horizon bar (rule 13.5): play from the year to the stop dot; the map and the study follow the year.
+  useEffect(() => {
+    if (!playing) return;
+    if (year >= stopYear) { setPlaying(false); IFS.announce(`Horizon stopped at ${year}`); return; }
+    const t = setTimeout(() => setYear(y => y + 1), 600); return () => clearTimeout(t);
+  }, [playing, year, stopYear]);
+  const horizonBar = study && start === 'study' && <div className="horizon">
+      <IconButton icon={playing ? 'player-pause-filled' : 'player-play-filled'} label={playing ? 'Pause horizon' : `Play horizon to ${stopYear}`} type="secondary" size="s"
+        onClick={() => { if (!playing && year >= stopYear) setYear(HORIZON[0]); setPlaying(p => !p); }} />
+      <span className="t-label-s-medium muted">Horizon</span>
+      <div className="horizon__track"><Slider type="range" min={HORIZON[0]} max={HORIZON[1]} step={1} value={[year, stopYear]} showValue={false}
+        labels={['Horizon year', 'Stop at']} formatValue={v => String(v)} onChange={([a, b]) => { setYear(a); setStopYear(Math.max(a, b)); }} /></div>
+      <span className="t-label-m-medium horizon__year" aria-live="polite">{`${year} → ${stopYear}`}</span>
+    </div>;
   const startPanel = { hierarchy, search: results, studies, study: studyPanel }[start];
 
   const one = selAssets[Math.min(page, selAssets.length) - 1];
@@ -409,8 +653,6 @@ function MapScreen({ preview, mapState, setMapState }) {
   // Breadcrumb (handover): names the parent of what the open panel shows; clicking it closes this panel and opens the parent's.
   const parent = top && parentOf(top);
   const goUp = () => { setStack([refOf(parent)]); setWalk(null); setTab('details'); setAspect(top.id); fly(assetsUnder(parent), 1.3); }; // the level we came from stays picked in the parent's list
-  const toggleSec = k => setClosedSecs(cs => { const n = cs.includes(k) ? cs.filter(x => x !== k) : [...cs, k]; savePref('map-sections-closed', n); return n; });
-  const scoreValue = sc => <span className="row-risk"><span>{IFS.format.number(sc)}</span><Indicator size="s" type={band(sc)}>{BAND_WORD[band(sc)]}</Indicator></span>;
   const lifeData = o => { const f = figures(o); return ['−6 mo', 'Now', '+3 mo', '+6 mo', '+12 mo', '+21 mo'].map((label, k) => ({ label, cond: Math.max(0, f.cond - [-6, 0, 3, 6, 12, 21][k] * (100 - f.cond) / 60) })); };
   const general = o => { const f = figures(o); const isAsset = o.kind === 'asset';
     return <Stack gap="400">
@@ -537,14 +779,29 @@ function MapScreen({ preview, mapState, setMapState }) {
   const counts = ['danger', 'warning', 'neutral'].map(r => [r, selAssets.filter(a => a.risk === r).length]).filter(([, n]) => n);
   // Selected bar (handover): where the selection sits, how many, the high-risk count; View details (until the details are open) and Study area.
   const selHome = selAssets.length && selAssets.every(a => a.group === selAssets[0].group) ? selAssets[0].groupLabel : NETWORK.label;
-  const highSel = selAssets.filter(a => a.risk === 'danger').length;
+  // The badge counts at-risk assets (High and Moderate); red when any High, amber otherwise; never 0; information only (handover).
+  const selRisk = selAssets.map(pinRisk); const atRiskSel = selRisk.filter(r => r !== 'neutral').length;
+  const riskBadge = atRiskSel > 0 && <Tooltip content={`${pl(atRiskSel, 'at-risk asset', 'at-risk assets')} selected`}>
+    <span tabIndex={0} className="sel-badge"><Indicator size="xs" type={selRisk.includes('danger') ? 'danger' : 'warning'}>{String(atRiskSel)}</Indicator>
+      <span className="ifs-sr-only"> at risk</span></span></Tooltip>;
+  const inStudy = start === 'study' && study;
   const selectedBar = sel.length > 0 && !tool && (
     <FloatingBar inline open category={selHome} categoryIcon="chat-folder"
       item={sel.length === 1 ? one.name : `Selected ${IFS.format.number(sel.length)}`}
-      badge={highSel ? <Indicator size="xs" type="danger">{`${highSel} high`}</Indicator> : undefined}
+      badge={riskBadge || undefined}
       secondaryAction={end === 'details' ? undefined : { label: 'View details', onClick: () => viewSelection() }}
-      primaryAction={{ label: 'Study area', onClick: openStudyArea }}
+      primaryAction={inStudy ? undefined : { label: 'Study area', onClick: openStudyArea }}
+      actions={inStudy ? <SplitButton size="s" type="secondary" onClick={() => askCooper(`Create an idea for ${study.name}`)} menuLabel="More study actions"
+        items={[{ label: 'Save study', onClick: saveStudy }]}>Create idea</SplitButton> : undefined}
       onClose={clear} />
+  );
+  // In a study with nothing selected, the bar still carries Create idea and Save study (handover, save study).
+  const studyBar = inStudy && sel.length === 0 && !tool && (
+    <FloatingBar inline open category={selHomeOf(studyAssets)} categoryIcon="chat-folder" item={`Study: ${pl(studyAssets.length, 'asset', 'assets')}`}
+      badge={(() => { const rs = studyAssets.map(pinRisk); const n = rs.filter(r => r !== 'neutral').length; return n ? <Tooltip content={`${pl(n, 'at-risk asset', 'at-risk assets')} in the study`}>
+        <span tabIndex={0} className="sel-badge"><Indicator size="xs" type={rs.includes('danger') ? 'danger' : 'warning'}>{String(n)}</Indicator><span className="ifs-sr-only"> at risk</span></span></Tooltip> : undefined; })()}
+      actions={<SplitButton size="s" type="secondary" onClick={() => askCooper(`Create an idea for ${study.name}`)} menuLabel="More study actions"
+        items={[{ label: 'Save study', onClick: saveStudy }]}>Create idea</SplitButton>} />
   );
   const drawBar = tool && (
     <FloatingBar inline open category={tool === 'lasso' ? 'Lasso select' : 'Select area'} categoryIcon={tool === 'lasso' ? 'map-tool-bar-lasso' : 'map-tool-bar-select-area'}
@@ -553,7 +810,7 @@ function MapScreen({ preview, mapState, setMapState }) {
   const topSlot = dataDown
     ? <div className="ifs-slot-fill"><InlineNotification type="warning" title="Asset data didn’t load" action="Try again" onAction={() => setMapState('loading')} closable={false}>The base map works; pins and the hierarchy are missing.</InlineNotification></div>
     : loading ? <Card size="s" top={<InlineLoading>Loading assets…</InlineLoading>} />
-    : drawBar || selectedBar;
+    : drawBar || selectedBar || studyBar;
 
   const shownLayers = LAYERS.filter(l => !layerQ || l.toLowerCase().includes(layerQ.toLowerCase()));
   const layersPopover = layersOpen && (
@@ -581,17 +838,17 @@ function MapScreen({ preview, mapState, setMapState }) {
   const clusters = view.zoom < CLUSTER_ZOOM;
   const pins = clusters
     ? GROUPS.map(g => { const list = g.assets.filter(a => visible.includes(a)); if (!list.length) return null;
-        const high = list.filter(a => a.risk === 'danger').length;
+        const high = list.filter(a => pinRisk(a) === 'danger').length;
         return <div key={g.id} className="pin-at" style={{ insetInlineStart: g.cx, insetBlockStart: g.cy, transform: 'translate(-50%, -50%)' }}>
-          <MapPinDot size="l" status={worst(list)} counter={IFS.format.number(list.length, { compact: true })} label={`${g.label}: ${IFS.format.plural(list.length, { one: '# asset', other: '# assets' })}, ${high} high risk. Zoom in and show details`}
+          <MapPinDot size="l" status={worst(list.map(a => ({ risk: pinRisk(a) })))} counter={IFS.format.number(list.length, { compact: true })} label={`${g.label}: ${IFS.format.plural(list.length, { one: '# asset', other: '# assets' })}, ${high} high risk. Zoom in and show details`}
             onClick={() => { fly(g.assets, 1.3); openDetails(g); }} />
         </div>; })
     : visible.map(a => <div key={a.id} className="pin-at" style={{ insetInlineStart: a.x, insetBlockStart: a.y, transform: 'translate(-50%, -100%)' }}>
-        <MapPin status={a.risk} icon={a.icon} label={`${a.name}, ${RISK[a.risk].label}`} selected={sel.includes(a.id) || (top && top.kind === 'asset' && top.id === a.id)} dimmed={sel.length > 0 && !sel.includes(a.id)}
+        <MapPin status={pinRisk(a)} icon={a.icon} label={`${a.name}, ${RISK[pinRisk(a)].label}`} selected={sel.includes(a.id) || (top && top.kind === 'asset' && top.id === a.id)} dimmed={(sel.length > 0 && !sel.includes(a.id)) || (start === 'study' && study && !study.assetIds.includes(a.id))}
           onSelectedChange={on => { if (on) { openDetails(a); fly([a], view.zoom); } else closeDetails(); }} />
       </div>);
 
-  const slotsClass = IFS.cx('ifs-slots map-region', details && 'det-wide', details && evidence && 'det-ev', startPanel && !studyFolded && 'has-left', start === 'study' && !studyFolded && 'has-left-l', rightOpen && 'has-right', preview && 'has-exit');
+  const slotsClass = IFS.cx('ifs-slots map-region', details && 'det-wide', details && evidence && 'det-ev', startPanel && !studyFolded && 'has-left', start === 'study' && !studyFolded && studyTab !== 'confidence' && 'has-left-l', rightOpen && 'has-right', preview && 'has-exit');
   const prompts = ['What’s driving the risk here?', 'Which assets are past 50 years?'];
 
   return (
@@ -640,12 +897,9 @@ function MapScreen({ preview, mapState, setMapState }) {
           </div>
           {startPanel && <div className="ifs-slot-left" style={studyFolded ? { inlineSize: 'auto' } : undefined}>{startPanel}</div>}
           {details && <div className="ifs-slot-right det-slot">{details}{evidenceDrawer}</div>}
+          {activityPanel && <div className="ifs-slot-right">{activityPanel}</div>}
           {topSlot && <div className="ifs-slot-top">{topSlot}</div>}
-          {start === 'study' && study && <div className="ifs-slot-bottom"><div className="ifs-slot-fill">
-            <Nids><span>horizon bar (rule 13.5); built here from the kit Slider</span>
-              <Slider label="Horizon" min={2027} max={2036} step={1} value={year} onChange={setYear} formatValue={v => IFS.format.fy(v)} />
-            </Nids>
-          </div></div>}
+          {horizonBar && <div className="ifs-slot-bottom"><div className="ifs-slot-fill">{horizonBar}</div></div>}
           <div className="ifs-slot-tools-bottom">
             <MapToolbar tool={tool} onToolChange={t => { setTool(t); setLayersOpen(false); }}
               zoomInDisabled={view.zoom >= MAX_ZOOM - 0.001} zoomOutDisabled={view.zoom <= MIN_ZOOM + 0.001} openPanel={layersOpen ? 'layers' : null}
@@ -665,7 +919,7 @@ function MapScreen({ preview, mapState, setMapState }) {
               <FtaButton onClick={() => setCooper('bar')} indicator={false} />
             </Inline>
           </div>
-          {lightboxModal}
+          {lightboxModal}{deleteModal}
           <CooperChat size={cooper} onSizeChange={onCooperSize} apiRef={chat} answer={mapAnswer} prompts={prompts} />
         </div>}
     </AppShell>

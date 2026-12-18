@@ -6,7 +6,7 @@
 - **Size:** Whole screen
 - **Prototype:** `demo/patterns/map/index.html` (`#map` the map, `#preview` the map opened from another screen; `~light` in the address for Light, `~loading`, `~data-error` or `~map-error` for the states)
 
-This page is written in four parts. Parts 1 (the map frame and navigation) and 2 (Free Explore: selecting assets and their details) are below. Parts 3 (studies) and 4 (the map elsewhere) fill in the sections marked "Not written yet".
+This page is written in four parts. Parts 1 (the map frame and navigation), 2 (Free Explore: selecting assets and their details) and 3 (Study) are below. Part 4 (the map elsewhere) fills in what is still marked "Not written yet".
 
 ## 1. When to use
 
@@ -36,11 +36,15 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 10. **Breadcrumb** (`Crumb` in the map header). The parent of what the panel shows; it walks up one level.
 11. **Evidence chain** (`EvidenceChainDrawer`), docked beside the details.
 12. **Lightbox** (`Modal size="l"`). One file at a time, with arrows, position, Expand and Download.
-13. **Data credit.** The map library's attribution. Where it sits is still open (rule 15).
+13. **Study panel** (`Panel`, the start slot at the large width). The study's name with its menu (Activity, Rename, Delete), then Lenses or System confidence (`SegmentedControl`). Lenses: the list (Overview, Base condition, the custom lenses, each with a `Switch` to include it) and the view: Risk and condition (`StatCard`s with their change against the base), Change summary, the contribution of each lens, Trajectory (`LineChart`), Assets.
+14. **Horizon bar** (the bottom slot). Play, the year and the stop dot (`Slider type="range"`).
+15. **Create idea ▾ Save study** (`SplitButton` on the selected bar).
+16. **Data credit.** The map library's attribution. Where it sits is still open (rule 15).
 
 ## 4. Kinds
 
-Not written yet (part 3: Explore and Study).
+- **Free Explore:** look around, select assets, open their details. Nothing is kept.
+- **Study:** a saved set of assets seen through lenses over a horizon. It has versions, Activity and System confidence.
 
 ## 5. How it works
 
@@ -62,12 +66,21 @@ Free Explore (part 2):
 10. The Evidence chain button docks Evidence beside the details and folds them; expand them to see both.
 11. In Documentation or Images, open a file: the lightbox shows it; arrows or ← → move through that asset's files and wrap round.
 
+Study (part 3):
+
+12. Select assets and press **Study area**, or open one from the Study library. The study opens on the start side with its Overview, and the map shows every included lens.
+13. Pick **Base condition** or a lens: the map and the figures show that alone. Turn a lens's switch off to leave it out of the Overview.
+14. Press **+** to add a lens: answer Cooper's two questions (what kind, which source). In a lens, change its source, or rename or remove it from ⋯; Undo is in the snackbar.
+15. Move the horizon year and the stop dot, then press Play: everything follows the year until the stop dot.
+16. Every change applies at once. **Create idea ▾ → Save study** saves a new version; Activity lists the versions and what is not saved yet.
+
 ## 6. States
 
 - **Loading assets:** the map shows; the panel and a card over the map say "Loading assets…" (`InlineLoading`) until the pins come in.
 - **Asset data didn't load:** the panel says so with Try again, and a warning over the map says pins and the hierarchy are missing; the base map still works.
 - **The map didn't load:** the map area shows the error with Try again.
 - **No records or history:** Documentation and History show an empty state; Evidence's Rationale is never empty.
+- **A study with no lenses:** the Overview says so and offers + to add one; the figures are the base condition.
 - **No study open:** the Study rail button is disabled, and its tooltip says why.
 
 Dark and Light: the panels and tools are map glass, and follow the theme, never the base map.
@@ -90,6 +103,7 @@ Not written yet.
 - Panel titles in sentence case with the count beside them: "Assets 29", not "ASSETS 29".
 - Risk words: high, moderate, low.
 - Compact figures only where they are read at a glance (clusters: 12K); counters in full (1,284 assets); risk scores as whole numbers with their band: "758 · High".
+- The selected bar's badge counts at-risk assets (High and Moderate), never 0; its tooltip says so in words: "3 at-risk assets selected".
 - Section titles in sentence case: "Risk and condition", not "RISK & CONDITION".
 
 ## 10. Do and don't

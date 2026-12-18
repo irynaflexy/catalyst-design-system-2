@@ -243,3 +243,45 @@ Checked against the Explore handover's Free Explore section (Entry points to ass
 
 - axe (WCAG 2.2 A + AA), Dark and Light, 1440, 1024 and 700 wide, with an asset, a group, a member, the network, Evidence chain and the lightbox open: only the NavBar user menu finding (part 1).
 - Flows: hierarchy → asset; group → member → View details → Back (member kept); breadcrumb up; Evidence open, details folded, close; area select → View details → arrows; lightbox ← → wrap, Esc.
+
+## Part 3 of 4: Study (Flexy, Dec 18)
+
+Checked against the Explore handover's Study section: tabs (Overview, Baseline, Individual lens, System confidence), Enter study, Hover on indicator risk, Include or exclude a lens, Remove, Rename, Add lens, Create idea, Change source, Horizon, Save study, Activity and history, Rename and Delete the study.
+
+### Built
+
+- **Entering a study.** **Study area** on the selected bar (from the hierarchy, a lasso or a search result) opens a new study for the selection; the Study library opens a saved one; the rail's Study reopens the open one.
+- **Study panel** (start slot, large width): the study's name with its menu (**Activity, Rename, Delete**), where it sits and whether it has unsaved changes; Evidence chain, collapse, close. **Lenses | System confidence** switch.
+- **Lenses.** The list: Overview, Base condition, then Custom with **+** and one row per lens with a switch to **include or exclude it from the aggregate** (an excluded lens stays in the list). The list can be hidden.
+  - **Overview:** every included lens on the map; Risk and condition (risk score with band, value at stake, at-risk assets, threshold year, each against the base and with its change); Change summary; the contribution of each lens to the risk score against the tolerance; Trajectory (`LineChart`, lenses applied vs base condition, tolerance line); Assets with risk tabs, grouped by type.
+  - **Base condition:** the base alone, on the map too.
+  - **A lens:** that lens alone on the map; its name with ⋯ (**Rename** inline, **Remove** with Undo); its **source** (`Select` with each source's kind and resolution; Undo in the snackbar); Lens impact "2nd of 4 lenses"; the assets it moves show "low → moderate".
+- **Add a lens:** Cooper's two questions (what kind of lens, with the similar-studies counts; which source), or describe another lens to Cooper.
+- **System confidence:** the kit readiness parts (`ConfidenceGates`, `IssueKindSwitch`, `IssueNavigator`) with the study's questions; the panel narrows to the standard width, as in the frames.
+- **Horizon bar** (bottom slot): Play / Pause, the year and the stop dot (a range `Slider`), "2036 → 2045". Play runs a year at a time to the stop dot; the map, tiles, summary and assets follow the year. Switching lenses off and then playing works.
+- **Save.** Every change applies at once and is held as unsaved work; **Create idea ▾ → Save study** (`SplitButton` on the bar) closes it into a new version that names what changed ("Wildfire hazard lens added; Extreme heat lens excluded · risk score 376"). Save is never disabled.
+- **Activity** (`ActivityPanel`) lists the unsaved changes and the versions; the study folds to its rail beside it (rule 13.7). **Delete** asks first, then the study goes from the library.
+- **Selected bar badge:** counts at-risk assets (High and Moderate), red when any is High, amber otherwise, never 0, information only, with the tooltip "3 at-risk assets selected".
+- **Create idea** hands over to Cooper (the Cooper pattern holds the conversation).
+
+### Handover vs kit (kit wins, nothing to build)
+
+- "Baseline" in the sticky notes, "Base condition" on screen: kept the screen's word.
+- Section titles in capitals: sentence case (rule 2.9).
+- The heat-map colouring of the ground under a lens: comes from the map library (as P-1 b); here the pins change colour with the view.
+- A toast for "Study saved": the result of your own action is a snackbar (rule 14.12; the 5-second toast note in the frames is for system messages).
+
+### Kit findings (part 3)
+
+- **P-24 · No stacked contribution bar.** The "Risk score = base + each lens, against the tolerance" bar is built from tokens (categorical colours, `LegendSwatch` rows); a caption marks it "Not in DS". Proposal: a single-row stacked bar with a reference marker (a `BarChart` variant).
+- **P-25 · Add a lens in Cooper's window.** The handover asks in Cooper's own window; `CooperChat` takes canned answers but not a two-step choice that changes the page. Built in the study's content area with `PromptButton`s. Proposal: CooperChat choice cards that call back into the page.
+- **P-26 · Readiness inside a panel.** `ReadinessPanel` is a panel itself; the study needs it as a tab, so its parts are used directly. Proposal: `ReadinessPanel` `bare` (no panel frame).
+
+### Open questions for the owner (part 3)
+
+- **P-27 · Study with nothing open.** The rail note (part 1) says Study is disabled when no study is open; the Study note says the first time ever it opens an empty panel with a bar "start selecting", and after that the last study. Built: the rail's rule. Which one wins?
+
+### Checks (part 3)
+
+- axe (WCAG 2.2 A + AA), Dark and Light: overview, a lens, add a lens, System confidence, Activity, a new study, the delete dialog: no findings.
+- Flows: library → study; overview → lens → source change → Undo; exclude a lens; add a lens (kind, source); Base condition; System confidence; play the horizon and pause; Save; Activity; Rename; Delete.
