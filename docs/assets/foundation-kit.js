@@ -2,7 +2,7 @@
    Page order: lead → "Which X to use" (Steps) → Do and don't (DD pairs) → roles/tokens by job (JobTabs: common levels first,
    then "Show all N" with the full list) → primitives / scale last.
    Dark · Light tables paint the whole Dark column with data-theme="dark" and the whole Light column with data-theme="light"
-   (header cells included); samples sit straight on the cell, fills and lines fill the cell (no box in a box).
+   (body cells only: header cells keep the page’s own header colours, so “Dark” and “Light” read in both themes); samples sit straight on the cell, fills and lines fill the cell (no box in a box).
    Everything visible is a kit component (IFS.*) or the site's own styles (site.css, foundation-kit.css). Tokens only. */
 (function () {
   const h = React.createElement;

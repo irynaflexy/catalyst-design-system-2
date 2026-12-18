@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="charts" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -39,10 +39,15 @@
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">7 · Data visualisation</a></div>
     <h1>Charts</h1>
     <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Made with <code>IFS.ColumnChart, IFS.LineChart and the other chart names</code></span></div>
-    <p class="d-lead">Every chart type the kit draws, in one entry. Each type is a section of this page with a live example and a link to its own page; charts sit in a chart card.</p>
+    <p class="d-lead">Every chart type the kit draws. Pick one by what the data has to show; each type has its own page with its variants and props.</p>
     <div id="review-slot" data-component="Charts"></div>
   </header>
 
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-playground><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    
+  </section>
 
   <div class="d-tabset">
   <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
@@ -50,84 +55,105 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<p class="d-soft">Pick the chart type by what the data has to show. Every chart sits in a <a href="data-viz-card.html">chart card</a>, which holds its title, legend and controls; charts use the data-viz colours only (<a href="../foundations/dataviz.html">Charts foundation</a>).</p>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list d-soft">
+      <li>Data on a dashboard or a page, where the shape matters more than each exact value.</li>
+      <li>Comparing, showing change over time, or showing shares. Each chart draws its own <a href="data-viz-card.html">chart card</a>.</li>
+    </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list d-soft">
+      <li>Exact values people read, sort or edit: use a <a href="data-table.html">DataTable</a>.</li>
+      <li>One key number: use a stat card (<a href="card.html">Card</a> with <code>kind="stat"</code>).</li>
+      <li>The progress of one task: use a <a href="progress-indicator.html">Progress indicator</a>.</li>
+    </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-<p class="d-soft">The chart types, each drawn live by the kit. Each type’s own page has its variants, sizes, states and props.</p>
-    <h3 id="column-chart">Column chart</h3>
-    <p class="d-soft">One measure across few or time-ordered categories (&quot;which is biggest&quot;); zero-based, one colour (slot 1). In the kit as <code>IFS.ColumnChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="9" data-name="ColumnChart" role="region" aria-label="ColumnChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="column-chart.html">Column chart: variants, sizes, states and props</a></p>
-    <h3 id="bar-chart">Bar chart</h3>
-    <p class="d-soft">Horizontal bars for many categories, long labels or rankings (sort biggest → smallest). In the kit as <code>IFS.BarChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="10" data-name="BarChart" role="region" aria-label="BarChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="bar-chart.html">Bar chart: variants, sizes, states and props</a></p>
-    <h3 id="grouped-column-chart">Grouped column chart</h3>
-    <p class="d-soft">A few series side by side per category; every series and group is drawn (4 or fewer read best), legend below, consistent series order; bars at least <code>--size-data-viz-bar-min</code> with a 1 gap and groups at least… In the kit as <code>IFS.GroupedColumnChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="11" data-name="GroupedColumnChart" role="region" aria-label="GroupedColumnChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="grouped-column-chart.html">Grouped column chart: variants, sizes, states and props</a></p>
-    <h3 id="stacked-column-chart">Stacked column chart</h3>
-    <p class="d-soft">Composition of a total per category; the one stacked-column component (<a href="../kit/guide/rules.html#r-10-9">rule 10.9</a>). In the kit as <code>IFS.StackedColumnChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="12" data-name="StackedColumnChart" role="region" aria-label="StackedColumnChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="stacked-column-chart.html">Stacked column chart: variants, sizes, states and props</a></p>
-    <h3 id="line-chart">Line chart</h3>
-    <p class="d-soft">Change over time — spend/burn tracking, actual vs forecast (every line solid, forecast is unmarked, <a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>), trend and rate of change. In the kit as <code>IFS.LineChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="13" data-name="LineChart" role="region" aria-label="LineChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="line-chart.html">Line chart: variants, sizes, states and props</a></p>
-    <h3 id="pie-chart">Pie chart</h3>
-    <p class="d-soft">Parts of one whole with few slices. In the kit as <code>IFS.PieChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="15" data-name="PieChart" role="region" aria-label="PieChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="pie-chart.html">Pie chart: variants, sizes, states and props</a></p>
-    <h3 id="scatter-chart">Scatter chart</h3>
-    <p class="d-soft">Relationship between two measures; clusters and outliers. In the kit as <code>IFS.ScatterChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="17" data-name="ScatterChart" role="region" aria-label="ScatterChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="scatter-chart.html">Scatter chart: variants, sizes, states and props</a></p>
-    <h3 id="gauge-chart">Gauge chart</h3>
-    <p class="d-soft">One KPI against one reference value; the arc in slot 1, as thick as the donut ring, <code>--radius-mark</code> ends; the centre metric is the stat card S value (<a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>). In the kit as <code>IFS.GaugeChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="18" data-name="GaugeChart" role="region" aria-label="GaugeChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="gauge-chart.html">Gauge chart: variants, sizes, states and props</a></p>
-    <h3 id="waterfall-chart">Waterfall chart</h3>
-    <p class="d-soft">Bridge from a start value to an end value through increments. In the kit as <code>IFS.WaterfallChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="19" data-name="WaterfallChart" role="region" aria-label="WaterfallChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="waterfall-chart.html">Waterfall chart: variants, sizes, states and props</a></p>
-    <h3 id="funnel-chart">Funnel chart</h3>
-    <p class="d-soft">Drop-off across ordered stages. In the kit as <code>IFS.FunnelChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="20" data-name="FunnelChart" role="region" aria-label="FunnelChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="funnel-chart.html">Funnel chart: variants, sizes, states and props</a></p>
-    <h3 id="heatmap-chart">Heatmap chart</h3>
-    <p class="d-soft">Ordered magnitude across a matrix, using a sequential ramp (<code>ramp</code> violet default | indigo | azure | teal | terracotta | rose, the ramp of the entity the chart shows, <code>classes</code> 5 or 9, <a href="../kit/guide/rules.html#r-10-8">rule 10.8</a>). In the kit as <code>IFS.HeatmapChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="22" data-name="HeatmapChart" role="region" aria-label="HeatmapChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="heatmap-chart.html">Heatmap chart: variants, sizes, states and props</a></p>
-    <h3 id="box-plot-chart">Box plot chart</h3>
-    <p class="d-soft">Comparing distributions side by side. In the kit as <code>IFS.BoxPlotChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="25" data-name="BoxPlotChart" role="region" aria-label="BoxPlotChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="box-plot-chart.html">Box plot chart: variants, sizes, states and props</a></p>
-    <h3 id="treemap-chart">Treemap chart</h3>
-    <p class="d-soft">Hierarchical part-to-whole by area. In the kit as <code>IFS.TreemapChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="26" data-name="TreemapChart" role="region" aria-label="TreemapChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="treemap-chart.html">Treemap chart: variants, sizes, states and props</a></p>
-    <h3 id="radar-chart">Radar chart</h3>
-    <p class="d-soft">Profile of 3–6 options across 5–8 criteria on one scale (DV-6 A, Figma radar template). In the kit as <code>IFS.RadarChart</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="charts.jsx" data-index="21" data-name="RadarChart" role="region" aria-label="RadarChart example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <p class="d-soft"><a href="radar-chart.html">Radar chart: variants, sizes, states and props</a></p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
-<p class="d-soft cp-na">Each chart type’s sizes are on its own page.</p>
+    <div data-spec-rows="sizes"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-<p class="d-soft cp-na">Each chart type’s states (loading, empty and error) are on its own page.</p>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-<p class="d-soft cp-na">Each chart type’s page draws its parts. The parts every chart shares (legend, value label, tooltip) are on the <a href="data-viz-card.html#anatomy">chart card</a> page.</p>
+<div class="cp-anat cp-anat--kit">
+      <div class="cp-anat__pics" data-kit-anatomy="{&quot;root&quot;:&quot;.ifs-dv-card&quot;,&quot;parts&quot;:[{&quot;name&quot;:&quot;Title&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__title&quot;,&quot;text&quot;:&quot;Names what is measured, such as Spend by year.&quot;},{&quot;name&quot;:&quot;Chart / Table switch&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__view&quot;,&quot;text&quot;:&quot;Shows the same data as a table.&quot;},{&quot;name&quot;:&quot;Plot area&quot;,&quot;sel&quot;:&quot;.ifs-chart__plot&quot;,&quot;text&quot;:&quot;Where the data is drawn: the marks, gridlines and baseline.&quot;},{&quot;name&quot;:&quot;Axes&quot;,&quot;sel&quot;:&quot;.ifs-chart__axis&quot;,&quot;text&quot;:&quot;The category and value labels along the plot.&quot;},{&quot;name&quot;:&quot;Tooltip&quot;,&quot;sel&quot;:&quot;.ifs-dv-tooltip&quot;,&quot;text&quot;:&quot;The exact values at the pointer or keyboard focus.&quot;},{&quot;name&quot;:&quot;Legend&quot;,&quot;sel&quot;:&quot;.ifs-dv-legend&quot;,&quot;text&quot;:&quot;Names each series with its data-viz colour, placed by chart type.&quot;}]}" data-gallery="charts.jsx" data-index="9" aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li data-part="0"><span><b>Title</b><br>Names what is measured, such as Spend by year.</span></li>
+        <li data-part="1"><span><b>Chart / Table switch</b><br>Shows the same data as a table.</span></li>
+        <li data-part="2"><span><b>Plot area</b><br>Where the data is drawn: the marks, gridlines and baseline.</span></li>
+        <li data-part="3"><span><b>Axes</b><br>The category and value labels along the plot.</span></li>
+        <li data-part="4"><span><b>Tooltip</b><br>The exact values at the pointer or keyboard focus.</span></li>
+        <li data-part="5"><span><b>Legend</b><br>Names each series with its data-viz colour, placed by chart type.</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">Drawn by the kit. A part this chart doesn’t have is left out.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<p class="d-soft">The same as the <a href="../foundations/dataviz.html#do-and-dont">Data visualisation foundation’s do and don’t</a>, drawn there with real charts. The two points that matter most:</p>
+    <ul class="d-list d-soft">
+      <li>One measure takes one colour, the first categorical slot (<a href="../kit/guide/rules.html#r-10-1">rule 10.1</a>).</li>
+      <li>Every value stays one switch away: the Chart / Table switch, the tooltip and a screen-reader table (<a href="../kit/guide/rules.html#r-10-1">rule 10.1</a>).</li>
+    </ul>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>A title that names the measure</b><span>“Spend by year”, in sentence case; an optional one-line subtitle for scope or period (<a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>).</span></li>
+      <li><b>A description with the takeaway</b><span>Screen-reader text, never shown on the card: what the chart says, not what it looks like (<a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>).</span></li>
+      <li><b>One text scale</b><span>Axis and legend labels in Body/S; labels on the marks in Label/S (<a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>).</span></li>
+      <li><b>Axes</b><span>Five value labels by default; category labels never rotated (<a href="../kit/guide/rules.html#r-10-4">rule 10.4</a>).</span></li>
+      <li><b>Data-viz colours only</b><span>Series take the categorical slots in order; never colour alone (<a href="../kit/guide/rules.html#r-10-1">rule 10.1</a>).</span></li>
+      <li><b>Reference lines</b><span>Dashed, labelled at the line end, never in a data colour (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>).</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<p class="d-soft">Placed like the <a href="data-viz-card.html#placement">chart card</a>: every chart is its own card on the dashboard grid, at the default or the large height. Never inside another card (<a href="../kit/guide/rules.html#r-10-14">rule 10.14</a>).</p>
+    <ul class="d-list d-soft">
+      <li>Cards side by side keep their titles on one line, with or without a subtitle (<a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>).</li>
+      <li>Stat cards stacked beside a chart line up with it: the card heights are counted in stat-card rows (<a href="../kit/guide/rules.html#r-10-3">rule 10.3</a>).</li>
+    </ul>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">Pick the chart by what the data has to show. The same list is on <a href="charts.html#how-to-choose">Charts</a>.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">One measure across a few categories or periods.</td><td data-label="Use"><a href="column-chart.html">Column chart</a></td></tr>
+        <tr><td data-label="When">How one measure is spread across ranges.</td><td data-label="Use"><a href="column-chart.html">Column chart, <code>bins</code></a></td></tr>
+        <tr><td data-label="When">Many categories, long labels or a ranking, biggest first.</td><td data-label="Use"><a href="bar-chart.html">Bar chart</a></td></tr>
+        <tr><td data-label="When">Series side by side in each category. 4 or fewer read best.</td><td data-label="Use"><a href="grouped-column-chart.html">Grouped column chart</a></td></tr>
+        <tr><td data-label="When">How a total is made up. 5 or fewer segments read best.</td><td data-label="Use"><a href="stacked-column-chart.html">Stacked column chart</a></td></tr>
+        <tr><td data-label="When">Change over time.</td><td data-label="Use"><a href="line-chart.html">Line chart</a></td></tr>
+        <tr><td data-label="When">Volume that adds up over time.</td><td data-label="Use"><a href="line-chart.html">Line chart, <code>area</code></a></td></tr>
+        <tr><td data-label="When">Shares of one whole, with few slices. The preferred look.</td><td data-label="Use"><a href="pie-chart.html">Pie chart, <code>donut</code></a></td></tr>
+        <tr><td data-label="When">Shares of one whole, with few slices.</td><td data-label="Use"><a href="pie-chart.html">Pie chart</a></td></tr>
+        <tr><td data-label="When">How two measures relate; clusters and outliers.</td><td data-label="Use"><a href="scatter-chart.html">Scatter chart</a></td></tr>
+        <tr><td data-label="When">Two measures, with a third as the bubble size.</td><td data-label="Use"><a href="scatter-chart.html">Scatter chart, <code>bubble</code></a></td></tr>
+        <tr><td data-label="When">One key figure against one target.</td><td data-label="Use"><a href="gauge-chart.html">Gauge chart</a></td></tr>
+        <tr><td data-label="When">How a start value becomes an end value, step by step.</td><td data-label="Use"><a href="waterfall-chart.html">Waterfall chart</a></td></tr>
+        <tr><td data-label="When">Drop-off across ordered stages.</td><td data-label="Use"><a href="funnel-chart.html">Funnel chart</a></td></tr>
+        <tr><td data-label="When">One measure across a grid, in one colour ramp.</td><td data-label="Use"><a href="heatmap-chart.html">Heatmap chart</a></td></tr>
+        <tr><td data-label="When">Distributions side by side.</td><td data-label="Use"><a href="box-plot-chart.html">Box plot chart</a></td></tr>
+        <tr><td data-label="When">Parts of a whole in groups, by area.</td><td data-label="Use"><a href="treemap-chart.html">Treemap chart</a></td></tr>
+        <tr><td data-label="When">A few options across the same criteria, on one scale.</td><td data-label="Use"><a href="radar-chart.html">Radar chart</a></td></tr>
+      </tbody>
+    </table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -138,12 +164,23 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit gallery has no example for this part yet. Use <code>IFS.Charts</code> with the props below.</p>
+    <p class="d-soft">Each chart type is its own component, such as <code>IFS.ColumnChart</code>; each type’s page has the code for every example. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <p class="d-soft">No props: use it as it is.</p>
+    <p class="d-soft">Each chart type has its own props, on its page. Every chart also takes these:</p>
+    <ul class="d-list d-soft">
+      <li><code>title</code>, <code>subtitle</code> and <code>description</code> (screen-reader text, never shown).</li>
+      <li><code>size</code>: <code>default</code> or <code>large</code>.</li>
+      <li><code>state</code>: <code>loading</code>, <code>empty</code>, <code>no-results</code> or <code>error</code>, with <code>onRetry</code> and <code>onClearFilters</code>.</li>
+      <li><code>view</code> and <code>onViewChange</code> for the Chart / Table switch; <code>valueTicks</code> for 2 to 8 value-axis intervals.</li>
+      <li><code>onCooper</code>, <code>onEditWithCooper</code>, <code>actions</code> and <code>menuItems</code> for the header.</li>
+      <li><code>movable</code>, <code>onMove</code> and <code>onMoveEnd</code> on a dashboard; <code>bare</code> to draw the chart without its own card; <code>legendPosition</code>: <code>below</code> or <code>beside</code>.</li>
+    </ul>
+    
+    
+    
     
   </section>
 
@@ -157,27 +194,34 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+<ul class="d-list d-soft">
+      <li>Every value is available without the picture: the Chart / Table switch, the tooltip and a screen-reader table (<a href="../kit/guide/rules.html#r-10-1">rule 10.1</a>).</li>
+      <li><code>description</code> is the chart’s text alternative: read by screen readers and at the top of the table view, never shown (<a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>).</li>
+      <li>Never colour alone: the legend, labels, the tooltip and ▲▼ or + / − carry identity and direction too (<a href="../kit/guide/rules.html#r-10-1">rule 10.1</a>).</li>
+      <li>The chart card is a tab stop; on a dashboard, Space picks it up and the arrow keys move it (<a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>).</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a> and the <a href="../foundations/dataviz.html">Data visualisation foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
+<script src="../assets/../data/pages/charts.js"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

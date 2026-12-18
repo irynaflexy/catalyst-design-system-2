@@ -1,21 +1,33 @@
-/* ContentCard page spec (Dec 11). The general card: a title and description, with optional avatar, control, icons, slots and buttons. */
+/* ContentCard page spec (Dec 11; page checklist Dec 17 night). Deprecated alias of Card (kind content); the page says so and points to Card.
+   Every visual is the real kit. Neutral content: Project 1, Owner, Status, Budget. */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
   const noop = () => {};
   const wrap = node => h('div', { style: { inlineSize: '100%', maxInlineSize: '22rem' } }, node);
-  const base = { title: 'Fleet renewal', description: 'Replaces 40 delivery vans with electric models.' };
+  const base = { title: 'Project 1', description: 'Owner · Status' };
   const card = p => wrap(h(I.Card, Object.assign({}, base, p)));
   return {
     name: 'ContentCard',
     try: {
       render: () => card({ meta: '$4.2M', onClick: noop }),
-      code: '<IFS.Card title="Fleet renewal" description="Replaces 40 delivery vans with electric models." meta="$4.2M" onClick={…} />',
+      code: '<IFS.Card title="Project 1" description="Owner · Status" meta="$4.2M" onClick={…} />',
+    },
+    anatomy: {
+      render: () => h('div', { style: { inlineSize: '24rem' } }, h(I.Card, { title: 'Project 1', description: 'Owner · Status', meta: '$4.2M', avatar: { initials: 'AB' }, iconButton: { icon: 'system-settings', label: 'Settings' } })),
+      parts: [
+        { selector: '.ifs-content-card', below: true, at: 'start' },
+        { selector: '.ifs-content-card .ifs-avatar' },
+        { selector: '.ifs-content-card__title-text', at: 'start' },
+        { selector: '.ifs-content-card__meta' },
+        { selector: '.ifs-content-card__head .ifs-icon-button' },
+        { selector: '.ifs-content-card__desc', at: 'start', below: true },
+      ],
     },
     rows: {
       variants: [
         { name: 'Plain', code: 'title description', text: 'A title and one line of description.', render: () => card({}) },
-        { name: 'With avatar', code: 'avatar={…}', text: 'A person or team, with their role.', render: () => wrap(h(I.Card, { avatar: { name: 'Alex Kim', type: 'blue' }, title: 'Alex Kim', description: 'Project manager' })) },
+        { name: 'With avatar', code: 'avatar={…}', text: 'A person or team, with their role.', render: () => wrap(h(I.Card, { avatar: { initials: 'AB', type: 'blue' }, title: 'Owner', description: 'Role' })) },
         { name: 'With control', code: 'control={<IFS.Checkbox />}', text: 'A checkbox, radio or switch to pick the card; the title names it.', render: () => card({ control: h(I.Checkbox, null) }) },
         { name: 'With buttons', code: 'tertiaryAction primaryAction', text: 'Up to two buttons at the bottom of the card.', render: () => card({ tertiaryAction: { children: 'Tertiary button' }, primaryAction: { children: 'Primary button' } }) },
         { name: 'With icon', code: 'iconLeft', text: 'An icon before the title.', render: () => card({ iconLeft: 'system-briefcase' }) },

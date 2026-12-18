@@ -18,16 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
-<link rel="stylesheet" href="../assets/patterns.css?v=202612172354">
-<link rel="stylesheet" href="../assets/guide.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612180514">
 </head>
 <body data-root="../" data-page="global-search" data-section="patterns">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,54 +37,101 @@
 <div class="d-content">
 <header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a> · Screen frame</div><h1>Global search</h1><p class="d-lead">Finding any record from anywhere, from the search in the nav bar.</p>
     <div class="d-meta"><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span class="d-softer" title="Takes one area of a screen, so the page shows it live at real size inside the app frame.">Part of a screen</span></div></header>
-    <!-- @showcase --><section class="d-section d-pat-showcase" aria-labelledby="types"><h2 id="types">Types</h2>
-      <p class="d-soft">The search field in the nav bar and what opens from it, without a page around them. Drawn live with the kit; the code under each name matches what you see.</p>
-      <div data-spec-rows="types"><p class="d-softer">The examples load with JavaScript.</p></div></section><!-- /@showcase -->
-    <div class="d-guide d-pattern-guide"><h2 id="when-to-use"><a class="d-anchor" href="#when-to-use">When to use</a></h2>
-<p>Use it to jump to a record you know, or to find records across the whole product. It opens from the search button in the nav bar or <code>/</code> on any screen.</p>
-<p>Don't use it to search inside one table, the map or a drawer: that search stays with its own pattern. Search never answers questions with AI: "Ask Cooper" hands the query to Cooper.</p>
-<h2 id="the-pattern"><a class="d-anchor" href="#the-pattern">The pattern</a></h2>
-<p>Live at real size under the nav bar, with <b>Open full screen</b>.</p>
-<h2 id="parts"><a class="d-anchor" href="#parts">Parts</a></h2>
-<ol class="d-list d-list--num"><li><b>Search field</b> (<a href="../components/search.html"><code>Search</code></a>). Widens in the nav bar; holds the type pill and the query. Clear resets the text, the type and the filters.</li><li><b>Type chips</b> (<a href="../components/chip.html#chips-in-a-row"><code>ChipRow</code></a>). All, then each type with its result count. Only types with results keep a chip; the row scrolls sideways.</li><li><b>Sort &amp; filter</b> (<a href="../components/button.html#filter-button"><code>FilterButton</code></a> + <a href="../patterns/tables.html#part-filter-panel"><code>FilterPanel</code></a>). Sort on top, then the filters of the chosen type. All has only the shared filters, Updated and Owner.</li><li><b>Match</b> (<a href="../components/select.html"><code>Select</code></a>, quiet). Any field, Name or ID code.</li><li><b>Results</b> (<a href="../components/search.html#search-modal"><code>SearchModal</code></a>). All types: top 3 per type with "Show all n". One type: every result, loading as you scroll, and "View all in …" in the header. Each row: the type icon (every asset shows the one generic asset icon, <code>asset-structure</code>; I = C, owner Dec 17), the name with the typed words semibold (<code>query</code>, F2 A, owner Dec 17), the ID, the detail line and the status. The groups are one listbox (<code>SearchModal group</code>, each group a <code>role="group"</code>).</li><li><b>Your searches and Recently opened</b>. The empty field shows the last 5 queries and the last 6 opened items.</li><li><b>Ask Cooper</b>. Removed for now (owner Dec 16: the row sat cut off under the list); it comes back as the last row once its place is decided.</li><li><b>Keyboard hints</b> at the bottom.</li></ol>
-<h2 id="kinds"><a class="d-anchor" href="#kinds">Kinds</a></h2>
-<div class="d-table-wrap"><table class="d-table d-guide__table"><thead><tr><th scope="col">State</th><th scope="col">What shows</th></tr></thead><tbody><tr><td>Empty field</td><td>Your searches (All only) and Recently opened</td></tr><tr><td>First visit</td><td>One line on what will appear; no type chips</td></tr><tr><td>Typing</td><td>Results replace the recent items; earlier results stay until the new ones arrive</td></tr><tr><td>Best match</td><td>An exact code or name match, already selected: one Enter opens it</td></tr><tr><td>One type</td><td>Every result, a count, and "View all in …"</td></tr><tr><td>No results</td><td>What was searched, "Widen the search" options with counts (only those that find something), Ask Cooper</td></tr></tbody></table></div>
-<h2 id="how-it-works"><a class="d-anchor" href="#how-it-works">How it works</a></h2>
-<ol class="d-list d-list--num"><li><b>Open.</b> The search button or <code>/</code>. Focus goes to the field.</li><li><b>Type.</b> Results come after a short pause (250 ms). Small typos still find results, and the header says what was searched instead.</li><li><b>Move and open.</b> ↑↓ moves through rows and wraps; Enter opens; ⌘Enter or Ctrl+Enter opens in a new tab.</li><li><b>Limit to one type.</b> Click a chip, or type a prefix such as <code>asset:</code> or <code>inv:</code>. The type shows as a pill in the field; ✕ or Backspace in an empty field removes it.</li><li><b>Filter.</b> The filter button. Filters apply at once; the button gets a dot and the count. Switching type clears that type's filters and a line says so; the query and Match stay.</li><li><b>Filled from the query.</b> A word that names exactly one value (an area) leaves the text and fills the filter, with Undo. A word that names several values (two owners called Maria) stays in the text and is offered under "Narrow with".</li><li><b>Close.</b> Esc clears the text, then the filters, then closes, with focus back on the search button.</li></ol>
-<h2 id="states"><a class="d-anchor" href="#states">States</a></h2>
-<ul class="d-list"><li><b>Loading:</b> 3 skeleton rows; chips, filters and hints stay real.</li><li><b>Error:</b> the message keeps the query and offers Try again; type and filters stay. The failed query is saved to Your searches.</li><li><b>No results</b> and <b>first visit:</b> see Kinds.</li><li>Every state shows in Dark and Light.</li></ul>
-<h2 id="narrow-screens"><a class="d-anchor" href="#narrow-screens">Narrow screens</a></h2>
-<p>Below 600 the field covers the whole nav bar while search is open. A narrow layout is not designed yet.</p>
-<h2 id="accessibility"><a class="d-anchor" href="#accessibility">Accessibility</a></h2>
-<ul class="d-list"><li><b>Keyboard path:</b> the field, Clear, Filters, the type chips, Match, Show all, then Try again, Ask Cooper and Undo when they show. Tab never switches types. The result rows are not tab stops.</li><li><b>Combobox pattern</b> (F3F4 A, owner Dec 17; WAI-ARIA combobox): the field is the <code>combobox</code>; ↑↓ in it moves the active row (<code>aria-activedescendant</code>), wrapping; it is announced with its type and position; Enter opens it. One tab stop for the whole result list.</li><li>No Alt shortcuts (dropped Dec 17: Alt+F and Alt+1–3 clash with browser menus on Windows): the filter button and the Match menu do it.</li><li><code>/</code> opens search only when focus is not in a text field, and people can turn single-key shortcuts off (<a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>).</li></ul>
-<h2 id="writing"><a class="d-anchor" href="#writing">Writing</a></h2>
-<ul class="d-list"><li>Placeholder: "Search assets, investments, portfolios, and more".</li><li>No results: say what was searched, in order: the text, the type, the match and the filters.</li><li>The error offers "Try again", never "Retry".</li></ul>
-<h2 id="do-and-dont"><a class="d-anchor" href="#do-and-dont">Do and don't</a></h2>
-<ul class="d-list"><li><b>Do</b> keep Ask Cooper as the last row when it comes back. <b>Don't</b> put an AI answer above real results.</li><li><b>Do</b> keep earlier results on screen while a refined query runs. <b>Don't</b> clear the list or show "Searching…".</li><li><b>Do</b> let Tab move focus. <b>Don't</b> use Tab to switch types.</li><li><b>Do</b> offer "Widen the search" only for options that find something. <b>Don't</b> send no-results to Explore.</li></ul>
-<h2 id="rules"><a class="d-anchor" href="#rules">Rules</a></h2>
-<p>8.18, 8.40, 9.6, 9.18, 14.5, 14.6.</p>
-<h2 id="related-and-later"><a class="d-anchor" href="#related-and-later">Related and later</a></h2>
-<p><b>Related:</b> Nav bar and app shell, Table, Cooper. Components: <a href="../components/search.html"><code>Search</code></a>, <a href="../components/chip.html#chips-in-a-row"><code>ChipRow</code></a>, <a href="../components/search.html#search-modal"><code>SearchModal</code></a>, <a href="../patterns/tables.html#part-filter-panel"><code>FilterPanel</code></a>, <a href="../components/region-state.html"><code>RegionState</code></a>.</p>
-<p><b>Later (Backlog):</b> a Cooper answer above results, searching people, help and settings, saved searches and alerts.</p></div>
-    <p class="d-soft d-guide__src">From the kit’s <code>guide/patterns/global-search.md</code>; the kit’s file is the source.</p>
-    <!-- @proto --><section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">In context: the full prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/global-search/index.html" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
-      <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen, with the app around it. Draft: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/global-search/index.html" title="Global search prototype" loading="lazy"></iframe></section><!-- /@proto -->
-    <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+
+  <section class="d-section d-pat-try" aria-labelledby="try-it">
+    <div class="d-proto__bar"><h2 id="try-it">Try it</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/global-search/index.html" target="_blank" rel="noopener"><span class="ifs-button__label">Open full screen</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
+    <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen. Click around. Draft: it may change.</p>
+    <iframe class="d-proto__frame" data-proto="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/global-search/index.html" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/global-search/index.html" title="Global search prototype" loading="lazy"></iframe>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<p class="d-soft">Find any record from anywhere. The search opens from the search button in the nav bar, or / on any screen, and shows the best results of every type as people type.</p><div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list"><li>Jumping to a record people know by name or ID.</li><li>Finding records across the whole product.</li><li>Going back to something opened recently.</li></ul></div>
+      <div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list"><li>Searching inside one table: use the table’s own search (see <a href="tables.html">Tables</a>).</li><li>Searching on the map or in a panel: that search stays with its own pattern.</li><li>Questions in plain language: ask <a href="cooper.html">Cooper</a>. Search never answers with AI.</li></ul></div>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants</h2>
+<p class="d-soft">The way in, the field, and what it shows: results of every type, one type, and the filters.</p><div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<p class="d-soft">Before typing, while loading, and when nothing is found or the search fails.</p><div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div><h3>Also</h3><ul class="d-list d-soft"><li><b>Best match:</b> an exact name or ID match is already selected: one Enter opens it.</li><li><b>Typing again:</b> earlier results stay on screen until the new ones arrive.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+<div class="cp-anat cp-anat--pattern">
+      <div class="cp-stage cp-anat__stage cp-anat__stage--wide" data-pat-anatomy data-sample inert></div>
+      <ol class="cp-anat__list"><li><span><b>Search field</b><br>Holds the query and the type pill. Clear resets the text, the type and the filters; the filter button sits at the end.</span></li><li><span><b>Type chips and Match</b><br>All, then each type with its result count; only types with results keep a chip. Match picks any field, the name or the ID.</span></li><li><span><b>Results</b><br>The type icon, the name with the typed words in bold, the ID, one detail line and the status.</span></li><li><span><b>Show all</b><br>All types show the top 3 of each; Show all opens one type.</span></li><li><span><b>Keyboard hints</b><br>How to move, open, open in a new tab and close.</span></li></ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="how-it-works">
+    <h2 id="how-it-works">How it works</h2>
+<ol class="d-steps"><li><b>Open.</b> The search button or /. Focus goes to the field.</li><li><b>Type.</b> Results come after a short pause; small typos still find results, and the header says what was searched instead.</li><li><b>Move and open.</b> ↑↓ moves through the rows and wraps; Enter opens; Ctrl+Enter or ⌘Enter opens in a new tab.</li><li><b>Limit to one type.</b> Pick a chip, or type a prefix such as “project:”. The type shows as a pill in the field.</li><li><b>Filter.</b> The filter button: filters apply at once, and the button gets a dot.</li><li><b>Close.</b> Esc clears the text, then the filters, then closes; focus goes back to the search button.</li></ol>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Keep earlier results on screen while a refined search runs.</span><span class="d-dd__why">People keep their place.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Clear the list or show “Searching…”.</span><span class="d-dd__why">The list jumps and people lose their place.</span></div></div></div><div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__stage" inert data-sample data-pat-dd="2"></div><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Offer ways to widen the search that find something.</span><span class="d-dd__why">Each option shows how many results it would add.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__stage" inert data-sample data-pat-dd="3"></div><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Offer options that still find nothing.</span><span class="d-dd__why">A second empty page wastes the person’s time.</span></div></div></div><div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Let Tab move focus to the next control.</span><span class="d-dd__why">Arrow keys move through the results; Tab leaves them.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Use Tab to switch types.</span><span class="d-dd__why">Keyboard users get stuck in the search.</span></div></div></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+<ul class="d-list d-soft"><li>The placeholder names what can be found: “Search projects, portfolios, documents, and more”.</li><li>No results: say what was searched, in order: the text, the type, the match and the filters.</li><li>The error offers “Try again”, never “Retry”.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+<ul class="d-list d-soft"><li>The search button sits at the end of the nav bar, before notifications and the person’s initials.</li><li>Open, the field grows out of the button in the nav bar row, about <code>37.5rem</code> wide; the results hang under it, <code>--space-100</code> below the field.</li><li>Inside the results, sections are <code>--space-300</code> apart, with a soft line between them.</li><li><b>Narrow screens:</b> below 600 the field covers the whole nav bar while search is open. A narrow layout for the results is not designed yet.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related">
+      <div><h3>Patterns</h3><ul><li><a href="app-shell.html">Nav bar and app shell</a></li><li><a href="tables.html">Table</a></li><li><a href="cooper.html">Cooper</a></li></ul></div>
+      <div><h3>Components</h3><ul><li><a href="../components/search.html">Search</a></li><li><a href="../components/chip.html#chips-in-a-row">ChipRow</a></li><li><a href="../components/chip.html">Chip</a></li><li><a href="../components/search.html#search-modal">SearchModal</a></li><li><a href="../patterns/tables.html#part-filter-panel">FilterPanel</a></li><li><a href="../components/region-state.html">Region state</a></li><li><a href="../foundations/interaction.html#hotkey">Hotkey</a></li></ul></div>
+      <div><h3>Later</h3><ul><li>A Cooper answer above the results</li><li>Searching people, help and settings</li><li>Saved searches and alerts</li><li>Ask Cooper as the last row, once its place is decided</li></ul></div>
+    </div>
+  </section>
+  </div>
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="kit-components">
+    <h2 id="kit-components">Kit components</h2>
+<p class="d-soft">The pattern is built from these kit components. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><ul class="d-list d-soft"><li><a href="../components/search.html">Search</a></li><li><a href="../components/chip.html#chips-in-a-row">ChipRow</a></li><li><a href="../components/chip.html">Chip</a></li><li><a href="../components/search.html#search-modal">SearchModal</a></li><li><a href="../patterns/tables.html#part-filter-panel">FilterPanel</a></li><li><a href="../components/region-state.html">Region state</a></li><li><a href="../foundations/interaction.html#hotkey">Hotkey</a></li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+<p class="d-soft">The code of each example on the Usage tab, in the same order.</p><details class="d-code-more"><summary>Search button</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.IconButton icon=&quot;system-search&quot; label=&quot;Search&quot; aria-keyshortcuts=&quot;/&quot; /&gt;</code></pre></div></details><details class="d-code-more"><summary>Search field</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.Search placeholder=&quot;Search projects, portfolios, documents, and more&quot; filter onFilter={…} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Results, all types</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.Chip counter={5}&gt;Projects&lt;/IFS.Chip&gt; + &lt;IFS.SearchModal inline group title=&quot;Projects&quot; query=&quot;fleet&quot; items={results} /&gt;</code></pre></div></details><details class="d-code-more"><summary>One type</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.Search scope=&quot;Projects&quot; onScopeRemove={…} /&gt; + &quot;5 results&quot; + &lt;IFS.LinkButton&gt;View all in Projects&lt;/IFS.LinkButton&gt;</code></pre></div></details><details class="d-code-more"><summary>Filters applied</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.Search filter filtersApplied /&gt; + &lt;IFS.FilterPanel inline kind=&quot;categories&quot; … /&gt;</code></pre></div></details><details class="d-code-more"><summary>Cooper search</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.Search cooper placeholder=&quot;Ask anything&quot; /&gt; + &lt;IFS.SearchModal title=&quot;Suggested questions&quot; items={…} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Empty field</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.ChipRow&gt;{searches.map(s =&gt; &lt;IFS.Chip kind=&quot;suggestion&quot; … /&gt;)}&lt;/IFS.ChipRow&gt; + &lt;IFS.SearchModal inline group title=&quot;Recently opened&quot; items={…} /&gt;</code></pre></div></details><details class="d-code-more"><summary>First visit</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.RegionState cause=&quot;first-run&quot; icon={null} heading=&quot;Nothing opened yet&quot; body=&quot;…&quot; /&gt;</code></pre></div></details><details class="d-code-more"><summary>Loading</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.Skeleton shape=&quot;block&quot; /&gt; × 3</code></pre></div></details><details class="d-code-more"><summary>No results</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.RegionState cause=&quot;no-results&quot; icon={null} heading=&quot;No results for “fleet van”&quot; body=&quot;Searched in projects, 1 filter.&quot; /&gt;</code></pre></div></details><details class="d-code-more"><summary>Error</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.RegionState cause=&quot;error&quot; heading=&quot;Search didn’t respond&quot; primaryAction={{ label: &quot;Try again&quot; }} /&gt;</code></pre></div></details>
+  </section>
+  <!-- @all-parts-slot -->
+  </div>
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+<ul class="d-list d-soft"><li>The field is a combobox: ↑↓ moves the active result, which is announced with its type and position; Enter opens it.</li><li>The whole result list is one tab stop. Tab never switches types.</li><li>Keyboard path: the field, Clear, Filters, the type chips, Match, Show all, then Try again when it shows.</li><li>/ opens search only when focus is not in a text field, and people can turn single-key shortcuts off (<a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>).</li><li>Esc clears, then closes, with focus back on the search button (<a href="../kit/guide/rules.html#r-9-6">rule 9.6</a>).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/patterns/global-search.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
-<script src="../assets/patterns.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
+<script src="../assets/pattern-page.js?v=202612180514"></script>
+<script src="../assets/patterns.js?v=202612180514"></script>
 </body>
 </html>

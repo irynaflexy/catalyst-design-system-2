@@ -19,14 +19,14 @@
     ],
     TextField: [
       { kind: 'do', cap: 'A label that names the value', why: 'The label stays visible while people type.',
-        render: () => h('div', { style: { inlineSize: '100%', maxInlineSize: '18rem' } }, h(I.TextField, { size: 'm', label: 'Discount rate', suffix: '%', defaultValue: '7.5' })) },
+        render: () => h('div', { style: { inlineSize: '100%', maxInlineSize: '18rem' } }, h(I.TextField, { size: 'm', label: 'Project name', defaultValue: 'Project 1' })) },
       { kind: 'dont', cap: 'Instructions in the placeholder', why: 'It vanishes as people type and fails contrast (rule 8.46).',
-        render: () => h('div', { style: { inlineSize: '100%', maxInlineSize: '18rem' } }, h(I.TextField, { size: 'm', placeholder: 'Enter the discount rate here…', 'aria-label': 'Discount rate' })) },
+        render: () => h('div', { style: { inlineSize: '100%', maxInlineSize: '18rem' } }, h(I.TextField, { size: 'm', placeholder: 'Enter the project name here…', 'aria-label': 'Project name' })) },
     ],
     Modal: [
       { kind: 'do', cap: 'Ask, then name the consequence', why: 'Title as a question, the short verb on the button (rule 8.24).',
         render: () => h(I.Modal, { inline: true, title: 'Delete this project?', secondaryAction: { label: 'Cancel' }, primaryAction: { label: 'Delete' } }, h('p', null, 'This removes the project and its 4 tasks. This cannot be undone.')) },
-      { kind: 'dont', cap: 'Confirm something you can undo', why: 'Act at once and offer Undo in a toast instead.',
+      { kind: 'dont', cap: 'Confirm something you can undo', why: 'Act at once and offer Undo in a snackbar instead.',
         render: () => h(I.Modal, { inline: true, title: 'Rename this project?', secondaryAction: { label: 'Cancel' }, primaryAction: { label: 'Yes, rename' } }, h('p', null, 'Are you sure you want to rename it?')) },
     ],
   };

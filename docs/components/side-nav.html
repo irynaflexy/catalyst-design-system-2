@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="side-nav" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,8 +38,8 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">3 · Navigation</a></div>
     <h1>Side nav</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.SideNav</code></span><span>Figma: navigation-panel-organism — the Level-2 sidebar (sidebar-pattern 4482:99996 is this filled in).</span></div>
-    <p class="d-lead">Level 2 navigation (what it lists and when it shows: <a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>).</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.SideNav</code></span><span>Figma: navigation-panel-organism — the Level-2 sidebar (sidebar-pattern 4482:99996 is this filled in).</span></div>
+    <p class="d-lead">The sidebar that lists the pages of where you are: a stage’s sections, or one entity’s own pages. One sidebar for every level; only the list changes.</p>
     <div id="review-slot" data-component="SideNav"></div>
   </header>
 
@@ -55,7 +55,24 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Stages / a stage's sections or one entity's own pages (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>); not Tabs.</li><li>Level 2 navigation (what it lists and when it shows: <a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>). One sidebar for all levels; only the list changes. Only its header (level title + collapse) is sticky when the list scrolls (built NV-4). Exactly one item is current. Folding: <a href="../kit/guide/rules.html#r-3-19">rule 3.19</a>. Expanded over the content (below md, 2.1.1, F-1 A owner): the floating glass as an over panel, <code>--color-surface-elevation-1</code> (Light <code>--color-surface-elevation-2</code>, white 85) + <code>--blur-glass</code>, so the page under it blurs instead of reading through (Light was fully see-through: nav text 2.30:1 over table text). Measured over a busy table: nav rows 12.6 Dark / 8.3 Light, the group title 7.1 / 5.6.</li><li>The ready-made L2 sidebar (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>); each stage or entity supplies its own page list.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Build: <a href="side-nav.html">SideNav</a> is the shell (title, collapse, sections with <a href="side-nav.html#nav-subtitle">NavSubtitle</a>, the Content slot); its rows are a <a href="tree.html">Tree</a> with no icons, 40 high (<code>size=&quot;m&quot;</code>, <code>--size-nav-row</code>). Items: <code>{ id, label, href, children, disabled, cooper, action }</code>; a row with <code>children</code> is a group (with <code>href</code> its label opens the page and only the caret opens it, without, the whole row opens it); <code>{ type: 'section', label, action, items }</code> is a titled section. The Plan folder tree is <code>SideNav icons size=&quot;s&quot;</code>. <code>type: 'submenu'</code> items and <a href="tree.html#side-nav-tree">SideNavTree</a> are deprecated until 3.0 (they warn once). <code>hasNew</code> (NV-U2) puts a dot on the collapsed rail's expand button for the rare case that a page inside changed; no default use.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>The current level has more than one page to move between (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>).</li>
+          <li>A stage’s sections, scopes such as a folder tree, or one entity’s own pages.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Moving between the product’s stages: that is the <a href="nav-bar.html">NavBar</a>.</li>
+          <li>A few views of one page: use <a href="tabs.html">Tabs</a>.</li>
+          <li>The steps of an entity’s flow: use <a href="stage-progress.html">StageProgress</a>.</li>
+          <li>A tree inside a panel or picker: use a <a href="tree.html">Tree</a> on its own.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,22 +88,39 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft">Side nav is built from these parts. Each is part of it and is never placed on its own.</p>
-    <h3 id="nav-item">NavItem</h3>
-    <p class="d-soft">One row in the side nav: a section, a sub-section or a group header. In the kit as <code>IFS.NavItem</code>.</p>
-    <div data-spec-part="NavItem"><p class="d-softer">The example loads with JavaScript.</p></div>
-    <h4>How it behaves</h4><ul class="d-list d-soft"><li>States as every nav row (<a href="../kit/guide/rules.html#r-7-1">rule 7.1</a>, A8 owner): rest <code>--color-text-soft</code>, hover <code>--color-state-control-hover</code>, pressed and current <code>--color-state-control-pressed</code>, current with <code>--color-text</code>; no start-edge line (4-N1, the nav bar item the same). The child corner arrow is gone. <a href="side-nav.html#nav-subtitle">NavSubtitle</a> is the group title: it shares the list group title type with menus (12 bold capitals, <code>--color-text-group-title</code>, 3-E3) and keeps its own room (30 high, 12 above, 4 below, rows stay 40). A divider sits between groups: above every subtitle that follows other rows (a <a href="side-nav.html">SideNav</a> section, or a <a href="side-nav.html#nav-subtitle">NavSubtitle</a> placed after nav items).</li></ul>
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>parent</code></td><td>parent|child|submenu</td></tr><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td>Figma State=Active / Selected</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>cooper</code></td><td><span class="d-softer">—</span></td><td>Figma &quot;Cooper recommended&quot;</td></tr><tr><td><code>action</code></td><td><span class="d-softer">—</span></td><td>{ icon, label, onClick } (Figma show-button, Child shows it on hover)</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>submenu only</td></tr><tr><td><code>href</code></td><td><span class="d-softer">—</span></td><td>4-A, a link</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div>
-    <h3 id="nav-subtitle">NavSubtitle</h3>
-    <p class="d-soft">A group heading inside the side nav. In the kit as <code>IFS.NavSubtitle</code>.</p>
-    <div data-spec-part="NavSubtitle"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>action</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Title</b><br>Names the level the list belongs to. It stays at the top while the list scrolls.</span></li>
+        <li><span><b>Collapse button</b><br>Folds the sidebar to its rail and back.</span></li>
+        <li><span><b>Section heading</b> (optional)<br>Small capitals that group rows; a divider sits above it when rows come before.</span></li>
+        <li><span><b>Section button</b> (optional)<br>A + on the heading, such as Add page.</span></li>
+        <li><span><b>Caret</b><br>Opens and closes a group of rows.</span></li>
+        <li><span><b>Current row</b><br>The page on screen; exactly one row is current. Here a page inside a group, indented under it.</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">The rows are a <a href="tree.html">Tree</a>; folder icons are under Variants.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Page names</b><span>Short nouns in sentence case (<a href="../kit/guide/rules.html#r-8-17">rule 8.17</a>).</span></li>
+      <li><b>Title</b><span>The name of the level, such as the stage or the entity.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="cp-format">
+      <li><b>Start side, under the nav bar</b><span>240 wide, from the nav bar to the bottom of the window, in the <code>sideNav</code> slot of the <a href="app-shell.html">AppShell</a> (<a href="../kit/guide/rules.html#r-3-20">rule 3.20</a>).</span></li>
+      <li><b>One at a time</b><span>Going inside an entity replaces the stage’s side nav with the entity’s, or with none, never both (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>).</span></li>
+      <li><b>Open by default</b><span>It folds to its rail below 1024 px, and when a pushed panel would leave the page under 800. The rail opens over the content; a click outside or Esc folds it back (<a href="../kit/guide/rules.html#r-3-19">rule 3.19</a>).</span></li>
+    </ul>
+    <p class="d-soft">The whole frame is on the <a href="../patterns/app-shell.html">App shell pattern</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -95,7 +129,17 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="tree.html">Tree</a></li><li><a href="nav-bar.html">NavBar</a></li><li><a href="tabs.html">Tabs</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-15">14.15</a> Product defaults</li></ul></div></div>
+<div class="cp-related">
+      <div><h3>Components</h3><ul>
+        <li><a href="tree.html">Tree</a></li><li><a href="nav-bar.html">NavBar</a></li><li><a href="tabs.html">Tabs</a></li><li><a href="app-shell.html">AppShell</a></li>
+      </ul></div>
+      <div><h3>Patterns and foundations</h3><ul>
+        <li><a href="../patterns/app-shell.html">App shell</a></li><li><a href="../foundations/interaction.html">Interaction</a>: nav row states</li>
+      </ul></div>
+      <div><h3>Rules</h3><ul>
+        <li><a href="../kit/guide/rules.html#r-14-19">14.19</a> Side nav = the pages of where you are</li><li><a href="../kit/guide/rules.html#r-3-19">3.19</a> Side nav folds to its rail</li><li><a href="../kit/guide/rules.html#r-3-20">3.20</a> App shell</li>
+      </ul></div>
+    </div>
   </section>
   </div>
 
@@ -107,8 +151,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>Figma &quot;Bar name&quot;</td></tr><tr><td><code>items</code></td><td><code>[]</code></td><td>array of { id, label, href, disabled, cooper, action, children: [...] } → a row; with children a group (caret, with href its label opens the page) { type:'section', label, action, items:[...] } → NavSubtitle + its rows { type:'submenu', id, label, defaultOpen, items:[...] } → deprecated until 3.0 (warns once): a group = a row with children value / defaultValue / onSelect(id,</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>for the current row</td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td>for the current row</td></tr><tr><td><code>onSelect</code></td><td><span class="d-softer">—</span></td><td>(id, item) for the current row</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>open group ids</td></tr><tr><td><code>defaultExpanded</code></td><td><span class="d-softer">—</span></td><td>open group ids</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td>open group ids</td></tr><tr><td><code>icons</code></td><td><code>false</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>the Tree size: m by default, the SideNav row height --size-nav-row; s for the denser Plan folder tree</td></tr><tr><td><code>collapsed</code></td><td><span class="d-softer">—</span></td><td>View=Collapsed</td></tr><tr><td><code>defaultCollapsed</code></td><td><code>false</code></td><td>View=Collapsed</td></tr><tr><td><code>onCollapsedChange</code></td><td><span class="d-softer">—</span></td><td>View=Collapsed</td></tr><tr><td><code>hasNew</code></td><td><span class="d-softer">—</span></td><td>(NV-U2: a dot on the collapsed rail's expand button, the kit ArrowButton, for the rare case that a page inside changed, no default use). children = Figma Content slot: custom content shown under the rows.</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>[...]</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.SideNav</code></summary><div class="d-kitnotes"><p>Figma: navigation-panel-organism (1545:2808) — the Level-2 sidebar (sidebar-pattern 4482:99996 is this filled in).</p><p>SideNav is the shell (title, collapse, sections with NavSubtitle, the Content slot); its rows are a Tree with no icons</p><p>(icons for the Plan folder tree: <code>icons</code>). Props: title (Figma &quot;Bar name&quot;), items: array of</p><p>{ id, label, href, disabled, cooper, action, children: [...] } → a row; with children a group (caret, with href its label opens the page)</p><p>{ type:'section', label, action, items:[...] } → NavSubtitle + its rows</p><p>{ type:'submenu', id, label, defaultOpen, items:[...] } → deprecated until 3.0 (warns once): a group = a row with children</p><p>value / defaultValue / onSelect(id, item) for the current row; expanded / defaultExpanded / onExpandedChange (open group ids);</p><p>icons, size (the Tree size: m by default, the SideNav row height --size-nav-row, s for the denser Plan folder tree); collapsed / defaultCollapsed / onCollapsedChange (View=Collapsed); hasNew (NV-U2: a dot on the collapsed</p><p>rail's expand button, the kit ArrowButton, for the rare case that a page inside changed; no default use).</p><p>children = Figma Content slot: custom content shown under the rows.</p><pre class="d-code"><code>function SideNav({ title, items = [], value, defaultValue, onSelect, expanded, defaultExpanded, onExpandedChange, icons = false, size = 'm', collapsed, defaultCollapsed = false, onCollapsedChange, hasNew, children, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>Figma &quot;Bar name&quot;</td></tr><tr><td><code>items</code></td><td><code>[]</code></td><td>array of { id, label, href, disabled, cooper, action, children: [...] } → a row; with children a group (caret, with href its label opens the page) { type:'section', label, action, items:[...] } → NavSubtitle + its rows { type:'submenu', id, label, defaultOpen, items:[...] } → deprecated until 3.0 (warns once): a group = a row with children value / defaultValue / onSelect(id,</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>for the current row</td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td>for the current row</td></tr><tr><td><code>onSelect</code></td><td><span class="d-softer">—</span></td><td>(id, item) for the current row</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>open group ids</td></tr><tr><td><code>defaultExpanded</code></td><td><span class="d-softer">—</span></td><td>open group ids</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td>open group ids</td></tr><tr><td><code>icons</code></td><td><code>false</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>the Tree size: m by default, the SideNav row height --size-nav-row; s for the denser Plan folder tree</td></tr><tr><td><code>collapsed</code></td><td><span class="d-softer">—</span></td><td>View=Collapsed</td></tr><tr><td><code>defaultCollapsed</code></td><td><code>false</code></td><td>View=Collapsed</td></tr><tr><td><code>onCollapsedChange</code></td><td><span class="d-softer">—</span></td><td>View=Collapsed</td></tr><tr><td><code>hasNew</code></td><td><span class="d-softer">—</span></td><td>(NV-U2: a dot on the collapsed rail's expand button, the kit ArrowButton, for the rare case that a page inside changed, no default use). children = Figma Content slot: custom content shown under the rows.</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>[...]</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    <details class="d-code-more" id="nav-item"><summary>Props of <code>IFS.NavItem</code> (NavItem)</summary><ul class="d-list d-soft"><li>States as every nav row (<a href="../kit/guide/rules.html#r-7-1">rule 7.1</a>): rest <code>--color-text-soft</code>, hover <code>--color-state-control-hover</code>, pressed and current <code>--color-state-control-pressed</code>, current with <code>--color-text</code>; no start-edge line. The child corner arrow is gone. <a href="side-nav.html#nav-subtitle">NavSubtitle</a> is the group title: it shares the list group title type with menus (12 bold capitals, <code>--color-text-group-title</code>, 3-) and keeps its own room (30 high, 12 above, 4 below, rows stay 40). A divider sits between groups: above every subtitle that follows other rows (a <a href="side-nav.html">SideNav</a> section, or a <a href="side-nav.html#nav-subtitle">NavSubtitle</a> placed after nav items).</li></ul><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>parent</code></td><td>parent|child|submenu</td></tr><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td>Figma State=Active / Selected</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>cooper</code></td><td><span class="d-softer">—</span></td><td>Figma &quot;Cooper recommended&quot;</td></tr><tr><td><code>action</code></td><td><span class="d-softer">—</span></td><td>{ icon, label, onClick }</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>submenu only</td></tr><tr><td><code>href</code></td><td><span class="d-softer">—</span></td><td>4-A, a link</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div></details><details class="d-code-more" id="nav-subtitle"><summary>Props of <code>IFS.NavSubtitle</code> (NavSubtitle)</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>action</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details>
+    <details class="d-code-more"><summary>Signature of <code>IFS.SideNav</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function SideNav({ title, items = [], value, defaultValue, onSelect, expanded, defaultExpanded, onExpandedChange, icons = false, size = 'm', collapsed, defaultCollapsed = false, onCollapsedChange, hasNew, children, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -121,28 +168,34 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+<ul class="d-list d-soft">
+      <li>Rows are links (with <code>href</code>) or buttons, and each caret is its own button, so Tab reaches every one.</li>
+      <li>The current row has <code>aria-current="page"</code>; a caret says whether its group is open (<code>aria-expanded</code>).</li>
+      <li>Opened over the content, a click outside or Esc folds it back to the rail.</li>
+      <li>The collapse button and the section + have names that are also their tooltips (<a href="../kit/guide/rules.html#r-9-21">rule 9.21</a>).</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/side-nav.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

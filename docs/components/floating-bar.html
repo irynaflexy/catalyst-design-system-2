@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="floating-bar" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">4 · Containers and overlays</a></div>
     <h1>Floating bar</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.FloatingBar</code></span><span>Figma: floating-bar-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.FloatingBar</code></span><span>Figma: floating-bar-organism</span></div>
     <p class="d-lead">Contextual action bar, top-centre, shown while something is selected on the map: what is selected + actions (the alternative is Secondary M, then one Primary M, SF-U3, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>) + ✕ to clear.</p>
     <div id="review-slot" data-component="FloatingBar"></div>
   </header>
@@ -55,7 +55,21 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Actions on a map selection; not page header actions.</li><li>Contextual action bar, top-centre, shown while something is selected on the map: what is selected + actions (the alternative is Secondary M, then one Primary M, SF-U3, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>) + ✕ to clear.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Multi-select shows a count and only actions valid for the whole set.</li><li>Keyboard: an ARIA toolbar named after the selection, as <a href="tool-group.html">ToolGroup</a>: one tab stop; ← / → (mirrored in RTL) and Home / End move across its buttons and ✕; Esc clears the selection.</li><li>Announced (<a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>): when the bar appears, or its item text changes while it is open, the item text (&quot;675 assets&quot;) is said once, politely (<code>IFS.announce</code>); nothing on other re-renders. An <code>inline</code> bar (gallery) is not announced.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Actions on what is selected on the map: what is picked, its actions and ✕ to clear it (<a href="../kit/guide/rules.html#r-14-14">rule 14.14</a>).</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Actions for the whole page: put them in the page header.</li>
+          <li>A group of map tools: use a <a href="tool-group.html">ToolGroup</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -65,14 +79,45 @@
     <h2 id="sizes">Sizes</h2>
     <p class="d-soft cp-na">One size: Floating bar has no <code>size</code> prop.</p>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
+  </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>The floating glass bar.</span></li>
+        <li><span><b>Category</b><br>An icon and the type of what is picked (<code>category</code>, <code>categoryIcon</code>).</span></li>
+        <li><span><b>Item</b><br>Its name, or how many are picked (<code>item</code>).</span></li>
+        <li><span><b>Secondary button</b> (optional)<br>Size M: the other action.</span></li>
+        <li><span><b>Primary button</b><br>Size M, last: the main action for the selection.</span></li>
+        <li><span><b>Close</b><br>✕ clears the selection (<code>onClose</code>).</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">A badge can sit next to the item, such as its open issues (<code>badge</code>); see Variants.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Category is the type</b><span>One word in sentence case: “Folder”, “Project”.</span></li>
+      <li><b>Item is the name or the count</b><span>“Project 1”, or “3 items selected” for several.</span></li>
+      <li><b>Buttons start with a verb</b><span>Secondary first, the Primary last (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Top centre of the map, over the map, while something is selected.</li>
+      <li>With several items picked it shows the count and only the actions that work for the whole set.</li>
+      <li>Over light content it takes the solid surface with no blur (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -94,7 +139,10 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>category</code></td><td><span class="d-softer">—</span></td><td>type label, e.g. &quot;Folder&quot;</td></tr><tr><td><code>categoryIcon</code></td><td><code>chat-folder</code></td><td>default &quot;chat-folder&quot;</td></tr><tr><td><code>item</code></td><td><span class="d-softer">—</span></td><td>name or &quot;3 items selected&quot;</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>node next to the item, e.g. an indicator</td></tr><tr><td><code>secondaryAction</code></td><td><span class="d-softer">—</span></td><td>= { label, onClick } (Secondary M + Primary M, SF-U3) or actions (node)</td></tr><tr><td><code>primaryAction</code></td><td><span class="d-softer">—</span></td><td>{ label, onClick } (Secondary M + Primary M, SF-U3) or actions (node)</td></tr><tr><td><code>actions</code></td><td><span class="d-softer">—</span></td><td>node</td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td>✕ and Escape — clears the selection</td></tr><tr><td><code>open</code></td><td><code>true</code></td><td>default true</td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>in place instead of fixed top-centre — gallery</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.FloatingBar</code></summary><div class="d-kitnotes"><p>Figma: floating-bar-organism (7405:22521)</p><p>Props: category (type label, e.g. &quot;Folder&quot;), categoryIcon (default &quot;chat-folder&quot;), item (name or &quot;3 items selected&quot;),</p><p>badge (node next to the item, e.g. an indicator), secondaryAction / primaryAction = { label, onClick }</p><p>(Secondary M + Primary M, SF-U3) or actions (node), onClose (✕ and Escape — clears the selection),</p><p>open (default true), inline (in place instead of fixed top-centre — gallery).</p><p>Keyboard (the ARIA toolbar pattern, as ToolGroup): one tab stop; ← / → (mirrored in RTL) and Home / End move across its buttons and ✕.</p><p>Announced (<a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>): when the bar appears, or its item text changes while it is open, the item text is said once, politely</p><p>(IFS.announce); other re-renders say nothing. An inline bar (gallery) is not announced.</p><pre class="d-code"><code>function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, secondaryAction, primaryAction, actions, onClose, open = true, inline, className, style })</code></pre></div></details>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.FloatingBar</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, secondaryAction, primaryAction, actions, onClose, open = true, inline, className, style })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -107,28 +155,33 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>Keyboard (the ARIA toolbar pattern, as ToolGroup): one tab stop; ← / → (mirrored in RTL) and Home / End move across its buttons and ✕.</li><li>Announced (<a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>): when the bar appears, or its item text changes while it is open, the item text is said once, politely</li><li>(IFS.announce); other re-renders say nothing. An inline bar (gallery) is not announced.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>It is a toolbar named after the selection, with one tab stop: ← and → (mirrored in right-to-left languages), Home and End move across its buttons and ✕.</li>
+      <li>Esc clears the selection.</li>
+      <li>When it appears, or its item text changes, the item text is said once, politely (<a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>).</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/floating-bar.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="zoom-slider" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">8 · Canvas and map</a></div>
     <h1>Zoom slider</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.ZoomSlider</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.ZoomSlider</code></span></div>
     <p class="d-lead">Zooms the map or canvas in and out.</p>
     <div id="review-slot" data-component="ZoomSlider"></div>
   </header>
@@ -55,24 +55,40 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules under Related.</p>
+<p class="d-soft"><b>Deprecated.</b> The map bar no longer shows it: zoom with the + and − buttons of the map toolbar. Use <a href="map-toolbar.html">MapToolbar</a> instead. <code>IFS.ZoomSlider</code> stays in the kit for older screens until version 3.0.</p>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft cp-na">One look: Zoom slider has no variants.</p>
+<p class="d-soft">Deprecated, so no variants are shown here. Use <a href="map-toolbar.html#variants">MapToolbar</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
-    <p class="d-soft cp-na">One size: Zoom slider has no <code>size</code> prop.</p>
+<p class="d-soft">Deprecated, so no sizes are shown here. Use <a href="map-toolbar.html#sizes">MapToolbar</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<p class="d-soft">Deprecated: this page has no states to show. Use <a href="map-toolbar.html#states">MapToolbar</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<p class="d-soft">Use <a href="map-toolbar.html#anatomy">MapToolbar</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<p class="d-soft">The same as <a href="map-toolbar.html#do-and-dont">MapToolbar</a>: use it instead.</p>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <p class="d-soft">Use <a href="map-toolbar.html#formatting">MapToolbar</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<p class="d-soft">Use <a href="map-toolbar.html#placement">MapToolbar</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">Use <a href="map-toolbar.html">MapToolbar</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -88,8 +104,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>0–100 (Figma &quot;%&quot;), keyboard ←/→.</td></tr><tr><td><code>defaultValue</code></td><td><code>20</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>label</code></td><td><code>Zoom</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ZoomSlider</code></summary><div class="d-kitnotes"><p>zoom-slider-atom (3275:483). RETIRED (9-Z1): the map bar no longer shows it (zoom with the map toolbar + / −); kept exported</p><p>for old screens until 3.0. value 0–100 (Figma &quot;%&quot;), keyboard ←/→.</p><pre class="d-code"><code>function ZoomSlider({ value, defaultValue = 20, onChange, label = 'Zoom', className })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>0–100, keyboard ←/→.</td></tr><tr><td><code>defaultValue</code></td><td><code>20</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>label</code></td><td><code>Zoom</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.ZoomSlider</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function ZoomSlider({ value, defaultValue = 20, onChange, label = 'Zoom', className })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -102,28 +121,28 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>for old screens until 3.0. value 0–100 (Figma &quot;%&quot;), keyboard ←/→.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<p class="d-soft">Use <a href="map-toolbar.html#accessibility">MapToolbar</a>, which replaces it.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/zoom-slider.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

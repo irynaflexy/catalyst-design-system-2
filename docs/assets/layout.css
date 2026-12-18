@@ -37,6 +37,7 @@
 .ly-rl__gap { background: var(--color-background-info); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-info); }
 .ly-rl__tag { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; }
 [dir="rtl"] .ly-rl__tag { transform: translate(50%, -50%); }
+.ly-rl__tag .ifs-badge { background: var(--color-background-comment-pin); color: var(--color-text-on-solid); } /* audit Dec 17: solid label (the anatomy pin fill), so it reads over the marks and the content in both themes */
 
 /* Scaled app frame: regions drawn like the site's wireframes */
 .ly-frame-host { inline-size: 100%; }
@@ -58,6 +59,10 @@
 .ly-wf .w-rule { stroke: var(--color-border-soft); }
 .ly-wf .w-map { fill: var(--color-surface-canvas); }
 .ly-wf .w-dot { fill: var(--color-icon-softer); }
+.ly-wf .w-label { fill: var(--color-text-soft); font-family: var(--font-family-sans, Inter, sans-serif); font-weight: 500; font-size: 8px; } /* SVG viewBox units, not page px */
+.ly-wf .w-logo, .ly-wf .w-navsel { fill: var(--color-background-neutral); }
+.ly-wf .w-tab { fill: var(--color-background-neutral-soft); }
+.ly-wf .w-av { fill: var(--color-icon-softer); }
 
 /* Scrollbar sample */
 .ly-scroll { max-inline-size: 22rem; }

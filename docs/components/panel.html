@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="panel" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">4 · Containers and overlays</a></div>
     <h1>Panel</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Panel</code></span><span>Figma: panel-organism; collapsed rail = sidebar-organism View=Collapsed as the pattern screens draw it.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Panel</code></span><span>Figma: panel-organism; collapsed rail = sidebar-organism View=Collapsed as the pattern screens draw it.</span></div>
     <p class="d-lead">Always-relevant side context, docked in the layout next to the page.</p>
     <div id="review-slot" data-component="Panel"></div>
   </header>
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Larger on-demand task, same view; not a floating drawer off the map and canvas.</li><li>Always-on side context; not Drawer.</li><li>Rule 14.14. Examples: confidence rail, inspector, reading pane; and every on-demand side task off the map and canvas (DRAWER-STD): Widgets, Comments, the Readiness panel after a change, the Evidence chain. One right panel at a time (<a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>): opening one takes the place of the open one. Full height, a divider (not a shadow) on its edge; widths and mode <a href="../kit/guide/rules.html#r-3-17">rules 3.17</a>–3.18.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Over mode: a Panel over the content (<code>panelMode=&quot;over&quot;</code>, or the rail expanded over a narrow content area) takes the floating glass in Dark too, as the Drawer: <code>--color-surface-elevation-1</code> + <code>--blur-glass</code> (level 2, <a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>). Collapsed rail (SF-U2): one button, expand with the status dot; no evidence button (figma-differences).</li><li>Name: the open panel's region is named by its title through <code>aria-labelledby</code>, whether <code>title</code> is a string or a node; the collapsed rail, which shows no title, keeps <code>aria-label</code> with the title's text.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Side context that stays relevant while people work on the page: an inspector, a reading pane, a check (<a href="../kit/guide/rules.html#r-14-14">rule 14.14</a>).</li>
+          <li>A larger task on the same view, opened when needed: widgets, comments, the evidence chain.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>On the map or the canvas: use a <a href="drawer.html">Drawer</a> (<a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>).</li>
+          <li>A short task people must finish or cancel first: use a <a href="modal.html">Modal</a>.</li>
+          <li>A small list or picker next to its trigger: use a <a href="popover.html">Popover</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -69,10 +85,41 @@
     <h2 id="states">States</h2>
     <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>Full height, with a divider on its edge, not a shadow.</span></li>
+        <li><span><b>Title</b><br>Names what the panel holds, and names the panel for screen readers.</span></li>
+        <li><span><b>Actions</b> (optional)<br>The panel’s own buttons, before its fixed buttons (<code>actions</code>).</span></li>
+        <li><span><b>Evidence button</b> (optional)<br>Opens where the values in the panel come from (<code>showEvidence</code>).</span></li>
+        <li><span><b>Fold button</b><br>Folds the panel to its 48 px rail; a ✕ takes its place when the panel closes instead (<code>onClose</code>).</span></li>
+        <li><span><b>Content</b><br>Scrolls on its own; the header stays.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>A short title</b><span>A noun or two that names what it holds, in sentence case: “Comments”, “Readiness check”.</span></li>
+      <li><b>Header buttons start with a verb</b><span>Size S, as in any header (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</span></li>
+    </ul>
+  </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Docked at the end side of the content area, full height. It pushes the page: the content gets narrower and reflows (<a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>).</li>
+      <li>380 wide (<code>--layout-region-panel</code>): at least 320, at most half the content area (<a href="../kit/guide/rules.html#r-3-17">rule 3.17</a>).</li>
+      <li>One right panel at a time: opening one takes the place of the open one.</li>
+      <li>A panel that is part of the workflow, such as a check before people submit, starts open; one with extra information starts folded to its rail.</li>
+      <li>When the page area would drop under 800, the side nav folds to its rail first (<a href="../kit/guide/rules.html#r-3-19">rule 3.19</a>). On a narrow screen a panel that is open sits over the content on the floating glass.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -93,8 +140,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>actions</code></td><td><span class="d-softer">—</span></td><td>node, header right, before the buttons</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>=true / onExpandedChange (Figma Expanded: 380px ↔ 48px rail holding only the ←| expand button)</td></tr><tr><td><code>defaultExpanded</code></td><td><code>true</code></td><td>true / onExpandedChange (Figma Expanded: 380px ↔ 48px rail holding only the ←| expand button)</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td>Figma Expanded: 380px ↔ 48px rail holding only the ←| expand button</td></tr><tr><td><code>dot</code></td><td><span class="d-softer">—</span></td><td>error|warning (status dot on the rail's button: red = errors / open questions, orange = warnings only)</td></tr><tr><td><code>showEvidence</code></td><td><code>true</code></td><td>show-evidence-chain, circle Tertiary S icon-button</td></tr><tr><td><code>onEvidence</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td>shows ✕ instead of the collapse toggle; the panel then never collapses</td></tr><tr><td><code>collapsible</code></td><td><code>true</code></td><td>default true: every panel can fold; false only when a screen is specifically asked to stay open: no toggle, always open; <a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>, Nov 20</td></tr><tr><td><code>full</code></td><td><span class="d-softer">—</span></td><td>fills the content area</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Content slot</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Panel</code></summary><div class="d-kitnotes"><p>Figma: panel-organism (4305:365421); collapsed rail = sidebar-organism View=Collapsed as the pattern screens draw it.</p><p>Props: title, actions (node, header right, before the buttons), expanded / defaultExpanded=true / onExpandedChange</p><p>(Figma Expanded: 380px ↔ 48px rail holding only the ←| expand button), dot error|warning (status dot on the rail's button:</p><p>red = errors / open questions, orange = warnings only), showEvidence (show-evidence-chain, circle Tertiary S icon-button),</p><p>onEvidence, onClose (shows ✕ instead of the collapse toggle, the panel then never collapses), collapsible (default true: every panel can fold;</p><p>false only when a screen is specifically asked to stay open: no toggle, always open; <a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>), full (fills the content area),</p><p>children (Content slot). Lives in the page layout: no scrim, no focus trap.</p><p>Name: the open panel's region is named by its title (aria-labelledby on the h2), a string or a node; the rail by aria-label.</p><pre class="d-code"><code>function Panel({ title, actions, expanded, defaultExpanded = true, onExpandedChange, dot, showEvidence = true, onEvidence, onClose, collapsible = true, full, children, className, style })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>actions</code></td><td><span class="d-softer">—</span></td><td>node, header right, before the buttons</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>=true / onExpandedChange</td></tr><tr><td><code>defaultExpanded</code></td><td><code>true</code></td><td>true / onExpandedChange</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td>Figma Expanded: 380px ↔ 48px rail holding only the ←| expand button</td></tr><tr><td><code>dot</code></td><td><span class="d-softer">—</span></td><td>error|warning (status dot on the rail's button: red = errors / open questions, orange = warnings only)</td></tr><tr><td><code>showEvidence</code></td><td><code>true</code></td><td>show-evidence-chain, circle Tertiary S icon-button</td></tr><tr><td><code>onEvidence</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td>shows ✕ instead of the collapse toggle; the panel then never collapses</td></tr><tr><td><code>collapsible</code></td><td><code>true</code></td><td>default true: every panel can fold; false only when a screen is specifically asked to stay open: no toggle, always open; <a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>, Nov 20</td></tr><tr><td><code>full</code></td><td><span class="d-softer">—</span></td><td>fills the content area</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Content slot</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.Panel</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Panel({ title, actions, expanded, defaultExpanded = true, onExpandedChange, dot, showEvidence = true, onEvidence, onClose, collapsible = true, full, children, className, style })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -107,28 +157,34 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>children (Content slot). Lives in the page layout: no scrim, no focus trap.</li><li>Name: the open panel's region is named by its title (aria-labelledby on the h2), a string or a node; the rail by aria-label.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>The open panel is a region named by its title; the folded rail, which shows no title, keeps the title as its name.</li>
+      <li>It is part of the page: no scrim and no focus trap, so Tab moves between the page and the panel (<a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>).</li>
+      <li>The fold and expand button is a real button with a name.</li>
+      <li>A panel over the content (on a narrow screen) closes with Esc or a click outside (<a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>).</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/panel.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

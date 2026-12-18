@@ -32,5 +32,20 @@ window.CATALYST_PAGE = (function () {
         { name: 'Disabled', code: '{ disabled: true }', text: 'A segment that cannot be picked right now (Option 3).', render: () => sc({ options: VIEWS.map(v => ({ value: v, label: v, disabled: v === 'Option 3' })) }) },
       ],
     },
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => sc({ narrowSelect: false, options: [{ value: 'Option 1', label: 'Option 1', iconLeft: 'system-table', counter: 3 }, { value: 'Option 2', label: 'Option 2', iconLeft: 'system-table', counter: 12 }, { value: 'Option 3', label: 'Option 3', iconLeft: 'system-table' }] }),
+      parts: [
+        { selector: '.ifs-segmented', below: true, at: 'start' },
+        { selector: '.ifs-segmented__item.is-selected', below: true },
+        { selector: '.ifs-segmented__item:nth-child(2) .ifs-icon' },
+        { selector: '.ifs-segmented__item:nth-child(2) > span:not([class])' },
+        { selector: '.ifs-segmented__item:nth-child(2) .ifs-selection-counter' },
+      ],
+    },
+    dd: [
+      { kind: 'do', cap: 'Two to five short options', why: 'Every option stays in view and reads at a glance.', render: () => sc({}) },
+      { kind: 'dont', cap: 'More than five options', why: 'Use a Select for a longer list.', render: () => sc({ options: ['Option 1', 'Option 2', 'Option 3', 'Option 4', 'Option 5', 'Option 6'] }) },
+    ],
   };
 })();

@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="cooper-float" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#cooper">9 · Cooper (AI)</a></div>
     <h1>Cooper float</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.CooperFloat</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.CooperFloat</code></span></div>
     <p class="d-lead">The floating Cooper button and prompts on a page with no bottom bar.</p>
     <div id="review-slot" data-component="CooperFloat"></div>
   </header>
@@ -55,7 +55,20 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules under Related.</p>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Pages with no entity, such as Home, libraries and lists, and map pages: the Cooper button and its prompts float at the bottom end (<a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>).</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Pages inside one entity: the button and prompts sit in the <a href="context-bar.html">ContextBar</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -65,14 +78,45 @@
     <h2 id="sizes">Sizes</h2>
     <p class="d-soft cp-na">One size: Cooper float has no <code>size</code> prop.</p>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
+  </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Prompts</b><br>A group named “Suggested questions”.</span></li>
+        <li><span><b>Prompt button</b><br>One question for Cooper, size M (see <a href="prompt-button.html">Prompt button</a>).</span></li>
+        <li><span><b>Cooper button</b><br>Opens Cooper (see <a href="fta-button.html">FTA button</a>).</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Two prompts, written for the screen</b><span>Questions people would ask Cooper here, in sentence case (<a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>).</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>The bottom end corner of the content area. The app shell draws it from its <code>cooper</code> setting and gives the content bottom padding, so nothing hides under it (<a href="../kit/guide/rules.html#r-3-20">rule 3.20</a>).</li>
+      <li>The prompts sit before the Cooper button, on the same line.</li>
+    </ul>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody>
+      <tr><td data-label="When">A page inside one entity: its documents, with the Cooper button and prompts.</td><td data-label="Use"><a href="context-bar.html">ContextBar</a></td></tr>
+      <tr class="cp-compare__self" aria-current="page"><td data-label="When">A page with no entity, or a map page.</td><td data-label="Use"><b>Cooper float</b></td></tr>
+    </tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -88,8 +132,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>prompts</code></td><td><code>[]</code></td><td>float at the bottom end (PromptButton M + FtaButton), no bar.</td></tr><tr><td><code>onPrompt</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>showPrompts</code></td><td><code>true</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onCooper</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>cooperIndicator</code></td><td><code>false</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.CooperFloat</code></summary><div class="d-kitnotes"><p>4-E2: on a page with no entity the orb and prompts float at the bottom end (PromptButton M + FtaButton), no bar.</p><p>AppShell renders it from its <code>cooper</code> prop and gives the content bottom padding so nothing hides under it.</p><pre class="d-code"><code>function CooperFloat({ prompts = [], onPrompt, showPrompts = true, onCooper, cooperIndicator = false, className })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>prompts</code></td><td><code>[]</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onPrompt</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>showPrompts</code></td><td><code>true</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onCooper</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>cooperIndicator</code></td><td><code>false</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.CooperFloat</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function CooperFloat({ prompts = [], onPrompt, showPrompts = true, onCooper, cooperIndicator = false, className })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -102,28 +149,32 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+<ul class="d-list d-soft">
+      <li>The prompts are a group named “Suggested questions”; each prompt and the Cooper button is its own button.</li>
+      <li>The Cooper button keeps its name, tooltip and shortcut (see <a href="fta-button.html#accessibility">FTA button</a>).</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/cooper-float.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

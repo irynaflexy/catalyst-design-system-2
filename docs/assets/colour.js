@@ -2,7 +2,7 @@
    Dark · Light proof) → Picking a colour yourself (worked example card whose pins point at the job-menu rows, then the menu)
    → Gradients → Do and don't (+ accessibility) → Colour roles → Palette.
    Every Dark · Light table paints its whole Dark column with data-theme="dark" and its whole Light column with
-   data-theme="light" (header cells included); samples sit straight on the cell, fills and lines fill the cell. */
+   data-theme="light" (body cells only: header cells keep the page’s own header colours); samples sit straight on the cell, fills and lines fill the cell. */
 (function () {
   const { h, $, mount, esc, color, contrastOnCard, contrastOn, hex, darkAlias, lightAlias, lightReady, DD, T, ROOT } = window.FK;
   const inert = el => { if (el) el.inert = true; };

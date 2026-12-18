@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="value-map-button" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">8 · Canvas and map</a></div>
     <h1>Value map button</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.ValueMapButton</code></span><span>Figma: value-map-button</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.ValueMapButton</code></span><span>Figma: value-map-button</span></div>
     <p class="d-lead">Canvas view commands: Fit (zoom to show all, view only), Expand all, Collapse all.</p>
     <div id="review-slot" data-component="ValueMapButton"></div>
   </header>
@@ -55,7 +55,22 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Canvas view commands: Fit (zoom to show all, view only), Expand all, Collapse all.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Floating vertical overlay on the canvas: plain buttons in a box. They are commands, not modes, so no button shows as selected or pressed and none is a segmented control. The map's pick-one selection tools (<a href="map-toolbar.html">MapToolbar</a>: lasso, select area) keep their on state.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>View commands on the framework canvas: fit (zoom to show everything), expand all and collapse all.</li>
+          <li>Fit alone on a chart canvas, such as the Sankey.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Tools that stay on, such as lasso or select area: use the <a href="map-toolbar.html">MapToolbar</a> or a <a href="tool-group.html">ToolGroup</a>.</li>
+          <li>Switching between views: use a <a href="segmented-control.html">SegmentedControl</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -65,14 +80,38 @@
     <h2 id="sizes">Sizes</h2>
     <p class="d-soft cp-na">One size: Value map button has no <code>size</code> prop.</p>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<p class="d-soft cp-na">One state: these are commands, so no button stays on or shows as selected. Hover, press and focus are those of every ghost button (see <a href="icon-button.html#states">IconButton</a>).</p>
+  </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Box</b><br>The map cluster look: a rounded box floating over the canvas.</span></li>
+        <li><span><b>Collapse all and expand all</b><br>Ghost icon buttons that change the whole tree, each with its name in a tooltip.</span></li>
+        <li><span><b>Fit</b><br>A ghost button that zooms to show everything.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Names</b><span>Collapse all, Expand all, Fit: sentence case. They are the tooltips and accessible names.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Floating over the canvas in a corner, placed like the <a href="map-toolbar.html#placement">MapToolbar</a>: one slot inset from the edges.</li>
+      <li>On the Sankey, the chart draws its own Fit in its corner.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -109,8 +148,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>shape</code></td><td>shape|input (Figma Type=Shape: Collapse + Expand + Fit, Type=Input: Fit only)</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultSelected</code></td><td><span class="d-softer">—</span></td><td>and onSelect are ignored (Figma's Selected variant is no longer drawn).</td></tr><tr><td><code>onSelect</code></td><td><span class="d-softer">—</span></td><td>are ignored (Figma's Selected variant is no longer drawn).</td></tr><tr><td><code>onFit</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onExpand</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onCollapse</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ValueMapButton</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: value-map-button (2590:20612)</p><p>Floating vertical overlay on the Value Framework canvas: plain buttons in a box. Fit = view command (zoom to show</p><p>all); Expand all / Collapse all = structure commands on the whole tree. They are commands, not modes: no selected or pressed state and no</p><p>aria-pressed (after a pan or a node expand, an &quot;on&quot; button would be a wrong value), and not a segmented control. The map's pick-one</p><p>selection tools (MapToolbar lasso / select area) keep their on state.</p><p>Props: type shape|input (Figma Type=Shape: Collapse + Expand + Fit, Type=Input: Fit only), onFit, onExpand, onCollapse.</p><p>Fit = button Ghost size M (32) in a fixed 32x32 frame. Deprecated (until 3.0): selected, defaultSelected and onSelect are ignored</p><p>(Figma's Selected variant is no longer drawn).</p><pre class="d-code"><code>function ValueMapButton({ type = 'shape', selected, defaultSelected, onSelect, onFit, onExpand, onCollapse, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>shape</code></td><td>shape|input</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>defaultSelected</code></td><td><span class="d-softer">—</span></td><td>and onSelect are ignored.</td></tr><tr><td><code>onSelect</code></td><td><span class="d-softer">—</span></td><td>are ignored.</td></tr><tr><td><code>onFit</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onExpand</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onCollapse</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.ValueMapButton</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function ValueMapButton({ type = 'shape', selected, defaultSelected, onSelect, onFit, onExpand, onCollapse, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -123,29 +165,33 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>aria-pressed (after a pan or a node expand, an &quot;on&quot; button would be a wrong value), and not a segmented control. The map's pick-one</li><li>(Figma's Selected variant is no longer drawn).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>Plain buttons: they never say they are pressed or selected, because after a pan or an expand that would be wrong.</li>
+      <li>The icon buttons are named by their action and show it in a tooltip; Fit has its label on screen.</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/value-map-button.js"></script>
-<script src="../assets/button-family.js?v=202612172354"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/button-family.js?v=202612180514"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

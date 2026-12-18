@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="popover" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">4 · Containers and overlays</a></div>
     <h1>Popover</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Popover</code></span><span>Figma: popover-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Popover</code></span><span>Figma: popover-organism</span></div>
     <p class="d-lead">Small content anchored to a control: a list, a picker or a short form.</p>
     <div id="review-slot" data-component="Popover"></div>
   </header>
@@ -55,7 +55,24 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Small anchored list, picker or mini-form (table columns too); not Tooltip, Drawer.</li><li>Rule 14.14 (width <a href="../kit/guide/rules.html#r-3-17">rule 3.17</a>). Trigger: gets <code>aria-haspopup=&quot;dialog&quot;</code> and <code>aria-expanded</code>; while the popover shows, a <a href="button.html">Button</a> or <a href="button.html#icon-only">IconButton</a> trigger takes the open look (as menu triggers, 11-F). Examples: detail preview, small picker, quick action list, view switcher, display settings, searchable list behind a count (&quot;16 documents&quot;). Over light content (S1-SOLID, <a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>): inside a <code>data-light-content</code> area, or opened from one, it and every other floating surface (menu, select list, tooltip, floating bar, floating drawer, snackbar) takes the solid twin <code>--color-surface-elevation-1-solid</code> with no blur; a portaled surface takes <code>className=&quot;ifs-solid&quot;</code>. Over the dark page it stays glass.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Short hint on hover / focus: use <a href="tooltip.html">Tooltip</a>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>size=&quot;s&quot;</code> (3-B compact popover): for small pick lists such as the chip row's &quot;+N&quot;: 280 wide (<code>--layout-popover-width-s</code>), a compact header (8 / 8 / 4 / 12, no divider, the title Label/M/medium in <code>--color-text-soft</code>, a 16 counter in Label/S/medium, ✕), content 4 / 12 / 12; the title stays optional.</li><li>Motion: drops 2 over 100, 4 from its trigger; fades out in 50 (<a href="../kit/guide/rules.html#r-5-1">rules 5.1</a>, 3.8).</li><li>Name: <code>role=&quot;dialog&quot;</code> is named by its title (<code>aria-labelledby</code>, a string or a node); with no title, by its trigger (the trigger keeps its own <code>id</code>, else gets one). An <code>inline</code> popover with no title takes <code>aria-label</code> or <code>aria-labelledby</code>. Focus moves to its first field, else to its title (<a href="../kit/guide/rules.html#r-9-17">rules 9.17</a>–9.18), never to the trigger that names it.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Small content next to its trigger: a preview, a small picker, a short list, display settings (<a href="../kit/guide/rules.html#r-14-14">rule 14.14</a>).</li>
+          <li>A searchable list behind a count, such as “16 documents”.</li>
+          <li>Choosing or ordering table columns.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>A list of commands: use a <a href="menu.html">Menu</a>.</li>
+          <li>A short hint on hover or focus: use a <a href="tooltip.html">Tooltip</a>.</li>
+          <li>A larger task: use a docked <a href="panel.html">Panel</a>; one people must finish first, a <a href="modal.html">Modal</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -65,14 +82,43 @@
     <h2 id="sizes">Sizes</h2>
     <div data-spec-rows="sizes"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
+  </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>The floating glass; the solid twin over light content (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</span></li>
+        <li><span><b>Title</b> (optional)<br>Names the popover; without it, the trigger names it.</span></li>
+        <li><span><b>Counter</b> (optional)<br>How many items it holds (<code>count</code>).</span></li>
+        <li><span><b>Close</b><br>✕ at the end of the header (<code>showClose</code>).</span></li>
+        <li><span><b>Search</b> (optional)<br>The kit Search, with an optional filter button inside (<code>search</code>, <code>onFilter</code>).</span></li>
+        <li><span><b>Content</b><br>Scrolls; the header and search stay.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>A short title</b><span>Names what it holds, in sentence case: “Documents”, “Columns”.</span></li>
+      <li><b>Sentence case, no full stop</b><span>In the title and in the content (<a href="../kit/guide/rules.html#r-8-17">rule 8.17</a>).</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>4 from its trigger (<code>--space-100</code>), lined up with its start or end edge (<code>align</code>) (<a href="../kit/guide/rules.html#r-3-8">rule 3.8</a>).</li>
+      <li>320 wide by default, 280 for the compact one; wider only at 440 or 600 (<a href="../kit/guide/rules.html#r-3-17">rule 3.17</a>). At most 600 tall (<a href="../kit/guide/rules.html#r-14-14">rule 14.14</a>).</li>
+      <li>Over light content it takes the solid surface with no blur; over the dark page it stays glass (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -93,8 +139,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>trigger</code></td><td><span class="d-softer">—</span></td><td>element; click toggles</td></tr><tr><td><code>open</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultOpen</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onOpenChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>align</code></td><td><code>start</code></td><td>start|end</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>m (default) | s: the compact popover for small pick lists (3-B compact popover): 280 wide, a compact header (title Label/M in text soft, a 16 counter, no divider) and tighter content; the title stays optional.</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>Title slot; absent = show-title off</td></tr><tr><td><code>count</code></td><td><span class="d-softer">—</span></td><td>counter-atom</td></tr><tr><td><code>showClose</code></td><td><code>true</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>search</code></td><td><span class="d-softer">—</span></td><td>show-search: true or placeholder string</td></tr><tr><td><code>searchValue</code></td><td><span class="d-softer">—</span></td><td>to control it (onSearch = alias), the field is the kit Search (5-P1, Esc clears)</td></tr><tr><td><code>onSearchChange</code></td><td><span class="d-softer">—</span></td><td>(value) to control it (onSearch = alias), the field is the kit Search (5-P1, Esc clears)</td></tr><tr><td><code>onSearch</code></td><td><span class="d-softer">—</span></td><td>alias</td></tr><tr><td><code>onFilter</code></td><td><span class="d-softer">—</span></td><td>show-filter: the in-field FilterButton; filtersApplied = its dot</td></tr><tr><td><code>filtersApplied</code></td><td><span class="d-softer">—</span></td><td>its dot</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Content slot</td></tr><tr><td><code>width</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>renders the card alone — gallery</td></tr><tr><td><code>'aria-label'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>'aria-labelledby'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Popover</code></summary><div class="d-kitnotes"><p>Figma: popover-organism (4394:56471)</p><p>Props: trigger (element, click toggles), open / defaultOpen / onOpenChange, align start|end,</p><p>title (Title slot, absent = show-title off), count (counter-atom), showClose,</p><p>search (show-search: true or placeholder string), searchValue / onSearchChange(value) to control it (onSearch = alias),</p><p>the field is the kit Search (5-P1, Esc clears), onFilter (show-filter: the in-field FilterButton, filtersApplied = its dot),</p><p>children (Content slot), width, inline (renders the card alone — gallery). Esc / outside click / ✕ close.</p><p>Name: role=&quot;dialog&quot; is named by the title (aria-labelledby, a string or a node); with no title, by the trigger. An inline popover</p><p>with no title takes aria-label / aria-labelledby from the screen.</p><p>size m (default) | s: the compact popover for small pick lists (3-B compact popover): 280 wide, a compact header (title Label/M in</p><p>text soft, a 16 counter, no divider) and tighter content; the title stays optional. ChipRow's &quot;+N&quot; uses it.</p><pre class="d-code"><code>function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, filtersApplied, children, width, inline, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, className, style })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>trigger</code></td><td><span class="d-softer">—</span></td><td>element; click toggles</td></tr><tr><td><code>open</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>defaultOpen</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onOpenChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>align</code></td><td><code>start</code></td><td>start|end</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>m (default) | s: the compact popover for small pick lists (3-B compact popover): 280 wide, a compact header (title Label/M in text soft, a 16 counter, no divider) and tighter content; the title stays optional.</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>Title slot; absent = show-title off</td></tr><tr><td><code>count</code></td><td><span class="d-softer">—</span></td><td>counter-atom</td></tr><tr><td><code>showClose</code></td><td><code>true</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>search</code></td><td><span class="d-softer">—</span></td><td>show-search: true or placeholder string</td></tr><tr><td><code>searchValue</code></td><td><span class="d-softer">—</span></td><td>to control it (onSearch = alias), the field is the kit Search (5-P1, Esc clears)</td></tr><tr><td><code>onSearchChange</code></td><td><span class="d-softer">—</span></td><td>(value) to control it (onSearch = alias), the field is the kit Search (5-P1, Esc clears)</td></tr><tr><td><code>onSearch</code></td><td><span class="d-softer">—</span></td><td>alias</td></tr><tr><td><code>onFilter</code></td><td><span class="d-softer">—</span></td><td>show-filter: the in-field FilterButton; filtersApplied = its dot</td></tr><tr><td><code>filtersApplied</code></td><td><span class="d-softer">—</span></td><td>its dot</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Content slot</td></tr><tr><td><code>width</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>renders the card alone — gallery</td></tr><tr><td><code>'aria-label'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>'aria-labelledby'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.Popover</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, filtersApplied, children, width, inline, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, className, style })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -107,28 +156,33 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>the field is the kit Search (5-P1, Esc clears), onFilter (show-filter: the in-field FilterButton, filtersApplied = its dot),</li><li>children (Content slot), width, inline (renders the card alone — gallery). Esc / outside click / ✕ close.</li><li>Name: role=&quot;dialog&quot; is named by the title (aria-labelledby, a string or a node); with no title, by the trigger. An inline popover</li><li>with no title takes aria-label / aria-labelledby from the screen.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>It is a dialog named by its title; with no title, by its trigger. The trigger says it opens a dialog and whether it is open (<code>aria-haspopup="dialog"</code>, <code>aria-expanded</code>).</li>
+      <li>On open, focus moves to its first field, or to its title, never to the trigger (<a href="../kit/guide/rules.html#r-9-17">rule 9.17</a>).</li>
+      <li>Esc, a click outside or ✕ closes it, and focus goes back to the trigger. It never traps Tab (<a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>).</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/popover.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

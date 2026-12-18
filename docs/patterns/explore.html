@@ -18,15 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
-<link rel="stylesheet" href="../assets/patterns.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612180514">
 </head>
 <body data-root="../" data-page="explore" data-section="patterns">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -36,142 +36,102 @@
 <main class="d-main" id="main" tabindex="-1" data-density="comfortable">
 <div class="d-content">
 <header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a> · Workspaces</div><h1>Explore</h1><p class="d-lead">The Explore and Study map: the thin map header, floating panels in fixed slots, map tools, pins and the selected bar.</p>
-    <div class="d-meta"><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span class="d-softer" title="Takes the whole screen, so the page shows it live with Open full screen, and links the full-screen prototype.">Whole screen</span><a href="../kit/guide/rules.html#13-map-slots">Rules section 13</a></div></header>
-    <!-- @showcase --><section class="d-section d-pat-showcase" aria-labelledby="types"><h2 id="types">Types</h2><div class="d-inprogress"><span class="d-status d-status--warning">In progress</span><span>In progress with the pattern team: early draft.</span></div>
-      <p class="d-soft">The map parts on their own: the map header, map tools, pins, the selected bar and a panel. The slot rules are settled; the full Explore screen and its panel set are still being reviewed. Drawn live with the kit; the code under each name matches what you see.</p>
-      <div data-spec-rows="types"><p class="d-softer">The examples load with JavaScript.</p></div></section><!-- /@showcase -->
-    
-    <section class="d-section" aria-labelledby="when"><h2 id="when">When to use</h2><p class="d-soft">Explore is the map stage: people find assets and investments on a map, select an area and study it. The screen is the map itself, with no side nav: <code>EntityHeader variant="map"</code> under the global bar, map tools in the corners, floating panels in fixed slots and the Cooper button at the end-bottom corner.</p>
-      </section>
-    <section class="d-section" aria-labelledby="parts"><h2 id="parts">Parts</h2><p class="d-soft">Floating panels never pin to the map: each goes in a slot. One panel per side; a new one replaces the open one.</p>
-      <ul class="d-anatomy">
-        <li><b>Start slot</b><span>Hierarchy, study library, search results or a study (380, a study 600)</span></li>
-        <li><b>End slot</b><span>Asset or group details, trace report, evidence chain or the Cooper window (380)</span></li>
-        <li><b>Top slot</b><span>The selected bar, or the draw bar while drawing</span></li>
-        <li><b>Bottom slot</b><span>The horizon bar, only when a study is open or a time layer is on</span></li>
-        <li><b>Tools</b><span>The map rail and tool bar, top start and bottom start</span></li>
-        <li><b>Cooper</b><span>The Cooper button, end-bottom corner, the same place on every screen</span></li>
-      </ul>
-      <div class="d-example" id="ex-header">
-      <div class="d-example__head"><h3>The map header</h3></div>
-      <div class="d-stage d-pattern-live" data-gallery="patterns-nav-bar.jsx" data-index="2" role="region" aria-label="The map header, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
-      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'EntityHeader: map variant', figma: 'explore-header [patterns] (12:175111); was ExploreHeader', render: () =&gt; (
-  &lt;IFS.Stack gap=&quot;400&quot; style={{ width: 1100 }}&gt;
-    &lt;Row label=&quot;Default&quot;&gt;&lt;div style={{ flex: 1 }}&gt;&lt;EntityHeader variant=&quot;map&quot; search={{ suggestions: ['Where are the oldest feeders?', 'Show substations over capacity'] }} onCollaborators={() =&gt; toast('Collaborators')} onComments={() =&gt; toast('Comments')} /&gt;&lt;/div&gt;&lt;/Row&gt;
-    &lt;Row label=&quot;Filters applied, new comments&quot;&gt;&lt;div style={{ flex: 1 }}&gt;&lt;EntityHeader variant=&quot;map&quot; filtersApplied hasNewComments collaborators=&quot;5/5&quot; /&gt;&lt;/div&gt;&lt;/Row&gt;
-  &lt;/IFS.Stack&gt;
-) });
+    <div class="d-meta"><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span class="d-softer" title="Takes the whole screen, so the page shows it live with Open full screen, and links the full-screen prototype.">Whole screen</span></div></header>
 
-const MiniMap = () =&gt; (
-  &lt;div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 60% 40%, var(--color-background-neutral), var(--color-surface-secondary) 70%)' }}&gt;
-    &lt;div style={{ position: 'absolute', left: '30%', top: 30 }}&gt;&lt;IFS.MapPinPole symbol=&quot;pin&quot; number=&quot;Recloser R-1&quot; pinIcon=&quot;asset-type-substation&quot; /&gt;&lt;/div&gt;
-    &lt;div style={{ position: 'absolute', left: '66%', top: 18 }}&gt;&lt;IFS.MapPinPole symbol=&quot;pin&quot; number=&quot;Demeter SS&quot; /&gt;&lt;/div&gt;
-    &lt;div style={{ position: 'absolute', left: '62%', top: 84 }}&gt;&lt;IFS.MapPinDot size=&quot;s&quot; status=&quot;danger&quot; type=&quot;text&quot; counter=&quot;88%&quot; /&gt;&lt;/div&gt;
-  &lt;/div&gt;
-);
-const DECISIONS = [
-  { id: 1, title: 'Northgate Cluster · 7 aging feeders replacement', badge: 'Explore', description: '7 aging feeders serve Ridgeview Village and about 9,400 customers. Reliability risk is rising, flagged before failure, with an investment idea already drafted.', cpv: '$18.1M', vc: '1,345 V/$K', priority: 'critical' },
-  { id: 2, title: 'EastZone C · Transformer Overload Risk', badge: 'Explore', description: '3 zones over safe capacity ahead of peak', cpv: '$12.4M', vc: '1,986 V/$K', priority: 'critical' },
-  { id: 3, title: 'Ridgeline Substation · Protection Relay Fault', badge: 'Build', description: 'Relay protection upgrade serving West Corridor', cpv: '8.6M', vc: '2,092 V/$K', priority: 'critical' },
-  { id: 4, title: 'Hera SS · Capacitor bank reactive support', badge: 'Plan', description: 'Voltage sagging across the South Loop at evening peak', cpv: '$7.3M', vc: '1,123 V/$K', priority: 'critical' },
-  { id: 5, title: 'Apollo SS · Tx Bank 1 end-of-life replacement', badge: 'Explore', description: 'Lead transformer past expected life with a rising DGA trend', cpv: '$22.6M', vc: '4,876 V/$K', priority: 'critical' },
-  { id: 6, title: 'Harbor feeders · Underground cable refurbishment', badge: 'Explore', description: '4 salt-exposed cable sections flagged ahead of storm season', cpv: '$9.8M', vc: '1,583 V/$K', priority: 'critical' },
-];
-const metricsOf = d =&gt; [{ value: d.cpv, label: 'CPV' }, { value: d.vc, label: 'V/C' }];
-const card = d =&gt; ({ title: d.title, badge: d.badge, description: d.description }); // only real props reach the card (audit round 4 L3: no data keys on the DOM)
+  <section class="d-section d-pat-try" aria-labelledby="try-it">
+    <div class="d-proto__bar"><h2 id="try-it">Try it</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/map/index.html" target="_blank" rel="noopener"><span class="ifs-button__label">Open full screen</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
+    <div class="d-inprogress"><span class="d-status d-status--warning">In progress</span><span>In progress with the pattern team: early draft.</span></div><p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen. Click around. Draft: it may change.</p>
+    <iframe class="d-proto__frame" data-proto="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/map/index.html" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/map/index.html" title="Explore prototype" loading="lazy"></iframe>
+  </section>
 
-</code></pre></div></details>
-    </div><div class="d-example" id="ex-tools">
-      <div class="d-example__head"><h3>Map tools</h3></div>
-      <div class="d-stage d-pattern-live" data-gallery="canvas.jsx" data-index="1" role="region" aria-label="Map tools, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
-      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'MapToolbar', figma: 'explore-map-button (7404:34866) + explore-map-button-base (7404:34867)', render: () =&gt; &lt;&gt;
-  &lt;Row label=&quot;default&quot; top&gt;&lt;MapToolbar /&gt;&lt;MapToolbar defaultTool=&quot;area&quot; /&gt;&lt;/Row&gt;
-&lt;/&gt; });
-</code></pre></div></details>
-    </div><div class="d-example" id="ex-pins">
-      <div class="d-example__head"><h3>Map pins</h3></div>
-      <div class="d-stage d-pattern-live" data-gallery="patterns-documents.jsx" data-index="0" role="region" aria-label="Map pins, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
-      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'MapPinDot', figma: 'map-pin-dot (d2686af3) [patterns] (12:107153)', render: () =&gt; &lt;IFS.Stack gap=&quot;100&quot; style={mapBg}&gt;
-  {['danger', 'warning', 'neutral'].map(st =&gt; &lt;React.Fragment key={st}&gt;
-    {[['out-of-hover', 'out of hover'], [undefined, 'default'], ['highlight', 'higlight=yes'], ['selected', 'selected']].map(([s, l]) =&gt; (
-      (s === 'highlight' &amp;&amp; st === 'neutral') ? null :
-      &lt;Row key={l} label={`${st} · ${l}`} style={{ gap: 'var(--space-700)', minHeight: 56 }}&gt;
-        {['l', 'm'].map(z =&gt; &lt;MapPinDot key={z} size={z} status={st} highlight={s === 'highlight'} state={s === 'highlight' ? undefined : s} /&gt;)}
-        &lt;MapPinDot size=&quot;m&quot; type=&quot;icon&quot; status={st} highlight={s === 'highlight'} state={s === 'highlight' ? undefined : s} /&gt;
-        {['s', 'xs'].map(z =&gt; &lt;MapPinDot key={z} size={z} status={st} highlight={s === 'highlight' &amp;&amp; z === 's'} state={s === 'highlight' ? undefined : s} /&gt;)}
-      &lt;/Row&gt;
-    ))}
-  &lt;/React.Fragment&gt;)}
-  &lt;Row label=&quot;interactive&quot;&gt;&lt;MapPinDot counter=&quot;12&quot; label=&quot;12 faults&quot; /&gt;&lt;MapPinDot size=&quot;s&quot; status=&quot;warning&quot; label=&quot;Warning&quot; /&gt;&lt;/Row&gt;
-&lt;/IFS.Stack&gt; });
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<p class="d-soft">The map stage: people find items on a map, select an area and study it. The screen is the map itself, with a thin header, tools in the corners and floating panels in fixed slots.</p><div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list"><li>Where things are matters: sites, assets or projects on the ground.</li><li>People select an area or a group and look at what is in it.</li><li>A study compares what happens to one area over time.</li></ul></div>
+      <div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list"><li>A list of records: use <a href="tables.html">Table</a>.</li><li>How items link to each other: use <a href="canvas.html">Canvas</a>.</li><li>A record’s own page: use <a href="page-headers.html">Page headers</a> and the record layout.</li></ul></div>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants</h2>
+<p class="d-soft">The map header, the tools, the pins and the panels that float over the map.</p><div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<p class="d-soft">The map stays usable while data loads or a layer fails.</p><div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div><h3>Also</h3><ul class="d-list d-soft"><li><b>The map itself didn’t load:</b> the map region is replaced by an error state with Try again and when it last synced. No overlay on a dead map.</li><li><b>No results:</b> “No results” with Clear filters inside the hierarchy or search panel, never in the centre of the map.</li><li><b>An area with no items:</b> no message.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+<div class="cp-anat cp-anat--pattern">
+      <div class="cp-stage cp-anat__stage cp-anat__stage--wide" data-pat-anatomy data-sample inert></div>
+      <ol class="cp-anat__list"><li><span><b>Map header</b><br>Search and filter at the start, collaborators and comments at the end.</span></li><li><span><b>Map tools</b><br>Zoom, the selection tools, layers and settings, in the start corners.</span></li><li><span><b>Selected bar</b><br>At the top while something is selected: what and how many, its actions and ✕.</span></li><li><span><b>Pins</b><br>One item on an exact spot, coloured by status; a count where many sit close together.</span></li><li><span><b>Details panel</b><br>In the end slot, never pinned to the map. One panel per side.</span></li></ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="how-it-works">
+    <h2 id="how-it-works">How it works</h2>
+<ol class="d-steps"><li><b>Find.</b> Search, filter, or open the hierarchy in the start slot. A cluster zooms in to the items it holds.</li><li><b>Select.</b> Click a pin, or draw an area with a selection tool. The selected bar shows what is picked and the details open at the end.</li><li><b>Study.</b> The selected bar’s action opens a study in the start slot; the bottom bar shows its time range.</li><li><b>Clear.</b> ✕ on the selected bar clears the selection and closes the details panel.</li><li><b>Ask Cooper.</b> The orb and prompts float in the end-bottom corner, the same place on every screen.</li></ol>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Put floating panels in their slots: one per side.</span><span class="d-dd__why">The map stays readable and panels never stack.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Pin a panel or card onto a spot on the map.</span><span class="d-dd__why">It covers the items around it and moves as the map pans.</span></div></div></div><div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__stage" inert data-sample data-pat-dd="2"></div><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Keep the map usable while data loads: a small chip at the top.</span><span class="d-dd__why">People can keep panning and zooming.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Cover a working map with a skeleton or a scrim.</span><span class="d-dd__why">It hides a map that still works (<a href="../kit/guide/rules.html#r-13-12">rule 13.12</a>).</span></div></div></div><div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Put counts in the selected bar and the key in the Layers popover.</span><span class="d-dd__why">The map stays clear of overlays.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Add a legend on the map.</span><span class="d-dd__why">It covers items and duplicates the Layers popover.</span></div></div></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+<ul class="d-list d-soft"><li>Name what is selected and how many: “24 sites”.</li><li>Loading names what loads: “Loading sites…”.</li><li>A failed layer says what is missing: “Site data didn’t load”, with Try again.</li><li>Pins have full names for screen readers: “Site 4, medium risk”.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+<ul class="d-list d-soft"><li>Floating panels go in slots, <code>--slot-inset</code> from the map edges: start (lists, a study), end (details), top (the selected bar), bottom (the time bar).</li><li>Side panels are <code>--layout-region-panel</code> wide (380); a study is <code>--layout-region-panel-l</code> (600).</li><li>The top bar centres on the whole map; an open panel only nudges it aside (<a href="../kit/guide/rules.html#r-13-4">rule 13.4</a>).</li><li>Map tools sit in the start corners; the Cooper orb in the end-bottom corner.</li><li><b>Narrow screens:</b> below 1100 the end panel sits over the map; below 720 panels become a bottom sheet.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related">
+      <div><h3>Patterns</h3><ul><li><a href="cooper.html">Cooper</a></li><li><a href="page-headers.html">Page headers</a></li><li><a href="canvas.html">Canvas (with Sankey and TimelineChart)</a></li><li><a href="evidence-chain.html">Evidence chain</a></li><li><a href="readiness-panel.html">Readiness panel</a></li></ul></div>
+      <div><h3>Components</h3><ul><li><a href="../components/entity-header.html">Entity header</a></li><li><a href="../components/map-toolbar.html">Map toolbar</a></li><li><a href="../components/map-pin.html">Map pin</a></li><li><a href="../components/map-pin.html#map-pin-dot">MapPinDot</a></li><li><a href="../components/map-pin.html#map-pin-pole">MapPinPole</a></li><li><a href="../components/map-pin.html#map-pin-flow">MapPinFlow</a></li><li><a href="../components/map-pin.html#map-pin-defect">MapPinDefect</a></li><li><a href="../components/floating-bar.html">Floating bar</a></li><li><a href="../components/panel.html">Panel</a></li><li><a href="../components/drawer.html">Drawer</a></li><li><a href="../components/inline-loading.html">Inline loading</a></li><li><a href="../components/inline-notification.html">Inline notification</a></li><li><a href="../components/fta-button.html">FTA button</a></li></ul></div>
+      <div><h3>Later</h3><ul><li>Editing a lasso shape (handles)</li><li>Hierarchy level slider</li><li>Measure distance or area</li><li>Locate me, home, compass and scale bar</li></ul></div>
+    </div>
+  </section>
+  </div>
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="kit-components">
+    <h2 id="kit-components">Kit components</h2>
+<p class="d-soft">The pattern is built from these kit components. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><ul class="d-list d-soft"><li><a href="../components/entity-header.html">Entity header</a></li><li><a href="../components/map-toolbar.html">Map toolbar</a></li><li><a href="../components/map-pin.html">Map pin</a></li><li><a href="../components/map-pin.html#map-pin-dot">MapPinDot</a></li><li><a href="../components/map-pin.html#map-pin-pole">MapPinPole</a></li><li><a href="../components/map-pin.html#map-pin-flow">MapPinFlow</a></li><li><a href="../components/map-pin.html#map-pin-defect">MapPinDefect</a></li><li><a href="../components/floating-bar.html">Floating bar</a></li><li><a href="../components/panel.html">Panel</a></li><li><a href="../components/drawer.html">Drawer</a></li><li><a href="../components/inline-loading.html">Inline loading</a></li><li><a href="../components/inline-notification.html">Inline notification</a></li><li><a href="../components/fta-button.html">FTA button</a></li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+<p class="d-soft">The code of each example on the Usage tab, in the same order.</p><details class="d-code-more"><summary>Map header</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.EntityHeader variant=&quot;map&quot; search={{ placeholder: &quot;Search&quot; }} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Map tools</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.MapToolbar onAction={…} onToolChange={…} /&gt;  ·  defaultTool=&quot;area&quot;  ·  openPanel=&quot;layers&quot;</code></pre></div></details><details class="d-code-more"><summary>Pins</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.MapPin status=&quot;warning&quot; icon=&quot;asset-structure&quot; label=&quot;Site 1, medium risk&quot; /&gt;</code></pre></div></details><details class="d-code-more"><summary>Clusters and dots</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.MapPinDot counter=&quot;12&quot; status=&quot;danger&quot; label=&quot;12 sites&quot; /&gt;  ·  size=&quot;s&quot; · &quot;xs&quot;  ·  highlight</code></pre></div></details><details class="d-code-more"><summary>Numbered points</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.MapPinPole number=&quot;1&quot; label=&quot;Site 1&quot; /&gt;  ·  symbol=&quot;dot&quot;  ·  pin={false}  ·  pinStatus=&quot;warning&quot;</code></pre></div></details><details class="d-code-more"><summary>Direction arrows</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.MapPinFlow rotate={90} /&gt;  ·  type=&quot;error&quot;</code></pre></div></details><details class="d-code-more"><summary>Hazards</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.MapPinDefect type=&quot;flood&quot; state=&quot;unconfirmed&quot; label=&quot;Site 1, flooding, unconfirmed&quot; /&gt;</code></pre></div></details><details class="d-code-more"><summary>Selected bar</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.FloatingBar category=&quot;Selected&quot; item=&quot;24 sites&quot; secondaryAction={…} primaryAction={…} onClose={…} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Details panel</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.Panel title=&quot;Site 4&quot; onClose={…}&gt;…&lt;/IFS.Panel&gt;  ·  defaultExpanded={false}</code></pre></div></details><details class="d-code-more"><summary>Map data states</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.InlineLoading&gt;Loading sites…&lt;/IFS.InlineLoading&gt;  ·  &lt;IFS.InlineNotification type=&quot;warning&quot; action=&quot;Try again&quot; /&gt;</code></pre></div></details>
+  </section>
+  <!-- @all-parts-slot -->
+  </div>
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+<ul class="d-list d-soft"><li>Every pin and cluster is a button with a full name: “Site 4, medium risk”, “12 sites at high risk”.</li><li>Pins carry an icon or a count, not colour alone.</li><li>The selected bar is announced when it appears and when the item changes. Tab reaches it once; arrows move across its buttons.</li><li>Layers and the end panel on a narrow map close with Esc or a click outside (<a href="../kit/guide/rules.html#r-9-6">rule 9.6</a>).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
 
-</code></pre></div></details>
-    </div><div class="d-example" id="ex-bar">
-      <div class="d-example__head"><h3>The selected bar</h3></div>
-      <div class="d-stage d-pattern-live" data-gallery="surfaces.jsx" data-index="8" role="region" aria-label="The selected bar, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
-      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'FloatingBar', figma: 'floating-bar-organism (7405:22521)', render: () =&gt; &lt;SurfDemoFloatingBar /&gt; });
-function SurfDemoFloatingBar() {
-  const [open, setOpen] = React.useState(false);
-  const [n, setN] = React.useState(675);
-  const badge = &lt;span className=&quot;t-label-m-medium&quot; style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-100)', height: 16, padding: '0 var(--space-150)', borderRadius: 'var(--radius-pill)', background: 'var(--color-background-danger-soft)', boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-soft)', color: 'var(--color-text-danger)' }}&gt;● 3&lt;/span&gt;;
-  return &lt;&gt;
-    &lt;Row label=&quot;default&quot;&gt;&lt;FloatingBar inline category=&quot;Folder&quot; item=&quot;Item&quot; badge={badge} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() =&gt; {}} /&gt;&lt;/Row&gt;
-    &lt;Live&gt;
-      &lt;Button type=&quot;primary&quot; onClick={() =&gt; { setN(675); setOpen(true); }}&gt;Select 675 assets&lt;/Button&gt;
-      &lt;Button disabled={!open} disabledReason={false} onClick={() =&gt; setN(v =&gt; v + 1)}&gt;Add one more&lt;/Button&gt;
-      &lt;span className=&quot;t-body-m-regular&quot; style={{ color: 'var(--color-text-softer)' }}&gt;Announced once when it appears and when the item changes (SF-1). Tab reaches it once; ← / → and Home / End move across its buttons (SF-2).&lt;/span&gt;
-      &lt;FloatingBar open={open} category=&quot;Selected&quot; item={`${n} assets`} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() =&gt; setOpen(false)} /&gt;
-    &lt;/Live&gt;
-  &lt;/&gt;;
-}
-}
-</code></pre></div></details>
-    </div><div class="d-example" id="ex-panel">
-      <div class="d-example__head"><h3>Panels</h3></div>
-      <div class="d-stage d-pattern-live" data-gallery="surfaces.jsx" data-index="6" role="region" aria-label="Panels, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
-      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Panel', figma: 'panel-organism (4305:365421)', render: () =&gt; &lt;&gt;
-  &lt;Row label=&quot;Expanded true / false&quot; top&gt;
-    &lt;IFS.Inline gap=&quot;600&quot; style={{ height: 420 }}&gt;
-      &lt;Panel title=&quot;{title}&quot; /&gt;
-      &lt;Panel title=&quot;{title}&quot; defaultExpanded={false} /&gt;
-      &lt;Panel title=&quot;{title}&quot; defaultExpanded={false} dot=&quot;error&quot; /&gt;
-      &lt;Panel title=&quot;{title}&quot; defaultExpanded={false} dot=&quot;warning&quot; /&gt;
-    &lt;/IFS.Inline&gt;
-  &lt;/Row&gt;
-  &lt;Row label=&quot;actions + onClose (✕ instead of collapse)&quot; top&gt;
-    &lt;IFS.Inline gap=&quot;600&quot; style={{ height: 240 }}&gt;
-      &lt;Panel title=&quot;Details&quot; showEvidence={false} onClose={() =&gt; {}} actions={&lt;Button type=&quot;tertiary&quot; size=&quot;s&quot; iconLeft=&quot;system-plus&quot;&gt;Add&lt;/Button&gt;} /&gt;
-    &lt;/IFS.Inline&gt;
-  &lt;/Row&gt;
-  &lt;Row label=&quot;title as a node: the region is named by it (SF-3, aria-labelledby)&quot; top&gt;
-    &lt;IFS.Inline gap=&quot;600&quot; style={{ height: 240 }}&gt;
-      &lt;Panel title={&lt;&gt;Open questions &lt;IFS.Counter size=&quot;s&quot;&gt;3&lt;/IFS.Counter&gt;&lt;/&gt;} showEvidence={false} /&gt;
-    &lt;/IFS.Inline&gt;
-  &lt;/Row&gt;
-  &lt;Row label=&quot;live&quot;&gt;&lt;span className=&quot;t-body-m-regular&quot; style={{ color: 'var(--color-text-softer)' }}&gt;The panels above collapse with |→ and expand from the 48px rail’s ←|.&lt;/span&gt;&lt;/Row&gt;
-&lt;/&gt; });
-</code></pre></div></details>
-    </div></section>
-    <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><div class="d-rules"><div class="d-rule"><div class="d-rule__head"><h3>Floating panels on a map or canvas go in slots (`</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-13-1">rule 13.1</a></span></div></div><div class="d-rule"><div class="d-rule__head"><h3>Sizes come from foundation tokens</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-13-2">rule 13.2</a></span></div><p class="d-soft">; add one if missing, never hard-code. State classes on <code>.ifs-slots</code>: <code>.has-left</code> (+ <code>.has-left-l</code>), <code>.has-right</code>, <code>.has-exit</code>. The map rail and tool bar go in <code>.ifs-slot-tools</code> (top start) and <code>.ifs-slot-tools-bottom</code> (bottom start); the start slot already leaves room for them. <code>.ifs-slots</code> is a stacking context (<code>isolation:isolate</code>, <a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>) with local layers: 1 top and bottom bars, tools, Cooper button, legend · 2 start and end panels · 3 the Layers popover (and the end panel over a narrow map) · 4 exit.</p></div><div class="d-rule"><div class="d-rule__head"><h3>Edges</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-13-3">rule 13.3</a></span></div><p class="d-soft">every slot sits one <code>--slot-inset</code> (= <code>--layout-float-inset</code> = page margin, 16 / 24 / 32 by width) from the map edges; tops, bottoms and the end edge line up; neighbours sit a page gap apart. Map tools in the corners use the same edges.</p></div><div class="d-rule"><div class="d-rule__head"><h3>Top bar</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-13-4">rule 13.4</a></span></div><p class="d-soft">centred on the whole map. An open panel only nudges it aside, keeping a page gap; it is never re-centred in the space that's left. When it can't fit between the panels, it lines up with the start panel's edge and sits above it, and the start panel moves down. CSS alone centres the bar in the gap, so the kit measures it for you (<code>placeMapSlots</code>, run automatically for every <code>.ifs-slots</code>, before paint, nothing to call) and sets, on <code>.ifs-slots</code>: <code>.has-top-x</code> + <code>--slot-top-x</code> (the bar's start position), or <code>.has-top-start</code> + <code>--slot-top-h</code> (the bar's height, to push the start panel down). It clears the end panel even when that panel overlays the map. It slides in vertically only.</p></div><div class="d-rule"><div class="d-rule__head"><h3>Bottom bar (horizon)</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-13-5">rule 13.5</a></span></div><p class="d-soft">the same rule as the top bar; it also clears the Cooper button, and shrinks to the space between panels when wider. The kit sets <code>.has-bottom-x</code> + <code>--slot-bottom-x</code> and <code>--slot-bottom-w</code> the same way. Toasts on the map stay in the one top-end stack (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>), not above the horizon bar.</p></div><div class="d-rule"><div class="d-rule__head"><h3>No map minimum</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-13-6">rule 13.6</a></span></div><p class="d-soft">panels never fold because the map is small.</p></div><div class="d-rule"><div class="d-rule__head"><h3>Study and the right slot</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-13-7">rule 13.7</a></span></div><p class="d-soft">Study folds to its rail when any right panel opens, including the Cooper chat, and comes back when it closes; clicking Study hides the right panel.</p></div><div class="d-rule"><div class="d-rule__head"><h3>Lists and details stay open together</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-13-8">rule 13.8</a></span></div><p class="d-soft">Clearing the selection closes the selected bar and the details panel.</p></div><div class="d-rule"><div class="d-rule__head"><h3>No legend on the map</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-13-9">rule 13.9</a></span></div><p class="d-soft">counts go in the selected bar, the key in the Layers popover (<code>.ifs-slot-legend</code> stays for other canvases). Layers closes on outside click or Esc (<a href="../kit/guide/rules.html#r-9-6">rule 9.6</a>).</p></div><div class="d-rule"><div class="d-rule__head"><h3>Camera padding</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-13-10">rule 13.10</a></span></div><p class="d-soft">when a panel opens or the map flies to a target, centre the target in the visible gap.</p></div><div class="d-rule"><div class="d-rule__head"><h3>Narrow</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-13-11">rule 13.11</a></span></div><p class="d-soft">below 1100 (<code>--layout-bp-map-overlay</code>) the end panel sits over the map and closes on outside click or Esc (<a href="../kit/guide/rules.html#r-9-6">rule 9.6</a>); below 720 (<code>--layout-bp-map-sheet</code>) panels become a bottom sheet.</p></div><div class="d-rule"><div class="d-rule__head"><h3>Map data states: split by what still works</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-13-12">rule 13.12</a></span></div><p class="d-soft">No full-map skeleton and no scrim or card over a map that still works.</p><ul class="d-list d-soft"><li>Loading: the base map at once, plus a small &quot;Loading assets…&quot; chip at the top centre with the loader (<a href="../components/inline-loading.html"><code>InlineLoading</code></a> &quot;Loading assets…&quot;); pins don't fake-load.</li><li>The map itself didn't load (no base map, nothing to interact with): the map region is replaced by <code>RegionState cause=&quot;error&quot;</code> (warning tone, Try again), with &quot;Last synced …&quot; from <code>IFS.format.dateTime</code> (&quot;Last synced, 3:44 PM&quot;). No overlay on a dead map.</li><li>The base map works but the asset data, or one layer, didn't load: the map stays fully interactive; a warning <a href="../components/inline-notification.html"><code>InlineNotification</code></a> strip at the top of the map names what's missing (&quot;Asset data didn't load&quot; + Try again), and that layer's row in the Layers list shows the warning icon (<code>status-warning-triangle-filled</code>).</li><li>Filters or search match nothing: &quot;No results&quot; with Clear filters inside the asset hierarchy or search panel (<code>RegionState cause=&quot;no-results&quot;</code>), never in the centre of the map.</li><li>Panning or zooming to an area with no assets: no message.</li></ul></div></div></section>
-    <section class="d-section" aria-labelledby="related"><h2 id="related">Related and later</h2><h3>Related patterns</h3><ul class="d-list d-soft"><li><a href="cooper.html">Cooper</a></li><li><a href="page-headers.html">Page headers</a></li><li><a href="canvas.html">Canvas (with Sankey and TimelineChart)</a></li></ul><h3>Components</h3><ul class="d-anatomy"><li><a href="../components/entity-header.html">Entity header</a><span>The thin header inside one entity: back, title, ID, status, progress and actions; variant=&quot;map&quot; is the Explore map bar.</span></li><li><a href="../components/map-toolbar.html">Map toolbar</a><span>A floating tool bar over a map.</span></li><li><a href="../components/map-pin.html">Map pin</a><span>Default location marker for one asset on an exact spot.</span></li><li><a href="../components/floating-bar.html">Floating bar</a><span>Contextual action bar, top-centre, shown while something is selected on the map: what is selected + actions (the alternative is Secondary M, then one Primary M, SF-U3, rule 14.2) + ✕ to clear.</span></li><li><a href="../components/panel.html">Panel</a><span>Always-relevant side context, docked in the layout next to the page.</span></li><li><a href="../components/fta-button.html">FTA button</a><span>The Cooper button: opens Cooper from the bottom of every screen.</span></li><li><a href="../components/map-bar.html">Map bar</a><span>The bar at the bottom of the Explore map: the Cooper button and prompts.</span></li></ul><h3>Later</h3><ul class="d-list d-soft"><li>Editing a lasso shape (handles)</li><li>Hierarchy level slider</li><li>Measure distance or area</li><li>Locate me, home, compass, scale bar</li></ul></section>
-    <!-- @proto --><section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">In context: the full prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/map/index.html" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
-      <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen, with the app around it. Draft: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/map/index.html" title="Explore prototype" loading="lazy"></iframe></section><!-- /@proto -->
-    <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+  <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/patterns/explore.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
-<script src="../assets/patterns.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
+<script src="../assets/pattern-page.js?v=202612180514"></script>
+<script src="../assets/patterns.js?v=202612180514"></script>
 </body>
 </html>

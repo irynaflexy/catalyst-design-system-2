@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="modal" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">4 · Containers and overlays</a></div>
     <h1>Modal</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Modal</code></span><span>Figma: modal-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Modal</code></span><span>Figma: modal-organism</span></div>
     <p class="d-lead">A focused task people must finish or cancel before going back to the page.</p>
     <div id="review-slot" data-component="Modal"></div>
   </header>
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A short must-complete-or-cancel task, or a confirmation that can’t be undone (<a href="../kit/guide/rules.html#r-14-13">rule 14.13</a>).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>A long or non-blocking task: use <a href="drawer.html">Drawer</a> (<a href="../kit/guide/rules.html#r-14-14">rule 14.14</a>).</li><li>Something you can undo: act at once and offer Undo in a toast (<a href="../kit/guide/rules.html#r-8-24">rule 8.24</a>).</li></ul></div></div>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>A short task people must finish or cancel before going back to the page (<a href="../kit/guide/rules.html#r-14-13">rule 14.13</a>).</li>
+          <li>A confirmation of something that can’t be undone.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>A long or non-blocking task: use a docked <a href="panel.html">Panel</a> (<a href="../kit/guide/rules.html#r-14-14">rule 14.14</a>).</li>
+          <li>Something people can undo: act at once and offer Undo in a <a href="snackbar.html">Snackbar</a> (<a href="../kit/guide/rules.html#r-8-24">rule 8.24</a>).</li>
+          <li>A form that belongs on the page: put it on a <a href="card.html">Card</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -65,23 +81,45 @@
     <h2 id="sizes">Sizes</h2>
     <div data-spec-rows="sizes"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
+  </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft">Modal is built from these parts. Each is part of it and is never placed on its own.</p>
-    <h3 id="overlay">Overlay</h3>
-    <p class="d-soft">The dimming scrim behind a Modal, set with its <code>overlay</code> prop: one dim layer for every dialog (<code>--color-overlay-screen</code>, no blur), or <code>none</code>. <code>strong</code> and <code>base</code> draw the same until 3.0 (2.0.12). It has no page of its own; <code>IFS.Overlay</code> stays in the kit for the Modal and the Cooper panel.</p>
-    <div data-spec-part="Overlay"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>strong</code></td><td>strong | base (kept until 3.0, both draw the same), onClick</td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>absolute, not fixed</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>The dialog card, sized by the task (<code>size</code>).</span></li>
+        <li><span><b>Title</b><br>One line; it never wraps.</span></li>
+        <li><span><b>Close</b><br>✕ at the top end; hidden on a blocking modal.</span></li>
+        <li><span><b>Content</b><br>Scrolls when it is taller than the modal.</span></li>
+        <li><span><b>Secondary button</b><br>Size L: cancels or the other choice.</span></li>
+        <li><span><b>Primary button</b><br>Size L, last: the action the modal is for.</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">Behind it, the overlay dims the page (<code>--color-overlay-screen</code>, no blur). It is part of the Modal: <code>overlay="none"</code> leaves it out.</p>
   </section>
   <section class="d-section" aria-labelledby="do-and-dont">
     <h2 id="do-and-dont">Do and don’t</h2>
-<div class="d-pairs" data-dd="Modal"></div>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>A confirmation title is a question</b><span>The action and the object: “Delete this comment?” (<a href="../kit/guide/rules.html#r-8-24">rule 8.24</a>).</span></li>
+      <li><b>The Primary is the short verb</b><span>“Delete”, never “Yes” or “OK”.</span></li>
+      <li><b>The title fits one line</b><span>It never wraps; write a shorter one.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <ul class="d-list d-soft"><li>A confirmation title is the action and object as a question: “Delete this comment?” The primary button is the short verb: “Delete” (<a href="../kit/guide/rules.html#r-8-24">rule 8.24</a>).</li><li>The title never wraps.</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Centred over the page, with the overlay behind it.</li>
+      <li>Width by task: S 400, M 600, L 880; never wider than the window minus the page margin (<a href="../kit/guide/rules.html#r-3-17">rule 3.17</a>). At most 85 % of the window tall; the content scrolls.</li>
+      <li>Footer buttons at the end, each as wide as its label, the Primary last (<a href="../kit/guide/rules.html#r-14-13">rule 14.13</a>). See <a href="button.html#placement">Button › Placement and alignment</a>.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -102,8 +140,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>open</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultOpen</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onOpenChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>Header Slot</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Content slot</td></tr><tr><td><code>secondaryAction</code></td><td><span class="d-softer">—</span></td><td>= { label, onClick, disabled, disabledReason (AC-U6, <a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>), iconLeft } (Secondary L + Primary L, 5-A owner, split footer)</td></tr><tr><td><code>primaryAction</code></td><td><span class="d-softer">—</span></td><td>{ label, onClick, disabled, disabledReason (AC-U6, <a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>), iconLeft } (Secondary L + Primary L, 5-A owner, split footer)</td></tr><tr><td><code>footer</code></td><td><span class="d-softer">—</span></td><td>custom footer node, replaces the two buttons</td></tr><tr><td><code>dismissible</code></td><td><code>true</code></td><td>false hides ✕ and blocks Esc/overlay close</td></tr><tr><td><code>overlay</code></td><td><code>strong</code></td><td>close</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>s|m|l (5-B, by task, <a href="../kit/guide/rules.html#r-3-17">rule 3.17</a>): s 400 (default, a confirmation or one decision, at most 1–2 fields), m 600 (a form with several fields), l 880 (wide content: a table, a compare view); every size caps at the viewport minus the page margin. width: deprecated until 3.0 (warns once, use size). inline (renders the card in place without overlay — gallery).</td></tr><tr><td><code>width</code></td><td><span class="d-softer">—</span></td><td>deprecated until 3.0 (warns once, use size). inline (renders the card in place without overlay — gallery).</td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>renders the card in place without overlay — gallery</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Modal</code></summary><div class="d-kitnotes"><p>Figma: modal-organism (4169:208596)</p><p>Props: open / defaultOpen / onOpenChange, title (Header Slot), children (Content slot),</p><p>secondaryAction / primaryAction = { label, onClick, disabled, disabledReason (AC-U6, <a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>), iconLeft } (Secondary L + Primary L, 5-A owner, split footer),</p><p>primaryAction.loading: the Primary shows its loader; while it saves the Secondary and ✕ are disabled and Esc and an</p><p>outside click don't close (fields: wrap them in IFS.Form busy),</p><p>footer (custom footer node, replaces the two buttons), dismissible=false hides ✕ and blocks Esc/overlay close,</p><p>overlay strong|base (the one overlay, both draw the same) | none, size s|m|l (5-B, by task, <a href="../kit/guide/rules.html#r-3-17">rule 3.17</a>): s 400 (default, a confirmation or one decision, at most 1–2 fields),</p><p>m 600 (a form with several fields), l 880 (wide content: a table, a compare view); every size caps at the viewport minus the page margin.</p><p>width: deprecated until 3.0 (warns once, use size). inline (renders the card in place without overlay — gallery).</p><pre class="d-code"><code>function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryAction, primaryAction, footer, dismissible = true, overlay = 'strong', size = 's', width, inline, className, style })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>open</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>defaultOpen</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onOpenChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>Header Slot</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Content slot</td></tr><tr><td><code>secondaryAction</code></td><td><span class="d-softer">—</span></td><td>= { label, onClick, disabled, disabledReason (AC-U6, <a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>), iconLeft }</td></tr><tr><td><code>primaryAction</code></td><td><span class="d-softer">—</span></td><td>{ label, onClick, disabled, disabledReason (AC-U6, <a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>), iconLeft }</td></tr><tr><td><code>footer</code></td><td><span class="d-softer">—</span></td><td>custom footer node, replaces the two buttons</td></tr><tr><td><code>dismissible</code></td><td><code>true</code></td><td>false hides ✕ and blocks Esc/overlay close</td></tr><tr><td><code>overlay</code></td><td><code>strong</code></td><td>close</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>s|m|l (5-B, by task, <a href="../kit/guide/rules.html#r-3-17">rule 3.17</a>): s 400 (default, a confirmation or one decision, at most 1–2 fields), m 600 (a form with several fields), l 880 (wide content: a table, a compare view); every size caps at the viewport minus the page margin. width: deprecated until 3.0 (warns once, use size). inline (renders the card in place without overlay — gallery).</td></tr><tr><td><code>width</code></td><td><span class="d-softer">—</span></td><td>deprecated until 3.0 (warns once, use size). inline (renders the card in place without overlay — gallery).</td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>renders the card in place without overlay — gallery</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    <details class="d-code-more" id="overlay"><summary>Props of <code>IFS.Overlay</code> (Overlay)</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>strong</code></td><td>strong | base (kept until 3.0, both draw the same), onClick</td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>absolute, not fixed</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details>
+    <details class="d-code-more"><summary>Signature of <code>IFS.Modal</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryAction, primaryAction, footer, dismissible = true, overlay = 'strong', size = 's', width, inline, className, style })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -122,22 +163,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/modal.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

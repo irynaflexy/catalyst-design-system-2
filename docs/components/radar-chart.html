@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="radar-chart" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,14 +38,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">7 · Data visualisation</a> · <a class="d-anchor" href="charts.html">Charts</a></div>
     <h1>Radar chart</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.RadarChart</code></span></div>
-    <p class="d-lead">Profile of 3–6 options across 5–8 criteria on one scale (DV-6 A, Figma radar template).</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.RadarChart</code></span></div>
+    <p class="d-lead">Outlines that compare a few options across the same criteria, on one scale.</p>
     <div id="review-slot" data-component="RadarChart"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="charts.jsx" data-index="21" data-name="RadarChart"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/data-visualisation-radarchart--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -55,16 +55,26 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Profile of 3–6 options across 5–8 criteria on one scale (DV-6 A, Figma radar template). <code>data</code> = one row per criterion, <code>series</code> = the options (categorical slots in order), <code>max</code> (the outer ring), <code>valueTicks</code> (rings), <code>optionLabel</code> (the table's first column). Each option is a closed 2 px outline with a 10 % fill of its colour, so overlaps show; rings and spokes are the 1 px gridlines. Legend below (hovering an option dims the others). The plot is one tab stop; arrow keys walk the criteria and the tooltip lists every option's value there. Table: options × criteria. Forced colours: one dash style per option.</li><li>Building block of <a href="radar-chart.html">RadarChart</a>: comparing 3–6 options across 5–8 criteria; hover dims the other polygons, never transparent (<a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>).</li></ul></div></div>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list d-soft">
+      <li>3 to 6 options across 5 to 8 criteria, such as alternatives by criterion.</li>
+      <li>Every criterion measured on the same scale.</li>
+    </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list d-soft">
+      <li>Criteria on different scales: use a <a href="grouped-column-chart.html">Grouped column chart</a> or a table.</li>
+      <li>One option: use a <a href="bar-chart.html">Bar chart</a>.</li>
+    </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Radar chart the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="charts.jsx" data-index="21" data-name="RadarChart" role="region" aria-label="RadarChart variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -72,33 +82,71 @@
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-
-    <div class="d-example" data-rows-of="states">
-      
-      <div class="d-stage" data-sample data-rows="states" data-gallery="charts.jsx" data-index="21" data-name="RadarChart" role="region" aria-label="RadarChart states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Radar chart yet. The parts inside it keep their own states.</p>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-
-    <div class="cp-anat cp-anat--kit">
-      <div class="cp-anat__pics" data-kit-anatomy="{&quot;root&quot;:&quot;.ifs-dv-card&quot;,&quot;parts&quot;:[{&quot;name&quot;:&quot;Title&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__title&quot;,&quot;text&quot;:&quot;The chart’s name in the card header. Its controls sit at the end of the header.&quot;},{&quot;name&quot;:&quot;Plot area&quot;,&quot;sel&quot;:&quot;.ifs-chart__plot&quot;,&quot;text&quot;:&quot;Where the data is drawn: the marks, gridlines and baseline.&quot;},{&quot;name&quot;:&quot;Axes&quot;,&quot;sel&quot;:&quot;.ifs-chart__axis&quot;,&quot;text&quot;:&quot;The category and value labels along the plot.&quot;},{&quot;name&quot;:&quot;Legend&quot;,&quot;sel&quot;:&quot;.ifs-dv-legend&quot;,&quot;text&quot;:&quot;Names each series with its data-viz colour.&quot;},{&quot;name&quot;:&quot;Tooltip&quot;,&quot;sel&quot;:&quot;.ifs-dv-tooltip&quot;,&quot;own&quot;:true,&quot;text&quot;:&quot;The values at the pointer or keyboard focus.&quot;},{&quot;name&quot;:&quot;Loading and empty state&quot;,&quot;sel&quot;:&quot;.ifs-chart--loading, .ifs-chart--empty&quot;,&quot;own&quot;:true,&quot;text&quot;:&quot;While the data loads, a skeleton in the plot’s place; with no data, an empty state.&quot;}]}" data-gallery="charts.jsx" data-index="21" aria-hidden="true"><p class="d-softer">The drawing loads with JavaScript.</p></div>
+<div class="cp-anat cp-anat--kit">
+      <div class="cp-anat__pics" data-kit-anatomy="{&quot;root&quot;:&quot;.ifs-dv-card&quot;,&quot;parts&quot;:[{&quot;name&quot;:&quot;Title&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__title&quot;,&quot;text&quot;:&quot;Names what is measured, such as Spend by year.&quot;},{&quot;name&quot;:&quot;Chart / Table switch&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__view&quot;,&quot;text&quot;:&quot;Shows the same data as a table.&quot;},{&quot;name&quot;:&quot;Plot area&quot;,&quot;sel&quot;:&quot;.ifs-chart__plot&quot;,&quot;text&quot;:&quot;The rings and spokes, with one outline per option.&quot;},{&quot;name&quot;:&quot;Axes&quot;,&quot;sel&quot;:&quot;.ifs-chart__axis&quot;,&quot;text&quot;:&quot;The criterion names around the outer ring and the ring values up the first spoke.&quot;},{&quot;name&quot;:&quot;Tooltip&quot;,&quot;sel&quot;:&quot;.ifs-dv-tooltip&quot;,&quot;text&quot;:&quot;The exact values at the pointer or keyboard focus.&quot;},{&quot;name&quot;:&quot;Legend&quot;,&quot;sel&quot;:&quot;.ifs-dv-legend&quot;,&quot;text&quot;:&quot;Below the plot; hovering an option dims the others.&quot;}]}" data-gallery="charts.jsx" data-index="21" aria-hidden="true"></div>
       <ol class="cp-anat__list">
-        <li data-part="0"><span><b>Title</b><br>The chart’s name in the card header. Its controls sit at the end of the header.</span></li>
-        <li data-part="1"><span><b>Plot area</b><br>Where the data is drawn: the marks, gridlines and baseline.</span></li>
-        <li data-part="2"><span><b>Axes</b><br>The category and value labels along the plot.</span></li>
-        <li data-part="3"><span><b>Legend</b><br>Names each series with its data-viz colour.</span></li>
-        <li data-part="4"><span><b>Tooltip</b><br>The values at the pointer or keyboard focus.</span></li>
-        <li data-part="5"><span><b>Loading and empty state</b><br>While the data loads, a skeleton in the plot’s place; with no data, an empty state.</span></li>
+        <li data-part="0"><span><b>Title</b><br>Names what is measured, such as Spend by year.</span></li>
+        <li data-part="1"><span><b>Chart / Table switch</b><br>Shows the same data as a table.</span></li>
+        <li data-part="2"><span><b>Plot area</b><br>The rings and spokes, with one outline per option.</span></li>
+        <li data-part="3"><span><b>Axes</b><br>The criterion names around the outer ring and the ring values up the first spoke.</span></li>
+        <li data-part="4"><span><b>Tooltip</b><br>The exact values at the pointer or keyboard focus.</span></li>
+        <li data-part="5"><span><b>Legend</b><br>Below the plot; hovering an option dims the others.</span></li>
       </ol>
     </div>
     <p class="d-softer">Drawn by the kit. A part this chart doesn’t have is left out.</p>
   </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<p class="d-soft">The same as the <a href="../foundations/dataviz.html#do-and-dont">Data visualisation foundation’s do and don’t</a>. For a radar chart:</p>
+    <ul class="d-list d-soft">
+      <li>3 to 6 options and 5 to 8 criteria read best.</li>
+      <li>One scale for every criterion, set with <code>max</code>.</li>
+    </ul>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Outlines</b><span>Each option is a 2 px outline with a light fill of its colour, so overlaps show.</span></li>
+      <li><b>Labels</b><span>Criterion names sit outside the outer ring; the ring values run up the first spoke.</span></li>
+      <li><b>Legend below</b><span>Hovering an option dims the others.</span></li>
+    </ul>
+    <p class="d-soft">The rest as on <a href="charts.html#formatting">Charts › Formatting</a>.</p>
+  </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<p class="d-soft">Placed like every chart: in its own <a href="data-viz-card.html#placement">chart card</a> on the dashboard grid, at the default or the large height. Never inside another card (<a href="../kit/guide/rules.html#r-10-14">rule 10.14</a>).</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">Pick the chart by what the data has to show. This page is the marked row. The same list is on <a href="charts.html#how-to-choose">Charts</a>.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">One measure across a few categories or periods.</td><td data-label="Use"><a href="column-chart.html">Column chart</a></td></tr>
+        <tr><td data-label="When">How one measure is spread across ranges.</td><td data-label="Use"><a href="column-chart.html">Column chart, <code>bins</code></a></td></tr>
+        <tr><td data-label="When">Many categories, long labels or a ranking, biggest first.</td><td data-label="Use"><a href="bar-chart.html">Bar chart</a></td></tr>
+        <tr><td data-label="When">Series side by side in each category. 4 or fewer read best.</td><td data-label="Use"><a href="grouped-column-chart.html">Grouped column chart</a></td></tr>
+        <tr><td data-label="When">How a total is made up. 5 or fewer segments read best.</td><td data-label="Use"><a href="stacked-column-chart.html">Stacked column chart</a></td></tr>
+        <tr><td data-label="When">Change over time.</td><td data-label="Use"><a href="line-chart.html">Line chart</a></td></tr>
+        <tr><td data-label="When">Volume that adds up over time.</td><td data-label="Use"><a href="line-chart.html">Line chart, <code>area</code></a></td></tr>
+        <tr><td data-label="When">Shares of one whole, with few slices. The preferred look.</td><td data-label="Use"><a href="pie-chart.html">Pie chart, <code>donut</code></a></td></tr>
+        <tr><td data-label="When">Shares of one whole, with few slices.</td><td data-label="Use"><a href="pie-chart.html">Pie chart</a></td></tr>
+        <tr><td data-label="When">How two measures relate; clusters and outliers.</td><td data-label="Use"><a href="scatter-chart.html">Scatter chart</a></td></tr>
+        <tr><td data-label="When">Two measures, with a third as the bubble size.</td><td data-label="Use"><a href="scatter-chart.html">Scatter chart, <code>bubble</code></a></td></tr>
+        <tr><td data-label="When">One key figure against one target.</td><td data-label="Use"><a href="gauge-chart.html">Gauge chart</a></td></tr>
+        <tr><td data-label="When">How a start value becomes an end value, step by step.</td><td data-label="Use"><a href="waterfall-chart.html">Waterfall chart</a></td></tr>
+        <tr><td data-label="When">Drop-off across ordered stages.</td><td data-label="Use"><a href="funnel-chart.html">Funnel chart</a></td></tr>
+        <tr><td data-label="When">One measure across a grid, in one colour ramp.</td><td data-label="Use"><a href="heatmap-chart.html">Heatmap chart</a></td></tr>
+        <tr><td data-label="When">Distributions side by side.</td><td data-label="Use"><a href="box-plot-chart.html">Box plot chart</a></td></tr>
+        <tr><td data-label="When">Parts of a whole in groups, by area.</td><td data-label="Use"><a href="treemap-chart.html">Treemap chart</a></td></tr>
+        <tr class="cp-compare__self" aria-current="page"><td data-label="When">A few options across the same criteria, on one scale.</td><td data-label="Use"><b>Radar chart</b> <span class="cp-compare__here">This page</span></td></tr>
+      </tbody>
+    </table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -109,19 +157,16 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>RadarChart</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'RadarChart', figma: 'chart-radar template (DV-6, Dec 14)', render: states(RadarChart, { title: 'Alternatives by criterion', data: radar, max: 10,
-  series: [{ key: 'a', label: 'Aggressive' }, { key: 'b', label: 'Median' }, { key: 'c', label: 'Minimal' }], optionLabel: 'Alternative' }, 1) });
-
-const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const hours = Array.from({ length: 12 }, (_, i) =&gt; `${i * 2}h`);
-const heat = days.map((d, r) =&gt; hours.map((h, c) =&gt; Math.round(2 + 7 * Math.exp(-((c - 8.5) ** 2) / 6) + ((r * 7 + c * 3) % 3) - (r &gt; 4 ? 1 : 0))));</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <p class="d-soft">No props: use it as it is.</p>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.RadarChart</code></summary><div class="d-kitnotes"><p>DV-6 A (Figma radar template, used in screens, so not beta): compare a few options across the same criteria on one scale.</p><p>Props: data = [{ label (a criterion), [series.key]: number }] (5–8 criteria read best), series = [{ key, label, color? }] (the options,</p><p>3–6 read best; categorical slots in order), max (the outer ring, default the nice max of the values), valueTicks (rings, default 4),</p><p>optionLabel (the table's first column, default &quot;Option&quot;), format, tooltip(datum, i). + shell props.</p><p>Each option is a closed 2 px outline in its colour with a 10 % fill of the same colour, so overlaps show; rings and spokes are the 1 px</p><p>gridlines (--color-border); criterion names sit outside the outer ring, the ring values up the first spoke. Legend below (hovering an</p><p>option dims the others). Hover or focus a criterion (the plot is one tab stop, arrow keys walk the spokes): the tooltip lists every</p><p>option's value there. Table: options × criteria. Forced colours: outlines in CanvasText, one dash style per option (as LineChart).</p><pre class="d-code"><code>function RadarChart(props)</code></pre></div></details>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.RadarChart</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function RadarChart(props)</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -140,21 +185,22 @@ const heat = days.map((d, r) =&gt; hours.map((h, c) =&gt; Math.round(2 + 7 * Mat
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
+<script src="../assets/../data/pages/radar-chart.js"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

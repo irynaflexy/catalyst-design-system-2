@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="version-card" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,8 +38,8 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#legacy">6 · Data display</a></div>
     <h1>Version card</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.VersionCard</code></span><span>Figma: version-card — legacy (guide: &quot;can be content-card-organism&quot;).</span></div>
-    <p class="d-lead">A version entry with change list (the &quot;Ready to publish&quot; card with Publish / Schedule, the version history entry is part of Timeline's Version history preset).</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.VersionCard</code></span><span>Figma: version-card — legacy (guide: &quot;can be content-card-organism&quot;).</span></div>
+    <p class="d-lead">The “Ready to publish” card: versions waiting to go live, with Publish and Schedule.</p>
     <div id="review-slot" data-component="VersionCard"></div>
   </header>
 
@@ -55,11 +55,26 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A version entry with change list (the &quot;Ready to publish&quot; card with Publish / Schedule, the version history entry is part of Timeline's Version history preset).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>onClick</code> opens the version: one button stretched over the card (<code>openLabel</code>, default the label), with the focus ring; the buttons sit above it. Without it the card has no hover or pressed fill.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Versions that are ready to publish or schedule, on an existing screen that shows this card.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>The history of a record’s versions: use the Version history preset of <a href="timeline.html">Timeline</a>.</li>
+          <li>New screens: build from <a href="card.html">Card</a> (<a href="../kit/guide/rules.html#r-14-8">rule 14.8</a>).</li>
+        </ul>
+      </div>
+    </div>
+    <p class="d-softer">In the kit as <code>IFS.Card kind="version"</code>; the old name <code>IFS.VersionCard</code> works until version 3.0.</p>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft cp-na">One look: Version card has no variants.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -71,16 +86,47 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Caption</b><br>“Ready to publish” unless the screen says otherwise.</span></li>
+        <li><span><b>Dot</b><br>The version’s colour mark.</span></li>
+        <li><span><b>Version name</b><br>The name of the version.</span></li>
+        <li><span><b>Details</b><br>Who made it and when it goes live.</span></li>
+        <li><span><b>Buttons</b><br>Schedule (Secondary) and Publish (Primary).</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Details: person · date</b><span>“Alex Kim · Jun 1, 2027”, or “No date set” before it is scheduled (<a href="../kit/guide/rules.html#r-8-29">rule 8.29</a>).</span></li>
+      <li><b>Buttons are verbs</b><span>Publish, Schedule: sentence case, no full stop.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<p class="d-soft">Placed like a <a href="card.html#placement">Card</a>: at the full width of its column or panel.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">Every version of a record, with its changes.</td><td data-label="Use"><a href="timeline.html">Timeline</a>, Version history preset</td></tr>
+        <tr><td data-label="When">A new card on a new screen.</td><td data-label="Use"><a href="card.html">Card</a></td></tr>
+        <tr><td data-label="When">Versions ready to publish, on an existing screen with this card.</td><td data-label="Use"><b>Card kind="version"</b></td></tr>
+      </tbody>
+    </table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="card.html">Card</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
   </section>
   </div>
 
@@ -92,8 +138,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>Ready to publish</code></td><td>caption, default &quot;Ready to publish&quot;</td></tr><tr><td><code>items</code></td><td><code>[]</code></td><td>[{ name, type (indicator colour, default orange), meta }] (the List slot)</td></tr><tr><td><code>secondaryAction</code></td><td><code>{ children: 'Schedule' }</code></td><td>= Button props incl. children (default &quot;Schedule&quot; / &quot;Publish&quot;)</td></tr><tr><td><code>primaryAction</code></td><td><code>{ children: 'Publish' }</code></td><td>Button props incl. children (default &quot;Schedule&quot; / &quot;Publish&quot;)</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>(Figma refresh): opens the version: one real button stretched over the card (named by openLabel, default the label), with the focus ring; the buttons sit above it.</td></tr><tr><td><code>openLabel</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.VersionCard</code></summary><div class="d-kitnotes"><p>Card kind=&quot;version&quot; (the &quot;Ready to publish&quot; card, not the version history entry). IFS.VersionCard is a deprecated</p><p>alias until 3.0 (same props, warns once per page load).</p><p>Figma: version-card (2104:4022) — legacy (guide: &quot;can be content-card-organism&quot;).</p><p>Props: label (caption, default &quot;Ready to publish&quot;), items = [{ name, type (indicator colour, default orange), meta }] (the List slot),</p><p>secondaryAction / primaryAction = Button props incl. children (default &quot;Schedule&quot; / &quot;Publish&quot;), loading, state hover (gallery).</p><p>onClick (Figma refresh): opens the version: one real button stretched over the card (named by openLabel, default the</p><p>label), with the focus ring; the buttons sit above it. Without onClick the card has no hover or pressed fill.</p><pre class="d-code"><code>function VersionCard({ label = 'Ready to publish', items = [], secondaryAction = { children: 'Schedule' }, primaryAction = { children: 'Publish' }, loading, state, onClick, openLabel, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>Ready to publish</code></td><td>caption, default &quot;Ready to publish&quot;</td></tr><tr><td><code>items</code></td><td><code>[]</code></td><td>[{ name, type (indicator colour, default orange), meta }] (the List slot)</td></tr><tr><td><code>secondaryAction</code></td><td><code>{ children: 'Schedule' }</code></td><td>= Button props incl. children (default &quot;Schedule&quot; / &quot;Publish&quot;)</td></tr><tr><td><code>primaryAction</code></td><td><code>{ children: 'Publish' }</code></td><td>Button props incl. children (default &quot;Schedule&quot; / &quot;Publish&quot;)</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>: opens the version: one real button stretched over the card (named by openLabel, default the label), with the focus ring; the buttons sit above it.</td></tr><tr><td><code>openLabel</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.VersionCard</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function VersionCard({ label = 'Ready to publish', items = [], secondaryAction = { children: 'Schedule' }, primaryAction = { children: 'Publish' }, loading, state, onClick, openLabel, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -106,28 +155,33 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>label), with the focus ring; the buttons sit above it. Without onClick the card has no hover or pressed fill.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>With <code>onClick</code>, opening the version is one button stretched over the card, named by the caption (or <code>openLabel</code>), with the focus ring.</li>
+      <li>Publish and Schedule are their own buttons, above that one, each a tab stop.</li>
+      <li>Without <code>onClick</code> the card has no hover or pressed fill.</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/version-card.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

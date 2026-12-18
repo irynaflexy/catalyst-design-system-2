@@ -8,6 +8,7 @@ window.CATALYST_PAGE = (function () {
   const L = (p, text) => h(I.LinkButton, Object.assign({ href: '#item-12', onClick: stop }, p), text);
   const TYPES = [{ value: 'primary', label: 'Primary' }, { value: 'secondary', label: 'Secondary' }, { value: 'tertiary', label: 'Tertiary' }, { value: 'ghost', label: 'Ghost' }];
   const REASON = 'Tooltip text';
+  const ST = p => row(...TYPES.map(t => h(React.Fragment, { key: t.value }, L(Object.assign({ type: t.value }, p), t.label))));
 
   return {
     name: 'LinkButton',
@@ -42,15 +43,14 @@ window.CATALYST_PAGE = (function () {
       's-s': () => L({ size: 's' }, 'Link'),
     },
 
-    states: {
-      default: 'ghost',
-      variants: TYPES,
-      items: [
-        { name: 'Rest', text: 'The look of its type; Ghost has no fill.', render: t => L({ type: t }, 'Link') },
-        { name: 'Hover', text: 'The same hover as a button of its type.', render: t => L({ type: t, state: 'hover' }, 'Link') },
-        { name: 'Pressed', text: 'While held.', render: t => L({ type: t, state: 'pressed' }, 'Link') },
-        { name: 'Focus', text: 'One 2 px ring on the edge, keyboard only (rule 7.3).', render: t => L({ type: t, state: 'focus' }, 'Link') },
-        { name: 'Disabled', text: 'Still a link, with no address; the reason in a tooltip (rule 9.10).', render: t => L({ type: t, disabled: true, disabledReason: REASON }, 'Link') },
+    // States (page checklist, Dec 17 night): two-column rows; each row shows every type in that state
+    rows: {
+      states: [
+        { name: 'Rest', text: 'The look of its type; Ghost has no fill.', render: () => ST({}) },
+        { name: 'Hover', code: 'state="hover"', text: 'The same hover as a button of its type.', render: () => ST({ state: 'hover' }) },
+        { name: 'Pressed', code: 'state="pressed"', text: 'While held.', render: () => ST({ state: 'pressed' }) },
+        { name: 'Focus', code: 'state="focus"', text: 'One 2 px ring on the edge, keyboard only (rule 7.3).', render: () => ST({ state: 'focus' }) },
+        { name: 'Disabled', code: 'disabled disabledReason', text: 'Still a link, with no address; the reason in a tooltip (rule 9.10). No loading state: the move happens when the next page opens.', render: () => ST({ disabled: true, disabledReason: REASON }) },
       ],
     },
 

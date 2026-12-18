@@ -1,8 +1,10 @@
-/* Table page spec (Dec 11): one real table in Try it (wide: Dark above Light), named rows below. Every visual is the real kit (IFS.*). */
+/* Table page spec (Dec 11): one real table in Try it (wide: Dark above Light), named rows below. Every visual is the real kit (IFS.*).
+   Dec 17 checklist pass: two-column rows (each table scrolls sideways inside its picture), pinned anatomy, do and don't. */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
-  const full = node => h('div', { style: { inlineSize: '100%' } }, node);
+  // a table wider than its picture scrolls sideways inside it, as tables do on narrow screens (rule 3.23)
+  const full = node => h('div', { style: { inlineSize: '100%', minInlineSize: 0, overflowX: 'auto' } }, node);
   const COLS = [
     { key: 'name', title: 'Project', type: 'description', sortable: true, sortValue: r => r.name.text },
     { key: 'owner', title: 'Owner', type: 'user' },
@@ -43,7 +45,6 @@ window.CATALYST_PAGE = (function () {
   const narrow = extra => full(h(I.Table, Object.assign({ columns: COLS, rows: ROWS }, extra)));
   return {
     name: 'Table',
-    rowsWide: true,
     try: {
       render: () => full(h(I.Table, { columns: COLS, rows: ROWS, defaultSort: { key: 'cost', dir: 'desc' } })),
       code: '<IFS.Table columns={columns} rows={rows} defaultSort={{ key: "cost", dir: "desc" }} />',
@@ -54,15 +55,40 @@ window.CATALYST_PAGE = (function () {
         { name: 'Bare table', code: 'columns rows', text: 'Columns and rows only, inside a card or panel that already names it.', render: () => narrow({}) },
         { name: 'Table card', code: 'title tabs search', text: 'With its name, filter tabs and search above it.', render: () => narrow({ title: 'Projects', search: h(I.Search, { placeholder: 'Search projects' }), tabs: h(I.SegmentedControl, { size: 's', 'aria-label': 'Show', options: ['Tab 1', 'Tab 2', 'Tab 3'] }) }) },
         { name: 'Grouped', code: 'groupBy="region"', text: 'Rows under group rows that open and close.', render: () => narrow({ groupBy: 'region', defaultCollapsed: ['South'] }) },
-        { name: 'Expandable', code: 'expandable defaultExpanded={[1]}', text: 'One level of child rows in the same columns, e.g. a project and its phases. Use only where the context needs it; flat is the default (7-B).', render: () => full(h(I.Table, { columns: COLS, rows: KIDS, expandable: true, defaultExpanded: [1], expandLabel: (r, open) => `${open ? 'Hide' : 'Show'} child rows of ${r.name.text}` })) },
-        { name: 'Inline-editable', code: "columns[].editable + onCellEdit", text: 'Cells edit in place: Enter or double-click edits, Enter or leaving saves, Esc cancels; no ✓ / ✕ in the cell. The table becomes a grid you move through with the arrow keys (DD-12).', render: () => h(EditDemo) },
-        { name: 'Sticky header', code: 'stickyHeader maxHeight={200}', text: 'The header row stays put and only the rows scroll, in their own area under it. Off by default; for long tables in a fixed height (DD-9).', render: () => full(h(I.Table, { columns: COLS, rows: MANY, stickyHeader: true, maxHeight: 200 })) },
-        { name: 'More cell types', code: "type comment · in-progress · action · action-icons", text: 'Cells beyond text, user, status and number, for screens that need them (DD-11). Clicks in them never open the row.', render: () => full(h(I.Table, { columns: CELL_COLS, rows: CELL_ROWS })) },
+        { name: 'Expandable', code: 'expandable defaultExpanded={[1]}', text: 'One level of child rows in the same columns, e.g. a project and its phases. Use only where the context needs it; flat is the default.', render: () => full(h(I.Table, { columns: COLS, rows: KIDS, expandable: true, defaultExpanded: [1], expandLabel: (r, open) => `${open ? 'Hide' : 'Show'} child rows of ${r.name.text}` })) },
+        { name: 'Inline-editable', code: "columns[].editable + onCellEdit", text: 'Cells edit in place: Enter or double-click edits, Enter or leaving saves, Esc cancels; no ✓ / ✕ in the cell. The table becomes a grid you move through with the arrow keys.', render: () => h(EditDemo) },
+        { name: 'Sticky header', code: 'stickyHeader maxHeight={200}', text: 'The header row stays put and only the rows scroll, in their own area under it. Off by default; for long tables in a fixed height.', render: () => full(h(I.Table, { columns: COLS, rows: MANY, stickyHeader: true, maxHeight: 200 })) },
+        { name: 'More cell types', code: "type comment · in-progress · action · action-icons", text: 'Cells beyond text, user, status and number, for screens that need them. Clicks in them never open the row.', render: () => full(h(I.Table, { columns: CELL_COLS, rows: CELL_ROWS })) },
       ],
       states: [
         { name: 'Selected row', code: 'selectedId={2}', text: 'The row whose details are open takes the selected fill.', render: () => narrow({ selectedId: 2, onRowClick: () => {} }) },
         { name: 'Loading', code: 'loading', text: 'Skeleton cells shaped by each column type.', render: () => narrow({ loading: true, loadingRows: 3 }) },
       ],
     },
+    // Dec 17: one pinned picture of the bare table: the header parts above, the cell types below
+    anatomy: {
+      render: () => full(h(I.Table, { columns: [
+        { key: 'name', title: 'Project', type: 'description', sortable: true, sortValue: r => r.name.text },
+        { key: 'owner', title: 'Owner', type: 'user', filter: { applied: false, onClick: () => {} } },
+        { key: 'status', title: 'Status', type: 'status', hint: 'Where the project is in its approval.' },
+        { key: 'cost', title: 'Budget', type: 'number' },
+      ], rows: ROWS.slice(0, 2) })),
+      parts: [
+        { selector: '.ifs-table__th-label', at: 'text' },
+        { selector: '.ifs-table-sort' },
+        { selector: '.ifs-table-filter' },
+        { selector: '.ifs-table__hint' },
+        { selector: '.ifs-table__row--content:last-child .ifs-table__td--primary', below: true, at: 'start' },
+        { selector: '.ifs-table__row--content:last-child .ifs-table__td--user', below: true },
+        { selector: '.ifs-table__row--content:last-child .ifs-table__td--status', below: true },
+        { selector: '.ifs-table__row--content:last-child .ifs-table__td--number', below: true },
+      ],
+    },
+    dd: [
+      { kind: 'do', cap: 'Every row, narrowed with filters', why: 'Filter tabs with counts, so nothing is hidden on another page.', render: () => full(h(I.Table, { columns: [COLS[0], COLS[3]], rows: ROWS, tabs: h(I.SegmentedControl, { size: 's', 'aria-label': 'Show', options: ['All 3', 'Approved 1', 'Draft 1'] }) })) },
+      { kind: 'dont', cap: 'Pages of rows', why: 'Tables show every row; no pagination.', render: () => h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-300)', inlineSize: '100%' } }, full(h(I.Table, { columns: [COLS[0], COLS[3]], rows: ROWS.slice(0, 2) })), h(I.Pager, { page: 1, total: 5, onChange: () => {} })) },
+      { kind: 'do', cap: 'Numbers at the end of the cell', why: 'Digits line up, so amounts compare at a glance.', render: () => full(h(I.Table, { columns: [COLS[0], COLS[3]], rows: ROWS })) },
+      { kind: 'dont', cap: 'Numbers at the start', why: 'Amounts of different lengths no longer line up.', render: () => full(h(I.Table, { columns: [COLS[0], { key: 'cost', title: 'Budget', width: 120 }], rows: ROWS })) },
+    ],
   };
 })();

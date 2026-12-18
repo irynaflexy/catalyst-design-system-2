@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="drawer" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">4 · Containers and overlays</a></div>
     <h1>Drawer</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Drawer</code></span><span>Figma: drawer-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Drawer</code></span><span>Figma: drawer-organism</span></div>
     <p class="d-lead">An on-demand task or detail that slides in from the edge of the screen.</p>
     <div id="review-slot" data-component="Drawer"></div>
   </header>
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A larger task or detail on the same view, opened when needed (<a href="../kit/guide/rules.html#r-14-14">rule 14.14</a>).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Context that is always relevant: use <a href="panel.html">Panel</a>.</li><li>A short blocking task: use <a href="modal.html">Modal</a>.</li></ul></div></div>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>On the map or the canvas only: details of a node or asset, opened when needed (<a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>).</li>
+          <li>A task or detail from the edge of the screen that leaves the map or canvas in view (<a href="../kit/guide/rules.html#r-14-14">rule 14.14</a>).</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Anywhere else: use a docked <a href="panel.html">Panel</a>.</li>
+          <li>A short task people must finish or cancel first: use a <a href="modal.html">Modal</a>.</li>
+          <li>Choosing or ordering table columns: use a <a href="popover.html">Popover</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -65,10 +81,44 @@
     <h2 id="sizes">Sizes</h2>
     <div data-spec-rows="sizes"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>The floating glass, from the edge of the map or canvas.</span></li>
+        <li><span><b>Title</b><br>Names the item or task, and names the drawer for screen readers.</span></li>
+        <li><span><b>Size button</b><br>Switches small and large (<code>resizable</code>).</span></li>
+        <li><span><b>Fold button</b><br>Folds it to its header (<code>collapsible</code>).</span></li>
+        <li><span><b>Close</b><br>Closes it; hidden on a blocking drawer.</span></li>
+        <li><span><b>Content</b><br>Scrolls on its own; the header stays.</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">Optional under the header: tabs (<code>tabs</code>), a subtitle and a segmented control (<code>subtitle</code>, <code>segmented</code>). Header controls of the screen’s own go before the drawer’s buttons (<code>actions</code>).</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>A short title</b><span>The item’s name or the task, in sentence case.</span></li>
+      <li><b>Subtitle for the context</b><span>What the content belongs to, such as the project it shows.</span></li>
+    </ul>
+  </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Only on the map and the canvas. It floats one <code>--layout-float-inset</code> in from the edge, below the header and above the bottom bar (<a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>).</li>
+      <li>Small is the panel width (<code>--layout-region-panel</code>), large the large panel width (<code>--layout-region-panel-l</code>). It never fills the content area (<a href="../kit/guide/rules.html#r-3-17">rule 3.17</a>).</li>
+      <li>A drawer is not a right panel: it may open over one.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -89,8 +139,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>open</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultOpen</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onOpenChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>Header slot</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>=true / onExpandedChange (Figma Expanded, False = header only)</td></tr><tr><td><code>defaultExpanded</code></td><td><code>true</code></td><td>true / onExpandedChange (Figma Expanded, False = header only)</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td>Figma Expanded; False = header only</td></tr><tr><td><code>collapsible</code></td><td><code>true</code></td><td>show the diagonal collapse/expand button</td></tr><tr><td><code>showClose</code></td><td><code>true</code></td><td>show-button-close</td></tr><tr><td><code>dismissible</code></td><td><code>true</code></td><td>(default true, <a href="../kit/guide/rules.html#r-14-14">rule 14.14</a> &quot;blocking&quot;): false hides ✕ and collapse, and Esc and the overlay click do nothing, until the screen closes it (open=false) when the task is done.</td></tr><tr><td><code>size</code></td><td><span class="d-softer">—</span></td><td>small|large / onSizeChange</td></tr><tr><td><code>defaultSize</code></td><td><code>small</code></td><td>small|large / onSizeChange</td></tr><tr><td><code>onSizeChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>resizable</code></td><td><code>true</code></td><td>(default true) shows the second header button that switches small ↔ large. actions (node): header controls before the drawer's own buttons, as on Panel (e.g. the notification tray's &quot;Mark all as read&quot; + filter).</td></tr><tr><td><code>tabs</code></td><td><span class="d-softer">—</span></td><td>node, show-tabs</td></tr><tr><td><code>subtitle</code></td><td><span class="d-softer">—</span></td><td>+ segmented (node, show-subtitle / show-segmented-control)</td></tr><tr><td><code>segmented</code></td><td><span class="d-softer">—</span></td><td>node, show-subtitle / show-segmented-control</td></tr><tr><td><code>actions</code></td><td><span class="d-softer">—</span></td><td>(node): header controls before the drawer's own buttons, as on Panel (e.g. the notification tray's &quot;Mark all as read&quot; + filter).</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Content slot</td></tr><tr><td><code>side</code></td><td><code>right</code></td><td>right|left</td></tr><tr><td><code>overlay</code></td><td><code>none</code></td><td>none|strong|base</td></tr><tr><td><code>height</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>renders in place — gallery</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Drawer</code></summary><div class="d-kitnotes"><p>Figma: drawer-organism (4394:21241)</p><p>Props: open / defaultOpen / onOpenChange, title (Header slot), expanded / defaultExpanded=true / onExpandedChange</p><p>(Figma Expanded, False = header only), collapsible (show the diagonal collapse/expand button),</p><p>showClose (show-button-close), tabs (node, show-tabs), subtitle + segmented (node, show-subtitle /</p><p>show-segmented-control), children (Content slot), side right|left, overlay none|strong|base,</p><p>height, inline (renders in place — gallery). Esc closes.</p><p>dismissible (default true, <a href="../kit/guide/rules.html#r-14-14">rule 14.14</a> &quot;blocking&quot;): false hides ✕ and collapse, and Esc and the overlay click do nothing, until the</p><p>screen closes it (open=false) when the task is done.</p><p>Three states (SF-U1, the same logic as the Cooper chat, orb → small → large): folded (expanded=false: header only), small</p><p>(today's width, --layout-region-panel 380) and large (the large panel width, --layout-region-panel-l 600). size / defaultSize small|large /</p><p>onSizeChange; resizable (default true) shows the second header button that switches small ↔ large.</p><p>actions (node): header controls before the drawer's own buttons, as on Panel (e.g. the notification tray's &quot;Mark all as read&quot; + filter).</p><pre class="d-code"><code>function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true, dismissible = true, size, defaultSize = 'small', onSizeChange, resizable = true, tabs, subtitle, segmented, actions, children, side = 'right', overlay = 'none', height, inline, className, style })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>open</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>defaultOpen</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onOpenChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>Header slot</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>=true / onExpandedChange</td></tr><tr><td><code>defaultExpanded</code></td><td><code>true</code></td><td>true / onExpandedChange</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td>Figma Expanded; False = header only</td></tr><tr><td><code>collapsible</code></td><td><code>true</code></td><td>show the diagonal collapse/expand button</td></tr><tr><td><code>showClose</code></td><td><code>true</code></td><td>show-button-close</td></tr><tr><td><code>dismissible</code></td><td><code>true</code></td><td>(default true, <a href="../kit/guide/rules.html#r-14-14">rule 14.14</a> &quot;blocking&quot;): false hides ✕ and collapse, and Esc and the overlay click do nothing, until the screen closes it (open=false) when the task is done.</td></tr><tr><td><code>size</code></td><td><span class="d-softer">—</span></td><td>small|large / onSizeChange</td></tr><tr><td><code>defaultSize</code></td><td><code>small</code></td><td>small|large / onSizeChange</td></tr><tr><td><code>onSizeChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>resizable</code></td><td><code>true</code></td><td>(default true) shows the second header button that switches small ↔ large. actions (node): header controls before the drawer's own buttons, as on Panel (e.g. the notification tray's &quot;Mark all as read&quot; + filter).</td></tr><tr><td><code>tabs</code></td><td><span class="d-softer">—</span></td><td>node, show-tabs</td></tr><tr><td><code>subtitle</code></td><td><span class="d-softer">—</span></td><td>+ segmented (node, show-subtitle / show-segmented-control)</td></tr><tr><td><code>segmented</code></td><td><span class="d-softer">—</span></td><td>node, show-subtitle / show-segmented-control</td></tr><tr><td><code>actions</code></td><td><span class="d-softer">—</span></td><td>(node): header controls before the drawer's own buttons, as on Panel (e.g. the notification tray's &quot;Mark all as read&quot; + filter).</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Content slot</td></tr><tr><td><code>side</code></td><td><code>right</code></td><td>right|left</td></tr><tr><td><code>overlay</code></td><td><code>none</code></td><td>none|strong|base</td></tr><tr><td><code>height</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>renders in place — gallery</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.Drawer</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true, dismissible = true, size, defaultSize = 'small', onSizeChange, resizable = true, tabs, subtitle, segmented, actions, children, side = 'right', overlay = 'none', height, inline, className, style })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -103,28 +156,34 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>Esc closes it and focus returns to the trigger (<a href="../kit/guide/rules.html#r-9-6">rule 9.6</a>).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>On open, focus moves to its first field, or to its title when it has none, never to ✕; on close it goes back to the trigger (<a href="../kit/guide/rules.html#r-9-17">rule 9.17</a>).</li>
+      <li>Esc closes it, unless it is blocking.</li>
+      <li>A drawer with a scrim traps Tab and makes the rest of the page inert; one without a scrim doesn’t (<a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>).</li>
+      <li>Its header buttons are real buttons, each with a name.</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/drawer.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

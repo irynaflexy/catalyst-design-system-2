@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="truncate" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,14 +38,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#data-display">6 · Data display</a></div>
     <h1>Truncate</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Truncate</code></span></div>
-    <p class="d-lead">The one shared truncation (CO-10 A, <a href="../kit/guide/rules.html#r-2-12">rule 2.12</a>): one line, &quot;…&quot; (<code>.t-truncate</code>), and while the text is cut the kit <code>Tooltip</code> shows the full text on hover and keyboard focus.</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Truncate</code></span></div>
+    <p class="d-lead">The one shared way to cut text: one line ending in “…”, with the full text in a tooltip while it is cut.</p>
     <div id="review-slot" data-component="Truncate"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <p class="d-soft">No live demo yet: the kit gallery has no example for this part. The props and notes in the Code tab still apply.</p>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
     
   </section>
 
@@ -55,7 +55,27 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>The one shared truncation (CO-10 A, <a href="../kit/guide/rules.html#r-2-12">rule 2.12</a>): one line, &quot;…&quot; (<code>.t-truncate</code>), and while the text is cut the kit <a href="tooltip.html">Tooltip</a> shows the full text on hover and keyboard focus. Titles, names, labels and cells only; never a number, status or error. <code>focusable={false}</code> inside a control (the control's focus passes <code>active</code>).</li></ul></div></div>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Titles, names, labels and table cells that can be longer than their space.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Numbers, statuses and error messages: the layout changes instead (<a href="../kit/guide/rules.html#r-2-12">rule 2.12</a>).</li>
+          <li>Buttons, tabs, navigation and menu items: they wrap instead.</li>
+          <li>IDs and file names: cut in the middle with <code>TruncatedText mode="middle"</code>.</li>
+          <li>Reading text: it wraps at about 75 characters.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft cp-na">One look: Truncate has no variants.</p>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -63,16 +83,47 @@
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-    <p class="d-soft cp-na">No interactive states: it only shows content.</p>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Text</b><br>One line, cut at the end with “…”.</span></li>
+        <li><span><b>Tooltip</b><br>The full text, on hover and keyboard focus, only while the text is cut.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Write it short first</b><span>Truncation is the fallback. A shorter title is better than a cut one.</span></li>
+      <li><b>One “…” character</b><span>The kit adds it; never type three dots (<a href="../kit/guide/rules.html#r-8-40">rule 8.40</a>).</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Wherever a title, name, label or cell has a fixed width: a table cell, a card title, a panel header.</li>
+      <li>Inside a button or link, pass <code>focusable={false}</code>: the control takes the focus, and passes <code>active</code> so the tooltip still shows.</li>
+    </ul>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">An ID or a file name, where the end matters.</td><td data-label="Use"><code>TruncatedText mode="middle"</code></td></tr>
+        <tr><td data-label="When">A short tip about a control, not cut text.</td><td data-label="Use"><a href="tooltip.html">Tooltip</a></td></tr>
+        <tr><td data-label="When">A title, name, label or cell longer than its space.</td><td data-label="Use"><b>Truncate</b></td></tr>
+      </tbody>
+    </table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -83,13 +134,16 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit gallery has no example for this part yet. Use <code>IFS.Truncate</code> with the props below.</p>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>text</td></tr><tr><td><code>as</code></td><td><code>span</code></td><td>default 'span'</td></tr><tr><td><code>focusable</code></td><td><code>true</code></td><td>default true: a cut text that is not inside a control takes focus so the tooltip is reachable by keyboard; pass false inside a button or link</td></tr><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td>show the tooltip now, e.g. while the host control has keyboard focus</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Truncate</code></summary><div class="d-kitnotes"><p>Truncate (CO-10 A): the one shared truncation: one line, &quot;…&quot; (.t-truncate), and while the text is cut the kit Tooltip shows</p><p>the full text on hover and on keyboard focus. Only for titles, names, labels and cells: never truncate a number, a status or an error</p><p>(<a href="../kit/guide/rules.html#r-2-12">rule 2.12</a>). Props: children (text), as (default 'span'), focusable (default true: a cut text that is not inside a control takes focus so</p><p>the tooltip is reachable by keyboard; pass false inside a button or link), active (show the tooltip now, e.g. while the host control has</p><p>keyboard focus), className,...rest.</p><pre class="d-code"><code>function Truncate({ children, as: Tag = 'span', focusable = true, active, className, ...rest })</code></pre></div></details>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.Truncate</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Truncate({ children, as: Tag = 'span', focusable = true, active, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -102,27 +156,33 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>the full text on hover and on keyboard focus. Only for titles, names, labels and cells: never truncate a number, a status or an error</li><li>(<a href="../kit/guide/rules.html#r-2-12">rule 2.12</a>). Props: children (text), as (default 'span'), focusable (default true: a cut text that is not inside a control takes focus so</li><li>the tooltip is reachable by keyboard; pass false inside a button or link), active (show the tooltip now, e.g. while the host control has</li><li>keyboard focus), className,...rest.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>While the text is cut and not inside a control, it takes focus, so keyboard users can open the tooltip.</li>
+      <li>The tooltip shows on hover and keyboard focus and is never the only copy of the text: screen readers read the whole text.</li>
+      <li>Inside a button or link, the control keeps the one tab stop (<code>focusable={false}</code>) and shows the tooltip with <code>active</code>.</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
+<script src="../assets/../data/pages/truncate.js"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

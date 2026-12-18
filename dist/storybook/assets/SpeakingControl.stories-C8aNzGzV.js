@@ -1,4 +1,0 @@
-import{I as a}from"./patterns-cooper-CJjUKgaL.js";import{I as s}from"./theme-light-OCx87umI.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=a.find(n=>n.name==="SpeakingControl"),S={title:"More components/Cooper/SpeakingControl",component:s.SpeakingControl,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** speaking-control-molecule [patterns] (67:108505)"}}}},e={name:"All variants & states",render:()=>i.render()};var o,r,t;e.parameters={...e.parameters,docs:{...(o=e.parameters)==null?void 0:o.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(t=(r=e.parameters)==null?void 0:r.docs)==null?void 0:t.source}}};const u=["AllVariants"];export{e as AllVariants,u as __namedExportsOrder,S as default};

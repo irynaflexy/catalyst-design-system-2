@@ -15,3 +15,16 @@
 .d-proto__bar { display: flex; align-items: center; gap: var(--space-300); }
 .d-proto__bar .ifs-button { margin-inline-start: auto; }
 .d-proto__frame { display: block; width: 100%; height: 40rem; border: var(--border-width-default) solid var(--color-border-soft); border-radius: var(--radius-card); background: var(--color-surface-page); }
+
+/* Dec 17 night (owner): pattern pages in the component page layout. Try it is the prototype; the anatomy picture is the pattern at
+   real size (no 2× zoom as on component pages); a wide picture takes the whole row with the parts list under it. */
+.d-pat-try .d-proto__frame { margin-block-start: var(--space-300); }
+.cp-anat--pattern .cp-anat__zoom { zoom: 1; }
+.cp-anat--pattern .cp-anat__stage { display: flex; align-items: center; justify-content: center; padding: var(--space-600); min-block-size: 0; }
+.cp-anat--pattern:has(.cp-anat__stage--wide) { grid-template-columns: minmax(0, 1fr); }
+.cp-anat--pattern .cp-anat__stage { position: relative; }
+/* the numbered mark on each anatomy part: centred on the part's start edge, the same disc as the component pages' pins */
+.d-pat-mark { position: absolute; display: grid; place-items: center; inline-size: var(--size-control-xs); block-size: var(--size-control-xs); transform: translate(-50%, -50%); border-radius: var(--radius-full); background: var(--color-background-info); color: var(--color-text); font: var(--font-label-s-medium); pointer-events: none; z-index: 1; }
+[dir="rtl"] .d-pat-mark { transform: translate(50%, -50%); }
+.d-pairs + .d-pairs { margin-block-start: var(--space-400); }
+.d-pairs + h3 { margin-block-start: var(--space-600); }

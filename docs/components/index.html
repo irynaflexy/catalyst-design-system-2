@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/overview.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/overview.css?v=202612180514">
 </head>
 <body data-root="../" data-page="components" data-section="components" data-overview="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -44,7 +44,7 @@
 
   <section class="d-section" aria-labelledby="all">
     <h2 id="all">All components</h2>
-    <div class="d-filter" id="comp-filter" data-core="76"></div>
+    <div class="d-filter" id="comp-filter" data-core="79"></div>
     
     <section class="d-group" aria-labelledby="actions" data-group="1">
       <div class="d-group__head"><h3 id="actions">Actions</h3><span class="d-softer">5</span></div>
@@ -206,11 +206,15 @@
       </ul>
     </section>
     <section class="d-group" aria-labelledby="containers" data-group="5">
-      <div class="d-group__head"><h3 id="containers">Containers and overlays</h3><span class="d-softer">7</span></div>
+      <div class="d-group__head"><h3 id="containers">Containers and overlays</h3><span class="d-softer">10</span></div>
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="Card"><a class="d-comp__link" href="card.html">
         <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">Card</b><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span></span><span class="d-comp__purpose">Every content card (content, selectable, settings, link, media, rule 14.8); vary it with props.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Card"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="StatCard"><a class="d-comp__link" href="stat-card.html">
+        <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">Stat card</b><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span></span><span class="d-comp__purpose">One key metric, or a row of them: title + value + optional trend or badge; compare for from → to.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="StatCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="Panel"><a class="d-comp__link" href="panel.html">
         <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">Panel</b><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span></span><span class="d-comp__purpose">Always-relevant side context, docked in the layout next to the page.</span></span>
@@ -235,6 +239,14 @@
       <li class="d-comp" data-name="FloatingBar"><a class="d-comp__link" href="floating-bar.html">
         <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">Floating bar</b><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span></span><span class="d-comp__purpose">Contextual action bar, top-centre, shown while something is selected on the map: what is selected + actions (the alternative is Secondary M, then one Primary M, SF-U3, rule 14.2) + ✕ to clear.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="FloatingBar"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="FileCard"><a class="d-comp__link" href="file-card.html">
+        <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">File card</b><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span></span><span class="d-comp__purpose">An uploaded document.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="FileCard"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="NotificationCard"><a class="d-comp__link" href="notification-card.html">
+        <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">Notification card</b><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span></span><span class="d-comp__purpose">One notification in the notification tray.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="NotificationCard"></span></span>
       </a></li>
       </ul>
     </section>
@@ -400,7 +412,7 @@
   <section class="d-section" aria-labelledby="more">
     <h2 id="more">Legacy</h2>
     <p class="d-soft">Legacy components stay for older screens; new screens use what their page names instead. Parts of a pattern are listed on their pattern page.</p>
-    <details class="d-more-list" id="legacy"><summary>Legacy <span class="d-softer">17</span></summary><ul class="d-comp-grid d-comp-grid--compact">
+    <details class="d-more-list" id="legacy"><summary>Legacy <span class="d-softer">15</span></summary><ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="MapBar"><a class="d-comp__link" href="map-bar.html">
         <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">Map bar</b><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span></span><span class="d-comp__purpose">The bar at the bottom of the Explore map: the Cooper button and prompts.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="MapBar"></span></span>
@@ -409,25 +421,17 @@
         <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">Content card</b><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span></span><span class="d-comp__purpose">Every content card (content, selectable, settings, link, media, rule 14.8); vary it with props.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ContentCard"></span></span>
       </a></li>
-      <li class="d-comp" data-name="StatCard"><a class="d-comp__link" href="stat-card.html">
-        <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">Stat card</b><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span></span><span class="d-comp__purpose">One key metric, or a row of them: title + value + optional trend or badge; compare for from → to.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="StatCard"></span></span>
+      <li class="d-comp" data-name="HomeRowCard"><a class="d-comp__link" href="home-row-card.html">
+        <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">Home row card</b><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span></span><span class="d-comp__purpose">A ranked row on the Home page: a decision or work item with its metrics.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="HomeRowCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="UserCard"><a class="d-comp__link" href="user-card.html">
         <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">User card</b><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span></span><span class="d-comp__purpose">A person on a record, such as an owner or an assignee.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="UserCard"></span></span>
       </a></li>
-      <li class="d-comp" data-name="FileCard"><a class="d-comp__link" href="file-card.html">
-        <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">File card</b><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span></span><span class="d-comp__purpose">An uploaded document.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="FileCard"></span></span>
-      </a></li>
       <li class="d-comp" data-name="VersionCard"><a class="d-comp__link" href="version-card.html">
         <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">Version card</b><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span></span><span class="d-comp__purpose">A version entry with change list (the &quot;Ready to publish&quot; card with Publish / Schedule, the version history entry is part of Timeline's Version history preset).</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="VersionCard"></span></span>
-      </a></li>
-      <li class="d-comp" data-name="NotificationCard"><a class="d-comp__link" href="notification-card.html">
-        <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">Notification card</b><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span></span><span class="d-comp__purpose">One notification in the notification tray.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="NotificationCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="AreaChart"><a class="d-comp__link" href="area-chart.html">
         <span class="d-comp__text"><span class="d-comp__title"><b class="d-comp__name">Area chart</b><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span></span><span class="d-comp__purpose">AreaChart: deprecated alias of LineChart area (CN-2 B, until 3.0, warns once).</span></span>
@@ -470,21 +474,21 @@
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Collaborator"></span></span>
       </a></li></ul></details>
   </section>
-  <footer class="d-foot"><div>Generated from the kit 2.1.2 (<code>dist/api.md</code>, <code>guide/components.md</code>, the gallery). Groups follow the component review.</div></footer>
+  <footer class="d-foot"><div>Generated from the kit 2.1.3 (<code>dist/api.md</code>, <code>guide/components.md</code>, the gallery). Groups follow the component review.</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/frame.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
-<script src="../assets/overview.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/frame.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
+<script src="../assets/overview.js?v=202612180514"></script>
 </body>
 </html>

@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="user-card" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#legacy">6 · Data display</a></div>
     <h1>User card</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.UserCard</code></span><span>Figma: user-card — a specific card for a person on an item.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.UserCard</code></span><span>Figma: user-card — a specific card for a person on an item.</span></div>
     <p class="d-lead">A person on a record, such as an owner or an assignee.</p>
     <div id="review-slot" data-component="UserCard"></div>
   </header>
@@ -55,33 +55,40 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>An assigned person / owner. The badge follows <code>type</code> by default: &quot;Assigned&quot; / &quot;Owner&quot;. With <code>onClick</code> the open action is one button stretched over the card, Edit its sibling. <code>draggable</code> and / or <code>onMove</code> / <code>onMoveEnd</code> make the handle a &quot;Move {name}&quot; button with the keyboard move (Space, arrows, Space, Esc, announced). No Edit button without <code>onEdit</code> and no drag grip without <code>draggable</code> / <code>onMove</code> (CARD-USER fix).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>A row about one person (collaborators, assignees): use <a href="../patterns/collaboration.html#part-collaborator-row">CollaboratorRow</a>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><b>Deprecated</b> (USER-CARD, works until 3.0, warns once): no Figma file, handover or pattern uses it. A row about one person is <a href="../patterns/collaboration.html#part-collaborator-row">CollaboratorRow</a>.</li></ul>
+<p class="d-soft"><b>Deprecated.</b> No screen or pattern uses it: a row about one person is a collaborator row. Use <a href="collaborator-row.html">CollaboratorRow</a> instead. <code>IFS.UserCard</code> still works until version 3.0 and warns once per page load.</p>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
+<p class="d-soft">Deprecated, so no variants are shown here. Use <a href="collaborator-row.html#variants">CollaboratorRow</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
-    <p class="d-soft cp-na">One size: User card has no <code>size</code> prop.</p>
+<p class="d-soft">Deprecated, so no sizes are shown here. Use <a href="collaborator-row.html#sizes">CollaboratorRow</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
+<p class="d-soft">Deprecated: this page has no states to show. Use <a href="collaborator-row.html#states">CollaboratorRow</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<p class="d-soft">Use <a href="collaborator-row.html#anatomy">CollaboratorRow</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<p class="d-soft">The same as <a href="collaborator-row.html#do-and-dont">CollaboratorRow</a>: use it instead.</p>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <p class="d-soft">Use <a href="collaborator-row.html#formatting">CollaboratorRow</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<p class="d-soft">Use <a href="collaborator-row.html#placement">CollaboratorRow</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
-<p class="d-soft">User card has close neighbours. Find the line that fits.</p>
-    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">A row about one person (collaborators, assignees).</td><td data-label="Use"><a href="../patterns/collaboration.html#part-collaborator-row">CollaboratorRow</a></td></tr></tbody></table></div>
+<p class="d-soft">Use <a href="collaborator-row.html">CollaboratorRow</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -97,8 +104,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>assigned</code></td><td>assigned|owner</td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>position</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props (default Black M)</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>label; default follows type: &quot;Assigned&quot; / &quot;Owner&quot;, CD-12; null hides it</td></tr><tr><td><code>date</code></td><td><span class="d-softer">—</span></td><td>under the badge</td></tr><tr><td><code>checked</code></td><td><span class="d-softer">—</span></td><td>show-checkmark-icon</td></tr><tr><td><code>onEdit</code></td><td><span class="d-softer">—</span></td><td>assigned: edit icon-button; none without it, CARD-USER fix, owner Dec 17</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>the open action is one real button stretched over the card; Edit is its sibling, not inside it.</td></tr><tr><td><code>draggable</code></td><td><span class="d-softer">—</span></td><td>(assigned, HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button (no handle without them, CARD-USER fix) (&quot;Move {name}&quot;): Space picks it up, arrows move, Space drops, Esc cancels</td></tr><tr><td><code>onMove</code></td><td><span class="d-softer">—</span></td><td>make the drag handle a button (no handle without them, CARD-USER fix) (&quot;Move {name}&quot;): Space picks it up, arrows move, Space drops, Esc cancels</td></tr><tr><td><code>onMoveEnd</code></td><td><span class="d-softer">—</span></td><td>make the drag handle a button (no handle without them, CARD-USER fix) (&quot;Move {name}&quot;): Space picks it up, arrows move, Space drops, Esc cancels</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.UserCard</code></summary><div class="d-kitnotes"><p>Figma: user-card (1440:5059) — a specific card for a person on an item.</p><p>Deprecated (USER-CARD, until 3.0, warns once): no Figma file, handover or pattern uses it. A row about one person is</p><p>IFS.CollaboratorRow.</p><p>Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label; default follows type: &quot;Assigned&quot; /</p><p>&quot;Owner&quot;, CD-12; null hides it), date, checked (show-checkmark-icon), onEdit (assigned: edit icon-button, none without it, CARD-USER fix),</p><p>loading, state hover|drag|focus (gallery), onClick.</p><p>CD-11 (Figma refresh): with onClick the open action is one real button stretched over the card; Edit is its sibling, not inside it.</p><p>CD-10: draggable (assigned, HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button (no handle without them, CARD-USER fix) (&quot;Move {name}&quot;): Space picks it up,</p><p>arrows move, Space drops, Esc cancels, announced (IFS.useCardMove, onMove({ col, row }), onMoveEnd({ col, row, cancelled })).</p><pre class="d-code"><code>function UserCard({ type = 'assigned', name, position, avatar, badge, date, checked, onEdit, loading, state, onClick, draggable, onMove, onMoveEnd, className, style, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>assigned</code></td><td>assigned|owner</td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>position</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props (default Black M)</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>label; default follows type: &quot;Assigned&quot; / &quot;Owner&quot;, CD-12; null hides it</td></tr><tr><td><code>date</code></td><td><span class="d-softer">—</span></td><td>under the badge</td></tr><tr><td><code>checked</code></td><td><span class="d-softer">—</span></td><td>show-checkmark-icon</td></tr><tr><td><code>onEdit</code></td><td><span class="d-softer">—</span></td><td>assigned: edit icon-button; none without it, CARD-USER fix</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>the open action is one real button stretched over the card; Edit is its sibling, not inside it.</td></tr><tr><td><code>draggable</code></td><td><span class="d-softer">—</span></td><td>(assigned, HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button (no handle without them, CARD-USER fix) (&quot;Move {name}&quot;): Space picks it up, arrows move, Space drops, Esc cancels</td></tr><tr><td><code>onMove</code></td><td><span class="d-softer">—</span></td><td>make the drag handle a button (no handle without them, CARD-USER fix) (&quot;Move {name}&quot;): Space picks it up, arrows move, Space drops, Esc cancels</td></tr><tr><td><code>onMoveEnd</code></td><td><span class="d-softer">—</span></td><td>make the drag handle a button (no handle without them, CARD-USER fix) (&quot;Move {name}&quot;): Space picks it up, arrows move, Space drops, Esc cancels</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.UserCard</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function UserCard({ type = 'assigned', name, position, avatar, badge, date, checked, onEdit, loading, state, onClick, draggable, onMove, onMoveEnd, className, style, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -111,28 +121,28 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>loading, state hover|drag|focus (gallery), onClick.</li><li>arrows move, Space drops, Esc cancels, announced (IFS.useCardMove, onMove({ col, row }), onMoveEnd({ col, row, cancelled })).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<p class="d-soft">Use <a href="collaborator-row.html#accessibility">CollaboratorRow</a>, which replaces it.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/user-card.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

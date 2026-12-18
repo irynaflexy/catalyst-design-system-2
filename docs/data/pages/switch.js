@@ -29,5 +29,21 @@ window.CATALYST_PAGE = (function () {
         { name: 'Disabled', code: 'disabled', text: 'Shown but not changeable.', render: () => sw({ disabled: true }, 'Label') },
       ],
     },
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => h('div', { style: { inlineSize: '9rem' } }, sw({ defaultChecked: true, description: 'Description', tabIndex: -1 }, 'Label')),
+      parts: [
+        { selector: '.ifs-switch-row__label', at: 'start' },
+        { selector: '.ifs-switch' },
+        { selector: '.ifs-switch__knob', below: true },
+        { selector: '.ifs-switch-row__desc', below: true, at: 'start' },
+      ],
+    },
+    dd: [
+      { kind: 'do', cap: 'A positive label', why: 'On means the setting is on (rule 8.68).', render: () => h('div', { style: { inlineSize: '100%', maxInlineSize: '16rem' } }, sw({ defaultChecked: true }, 'Show forecasts')) },
+      { kind: 'dont', cap: 'A negative label', why: 'On for “hide” makes people think twice.', render: () => h('div', { style: { inlineSize: '100%', maxInlineSize: '16rem' } }, sw({ defaultChecked: true }, 'Hide forecasts')) },
+      { kind: 'do', cap: 'A setting that applies at once', why: 'The change happens when the switch moves; there is no Save.', render: () => h('div', { style: { inlineSize: '100%', maxInlineSize: '16rem' } }, sw({ defaultChecked: true }, 'Label')) },
+      { kind: 'dont', cap: 'A switch in a form with Save', why: 'An option that waits for Save is a checkbox.', render: () => h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-300)', inlineSize: '100%', maxInlineSize: '16rem' } }, sw({ defaultChecked: true }, 'Label'), h('div', null, h(I.Button, { type: 'primary' }, 'Save'))) },
+    ],
   };
 })();

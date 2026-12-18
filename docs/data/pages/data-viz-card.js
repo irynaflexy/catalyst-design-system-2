@@ -11,7 +11,6 @@ window.CATALYST_PAGE = (function () {
   const card = extra => fill(h(I.DataVizCard, { title: 'Spend by year', movable: false, ...extra }, split));
   return {
     name: 'Data viz card',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.DataVizCard, { variant: 'chart', title: 'Spend by year', subtitle: 'All projects, approved and planned', onCooper: () => {} }, chart('Spend by year'))),
@@ -33,6 +32,28 @@ window.CATALYST_PAGE = (function () {
         { name: 'Cooper', code: 'state="cooper"', text: 'While Cooper is working on the card.', render: () => card({ state: 'cooper' }) },
       ],
     },
+    // Page fix Dec 17: one pinned anatomy of a chart card (hover shows the drag handle and the hover actions)
+    anatomy: {
+      render: () => h('div', { style: { inlineSize: '46rem' } }, h(I.DataVizCard, { variant: 'chart', state: 'hover', title: 'Planned spend by fiscal year', subtitle: 'All projects, approved and planned', movable: true,
+        header: { segments: ['Year', 'Quarter'], defaultSegmentValue: 'Year' }, onViewChange: () => {}, view: 'chart', onCooper: () => {}, onEditWithCooper: () => {} }, chart('Planned spend by fiscal year', { references: [{ value: 55e6, label: 'Budget cap' }] }))),
+      parts: [
+        { selector: '.ifs-dv-header__drag' },
+        { selector: '.ifs-dv-header__title' },
+        { selector: '.ifs-dv-header__subtitle', below: true },
+        { selector: '.ifs-dv-header .ifs-segmented:not(.ifs-dv-header__view)' },
+        { selector: '.ifs-dv-header__hover' },
+        { selector: '.ifs-dv-header__view' },
+        { selector: '.ifs-ev' },
+        { selector: '.ifs-dv-card__body', below: true, at: 'start' },
+        { selector: '.ifs-dv-card__legend', below: true },
+      ],
+    },
+    dd: [
+      { kind: 'do', cap: 'The chart card on its own', why: 'It carries its own title, description and actions.', render: () => fill(h(I.DataVizCard, { variant: 'chart', title: 'Spend by year', movable: false }, chart('Spend by year'))) },
+      { kind: 'dont', cap: 'A chart card inside another card', why: 'Two titles and two edges for one chart (rule 10.14).', render: () => fill(h(I.Card, { title: 'Dashboard', bottom: h(I.DataVizCard, { variant: 'chart', title: 'Spend by year', movable: false }, chart('Spend by year')) })) },
+      { kind: 'do', cap: 'A title that names the measure', why: 'People find the chart they need by its title.', render: () => fill(h(I.DataVizCard, { variant: 'chart', title: 'Spend by year', movable: false }, chart('Spend by year'))) },
+      { kind: 'dont', cap: 'A title that names the chart type', why: '“Column chart” says nothing about the data.', render: () => fill(h(I.DataVizCard, { variant: 'chart', title: 'Column chart', movable: false }, chart('Column chart'))) },
+    ],
     parts: {
       DataVizHeader: {
         code: '<IFS.DataVizHeader title="Spend by year" segments={[\'Year\', \'Quarter\']} />',

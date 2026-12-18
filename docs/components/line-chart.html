@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="line-chart" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,8 +38,8 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">7 · Data visualisation</a> · <a class="d-anchor" href="charts.html">Charts</a></div>
     <h1>Line chart</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.LineChart</code></span><span>Figma: chart-line — change over time; every line solid in its series colour</span></div>
-    <p class="d-lead">Change over time — spend/burn tracking, actual vs forecast (every line solid, forecast is unmarked, <a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>), trend and rate of change.</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.LineChart</code></span><span>Figma: chart-line — change over time; every line solid in its series colour</span></div>
+    <p class="d-lead">Lines that show change over time, such as spend against plan.</p>
     <div id="review-slot" data-component="LineChart"></div>
   </header>
 
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Change over time — spend/burn tracking, actual vs forecast (every line solid, forecast is unmarked, <a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>), trend and rate of change. <code>endLabels</code> (default on) names each line at its end; when the names collide or don't fit, a vertical legend sits on the end side of the plot (line / dashed swatches), in the order the lines end (top line first), or below when that would leave the plot under half the card (DV-N2); no points by default (<code>series.points</code>), and on hover every line shows its point at the hovered position; the tooltip lists the series by value at the hovered point, highest first. Every line up to 12 has its own colour (keep it to 8: guidance); the 13th and later grey with one &quot;Other&quot; entry. Missing values: the line breaks at a gap, a lone value is a dot, the tooltip says &quot;No data&quot;; <code>connectGaps</code> joins across with a dotted bridge (<a href="../kit/guide/rules.html#r-10-10">rule 10.10</a>). <code>forecastFrom</code> (the last actual point, index or label) draws a &quot;Today&quot; line there and a faint &quot;Actual&quot; zone behind the past points; the tooltip says &quot;Actual&quot; and the table marks those rows &quot;(actual)&quot; (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>, <code>actualLabel</code>, <code>todayLabel</code>, <code>actualSuffix</code> change the words). <code>plan: true</code> on a series draws it as a thin 1 px line in the strong neutral (<code>--color-text</code>), with a line key; <code>dashed</code> draws a dashed line: the person's choice, solid by default; the kit never assigns a dash or a meaning to it (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>). <code>curve</code> (DV-U3): <code>&quot;straight&quot;</code> (default, period data, a straight segment never invents values) or <code>&quot;smooth&quot;</code> (a monotone curve along x that never overshoots a point, only for a continuous trend, never period totals, <a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>); the dotted <code>connectGaps</code> bridge stays straight. A KPI headline (Figma draws a big number above the plot) is screen content: the chart <code>subtitle</code> or a <code>Card kind=&quot;stat&quot;</code> beside it, not a chart part (DV-U2).</li><li>Cumulative volume over time; zero-based; names at the line ends, or a vertical legend on the end side when they collide (square swatches). Gaps, <code>connectGaps</code>, <code>forecastFrom</code>, <code>plan</code> series (a line, no fill), <code>references</code> and <code>curve</code> (straight by default, <code>smooth</code> for a continuous trend, DV-U3) as <a href="line-chart.html">LineChart</a> (the fill breaks at a gap).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>area</code> on <a href="line-chart.html">LineChart</a> (CN-2 B). <a href="area-chart.html">AreaChart</a> is a deprecated alias until 3.0 (warns once).</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list d-soft">
+      <li>Change over time: the trend and how fast it moves.</li>
+      <li>Actual against forecast or plan over the same periods.</li>
+      <li>Volume that adds up over time: turn on <code>area</code>.</li>
+    </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list d-soft">
+      <li>A few totals to compare: use a <a href="column-chart.html">Column chart</a>.</li>
+      <li>Parts of a total: use a <a href="stacked-column-chart.html">Stacked column chart</a>.</li>
+    </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,24 +87,68 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-
-    <div class="cp-anat cp-anat--kit">
-      <div class="cp-anat__pics" data-kit-anatomy="{&quot;root&quot;:&quot;.ifs-dv-card&quot;,&quot;parts&quot;:[{&quot;name&quot;:&quot;Title&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__title&quot;,&quot;text&quot;:&quot;The chart’s name in the card header. Its controls sit at the end of the header.&quot;},{&quot;name&quot;:&quot;Plot area&quot;,&quot;sel&quot;:&quot;.ifs-chart__plot&quot;,&quot;text&quot;:&quot;Where the data is drawn: the marks, gridlines and baseline.&quot;},{&quot;name&quot;:&quot;Axes&quot;,&quot;sel&quot;:&quot;.ifs-chart__axis&quot;,&quot;text&quot;:&quot;The category and value labels along the plot.&quot;},{&quot;name&quot;:&quot;Legend&quot;,&quot;sel&quot;:&quot;.ifs-dv-legend&quot;,&quot;text&quot;:&quot;Names each series with its data-viz colour.&quot;},{&quot;name&quot;:&quot;Tooltip&quot;,&quot;sel&quot;:&quot;.ifs-dv-tooltip&quot;,&quot;own&quot;:true,&quot;text&quot;:&quot;The values at the pointer or keyboard focus.&quot;},{&quot;name&quot;:&quot;Loading and empty state&quot;,&quot;sel&quot;:&quot;.ifs-chart--loading, .ifs-chart--empty&quot;,&quot;own&quot;:true,&quot;text&quot;:&quot;While the data loads, a skeleton in the plot’s place; with no data, an empty state.&quot;}]}" data-gallery="charts.jsx" data-index="13" aria-hidden="true"><p class="d-softer">The drawing loads with JavaScript.</p></div>
+<div class="cp-anat cp-anat--kit">
+      <div class="cp-anat__pics" data-kit-anatomy="{&quot;root&quot;:&quot;.ifs-dv-card&quot;,&quot;parts&quot;:[{&quot;name&quot;:&quot;Title&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__title&quot;,&quot;text&quot;:&quot;Names what is measured, such as Spend by year.&quot;},{&quot;name&quot;:&quot;Chart / Table switch&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__view&quot;,&quot;text&quot;:&quot;Shows the same data as a table.&quot;},{&quot;name&quot;:&quot;Plot area&quot;,&quot;sel&quot;:&quot;.ifs-chart__plot&quot;,&quot;text&quot;:&quot;Where the lines are drawn, on the value gridlines.&quot;},{&quot;name&quot;:&quot;Axes&quot;,&quot;sel&quot;:&quot;.ifs-chart__axis&quot;,&quot;text&quot;:&quot;The category and value labels along the plot.&quot;},{&quot;name&quot;:&quot;Tooltip&quot;,&quot;sel&quot;:&quot;.ifs-dv-tooltip&quot;,&quot;text&quot;:&quot;The exact values at the pointer or keyboard focus.&quot;},{&quot;name&quot;:&quot;Legend&quot;,&quot;sel&quot;:&quot;.ifs-dv-legend&quot;,&quot;text&quot;:&quot;Names at the line ends; a list beside the plot when they collide.&quot;}]}" data-gallery="charts.jsx" data-index="13" aria-hidden="true"></div>
       <ol class="cp-anat__list">
-        <li data-part="0"><span><b>Title</b><br>The chart’s name in the card header. Its controls sit at the end of the header.</span></li>
-        <li data-part="1"><span><b>Plot area</b><br>Where the data is drawn: the marks, gridlines and baseline.</span></li>
-        <li data-part="2"><span><b>Axes</b><br>The category and value labels along the plot.</span></li>
-        <li data-part="3"><span><b>Legend</b><br>Names each series with its data-viz colour.</span></li>
-        <li data-part="4"><span><b>Tooltip</b><br>The values at the pointer or keyboard focus.</span></li>
-        <li data-part="5"><span><b>Loading and empty state</b><br>While the data loads, a skeleton in the plot’s place; with no data, an empty state.</span></li>
+        <li data-part="0"><span><b>Title</b><br>Names what is measured, such as Spend by year.</span></li>
+        <li data-part="1"><span><b>Chart / Table switch</b><br>Shows the same data as a table.</span></li>
+        <li data-part="2"><span><b>Plot area</b><br>Where the lines are drawn, on the value gridlines.</span></li>
+        <li data-part="3"><span><b>Axes</b><br>The category and value labels along the plot.</span></li>
+        <li data-part="4"><span><b>Tooltip</b><br>The exact values at the pointer or keyboard focus.</span></li>
+        <li data-part="5"><span><b>Legend</b><br>Names at the line ends; a list beside the plot when they collide.</span></li>
       </ol>
     </div>
     <p class="d-softer">Drawn by the kit. A part this chart doesn’t have is left out.</p>
   </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<p class="d-soft">The same as the <a href="../foundations/dataviz.html#do-and-dont">Data visualisation foundation’s do and don’t</a>. For a line chart:</p>
+    <ul class="d-list d-soft">
+      <li>Every line is solid; a dash is the person’s choice, never a meaning (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>).</li>
+      <li>Keep to 8 lines where you can; past 12, the rest draw grey as Other (<a href="../kit/guide/rules.html#r-10-7">rule 10.7</a>).</li>
+    </ul>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Value axis</b><span>Lines may crop the value axis; areas start at zero (<a href="../kit/guide/rules.html#r-10-4">rule 10.4</a>).</span></li>
+      <li><b>Points on hover only</b><span>Lines show no points until hover, then every line shows its point (<a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>).</span></li>
+      <li><b>Gaps</b><span>A missing value breaks the line; a lone value shows as a dot (<a href="../kit/guide/rules.html#r-10-10">rule 10.10</a>).</span></li>
+      <li><b>Time axis</b><span>Time runs start to end and does not mirror in right-to-left languages (<a href="../kit/guide/rules.html#r-10-4">rule 10.4</a>).</span></li>
+    </ul>
+    <p class="d-soft">The rest as on <a href="charts.html#formatting">Charts › Formatting</a>.</p>
+  </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<p class="d-soft">Placed like every chart: in its own <a href="data-viz-card.html#placement">chart card</a> on the dashboard grid, at the default or the large height. Never inside another card (<a href="../kit/guide/rules.html#r-10-14">rule 10.14</a>).</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">Pick the chart by what the data has to show. This page is the marked row. The same list is on <a href="charts.html#how-to-choose">Charts</a>.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">One measure across a few categories or periods.</td><td data-label="Use"><a href="column-chart.html">Column chart</a></td></tr>
+        <tr><td data-label="When">How one measure is spread across ranges.</td><td data-label="Use"><a href="column-chart.html">Column chart, <code>bins</code></a></td></tr>
+        <tr><td data-label="When">Many categories, long labels or a ranking, biggest first.</td><td data-label="Use"><a href="bar-chart.html">Bar chart</a></td></tr>
+        <tr><td data-label="When">Series side by side in each category. 4 or fewer read best.</td><td data-label="Use"><a href="grouped-column-chart.html">Grouped column chart</a></td></tr>
+        <tr><td data-label="When">How a total is made up. 5 or fewer segments read best.</td><td data-label="Use"><a href="stacked-column-chart.html">Stacked column chart</a></td></tr>
+        <tr class="cp-compare__self" aria-current="page"><td data-label="When">Change over time.</td><td data-label="Use"><b>Line chart</b> <span class="cp-compare__here">This page</span></td></tr>
+        <tr><td data-label="When">Volume that adds up over time.</td><td data-label="Use"><a href="line-chart.html">Line chart, <code>area</code></a></td></tr>
+        <tr><td data-label="When">Shares of one whole, with few slices. The preferred look.</td><td data-label="Use"><a href="pie-chart.html">Pie chart, <code>donut</code></a></td></tr>
+        <tr><td data-label="When">Shares of one whole, with few slices.</td><td data-label="Use"><a href="pie-chart.html">Pie chart</a></td></tr>
+        <tr><td data-label="When">How two measures relate; clusters and outliers.</td><td data-label="Use"><a href="scatter-chart.html">Scatter chart</a></td></tr>
+        <tr><td data-label="When">Two measures, with a third as the bubble size.</td><td data-label="Use"><a href="scatter-chart.html">Scatter chart, <code>bubble</code></a></td></tr>
+        <tr><td data-label="When">One key figure against one target.</td><td data-label="Use"><a href="gauge-chart.html">Gauge chart</a></td></tr>
+        <tr><td data-label="When">How a start value becomes an end value, step by step.</td><td data-label="Use"><a href="waterfall-chart.html">Waterfall chart</a></td></tr>
+        <tr><td data-label="When">Drop-off across ordered stages.</td><td data-label="Use"><a href="funnel-chart.html">Funnel chart</a></td></tr>
+        <tr><td data-label="When">One measure across a grid, in one colour ramp.</td><td data-label="Use"><a href="heatmap-chart.html">Heatmap chart</a></td></tr>
+        <tr><td data-label="When">Distributions side by side.</td><td data-label="Use"><a href="box-plot-chart.html">Box plot chart</a></td></tr>
+        <tr><td data-label="When">Parts of a whole in groups, by area.</td><td data-label="Use"><a href="treemap-chart.html">Treemap chart</a></td></tr>
+        <tr><td data-label="When">A few options across the same criteria, on one scale.</td><td data-label="Use"><a href="radar-chart.html">Radar chart</a></td></tr>
+      </tbody>
+    </table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -105,7 +165,10 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <p class="d-soft">No props: use it as it is.</p>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.LineChart</code></summary><div class="d-kitnotes"><p>Figma: chart-line (9863:11650) — change over time; every line solid in its series colour, forecast is the default and unmarked</p><p>(<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>); optional peer band + dashed median.</p><p>Props: data = [{ label, [series.key]: number, … }], series = [{ key, label, color?, dashed?, points?, plan? }] (A34, no points by</p><p>default; points: true shows a series' points; on hover every line shows its point at the hovered position, where the tooltip reads; a lone</p><p>value still shows as a dot. plan: true = a plan line, thin 1 px in the strong neutral, never a data-viz colour, <a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>. dashed = a</p><p>dashed line: the person's choice (charts are customisable), never a meaning the kit assigns; every line is solid by default and the kit</p><p>never dashes a data line itself, <a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>), band = { low, high, mid?, label } (the peer range, <a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>: keys into data, drawn as a --color-data-viz-band band + a dashed mid line in the peer-median colour), referenceKey/referenceLabel</p><p>(dashed white line), zeroBased (default false — lines need not start at 0), endLabels (default true: each line is named at its end;</p><p>when the names collide or don't fit, a vertical legend sits on the end side of the plot instead; a legendPosition turns them off), format, tooltip, valueTicks. Every</p><p>series up to 12 has its own colour (keep it to 8 where you can: guidance); the 13th and later draw in the &quot;Other&quot; grey with one legend entry. Hover anywhere picks the nearest point; ← → move it with the keyboard.</p><p>Missing data: a missing value (null / undefined) breaks the line; a value with no neighbours is drawn as a dot so it never</p><p>disappears; the tooltip says &quot;No data&quot; there. connectGaps (default false) joins across the gap with a dotted bridge, so it never reads as data.</p><p>references = [{ value, label }] (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>: budget cap, target, threshold lines). forecastFrom (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>) = the last actual point, &quot;today&quot;</p><p>(a data index or label): a &quot;Today&quot; line stands there and a faint &quot;Actual&quot; zone lies behind the past points (only when there are points on</p><p>both sides); every line stays solid; the tooltip says &quot;Actual&quot; and the table marks those rows &quot;(actual)&quot; (actualLabel, todayLabel,</p><p>actualSuffix rename the words, <a href="../kit/guide/rules.html#r-11-8">rule 11.8</a>).</p><p>curve (DV-U3) 'straight' (default: period data, straight segments never invent values between points) | 'smooth' (monotone</p><p>cubic along x, never overshooting a point: for continuous trends, not period totals). It shapes the lines, the area fill, the peer band and</p><p>the reference line; a dotted connectGaps bridge stays straight. LineChart area takes it too.</p><p>area (CN-2 B, was AreaChart, Figma chart-area 9863:12167): cumulative volume over time; zero-based; each series' fill fades</p><p>from 45% to 0 of its colour.</p><p>A KPI headline above the chart (Figma draws one, DV-U2) is screen content: the chart's subtitle or a StatCard, not a chart part.</p><pre class="d-code"><code>function LineChart(props)</code></pre></div></details>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.LineChart</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function LineChart(props)</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -124,22 +187,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/line-chart.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

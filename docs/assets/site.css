@@ -219,6 +219,8 @@ table.d-table:has(> * > tr:first-child > :nth-child(2):last-child), table.d-tabl
 .d-dd::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); pointer-events: none; }
 .d-dd__stage { min-block-size: 9rem; display: flex; align-items: center; justify-content: center; padding: var(--space-600); background: var(--color-surface-page); border-start-start-radius: var(--radius-card); border-start-end-radius: var(--radius-card); }
 .d-dd__label { display: flex; flex-direction: column; gap: var(--space-100); padding: var(--space-300) var(--space-400) var(--space-400); border-block-start: var(--border-width-400) solid; }
+/* owner Dec 17: the two cards of a pair share one picture height, so the Do and Don't lines sit level (subgrid rows: picture, label) */
+.d-pairs > .d-dd:has(> .d-dd__stage) { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
 .d-dd--do .d-dd__label { border-color: var(--color-border-success); }
 .d-dd--dont .d-dd__label { border-color: var(--color-border-danger); }
 .d-dd__kind { display: inline-flex; align-items: center; gap: var(--space-150); font: var(--font-label-m-medium); }

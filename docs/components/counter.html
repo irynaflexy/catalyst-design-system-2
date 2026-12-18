@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="counter" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,14 +38,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
     <h1>Counter</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.2)</span><span><code>IFS.Counter</code></span><span>Figma: counter-atom</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.3)</span><span><code>IFS.Counter</code></span><span>Figma: counter-atom</span></div>
     <p class="d-lead">A number in a small pill on tabs, chips and segmented controls.</p>
     <div id="review-slot" data-component="Counter"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-playground><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/action-input-extras-counter--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Numeric count on tabs, chips, segmented controls.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>With <code>indicator</code> the dot is also said in words after the number, <code>indicatorLabel</code> (default &quot;new&quot;: &quot;12, new&quot;).</li><li>Size (6-E): the counter hugs its text, no fixed 18 / 24 box. S = Label/S/medium (<code>--font-label-s-medium</code>), M = Label/M/medium (<code>--font-label-m-medium</code>); the height is the line height, <code>--space-150</code> at the sides, never narrower than tall. Both follow density. Every counter in the kit (DataCounter, the tab, select, popover and node-card counters) shares this one shape.</li><li>Maximum (6-F): exact up to 999; from 1,000 compact in the user's language (1.2K, 12K, 120K, 1.2M), with the exact number (&quot;1,548&quot;) in the accessible name and a tooltip. Not &quot;99+&quot; (99 is too low). <code>exact</code> shows the full number where it must. Tables keep exact numbers (they don't use Counter).</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>How many items sit behind a tab, chip, segment or select.</li>
+          <li>Showing that some of them are new, with the dot.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Numbers in a table: tables show exact numbers as text.</li>
+          <li>A category or tag: use a <a href="badge.html">Badge</a>.</li>
+          <li>Only that something is new, with no count: use an <a href="indicator.html">Indicator</a> dot.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -67,16 +83,39 @@
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-    <p class="d-soft cp-na">No interactive states: it only shows content.</p>
+<p class="d-soft cp-na">One state: it only shows a number.</p>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>A pill that hugs the number, <code>--space-150</code> at the sides, never narrower than tall.</span></li>
+        <li><span><b>Number</b><br>Label S or M, medium weight. Exact up to 999, then compact.</span></li>
+        <li><span><b>Dot</b> (optional)<br>Something new; screen readers hear it as “new”.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Numerals</b><span>Exact up to 999.</span></li>
+      <li><b>Compact from 1,000</b><span>In the person’s language: 1.2K, 12K, 1.2M. Never “99+”.</span></li>
+      <li><b>Exact where it matters</b><span>Turn on <code>exact</code> when the full number must be read.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Right after the label it counts, on tabs, chips, segmented controls and selects.</li>
+      <li>S next to labels, the usual size (<a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>); M next to M text and headings.</li>
+      <li>Every counter in the kit has this one shape, so counts look the same everywhere.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -87,13 +126,21 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Counter</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Counter', render: () =&gt; &lt;&gt;
+  &lt;Row label=&quot;S (Label/S, hugs its text)&quot;&gt;&lt;Counter&gt;3&lt;/Counter&gt;&lt;Counter&gt;128&lt;/Counter&gt;&lt;Counter indicator&gt;3&lt;/Counter&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;M (Label/M, hugs its text)&quot;&gt;&lt;Counter size=&quot;m&quot;&gt;3&lt;/Counter&gt;&lt;Counter size=&quot;m&quot;&gt;128&lt;/Counter&gt;&lt;Counter size=&quot;m&quot; indicator&gt;3&lt;/Counter&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;from 1,000: compact (6-F)&quot;&gt;&lt;Counter&gt;{999}&lt;/Counter&gt;&lt;Counter&gt;{1548}&lt;/Counter&gt;&lt;Counter&gt;{12400}&lt;/Counter&gt;&lt;Counter&gt;{123456}&lt;/Counter&gt;&lt;Counter&gt;{1240000}&lt;/Counter&gt;&lt;Counter exact&gt;{1548}&lt;/Counter&gt;&lt;/Row&gt;
+&lt;/&gt; });</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>s</code></td><td>s | m (6-E: the counter hugs its text, no fixed 18 / 24 box: S = Label/S/medium, M = Label/M/medium, the height is the line height, --space-150 at the sides, both follow density)</td></tr><tr><td><code>indicator</code></td><td><span class="d-softer">—</span></td><td>show-indicator: true = info, or an Indicator type; drawn as the Indicator dot</td></tr><tr><td><code>indicatorLabel</code></td><td><code>new</code></td><td>(Figma refresh, WCAG 1.4.1): the dot said in words after the number, default &quot;new&quot; (&quot;12, new&quot;).</td></tr><tr><td><code>exact</code></td><td><span class="d-softer">—</span></td><td>up to 999, then compact (1.2K, 12K, 120K, 1.2M) with the exact number (&quot;1,548&quot;) in the accessible name and a title tooltip</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>number</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Counter</code></summary><div class="d-kitnotes"><p>Figma: counter-atom (88:24147)</p><p>Props: size s | m (owner, 6-E: the counter hugs its text, no fixed 18 / 24 box: S = Label/S/medium, M = Label/M/medium, the height is</p><p>the line height, --space-150 at the sides; both follow density), indicator (show-indicator: true = info, or an Indicator type; drawn as the</p><p>Indicator dot), children = number,</p><p>indicatorLabel (Figma refresh, WCAG 1.4.1): the dot said in words after the number, default &quot;new&quot; (&quot;12, new&quot;).</p><p>Maximum (6-F): exact up to 999, then compact (1.2K, 12K, 120K, 1.2M) with the exact number (&quot;1,548&quot;) in the accessible name</p><p>and a title tooltip; exact = true shows the full number. Only for a number or numeric string. Not &quot;99+&quot;. Tables keep exact numbers (no Counter).</p><pre class="d-code"><code>function Counter({ size = 's', indicator, indicatorLabel = 'new', exact, children, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>s</code></td><td>s | m (6-E: the counter hugs its text, no fixed 18 / 24 box: S = Label/S/medium, M = Label/M/medium, the height is the line height, --space-150 at the sides, both follow density)</td></tr><tr><td><code>indicator</code></td><td><span class="d-softer">—</span></td><td>show-indicator: true = info, or an Indicator type; drawn as the Indicator dot</td></tr><tr><td><code>indicatorLabel</code></td><td><code>new</code></td><td>: the dot said in words after the number, default &quot;new&quot; (&quot;12, new&quot;).</td></tr><tr><td><code>exact</code></td><td><span class="d-softer">—</span></td><td>up to 999, then compact (1.2K, 12K, 120K, 1.2M) with the exact number (&quot;1,548&quot;) in the accessible name and a title tooltip</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>number</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.Counter</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Counter({ size = 's', indicator, indicatorLabel = 'new', exact, children, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -106,28 +153,32 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>indicatorLabel (Figma refresh, WCAG 1.4.1): the dot said in words after the number, default &quot;new&quot; (&quot;12, new&quot;).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>A compact number keeps the exact number in its accessible name and in a tooltip: “1,548”.</li>
+      <li>The dot is said in words after the number, “12, new”, so it never relies on colour (<code>indicatorLabel</code>).</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/counter.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

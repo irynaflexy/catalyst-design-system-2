@@ -299,7 +299,7 @@
    {
     "name": "onAdd",
     "def": "",
-    "note": "(Figma refresh): the way without dragging: Enter, Space or a click places the node (the screen decides where) and &quot;{title} added to the canvas&quot; is announced"
+    "note": ": the way without dragging: Enter, Space or a click places the node (the screen decides where) and &quot;{title} added to the canvas&quot; is announced"
    },
    {
     "name": "addedMessage",
@@ -356,7 +356,7 @@
    {
     "name": "disabledReason",
     "def": "",
-    "note": "AC-18, <a href=\"../kit/guide/rules.html#r-9-10\">rule 9.10</a>: with <code>disabled</code> it stays focusable, aria-disabled, the tooltip says why and the reason is its description; with no disabledReason it warns once per page, AC-U6, owner, as Button"
+    "note": "AC-18, <a href=\"../kit/guide/rules.html#r-9-10\">rule 9.10</a>: with <code>disabled</code> it stays focusable, aria-disabled, the tooltip says why and the reason is its description; with no disabledReason it warns once per page, AC-, as Button"
    },
    {
     "name": "editing",
@@ -408,7 +408,7 @@
    {
     "name": "type",
     "def": "expand",
-    "note": "expand|collapse|isolate-path|submodel (Figma Type, Submodel = Isolate path + Open formula)"
+    "note": "expand|collapse|isolate-path|submodel"
    },
    {
     "name": "actions",
@@ -507,12 +507,12 @@
    {
     "name": "apiRef",
     "def": "",
-    "note": "receives { setView, fit(bounds) }. summary (Figma refresh): a text summary of what the canvas shows (text or node, e.g. &quot;12 nodes in 3 columns, 2 with errors&quot;), visually hidden and the canvas's description (aria-describedby, WCAG 1.1.1). baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-s"
+    "note": "receives { setView, fit(bounds) }. summary: a text summary of what the canvas shows (text or node, e.g. &quot;12 nodes in 3 columns, 2 with errors&quot;), visually hidden and the canvas's description (aria-describedby, WCAG 1.1.1). baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-s"
    },
    {
     "name": "summary",
     "def": "",
-    "note": "(Figma refresh): a text summary of what the canvas shows (text or node, e.g. &quot;12 nodes in 3 columns, 2 with errors&quot;), visually hidden and the canvas's description (aria-describedby, WCAG 1.1.1). baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-surface-map-glass (black 40), not matching"
+    "note": ": a text summary of what the canvas shows (text or node, e.g. &quot;12 nodes in 3 columns, 2 with errors&quot;), visually hidden and the canvas's description (aria-describedby, WCAG 1.1.1). baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-surface-map-glass (black 40), not matching"
    },
    {
     "name": "commentMode",
@@ -528,6 +528,11 @@
     "name": "onCommentModeChange",
     "def": "",
     "note": "false"
+   },
+   {
+    "name": "fixed",
+    "def": "",
+    "note": "UI on top (toolbars, mini-map)"
    },
    {
     "name": "className",
@@ -769,7 +774,7 @@
    {
     "name": "size",
     "def": "full",
-    "note": "full|compact (Figma Type=Full panel / float-window: the window button shows minimize vs maximize)"
+    "note": "full|compact"
    },
    {
     "name": "newChat",
@@ -854,7 +859,7 @@
    {
     "name": "size",
     "def": "",
-    "note": "inline|multi (default: inline for short one-line text — Figma Size=Inline is a pill, &gt;1 line is --radius-control 4)"
+    "note": "inline|multi"
    },
    {
     "name": "time",
@@ -864,7 +869,7 @@
    {
     "name": "onEdit",
     "def": "",
-    "note": "(text) (shows edit on hover, Figma State=editing has Cancel / Save)"
+    "note": "(text)"
    },
    {
     "name": "onCopy",
@@ -1339,7 +1344,7 @@
    {
     "name": "type",
     "def": "voice",
-    "note": "voice|text|fab (Figma Type: Voice opens by default, FAB button = Cooper avatar only)"
+    "note": "voice|text|fab"
    },
    {
     "name": "value",
@@ -1562,7 +1567,7 @@
    {
     "name": "kind",
     "def": "chat",
-    "note": "(CN-9 B): chat (default) | search (a search hit, Figma search-chat-history-card 67:120339: title with the query highlighted, time, currentChat = the &quot;Current&quot; badge, onClick) | reminder (a chat with a reminder in the Reminders smart folder, Figma chat-reminder-card 12:265339: title, badge &quot;In 4 days&quot;, due &quot;May 2&quot;, active, onClick, onMore on hover)."
+    "note": "(CN-9 B): chat (default) | search | reminder."
    }
   ]
  },
@@ -1832,7 +1837,7 @@
    {
     "name": "view",
     "def": "",
-    "note": "expanded|collapsed (Figma View)"
+    "note": "expanded|collapsed"
    },
    {
     "name": "defaultView",
@@ -1872,12 +1877,12 @@
    {
     "name": "secondaryAction",
     "def": "",
-    "note": "= { label, onClick } (footer buttons, Figma Show all buttons)"
+    "note": "= { label, onClick }"
    },
    {
     "name": "tertiaryAction",
     "def": "",
-    "note": "{ label, onClick } (footer buttons, Figma Show all buttons)"
+    "note": "{ label, onClick }"
    },
    {
     "name": "onAsk",
@@ -2387,12 +2392,12 @@
    {
     "name": "type",
     "def": "unread",
-    "note": "unread|read|cooper (Figma Type: blue / elevation-1 + blur / Cooper accent)"
+    "note": "unread|read|cooper"
    },
    {
     "name": "avatars",
     "def": "[]",
-    "note": "[Avatar props] (1–3: Figma show-2nd-avatar / show-3rd-avatar)"
+    "note": "[Avatar props]"
    },
    {
     "name": "count",
@@ -2402,7 +2407,7 @@
    {
     "name": "preview",
     "def": "",
-    "note": "{ name, time, text, replies } (Figma State=Hover card: hover/focus shows it, a preview only)"
+    "note": "{ name, time, text, replies }"
    },
    {
     "name": "state",
@@ -2442,7 +2447,7 @@
    {
     "name": "type",
     "def": "read",
-    "note": "new|read|resolved|cooper (Figma Type: New = unread, blue dot, Read/Resolved = Inactive avatar, Cooper = author + Cooper avatar and the &quot;Need review&quot; indicator)"
+    "note": "new|read|resolved|cooper"
    },
    {
     "name": "number",
@@ -2673,7 +2678,7 @@
   "pattern": "collaboration",
   "purpose": "Shows where other people are working, live.",
   "notes": [
-   "Figma refresh: cursors are hidden from screen readers (<code>label</code> makes one a named image); a person off the visible layer is parked at its edge with the pointer turned toward them; a cursor fades out when the person leaves or goes idle (<code>idle</code>, reduced motion: no fade); &quot;{name} joined&quot; / &quot;{name} left&quot; is announced politely, gathered over a second. Cooper's cursor (CO-P6 A) shows only while Cooper is changing the canvas: give the Cooper user (or its position) a <code>task</code>, and the name tag reads &quot;Cooper · {task}&quot; (e.g. &quot;Cooper · Adding 3 value models&quot;); without a task it is hidden."
+   "Figma refresh: cursors are hidden from screen readers (<code>label</code> makes one a named image); a person off the visible layer is parked at its edge with the pointer turned toward them; near the end or bottom edge the name tag flips to the other side of the pointer, so the layer never clips it; a cursor fades out when the person leaves or goes idle (<code>idle</code>, reduced motion: no fade); &quot;{name} joined&quot; / &quot;{name} left&quot; is announced politely, gathered over a second. Cooper's cursor (CO-P6 A) shows only while Cooper is changing the canvas: give the Cooper user (or its position) a <code>task</code>, and the name tag reads &quot;Cooper · {task}&quot; (e.g. &quot;Cooper · Adding 3 value models&quot;); without a task it is hidden."
   ],
   "props": [
    {
@@ -2764,7 +2769,7 @@
    {
     "name": "invited",
     "def": "1",
-    "note": "(both include owner only = 1/1), plus Button props (onClick…). online (11-E B): people in the file now; shown as faces (AvatarGroup XS, up to 3, then &quot;+N&quot;) before the button."
+    "note": ", plus Button props (onClick…). online (11-E B): people in the file now; shown as faces (AvatarGroup XS, up to 3, then &quot;+N&quot;) before the button."
    },
    {
     "name": "online",
@@ -3003,7 +3008,7 @@
    {
     "name": "recordName",
     "def": "",
-    "note": "CO-P14, owner the remove dialog says &quot;They lose access to {recordName}.&quot;, e.g. &quot;this framework&quot; or the record's name; without it &quot;They lose access.&quot;"
+    "note": "CO- the remove dialog says &quot;They lose access to {recordName}.&quot;, e.g. &quot;this framework&quot; or the record's name; without it &quot;They lose access.&quot;"
    }
   ]
  },
@@ -3539,6 +3544,7 @@
   "pattern": "workflow",
   "purpose": "A chart of how an investment changes value, from loss to gain.",
   "notes": [
+   "<b>Home list:</b> <code>HomeRowList</code> / <code>HomeRowCard</code> are deprecated until 3.0. The Home item is the default <code>Card</code> with <code>rank</code>, <code>badge</code> and <code>metrics</code>; <code>row</code> gives the thin one-line version.",
    "Home priorities, layout 3 (HOME-ROW): <code>HomeRowList</code> (= <code>Card kind=&quot;home-row&quot;</code>) takes <code>items</code> and draws the top item as a large card (<code>HomeRowCard type=&quot;lead&quot;</code>: rank, stage badge, the title in H4, the full reason, the numbers, <code>cooper</code> = Cooper's line on why it is first (a slot, placeholder copy until Cooper writes it), <code>media</code> = room for a map) and items 2 onward as one-line rows in one list box (<code>type=&quot;compact&quot;</code>: rank, title, stage, cost, an ordered list). The whole item is one link (<code>href</code>, or <code>onOpen</code> for a button) named &quot;{rank}. {title}&quot;; the arrow is only a sign, hidden from screen readers; the drag handle and ⋯ stay their own buttons (HR-2 below, <code>onMove(from, to)</code> counts from item 2). <code>loading</code> draws the top item and three rows as skeletons. The Figma <code>primary</code> / <code>secondary</code> types stay for now.",
    "<code>HomeRowCard</code> hover (CARD-HOMEROW B): the large card's edge steps up to <code>--color-border-soft-hover</code> on hover, as 7-D; the compact rows in the list box keep the fill only.",
    "<code>HomeRowCard</code> hover tools (Figma Hover variant): on hover and on keyboard focus inside the card, the 6-dot drag handle appears beside the rank (with <code>onMove</code>) and a ⋯ <code>Menu</code> (ghost IconButton S, &quot;More actions&quot;) before the open button (<code>menu</code> = Menu items, Move up / Move down come first with <code>onMove</code>). Both sit beside the stretched open button; hidden with opacity, so Tab reaches them.",
@@ -3615,6 +3621,7 @@
   "pattern": "workflow",
   "purpose": "A review table of investments with their value change.",
   "notes": [
+   "<b>Home list:</b> <code>HomeRowList</code> / <code>HomeRowCard</code> are deprecated until 3.0. The Home item is the default <code>Card</code> with <code>rank</code>, <code>badge</code> and <code>metrics</code>; <code>row</code> gives the thin one-line version.",
    "Home priorities, layout 3 (HOME-ROW): <code>HomeRowList</code> (= <code>Card kind=&quot;home-row&quot;</code>) takes <code>items</code> and draws the top item as a large card (<code>HomeRowCard type=&quot;lead&quot;</code>: rank, stage badge, the title in H4, the full reason, the numbers, <code>cooper</code> = Cooper's line on why it is first (a slot, placeholder copy until Cooper writes it), <code>media</code> = room for a map) and items 2 onward as one-line rows in one list box (<code>type=&quot;compact&quot;</code>: rank, title, stage, cost, an ordered list). The whole item is one link (<code>href</code>, or <code>onOpen</code> for a button) named &quot;{rank}. {title}&quot;; the arrow is only a sign, hidden from screen readers; the drag handle and ⋯ stay their own buttons (HR-2 below, <code>onMove(from, to)</code> counts from item 2). <code>loading</code> draws the top item and three rows as skeletons. The Figma <code>primary</code> / <code>secondary</code> types stay for now.",
    "<code>HomeRowCard</code> hover (CARD-HOMEROW B): the large card's edge steps up to <code>--color-border-soft-hover</code> on hover, as 7-D; the compact rows in the list box keep the fill only.",
    "<code>HomeRowCard</code> hover tools (Figma Hover variant): on hover and on keyboard focus inside the card, the 6-dot drag handle appears beside the rank (with <code>onMove</code>) and a ⋯ <code>Menu</code> (ghost IconButton S, &quot;More actions&quot;) before the open button (<code>menu</code> = Menu items, Move up / Move down come first with <code>onMove</code>). Both sit beside the stretched open button; hidden with opacity, so Tab reaches them.",
@@ -4114,7 +4121,7 @@
    {
     "name": "type",
     "def": "file",
-    "note": "file|user (Figma Type) — file: <code>title</code> on a Tertiary S LinkButton (12-C B, so <code>href</code> = the document, opened in a new tab with the external icon, icon default system-file, null = label only)."
+    "note": "file|user — file: <code>title</code> on a Tertiary S LinkButton (12-C B, so <code>href</code> = the document, opened in a new tab with the external icon, icon default system-file, null = label only)."
    },
    {
     "name": "title",
@@ -4139,12 +4146,12 @@
    {
     "name": "user",
     "def": "",
-    "note": "<code>user</code> = Avatar props ({ name, initials, type }) + name (Heading/H3/medium). content quote|text (Figma Content: quote = left rule + inset, text = plain paragraph)"
+    "note": "<code>user</code> = Avatar props ({ name, initials, type }) + name (Heading/H3/medium). content quote|text"
    },
    {
     "name": "content",
     "def": "quote",
-    "note": "quote|text (Figma Content: quote = left rule + inset, text = plain paragraph)"
+    "note": "quote|text"
    },
    {
     "name": "children",
@@ -4154,17 +4161,17 @@
    {
     "name": "finding",
     "def": "",
-    "note": "what the source led to: the card's title, Label/M/medium, first; then the excerpt in soft text; then the source (file button or person, + date) last, its name and icons soft at rest. <code>badge</code> is the old name of finding (string or { label }), kept until 3.0; Figma's info badge with system-access-point is gone (a finding is not a link, so no blue). loading (Figma Loading=True skeleton)."
+    "note": "what the source led to: the card's title, Label/M/medium, first; then the excerpt in soft text; then the source (file button or person, + date) last, its name and icons soft at rest. <code>badge</code> is the old name of finding (string or { label }), kept until 3.0; Figma's info badge with system-access-point is gone (a finding is not a link, so no blue). loading."
    },
    {
     "name": "badge",
     "def": "",
-    "note": "with system-access-point is gone (a finding is not a link, so no blue). loading (Figma Loading=True skeleton). date (Figma refresh): when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)"
+    "note": "with system-access-point is gone (a finding is not a link, so no blue). loading. date: when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)"
    },
    {
     "name": "date",
     "def": "",
-    "note": "(Figma refresh): when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)"
+    "note": ": when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)"
    },
    {
     "name": "src",
@@ -4179,7 +4186,7 @@
    {
     "name": "loading",
     "def": "",
-    "note": "(Figma Loading=True skeleton). date (Figma refresh): when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)"
+    "note": ". date: when the source is from, at the end of the source row in soft text (a Date goes through IFS.format.date). content=&quot;image&quot;: src + alt (required, the image is the evidence)"
    },
    {
     "name": "className",
@@ -4847,7 +4854,7 @@
    {
     "name": "onGrab",
     "def": "",
-    "note": "(event) = pointer-down on the card (start a drag, the card body is the grab area — Figma shows the grab cursor over the preview)."
+    "note": "(event) = pointer-down on the card."
    },
    {
     "name": "className",
@@ -4872,7 +4879,7 @@
    {
     "name": "arrows",
     "def": "both",
-    "note": "both | right | left (Figma Both / Right only / Left only)"
+    "note": "both | right | left"
    },
    {
     "name": "className",
@@ -4897,7 +4904,7 @@
    {
     "name": "orientation",
     "def": "horizontal",
-    "note": "horizontal (between rows → new row, Figma's only variant) | vertical (inside a row → insert, the pattern notes ask for it — drawn as the same atom turned 90°)."
+    "note": "horizontal | vertical (inside a row → insert, the pattern notes ask for it — drawn as the same atom turned 90°)."
    },
    {
     "name": "className",

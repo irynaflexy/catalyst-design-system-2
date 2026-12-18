@@ -31,5 +31,26 @@ window.CATALYST_PAGE = (function () {
     parts: {
       ChipRow: { code: '<IFS.ChipRow label="Project filters">…</IFS.ChipRow>', text: 'Quick filters on one line; the row scrolls sideways with a fade.', render: () => h('div', { style: { inlineSize: '100%', maxInlineSize: '22rem' } }, h(I.ChipRow, { label: 'Project filters' }, FILTERS.map((n, i) => h(I.Chip, { key: n, defaultSelected: i === 1 }, n)))) },
     },
+    dd: [
+      { kind: 'do', cap: 'A badge for a read-only category', why: 'A badge only shows; it does nothing on click.', render: () => h(I.Badge, null, 'Category') },
+      { kind: 'dont', cap: 'A chip for a read-only category', why: 'A chip looks clickable, so people click and nothing happens.', render: () => chip({}, 'Category') },
+      { kind: 'do', cap: 'Applied filters behind the filter button', why: 'The dot says filters are on; the panel lists them.', render: () => h('div', { style: { inlineSize: '100%', maxInlineSize: '18rem' } }, h(I.Search, { placeholder: 'Search projects', filter: true, filtersApplied: true, style: { inlineSize: '100%' } })) },
+      { kind: 'dont', cap: 'Applied filters as chips', why: 'Applied filters never show as chips.', render: () => h('div', { style: { display: 'flex', gap: 'var(--space-200)', flexWrap: 'wrap', justifyContent: 'center' } }, chip({ kind: 'input', onRemove: () => {} }, 'Option 1'), chip({ kind: 'input', onRemove: () => {} }, 'Option 2')) },
+    ],
+    live: {
+      'chip-row': () => h('div', { style: { inlineSize: '100%', maxInlineSize: '22rem' } }, h(I.ChipRow, { label: 'Filters' }, ['Option 1', 'Option 2', 'Option 3', 'Option 4', 'Option 5', 'Option 6'].map((n, i) => h(I.Chip, { key: n, defaultSelected: i === 0 }, n)))),
+    },
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => h('div', { style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 'var(--space-200)', rowGap: 'var(--space-800)' } }, chip({ indicator: 'warning', iconLeft: 'system-table', counter: 3, tabIndex: -1 }, 'Label'), chip({ kind: 'input', onRemove: () => {}, tabIndex: -1 }, 'Label')),
+      parts: [
+        { selector: '.ifs-chip', below: true },
+        { selector: '.ifs-chip__indicator' },
+        { selector: '.ifs-chip .ifs-icon', below: true },
+        { selector: '.ifs-chip__label' },
+        { selector: '.ifs-chip__count' },
+        { selector: '.ifs-chip__remove', below: true },
+      ],
+    },
   };
 })();

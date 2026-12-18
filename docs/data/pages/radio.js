@@ -30,5 +30,18 @@ window.CATALYST_PAGE = (function () {
     parts: {
       RadioGroup: { code: '<IFS.RadioGroup direction="horizontal" … />', text: 'The group: one name, one pick, the label and hint above.', render: () => h(I.RadioGroup, { label: 'Forecast', direction: 'horizontal', defaultValue: 'option-1', options: [{ value: 'option-1', label: 'Option 1' }, { value: 'option-2', label: 'Option 2' }] }) },
     },
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => one({ checked: true, description: 'Description', tabIndex: -1 }, 'Option 1'),
+      parts: [
+        { selector: '.ifs-check__box' },
+        { selector: '.ifs-check__label', at: 'start' },
+        { selector: '.ifs-check__desc', below: true, at: 'start' },
+      ],
+    },
+    dd: [
+      { kind: 'do', cap: 'Two to about five options, all in view', why: 'Seeing every option helps the choice.', render: () => h(I.RadioGroup, { label: 'Group label', defaultValue: 'option-1', options: OPT }) },
+      { kind: 'dont', cap: 'A long list of radios', why: 'More than about seven options: use a Select.', render: () => h(I.RadioGroup, { label: 'Group label', defaultValue: 'o1', options: [1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ value: 'o' + n, label: 'Option ' + n })) }) },
+    ],
   };
 })();

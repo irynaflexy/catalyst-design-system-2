@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="pie-chart" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,8 +38,8 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">7 · Data visualisation</a> · <a class="d-anchor" href="charts.html">Charts</a></div>
     <h1>Pie chart</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.PieChart</code></span><span>Figma: chart-pie — parts of one whole with few slices (prefer the ring</span></div>
-    <p class="d-lead">Parts of one whole with few slices.</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.PieChart</code></span><span>Figma: chart-pie — parts of one whole with few slices (prefer the ring</span></div>
+    <p class="d-lead">Slices that show the shares of one whole. The ring, <code>donut</code>, is the preferred look.</p>
     <div id="review-slot" data-component="PieChart"></div>
   </header>
 
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Parts of one whole with few slices. Prefer the ring, <code>donut</code> (chart-donut). Legend: a list beside the chart, names only (DV-U4b, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>): a slice too small for its ring label shows its % at the end of its row, and an amount (not a share) shows in every row; <code>legendValue</code> auto (default) | none | value; share labels on the bigger slices, in white or black by contrast; up to 7 slices + &quot;Other&quot;; colours follow the displayed order.</li><li>Share of a whole; slices largest → smallest clockwise from top; the legend is a list beside the chart, names only, plus the % of a slice too small for its ring label, or the amount when the value is an amount (DV-U4b, <code>legendValue</code>, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>); up to 7 slices + &quot;Other&quot;; colours follow the displayed order (slot 1 = largest). One layout for every donut, whatever its slice count: the list, never names and values on the ring (DV-U4, Figma's 2–3 slice layout is not used). Hover: the hovered slice stays in place and the others dim, no pop-out (DV-U5, <a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>).</li><li>Building block of <code>PieChart donut</code> (share of a whole); legend and labels: <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>donut</code> on <a href="pie-chart.html">PieChart</a> (CN-2 B), with <code>centerValue</code> and <code>centerLabel</code> for the hole. <a href="donut-chart.html">DonutChart</a> is a deprecated alias until 3.0 (warns once).</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list d-soft">
+      <li>Shares of one whole with few slices: 7 at most, then Other.</li>
+      <li>The ring, <code>donut</code>, with the total in the middle (<code>centerValue</code>).</li>
+    </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list d-soft">
+      <li>Values that don’t add up to one whole: use a <a href="bar-chart.html">Bar chart</a>.</li>
+      <li>Many slices: use a <a href="bar-chart.html">Bar chart</a>.</li>
+      <li>Shares across several categories: use a <a href="stacked-column-chart.html">Stacked column chart</a> with <code>percent</code>.</li>
+    </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,24 +87,66 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-
-    <div class="cp-anat cp-anat--kit">
-      <div class="cp-anat__pics" data-kit-anatomy="{&quot;root&quot;:&quot;.ifs-dv-card&quot;,&quot;parts&quot;:[{&quot;name&quot;:&quot;Title&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__title&quot;,&quot;text&quot;:&quot;The chart’s name in the card header. Its controls sit at the end of the header.&quot;},{&quot;name&quot;:&quot;Plot area&quot;,&quot;sel&quot;:&quot;.ifs-chart__plot&quot;,&quot;text&quot;:&quot;Where the data is drawn: the marks, gridlines and baseline.&quot;},{&quot;name&quot;:&quot;Axes&quot;,&quot;sel&quot;:&quot;.ifs-chart__axis&quot;,&quot;text&quot;:&quot;The category and value labels along the plot.&quot;},{&quot;name&quot;:&quot;Legend&quot;,&quot;sel&quot;:&quot;.ifs-dv-legend&quot;,&quot;text&quot;:&quot;Names each series with its data-viz colour.&quot;},{&quot;name&quot;:&quot;Tooltip&quot;,&quot;sel&quot;:&quot;.ifs-dv-tooltip&quot;,&quot;own&quot;:true,&quot;text&quot;:&quot;The values at the pointer or keyboard focus.&quot;},{&quot;name&quot;:&quot;Loading and empty state&quot;,&quot;sel&quot;:&quot;.ifs-chart--loading, .ifs-chart--empty&quot;,&quot;own&quot;:true,&quot;text&quot;:&quot;While the data loads, a skeleton in the plot’s place; with no data, an empty state.&quot;}]}" data-gallery="charts.jsx" data-index="15" aria-hidden="true"><p class="d-softer">The drawing loads with JavaScript.</p></div>
+<div class="cp-anat cp-anat--kit">
+      <div class="cp-anat__pics" data-kit-anatomy="{&quot;root&quot;:&quot;.ifs-dv-card&quot;,&quot;parts&quot;:[{&quot;name&quot;:&quot;Title&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__title&quot;,&quot;text&quot;:&quot;Names what is measured, such as Spend by year.&quot;},{&quot;name&quot;:&quot;Chart / Table switch&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__view&quot;,&quot;text&quot;:&quot;Shows the same data as a table.&quot;},{&quot;name&quot;:&quot;Plot area&quot;,&quot;sel&quot;:&quot;.ifs-chart__plot&quot;,&quot;text&quot;:&quot;The pie, slices largest first, clockwise from the top.&quot;},{&quot;name&quot;:&quot;Tooltip&quot;,&quot;sel&quot;:&quot;.ifs-dv-tooltip&quot;,&quot;text&quot;:&quot;The exact values at the pointer or keyboard focus.&quot;},{&quot;name&quot;:&quot;Legend&quot;,&quot;sel&quot;:&quot;.ifs-dv-legend&quot;,&quot;text&quot;:&quot;A list beside the chart, names only.&quot;}]}" data-gallery="charts.jsx" data-index="15" aria-hidden="true"></div>
       <ol class="cp-anat__list">
-        <li data-part="0"><span><b>Title</b><br>The chart’s name in the card header. Its controls sit at the end of the header.</span></li>
-        <li data-part="1"><span><b>Plot area</b><br>Where the data is drawn: the marks, gridlines and baseline.</span></li>
-        <li data-part="2"><span><b>Axes</b><br>The category and value labels along the plot.</span></li>
-        <li data-part="3"><span><b>Legend</b><br>Names each series with its data-viz colour.</span></li>
-        <li data-part="4"><span><b>Tooltip</b><br>The values at the pointer or keyboard focus.</span></li>
-        <li data-part="5"><span><b>Loading and empty state</b><br>While the data loads, a skeleton in the plot’s place; with no data, an empty state.</span></li>
+        <li data-part="0"><span><b>Title</b><br>Names what is measured, such as Spend by year.</span></li>
+        <li data-part="1"><span><b>Chart / Table switch</b><br>Shows the same data as a table.</span></li>
+        <li data-part="2"><span><b>Plot area</b><br>The pie, slices largest first, clockwise from the top.</span></li>
+        <li data-part="3"><span><b>Tooltip</b><br>The exact values at the pointer or keyboard focus.</span></li>
+        <li data-part="4"><span><b>Legend</b><br>A list beside the chart, names only.</span></li>
       </ol>
     </div>
     <p class="d-softer">Drawn by the kit. A part this chart doesn’t have is left out.</p>
   </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<p class="d-soft">The same as the <a href="../foundations/dataviz.html#do-and-dont">Data visualisation foundation’s do and don’t</a>. For a pie chart:</p>
+    <ul class="d-list d-soft">
+      <li>Prefer the ring, <code>donut</code>.</li>
+      <li>Up to 7 slices; the rest go into one grey Other (<a href="../kit/guide/rules.html#r-10-1">rule 10.1</a>).</li>
+    </ul>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Slice order</b><span>Largest to smallest, clockwise from the top; the colours follow that order.</span></li>
+      <li><b>Legend</b><span>A list beside the chart, names only; a slice too small for its label shows its % in the list (<a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>).</span></li>
+      <li><b>Share labels</b><span>On the bigger slices, in white or black ink by contrast (<a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>).</span></li>
+    </ul>
+    <p class="d-soft">The rest as on <a href="charts.html#formatting">Charts › Formatting</a>.</p>
+  </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<p class="d-soft">Placed like every chart: in its own <a href="data-viz-card.html#placement">chart card</a> on the dashboard grid, at the default or the large height. Never inside another card (<a href="../kit/guide/rules.html#r-10-14">rule 10.14</a>).</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">Pick the chart by what the data has to show. This page is the marked row. The same list is on <a href="charts.html#how-to-choose">Charts</a>.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">One measure across a few categories or periods.</td><td data-label="Use"><a href="column-chart.html">Column chart</a></td></tr>
+        <tr><td data-label="When">How one measure is spread across ranges.</td><td data-label="Use"><a href="column-chart.html">Column chart, <code>bins</code></a></td></tr>
+        <tr><td data-label="When">Many categories, long labels or a ranking, biggest first.</td><td data-label="Use"><a href="bar-chart.html">Bar chart</a></td></tr>
+        <tr><td data-label="When">Series side by side in each category. 4 or fewer read best.</td><td data-label="Use"><a href="grouped-column-chart.html">Grouped column chart</a></td></tr>
+        <tr><td data-label="When">How a total is made up. 5 or fewer segments read best.</td><td data-label="Use"><a href="stacked-column-chart.html">Stacked column chart</a></td></tr>
+        <tr><td data-label="When">Change over time.</td><td data-label="Use"><a href="line-chart.html">Line chart</a></td></tr>
+        <tr><td data-label="When">Volume that adds up over time.</td><td data-label="Use"><a href="line-chart.html">Line chart, <code>area</code></a></td></tr>
+        <tr><td data-label="When">Shares of one whole, with few slices. The preferred look.</td><td data-label="Use"><a href="pie-chart.html">Pie chart, <code>donut</code></a></td></tr>
+        <tr class="cp-compare__self" aria-current="page"><td data-label="When">Shares of one whole, with few slices.</td><td data-label="Use"><b>Pie chart</b> <span class="cp-compare__here">This page</span></td></tr>
+        <tr><td data-label="When">How two measures relate; clusters and outliers.</td><td data-label="Use"><a href="scatter-chart.html">Scatter chart</a></td></tr>
+        <tr><td data-label="When">Two measures, with a third as the bubble size.</td><td data-label="Use"><a href="scatter-chart.html">Scatter chart, <code>bubble</code></a></td></tr>
+        <tr><td data-label="When">One key figure against one target.</td><td data-label="Use"><a href="gauge-chart.html">Gauge chart</a></td></tr>
+        <tr><td data-label="When">How a start value becomes an end value, step by step.</td><td data-label="Use"><a href="waterfall-chart.html">Waterfall chart</a></td></tr>
+        <tr><td data-label="When">Drop-off across ordered stages.</td><td data-label="Use"><a href="funnel-chart.html">Funnel chart</a></td></tr>
+        <tr><td data-label="When">One measure across a grid, in one colour ramp.</td><td data-label="Use"><a href="heatmap-chart.html">Heatmap chart</a></td></tr>
+        <tr><td data-label="When">Distributions side by side.</td><td data-label="Use"><a href="box-plot-chart.html">Box plot chart</a></td></tr>
+        <tr><td data-label="When">Parts of a whole in groups, by area.</td><td data-label="Use"><a href="treemap-chart.html">Treemap chart</a></td></tr>
+        <tr><td data-label="When">A few options across the same criteria, on one scale.</td><td data-label="Use"><a href="radar-chart.html">Radar chart</a></td></tr>
+      </tbody>
+    </table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -104,8 +162,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>donut</code></td><td><code>false</code></td><td>(CN-2 B, was DonutChart, Figma chart-donut 9866:12774): the ring, the preferred share-of-a-whole chart; the hole carries the total: centerValue (big number) + centerLabel (caption under it).</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.PieChart</code></summary><div class="d-kitnotes"><p>Figma: chart-pie (9866:12309) — parts of one whole with few slices (prefer the ring, <code>donut</code>). Slices largest → smallest clockwise from 12;</p><p>up to 7, then &quot;Other&quot;; colours follow the displayed order. The legend is a list beside the chart; share % labels sit on the bigger slices, so the</p><p>list shows names only, plus the % of a slice too small for its label, or the amount when the value is an amount (DV-U4b, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>).</p><p>The tooltip and the table view give every value.</p><p>Props: data = [{ label, value, color?, opacity?, delta?, details? }], sort (default true), valueLabel, format, tooltip,</p><p>legendValue auto (default, the rule above) | none (names only, small slices still show their %) | value (every row shows the formatted value). + shell props.</p><p>donut (CN-2 B, was DonutChart, Figma chart-donut 9866:12774): the ring, the preferred share-of-a-whole chart; the hole carries</p><p>the total: centerValue (big number) + centerLabel (caption under it). One layout for every donut, whatever the slice count: the list beside</p><p>it, never names and values on the ring (DV-U4, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>). Hover: the others dim, the hovered slice stays in place (no</p><p>pop-out; DV-U5, owner; <a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>).</p><pre class="d-code"><code>function PieChart({ donut = false, ...props }) { return &lt;RoundChart {...props} donut={!!donut} /&gt;; }</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>donut</code></td><td><code>false</code></td><td>: the ring, the preferred share-of-a-whole chart; the hole carries the total: centerValue (big number) + centerLabel (caption under it).</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.PieChart</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function PieChart({ donut = false, ...props }) { return &lt;RoundChart {...props} donut={!!donut} /&gt;; }</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -124,22 +185,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/pie-chart.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

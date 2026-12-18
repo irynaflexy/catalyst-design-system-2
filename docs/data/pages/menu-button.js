@@ -9,9 +9,10 @@ window.CATALYST_PAGE = (function () {
   const ITEMS = [{ label: 'Item 1' }, { label: 'Item 2' }, { label: 'Item 3' }];
   const MORE = [{ label: 'Item 1' }, { label: 'Item 2' }, { divider: true }, { label: 'Item 3', danger: true }];
   const caret = 'arrow-caret-down-filled';
-  // A trigger shown open without its list (states strip, anatomy): the attributes Menu sets while open, as the kit gallery draws it.
-  const openBtn = (t, size) => h(I.Button, { type: t, size: size || 'm', iconRight: caret, 'aria-haspopup': 'menu', 'aria-expanded': true, state: 'pressed' }, 'Menu button');
+  // The Open row shows a trigger open without its list: the attributes Menu sets while open, as the kit gallery draws it.
   const menu = (t, size, text) => h(I.Menu, { label: text || 'Menu button', items: ITEMS, trigger: h(I.Button, { type: t, size: size || 'm', iconRight: caret }, text || 'Menu button') });
+  const LBL = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const ST = f => row(...['primary', 'secondary', 'tertiary', 'ghost'].map(t => h(React.Fragment, { key: t }, f(t))));
   const TYPES = [{ value: 'primary', label: 'Primary' }, { value: 'secondary', label: 'Secondary' }, { value: 'tertiary', label: 'Tertiary' }, { value: 'ghost', label: 'Ghost' }];
 
   return {
@@ -39,15 +40,14 @@ window.CATALYST_PAGE = (function () {
       'wf-menu': () => menu('secondary', 'm'),
     },
 
-    states: {
-      default: 'secondary',
-      variants: TYPES,
-      items: [
-        { name: 'Rest', text: 'The look of its type, with the caret at the end.', render: t => h(I.Button, { type: t, iconRight: caret, 'aria-haspopup': 'menu', 'aria-expanded': false }, 'Menu button') },
-        { name: 'Hover', text: 'The hover of its type (rule 7.1).', render: t => h(I.Button, { type: t, iconRight: caret, state: 'hover' }, 'Menu button') },
-        { name: 'Focus', text: 'One 2 px ring on the edge, keyboard only (rule 7.3).', render: t => h(I.Button, { type: t, iconRight: caret, state: 'focus' }, 'Menu button') },
-        { name: 'Open', text: 'While its menu shows: one step above hover, the label keeps its rest colour, the caret turns up.', render: t => openBtn(t) },
-        { name: 'Disabled', text: 'Only with a reason in a tooltip (rule 9.10).', render: t => h(I.Button, { type: t, iconRight: caret, disabled: true, disabledReason: 'Tooltip text' }, 'Menu button') },
+    // States (page checklist, Dec 17 night): two-column rows; each row shows every type in that state; Open is one of them
+    rows: {
+      states: [
+        { name: 'Rest', text: 'The look of its type, with the caret at the end.', render: () => ST(t => h(I.Button, { type: t, iconRight: caret, 'aria-haspopup': 'menu', 'aria-expanded': false }, LBL(t))) },
+        { name: 'Hover', code: 'state="hover"', text: 'The hover of its type (rule 7.1).', render: () => ST(t => h(I.Button, { type: t, iconRight: caret, state: 'hover' }, LBL(t))) },
+        { name: 'Focus', code: 'state="focus"', text: 'One 2 px ring on the edge, keyboard only (rule 7.3).', render: () => ST(t => h(I.Button, { type: t, iconRight: caret, state: 'focus' }, LBL(t))) },
+        { name: 'Open', code: 'aria-expanded', text: 'While its menu shows: one step above hover (--color-background-button-secondary-open, --color-state-control-open for Tertiary and Ghost, --color-background-button-primary-open). The label keeps its rest colour; the caret turns up (200 ms, none with reduced motion).', render: () => ST(t => h(I.Button, { type: t, iconRight: caret, 'aria-haspopup': 'menu', 'aria-expanded': true, state: 'pressed' }, LBL(t))) },
+        { name: 'Disabled', code: 'disabled disabledReason', text: 'Only with a reason in a tooltip (rule 9.10).', render: () => ST(t => h(I.Button, { type: t, iconRight: caret, disabled: true, disabledReason: 'Tooltip text' }, LBL(t))) },
       ],
     },
 

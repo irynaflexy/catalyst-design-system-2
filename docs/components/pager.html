@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="pager" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,8 +38,8 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">3 · Navigation</a></div>
     <h1>Pager</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Pager</code></span><span>Figma: pagination-organism — record pager for item-by-item content. Never for tables (Figma rule).</span></div>
-    <p class="d-lead">A record pager for item-by-item content (the Readiness panel's questions).</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Pager</code></span><span>Figma: pagination-organism — record pager for item-by-item content. Never for tables (Figma rule).</span></div>
+    <p class="d-lead">Steps through a set one item at a time, such as a list of open issues, and says where you are in it.</p>
     <div id="review-slot" data-component="Pager"></div>
   </header>
 
@@ -55,7 +55,22 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Step through items one at a time; not table pagination.</li><li>A record pager for item-by-item content (the Readiness panel's questions). Never for tables (<a href="../kit/guide/rules.html#r-14-6">rule 14.6</a>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Notes: <code>item</code> (default &quot;issue&quot;) names what it pages: buttons &quot;Previous {item}&quot; / &quot;Next {item}&quot;, and a screen-reader count &quot;{Item} 1 of 2&quot; (the visible &quot;1 / 2&quot; is hidden from it). At an end the button is <code>aria-disabled</code> (focus stays on it, a click does nothing).</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Content read one item at a time, such as the questions or issues in a panel.</li>
+          <li>Showing how much of the set is done.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Tables: they have no pagination; every row shows (<a href="../kit/guide/rules.html#r-14-6">rule 14.6</a>).</li>
+          <li>Steps of a flow: use <a href="stage-progress.html">StageProgress</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,12 +86,35 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field" style="grid-template-columns: minmax(0, 1fr)">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Count</b><br>Where you are, “2 / 12”. A success icon comes first once every item is done.</span></li>
+        <li><span><b>Percent</b> (optional)<br>How much of the set is done, with a word such as “resolved”.</span></li>
+        <li><span><b>Show all</b> (optional)<br>A button that lists the whole set.</span></li>
+        <li><span><b>Previous</b><br>Goes to the item before; off on the first item.</span></li>
+        <li><span><b>Next</b><br>Goes to the item after; off on the last item.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Name the item</b><span><code>item</code> names what it pages: the buttons become “Previous question” and “Next question” (<a href="../kit/guide/rules.html#r-8-15">rule 8.15</a>).</span></li>
+      <li><b>One word after the percent</b><span>Such as “resolved” or “answered”: “25% resolved”.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="cp-format">
+      <li><b>With the items it pages</b><span>In the panel that shows the items, such as the questions of the <a href="../patterns/readiness-panel.html">Readiness panel</a>.</span></li>
+      <li><b>One per set</b><span>One pager steps through one set.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -85,7 +123,17 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-6">14.6</a> No table pagination,</li></ul></div></div>
+<div class="cp-related">
+      <div><h3>Components</h3><ul>
+        <li><a href="../patterns/readiness-panel.html">Readiness panel</a> (pattern)</li><li><a href="stage-progress.html">StageProgress</a></li><li><a href="table.html">Table</a></li>
+      </ul></div>
+      <div><h3>Foundations</h3><ul>
+        <li><a href="../foundations/content.html">Content</a>: numbers</li><li><a href="../foundations/a11y.html">Accessibility</a></li>
+      </ul></div>
+      <div><h3>Rules</h3><ul>
+        <li><a href="../kit/guide/rules.html#r-14-6">14.6</a> No table pagination</li><li><a href="../kit/guide/rules.html#r-8-15">8.15</a> Icon-only button labels</li><li><a href="../kit/guide/rules.html#r-9-21">9.21</a> Accessible names</li>
+      </ul></div>
+    </div>
   </section>
   </div>
 
@@ -97,8 +145,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>page</code></td><td><span class="d-softer">—</span></td><td>(1-based) / defaultPage / onChange(page)</td></tr><tr><td><code>defaultPage</code></td><td><code>1</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>page</td></tr><tr><td><code>total</code></td><td><code>1</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>percent</code></td><td><span class="d-softer">—</span></td><td>Figma show-%; omit to hide</td></tr><tr><td><code>progress</code></td><td><span class="d-softer">—</span></td><td>(word after the percent, e.g. &quot;resolved&quot; → &quot;(0% resolved)&quot;, Figma's text override)</td></tr><tr><td><code>complete</code></td><td><span class="d-softer">—</span></td><td>Figma &quot;show left icon&quot;: success icon before the count</td></tr><tr><td><code>onShowAll</code></td><td><span class="d-softer">—</span></td><td>Figma show-all-button; omit to hide</td></tr><tr><td><code>showAllLabel</code></td><td><code>Show all</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>item</code></td><td><code>issue</code></td><td>2.0.7: the noun paged through, default &quot;issue&quot;: &quot;Previous issue&quot; / &quot;Next issue&quot;, and the count is read &quot;Issue 1 of 2&quot; while &quot;1 / 2&quot; shows; <a href="../kit/guide/rules.html#r-8-15">rules 8.15</a>, 8.35, 9.21</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Pager</code></summary><div class="d-kitnotes"><p>Figma: pagination-organism (3497:9660) — record pager for item-by-item content. Never for tables (Figma rule).</p><p>Props: page (1-based) / defaultPage / onChange(page), total, percent (Figma show-%, omit to hide),</p><p>progress (word after the percent, e.g. &quot;resolved&quot; → &quot;(0% resolved)&quot;, Figma's text override),</p><p>complete (Figma &quot;show left icon&quot;: success icon before the count), onShowAll (Figma show-all-button, omit to hide), showAllLabel,</p><p>item (2.0.7: the noun paged through, default &quot;issue&quot;: &quot;Previous issue&quot; / &quot;Next issue&quot;, and the count is read &quot;Issue 1 of 2&quot; while</p><p>&quot;1 / 2&quot; shows; <a href="../kit/guide/rules.html#r-8-15">rules 8.15</a>, 8.35, 9.21).</p><pre class="d-code"><code>function Pager({ page, defaultPage = 1, onChange, total = 1, percent, progress, complete, onShowAll, showAllLabel = 'Show all', item = 'issue', className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>page</code></td><td><span class="d-softer">—</span></td><td>(1-based) / defaultPage / onChange(page)</td></tr><tr><td><code>defaultPage</code></td><td><code>1</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>page</td></tr><tr><td><code>total</code></td><td><code>1</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>percent</code></td><td><span class="d-softer">—</span></td><td>Figma show-%; omit to hide</td></tr><tr><td><code>progress</code></td><td><span class="d-softer">—</span></td><td>(word after the percent, e.g. &quot;resolved&quot; → &quot;(0% resolved)&quot;, Figma's text override)</td></tr><tr><td><code>complete</code></td><td><span class="d-softer">—</span></td><td>Figma &quot;show left icon&quot;: success icon before the count</td></tr><tr><td><code>onShowAll</code></td><td><span class="d-softer">—</span></td><td>Figma show-all-button; omit to hide</td></tr><tr><td><code>showAllLabel</code></td><td><code>Show all</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>item</code></td><td><code>issue</code></td><td>2.0.7: the noun paged through, default &quot;issue&quot;: &quot;Previous issue&quot; / &quot;Next issue&quot;, and the count is read &quot;Issue 1 of 2&quot; while &quot;1 / 2&quot; shows; <a href="../kit/guide/rules.html#r-8-15">rules 8.15</a>, 8.35, 9.21</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.Pager</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Pager({ page, defaultPage = 1, onChange, total = 1, percent, progress, complete, onShowAll, showAllLabel = 'Show all', item = 'issue', className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -111,28 +162,33 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+<ul class="d-list d-soft">
+      <li>Previous and Next are named for the item, “Previous issue” and “Next issue” by default; the names are also their tooltips.</li>
+      <li>Screen readers hear the count as “Issue 2 of 12”; the visible “2 / 12” is hidden from them.</li>
+      <li>At an end the button stays focusable but does nothing (<code>aria-disabled</code>), so focus is not lost.</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/pager.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

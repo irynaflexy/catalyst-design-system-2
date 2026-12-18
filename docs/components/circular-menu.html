@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="circular-menu" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#actions">1 · Actions</a></div>
     <h1>Circular menu</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.2)</span><span><code>IFS.CircularMenu</code></span><span>Figma: circular-button-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.3)</span><span><code>IFS.CircularMenu</code></span><span>Figma: circular-button-organism</span></div>
     <p class="d-lead">Two to four related actions around a point on a canvas node, each with a direction and a shortcut.</p>
     <div id="review-slot" data-component="CircularMenu"></div>
   </header>
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>2–4 directional actions on a canvas node; not a menu.</li><li>A small fixed set (2–4) of related actions tied to a point on a canvas/map node, each with direction + keyboard shortcut, for fast repeat use.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>More than ~4 actions; actions not memorable by position; primary page actions (those belong in toolbars/labelled buttons).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Keyboard: a single-key shortcut (no Mod / Ctrl / Alt) works only outside text fields and while shortcuts are on (<code>IFS.shortcutAllowed</code>, <a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>); focus goes back to where it was on Esc and after an action.</li><li>Direction buttons (the folded <code>circular-button-molecule</code>): the Secondary button fills (<code>--color-background-button-secondary*</code>): Dark rest white 20, hover 30, pressed 5 (unchanged); Light rest muted purple 10, hover 20, pressed muted purple 500 at 40 (1-C1 C); <code>--color-border-strong</code> edge and white ink in every state; hotkey text-soft at rest and pressed, white on hover. Keys: the Keyboard shortcuts section of the Interaction foundation.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Two to four actions on one point of a canvas or map, such as a node people work on again and again.</li>
+          <li>Actions people repeat, so each one keeps its side and its shortcut.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>One action: use a <a href="button.html">Button</a> or an icon button.</li>
+          <li>More than four actions, or actions with no natural side: use a <a href="menu-button.html">MenuButton</a>.</li>
+          <li>Actions for the whole page: put them in the page header or toolbar.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,17 +87,41 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft">Circular menu is built from these parts. Each is part of it and is never placed on its own.</p>
-    <h3 id="direction-buttons">Direction buttons</h3>
-    <p class="d-soft">Each direction of the menu is a <code>CircularButton</code>: an action with its shortcut. It is part of CircularMenu and is never placed on its own; use CircularMenu.</p>
-    <div data-spec-part="CircularButton"><p class="d-softer">The example loads with JavaScript.</p></div>
-    <h4>How it behaves</h4><ul class="d-list d-soft"><li>Part of <a href="circular-menu.html">CircularMenu</a> (folded). <b>Deprecated:</b> <a href="circular-menu.html#direction-buttons">CircularButton</a> still works until 3.0 (warns once); pass <code>actions</code> to <a href="circular-menu.html">CircularMenu</a>. The direction buttons are described there.</li></ul>
-    
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Label</b><br>One or two words, a verb in sentence case.</span></li>
+        <li><span><b>Shortcut</b> (optional)<br>The key that runs the action, shown as on the keyboard.</span></li>
+        <li><span><b>Arrow</b><br>Joins the action to the centre and shows its side.</span></li>
+        <li><span><b>Centre</b><br>Sits on the point the actions belong to. The wedge toward the action under the pointer lights up.</span></li>
+        <li><span><b>Direction button</b><br>One action on one side: top, end, bottom or start. Up to four.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>A short verb</b><span>“Add”, “Link”, “Edit”: one or two words in sentence case, no full stop (<a href="../kit/guide/rules.html#r-8-17">rule 8.17</a>).</span></li>
+      <li><b>Shortcut as on the keyboard</b><span>“⌘1” on Mac, “Ctrl+1” on Windows; the kit shows it beside the label.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<div class="cp-wfs">
+      <figure class="cp-wf">
+        <div class="cp-wf__pic"><div class="cp-wf__box" style="display:flex;align-items:center;justify-content:center"><div data-live="wf-node" data-sample></div></div></div>
+        <figcaption class="cp-wf__cap"><b>On a node</b><span>Centred on the node or point it acts on. Esc closes it.</span></figcaption>
+      </figure>
+      <figure class="cp-wf">
+        <div class="cp-wf__pic"><div class="cp-wf__box" style="display:flex;align-items:center;justify-content:center"><div data-live="wf-same" data-sample></div></div></div>
+        <figcaption class="cp-wf__cap"><b>The same side every time</b><span>An action keeps its side on every node of the same kind, so people can reach it without reading.</span></figcaption>
+      </figure>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -102,10 +142,21 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>actions</code></td><td><code>[]</code></td><td>[{ direction top|right|bottom|left, label, hotkey (display text, e.g. &quot;⌘1&quot;), shortcut (key combo, e.g. &quot;Mod+1&quot;, works while the menu is mounted), onSelect, disabled }]</td></tr><tr><td><code>onSelect</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td>Escape</td></tr><tr><td><code>hover</code></td><td><span class="d-softer">—</span></td><td>force the hover wedge: direction — gallery; an action's own <code>state</code> hover|pressed|focus forces that look on its direction button — gallery</td></tr><tr><td><code>autoFocus</code></td><td><span class="d-softer">—</span></td><td>focus the first action</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.CircularMenu</code></summary><div class="d-kitnotes"><p>Figma: circular-button-organism (72:10235)</p><p>A radial menu of 2–4 directional actions around a point on a canvas node (more than 4 → use a menu).</p><p>Props: actions = [{ direction top|right|bottom|left, label, hotkey (display text, e.g. &quot;⌘1&quot;),</p><p>shortcut (key combo, e.g. &quot;Mod+1&quot;, works while the menu is mounted), onSelect, disabled }],</p><p>onSelect(action) (any action), onClose (Escape), hover (force the hover wedge: direction — gallery; an action's own <code>state</code></p><p>hover|pressed|focus forces that look on its direction button — gallery),</p><p>autoFocus (focus the first action). Arrow keys move between actions by direction; Enter/Space activate.</p><p>AC-8 (Figma refresh): a single-key shortcut (no Mod / Ctrl / Alt) runs only when IFS.shortcutAllowed(e) (not in a text field, shortcuts</p><p>on; <a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>). AC-9: focus goes back to where it was before the menu opened, on Esc and after an action, when focus was in the menu.</p><pre class="d-code"><code>function CircularMenu({ actions = [], onSelect, onClose, hover, autoFocus, className, style, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>actions</code></td><td><code>[]</code></td><td>[{ direction top|right|bottom|left, label, hotkey (display text, e.g. &quot;⌘1&quot;), shortcut (key combo, e.g. &quot;Mod+1&quot;, works while the menu is mounted), onSelect, disabled }]</td></tr><tr><td><code>onSelect</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td>Escape</td></tr><tr><td><code>hover</code></td><td><span class="d-softer">—</span></td><td>force the hover wedge: direction — gallery; an action's own <code>state</code> hover|pressed|focus forces that look on its direction button — gallery</td></tr><tr><td><code>autoFocus</code></td><td><span class="d-softer">—</span></td><td>focus the first action</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.CircularMenu</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function CircularMenu({ actions = [], onSelect, onClose, hover, autoFocus, className, style, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
+  <section class="d-section" aria-labelledby="old-names">
+    <h2 id="old-names">Old names</h2>
+
+    <h3 id="direction-buttons">Direction buttons</h3>
+    <p class="d-soft">Each direction of the menu is a <code>CircularButton</code>: an action with its shortcut. It is part of CircularMenu and is never placed on its own; use CircularMenu.</p>
+    <div data-spec-part="CircularButton"><p class="d-softer">The example loads with JavaScript.</p></div>
+    
+  </section>
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
@@ -116,28 +167,34 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>hover|pressed|focus forces that look on its direction button — gallery),</li><li>autoFocus (focus the first action). Arrow keys move between actions by direction; Enter/Space activate.</li><li>on; <a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>). AC-9: focus goes back to where it was before the menu opened, on Esc and after an action, when focus was in the menu.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>Each action is a native button with its label as its name; the shortcut is part of what screen readers hear.</li>
+      <li>Arrow keys move between actions by direction; Enter or Space runs the focused one; Esc closes the menu.</li>
+      <li>Focus goes back to where it was before the menu opened, on Esc and after an action.</li>
+      <li>A single-key shortcut (no ⌘, Ctrl or Alt) works only outside text fields and while shortcuts are on (<a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>).</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a> and the keyboard shortcuts in <a href="../foundations/interaction.html">Interaction</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/circular-menu.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

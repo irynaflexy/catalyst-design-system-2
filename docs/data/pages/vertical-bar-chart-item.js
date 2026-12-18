@@ -12,6 +12,10 @@ window.CATALYST_PAGE = (function () {
       render: () => col(),
       code: '<IFS.VerticalBarChartItem label="FY27" segments={[{ value: 28, color: 1 }, { value: 18, color: 3 }, { value: 11, color: 5 }]} />',
     },
+    anatomy: {
+      render: () => col({ segments: stack.map(s => ({ ...s, label: '$' + s.value + 'M' })) }),
+      parts: [{ selector: '.ifs-vbar', at: 'start' }, { selector: '.ifs-bar-item__label' }, { selector: '.ifs-bar-item:last-child', below: true }],
+    },
     rows: {
       variants: [
         { name: 'Stacked', code: 'segments={[…]}', text: 'Several segments, top to bottom; heights follow the values.', render: () => col() },

@@ -9,7 +9,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.GaugeChart, { ...base, title: 'Milestones on time', movable: false, ...extra }));
   return {
     name: 'Gauge chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.GaugeChart, { ...base, title: 'Milestones on time', target: 85, targetLabel: 'Target', reference: 64, referenceLabel: 'Industry median' })),

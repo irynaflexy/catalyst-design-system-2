@@ -175,9 +175,11 @@
     // Dec 17 (CN-R B, owner Dec 14): the groups hold what a screen places; legacy gets its own group, as on the overview. Chart types
     // (kind sub) are sections of the Charts page; pattern parts are listed on their pattern pages (owner Dec 17), not here.
     const compRow = c => navRow({ id: c.slug, label: c.label || c.name, href: 'components/' + c.slug + '.html', built: true });
+    // Owner Dec 18 (cards B): a component with pages under it (Card → each card kind) is a row that opens its page and folds open.
+    const withKids = c => { const row = compRow(c); const kids = C.components.filter(k => k.parent === c.slug).map(compRow); return kids.length ? Object.assign(row, { children: kids }) : row; };
     const isCore = c => !c.kind || c.kind === 'core' || c.kind === 'layout';
     if (sec.id === 'components' && C) items = items.concat(C.groups.map(g => ({ id: 'g-' + g.n, label: g.title,
-      children: C.components.filter(c => c.group === g.n && isCore(c)).concat((C.extras || []).filter(c => c.group === g.n)).map(compRow) })).filter(g => g.children.length),
+      children: C.components.filter(c => c.group === g.n && isCore(c) && !c.parent).map(withKids).concat((C.extras || []).filter(c => c.group === g.n).map(compRow)) })).filter(g => g.children.length),
       [['legacy', 'Legacy', 'legacy']].map(([id, label, kind]) => ({ id: 'g-' + id, label, children: C.components.filter(c => c.kind === kind).map(compRow) })).filter(g => g.children.length));
     if (sec.id === 'review' && C) items = [navRow({ id: 'review', label: 'All components', href: 'review/index.html', built: true }),
       { type: 'section', id: 'sub-groups', label: 'Groups', items: C.groups.map(g => navRow({ id: 'rg-' + g.n, label: g.title, href: 'review/index.html#g-' + g.n, built: true })) }];
@@ -195,11 +197,31 @@
       document.addEventListener('pointerdown', out); document.addEventListener('keydown', esc);
       return () => { document.removeEventListener('pointerdown', out); document.removeEventListener('keydown', esc); };
     }, [collapsed]);
-    React.useEffect(() => { // the current row in view
+    // Audit Dec 16 (finding 1): the open groups and the scroll position carry over to the next page of the same section (this tab only)
+    const KEY = 'docs-nav:' + sec.id;
+    const saved = React.useMemo(() => { try { return JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }, []);
+    const items = React.useMemo(() => sectionItems(sec), []);
+    const openNow = React.useMemo(() => { // the groups that hold this page stay open as before
+      const out = []; const walk = (list, trail) => (list || []).forEach(it => { const t = it.id ? trail.concat(it.id) : trail;
+        if (it.id === PAGE) out.push(...trail);
+        if (it.href && it.children && it.children.length) out.push(it.id); // owner Dec 18: a page with pages under it (Card) shows them open
+        walk(it.children || it.items, t); }); walk(items, []); return out; }, []);
+    const keep = patch => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.assign({}, JSON.parse(sessionStorage.getItem(KEY) || '{}'), patch))); } catch (e) { /* private mode */ } };
+    React.useEffect(() => { // the scroll position as it was, else the current row in view
       const cur = host.querySelector('[aria-current="page"]'), box = host.querySelector('.ifs-sidenav');
-      if (cur && box) { const r = cur.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.bottom > b.bottom - 40) box.scrollTop += r.top - b.top - b.height / 3; }
+      if (!box) return undefined;
+      if (typeof saved.scroll === 'number') box.scrollTop = saved.scroll;
+      if (cur) { const r = cur.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.bottom > b.bottom - 40 || r.top < b.top) box.scrollTop += r.top - b.top - b.height / 3; }
+      // the kit may redraw its list box, so listen on the holder (capture) and read the box afresh
+      const now = () => { const b2 = host.querySelector('.ifs-sidenav'); return b2 ? b2.scrollTop : 0; };
+      let t = 0; const onScroll = e => { if (!e.target.classList || !e.target.classList.contains('ifs-sidenav')) return; clearTimeout(t); t = setTimeout(() => keep({ scroll: now() }), 120); };
+      host.addEventListener('scroll', onScroll, true); const bye = () => keep({ scroll: now() }); window.addEventListener('pagehide', bye);
+      return () => { host.removeEventListener('scroll', onScroll, true); window.removeEventListener('pagehide', bye); };
     }, []);
-    return h(IFS.SideNav, { title: sec.title, items: sectionItems(sec), defaultValue: PAGE, collapsed, onCollapsedChange: setCollapsed });
+    const nav = { title: sec.title, items, defaultValue: PAGE, collapsed, onCollapsedChange: setCollapsed };
+    Object.assign(nav, { defaultExpanded: Array.from(new Set((Array.isArray(saved.expanded) ? saved.expanded : []).concat(openNow))) });
+    nav.onExpandedChange = ids => keep({ expanded: ids });
+    return h(IFS.SideNav, nav);
   }
   // The page markup has <header id="d-top"> and <nav id="d-nav">; the kit draws its own <header> and <nav>, so these become plain holders.
   const holder = id => { const old = document.getElementById(id); const el = document.createElement('div'); el.id = id; el.className = old.className;
@@ -452,4 +474,25 @@
         if (still >= 4 || performance.now() - t0 > 1500) r(); else requestAnimationFrame(tick); };
       requestAnimationFrame(tick); }))
     .then(() => document.body.classList.add('d-ready'));
+})();
+
+/* Audit Dec 16 (finding 10): a list, menu or calendar the kit opens in a floating layer at the end of <body> takes the theme of the
+   Dark / Light example it opened from, not the page's. The opener is the field whose aria-controls names the list, else the last
+   thing pressed or focused. */
+(function () {
+  let last = null;
+  ['pointerdown', 'focusin', 'keydown'].forEach(ev => document.addEventListener(ev, e => { last = e.target; }, true));
+  const themeOf = el => { const t = el && el.closest && el.closest('[data-theme]'); return t && t !== document.documentElement ? t.getAttribute('data-theme') : null; };
+  const opener = fl => {
+    for (const n of fl.querySelectorAll('[id]')) { const o = document.querySelector(`[aria-controls="${CSS.escape(n.id)}"]`); if (o) return o; }
+    return last;
+  };
+  const adopt = fl => {
+    if (!(fl instanceof HTMLElement) || !/\bifs-/.test(fl.className || '') || fl.closest('#d-top, #d-nav, main')) return;
+    const t = themeOf(opener(fl));
+    if (t) fl.setAttribute('data-theme', t); else fl.removeAttribute('data-theme');
+  };
+  new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => {
+    adopt(n); setTimeout(() => adopt(n), 0); // a list's ids can arrive one tick after its layer
+  }))).observe(document.body, { childList: true });
 })();

@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="column-chart" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,8 +38,8 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">7 · Data visualisation</a> · <a class="d-anchor" href="charts.html">Charts</a></div>
     <h1>Column chart</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.ColumnChart</code></span><span>Figma: chart-column — one measure across few or time-ordered categories; zero-based</span></div>
-    <p class="d-lead">One measure across few or time-ordered categories (&quot;which is biggest&quot;); zero-based, one colour (slot 1).</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.ColumnChart</code></span><span>Figma: chart-column — one measure across few or time-ordered categories; zero-based</span></div>
+    <p class="d-lead">Vertical columns that compare one measure across a few categories or periods.</p>
     <div id="review-slot" data-component="ColumnChart"></div>
   </header>
 
@@ -55,7 +55,24 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>One measure across few or time-ordered categories (&quot;which is biggest&quot;); zero-based, one colour (slot 1). Legend only with a reference or plan (one series = no legend); the radius sits on the end away from the baseline. Bars are always solid: forecast is the default and unmarked (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>). <code>forecastFrom</code> (the last actual point, index or label, as <a href="line-chart.html">LineChart</a>) draws a &quot;Today&quot; line after that column and a faint &quot;Actual&quot; zone behind the past columns; the tooltip says &quot;Actual&quot; and the table marks those rows &quot;(actual)&quot; (the words are props, whole strings for translation: <code>actualLabel</code>, <code>todayLabel</code>, <code>actualSuffix</code>). <code>plan: &lt;number&gt;</code> on a datum draws the plan as a short line across that bar in the strong neutral (<code>--color-text</code>), named &quot;Plan&quot; in the legend (a flat line key), tooltip and table; the value axis includes it. Deprecated: <code>forecast: true</code> and <code>plan: true</code> (both draw a normal solid bar, without <code>forecastFrom</code>, Today stands before the first <code>forecast</code> datum) and <code>forecastLabel</code>.</li><li>Distribution of one measure across bins.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Peer range (also on <a href="bar-chart.html">BarChart</a>): <code>range = { low, high }</code> on a datum draws a <code>--color-data-viz-band</code> band behind the peer-median tick, named &quot;Peer range&quot; in the legend, tooltip and table (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>).</li><li>The plan line is 2 px <code>--color-text</code> with a 1 px <code>--color-border-chart-gap</code> edge on each side, on every bar chart (8-B B, <a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>).</li><li><code>bins</code> (CN-2 B, was <a href="histogram-chart.html">HistogramChart</a>): the distribution of one measure across bins, contiguous zero-based columns 1 apart. <code>bins</code> = the bin count (<code>true</code> = 10) with <code>values</code> = raw numbers, or <code>binWidth</code>; or pre-binned <code>data</code> with <code>bins</code> set; <code>binFormat(lo, hi)</code> words the bin labels; <code>valueLabel</code> defaults to &quot;Count&quot;.</li><li><code>bins</code> on <a href="column-chart.html">ColumnChart</a> (CN-2 B, props under chart-column). <a href="histogram-chart.html">HistogramChart</a> is a deprecated alias until 3.0 (warns once).</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list d-soft">
+      <li>One measure across a few categories, such as spend by year.</li>
+      <li>Periods in time order, when each period is a total.</li>
+      <li>How one measure is spread across ranges: turn on <code>bins</code>.</li>
+    </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list d-soft">
+      <li>Many categories or long labels: use a <a href="bar-chart.html">Bar chart</a>.</li>
+      <li>Several series in each category: use a <a href="grouped-column-chart.html">Grouped column chart</a> or a <a href="stacked-column-chart.html">Stacked column chart</a>.</li>
+      <li>A trend over many points: use a <a href="line-chart.html">Line chart</a>.</li>
+    </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,24 +88,68 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-
-    <div class="cp-anat cp-anat--kit">
-      <div class="cp-anat__pics" data-kit-anatomy="{&quot;root&quot;:&quot;.ifs-dv-card&quot;,&quot;parts&quot;:[{&quot;name&quot;:&quot;Title&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__title&quot;,&quot;text&quot;:&quot;The chart’s name in the card header. Its controls sit at the end of the header.&quot;},{&quot;name&quot;:&quot;Plot area&quot;,&quot;sel&quot;:&quot;.ifs-chart__plot&quot;,&quot;text&quot;:&quot;Where the data is drawn: the marks, gridlines and baseline.&quot;},{&quot;name&quot;:&quot;Axes&quot;,&quot;sel&quot;:&quot;.ifs-chart__axis&quot;,&quot;text&quot;:&quot;The category and value labels along the plot.&quot;},{&quot;name&quot;:&quot;Legend&quot;,&quot;sel&quot;:&quot;.ifs-dv-legend&quot;,&quot;text&quot;:&quot;Names each series with its data-viz colour.&quot;},{&quot;name&quot;:&quot;Tooltip&quot;,&quot;sel&quot;:&quot;.ifs-dv-tooltip&quot;,&quot;own&quot;:true,&quot;text&quot;:&quot;The values at the pointer or keyboard focus.&quot;},{&quot;name&quot;:&quot;Loading and empty state&quot;,&quot;sel&quot;:&quot;.ifs-chart--loading, .ifs-chart--empty&quot;,&quot;own&quot;:true,&quot;text&quot;:&quot;While the data loads, a skeleton in the plot’s place; with no data, an empty state.&quot;}]}" data-gallery="charts.jsx" data-index="9" aria-hidden="true"><p class="d-softer">The drawing loads with JavaScript.</p></div>
+<div class="cp-anat cp-anat--kit">
+      <div class="cp-anat__pics" data-kit-anatomy="{&quot;root&quot;:&quot;.ifs-dv-card&quot;,&quot;parts&quot;:[{&quot;name&quot;:&quot;Title&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__title&quot;,&quot;text&quot;:&quot;Names what is measured, such as Spend by year.&quot;},{&quot;name&quot;:&quot;Chart / Table switch&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__view&quot;,&quot;text&quot;:&quot;Shows the same data as a table.&quot;},{&quot;name&quot;:&quot;Plot area&quot;,&quot;sel&quot;:&quot;.ifs-chart__plot&quot;,&quot;text&quot;:&quot;Where the columns are drawn, on gridlines from a zero baseline.&quot;},{&quot;name&quot;:&quot;Axes&quot;,&quot;sel&quot;:&quot;.ifs-chart__axis&quot;,&quot;text&quot;:&quot;The category and value labels along the plot.&quot;},{&quot;name&quot;:&quot;Tooltip&quot;,&quot;sel&quot;:&quot;.ifs-dv-tooltip&quot;,&quot;text&quot;:&quot;The exact values at the pointer or keyboard focus.&quot;},{&quot;name&quot;:&quot;Legend&quot;,&quot;sel&quot;:&quot;.ifs-dv-legend&quot;,&quot;text&quot;:&quot;Shows only with a plan or a reference line; one series needs none.&quot;}]}" data-gallery="charts.jsx" data-index="9" aria-hidden="true"></div>
       <ol class="cp-anat__list">
-        <li data-part="0"><span><b>Title</b><br>The chart’s name in the card header. Its controls sit at the end of the header.</span></li>
-        <li data-part="1"><span><b>Plot area</b><br>Where the data is drawn: the marks, gridlines and baseline.</span></li>
-        <li data-part="2"><span><b>Axes</b><br>The category and value labels along the plot.</span></li>
-        <li data-part="3"><span><b>Legend</b><br>Names each series with its data-viz colour.</span></li>
-        <li data-part="4"><span><b>Tooltip</b><br>The values at the pointer or keyboard focus.</span></li>
-        <li data-part="5"><span><b>Loading and empty state</b><br>While the data loads, a skeleton in the plot’s place; with no data, an empty state.</span></li>
+        <li data-part="0"><span><b>Title</b><br>Names what is measured, such as Spend by year.</span></li>
+        <li data-part="1"><span><b>Chart / Table switch</b><br>Shows the same data as a table.</span></li>
+        <li data-part="2"><span><b>Plot area</b><br>Where the columns are drawn, on gridlines from a zero baseline.</span></li>
+        <li data-part="3"><span><b>Axes</b><br>The category and value labels along the plot.</span></li>
+        <li data-part="4"><span><b>Tooltip</b><br>The exact values at the pointer or keyboard focus.</span></li>
+        <li data-part="5"><span><b>Legend</b><br>Shows only with a plan or a reference line; one series needs none.</span></li>
       </ol>
     </div>
     <p class="d-softer">Drawn by the kit. A part this chart doesn’t have is left out.</p>
   </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<p class="d-soft">The same as the <a href="../foundations/dataviz.html#do-and-dont">Data visualisation foundation’s do and don’t</a>. For a column chart:</p>
+    <ul class="d-list d-soft">
+      <li>One measure takes one colour; a colour per column suggests different things (<a href="../kit/guide/rules.html#r-10-1">rule 10.1</a>).</li>
+      <li>Labels that would need rotating: switch to a bar chart instead (<a href="../kit/guide/rules.html#r-10-4">rule 10.4</a>).</li>
+    </ul>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Zero-based</b><span>Columns always start at zero (<a href="../kit/guide/rules.html#r-10-4">rule 10.4</a>).</span></li>
+      <li><b>Category labels never rotated</b><span>When they would overlap, every second one drops; the first and last stay (<a href="../kit/guide/rules.html#r-10-4">rule 10.4</a>).</span></li>
+      <li><b>Reference lines</b><span>Dashed, labelled at the line end, never in a data colour (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>).</span></li>
+      <li><b>Bins</b><span>With <code>bins</code>, the columns touch, 1 apart, and the value is a count unless <code>valueLabel</code> says otherwise.</span></li>
+    </ul>
+    <p class="d-soft">The rest as on <a href="charts.html#formatting">Charts › Formatting</a>.</p>
+  </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<p class="d-soft">Placed like every chart: in its own <a href="data-viz-card.html#placement">chart card</a> on the dashboard grid, at the default or the large height. Never inside another card (<a href="../kit/guide/rules.html#r-10-14">rule 10.14</a>).</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">Pick the chart by what the data has to show. This page is the marked row. The same list is on <a href="charts.html#how-to-choose">Charts</a>.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr class="cp-compare__self" aria-current="page"><td data-label="When">One measure across a few categories or periods.</td><td data-label="Use"><b>Column chart</b> <span class="cp-compare__here">This page</span></td></tr>
+        <tr><td data-label="When">How one measure is spread across ranges.</td><td data-label="Use"><a href="column-chart.html">Column chart, <code>bins</code></a></td></tr>
+        <tr><td data-label="When">Many categories, long labels or a ranking, biggest first.</td><td data-label="Use"><a href="bar-chart.html">Bar chart</a></td></tr>
+        <tr><td data-label="When">Series side by side in each category. 4 or fewer read best.</td><td data-label="Use"><a href="grouped-column-chart.html">Grouped column chart</a></td></tr>
+        <tr><td data-label="When">How a total is made up. 5 or fewer segments read best.</td><td data-label="Use"><a href="stacked-column-chart.html">Stacked column chart</a></td></tr>
+        <tr><td data-label="When">Change over time.</td><td data-label="Use"><a href="line-chart.html">Line chart</a></td></tr>
+        <tr><td data-label="When">Volume that adds up over time.</td><td data-label="Use"><a href="line-chart.html">Line chart, <code>area</code></a></td></tr>
+        <tr><td data-label="When">Shares of one whole, with few slices. The preferred look.</td><td data-label="Use"><a href="pie-chart.html">Pie chart, <code>donut</code></a></td></tr>
+        <tr><td data-label="When">Shares of one whole, with few slices.</td><td data-label="Use"><a href="pie-chart.html">Pie chart</a></td></tr>
+        <tr><td data-label="When">How two measures relate; clusters and outliers.</td><td data-label="Use"><a href="scatter-chart.html">Scatter chart</a></td></tr>
+        <tr><td data-label="When">Two measures, with a third as the bubble size.</td><td data-label="Use"><a href="scatter-chart.html">Scatter chart, <code>bubble</code></a></td></tr>
+        <tr><td data-label="When">One key figure against one target.</td><td data-label="Use"><a href="gauge-chart.html">Gauge chart</a></td></tr>
+        <tr><td data-label="When">How a start value becomes an end value, step by step.</td><td data-label="Use"><a href="waterfall-chart.html">Waterfall chart</a></td></tr>
+        <tr><td data-label="When">Drop-off across ordered stages.</td><td data-label="Use"><a href="funnel-chart.html">Funnel chart</a></td></tr>
+        <tr><td data-label="When">One measure across a grid, in one colour ramp.</td><td data-label="Use"><a href="heatmap-chart.html">Heatmap chart</a></td></tr>
+        <tr><td data-label="When">Distributions side by side.</td><td data-label="Use"><a href="box-plot-chart.html">Box plot chart</a></td></tr>
+        <tr><td data-label="When">Parts of a whole in groups, by area.</td><td data-label="Use"><a href="treemap-chart.html">Treemap chart</a></td></tr>
+        <tr><td data-label="When">A few options across the same criteria, on one scale.</td><td data-label="Use"><a href="radar-chart.html">Radar chart</a></td></tr>
+      </tbody>
+    </table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -105,7 +166,10 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <p class="d-soft">No props: use it as it is.</p>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ColumnChart</code></summary><div class="d-kitnotes"><p>Figma: chart-column (9862:12468) — one measure across few or time-ordered categories; zero-based, one colour (slot 1).</p><p>Props: data = [{ label, value, reference?, plan?, range?: { low, high }, delta?, details? }], valueLabel (legend + table), referenceLabel (white peer-median tick), rangeLabel (default &quot;Peer range&quot;),</p><p>references = [{ value, label }] (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>: budget cap, target, threshold lines), forecastFrom (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>, as LineChart) = the last</p><p>actual point (a data index or label): a &quot;Today&quot; line after that column and a faint &quot;Actual&quot; zone behind the past columns (only when there</p><p>are columns on both sides); the tooltip says &quot;Actual&quot; and the table marks those rows &quot;(actual)&quot; (actualLabel, todayLabel, actualSuffix rename</p><p>the words, <a href="../kit/guide/rules.html#r-11-8">rule 11.8</a>). Bars stay solid in the series colour:</p><p>forecast is the default and unmarked. plan: &lt;number&gt; on a datum = the plan value, a short line across that bar in the strong neutral</p><p>(in the legend, tooltip and table as &quot;Plan&quot;, planLabel renames it, the value axis includes it).</p><p>Deprecated (until 3.0): forecast: true on a datum draws a normal solid bar (without forecastFrom, Today stands before the first</p><p>one); plan: true draws a normal solid bar; forecastLabel is ignored.</p><p>color (categorical slot or data-viz token, default 1), format(v) for values/axis, tooltip(datum, i) → DataVizTooltip props, valueTicks.</p><p>Shell props (every chart): see ChartShell; among them legendPosition below | beside (unset = the type's default, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>).</p><p>bins (CN-2 B, was HistogramChart, Figma chart-histogram 9864:14012): the distribution of one measure across bins, drawn as</p><p>contiguous zero-based columns 1 px apart. bins = the bin count (true = 10) with values = raw numbers, or binWidth; or data = pre-binned</p><p>[{ label, value }] with bins set; binFormat(lo, hi) words the bin labels; valueLabel defaults to &quot;Count&quot;.</p><pre class="d-code"><code>function ColumnChart(propsIn)</code></pre></div></details>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.ColumnChart</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function ColumnChart(propsIn)</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -124,22 +188,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/column-chart.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

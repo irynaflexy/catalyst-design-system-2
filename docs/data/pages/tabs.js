@@ -1,4 +1,4 @@
-/* Tabs page spec (Dec 11). Peer views of one page, or the filter of a list (tabs with counts). */
+/* Tabs page spec (Dec 11; checklist pass Dec 17 night: pinned anatomy, do and don't). Peer views of one page, or the filter of a list (tabs with counts). */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
@@ -27,18 +27,27 @@ window.CATALYST_PAGE = (function () {
         { name: 'Hover', code: 'state="hover"', text: 'Under the pointer.', render: () => one({ state: 'hover' }) },
         { name: 'Selected', code: 'selected', text: 'The view on screen: the line under the label.', render: () => one({ selected: true }) },
         { name: 'Focus', code: 'state="focus"', text: 'Keyboard focus shows the focus ring.', render: () => one({ state: 'focus' }) },
-        { name: 'Disabled', code: 'disabled', text: 'Shown but not open to pick.', render: () => one({ disabled: true, count: 0 }, 'Tab 1') },
+        { name: 'Disabled', code: 'disabled', text: 'Shown but not open to pick. Rare: an empty tab stays enabled and shows 0.', render: () => one({ disabled: true }, 'Tab 1') },
       ],
     },
-    parts: {
-      Tab: { code: '<IFS.Tab selected count={12}>Tab 1</IFS.Tab>', text: 'One tab; Tabs draws them from items.', render: () => one({ selected: true }) },
-      TabPanel: {
-        code: '<IFS.TabPanel tabsId="status" value="open">…</IFS.TabPanel>',
-        text: 'The content under a tab, linked to it for screen readers.',
-        render: () => h('div', { style: { inlineSize: '100%', display: 'flex', flexDirection: 'column', gap: 'var(--space-300)' } },
-          h(I.Tabs, { id: 'tabpanel-demo', 'aria-label': 'Status', defaultValue: 'open', items: [{ value: 'open', label: 'Tab 1', count: 3 }, { value: 'closed', label: 'Tab 2', count: 9 }] }),
-          h(I.TabPanel, { tabsId: 'tabpanel-demo', value: 'open' }, h('p', { className: 't-body-m-regular' }, 'Three projects need an owner.'))),
-      },
+    anatomy: {
+      render: () => h('div', { style: { inlineSize: '22rem', display: 'flex', flexDirection: 'column', gap: 'var(--space-1000)' } },
+        h(I.Tabs, { id: 'anat-tabs', 'aria-label': 'Status', defaultValue: 't1', items: [{ value: 't1', label: 'Tab 1', count: 42 }, { value: 't2', label: 'Tab 2', count: 12 }, { value: 't3', label: 'Tab 3', count: 8 }, { value: 't4', label: 'Tab 4', count: 5 }, { value: 't5', label: 'Tab 5', count: 3 }] }),
+        h(I.TabPanel, { tabsId: 'anat-tabs', value: 't1' }, h('p', { className: 't-body-m-regular' }, 'Content of Tab 1'))),
+      parts: [
+        { selector: '.ifs-tab[aria-selected="true"]', at: 'start' },
+        { selector: '.ifs-tab[aria-selected="true"] .ifs-tab__counter' },
+        { selector: '.ifs-tab[aria-selected="true"]', below: true },
+        { selector: '.ifs-tab[aria-selected="false"]' },
+        { selector: '.ifs-tabs__more' },
+        { selector: '.ifs-tab-panel', below: true, at: 'start' },
+      ],
     },
+    dd: [
+      { kind: 'do', cap: 'Peer views of one page', why: 'Each tab shows the same page another way.', render: () => wrap(h(I.Tabs, { 'aria-label': 'View', defaultValue: 'a', items: [{ value: 'a', label: 'Overview' }, { value: 'b', label: 'Details' }, { value: 'c', label: 'History' }] })) },
+      { kind: 'dont', cap: 'Steps of a flow', why: 'Steps are a StageProgress; tabs never stand for steps.', render: () => wrap(h(I.Tabs, { 'aria-label': 'Steps', defaultValue: 'a', items: [{ value: 'a', label: '1. Details' }, { value: 'b', label: '2. Costs' }, { value: 'c', label: '3. Review' }] })) },
+      { kind: 'do', cap: 'An empty tab shows 0', why: 'It stays enabled and says it holds nothing (rule 14.6).', render: () => wrap(h(I.Tabs, { 'aria-label': 'Status', defaultValue: 'a', items: [{ value: 'a', label: 'Tab 1', count: 12 }, { value: 'b', label: 'Tab 2', count: 0 }] })) },
+      { kind: 'dont', cap: 'Disable an empty tab', why: 'A disabled tab hides why it can’t open.', render: () => wrap(h(I.Tabs, { 'aria-label': 'Status', defaultValue: 'a', items: [{ value: 'a', label: 'Tab 1', count: 12 }, { value: 'b', label: 'Tab 2', count: 0, disabled: true }] })) },
+    ],
   };
 })();

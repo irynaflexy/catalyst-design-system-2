@@ -18,16 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
-<link rel="stylesheet" href="../assets/patterns.css?v=202612172354">
-<link rel="stylesheet" href="../assets/guide.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612180514">
 </head>
 <body data-root="../" data-page="page-headers" data-section="patterns">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,54 +37,97 @@
 <div class="d-content">
 <header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a> · Screen frame</div><h1>Page headers</h1><p class="d-lead">Which page gets which header: PageHeader on broad pages, EntityHeader inside one entity, and its map variant on the map. Part of Nav bar and app shell.</p>
     <div class="d-meta"><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span class="d-softer" title="Takes one area of a screen, so the page shows it live at real size inside the app frame.">Part of a screen</span></div></header>
-    <!-- @showcase --><section class="d-section d-pat-showcase" aria-labelledby="types"><h2 id="types">Types</h2>
-      <p class="d-soft">Each header kind alone, without the page under it. Drawn live with the kit; the code under each name matches what you see.</p>
-      <div data-spec-rows="types"><p class="d-softer">The examples load with JavaScript.</p></div></section><!-- /@showcase -->
-    <div class="d-guide d-pattern-guide"><h2 id="when-to-use"><a class="d-anchor" href="#when-to-use">When to use</a></h2>
-<p>Every page has one header at the top of its content. Pick it by the page (<a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>).</p>
-<p>Never stack two headers: no <a href="../components/entity-header.html"><code>EntityHeader</code></a> above a <a href="../components/page-header.html"><code>PageHeader</code></a> (<a href="../kit/guide/rules.html#r-12-2">rule 12.2</a>).</p>
-<h2 id="the-pattern"><a class="d-anchor" href="#the-pattern">The pattern</a></h2>
-<p>Each header live inside the app frame, with <b>Open full screen</b>.</p>
-<h2 id="parts"><a class="d-anchor" href="#parts">Parts</a></h2>
-<ol class="d-list d-list--num"><li><b>Title.</b> The page or the record's name. One page title (H1 for the page).</li><li><b>Description</b> (<a href="../components/page-header.html"><code>PageHeader</code></a>). One line on what the page holds.</li><li><b>Create</b> (<a href="../components/page-header.html"><code>PageHeader</code></a>). One action that makes a new item.</li><li><b>Tabs and search</b> (<a href="../components/page-header.html"><code>PageHeader</code></a>). Tabs with counters for the views of one list; the search for that list.</li><li><b>Back, ID, title menu and status</b> (<a href="../components/entity-header.html"><code>EntityHeader</code></a>). Back goes up one level; the title ▾ opens the title menu (Activity first, then Duplicate, Rename; <a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>, F-28).</li><li><b>Stage progress</b> (<a href="../components/entity-header.html"><code>EntityHeader</code></a>, <a href="../components/stage-progress.html"><code>StageProgress</code></a>). Where the record is in its flow.</li><li><b>Actions</b> (<a href="../components/entity-header.html"><code>EntityHeader</code></a>). Secondary actions, then one primary action last.</li></ol>
-<h2 id="kinds"><a class="d-anchor" href="#kinds">Kinds</a></h2>
-<div class="d-table-wrap"><table class="d-table d-guide__table"><thead><tr><th scope="col">Page</th><th scope="col">Header</th></tr></thead><tbody><tr><td>Broad pages: libraries, lists, landing pages, Settings</td><td><a href="../components/page-header.html"><code>PageHeader</code></a></td></tr><tr><td>Inside one record: an idea, investment, plan, framework</td><td><a href="../components/entity-header.html"><code>EntityHeader</code></a></td></tr><tr><td>The Explore map</td><td><code>EntityHeader variant="map"</code></td></tr></tbody></table></div>
-<h2 id="how-it-works"><a class="d-anchor" href="#how-it-works">How it works</a></h2>
-<p>Not written yet.</p>
-<h2 id="states"><a class="d-anchor" href="#states">States</a></h2>
-<ul class="d-list"><li>Every header shows in Dark and Light.</li><li>A record you can only read: the primary action is hidden. Not written yet in the prototype.</li></ul>
-<h2 id="narrow-screens"><a class="d-anchor" href="#narrow-screens">Narrow screens</a></h2>
-<ul class="d-list"><li><b><a href="../components/entity-header.html"><code>EntityHeader</code></a>:</b> the stage progress folds to "Progress: show steps" when it no longer fits; below 720 it goes on two rows (<a href="../kit/guide/rules.html#r-12-3">rule 12.3</a>). It never scrolls away (<a href="../kit/guide/rules.html#r-12-4">rule 12.4</a>).</li><li><b><a href="../components/page-header.html"><code>PageHeader</code></a> below 720:</b> tabs and search go on separate rows; the search goes full width (<a href="../kit/guide/rules.html#r-12-5">rule 12.5</a>).</li><li><b>Map variant below 720:</b> back and collaborators on row 1, search and filter on row 2 (<a href="../kit/guide/rules.html#r-12-6">rule 12.6</a>).</li></ul>
-<h2 id="accessibility"><a class="d-anchor" href="#accessibility">Accessibility</a></h2>
-<ul class="d-list"><li>The title is the page's one H1.</li><li>Back has a name that says where it goes ("Back to Electrical distribution").</li><li>The title menu button is named "{title} menu" ("North substation upgrade menu").</li></ul>
-<h2 id="writing"><a class="d-anchor" href="#writing">Writing</a></h2>
-<ul class="d-list"><li>Titles in sentence case, the item's own name for a record.</li><li>The description is one short line, no full stop needed.</li></ul>
-<h2 id="do-and-dont"><a class="d-anchor" href="#do-and-dont">Do and don't</a></h2>
-<ul class="d-list"><li><b>Do</b> use one <a href="../components/page-header.html"><code>PageHeader</code></a> or one <a href="../components/entity-header.html"><code>EntityHeader</code></a> per page. <b>Don't</b> stack them.</li><li><b>Do</b> put the primary action last in <a href="../components/entity-header.html"><code>EntityHeader</code></a>. <b>Don't</b> add a second primary action.</li></ul>
-<h2 id="rules"><a class="d-anchor" href="#rules">Rules</a></h2>
-<p>12.1–12.6.</p>
-<h2 id="related-and-later"><a class="d-anchor" href="#related-and-later">Related and later</a></h2>
-<p><b>Related:</b> Nav bar and app shell, Table. Components: <a href="../components/page-header.html"><code>PageHeader</code></a>, <a href="../components/entity-header.html"><code>EntityHeader</code></a>, <a href="../components/stage-progress.html"><code>StageProgress</code></a>, <a href="../components/breadcrumb.html"><code>Breadcrumb</code></a>.</p>
-<p><b>Later:</b> nothing planned.</p></div>
-    <p class="d-soft d-guide__src">From the kit’s <code>guide/patterns/page-headers.md</code>; the kit’s file is the source.</p>
-    <!-- @proto --><section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">In context: the full prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html#record" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
-      <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen, with the app around it. Draft: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html#record" title="Page headers prototype" loading="lazy"></iframe></section><!-- /@proto -->
-    <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+
+  <section class="d-section d-pat-try" aria-labelledby="try-it">
+    <div class="d-proto__bar"><h2 id="try-it">Try it</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html#record" target="_blank" rel="noopener"><span class="ifs-button__label">Open full screen</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
+    <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen. Click around. Draft: it may change.</p>
+    <iframe class="d-proto__frame" data-proto="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html#record" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html#record" title="Page headers prototype" loading="lazy"></iframe>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<p class="d-soft">Every page has one header at the top of its content. Pick it by the page: a page header on a broad page, an entity header inside one record (<a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>).</p><div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list"><li>A broad page (a list, a library, a landing page, Settings): the page header.</li><li>Inside one record: the entity header.</li><li>A full-screen map: the entity header’s map variant.</li></ul></div>
+      <div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list"><li>A second header under the first: never stack an entity header above a page header (<a href="../kit/guide/rules.html#r-12-2">rule 12.2</a>).</li><li>A heading inside the page: use the section’s own title, not a header.</li><li>The frame around the header: see <a href="app-shell.html">Nav bar and app shell</a>.</li></ul></div>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants</h2>
+<p class="d-soft">Two headers and their options: the page header on broad pages, the entity header inside one record and on the map.</p><div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<ul class="d-list d-soft"><li><b>Read-only record:</b> the entity header hides the primary action.</li><li><b>Long title:</b> the title gets the room first; actions stay on one line at the end.</li><li>Every header shows in Dark and Light.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+<div class="cp-anat cp-anat--pattern">
+      <div class="cp-stage cp-anat__stage cp-anat__stage--wide" data-pat-anatomy data-sample inert></div>
+      <ol class="cp-anat__list"><li><span><b>Title and Create</b><br>Page header: the page’s name, its one H1, and at the end one action that makes a new item.</span></li><li><span><b>Tabs and search</b><br>Page header: the views of one list, each with its count, and the search for that list.</span></li><li><span><b>Entity header</b><br>Inside one record, one thin row: Back, the record’s name and ID, the title menu (Activity first), its status and views, then actions with one primary last.</span></li><li><span><b>Map variant</b><br>On the full-screen map: a small search and filter at the start, collaborators and comments at the end.</span></li></ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__stage" inert data-sample data-pat-dd="0"></div><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Use one header per page.</span><span class="d-dd__why">The title is the page’s one H1.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__stage" inert data-sample data-pat-dd="1"></div><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Stack an entity header above a page header.</span><span class="d-dd__why">Two titles: people can’t tell which one names the page.</span></div></div></div><div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__stage" inert data-sample data-pat-dd="2"></div><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Put one primary action last in the entity header.</span><span class="d-dd__why">The main next step is always in the same place.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__stage" inert data-sample data-pat-dd="3"></div><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Add a second primary action.</span><span class="d-dd__why">Two primary buttons compete; neither reads as the next step.</span></div></div></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+<ul class="d-list d-soft"><li>Titles in sentence case; a record’s title is its own name.</li><li>No description by default. Add one short line only when the page needs the context.</li><li>Back says where it goes (“Back to projects”).</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+<ul class="d-list d-soft"><li>The header is the first thing in the content area, under the nav bar, full content width.</li><li>Page header: the title row, then tabs and search on one row under it. Entity header: one thin row.</li><li>The entity header never scrolls away (<a href="../kit/guide/rules.html#r-12-4">rule 12.4</a>).</li><li><b>Narrow screens:</b> below 720 the page header puts tabs and search on separate rows, the search full width (<a href="../kit/guide/rules.html#r-12-5">rule 12.5</a>); the entity header goes on two rows (<a href="../kit/guide/rules.html#r-12-3">rule 12.3</a>); the map variant puts search and filter on row 2 (<a href="../kit/guide/rules.html#r-12-6">rule 12.6</a>).</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related">
+      <div><h3>Patterns</h3><ul><li><a href="app-shell.html">Nav bar and app shell</a></li><li><a href="tables.html">Table</a></li></ul></div>
+      <div><h3>Components</h3><ul><li><a href="../components/page-header.html">Page header</a></li><li><a href="../components/entity-header.html">Entity header</a></li><li><a href="../components/stage-progress.html">Stage progress</a></li><li><a href="../components/breadcrumb.html">Breadcrumb</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/search.html">Search</a></li></ul></div>
+      <div><h3>Later</h3><ul><li>Nothing planned yet.</li></ul></div>
+    </div>
+  </section>
+  </div>
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="kit-components">
+    <h2 id="kit-components">Kit components</h2>
+<p class="d-soft">The pattern is built from these kit components. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><ul class="d-list d-soft"><li><a href="../components/page-header.html">Page header</a></li><li><a href="../components/entity-header.html">Entity header</a></li><li><a href="../components/stage-progress.html">Stage progress</a></li><li><a href="../components/breadcrumb.html">Breadcrumb</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/search.html">Search</a></li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+<p class="d-soft">The code of each example on the Usage tab, in the same order.</p><details class="d-code-more"><summary>Page header</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.PageHeader title=&quot;Projects&quot; actions={…} tabs={…} search={…} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Page header, title only</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.PageHeader title=&quot;Reports&quot; actions={…} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Page header with description</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>description=&quot;…&quot;</code></pre></div></details><details class="d-code-more"><summary>Page header with Cooper greeting</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>eyebrow</code></pre></div></details><details class="d-code-more"><summary>Entity header</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.EntityHeader title=&quot;Fleet renewal&quot; id=&quot;PRJ-1024&quot; onBack={…} status={…} views={…} actions={…} primaryAction={…} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Entity header, title only</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.EntityHeader title=&quot;Data platform&quot; onTitleMenu={…} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Entity header, map</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.EntityHeader variant=&quot;map&quot; search={{ placeholder: &quot;Search&quot; }} onFilter={…} /&gt;</code></pre></div></details>
+  </section>
+  <!-- @all-parts-slot -->
+  </div>
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+<ul class="d-list d-soft"><li>The title is the page’s one H1.</li><li>Back has a name that says where it goes (“Back to projects”).</li><li>The title menu button is named for the record: “{title} menu”.</li><li>Tab counts are part of each tab’s name, so screen readers hear them.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/patterns/page-headers.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
-<script src="../assets/patterns.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
+<script src="../assets/pattern-page.js?v=202612180514"></script>
+<script src="../assets/patterns.js?v=202612180514"></script>
 </body>
 </html>

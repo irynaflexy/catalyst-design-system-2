@@ -14,7 +14,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.BarChart, { title: 'Budget used by department', data: plain, valueLabel: 'Budget used (%)', sort: true, labelWidth: 'auto', movable: false, ...extra }));
   return {
     name: 'Bar chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.BarChart, { title: 'Budget used by department', data: items.map(({ label, value }) => ({ label, value })), valueLabel: 'Budget used (%)', sort: true, labelWidth: 'auto' })),

@@ -18,7 +18,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.BoxPlotChart, { title: 'Project cost by department', data: boxes, ...base, movable: false, ...extra }));
   return {
     name: 'Box plot chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.BoxPlotChart, { title: 'Project cost by department', data, ...base, peerLabel: 'Peer' })),

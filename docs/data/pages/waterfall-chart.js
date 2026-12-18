@@ -14,7 +14,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.WaterfallChart, { title: 'Budget bridge FY26', data: bridge, better: 'decrease', format: money, movable: false, ...extra }));
   return {
     name: 'Waterfall chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.WaterfallChart, { title: 'Budget bridge FY26', data: bridge, better: 'decrease', format: money })),

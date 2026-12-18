@@ -47,6 +47,8 @@ details.d-code-more[open] > summary { margin-block-end: var(--space-300); }
 
 /* Overview grid */
 .d-filter { position: sticky; inset-block-start: var(--size-control-xl); z-index: var(--z-index-sticky); padding-block: var(--space-300); background: var(--color-surface-page); }
+/* Audit Dec 16 (finding 9): the band reaches the side nav, so its Light glass doesn't start at the text edge (the field stays where it was) */
+.d-filter { margin-inline-start: calc(-1 * var(--space-800)); padding-inline-start: var(--space-800); }
 .d-filter__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-300) var(--space-400); }
 .d-filter__statuses { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-400); } /* owner Dec 17: how many are Stable and how many Draft, with the same status dots as the cards */
 .d-filter__field { flex: 0 1 22rem; min-inline-size: 12rem; }
@@ -163,3 +165,4 @@ details.d-code-more[open] > summary { margin-block-end: var(--space-300); }
 /* Owner Dec 11: the status sits on the title line of every card, at the end side. */
 .d-comp__title { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-200); }
 .d-comp__title .d-status { flex: none; }
+@media (max-width: 1023px) { .d-filter { margin-inline-start: calc(-1 * var(--space-400)); padding-inline-start: var(--space-400); } }

@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="snackbar" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,14 +38,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
     <h1>Snackbar</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Snackbar</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Snackbar</code></span></div>
     <p class="d-lead">The snackbar: the result of the person’s own action, on one line at the bottom centre, with Undo at the end.</p>
     <div id="review-slot" data-component="Snackbar"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="surfaces.jsx" data-index="3" data-name="Snackbar"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-playground><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/surfaces-feedback-snackbar--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -55,34 +55,80 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Confirming the person’s own action: saved, removed, renamed, moved (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>). Show it with <code>IFS.snackbar({ message, action })</code>.</li><li>Offering Undo instead of asking for confirmation (<a href="../kit/guide/rules.html#r-8-24">rule 8.24</a>).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>A message from someone else or the system: use <a href="toast-notification.html">ToastNotification</a>.</li><li>Something on the page that needs attention while the person views it: use <a href="inline-notification.html">InlineNotification</a>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>One line: the message fills it and ends in an ellipsis; one action at the end; no close button.</li><li>Only the latest shows: a new snackbar replaces the one on screen. Keep Undo reachable elsewhere too (Activity, the item’s menu).</li><li>Bottom centre of the content area, above the context bar; it centres in the space left beside an open side panel or drawer.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Confirming something the person just did: saved, removed, renamed, moved (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>).</li>
+          <li>Offering Undo instead of asking first, when the action can be taken back (<a href="../kit/guide/rules.html#r-8-24">rule 8.24</a>).</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>A message from someone else or from the system: use a <a href="toast-notification.html">ToastNotification</a>.</li>
+          <li>Something on the page that blocks the person or must not be missed: use an <a href="inline-notification.html">InlineNotification</a>.</li>
+          <li>A change the screen already shows clearly (<a href="../kit/guide/rules.html#r-8-20">rule 8.20</a>).</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Snackbar the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="surfaces.jsx" data-index="3" data-name="Snackbar" role="region" aria-label="Snackbar variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
     <p class="d-soft cp-na">One size: Snackbar has no <code>size</code> prop.</p>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<p class="d-soft cp-na">One state: it shows the message and its action. The Undo button has the <a href="button.html#states">Button states</a>.</p>
+  </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>One line on the raised surface, 22rem to 40rem wide, <code>--space-300</code> padding on every side. No close button.</span></li>
+        <li><span><b>Message</b><br>Fills the line; a message that is too long ends in an ellipsis.</span></li>
+        <li><span><b>Action</b> (optional)<br>One Secondary S button at the end, usually Undo.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Past tense, object first</b><span>Two to five words: “Project removed”, “3 projects moved” (<a href="../kit/guide/rules.html#r-8-20">rule 8.20</a>).</span></li>
+      <li><b>One line</b><span>No title, no second line, no avatar and no status icon.</span></li>
+      <li><b>No prefixes</b><span>Never “Success!”, “Done:” or “Info:” (<a href="../kit/guide/rules.html#r-8-54">rule 8.54</a>).</span></li>
+      <li><b>One short action</b><span>Usually “Undo”, with the undo icon.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <ul class="d-list d-soft"><li>Past tense, object first: “Widget removed”. One action at most, usually Undo.</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Bottom centre of the content area, one <code>--layout-float-inset</code> above the context bar.</li>
+      <li>With a panel or drawer open on the end side, it centres in the room left beside it.</li>
+      <li>Only the latest shows: a new snackbar replaces the one on screen; they never stack.</li>
+      <li>Keep Undo reachable elsewhere too, such as the item’s menu or Ctrl+Z, because a new snackbar takes the old Undo with it.</li>
+      <li>Over light content, such as a document preview, it takes the solid surface <code>--color-surface-elevation-1-solid</code>.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
-<p class="d-soft">Snackbar has close neighbours. Find the line that fits.</p>
-    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Info / warning / error about this region, while you view it.</td><td data-label="Use"><a href="inline-notification.html">InlineNotification</a> (was <a href="inline-notification.html">Alert</a>)</td></tr></tbody></table></div>
+<p class="d-soft">Ask in order and use the first that fits (<a href="../kit/guide/rules.html#r-8-52">rule 8.52</a>).</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When the message is</th><th scope="col">Use</th></tr></thead><tbody>
+      <tr class="cp-compare__self"><td data-label="When the message is">The result of the person’s own action, just now.</td><td data-label="Use"><b>Snackbar</b></td></tr>
+      <tr><td data-label="When the message is">About the page being viewed, and it blocks the person or must not be missed.</td><td data-label="Use"><a href="inline-notification.html">InlineNotification</a></td></tr>
+      <tr><td data-label="When the message is">From someone else or the system, or something that happened elsewhere.</td><td data-label="Use"><a href="toast-notification.html">ToastNotification</a></td></tr>
+      <tr><td data-label="When the message is">A lasting state of one object.</td><td data-label="Use"><a href="indicator.html">Indicator</a> or <a href="status.html">Status</a></td></tr>
+    </tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -94,7 +140,7 @@
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
     <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Snackbar</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Snackbar', figma: 'none yet (TOAST-P, owner Dec 17; drawn on toast-cases.html)', render: () =&gt; &lt;&gt;
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Snackbar</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Snackbar', render: () =&gt; &lt;&gt;
   &lt;Row label=&quot;message + Undo&quot;&gt;&lt;Snackbar message=&quot;Widget removed&quot; action={{ label: 'Undo', iconLeft: 'arrow-back-up' }} /&gt;&lt;/Row&gt;
   &lt;Row label=&quot;message only&quot;&gt;&lt;Snackbar message=&quot;Link to “Capital plan FY27” copied&quot; /&gt;&lt;/Row&gt;
   &lt;Row label=&quot;long message (ellipsis)&quot;&gt;&lt;div style={{ width: 352 }}&gt;&lt;Snackbar message=&quot;“Substation 12 rebuild and feeder reconductoring, phase 2” moved to Deferred&quot; action={{ label: 'Undo', iconLeft: 'arrow-back-up' }} /&gt;&lt;/div&gt;&lt;/Row&gt;
@@ -106,7 +152,10 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <p class="d-soft">No props: use it as it is.</p>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Snackbar</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Snackbar(props)</code></pre></div></details>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.Snackbar</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Snackbar(props)</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -125,21 +174,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
+<script src="../assets/../data/pages/snackbar.js"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

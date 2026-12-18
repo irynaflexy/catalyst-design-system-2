@@ -16,7 +16,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.TreemapChart, { title: 'Spend by project', data, groups, valueLabel: 'Spend', format: money, movable: false, ...extra }));
   return {
     name: 'Treemap chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.TreemapChart, { title: 'Spend by project', data, groups, valueLabel: 'Spend', format: money })),

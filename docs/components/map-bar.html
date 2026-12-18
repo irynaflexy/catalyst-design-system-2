@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="map-bar" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,8 +38,8 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#legacy">3 · Navigation</a></div>
     <h1>Map bar</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.MapBar</code></span><span>Figma: explore-bottom-sheet; was its own part MapBar (was BottomSheet / ContextBar type=&quot;explore&quot;).</span></div>
-    <p class="d-lead">The bar at the bottom of the Explore map: the Cooper button and prompts.</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.MapBar</code></span><span>Figma: explore-bottom-sheet; was its own part MapBar (was BottomSheet / ContextBar type=&quot;explore&quot;).</span></div>
+    <p class="d-lead">Retired. The old bar at the bottom of the map. Map pages now have no bar: the Cooper button and prompts float in the corner, as a <a href="cooper-float.html">CooperFloat</a>.</p>
     <div id="review-slot" data-component="MapBar"></div>
   </header>
 
@@ -55,28 +55,82 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules under Related.</p><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><b>Retired:</b> no longer used. Map pages have no bar: the orb and prompts float (<code>AppShell cooper</code>, as on pages with no entity); zoom with the map toolbar + / −. <a href="map-bar.html">MapBar</a> works until 3.0 and warns once. Was: the Explore / Study map bar: map fields, last sync, map tools, the orb. No zoom slider (9-Z1): zoom with the map toolbar + / −; <a href="zoom-slider.html">ZoomSlider</a> is retired, kept for old screens until 3.0. It reuses the bar shell. <code>ContextBar type=&quot;explore&quot;</code> and <code>BottomSheet type=&quot;explore&quot;</code> are deprecated aliases until 3.0.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Only on old screens that still have it. It works until 3.0 and warns once in the console.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Any new screen: on a map page use <a href="cooper-float.html">CooperFloat</a>, through the <code>cooper</code> slot of the <a href="app-shell.html">AppShell</a> (<a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>).</li>
+          <li>Zoom: use the + and − of the <a href="map-toolbar.html">MapToolbar</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
+<p class="d-soft cp-na">Retired, so there are no variants to pick from. Use <a href="cooper-float.html#variants">CooperFloat</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
     <p class="d-soft cp-na">One size: Map bar has no <code>size</code> prop.</p>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<p class="d-soft cp-na">MapBar has no states of its own. Use <a href="cooper-float.html#states">CooperFloat</a>.</p>
+  </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field" style="grid-template-columns: minmax(0, 1fr)">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Map fields</b><br>Quiet selects for the map.</span></li>
+        <li><span><b>Map tools</b><br>Ghost icon buttons for the map.</span></li>
+        <li><span><b>Cooper button</b><br>The orb at the end. On new screens it floats without a bar.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <p class="d-soft">Use <a href="cooper-float.html#formatting">CooperFloat</a>: two prompts written for the screen.</p>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<p class="d-soft">Use <a href="cooper-float.html#placement">CooperFloat</a>: the orb and prompts float at the bottom end of the map, and the content gets room so nothing hides under them.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">The Cooper button and prompts on a map page.</td><td data-label="Use"><a href="cooper-float.html">CooperFloat</a></td></tr>
+        <tr><td data-label="When">Zoom on the map.</td><td data-label="Use"><a href="map-toolbar.html">MapToolbar</a></td></tr>
+        <tr><td data-label="When">A page inside one entity.</td><td data-label="Use"><a href="context-bar.html">ContextBar</a></td></tr>
+      </tbody>
+    </table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="app-shell.html">AppShell</a></li><li><a href="zoom-slider.html">ZoomSlider</a></li><li><a href="context-bar.html">ContextBar</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-18">14.18</a> The context bar (<code>ContextBar</code>, was <code>BottomSheet</code>, 4-E and 4-E2) by page</li></ul></div></div>
+<div class="cp-related">
+      <div><h3>Components</h3><ul>
+        <li><a href="cooper-float.html">CooperFloat</a></li><li><a href="app-shell.html">AppShell</a></li><li><a href="context-bar.html">ContextBar</a></li><li><a href="map-toolbar.html">MapToolbar</a></li>
+      </ul></div>
+      <div><h3>Patterns</h3><ul>
+        <li><a href="../patterns/explore.html">Explore</a></li><li><a href="../patterns/app-shell.html">App shell</a></li>
+      </ul></div>
+      <div><h3>Rules</h3><ul>
+        <li><a href="../kit/guide/rules.html#r-14-18">14.18</a> The context bar by page</li>
+      </ul></div>
+    </div>
   </section>
   </div>
 
@@ -88,8 +142,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>fields</code></td><td><code>DEFAULT_MAP_FIELDS</code></td><td>[{ key, label, options, value }]</td></tr><tr><td><code>values</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onFieldChange</code></td><td><span class="d-softer">—</span></td><td>key, value</td></tr><tr><td><code>zoom</code></td><td><span class="d-softer">—</span></td><td>slider</td></tr><tr><td><code>defaultZoom</code></td><td><code>20</code></td><td>and a field's zoom are ignored, kept so old screens don't break</td></tr><tr><td><code>onZoomChange</code></td><td><span class="d-softer">—</span></td><td>and a field's zoom are ignored, kept so old screens don't break</td></tr><tr><td><code>lastSync</code></td><td><span class="d-softer">—</span></td><td>9-Z1, owner no zoom slider; zoom / defaultZoom / onZoomChange and a field's zoom are ignored, kept so old screens don't break</td></tr><tr><td><code>tools</code></td><td><code>DEFAULT_MAP_TOOLS</code></td><td>[{ icon, label, onClick }] (ghost S icon buttons)</td></tr><tr><td><code>prompts</code></td><td><code>[]</code></td><td>as ContextBar.</td></tr><tr><td><code>onPrompt</code></td><td><span class="d-softer">—</span></td><td>as ContextBar.</td></tr><tr><td><code>showPrompts</code></td><td><code>true</code></td><td>as ContextBar.</td></tr><tr><td><code>showCooper</code></td><td><code>true</code></td><td>as ContextBar.</td></tr><tr><td><code>onCooper</code></td><td><span class="d-softer">—</span></td><td>as ContextBar.</td></tr><tr><td><code>cooperIndicator</code></td><td><code>false</code></td><td>as ContextBar.</td></tr><tr><td><code>left</code></td><td><span class="d-softer">—</span></td><td>replaces the whole left side</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.MapBar</code></summary><div class="d-kitnotes"><p>Retired: no longer used; map pages have no bar, the orb and prompts float (AppShell cooper, as on pages with no entity).</p><p>Works until 3.0 and warns once. Figma: explore-bottom-sheet (72:4676); was its own part MapBar (was BottomSheet / ContextBar type=&quot;explore&quot;).</p><p>The Explore / Study map bar: map fields, last sync, map tools, and the orb. It reuses the bar shell.</p><p>Props: fields [{ key, label, options, value }], values / onFieldChange(key, value), lastSync (9-Z1, owner no zoom slider; zoom / defaultZoom /</p><p>onZoomChange and a field's zoom are ignored, kept so old screens don't break),</p><p>tools [{ icon, label, onClick }] (ghost S icon buttons), left (replaces the whole left side), prompts / onPrompt / showPrompts / showCooper /</p><p>onCooper / cooperIndicator as ContextBar. Narrow: the map fields scroll sideways, then the prompts hide; the FAB and map tools never get cut.</p><pre class="d-code"><code>function MapBar({ fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defaultZoom = 20, onZoomChange, lastSync, tools = DEFAULT_MAP_TOOLS, prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, left, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>fields</code></td><td><code>DEFAULT_MAP_FIELDS</code></td><td>[{ key, label, options, value }]</td></tr><tr><td><code>values</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onFieldChange</code></td><td><span class="d-softer">—</span></td><td>key, value</td></tr><tr><td><code>zoom</code></td><td><span class="d-softer">—</span></td><td>slider</td></tr><tr><td><code>defaultZoom</code></td><td><code>20</code></td><td>and a field's zoom are ignored, kept so old screens don't break</td></tr><tr><td><code>onZoomChange</code></td><td><span class="d-softer">—</span></td><td>and a field's zoom are ignored, kept so old screens don't break</td></tr><tr><td><code>lastSync</code></td><td><span class="d-softer">—</span></td><td>no zoom slider; zoom / defaultZoom / onZoomChange and a field's zoom are ignored, kept so old screens don't break</td></tr><tr><td><code>tools</code></td><td><code>DEFAULT_MAP_TOOLS</code></td><td>[{ icon, label, onClick }] (ghost S icon buttons)</td></tr><tr><td><code>prompts</code></td><td><code>[]</code></td><td>as ContextBar.</td></tr><tr><td><code>onPrompt</code></td><td><span class="d-softer">—</span></td><td>as ContextBar.</td></tr><tr><td><code>showPrompts</code></td><td><code>true</code></td><td>as ContextBar.</td></tr><tr><td><code>showCooper</code></td><td><code>true</code></td><td>as ContextBar.</td></tr><tr><td><code>onCooper</code></td><td><span class="d-softer">—</span></td><td>as ContextBar.</td></tr><tr><td><code>cooperIndicator</code></td><td><code>false</code></td><td>as ContextBar.</td></tr><tr><td><code>left</code></td><td><span class="d-softer">—</span></td><td>replaces the whole left side</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.MapBar</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function MapBar({ fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defaultZoom = 20, onZoomChange, lastSync, tools = DEFAULT_MAP_TOOLS, prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, left, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -102,28 +159,28 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+<p class="d-soft">Use <a href="cooper-float.html#accessibility">CooperFloat</a> on new screens. More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/map-bar.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

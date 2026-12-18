@@ -31,5 +31,18 @@ window.CATALYST_PAGE = (function () {
         { name: 'Required', code: 'required', text: 'The asterisk after the label; it must be filled.', render: () => nf({ required: true }) },
       ],
     },
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => h('div', { style: { inlineSize: '100%' } }, h(I.NumberField, { label: 'Budget', format: 'money', required: true, hint: 'Hint text', suffix: 'USD', placeholder: 'Placeholder', description: 'Description', tabIndex: -1 })),
+      parts: [
+        { selector: '.ifs-field__label', at: 'start' },
+        { selector: '.ifs-field__required' },
+        { selector: '.ifs-field__hint' },
+        { selector: '.ifs-field__control', below: true },
+        { selector: '.ifs-field__input' },
+        { selector: '.ifs-field__suffix', below: true },
+        { selector: '.ifs-field__desc', below: true, at: 'start' },
+      ],
+    },
   };
 })();

@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="tooltip" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,14 +38,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
     <h1>Tooltip</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Tooltip</code></span><span>Figma: tooltip-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Tooltip</code></span><span>Figma: tooltip-organism</span></div>
     <p class="d-lead">A short hint that names or explains a control, on hover and on keyboard focus.</p>
     <div id="review-slot" data-component="Tooltip"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-playground><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/surfaces-feedback-tooltip--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Naming an icon-only control (every one has a tooltip, <a href="../kit/guide/rules.html#r-9-2">rule 9.2</a>).</li><li>Clarifying a term, a cut-off value or why an action is disabled (<a href="../kit/guide/rules.html#r-8-48">rule 8.48</a>).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Anything interactive, such as links or buttons: use <a href="popover.html">Popover</a> (<a href="../kit/guide/rules.html#r-14-11">rule 14.11</a>).</li><li>The only copy of essential information.</li></ul></div></div>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Naming an icon-only control: every one has a tooltip (<a href="../kit/guide/rules.html#r-9-2">rule 9.2</a>).</li>
+          <li>Clarifying a term, a cut-off value or why an action is disabled (<a href="../kit/guide/rules.html#r-8-48">rule 8.48</a>).</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Anything interactive, such as links, buttons or a form: use a <a href="popover.html">Popover</a> (<a href="../kit/guide/rules.html#r-14-11">rule 14.11</a>).</li>
+          <li>The only copy of essential information: put it on the page.</li>
+          <li>Touch-only triggers: a tooltip never needs a tap to show.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -65,14 +81,45 @@
     <h2 id="sizes">Sizes</h2>
     <p class="d-soft cp-na">One size: Tooltip has no <code>size</code> prop.</p>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<p class="d-soft cp-na">One state: the bubble is shown or hidden. How it opens and closes is under Accessibility.</p>
+  </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Bubble and text</b><br>One or two short sentences; the text wraps inside a bubble 20rem wide at most.</span></li>
+        <li><span><b>Shortcut</b> (optional)<br>The keyboard shortcut, after the text.</span></li>
+        <li><span><b>Arrow</b><br>Points at the trigger; at the centre unless the trigger is near an edge.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Short</b><span>One or two short sentences, about 150 characters at most (<a href="../kit/guide/rules.html#r-8-48">rule 8.48</a>).</span></li>
+      <li><b>Name with verb and object</b><span>For an icon-only control: “Delete project”, not “Delete” or “Click to delete”.</span></li>
+      <li><b>Never repeat the label</b><span>If the control already says it, it needs no tooltip.</span></li>
+      <li><b>Disabled: why and what unlocks it</b><span>“Only project owners can publish” (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>).</span></li>
+      <li><b>No links or actions</b><span>Content people need to click goes in a popover.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <ul class="d-list d-soft"><li>One or two short sentences, about 150 characters at most; never repeat the label (<a href="../kit/guide/rules.html#r-8-48">rule 8.48</a>).</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-48">Rule 8.48</a> Tooltips</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Above the trigger by default, 4 from it; it flips below when there is no room above.</li>
+      <li>Pick another side only when the bubble would cover what people need to read there.</li>
+      <li>In a list, the tooltip of a cut-off option sits beside the list on its end side, level with the option, so it covers no other rows.</li>
+      <li>On black surfaces, such as the context bar or the map bar, use the grey bubble.</li>
+      <li>It shows above everything else, toasts included.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -88,13 +135,31 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Tooltip</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Tooltip', render: () =&gt; &lt;&gt;
+  {['black', 'grey'].map(c =&gt; &lt;React.Fragment key={c}&gt;
+    &lt;Row label={`${c} · bottom / top`}&gt;&lt;Black&gt;
+      {['bottom', 'top'].map(t =&gt; ['left', 'center', 'right'].map(a =&gt; &lt;Tooltip key={t + a} inline color={c} type={t} arrow={a} content=&quot;{label}&quot; hotkey=&quot;⌘K&quot; /&gt;))}
+    &lt;/Black&gt;&lt;/Row&gt;
+    &lt;Row label={`${c} · left / right`}&gt;&lt;Black&gt;
+      &lt;Tooltip inline color={c} type=&quot;left&quot; content=&quot;{label}&quot; hotkey=&quot;⌘K&quot; /&gt;
+      &lt;Tooltip inline color={c} type=&quot;right&quot; content=&quot;{label}&quot; hotkey=&quot;⌘K&quot; /&gt;
+    &lt;/Black&gt;&lt;/Row&gt;
+  &lt;/React.Fragment&gt;)}
+  &lt;Live&gt;
+    {['bottom', 'top', 'left', 'right'].map(t =&gt; &lt;Tooltip key={t} color=&quot;grey&quot; type={t} content={`type=${t}`} hotkey=&quot;⌘K&quot;&gt;&lt;Button&gt;Hover {t}&lt;/Button&gt;&lt;/Tooltip&gt;)}
+    &lt;IconButton icon=&quot;system-settings&quot; label=&quot;Settings&quot; type=&quot;secondary&quot; /&gt;
+  &lt;/Live&gt;
+&lt;/&gt; });</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <p class="d-soft">No props: use it as it is.</p>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Tooltip</code></summary><div class="d-kitnotes"><p>Figma: tooltip-organism (67:6151)</p><p>Props: content (Figma Label / Content slot), hotkey (hotkey-atom text, e.g. &quot;⌘/&quot;, absent = show-hotkey off),</p><p>color black|grey (&quot;grey (for black bg)&quot;), type bottom|top|left|right = side the ARROW is on</p><p>(bottom → bubble sits above the trigger, the default), arrow left|center|right (top/bottom only).</p><p>Wraps one trigger child; shows after the 300ms pointer wait and at once on keyboard focus. Rule 14.11 (UI tooltip, WCAG 1.4.13,</p><p>): hoverable (the pointer can move from the trigger onto the bubble and rest there), a short grace before it closes</p><p>(--motion-duration-100, so the 4 px gap between trigger and bubble doesn't close it), and Esc closes it from anywhere while it is shown</p><p>(a document listener, focus and pointer stay where they are). Closing itself is instant (no fade).</p><p>open/onOpenChange to control. <code>inline</code> renders the bubble alone (gallery).</p><p>Anchored mode (Figma spec check SC-1 / SC-2 / SC-7 / IF-4): pass <code>anchor</code> (an element, a ref or a function that returns the element)</p><p>and no children: nothing is wrapped, and the bubble renders at the end of &lt;body&gt;, fixed to the anchor, so a scrolling or clipped parent</p><p>(a select list, the tags in a field) never cuts it. It listens to the anchor's own hover (the same 300 wait and 100 grace, and the bubble is</p><p>hoverable); <code>active</code> shows it at once while true (keyboard focus on a field, the keyboard-active option); <code>when(el)</code> is checked at show</p><p>time (IFS.isTruncated for a cut-off value). Default side (FB-U1): above the anchor (type &quot;bottom&quot;, arrow at the start), below</p><p>it when there is no room; pass type=&quot;top&quot; for below (a screen picks another side when the bubble would cover what people need to read).</p><p>beside: an element (or a function that returns it), such as the select list: the bubble sits beside it on its end</p><p>side, level with the anchor, so it covers no other rows; with no room there it falls back to below / above. besideStart (FIX P-21,</p><p>): with no room on the end side, try the start side before below / above (a vertical tool group at the window's end edge). onBubbleHover(bool) tells a</p><p>host that tracks hover itself (listen={false}) when the pointer is on the bubble, so the bubble stays hoverable (WCAG 1.4.13).</p><p>FB-6 (Figma refresh): while shown, the anchored bubble adds its id to the anchor's aria-describedby, except</p><p>when its text is the anchor's accessible name already; describe={false} turns this off (IconButton: the tooltip is its label).</p><pre class="d-code"><code>function Tooltip(props)</code></pre></div></details>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.Tooltip</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Tooltip(props)</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -113,22 +178,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/tooltip.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

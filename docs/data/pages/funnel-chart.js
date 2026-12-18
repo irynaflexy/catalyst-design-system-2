@@ -13,7 +13,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.FunnelChart, { title: 'Project pipeline by stage', data: plain, movable: false, ...extra }));
   return {
     name: 'Funnel chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.FunnelChart, { title: 'Project pipeline by stage', data: stages, stageLabel: 'Projects', outcomeLabel: 'In progress', referenceLabel: 'Industry median' })),

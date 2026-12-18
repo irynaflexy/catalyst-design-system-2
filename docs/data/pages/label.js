@@ -26,5 +26,14 @@ window.CATALYST_PAGE = (function () {
         { name: 'Disabled', code: 'disabled', text: 'Faint, with a control that does not apply right now.', render: () => h(I.Label, { as: 'span', disabled: true }, 'Project name') },
       ],
     },
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => h('div', { style: { inlineSize: '100%' } }, h(I.Label, { as: 'span', required: true, hint: 'Hint text' }, 'Group label')),
+      parts: [
+        { selector: '.ifs-field__label', at: 'start' },
+        { selector: '.ifs-field__required' },
+        { selector: '.ifs-field__hint' },
+      ],
+    },
   };
 })();

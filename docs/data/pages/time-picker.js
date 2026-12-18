@@ -30,5 +30,17 @@ window.CATALYST_PAGE = (function () {
         { name: 'Required', code: 'required', text: 'The asterisk after the label; a time must be set.', render: () => tp({ required: true }) },
       ],
     },
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => h('div', { style: { inlineSize: '100%' } }, h(I.TimePicker, { label: h('span', null, 'Review start time'), size: 'l', required: true, placeholder: 'Placeholder', description: 'Description', tabIndex: -1 })),
+      parts: [
+        { selector: '.ifs-field__label > span' },
+        { selector: '.ifs-field__required' },
+        { selector: '.ifs-select__icon' },
+        { selector: '.ifs-select__field', below: true },
+        { selector: '.ifs-select__caret' },
+        { selector: '.ifs-field__desc', below: true, at: 'start' },
+      ],
+    },
   };
 })();

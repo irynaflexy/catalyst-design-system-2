@@ -10,15 +10,16 @@
   const k = T.kit || {};
   $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Token values are generated from dist/tokens.json.`;
 
-  /* ---------- Play: restarts every [data-play] sample on the page; samples render already played (their end state) ---------- */
-  function play() {
-    document.querySelectorAll('[data-play]').forEach(el => { el.classList.remove('is-playing'); void el.offsetWidth; requestAnimationFrame(() => el.classList.add('is-playing')); });
-  }
+  /* ---------- Play: restarts the [data-play] samples in its own section only; samples render already played (their end state) ---------- */
+  const play = sel => () => {
+    const scope = document.querySelector(sel)?.closest('section') || document;
+    scope.querySelectorAll('[data-play]').forEach(el => { el.classList.remove('is-playing'); void el.offsetWidth; requestAnimationFrame(() => el.classList.add('is-playing')); });
+  };
   function Controls() {
     const [slow, setSlow] = React.useState(false);
     React.useEffect(() => { document.documentElement.style.setProperty('--mo-slow', slow ? '10' : '1'); }, [slow]);
     return h(IFS.Inline, { gap: '400', align: 'center', wrap: true },
-      h(IFS.Button, { type: 'primary', size: 's', iconLeft: 'arrow-refresh', onClick: play }, 'Play'),
+      h(IFS.Button, { type: 'primary', size: 's', iconLeft: 'arrow-refresh', onClick: play('#mo-controls') }, 'Play'),
       h(IFS.Switch, { checked: slow, onChange: setSlow }, 'Slow view (10 times slower)'));
   }
   const syncReduced = () => { $('#mo-reduced').hidden = !reduce.matches; };
@@ -207,7 +208,7 @@
 
   /* ---------- 4 · The motion scale ---------- */
   mount($('#mo-durations'), h(React.Fragment, null, h(IFS.Inline, { gap: '400', align: 'center', wrap: true },
-    h(IFS.Button, { type: 'secondary', size: 's', iconLeft: 'arrow-refresh', onClick: play }, 'Play')),
+    h(IFS.Button, { type: 'secondary', size: 's', iconLeft: 'arrow-refresh', onClick: play('#mo-durations') }, 'Play')),
     pick(/duration/).map(t => h('div', { key: t.name, className: 'mo-scale__row' },
       h('div', { className: 'fk-name' }, h('b', null, `${ms(t.name)} ms`), h('code', null, t.name)),
       h(Bar, { tok: t.name, kind: t.name === '--motion-duration-0' ? 'instant' : t.name === '--motion-duration-300' ? 'wait' : undefined })))));

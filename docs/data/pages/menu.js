@@ -1,4 +1,5 @@
-/* Menu page spec (Dec 11). The one list of commands and choices. Shown open and in place (inline). */
+/* Menu page spec (Dec 11; page checklist Dec 17 night). The one list of commands and choices. Shown open and in place (inline).
+   Two-column rows (owner Dec 17): a menu is 200 or 320 wide and fits the picture column. */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
@@ -6,12 +7,28 @@ window.CATALYST_PAGE = (function () {
   const menu = (items, p) => h(I.Menu, Object.assign({ inline: true, label: 'Menu', items }, p));
   const one = p => menu([Object.assign({ label: 'Item 1', icon: 'system-edit-rename' }, p)]);
   return {
-    rowsWide: true,
     name: 'Menu',
     try: {
       render: () => menu([{ label: 'Item 1', icon: 'system-edit-rename' }, { label: 'Item 2', icon: 'compare' }, { label: 'Item 3', icon: 'system-download' }, { label: 'Item 4', icon: 'system-trash-delete', destructive: true }], { label: 'Menu' }),
       code: '<IFS.Menu trigger={…} items={[{ label: "Item 1", icon: "system-edit-rename" }, …, { label: "Item 4", icon: "system-trash-delete", destructive: true }]} />',
     },
+    anatomy: {
+      render: () => menu([{ label: 'Item 1', icon: 'system-download', shortcut: '⌘D' }, { divider: true }, { label: 'Item 2', icon: 'system-trash-delete', destructive: true }, { label: 'Item 3', description: 'Description', selected: true }], { size: 'l' }),
+      parts: [
+        { selector: '.ifs-menu__panel', below: true, at: 'start' },
+        { selector: '.ifs-menu__item .ifs-menu__icon' },
+        { selector: '.ifs-menu__item .ifs-menu__label', at: 'start' },
+        { selector: '.ifs-menu__shortcut' },
+        { selector: '.ifs-menu__description', below: true, at: 'start' },
+        { selector: '.ifs-menu__check', below: true },
+      ],
+    },
+    dd: [
+      { kind: 'do', cap: 'A destructive item last, after a divider', why: 'People don’t hit it by mistake on the way to another item (rule 14.9).',
+        render: () => menu([{ label: 'Item 1', icon: 'system-edit-rename' }, { label: 'Item 2', icon: 'system-download' }, { divider: true }, { label: 'Delete', icon: 'system-trash-delete', danger: true }]) },
+      { kind: 'dont', cap: 'A destructive item among the others', why: 'It sits where people expect a safe action.',
+        render: () => menu([{ label: 'Item 1', icon: 'system-edit-rename' }, { label: 'Delete', icon: 'system-trash-delete', danger: true }, { label: 'Item 2', icon: 'system-download' }, { label: 'Item 3', icon: 'compare' }]) },
+    ],
     rows: {
       variants: [
         { name: 'Actions', code: 'items', text: 'Commands, each with an icon; a destructive one goes last.', render: () => menu(ACTIONS) },

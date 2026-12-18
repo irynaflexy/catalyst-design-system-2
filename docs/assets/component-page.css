@@ -92,12 +92,12 @@
 .cp-anat__zoom { zoom: 2; } /* the anatomy picture only: the real button drawn twice as large, so its parts can be pointed at */
 .cp-anat__pin { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 0; transform: translateX(-50%); pointer-events: none; }
 [dir="rtl"] .cp-anat__pin { transform: translateX(50%); }
-.cp-anat__pin b { display: grid; place-items: center; inline-size: var(--size-control-xs); block-size: var(--size-control-xs); border-radius: var(--radius-full); background: var(--color-background-info); color: var(--color-text); font: var(--font-label-s-medium); }
+.cp-anat__pin b { display: grid; place-items: center; inline-size: var(--size-control-xs); block-size: var(--size-control-xs); border-radius: var(--radius-full); background: var(--color-background-comment-pin); color: var(--color-text-on-solid); font: var(--font-label-s-medium); }
 .cp-anat__pin i { display: block; inline-size: var(--border-width-default); flex: 1; background: var(--color-border-info); }
 .cp-anat__pin--below { flex-direction: column-reverse; }
 .cp-anat__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-300); counter-reset: anat; }
 .cp-anat__list li { display: grid; grid-template-columns: var(--size-control-xs) minmax(0, 1fr); gap: var(--space-300); align-items: baseline; color: var(--color-text-soft); }
-.cp-anat__list li::before { counter-increment: anat; content: counter(anat); display: grid; place-items: center; inline-size: var(--size-control-xs); block-size: var(--size-control-xs); border-radius: var(--radius-full); background: var(--color-background-info); color: var(--color-text); font: var(--font-label-s-medium); }
+.cp-anat__list li::before { counter-increment: anat; content: counter(anat); display: grid; place-items: center; inline-size: var(--size-control-xs); block-size: var(--size-control-xs); border-radius: var(--radius-full); background: var(--color-background-comment-pin); color: var(--color-text-on-solid); font: var(--font-label-s-medium); }
 .cp-anat__list b { color: var(--color-text); font-weight: inherit; font: var(--font-label-l-medium); }
 
 /* ---------- placement: very simple wireframes with real kit buttons in them ---------- */
@@ -173,3 +173,12 @@
 .cp-anat__shot > .cp-anat__list { flex: 1 1 14rem; padding-block-start: var(--space-100); } /* 14rem: the narrowest a description reads well; beside the picture it starts level with the pins */
 .cp-anat__list--side li::before { content: attr(data-n); counter-increment: none; } /* the part's own number, so a repeated part keeps it */
 .cp-anat__kit { position: relative; display: block; padding-block-start: calc(var(--size-control-xs) + 2.5rem); overflow: hidden; } /* 2.5rem: the pin line plus a little air (picture geometry) */
+/* Owner Dec 17: a field's anatomy is drawn at its real size, as wide as the stage (a field is too wide to draw twice as large) */
+.cp-anat--field .cp-anat__zoom { zoom: 1; inline-size: 100%; }
+.cp-anat--field .cp-anat__stage { display: flex; align-items: center; padding: var(--space-600); }
+/* A wide component's anatomy: the picture above its numbered list */
+.cp-anat--stack { grid-template-columns: minmax(0, 1fr); }
+/* An open list drawn on the page stays under its own field (component-page.js StayOpen) */
+.ifs-floating[data-pinned] { top: var(--pin-top) !important; bottom: auto !important; }
+.ifs-floating[data-pinned][data-pin-hidden] { visibility: hidden; }
+.cp-stay-open { display: contents; }

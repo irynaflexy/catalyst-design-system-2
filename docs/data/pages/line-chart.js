@@ -15,7 +15,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.LineChart, { title: 'Spend by year', data, series: one, format: axis, tooltipFormat: full, movable: false, ...extra }));
   return {
     name: 'Line chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.LineChart, { title: 'Spend by year', data, series: both, format: axis, tooltipFormat: full })),
@@ -24,6 +23,7 @@ window.CATALYST_PAGE = (function () {
     rows: {
       variants: [
         { name: 'One line', code: 'series={[funded]}', text: 'One value over time.', render: () => mini() },
+        { name: 'Area', code: 'area', text: 'Volume that adds up over time, filled down to zero. It was the area chart.', render: () => mini({ area: true }) },
         { name: 'Several lines', code: 'series={[funded, minimum]}', text: 'Each line in its own colour, named at its end.', render: () => mini({ series: both }) },
         { name: 'With peer band', code: 'band={{ low, high, mid, label }}', text: 'A soft band for a range, with a dashed median line.', render: () => mini({ band: { low: 'lo', high: 'hi', mid: 'avg', label: 'Typical range' } }) },
         { name: 'With plan line', code: 'series plan: true', text: 'A thin neutral line for a plan or target, never a data colour.', render: () => mini({ series: [...one, { key: 'plan', label: 'Target', plan: true }] }) },

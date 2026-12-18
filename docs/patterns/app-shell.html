@@ -18,16 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
-<link rel="stylesheet" href="../assets/patterns.css?v=202612172354">
-<link rel="stylesheet" href="../assets/guide.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612180514">
 </head>
 <body data-root="../" data-page="app-shell" data-section="patterns">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,56 +37,101 @@
 <div class="d-content">
 <header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a> · Screen frame</div><h1>Nav bar and app shell</h1><p class="d-lead">The frame of every screen: the nav bar, the side nav, the header, the content and the bar at the bottom.</p>
     <div class="d-meta"><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span class="d-softer" title="Takes the whole screen, so the page shows it live with Open full screen, and links the full-screen prototype.">Whole screen</span></div></header>
-    <!-- @showcase --><section class="d-section d-pat-showcase" aria-labelledby="types"><h2 id="types">Types</h2>
-      <p class="d-soft">The frame on its own: the nav bar, the side nav and the shell around an empty content area. Content is left out on purpose. Drawn live with the kit; the code under each name matches what you see.</p>
-      <div data-spec-rows="types"><p class="d-softer">The examples load with JavaScript.</p></div></section><!-- /@showcase -->
-    <div class="d-guide d-pattern-guide"><h2 id="when-to-use"><a class="d-anchor" href="#when-to-use">When to use</a></h2>
-<p>Every screen in the product sits in the same frame. Build it with <a href="../components/app-shell.html"><code>AppShell</code></a>: the nav bar, side nav, header, panels and bottom bar stay put, and only the content scrolls.</p>
-<p>Don't use it for the sign-in screen: it has no product frame (<a href="../kit/guide/rules.html#r-3-20">rule 3.20</a>).</p>
-<h2 id="the-pattern"><a class="d-anchor" href="#the-pattern">The pattern</a></h2>
-<p>The whole screen, live, with <b>Open full screen</b>. The numbers match the parts below.</p>
-<h2 id="parts"><a class="d-anchor" href="#parts">Parts</a></h2>
-<ol class="d-list d-list--num"><li><b>Nav bar</b> (<a href="../components/nav-bar.html"><code>NavBar</code></a>). 48 high, full width, on top. The logo, the stages (Home, Value, Explore, Build, Plan, Results) with one current, then search, settings, notifications and the avatar (see Nav bar utilities in section 5).</li><li><b>Avatar</b> (<a href="../components/avatar.html"><code>Avatar</code></a> with <code>onClick</code>). Opens the Settings page. It has no menu.</li><li><b>Side nav</b> (<a href="../components/side-nav.html"><code>SideNav</code></a>). 240 wide on the start side. The pages of where you are: a stage's sections, the Plan folder tree, or one record's own pages. Shown only when there is more than one page to move between (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>).</li><li><b>Header</b>. <a href="../components/page-header.html"><code>PageHeader</code></a> on a broad page, <a href="../components/entity-header.html"><code>EntityHeader</code></a> inside one record, <code>EntityHeader variant="map"</code> on the map. See Page headers.</li><li><b>Content</b>. The page on the grid, inside the page container (<a href="../kit/guide/rules.html#r-3-15">rule 3.15</a>).</li><li><b>Right panel</b> (<a href="../components/panel.html"><code>Panel</code></a>, <a href="../patterns/activity.html#part-activity-panel"><code>ActivityPanel</code></a> and others). Push when you work with it and the page together (the Activity panel too, ACT-DOCK, owner Dec 17); over when it is the focus, e.g. the Evidence chain (<a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>). One at a time (<a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>).</li><li><b>Bottom</b>. Inside one record, the <a href="../components/context-bar.html"><code>ContextBar</code></a> with its documents and Cooper. On the map, the <a href="../components/map-bar.html"><code>MapBar</code></a>. A page with no record has no bar: the Cooper orb and two prompts float at the bottom end (<a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>).</li><li><b>Notification tray</b> (<a href="../patterns/notifications.html#part-notification-tray"><code>NotificationTray</code></a>). Opens from the bell. While it is open, the floating Cooper prompts hide.</li></ol>
-<h2 id="kinds"><a class="d-anchor" href="#kinds">Kinds</a></h2>
-<div class="d-table-wrap"><table class="d-table d-guide__table"><thead><tr><th scope="col">Page</th><th scope="col">Side nav</th><th scope="col">Header</th><th scope="col">Bottom</th></tr></thead><tbody><tr><td>A broad page: a library, a list (<code>#list</code>)</td><td>The stage's sections</td><td><a href="../components/page-header.html"><code>PageHeader</code></a></td><td>Floating Cooper</td></tr><tr><td>A folder page in Plan (<code>#plan</code>)</td><td>The folder tree (<code>icons</code>, <code>size="s"</code>)</td><td><a href="../components/page-header.html"><code>PageHeader</code></a> with tabs and search</td><td>Floating Cooper</td></tr><tr><td>Inside one record (<code>#record</code>)</td><td>The record's own pages, in place of the stage's</td><td><a href="../components/entity-header.html"><code>EntityHeader</code></a></td><td><a href="../components/context-bar.html"><code>ContextBar</code></a></td></tr><tr><td>The map (<code>#map</code>)</td><td>Folded to its rail</td><td><code>EntityHeader variant="map"</code></td><td><a href="../components/map-bar.html"><code>MapBar</code></a></td></tr><tr><td>Settings (<code>#settings</code>)</td><td>The settings pages</td><td><a href="../components/page-header.html"><code>PageHeader</code></a></td><td>Floating Cooper</td></tr></tbody></table></div>
-<h2 id="how-it-works"><a class="d-anchor" href="#how-it-works">How it works</a></h2>
-<ol class="d-list d-list--num"><li><b>Change stage.</b> Select a stage in the nav bar. The side nav, header and content change to that stage. Below 800 the stages move into a menu (<a href="../kit/guide/rules.html#r-12-7">rule 12.7</a>).</li><li><b>Open Settings.</b> Select the initials, then User settings. The Settings page opens with Profile selected. No stage is current.</li><li><b>Change display settings.</b> On the Settings page, open Display and accessibility (theme, density, keyboard shortcuts).</li><li><b>Go inside a record.</b> Open a row. The record's side nav replaces the stage's, the <a href="../components/entity-header.html"><code>EntityHeader</code></a> shows Back, and the <a href="../components/context-bar.html"><code>ContextBar</code></a> appears.</li><li><b>Open a right panel.</b> Select System confidence or the title menu (Activity); both push the page (Activity since ACT-DOCK, owner Dec 17). Opening one closes the other.</li><li><b>Check notifications.</b> Select the bell. The tray opens; the Cooper prompts hide until it closes.</li></ol>
-<p><b>Nav bar utilities</b> (M4, owner Dec 17; how Catalyst works, not a rule): search, notifications, the initials, in this order. No settings gear (it is no longer in the design). The initials open the user menu (<code>NavBar userMenu</code>): User settings (the Settings page), then Sign out.</p>
-<p><b>The Settings page</b> (owner Dec 16; how Catalyst works, not a rule): a page, not a menu. A side nav with Profile, Language and locale, Display and accessibility, Notifications, Cooper, Security and sessions, and the page on the start side of the content. No stage is current while it is open.</p>
-<h2 id="states"><a class="d-anchor" href="#states">States</a></h2>
-<ul class="d-list"><li><b>Empty:</b> a side-nav page with nothing in it shows <a href="../components/region-state.html"><code>RegionState</code></a> with <code>cause="empty-container"</code>.</li><li><b>Loading and error:</b> come from the content of each page (see Table and other patterns); the frame itself always shows.</li><li><b>No unread notifications:</b> the bell has no dot.</li><li><b>Read-only and no permission:</b> not written yet.</li><li>Every state shows in Dark and Light.</li></ul>
-<h2 id="narrow-screens"><a class="d-anchor" href="#narrow-screens">Narrow screens</a></h2>
-<ul class="d-list"><li><b>Below 1024:</b> the side nav folds to its 48 rail; it opens over the content and Esc folds it back (<a href="../kit/guide/rules.html#r-3-19">rule 3.19</a>). A push panel becomes a rail too.</li><li><b>Below 800:</b> the stages move into a menu behind the hamburger (<a href="../kit/guide/rules.html#r-12-7">rule 12.7</a>).</li><li><b>Below 720:</b> headers change their rows (<a href="../kit/guide/rules.html#r-12-3">rules 12.3</a>, 12.5, 12.6).</li><li><b>320 wide / 400% zoom:</b> the page frame reflows with no sideways page scroll. Tables and maps may scroll sideways (<a href="../kit/guide/rules.html#r-3-23">rule 3.23</a>).</li></ul>
-<h2 id="accessibility"><a class="d-anchor" href="#accessibility">Accessibility</a></h2>
-<ul class="d-list"><li><b>Keyboard path:</b> Skip to content, the stages, search, settings, notifications, the avatar, then the side nav and the page.</li><li><b>Landmarks:</b> header (nav bar), nav (side nav), main (content). The browser tab title reads "Page – Section – IFS Copperleaf" (<a href="../kit/guide/rules.html#r-9-27">rule 9.27</a>).</li><li><b>Screen readers:</b> the avatar is a button with the person's name ("Alex Rivera"); it opens Settings. The bell says when there is something new.</li><li><b>Esc</b> closes over panels, the expanded rail and the tray; focus goes back to what opened them (<a href="../kit/guide/rules.html#r-9-6">rule 9.6</a>).</li><li><b>Shortcuts:</b> "/" opens search; people can turn single-key shortcuts off in Display settings (<a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>).</li></ul>
-<h2 id="writing"><a class="d-anchor" href="#writing">Writing</a></h2>
-<ul class="d-list"><li>The page the avatar opens is "Settings", not "Settings" (<a href="../kit/guide/rules.html#r-8-9">rule 8.9</a>: no "user" in UI text).</li><li>Settings pages are named for what they hold: Profile, Language and locale, Display and accessibility, Notifications, Cooper, Security and sessions.</li></ul>
-<h2 id="do-and-dont"><a class="d-anchor" href="#do-and-dont">Do and don't</a></h2>
-<ul class="d-list"><li><b>Do</b> open Settings from the avatar. <b>Don't</b> add a menu to the avatar: settings live on one page.</li><li><b>Do</b> keep one right panel open. <b>Don't</b> stack a push and an over panel: it isn't clear what Esc closes.</li><li><b>Do</b> replace the stage's side nav inside a record. <b>Don't</b> show two side navs.</li><li><b>Do</b> hide the floating Cooper prompts while the tray is open. <b>Don't</b> let the tray cover them.</li></ul>
-<h2 id="rules"><a class="d-anchor" href="#rules">Rules</a></h2>
-<p>3.15, 3.18, 3.19, 3.20, 3.21, 3.23, 9.6, 9.18, 9.27, 12.1–12.8, 14.18, 14.19.</p>
-<h2 id="related-and-later"><a class="d-anchor" href="#related-and-later">Related and later</a></h2>
-<p><b>Related:</b> Page headers, Notifications, Global search, Cooper. Components: <a href="../components/app-shell.html"><code>AppShell</code></a>, <a href="../components/nav-bar.html"><code>NavBar</code></a>, <a href="../components/side-nav.html"><code>SideNav</code></a>, <a href="../components/page-header.html"><code>PageHeader</code></a>, <a href="../components/entity-header.html"><code>EntityHeader</code></a>, <a href="../components/context-bar.html"><code>ContextBar</code></a>, <a href="../components/map-bar.html"><code>MapBar</code></a>, <a href="../components/panel.html"><code>Panel</code></a>, <a href="../patterns/notifications.html#part-notification-tray"><code>NotificationTray</code></a>, <a href="../components/avatar.html"><code>Avatar</code></a>.</p>
-<p><b>Later (Backlog):</b> a help entry, a product switcher, a shortcut list overlay, an app-wide banner.</p></div>
-    <p class="d-soft d-guide__src">From the kit’s <code>guide/patterns/app-shell.md</code>; the kit’s file is the source.</p>
-    <!-- @proto --><section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">In context: the full prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
-      <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen, with the app around it. Draft: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html" title="Nav bar and app shell prototype" loading="lazy"></iframe></section><!-- /@proto -->
-    <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+
+  <section class="d-section d-pat-try" aria-labelledby="try-it">
+    <div class="d-proto__bar"><h2 id="try-it">Try it</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html" target="_blank" rel="noopener"><span class="ifs-button__label">Open full screen</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
+    <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen. Click around. Draft: it may change.</p>
+    <iframe class="d-proto__frame" data-proto="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/app-shell/index.html" title="Nav bar and app shell prototype" loading="lazy"></iframe>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<p class="d-soft">The frame every screen sits in: the nav bar on top, the side nav on the start side, a header, the content, panels on the end side and a bar at the bottom. The bars stay put; only the content scrolls.</p><div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list"><li>Every screen of the product. Build it with <a href="../components/app-shell.html"><code>AppShell</code></a>.</li><li>A page inside one record: add the context bar at the bottom.</li><li>Work that sits beside the page: add one panel on the end side.</li></ul></div>
+      <div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list"><li>The sign-in screen: it has no product frame (<a href="../kit/guide/rules.html#r-3-20">rule 3.20</a>).</li><li>Choosing the header of a page: see <a href="page-headers.html">Page headers</a>.</li><li>Messages and the tray behind the bell: see <a href="notifications.html">Notifications</a>.</li></ul></div>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants</h2>
+<p class="d-soft">The two bars on their own, then the shell with what a page adds: a header, the bottom bar or Cooper, and a panel.</p><div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<p class="d-soft">Narrow screens fold both bars. The frame itself has no loading or error state.</p><div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div><h3>Also</h3><ul class="d-list d-soft"><li><b>Empty:</b> a page with nothing in it shows the kit’s empty region state in the content; the frame stays.</li><li><b>Loading and error:</b> come from the page content (see <a href="tables.html">Tables</a>); the frame always shows.</li><li><b>No unread notifications:</b> the bell has no dot.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+<div class="cp-anat cp-anat--pattern">
+      <div class="cp-stage cp-anat__stage cp-anat__stage--wide" data-pat-anatomy data-sample inert></div>
+      <ol class="cp-anat__list"><li><span><b>Nav bar</b><br>Full width on top: the logo, the top-level pages, then search, notifications and the person’s initials.</span></li><li><span><b>Side nav</b><br>The pages of where you are, on the start side. Only when there is more than one page to move between (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>).</span></li><li><span><b>Header</b><br>The “Page title” row under the nav bar: a page header on a broad page, an entity header inside one record. See <a href="page-headers.html">Page headers</a>.</span></li><li><span><b>Content</b><br>The page on the grid, inside the page container (<a href="../kit/guide/rules.html#r-3-15">rule 3.15</a>). The only part that scrolls.</span></li><li><span><b>Panel</b><br>The “Panel title” box on the end side, one at a time: push when people work with it and the page together, over when it is the focus (<a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>).</span></li><li><span><b>Bottom bar</b><br>Inside one record, the context bar with its documents and Cooper. Elsewhere, Cooper floats in the end-bottom corner (<a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>).</span></li></ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="how-it-works">
+    <h2 id="how-it-works">How it works</h2>
+<ol class="d-steps"><li><b>Change page.</b> Select a page in the nav bar: the side nav, header and content change with it.</li><li><b>Go inside a record.</b> Open a row: the record’s own pages replace the side nav, the entity header shows Back, and the context bar appears.</li><li><b>Open a panel.</b> A push panel narrows the content; a panel over covers it. Opening one closes the other.</li><li><b>Check notifications.</b> The bell opens the tray; the floating Cooper prompts hide until it closes.</li><li><b>Open settings.</b> The initials open the person’s menu: User settings, then Sign out. Settings is a page, not a menu.</li></ol>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Keep one panel open at a time.</span><span class="d-dd__why">Opening a panel closes the one that was open.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Stack a push panel and a panel over.</span><span class="d-dd__why">It isn’t clear what Esc closes.</span></div></div></div><div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Replace the side nav with the record’s own pages inside a record.</span><span class="d-dd__why">People always see one set of pages: where they are.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Show two side navs.</span><span class="d-dd__why">Two lists of pages compete, and the content loses its room.</span></div></div></div><div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Hide the floating Cooper prompts while the tray is open.</span><span class="d-dd__why">They come back when the tray closes.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Let the tray cover the prompts.</span><span class="d-dd__why">Half-hidden buttons look broken.</span></div></div></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+<ul class="d-list d-soft"><li>Settings pages are named for what they hold: Profile, Language and locale, Display and accessibility, Notifications, Cooper, Security and sessions.</li><li>The browser tab title reads “Page – Section – Product” (<a href="../kit/guide/rules.html#r-9-27">rule 9.27</a>).</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+<ul class="d-list d-soft"><li>The nav bar is <code>--layout-global-header-height</code> high, full width, on top. The side nav is <code>--layout-region-sidenav</code> wide on the start side.</li><li>The content sits in the page container: <code>--layout-page-margin</code> at the sides, at most <code>--layout-max-content-width</code> wide; tables and maps use <code>--layout-max-content-width-wide</code> (<a href="../kit/guide/rules.html#r-3-15">rule 3.15</a>).</li><li>Panels sit on the end side, <code>--layout-region-panel</code> wide, below the nav bar.</li><li>The context bar runs along the bottom of a record page; with no record, the Cooper orb and two prompts float in the end-bottom corner.</li><li><b>Narrow screens:</b> below 1024 the side nav folds to its rail and opens over the content (<a href="../kit/guide/rules.html#r-3-19">rule 3.19</a>); below 800 the nav bar pages fold into a menu (<a href="../kit/guide/rules.html#r-12-7">rule 12.7</a>); at 320 wide the frame reflows with no sideways page scroll (<a href="../kit/guide/rules.html#r-3-23">rule 3.23</a>).</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related">
+      <div><h3>Patterns</h3><ul><li><a href="page-headers.html">Page headers</a></li><li><a href="notifications.html">Notifications</a></li><li><a href="global-search.html">Global search</a></li><li><a href="cooper.html">Cooper</a></li><li><a href="tables.html">Table</a></li></ul></div>
+      <div><h3>Components</h3><ul><li><a href="../components/app-shell.html">App shell</a></li><li><a href="../components/nav-bar.html">Nav bar</a></li><li><a href="../components/side-nav.html">Side nav</a></li><li><a href="../components/page-header.html">Page header</a></li><li><a href="../components/entity-header.html">Entity header</a></li><li><a href="../components/context-bar.html">Context bar</a></li><li><a href="../components/panel.html">Panel</a></li><li><a href="../patterns/notifications.html#part-notification-tray">NotificationTray</a></li><li><a href="../components/avatar.html">Avatar</a></li></ul></div>
+      <div><h3>Later</h3><ul><li>A help entry</li><li>A product switcher</li><li>A list of keyboard shortcuts</li><li>An app-wide banner</li></ul></div>
+    </div>
+  </section>
+  </div>
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="kit-components">
+    <h2 id="kit-components">Kit components</h2>
+<p class="d-soft">The pattern is built from these kit components. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><ul class="d-list d-soft"><li><a href="../components/app-shell.html">App shell</a></li><li><a href="../components/nav-bar.html">Nav bar</a></li><li><a href="../components/side-nav.html">Side nav</a></li><li><a href="../components/page-header.html">Page header</a></li><li><a href="../components/entity-header.html">Entity header</a></li><li><a href="../components/context-bar.html">Context bar</a></li><li><a href="../components/panel.html">Panel</a></li><li><a href="../patterns/notifications.html#part-notification-tray">NotificationTray</a></li><li><a href="../components/avatar.html">Avatar</a></li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+<p class="d-soft">The code of each example on the Usage tab, in the same order.</p><details class="d-code-more"><summary>Nav bar</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.NavBar stages={[{ value: &quot;p1&quot;, label: &quot;Page 1&quot; }, …]} user={…} onSearch={…} onNotifications={…} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Side nav</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.SideNav title=&quot;Category&quot; items={items} defaultValue=&quot;page-2&quot; /&gt;</code></pre></div></details><details class="d-code-more"><summary>App shell</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.AppShell navBar={…} sideNav={…}&gt;{content}&lt;/IFS.AppShell&gt;</code></pre></div></details><details class="d-code-more"><summary>With a header</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>header={&lt;IFS.EntityHeader … /&gt;}</code></pre></div></details><details class="d-code-more"><summary>With the context bar</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>bottom={&lt;IFS.ContextBar … /&gt;}</code></pre></div></details><details class="d-code-more"><summary>No context bar</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>cooper={{ prompts: […] }}</code></pre></div></details><details class="d-code-more"><summary>With a push panel</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>panel={&lt;IFS.Panel title=&quot;Panel title&quot; /&gt;} panelMode=&quot;push&quot;</code></pre></div></details><details class="d-code-more"><summary>With a panel over</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>panelMode=&quot;over&quot; onPanelClose={…}</code></pre></div></details><details class="d-code-more"><summary>Nav bar, collapsed</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.NavBar collapsed … /&gt;</code></pre></div></details><details class="d-code-more"><summary>Side nav, folded</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.SideNav defaultCollapsed … /&gt;</code></pre></div></details>
+  </section>
+  <!-- @all-parts-slot -->
+  </div>
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+<ul class="d-list d-soft"><li>Keyboard path: Skip to content, the nav bar pages, search, notifications, the initials, then the side nav and the page.</li><li>Landmarks: header (nav bar), nav (side nav), main (content).</li><li>The initials are a button named for the person. The bell says when there is something new.</li><li>Esc closes a panel over, the expanded rail and the tray; focus goes back to what opened them (<a href="../kit/guide/rules.html#r-9-6">rule 9.6</a>).</li><li>“/” opens search; people can turn single-key shortcuts off in Display and accessibility (<a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/patterns/app-shell.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
-<script src="../assets/patterns.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
+<script src="../assets/pattern-page.js?v=202612180514"></script>
+<script src="../assets/patterns.js?v=202612180514"></script>
 </body>
 </html>

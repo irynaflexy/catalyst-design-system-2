@@ -16,7 +16,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.ScatterChart, { bubble: true, title: 'Cost vs benefit, sized by team size', data: one, ...base, movable: false, ...extra }));
   return {
     name: 'Bubble chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.ScatterChart, { bubble: true, title: 'Cost vs benefit, sized by team size', data: pts, series, ...base })),

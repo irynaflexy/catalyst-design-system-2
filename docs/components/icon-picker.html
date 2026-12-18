@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="icon-picker" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Icon picker</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.2)</span><span><code>IFS.IconPicker</code></span><span>Figma: icon-picker-organism = grid of icon-picker-atom</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.3)</span><span><code>IFS.IconPicker</code></span><span>Figma: icon-picker-organism = grid of icon-picker-atom</span></div>
     <p class="d-lead">Picks an icon from a grid, for example for a folder.</p>
     <div id="review-slot" data-component="IconPicker"></div>
   </header>
@@ -55,7 +55,20 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Choosing an icon for a user-created object (e.g. chat folder) from a curated set; single-select. Place it inside <code>popover-organism</code>. The grid takes as many 44 columns as fit (8 gap) and stretches edge to edge across its container, at least 4 wide; <code>columns</code> fixes the count.</li><li>Icon grid content; building block.</li><li>One selectable icon cell; building block.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>2.0.11: items may be <code>{ name, label, disabled }</code>; <code>disabled</code> on the picker; it picks the first icon when nothing is chosen; every icon has a name, shown in the kit <a href="tooltip.html">Tooltip</a> on hover and keyboard focus, not the native <code>title</code>; the set includes the flame.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Choosing an icon for something people create, such as a folder.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Picking a type, status or value: use <a href="select.html">Select</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,12 +84,32 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Icon</b><br>One cell; its name shows in a tooltip.</span></li>
+        <li><span><b>Selected icon</b><br>A stronger outline; one is always picked.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="d-list d-soft">
+      <li>Each icon has a name in sentence case, such as “Folder”, shown in its tooltip.</li>
+      <li>Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Inside a <a href="popover.html">Popover</a>, bare: the popover gives the padding.</li>
+      <li>The grid fills the width of its container, at least four icons wide.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -92,8 +125,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>icons</code></td><td><code>EXTRAS_PICKER_ICONS</code></td><td>icon names, or { name, label, disabled }; default the Figma curated set</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>name</td></tr><tr><td><code>columns</code></td><td><span class="d-softer">—</span></td><td>default: as many as fit the width; owner the grid auto-fills 44 cells with the 8 gap and stretches to its container, at least 4 wide; a number fixes the count as before</td></tr><tr><td><code>label</code></td><td><code>Choose icon</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>bare</code></td><td><span class="d-softer">—</span></td><td>no 12px padding</td></tr><tr><td><code>itemState</code></td><td><span class="d-softer">—</span></td><td>{ [name]: hover|focus } (gallery)</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.IconPicker</code></summary><div class="d-kitnotes"><p>Figma: icon-picker-organism (5434:16926) = grid of icon-picker-atom (210:77686), single-select. Place it inside IFS.Popover.</p><p>Props: icons (icon names, or { name, label, disabled }, default the Figma curated set), value / defaultValue / onChange(name), columns (default: as many as fit the width; owner the grid</p><p>auto-fills 44 cells with the 8 gap and stretches to its container, at least 4 wide; a number fixes the count as before),</p><p>label (aria-label of the group, default &quot;Choose icon&quot;), bare (no 12px padding), itemState { [name]: hover|focus } (gallery),</p><p>disabled (Figma State=Disabled: the whole picker, one icon: { name, disabled: true }).</p><p>SO-14 (Figma Usage: &quot;there is always one selected&quot;): with no value the first icon is picked (uncontrolled: the default; controlled with</p><p>value null: onChange(first) once, so the screen keeps it). Each icon is named in sentence case (&quot;Folder&quot;).</p><p>Keyboard: one tab stop; arrows move, Home/End, Enter/Space select.</p><pre class="d-code"><code>function IconPicker({ icons: iconsProp = EXTRAS_PICKER_ICONS, value, defaultValue, onChange, columns, label = 'Choose icon', bare, itemState, disabled, className, style, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>icons</code></td><td><code>EXTRAS_PICKER_ICONS</code></td><td>icon names, or { name, label, disabled }; default the Figma curated set</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>name</td></tr><tr><td><code>columns</code></td><td><span class="d-softer">—</span></td><td>default: as many as fit the width; the grid auto-fills 44 cells with the 8 gap and stretches to its container, at least 4 wide; a number fixes the count as before</td></tr><tr><td><code>label</code></td><td><code>Choose icon</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>bare</code></td><td><span class="d-softer">—</span></td><td>no 12px padding</td></tr><tr><td><code>itemState</code></td><td><span class="d-softer">—</span></td><td>{ [name]: hover|focus } (gallery)</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.IconPicker</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function IconPicker({ icons: iconsProp = EXTRAS_PICKER_ICONS, value, defaultValue, onChange, columns, label = 'Choose icon', bare, itemState, disabled, className, style, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -112,22 +148,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/icon-picker.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="indicator" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,14 +38,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
     <h1>Indicator</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Indicator</code></span><span>Figma: indicator-molecule</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Indicator</code></span><span>Figma: indicator-molecule</span></div>
     <p class="d-lead">A dot and a short text label for a status.</p>
     <div id="review-slot" data-component="Indicator"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-playground><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/data-display-indicator--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Read-only category (Badge) or status (Indicator, Status); not Chip.</li><li>Dot + text status label (e.g. &quot;● Active&quot; next to a page title), or the dot alone with no text (above). One size, S (CO-7 B): <code>size=&quot;xs&quot;</code> renders S, an alias until 3.0. Types: the status words (<a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>, hue words still work); <code>archive</code> = neutral dot + <code>--color-text-softer</code>.</li><li>Colour-only dot for category/identity (legend, series marker, online dot); <a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>. <code>neutral</code> is the readable grey (<code>--color-icon-softer</code>). It is <a href="indicator.html">Indicator</a> with no children (G6-6, was <a href="indicator.html">StatusIndicator</a>, an alias until 3.0 that keeps <code>state</code>, <code>stroke</code>, <code>label</code>): give it a <code>label</code> for screen readers, or <code>aria-hidden</code> when a word next to it carries the meaning (<a href="../kit/guide/rules.html#r-9-3">rule 9.3</a>).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Status that matters (risk, health): use <code>Status kind=&quot;risk&quot;</code>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>announce</code> (opt-in, also on <a href="status.html">Status</a>): when the status changes or leaves loading after the first render, the new label is announced once, politely (WCAG 4.1.3). Use it where the change matters while the user is on the page.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>The status of one object: a dot and one to three words, such as “● Active” next to a page title (<a href="../kit/guide/rules.html#r-2-10">rule 2.10</a>).</li>
+          <li>A colour-only dot, where a word next to it already says what it means: a legend, a series marker, an online dot.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>A status that needs an icon, such as risk, readiness or approval: use <a href="status.html">Status</a> (<a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>).</li>
+          <li>A category or tag: use a <a href="badge.html">Badge</a>.</li>
+          <li>Something people click to filter or pick: use a <a href="chip.html">Chip</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -63,7 +79,7 @@
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
-    <div data-spec-rows="sizes"><p class="d-softer">The examples load with JavaScript.</p></div>
+<p class="d-soft cp-na">One size: S. <code>size="xs"</code> still works and draws S.</p>
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
@@ -71,12 +87,36 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Dot</b><br>The status colour. Alone, it needs a <code>label</code> for screen readers.</span></li>
+        <li><span><b>Label</b> (optional)<br>One to three words.</span></li>
+        <li><span><b>Button</b> (optional)<br>A small icon button after the label, such as Remove.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>One to three words</b><span>“Draft”, “In review”, “Needs revision” (<a href="../kit/guide/rules.html#r-2-10">rule 2.10</a>).</span></li>
+      <li><b>An adjective or past participle</b><span>A status that asks for action may start with “Needs” (<a href="../kit/guide/rules.html#r-8-52">rule 8.52</a>).</span></li>
+      <li><b>One status per object</b><span>A second state is a badge or an icon.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Next to the title of the object it describes, in a page header, card or row.</li>
+      <li>In a table, in the status column, one per row.</li>
+      <li>Inside tabs and segments, the dot alone without a stroke (<a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>).</li>
+      <li>Next to a badge, never inside it.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -92,13 +132,29 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Indicator</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Indicator', render: () =&gt; &lt;&gt;
+  {['s'].map(z =&gt; (
+    &lt;Row key={z} label={z} style={{ gap: 'var(--space-600)' }}&gt;
+      {['warning', 'success', 'danger', 'info', 'accent', 'neutral', 'cooper', 'archive', 'loading'].map(t =&gt; &lt;Indicator key={t} size={z} type={t}&gt;text&lt;/Indicator&gt;)}
+    &lt;/Row&gt;
+  ))}
+  {[false, true].map(st =&gt; (
+    &lt;Row key={String(st)} label={st ? 'no text, stroke' : 'no text (label for screen readers)'}&gt;
+      {['neutral', 'danger', 'success', 'warning', 'cooper', 'info'].map(t =&gt; &lt;Indicator key={t} type={t} stroke={st} label={t} /&gt;)}
+    &lt;/Row&gt;
+  ))}
+  &lt;Row label=&quot;button right&quot;&gt;&lt;Indicator type=&quot;info&quot; buttonRight=&quot;system-close&quot; buttonLabel=&quot;Remove&quot;&gt;text&lt;/Indicator&gt;&lt;/Row&gt;
+&lt;/&gt; });</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>orange</code></td><td>info|success|warning|danger|neutral (the status words, <a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>) or accent|disabled|cooper|archive|loading; the colour words orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3, the default is orange = warning)</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>s (one size, CO-7 B, &quot;xs&quot; renders S, an alias until 3.0)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>text</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>stroke</code></td><td><span class="d-softer">—</span></td><td>Figma Stroke=True: a 1px --color-surface-primary ring, for a dot on top of something: Figma 1.5 snaps to 1</td></tr><tr><td><code>buttonRight</code></td><td><span class="d-softer">—</span></td><td>icon name (Figma &quot;button right&quot;: tertiary S icon-button)</td></tr><tr><td><code>onButtonClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>buttonLabel</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>announce</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Indicator</code></summary><div class="d-kitnotes"><p>Figma: indicator-molecule (1074:180251) + status-indicator-atom (789:39211); one Indicator (G6-6 B): the dot alone, or</p><p>the dot plus a label (children). IFS.StatusIndicator is a deprecated alias until 3.0.</p><p>Props: type info|success|warning|danger|neutral (the status words, <a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>) or accent|disabled|cooper|archive|loading; the colour words</p><p>orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3, the default is orange = warning), size s (one size, CO-7 B,</p><p>owner; &quot;xs&quot; renders S, an alias until 3.0), children = text,</p><p>buttonRight = icon name (Figma &quot;button right&quot;: tertiary S icon-button), onButtonClick, buttonLabel.</p><p>With no children (and not loading) it is the dot alone (8, the old StatusIndicator): give it <code>label</code> (read by screen readers, role img) unless a word next</p><p>to it carries the meaning, then pass aria-hidden (<a href="../kit/guide/rules.html#r-9-3">rule 9.3</a>: colour alone never carries meaning). stroke (Figma Stroke=True: a 1px</p><p>--color-surface-primary ring, for a dot on top of something: Figma 1.5 snaps to 1).</p><pre class="d-code"><code>function Indicator({ type = 'orange', size = 's', children, label, stroke, buttonRight, onButtonClick, buttonLabel, announce, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>orange</code></td><td>info|success|warning|danger|neutral (the status words, <a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>) or accent|disabled|cooper|archive|loading; the colour words orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3, the default is orange = warning)</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>s (one size, CO-7 B, &quot;xs&quot; renders S, an alias until 3.0)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>text</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>stroke</code></td><td><span class="d-softer">—</span></td><td>Figma Stroke=True: a 1px --color-surface-primary ring, for a dot on top of something: Figma 1.5 snaps to 1</td></tr><tr><td><code>buttonRight</code></td><td><span class="d-softer">—</span></td><td>icon name</td></tr><tr><td><code>onButtonClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>buttonLabel</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>announce</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.Indicator</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Indicator({ type = 'orange', size = 's', children, label, stroke, buttonRight, onButtonClick, buttonLabel, announce, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -111,28 +167,33 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>With no children (and not loading) it is the dot alone (8, the old StatusIndicator): give it <code>label</code> (read by screen readers, role img) unless a word next</li><li>to it carries the meaning, then pass aria-hidden (<a href="../kit/guide/rules.html#r-9-3">rule 9.3</a>: colour alone never carries meaning). stroke (Figma Stroke=True: a 1px</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>Colour never carries the meaning alone: the label says it. A dot with no text takes a <code>label</code>, read by screen readers, or <code>aria-hidden</code> when a word next to it already says it (<a href="../kit/guide/rules.html#r-9-3">rule 9.3</a>).</li>
+      <li>With <code>announce</code>, a status that changes while the person is on the page is read out once, politely.</li>
+      <li>The button has its own name (<code>buttonLabel</code>), such as “Remove”.</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/indicator.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

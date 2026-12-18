@@ -27,5 +27,17 @@ window.CATALYST_PAGE = (function () {
         { name: 'Disabled', code: 'disabled', text: 'The whole picker, or one icon with { disabled: true }.', render: () => pair({ disabled: true }) },
       ],
     },
+    dd: [
+      { kind: 'do', cap: 'An icon for something people create', why: 'Such as a folder; the icon helps them find it again.', render: () => h(I.IconPicker, { label: 'Folder icon', bare: true, columns: 4, icons: ['chat-folder', 'system-book', 'system-briefcase', 'system-building'], defaultValue: 'chat-folder' }) },
+      { kind: 'dont', cap: 'Icons to pick a status or type', why: 'A status or type is a value: use a Select.', render: () => h(I.IconPicker, { label: 'Status', bare: true, columns: 4, icons: ['status-success-filled', 'status-warning-filled', 'status-error-filled', 'status-info-filled'], defaultValue: 'status-success-filled' }) },
+    ],
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => h(I.IconPicker, { label: 'Folder icon', columns: 4, icons: ['chat-folder', 'system-book', 'system-briefcase', 'system-building'], defaultValue: 'system-book' }),
+      parts: [
+        { selector: '.ifs-icon-picker__item:nth-child(1)' },
+        { selector: '.ifs-icon-picker__item:nth-child(2)' },
+      ],
+    },
   };
 })();

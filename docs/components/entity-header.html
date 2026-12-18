@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="entity-header" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,8 +38,8 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">3 · Navigation</a></div>
     <h1>Entity header</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.EntityHeader</code></span><span>Figma: explore-header (Patterns copy 12:175111): the bar under the nav bar on the Explore map; its</span></div>
-    <p class="d-lead">The thin header inside one entity: back, title, ID, status, progress and actions; variant=&quot;map&quot; is the Explore map bar.</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.EntityHeader</code></span><span>Figma: explore-header (Patterns copy 12:175111): the bar under the nav bar on the Explore map; its</span></div>
+    <p class="d-lead">The thin header on the page of one entity, such as one project: back, the title and its menu, ID, status, views and actions. The same header shows on every step of the entity’s flow.</p>
     <div id="review-slot" data-component="EntityHeader"></div>
   </header>
 
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Go up a level; not Breadcrumb.</li><li>Figma's header pattern with toggles for StageProgress (Figma's show-stepper), canvas header, Cooper recommendation and collaborators; build it with <a href="entity-header.html">EntityHeader</a>.</li><li>Level 3 page header; build it with <a href="entity-header.html">EntityHeader</a>.</li><li>The thin header inside one entity (<a href="../kit/guide/rules.html#r-12-1">rules 12.1</a>, 12.3). Was the thin <a href="page-header.html">PageHeader</a> until 2.0.12. <code>variant=&quot;map&quot;</code> is the Explore and Study map bar (was <a href="entity-header.html#map-variant">ExploreHeader</a>, a deprecated alias until 3.0 that warns once): the small Smart Search + round filter button at the start, collaborators and comments at the end (<a href="../kit/guide/rules.html#r-12-1">rules 12.1</a>, 12.6).</li><li>The Explore and Study map bar (<a href="../kit/guide/rules.html#r-12-1">rules 12.1</a>, 12.6); see <a href="entity-header.html">EntityHeader</a>. <code>cooper</code> (a <a href="cooper-chip.html">CooperChip</a>) sits first on the end side, before collaborators and comments.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>onBack</code> + <code>backLabel</code> (default &quot;Back&quot;): the back button goes up one level and is named for where it goes, &quot;Back to {parent}&quot;; the name is also its tooltip (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>). An icon-only <code>views</code> switch is named by the header (group &quot;View&quot;, each option from its icon or label).</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Every page inside one entity: an idea, a project, a plan or a framework (<a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>).</li>
+          <li>The map, as the map variant with search and filter.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Broad pages such as libraries and lists: use a <a href="page-header.html">PageHeader</a>.</li>
+          <li>Above or below a PageHeader: never stack the two (<a href="../kit/guide/rules.html#r-12-2">rule 12.2</a>).</li>
+          <li>A whole trail of levels: going up one level is the back button; a <a href="breadcrumb.html">Breadcrumb</a> only where a screen truly needs the trail.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -64,16 +80,54 @@
     <p class="d-soft">The Explore and Study map bar is <code>EntityHeader variant="map"</code>: the small Smart Search and round filter button at the start, collaborators and comments at the end. <code>ExploreHeader</code> is its old name, a deprecated alias until 3.0.</p>
     <div data-spec-part="ExploreHeader"><p class="d-softer">The example loads with JavaScript.</p></div>
     
-    
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
     <p class="d-soft cp-na">One size: Entity header has no <code>size</code> prop.</p>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<p class="d-soft cp-na">EntityHeader has no states of its own: the back button, title menu, views and buttons inside it keep theirs. How it narrows is under Placement and alignment.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+<div class="cp-anat cp-anat--field" style="grid-template-columns: minmax(0, 1fr)">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Back</b> (optional)<br>Goes up one level; its name and tooltip say where, “Back to projects”.</span></li>
+        <li><span><b>Title</b><br>The entity’s name. It truncates when space runs out, never hides.</span></li>
+        <li><span><b>ID</b> (optional)<br>The entity’s ID, after the title.</span></li>
+        <li><span><b>Title menu</b><br>The ▾ opens the entity’s actions, Activity first. On every entity header.</span></li>
+        <li><span><b>Status</b> (optional)<br>An indicator that says where the entity stands.</span></li>
+        <li><span><b>Views</b> (optional)<br>A small icon switch between views of the entity, after a divider.</span></li>
+        <li><span><b>Actions</b> (optional)<br>Other buttons, size S, 8 apart.</span></li>
+        <li><span><b>Main action</b> (optional)<br>The one Primary, always shown and always last.</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">A <a href="stage-progress.html">StageProgress</a> can sit in the middle of the bar; the map variant is under Variants.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Title</b><span>The entity’s own name, as people gave it.</span></li>
+      <li><b>Back label</b><span>“Back to” and the parent’s name, so it says where it goes (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</span></li>
+      <li><b>Button labels</b><span>A verb in sentence case, as on <a href="button.html#formatting">Button</a>.</span></li>
+    </ul>
+  </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="cp-format">
+      <li><b>Top of the content area</b><span>Under the nav bar, in the <code>header</code> slot of the <a href="app-shell.html">AppShell</a>. It never scrolls away, even on short screens (<a href="../kit/guide/rules.html#r-12-4">rule 12.4</a>).</span></li>
+      <li><b>The same on every step</b><span>Same title, ID and menu on every page of the entity’s flow (<a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>).</span></li>
+      <li><b>Canvas pages</b><span>A canvas page adds <a href="canvas-columns.html">CanvasColumns</a> under it (<a href="../kit/guide/rules.html#r-12-2">rule 12.2</a>).</span></li>
+      <li><b>As it narrows</b><span>The title and the main button always stay. When one row doesn’t fit, row 2 starts under the title with the ID and status, then views and buttons, the main button last (<a href="../kit/guide/rules.html#r-12-3">rule 12.3</a>).</span></li>
+    </ul>
+    <p class="d-soft">All three headers side by side are on the <a href="../patterns/page-headers.html">Page headers pattern</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -82,7 +136,17 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="page-header.html">PageHeader</a></li><li><a href="cooper-chip.html">CooperChip</a></li><li><a href="breadcrumb.html">Breadcrumb</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-3-4">3.4</a> Fixed steps only where a part scales by its own height</li><li><a href="../kit/guide/rules.html#r-12-2">12.2</a> Never stack <code>EntityHeader</code> above <code>PageHeader</code></li><li><a href="../kit/guide/rules.html#r-12-3">12.3</a> Thin <code>EntityHeader</code> as it narrows</li><li><a href="../kit/guide/rules.html#r-12-6">12.6</a> The map <code>EntityHeader</code> (<code>variant=&quot;map&quot;</code>) below 720</li><li><a href="../kit/guide/rules.html#r-14-1">14.1</a> Actions are buttons; moves are LinkButtons</li><li><a href="../kit/guide/rules.html#r-14-2">14.2</a> One Primary per container</li><li><a href="../kit/guide/rules.html#r-14-15">14.15</a> Product defaults</li><li><a href="../kit/guide/rules.html#r-14-18">14.18</a> The context bar (<code>ContextBar</code>, was <code>BottomSheet</code>, 4-E and 4-E2) by page</li></ul></div></div>
+<div class="cp-related">
+      <div><h3>Components</h3><ul>
+        <li><a href="page-header.html">PageHeader</a></li><li><a href="stage-progress.html">StageProgress</a></li><li><a href="canvas-columns.html">CanvasColumns</a></li><li><a href="breadcrumb.html">Breadcrumb</a></li><li><a href="cooper-chip.html">CooperChip</a></li>
+      </ul></div>
+      <div><h3>Patterns</h3><ul>
+        <li><a href="../patterns/page-headers.html">Page headers</a></li><li><a href="../patterns/activity.html">Activity</a> (opened from the title menu)</li><li><a href="../patterns/explore.html">Explore</a> (the map variant)</li>
+      </ul></div>
+      <div><h3>Rules</h3><ul>
+        <li><a href="../kit/guide/rules.html#r-12-1">12.1</a> Three headers, chosen by the page</li><li><a href="../kit/guide/rules.html#r-12-3">12.3</a> Thin EntityHeader as it narrows</li><li><a href="../kit/guide/rules.html#r-12-6">12.6</a> The map variant below 720</li><li><a href="../kit/guide/rules.html#r-14-2">14.2</a> One Primary per container</li>
+      </ul></div>
+    </div>
   </section>
   </div>
 
@@ -94,8 +158,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>variant</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.EntityHeader</code></summary><div class="d-kitnotes"><p>EntityHeader variant=&quot;map&quot; — Figma: explore-header (Patterns copy 12:175111): the bar under the nav bar on the Explore map; its</p><p>height follows the tallest part + 4 top and bottom, so 36 / 32 / 32. Start (Figma &quot;Content right slot&quot;): smart-search-organism (248 wide, small</p><p>control height --size-control-s, &quot;Search&quot;) + icon-button-filter (round, same height, beside the search, NV-19: 5-P1's in-field filter is IFS.Search only). End (&quot;container-left&quot;): collaborators button (Button</p><p>Tertiary S, users-group, &quot;3/5&quot;) + icon-button-comment.</p><p>Props: search = IFS.Search cooper props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,</p><p>default &quot;3/5&quot;; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).</p><p>NV-18 (Figma refresh): cooper = a CooperChip node, placed first on the end side (before collaborators and comments).</p><pre class="d-code"><code>function EntityHeader({ variant, ...props })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>variant</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.EntityHeader</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function EntityHeader({ variant, ...props })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -108,28 +175,34 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>EntityHeader variant=&quot;map&quot; — Figma: explore-header (Patterns copy 12:175111): the bar under the nav bar on the Explore map; its</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>The title is the page’s heading.</li>
+      <li>The back button is named for where it goes, “Back to projects”; the name is also its tooltip (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</li>
+      <li>An icon-only views switch is named “View”, and each option gets a name from its icon when none is given.</li>
+      <li>The title menu is a menu button; its items follow the <a href="menu.html">Menu</a> keys.</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/entity-header.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

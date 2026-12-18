@@ -8,6 +8,13 @@ window.CATALYST_PAGE = (function () {
   const PUBLISH = [{ label: 'Item 1' }, { label: 'Item 2' }];
   const S = (p, text) => h(I.SplitButton, Object.assign({ onClick: () => {} }, p), text);
   const TYPES = [{ value: 'primary', label: 'Primary' }, { value: 'secondary', label: 'Secondary' }];
+  const ST = p => row(...TYPES.map(t => h(React.Fragment, { key: t.value }, S(Object.assign({ type: t.value }, p), t.label))));
+  // The open look: the kit draws it from aria-expanded on the caret, which Menu sets while its list shows; set here without the list
+  function Open({ type }) {
+    const ref = React.useRef(null);
+    React.useEffect(() => { const b = ref.current && ref.current.querySelector('.ifs-icon-button'); if (b) b.setAttribute('aria-expanded', 'true'); });
+    return h('div', { ref }, S({ type, items: APPROVE }, type === 'primary' ? 'Primary' : 'Secondary'));
+  }
   return {
     name: 'SplitButton',
     playground: {
@@ -28,13 +35,13 @@ window.CATALYST_PAGE = (function () {
       's-m': () => S({ size: 'm', items: APPROVE }, 'Split button'),
       's-s': () => S({ size: 's', items: APPROVE }, 'Split button'),
     },
-    states: {
-      default: 'primary',
-      variants: TYPES,
-      items: [
-        { name: 'Rest', text: 'Two halves: the main action and the caret.', render: t => S({ type: t, items: APPROVE }, 'Split button') },
-        { name: 'Disabled', text: 'Both halves, with a reason in a tooltip (rule 9.10).', render: t => S({ type: t, disabled: true, disabledReason: 'Tooltip text', items: APPROVE }, 'Split button') },
-        { name: 'Done', text: 'After the action: disabled, with a check and the outcome as its label.', render: t => S({ type: t, disabled: true, disabledReason: false /* F5 (owner Dec 10): a plain disable, the done label says why */, iconLeft: 'system-check' }, 'Done') },
+    // States (page checklist, Dec 17 night): two-column rows; each row shows Primary and Secondary
+    rows: {
+      states: [
+        { name: 'Rest', text: 'Two halves. Hover, press and focus belong to each half; the focused half sits on top, so its whole ring shows (rule 7.3).', render: () => ST({ items: APPROVE }) },
+        { name: 'Open', text: 'While its menu shows: the caret half takes the open fill and the caret turns up (200 ms; none with reduced motion).', render: () => row(...TYPES.map(t => h(Open, { key: t.value, type: t.value }))) },
+        { name: 'Disabled', code: 'disabled disabledReason', text: 'Both halves, with a reason in a tooltip (rule 9.10).', render: () => ST({ disabled: true, disabledReason: 'Tooltip text', items: APPROVE }) },
+        { name: 'Done', code: 'disabled iconLeft="system-check"', text: 'After the action: disabled, with a check and the outcome as its label.', render: () => row(...TYPES.map(t => h(React.Fragment, { key: t.value }, S({ type: t.value, disabled: true, disabledReason: false /* F5 (owner Dec 10): a plain disable, the done label says why */, iconLeft: 'system-check' }, 'Done')))) },
       ],
     },
     anatomy: {

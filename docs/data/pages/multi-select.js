@@ -37,5 +37,18 @@ window.CATALYST_PAGE = (function () {
         { name: 'Required', code: 'required', text: 'The asterisk after the label; at least one must be picked.', render: () => wrap(ms({ required: true })) },
       ],
     },
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => h('div', { style: { inlineSize: '100%' } }, h(I.MultiSelect, { label: 'Regions', size: 'l', required: true, description: 'Description', options: REGIONS, defaultValue: TWO, tabIndex: -1 })),
+      parts: [
+        { selector: '.ifs-field__label', at: 'start' },
+        { selector: '.ifs-field__required' },
+        { selector: '.ifs-select__field', below: true },
+        { selector: '.ifs-select__tags > .ifs-select__tag:nth-child(2)' },
+        { selector: '.ifs-select__clear', below: true },
+        { selector: '.ifs-select__caret' },
+        { selector: '.ifs-field__desc', below: true, at: 'start' },
+      ],
+    },
   };
 })();

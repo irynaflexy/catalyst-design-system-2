@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.1.2, generated 2026-12-18. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.1.3, generated 2026-12-18. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -563,7 +563,10 @@ commentMode (CM-P12, owner Dec 17; pairs with CommentLayer on other screens, SCO
 of panning: onCommentPlace({ x, y, target }) in world px (where to draw the CommentPin); Enter on a focused node places it at the node's
 top-left corner (target = the node), Enter on the canvas itself at the middle of the view; Esc calls onCommentModeChange(false).
 Entering comment mode is announced. Wheel and pinch still pan and zoom.
-`function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zoom: 1 }, onViewChange, minZoom = 0.25, maxZoom = 2, children, overlay, apiRef, summary, commentMode, onCommentPlace, onCommentModeChange, className, style, onPointerDown: ownDown, onKeyDown: ownKey, ...rest })`
+fixed: a still canvas, for a small example that must keep its content in view (docs, an empty state, a picture in a panel): no drag, wheel,
+pinch or arrow-key pan or zoom, the wheel scrolls the page as usual, and it isn't a focus stop or an application (a labelled group).
+It keeps its content in view: as drawn when it fits, scaled down from the top start corner when it is wider or taller than the canvas.
+`function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zoom: 1 }, onViewChange, minZoom = 0.25, maxZoom = 2, children, overlay, apiRef, summary, commentMode, onCommentPlace, onCommentModeChange, fixed, className, style, onPointerDown: ownDown, onKeyDown: ownKey, ...rest })`
 
 ### CanvasConnector
 **Tier:** Component
@@ -611,14 +614,15 @@ Props:
   nodes   = [{ id, column, label, from, to, change, type: default|measure|source, count?, color?: violet|green }]
             type=source draws the tall coloured source block (first column, e.g. "6 Goals").
   links   = [{ source, target, value }]  — band colour follows the source block it descends from.
-  height (chart body px, default 575), onNodeClick(node), showFit + onFit (value-map-button Input in the corner).
+  height (chart body px, default 575), onNodeClick(node), showFit + onFit (value-map-button Input in the corner; opt-in: Fit is the
+  screen's view command, not part of the Sankey, so it shows only when a screen asks for it).
 Figma refresh Dec 9:
   NV-14 compact (Figma Expanded=False: the 24-high strip) and the zoom ruler under the strip (ruler, default true), as CanvasColumns.
   DV-10 focus highlights a node's path as hover does; a source block is a tab stop. DV-11 nodes are buttons with onNodeClick.
   DV-13 with more than one source block, a period legend under the strip: each source's colour and its `period` (default its label).
   DV-14 the body scrolls when the laid-out content is taller than `height`; the strip and Fit stay put. DV-15 node.disabled is passed on
   (no click).
-`function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClick, showFit = true, onFit, compact, ruler = true, className, ...rest })`
+`function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClick, showFit = false, onFit, compact, ruler = true, className, ...rest })`
 
 ### TimelinePhase
 **Tier:** Component
@@ -2359,6 +2363,8 @@ input's attachments row above the wave, so an attached file stays in view and re
 **Tier:** Component
 Figma: speaking-control-molecule (agent-window header) — Cooper reads its message aloud; pause/resume.
 Props: speaking / defaultSpeaking / onSpeakingChange.
+The button is a player control: pause (two bars) while speaking, play (the triangle) to resume. Not a speaker or volume icon, which
+reads as mute / unmute (owner review Dec 18).
 `function SpeakingControl({ speaking, defaultSpeaking = true, onSpeakingChange, className, ...rest })`
 
 ### ChatCard
@@ -2595,12 +2601,14 @@ defect = MapPinDefect props (symbol=defect), state default|selected (forced, gal
 ------------------------------------------------------------------------------------------ 
 Figma: bar-chart-item (; Patterns copy 12:107849). One filled segment of a bar chart.
 Props: color 1–12 (the categorical slot, 2.0.6 D8: one measure = slot 1; a colour per bar only for meaning or one highlight), fill (a data-viz
-colour token — overrides color; the label ink is measured on it either way, owner Dec 11), number (Figma bool, show the label, default true), children = label (default "40%").
+colour token — overrides color; the label ink is measured on it either way, owner Dec 11), number (Figma bool, show the label, default true), children = label (default "40%"),
+state 'hover' (forced, for docs; the pointer gives the same look). Hover as every chart (owner Dec 18, no outline): the other
+segments of its row dim (as charts.css .ifs-chart__mark--dim).
 A label that doesn't fit its segment is dropped, never cut (rule 10.11, rule 2.12; final check A11Y H9): it stays for screen readers, and
 the screen keeps the value visible elsewhere: the chart's table view, or a `.ifs-bar-values` line under the row, which shows in a narrow
 content area (A11Y H4, Dec 1; a `title` alone is mouse only). A segment with no label shown drops its padding too (.ifs-bar-item--bare), so
 widths follow the data. The fit is checked against the padded room (--bar-pad), so dropping the padding never flips it back.
-`function BarChartItem({ color = 1, fill, number = true, children = '40%', className, style, ...rest })`
+`function BarChartItem({ color = 1, fill, number = true, children = '40%', state, className, style, ...rest })`
 
 ### VerticalBarChartItem
 **Tier:** Component
@@ -2609,7 +2617,8 @@ Figma: vertical-bar-chart-item (; Patterns copy 12:107877). A stacked column of 
 (2px gap and padding). Figma default-1 / default-2 are sample stacks; active adds the selected ring (page-coloured ring gap + white; not focus, rule 7.3).
 Props: segments = [{ value, color, fill, label }] top → bottom (heights ∝ value; label shown when given),
 value = column total as a share of `max` (height of the filled part; default: full), max, height (default 200), width (104),
-active / defaultActive / onActiveChange (click toggles, renders a button when onActiveChange or onClick is set), state selected (forced; 'active' still works).
+active / defaultActive / onActiveChange (click toggles, renders a button when onActiveChange or onClick is set), state selected (forced; 'active' still works)
+or hover (forced, for docs). Hover as every chart (owner Dec 18, no outline): the other columns beside it dim.
 `function VerticalBarChartItem({ segments = [{ value: 1, color: 1 }], value, max, height = 200, width = 104, active, defaultActive = false, onActiveChange, onClick, state, label, className, style, ...rest })`
 
 ### useDocuments
@@ -3544,8 +3553,6 @@ deprecated base bar, documents / value → ContextBar.
 
 ### CooperFloat
 **Tier:** Component
-4-E2 (owner Dec 9): on a page with no entity the orb and prompts float at the bottom end (PromptButton M + FtaButton), no bar.
-AppShell renders it from its `cooper` prop and gives the content bottom padding so nothing hides under it.
 `function CooperFloat({ prompts = [], onPrompt, showPrompts = true, onCooper, cooperIndicator = false, className })`
 
 ## surfaces

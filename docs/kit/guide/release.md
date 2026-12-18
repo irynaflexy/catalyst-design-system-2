@@ -21,6 +21,11 @@ Decided Nov 25, 2026 (G7). One page: what each kind of release may change, how l
 | 2.1.0 | Dec 14 | The owner's Dec 14 round (below); the first release judged by this policy (SemVer from here; KP2, decided Nov 30) |
 | 2.1.1 | Dec 16 | The owner's Dec 15 answers and the Dec 16 review (component groups 9–12, the pattern team's proposals F-1…F-31, the first six pattern pages; full list: README › 2.1.1), plus the Dec 15 answers: elevation one step down, CooperChip open look and dialog semantics, Cooper and mic icons balanced, comment fields in the text field style, Cooper entry details, kit fixes K1, K3, K5, K8. Numbered 2.1.1 by the owner's choice (Dec 15), although it holds decided visual changes |
 | 2.1.2 | Dec 17 | The owner's Dec 17 decisions: the Snackbar for the result of your own action, one Readiness panel, comments on any page area, docked panels in place of drawers off the map and canvas, solid floating surfaces over light content, and the pattern team's six merged pattern prototypes (full list: README › 2.1.2). Numbered 2.1.2 by the owner's choice, although it adds components and changes the look |
+| 2.1.3 | Dec 18 | The owner's Dec 18 decisions (Modal surface, approval notes under the person, the Search filter panel, the ranked Card, no chart hover outlines) and the pattern team's component review (PR #47) |
+
+## 2.1.3 (Dec 18)
+
+The owner's Dec 18 decisions and the pattern team's component review, PR #47 (full list: README › 2.1.3). A patch by the owner's choice; `rank` / `badge` / `metrics` / `row` on Card and `filterPanel` on KeywordSearch are additions. Home row card and Version card are legacy and work until 3.0.
 
 ## 2.1.2 (Dec 17)
 

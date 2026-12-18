@@ -1,0 +1,4 @@
+import{I as o}from"./patterns-cooper-BQmBNCLX.js";import{I as n}from"./theme-light-Ezezzdva.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const c=o.find(s=>s.name==="ChatHistoryCard search"),C={title:"More components/Cooper/ChatHistoryCard search",component:n["ChatHistoryCard search"],tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** search-chat-history-card [patterns] (67:120339)"}}}},r={name:"All variants & states",render:()=>c.render()};var t,a,e;r.parameters={...r.parameters,docs:{...(t=r.parameters)==null?void 0:t.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(e=(a=r.parameters)==null?void 0:a.docs)==null?void 0:e.source}}};const u=["AllVariants"];export{r as AllVariants,u as __namedExportsOrder,C as default};

@@ -1,0 +1,4 @@
+import{I as s}from"./patterns-cooper-BQmBNCLX.js";import{I as n}from"./theme-light-Ezezzdva.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=s.find(o=>o.name==="ChatHistoryCard reminder"),h={title:"More components/Cooper/ChatHistoryCard reminder",component:n["ChatHistoryCard reminder"],tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** chat-reminder-card [patterns] (12:265339)"}}}},r={name:"All variants & states",render:()=>i.render()};var e,t,a;r.parameters={...r.parameters,docs:{...(e=r.parameters)==null?void 0:e.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(a=(t=r.parameters)==null?void 0:t.docs)==null?void 0:a.source}}};const u=["AllVariants"];export{r as AllVariants,u as __namedExportsOrder,h as default};

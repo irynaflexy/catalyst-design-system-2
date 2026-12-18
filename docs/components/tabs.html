@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="tabs" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">3 · Navigation</a></div>
     <h1>Tabs</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Tabs</code></span><span>Figma: tab-organism — peer views of one page; also the table filter (tabs with counts).</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Tabs</code></span><span>Figma: tab-organism — peer views of one page; also the table filter (tabs with counts).</span></div>
     <p class="d-lead">Switches between peer views of one page, or filters a library with counts.</p>
     <div id="review-slot" data-component="Tabs"></div>
   </header>
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Peer views of the same page.</li><li>The table filter on a library page, with counts, in PageHeader (<a href="../kit/guide/rules.html#r-14-6">rule 14.6</a>).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Moving between a stage’s sections or an entity’s pages: use <a href="side-nav.html">SideNav</a> or <a href="nav-bar.html">NavBar</a> (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>).</li><li>Steps of a flow: use <a href="stage-progress.html">StageProgress</a>.</li><li>A filter inside a table card: use <a href="segmented-control.html">SegmentedControl</a> with counts.</li></ul></div></div>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Peer views of the same page.</li>
+          <li>The filter of a library list, with counts, in the <a href="page-header.html">PageHeader</a> (<a href="../kit/guide/rules.html#r-14-6">rule 14.6</a>).</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Moving between a stage’s sections or an entity’s pages: use <a href="side-nav.html">SideNav</a> or <a href="nav-bar.html">NavBar</a> (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>).</li>
+          <li>Steps of a flow: use <a href="stage-progress.html">StageProgress</a>.</li>
+          <li>A filter inside a table card: use a <a href="segmented-control.html">SegmentedControl</a> with counts.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,22 +87,37 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft">Tabs is built from these parts. Each is part of it and is never placed on its own.</p>
-    <h3 id="tab">Tab</h3>
-    <p class="d-soft">One tab in a row of tabs. In the kit as <code>IFS.Tab</code>.</p>
-    <div data-spec-part="Tab"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>m</code></td><td>m|l</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>count</code></td><td><span class="d-softer">—</span></td><td>Figma show-counter + counter value</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <h3 id="tab-panel">TabPanel</h3>
-    <p class="d-soft">Part of the icons and imagery family. In the kit as <code>IFS.TabPanel</code>.</p>
-    <div data-spec-part="TabPanel"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>tabsId</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>selected</code></td><td><code>true</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+<div class="cp-anat cp-anat--field" style="grid-template-columns: minmax(0, 1fr)">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Label</b><br>The view’s name, in sentence case.</span></li>
+        <li><span><b>Counter</b> (optional)<br>How many items the tab holds; for filtering a list.</span></li>
+        <li><span><b>Selected line</b><br>The line under the tab on screen, <code>--border-width-selected</code> thick.</span></li>
+        <li><span><b>Tab</b><br>Another view, ready to pick.</span></li>
+        <li><span><b>More</b><br>Holds the tabs that don’t fit and opens a menu of them, with their counts. The selected tab always stays in the row.</span></li>
+        <li><span><b>Panel</b><br>The content under the tab (<a href="tab-panel.html">TabPanel</a>), linked to its tab for screen readers.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Short labels</b><span>One or two words that name the view, in sentence case (<a href="../kit/guide/rules.html#r-8-17">rule 8.17</a>).</span></li>
+      <li><b>Counts as numbers</b><span>“12”, never words; an empty tab shows “0”.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <ul class="d-list d-soft"><li>Tab labels are one or two words in sentence case; counts sit after the label.</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="cp-format">
+      <li><b>In a page header</b><span>Under the title, at the start, with search at the end of the same row (<a href="page-header.html#placement">PageHeader</a>).</span></li>
+      <li><b>Above what they switch</b><span>The content they switch sits under them, in a <a href="tab-panel.html">TabPanel</a>.</span></li>
+      <li><b>Never scroll or wrap</b><span>Tabs that don’t fit go into More, on every screen size.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -95,7 +126,17 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="menu.html">Menu</a></li><li><a href="segmented-control.html">SegmentedControl</a></li><li><a href="nav-bar.html">NavBar</a></li><li><a href="side-nav.html">SideNav</a></li><li><a href="stage-progress.html">StageProgress</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-6">14.6</a> No table pagination,</li><li><a href="../kit/guide/rules.html#r-14-15">14.15</a> Product defaults</li><li><a href="../kit/guide/rules.html#r-14-19">14.19</a> Side nav = the pages of where you are</li></ul></div></div>
+<div class="cp-related">
+      <div><h3>Components</h3><ul>
+        <li><a href="tab-panel.html">TabPanel</a></li><li><a href="segmented-control.html">SegmentedControl</a></li><li><a href="page-header.html">PageHeader</a></li><li><a href="side-nav.html">SideNav</a></li><li><a href="stage-progress.html">StageProgress</a></li><li><a href="menu.html">Menu</a> (More)</li>
+      </ul></div>
+      <div><h3>Foundations</h3><ul>
+        <li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/content.html">Content</a>: labels</li>
+      </ul></div>
+      <div><h3>Rules</h3><ul>
+        <li><a href="../kit/guide/rules.html#r-14-6">14.6</a> No table pagination; filter with tabs</li><li><a href="../kit/guide/rules.html#r-14-19">14.19</a> Side nav = the pages of where you are</li>
+      </ul></div>
+    </div>
   </section>
   </div>
 
@@ -107,8 +148,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>[]</code></td><td>[{ value, label, count, disabled }]</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>value</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>m|l, aria-label.</td></tr><tr><td><code>moreLabel</code></td><td><code>More</code></td><td>default &quot;More&quot;</td></tr><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td>(&quot;{id}-tab-{value}&quot;); render the content in IFS.TabPanel with the same <code>tabsId</code> (= Tabs <code>id</code>) and <code>value</code>: role=&quot;tabpanel&quot;, aria-labelledby its tab, tabIndex 0 while it holds nothing focusable.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Tabs</code></summary><div class="d-kitnotes"><p>Figma: tab-organism (3412:32038) — peer views of one page; also the table filter (tabs with counts).</p><p>Props: items [{ value, label, count, disabled }], value / defaultValue / onChange(value), size m|l, aria-label.</p><p>Arrow keys / Home / End move between tabs (automatic activation).</p><p>Overflow (4-B / 4-B2): tabs that don't fit go into &quot;More&quot; on every device (no scroll). &quot;More&quot; sits right after the last visible</p><p>tab and looks like a tab (&quot;More&quot; + 16 chevron, no count); it opens the kit Menu with each hidden tab and its count, in order. The selected tab</p><p>always stays in the row: picking a hidden one swaps it in (it takes the last visible place). moreLabel (default &quot;More&quot;).</p><p>Panels (Figma refresh): each tab has an id (&quot;{id}-tab-{value}&quot;); render the content in IFS.TabPanel with the same <code>tabsId</code></p><p>(= Tabs <code>id</code>) and <code>value</code>: role=&quot;tabpanel&quot;, aria-labelledby its tab, tabIndex 0 while it holds nothing focusable. A tab gets</p><p>aria-controls only when its panel is on the page. id (optional, one is made when it is left out).</p><pre class="d-code"><code>function Tabs({ items = [], value, defaultValue, onChange, size = 'm', moreLabel = 'More', id: idIn, className, style, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>[]</code></td><td>[{ value, label, count, disabled }]</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>value</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>m|l, aria-label.</td></tr><tr><td><code>moreLabel</code></td><td><code>More</code></td><td>default &quot;More&quot;</td></tr><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td>(&quot;{id}-tab-{value}&quot;); render the content in IFS.TabPanel with the same <code>tabsId</code> (= Tabs <code>id</code>) and <code>value</code>: role=&quot;tabpanel&quot;, aria-labelledby its tab, tabIndex 0 while it holds nothing focusable.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    <details class="d-code-more" id="tab"><summary>Props of <code>IFS.Tab</code> (Tab)</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>m</code></td><td>m|l</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>count</code></td><td><span class="d-softer">—</span></td><td>Figma show-counter + counter value</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details><details class="d-code-more" id="tab-panel"><summary>Props of <code>IFS.TabPanel</code> (TabPanel)</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>tabsId</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>selected</code></td><td><code>true</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details>
+    <details class="d-code-more"><summary>Signature of <code>IFS.Tabs</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Tabs({ items = [], value, defaultValue, onChange, size = 'm', moreLabel = 'More', id: idIn, className, style, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -121,28 +165,34 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>The row is one tab stop; arrow keys, Home and End move between tabs (<a href="../kit/guide/rules.html#r-9-15">rule 9.15</a>).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>The row is one Tab stop; arrow keys, Home and End move between tabs, and the tab picked shows at once (<a href="../kit/guide/rules.html#r-9-15">rule 9.15</a>).</li>
+      <li>The count is part of the tab’s name, read as “Tab 1, 12”, in the row and in the More menu.</li>
+      <li>Put the content in a <a href="tab-panel.html">TabPanel</a>: it is named by its tab, and the tab points to it.</li>
+      <li>Give the row a name with <code>aria-label</code>, such as “Status”.</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/tabs.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

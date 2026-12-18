@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="select" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Select</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Select</code></span><span>Figma: single-select-organism = single-select-atom</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Select</code></span><span>Figma: single-select-organism = single-select-atom</span></div>
     <p class="d-lead">Picks one option from a list that opens under the field.</p>
     <div id="review-slot" data-component="Select"></div>
   </header>
@@ -62,9 +62,8 @@
     <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
     <h3 id="role-select">Role select</h3>
     <p class="d-soft">Picks a collaborator’s role. In the kit as <code>IFS.RoleSelect</code>.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="patterns-collaboration.jsx" data-index="3" data-name="RoleSelect" role="region" aria-label="RoleSelect example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    <div data-spec-part="RoleSelect"><p class="d-softer">The example loads with JavaScript.</p></div>
     
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>'editor' | 'viewer'</td></tr><tr><td><code>defaultValue</code></td><td><code>editor</code></td><td>'editor' | 'viewer'</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(role) ('editor' | 'viewer')</td></tr><tr><td><code>onRemove</code></td><td><span class="d-softer">—</span></td><td>adds the Remove item</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>label</code></td><td><code>Access</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -74,10 +73,41 @@
     <h2 id="states">States</h2>
     <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Label</b><br>Names the value, in sentence case. Always shown, above the box.</span></li>
+        <li><span><b>Required mark</b> (optional)<br>An asterisk after the label when the field must be filled.</span></li>
+        <li><span><b>Box</b><br>Shows the picked value; click it to open the list. Its edge shows hover, focus, error and read-only (see States).</span></li>
+        <li><span><b>Placeholder</b> (optional)<br>Off by default: an empty field shows nothing. When used, only an example value (see Formatting).</span></li>
+        <li><span><b>Chevron</b><br>Opens the list.</span></li>
+        <li><span><b>Description</b> (optional)<br>One line on what to pick. An error or warning message takes its place (see States).</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">An icon at the start, the clear button and the open list are shown in Variants.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="d-list d-soft">
+      <li>No placeholder by default: an empty field shows nothing, and its label says what to pick (<a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>).</li>
+      <li>Options are short nouns in sentence case.</li>
+      <li>Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</li>
+    </ul>
+  </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <ul class="d-list d-soft"><li>No placeholder by default: an empty Select shows nothing, or an example value (<a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>).</li><li>Options are short nouns in sentence case.</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-46">Rule 8.46</a> Placeholders</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Placed like a <a href="text-field.html#placement">Text field</a>: the label above the box, fields stacked in one column <code>--space-stack</code> apart.</li>
+      <li>L in full-page forms, M in modals and panels, the quiet look in footers and toolbars, XL for view selectors (<a href="../kit/guide/rules.html#r-14-3">rule 14.3</a>).</li>
+      <li>Widths: M 140 to 400, XL 200 to 400, quiet at most 240 (<a href="../kit/guide/rules.html#r-14-3">rule 14.3</a>).</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -99,7 +129,10 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <p class="d-soft">No props: use it as it is.</p>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Select</code></summary><div class="d-kitnotes"><p>Figma: single-select-organism (3273:26820) = single-select-atom (789:18085) + single-select-list-molecule (153:62054)</p><p>Props: options (strings or {value,label,icon,disabled,description}; description = a 2-line option (3-E, owner); {title:'Group'} = a group title, with a divider</p><p>added before every one but the first (the shared Menu list, 3-E); {divider:true} draws a separator; {action:true,label,icon,danger,onClick} is a</p><p>command row such as &quot;Remove&quot; (danger = red) that runs onClick and closes without selecting), value/defaultValue/onChange(value, option), open/defaultOpen/onOpenChange,</p><p>size m|l|xl (field height), variant default|quiet (3-D, owner quiet = the text-style trigger for toolbars and footers, at the M height,</p><p>with the open fill while its list is open; size=&quot;s&quot; is a deprecated alias for one release), label (m / l: drawn above the field and names it,</p><p>with the * when required; xl: prefix; quiet: text, audit final H1),</p><p>description (under the field at m / l / xl, linked with aria-describedby, an error message replaces it, and shows on quiet too, with its icon), placeholder (none by default: an empty Select shows nothing, <a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>, an example value only),</p><p>iconLeft, clearable (Figma show-remove-select, default true), loading, error (a message shown under the field, or true to show the description as</p><p>the error: edge, icon and message together, <a href="../kit/guide/rules.html#r-9-3">rule 9.3</a>), warning (2-C, the edge stays), required (<a href="../kit/guide/rules.html#r-14-4">rule 14.4</a>: * after the visible label + aria-required),</p><p>disabled, readOnly (2-A, no caret, still focusable, also while a form saves), listPosition down|up (Figma &quot;List position&quot;), listTitle (e.g. &quot;Suggested&quot;), listSize s|l, state hover|focus|open (gallery).</p><pre class="d-code"><code>function Select(props) { return &lt;SelectBase {...props} multi={false} /&gt;; }</code></pre></div></details>
+    
+    
+    <details class="d-code-more"><summary>Props of <code>IFS.RoleSelect</code> (Role select)</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>'editor' | 'viewer'</td></tr><tr><td><code>defaultValue</code></td><td><code>editor</code></td><td>'editor' | 'viewer'</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(role) ('editor' | 'viewer')</td></tr><tr><td><code>onRemove</code></td><td><span class="d-softer">—</span></td><td>adds the Remove item</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>label</code></td><td><code>Access</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details>
+    <details class="d-code-more"><summary>Signature of <code>IFS.Select</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Select(props) { return &lt;SelectBase {...props} multi={false} /&gt;; }</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -118,22 +151,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/select.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

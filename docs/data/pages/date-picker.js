@@ -37,5 +37,21 @@ window.CATALYST_PAGE = (function () {
         { name: 'Required', code: 'required', text: 'The asterisk after the label; a date must be set.', render: () => wrap(dp({ required: true })) },
       ],
     },
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => h('div', { style: { inlineSize: '100%' } }, h(I.DatePicker, { label: h('span', null, 'Review start date'), size: 'l', required: true, placeholder: 'Placeholder', description: 'Description', today: TODAY, clearable: false, tabIndex: -1 })),
+      parts: [
+        { selector: '.ifs-field__label > span' },
+        { selector: '.ifs-field__required' },
+        { selector: '.ifs-select__icon' },
+        { selector: '.ifs-select__field', below: true },
+        { selector: '.ifs-select__caret' },
+        { selector: '.ifs-field__desc', below: true, at: 'start' },
+      ],
+    },
+    dd: [
+      { kind: 'do', cap: 'A date picker for a date', why: 'People can type the date or pick it, and it always reads the same way.', render: () => h('div', { style: { inlineSize: '100%', maxInlineSize: '18rem' } }, dp({ size: 'm', defaultValue: DUE })) },
+      { kind: 'dont', cap: 'A text field for a date', why: 'People guess the format, and the screen cannot check it.', render: () => h('div', { style: { inlineSize: '100%', maxInlineSize: '18rem' } }, h(I.TextField, { size: 'm', label: 'Due date', placeholder: 'MM/DD/YYYY' })) },
+    ],
   };
 })();

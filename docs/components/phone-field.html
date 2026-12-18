@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="phone-field" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Phone field</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.2)</span><span><code>IFS.PhoneField</code></span><span>Figma: mobile-number-field-organism — text-field shell</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 14, 2026 (kit 2.1.3)</span><span><code>IFS.PhoneField</code></span><span>Figma: mobile-number-field-organism — text-field shell</span></div>
     <p class="d-lead">A phone number, with a country picker that sets the dial code and format.</p>
     <div id="review-slot" data-component="PhoneField"></div>
   </header>
@@ -55,7 +55,21 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Phone number; not TextField.</li><li>Phone numbers; supports country/region selection and international format. L full page, M compact. <code>warning</code> and <code>readOnly</code> as every field (read-only: the country can't change and its caret goes).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>The number input uses <code>autocomplete=&quot;tel-national&quot;</code>, because the country is picked separately (IF-U4). 2.0.11: the country list has a &quot;Search countries&quot; field (name, code or dial code); <code>onChange</code> info adds <code>complete</code> and <code>message</code> (&quot;Enter a N-digit number&quot;).</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>A phone number in a form.</li>
+          <li>Numbers from more than one country: the country sets the dial code and the format.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Any other number: use <a href="number-field.html">NumberField</a> or <a href="text-field.html">TextField</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -68,19 +82,46 @@
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
     <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
-    <h3 id="read-only">Read-only</h3>
-    <p class="d-soft">Decided Dec 7 (2-A). For a value people may read and copy but not change, such as an approved or locked investment: a quiet box with no fill, no bottom line and a soft outline. The text stays full contrast, and Tab still reaches it. Disabled is for a field that does not apply right now; its text is faint on purpose.</p>
-    <div class="d-stage" id="read-only-phone-field" data-readonly-for="PhoneField" role="region" aria-label="Read-only, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    <ul class="d-list d-soft"><li>Set <code>readOnly</code> on the field (rule 14.23).</li></ul>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Label</b><br>Names the value, in sentence case. Always shown, above the box.</span></li>
+        <li><span><b>Required mark</b> (optional)<br>An asterisk after the label when the field must be filled.</span></li>
+        <li><span><b>Hint</b> (optional)<br>An icon beside the label; hover or focus it to read a short tip.</span></li>
+        <li><span><b>Country code</b><br>The flag and dial code; open it to pick another country. It sets the number format.</span></li>
+        <li><span><b>Box</b><br>Where the number is typed. Its edge shows hover, focus, error and read-only (see States).</span></li>
+        <li><span><b>Placeholder</b><br>The number format of the picked country, gone once typing starts.</span></li>
+        <li><span><b>Description</b> (optional)<br>One line on what to enter. An error or warning message takes its place (see States).</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<p class="d-soft">The same as <a href="text-field.html#do-and-dont">Text field’s do and don’t</a>:</p>
+    <ul class="d-list d-soft">
+      <li>A label that names the number, such as “Phone”.</li>
+      <li>Phone numbers use PhoneField, so the country sets the format; never a plain text field.</li>
+    </ul>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="d-list d-soft">
+      <li>The placeholder is the number format of the picked country; leave it as the kit sets it.</li>
+      <li>An error says what is needed, such as “Enter a project name.” (<a href="../kit/guide/rules.html#r-8-18">rule 8.18</a>).</li>
+      <li>Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Placed like a <a href="text-field.html#placement">Text field</a>: the label above the box, fields stacked in one column <code>--space-stack</code> apart.</li>
+      <li>L in full-page forms, M in modals, drawers and panels (<a href="../kit/guide/rules.html#r-14-3">rule 14.3</a>).</li>
+      <li>The country code sits at the start of the box, the number after it.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -101,8 +142,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>l</code></td><td>l|m</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>Title</td></tr><tr><td><code>hint</code></td><td><span class="d-softer">—</span></td><td>clue-icon tooltip</td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>Hint text</td></tr><tr><td><code>error</code></td><td><span class="d-softer">—</span></td><td>a message, or true to show the description as the error, <a href="../kit/guide/rules.html#r-9-3">rule 9.3</a></td></tr><tr><td><code>warning</code></td><td><span class="d-softer">—</span></td><td>2-C, a message with the triangle icon; the edge stays, saving is allowed</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>required</code></td><td><span class="d-softer">—</span></td><td>* marker + native required</td></tr><tr><td><code>placeholder</code></td><td><span class="d-softer">—</span></td><td>(default from the country mask, Figma &quot;(000)000-0000&quot;)</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>value, { country, digits, e164 }</td></tr><tr><td><code>country</code></td><td><span class="d-softer">—</span></td><td>stays as it is</td></tr><tr><td><code>defaultCountry</code></td><td><code>US</code></td><td>(&quot;US&quot;) / onCountryChange(code)</td></tr><tr><td><code>onCountryChange</code></td><td><span class="d-softer">—</span></td><td>code</td></tr><tr><td><code>countries</code></td><td><code>EXTRAS_COUNTRIES</code></td><td>[{ code, name, dial, mask, flag }]</td></tr><tr><td><code>cooper</code></td><td><span class="d-softer">—</span></td><td>(the Cooper mark until the first edit) / cooperWriting (or generating) + cooperDoneLabel (Cooper writing: the number types in with a caret, as TextField, IF-U3)</td></tr><tr><td><code>onCooperChange</code></td><td><span class="d-softer">—</span></td><td>false</td></tr><tr><td><code>cooperWriting</code></td><td><span class="d-softer">—</span></td><td>(or generating) + cooperDoneLabel (Cooper writing: the number types in with a caret, as TextField, IF-U3)</td></tr><tr><td><code>cooperDoneLabel</code></td><td><span class="d-softer">—</span></td><td>Cooper writing: the number types in with a caret, as TextField; IF-U3</td></tr><tr><td><code>generating</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>readOnly</code></td><td><span class="d-softer">—</span></td><td>2-A: the quiet box; the country stays as it is</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.PhoneField</code></summary><div class="d-kitnotes"><p>Figma: mobile-number-field-organism (8947:11306) — text-field shell + country select (single-select-atom S) + divider.</p><p>Props: size l|m, label (Title), hint (clue-icon tooltip), description (Hint text), error (a message, or true to show the description as the error, <a href="../kit/guide/rules.html#r-9-3">rule 9.3</a>),</p><p>warning (2-C, the edge stays, saving is allowed), readOnly (2-A: the quiet box, the country stays as it is), disabled, required (* marker + native required),</p><p>placeholder (default from the country mask, Figma &quot;(000)000-0000&quot;), value / defaultValue / onChange(value, { country, digits, e164 }),</p><p>country / defaultCountry (&quot;US&quot;) / onCountryChange(code), countries ([{ code, name, dial, mask, flag }]),</p><p>cooper (the Cooper mark until the first edit) / cooperWriting (or generating) + cooperDoneLabel (Cooper writing: the number types in with a caret, as TextField, IF-U3), state hover|focus|typing (gallery), id, name, plus &lt;input&gt; attributes.</p><p>2.0.11 (Figma spec check): the country list is searchable (IF-7: a search field at its top filters by name, code and dial code; arrows,</p><p>Enter and Esc work from it); onChange's info also says whether the number is <code>complete</code> (its digits fill the country's mask) and gives</p><p><code>message</code>, the built-in error to show on submit (&quot;Enter a 10-digit number&quot;, null when complete or empty); the Cooper mark stays until</p><p>the first edit (onCooperChange(false)); read-only inside IFS.Form busy.</p><pre class="d-code"><code>function PhoneField({ size = 'l', label, hint, description, error, warning, disabled, required, placeholder, value, defaultValue = '', onChange, country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, state, className, style, id, readOnly: readOnlyProp, ...restIn })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>l</code></td><td>l|m</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>Title</td></tr><tr><td><code>hint</code></td><td><span class="d-softer">—</span></td><td>clue-icon tooltip</td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>Hint text</td></tr><tr><td><code>error</code></td><td><span class="d-softer">—</span></td><td>a message, or true to show the description as the error, <a href="../kit/guide/rules.html#r-9-3">rule 9.3</a></td></tr><tr><td><code>warning</code></td><td><span class="d-softer">—</span></td><td>2-C, a message with the triangle icon; the edge stays, saving is allowed</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>required</code></td><td><span class="d-softer">—</span></td><td>* marker + native required</td></tr><tr><td><code>placeholder</code></td><td><span class="d-softer">—</span></td><td>(default from the country mask, Figma &quot;(000)000-0000&quot;)</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>value, { country, digits, e164 }</td></tr><tr><td><code>country</code></td><td><span class="d-softer">—</span></td><td>stays as it is</td></tr><tr><td><code>defaultCountry</code></td><td><code>US</code></td><td>(&quot;US&quot;) / onCountryChange(code)</td></tr><tr><td><code>onCountryChange</code></td><td><span class="d-softer">—</span></td><td>code</td></tr><tr><td><code>countries</code></td><td><code>EXTRAS_COUNTRIES</code></td><td>[{ code, name, dial, mask, flag }]</td></tr><tr><td><code>cooper</code></td><td><span class="d-softer">—</span></td><td>(the Cooper mark until the first edit) / cooperWriting (or generating) + cooperDoneLabel (Cooper writing: the number types in with a caret, as TextField, IF-U3)</td></tr><tr><td><code>onCooperChange</code></td><td><span class="d-softer">—</span></td><td>false</td></tr><tr><td><code>cooperWriting</code></td><td><span class="d-softer">—</span></td><td>(or generating) + cooperDoneLabel (Cooper writing: the number types in with a caret, as TextField, IF-U3)</td></tr><tr><td><code>cooperDoneLabel</code></td><td><span class="d-softer">—</span></td><td>Cooper writing: the number types in with a caret, as TextField; IF-U3</td></tr><tr><td><code>generating</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>readOnly</code></td><td><span class="d-softer">—</span></td><td>2-A: the quiet box; the country stays as it is</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.PhoneField</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function PhoneField({ size = 'l', label, hint, description, error, warning, disabled, required, placeholder, value, defaultValue = '', onChange, country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, state, className, style, id, readOnly: readOnlyProp, ...restIn })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -121,23 +165,23 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
-<script src="../assets/forms-decided.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
+<script src="../assets/forms-decided.js?v=202612180514"></script>
 <script src="../assets/../data/pages/phone-field.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

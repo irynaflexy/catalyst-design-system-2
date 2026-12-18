@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="tool-group" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">8 · Canvas and map</a></div>
     <h1>Tool group</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.ToolGroup</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.ToolGroup</code></span></div>
     <p class="d-lead">A group of tools on a map or canvas: ghost icon buttons in one box, to pick one tool or run actions.</p>
     <div id="review-slot" data-component="ToolGroup"></div>
   </header>
@@ -55,7 +55,22 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A group of tools on a map or canvas (pick one, or actions); not SegmentedControl (switching a view).</li><li>A group of tools on a map or canvas (3-C, no Figma set yet): ghost <a href="button.html#icon-only">IconButton</a>s size M in one box (the map cluster look: soft line, shadow, blur, 2 padding, on a map, map glass: Dark black 40 on a declared dark map, black 85 on a light, imagery or undeclared map, Light white 85, <a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>). <code>orientation</code> vertical (default) or horizontal. <code>mode=&quot;single&quot;</code>: pick one, one tool stays on (<code>aria-pressed</code>, the shared tool-on look); <code>mode=&quot;actions&quot;</code> (default): plain buttons with no selected state (zoom, layers). Keyboard: one tab stop, arrow keys along the group, Home / End (WAI-ARIA toolbar, <a href="../kit/guide/rules.html#r-9-15">rule 9.15</a>). Hover, press, focus and the tooltip are every icon button's.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Switching a view (use <a href="segmented-control.html">SegmentedControl</a>); a single command (an <a href="button.html#icon-only">IconButton</a>).</li></ul></div></div>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>A group of tools on a map or canvas: pick one tool, or run commands such as zoom.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Switching between views: use a <a href="segmented-control.html">SegmentedControl</a>.</li>
+          <li>One command on its own: use an <a href="icon-button.html">IconButton</a>.</li>
+          <li>The map’s own tools: use the <a href="map-toolbar.html">MapToolbar</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -65,14 +80,39 @@
     <h2 id="sizes">Sizes</h2>
     <p class="d-soft cp-na">One size: Tool group has no <code>size</code> prop.</p>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
+  </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Box</b><br>The map cluster look: a soft line, a shadow and a blur. On a map it takes map glass.</span></li>
+        <li><span><b>Tool</b><br>A ghost icon button, size M, with its name in a tooltip.</span></li>
+        <li><span><b>Tool on</b> (pick-one mode)<br>The chosen tool keeps the tool-on look until another is picked.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Tool names</b><span>Short, in sentence case: Pointer, Lasso select, Zoom in. They are the tooltip and the accessible name.</span></li>
+      <li><b>Name the group</b><span>“Map tools”, “Zoom”: the toolbar’s accessible name.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Floating over a map or canvas, placed like the <a href="map-toolbar.html#placement">MapToolbar</a>: in a corner, one slot inset from the edges.</li>
+      <li>Horizontal for a bar along an edge; vertical, the default, in a corner.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -93,8 +133,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>[]</code></td><td>[{ value, icon, label (accessible name + tooltip), disabled, onClick }]</td></tr><tr><td><code>mode</code></td><td><code>actions</code></td><td>actions|single</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultValue</code></td><td><code>null</code></td><td>single</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(value, item) (single)</td></tr><tr><td><code>orientation</code></td><td><code>vertical</code></td><td>vertical|horizontal</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>(accessible name + tooltip), disabled, onClick</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ToolGroup</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>ToolGroup (3-C, no Figma set yet): a group of tools, ghost IconButtons size M in one box, vertical (default) or horizontal.</p><p>mode &quot;actions&quot; (default): plain buttons, no selected state (zoom, layers). mode &quot;single&quot;: pick one, one tool stays on (aria-pressed;</p><p>clicking the on tool keeps it on): the on tool renders state=&quot;pressed&quot; + aria-pressed so it takes the shared tool-on look (1-I1, button.css).</p><p>The box is the kit map cluster look (soft line, shadow, blur, 2 padding); on a map it takes --map-glass (3-C2 + 3-C3, owner the Nov 25</p><p>rule G3, foundations/layout.css). SegmentedControl stays for switching a view; ToolGroup is for tools.</p><p>Keyboard (WAI-ARIA toolbar): one tab stop; arrow keys along the group (↑ / ↓ vertical, ← / → horizontal, mirrored in RTL), Home / End.</p><p>Hover, press, focus and the tooltip are every icon button's.</p><p>Props: items = [{ value, icon, label (accessible name + tooltip), disabled, onClick }], mode actions|single, value / defaultValue / onChange(value, item)</p><p>(single), orientation vertical|horizontal, label (the toolbar's accessible name).</p><pre class="d-code"><code>function ToolGroup({ items = [], mode = 'actions', value, defaultValue = null, onChange, orientation = 'vertical', label, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>[]</code></td><td>[{ value, icon, label (accessible name + tooltip), disabled, onClick }]</td></tr><tr><td><code>mode</code></td><td><code>actions</code></td><td>actions|single</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>defaultValue</code></td><td><code>null</code></td><td>single</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(value, item) (single)</td></tr><tr><td><code>orientation</code></td><td><code>vertical</code></td><td>vertical|horizontal</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>(accessible name + tooltip), disabled, onClick</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.ToolGroup</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function ToolGroup({ items = [], mode = 'actions', value, defaultValue = null, onChange, orientation = 'vertical', label, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -107,28 +150,33 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>mode &quot;actions&quot; (default): plain buttons, no selected state (zoom, layers). mode &quot;single&quot;: pick one, one tool stays on (aria-pressed;</li><li>clicking the on tool keeps it on): the on tool renders state=&quot;pressed&quot; + aria-pressed so it takes the shared tool-on look (1-I1, button.css).</li><li>Keyboard (WAI-ARIA toolbar): one tab stop; arrow keys along the group (↑ / ↓ vertical, ← / → horizontal, mirrored in RTL), Home / End.</li><li>Hover, press, focus and the tooltip are every icon button's.</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-9-15">Rule 9.15</a> Tab order</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>A toolbar with one tab stop; arrow keys move along the group (↑ ↓ vertical, ← → horizontal, mirrored right to left), Home and End jump to the ends (<a href="../kit/guide/rules.html#r-9-15">rule 9.15</a>).</li>
+      <li>In pick-one mode the chosen tool says it is pressed; clicking it again keeps it on.</li>
+      <li>Hover, press, focus and the tooltip are those of every icon button.</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/tool-group.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

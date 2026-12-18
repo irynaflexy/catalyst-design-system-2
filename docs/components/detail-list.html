@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="detail-list" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,14 +38,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#data-display">6 · Data display</a></div>
     <h1>Detail list</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.DetailList</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.DetailList</code></span></div>
     <p class="d-lead">Read-only details as label / value rows (a <code>&lt;dl&gt;</code>): an object's facts in a panel or card.</p>
     <div id="review-slot" data-component="DetailList"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="data.jsx" data-index="7" data-name="DetailList"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/data-display-detaillist--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -55,16 +55,27 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Read-only details as label / value rows (a <code>&lt;dl&gt;</code>): an object's facts in a panel or card. Under 600 wide (its own width, a container query) each label sits over its value; from 600 up two columns: the label column fits the longest label (at most 40%), then <code>--space-400</code>, then the values (a 600 panel: values at 81 instead of 203). Labels Label/M/medium <code>--color-text-soft</code>, values Body/M/regular <code>--color-text</code>; an empty value shows &quot;—&quot;. <code>items</code> = <code>[{ label, value }]</code>.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Editable fields (→ the form fields, or read-only fields, <a href="../kit/guide/rules.html#r-14-23">rule 14.23</a>).</li></ul></div></div>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>The facts of one record, to read, in a panel or a card.</li>
+          <li>A short list of labels with values, such as owner, status and budget.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Values people change: use the form fields, such as <a href="text-field.html">TextField</a>.</li>
+          <li>A value inside a form that can’t be changed here: use a read-only field (<a href="../kit/guide/rules.html#r-14-23">rule 14.23</a>).</li>
+          <li>Many records: use a <a href="table.html">Table</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of Detail list the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
-    <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="data.jsx" data-index="7" data-name="DetailList" role="region" aria-label="DetailList variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    </div>
-    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+    <div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -72,16 +83,52 @@
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-    <p class="d-soft cp-na">No interactive states: it only shows content.</p>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field cp-anat--kit">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Label</b><br>Names the value, in <code>--color-text-soft</code>. In two columns, the label column fits the longest label.</span></li>
+        <li><span><b>Value</b><br>Text or a small component, such as a status, in <code>--color-text</code>.</span></li>
+        <li><span><b>No value</b><br>“—” when the value is empty.</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">Under 600 wide, each label sits over its value (see Variants).</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Labels: short nouns</b><span>Sentence case, no colon at the end (<a href="../kit/guide/rules.html#r-8-40">rule 8.40</a>).</span></li>
+      <li><b>No value is “—”</b><span>Never “N/A” or “None” (<a href="../kit/guide/rules.html#r-8-39">rule 8.39</a>).</span></li>
+      <li><b>Values as everywhere else</b><span>Dates, money and numbers in the product’s formats (<a href="../kit/guide/rules.html#r-8-29">rule 8.29</a>, <a href="../kit/guide/rules.html#r-8-25">rule 8.25</a>).</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>In a panel, drawer or card, at the full width of its container.</li>
+      <li>It picks its own layout from its own width, not the screen’s: stacked under 600, two columns from 600.</li>
+      <li>In two columns, <code>--space-400</code> sits between the labels and the values.</li>
+    </ul>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">Values people enter or change.</td><td data-label="Use"><a href="text-field.html">TextField</a> and the other form fields</td></tr>
+        <tr><td data-label="When">A value in a form that can’t be changed here.</td><td data-label="Use">A read-only field (<a href="../kit/guide/rules.html#r-14-23">rule 14.23</a>)</td></tr>
+        <tr><td data-label="When">Many records, in rows and columns.</td><td data-label="Use"><a href="table.html">Table</a></td></tr>
+        <tr><td data-label="When">The facts of one record, to read.</td><td data-label="Use"><b>DetailList</b></td></tr>
+      </tbody>
+    </table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -92,17 +139,16 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>DetailList</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'DetailList', figma: 'none (kit-only: read-only details, CO-16 A2)', render: () =&gt; {
-  const DL = [{ label: 'Owner', value: 'Rowan Fischer' }, { label: 'Stage', value: 'Plan · Short term planning' }, { label: 'Total cost', value: '$4.2M' }, { label: 'Location', value: 'North district, feeder 14' }, { label: 'Due', value: null }];
-  return &lt;&gt;{[600, 380].map(w =&gt; &lt;Row key={w} label={`${w} wide`} style={{ alignItems: 'flex-start' }}&gt;&lt;div style={{ width: w }}&gt;&lt;IFS.DetailList items={DL} /&gt;&lt;/div&gt;&lt;/Row&gt;)}&lt;/&gt;;
-} });</code></pre></div></details>
+    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>[]</code></td><td>[{ label, value, key }] (value: text or a node, null / '' shows &quot;—&quot;, No value)</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.DetailList</code></summary><div class="d-kitnotes"><p>DetailList (kit-only): read-only details as label / value rows, a &lt;dl&gt;. Under 600 wide (the component's own</p><p>width, a container query) each label sits over its value; from 600 up two columns: the label column fits the longest label (at most 40%),</p><p>then --space-400, then the values. Labels Label/M/medium --color-text-soft, values Body/M/regular --color-text.</p><p>Props: items [{ label, value, key }] (value: text or a node, null / '' shows &quot;—&quot;, No value), className,...rest on the root.</p><pre class="d-code"><code>function DetailList({ items = [], className, ...rest })</code></pre></div></details>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.DetailList</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function DetailList({ items = [], className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -115,27 +161,33 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+<ul class="d-list d-soft">
+      <li>A description list (<code>&lt;dl&gt;</code>): each label is a term and its value the description, so screen readers read them as pairs.</li>
+      <li>An empty value shows “—” and is read as “No value”.</li>
+      <li>It is read-only and adds no tab stops; a link or button inside a value keeps its own.</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
+<script src="../assets/../data/pages/detail-list.js"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

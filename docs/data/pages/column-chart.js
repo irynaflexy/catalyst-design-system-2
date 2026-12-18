@@ -15,7 +15,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.ColumnChart, { title: 'Spend by year', data: values, valueLabel: 'Spend', format: axis, tooltipFormat: full, movable: false, ...extra }));
   return {
     name: 'Column chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.ColumnChart, { title: 'Spend by year', data: values, valueLabel: 'Spend', format: axis, tooltipFormat: full })),
@@ -27,6 +26,7 @@ window.CATALYST_PAGE = (function () {
         { name: 'With plan', code: 'plan on each datum', text: 'A short line across each column marks the planned value.', render: () => mini({ data: values.map((d, i) => ({ ...d, plan: plans[i] })) }) },
         { name: 'With forecast', code: 'forecastFrom="FY25"', text: 'A Today line after the last actual year; the past sits in a faint Actual zone.', render: () => mini({ forecastFrom: 'FY25' }) },
         { name: 'With reference line', code: 'references={[{ value, label }]}', text: 'A dashed line for a cap, target or threshold.', render: () => mini({ references: [{ value: 55e6, label: 'Budget cap' }] }) },
+        { name: 'Bins', code: 'bins values', text: 'How one measure is spread across ranges; the columns touch. It was the histogram chart.', render: () => row(h(I.ColumnChart, { bins: 6, title: 'Projects by duration', values: [4, 9, 12, 14, 18, 19, 21, 22, 24, 25, 27, 28, 31, 33, 36, 41, 47, 55], binWidth: 10, valueLabel: 'Projects', binFormat: (a, b) => `${a}–${b}`, movable: false })) },
       ],
       states: [
         { name: 'Loading', code: 'state="loading"', text: 'A skeleton holds the plot while the data loads.', render: () => mini({ state: 'loading' }) },

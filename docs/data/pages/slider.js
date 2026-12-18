@@ -31,5 +31,22 @@ window.CATALYST_PAGE = (function () {
       SliderTrack: { code: '<IFS.SliderTrack type="range" defaultValue={[20, 70]} aria-label="Budget range" />', text: 'Only the track and thumbs, for a custom layout. The Slider draws it for you.',
         render: () => wrap(h(I.SliderTrack, { type: 'range', defaultValue: [20, 70], 'aria-label': 'Budget range' })) },
     },
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => h('div', { style: { inlineSize: '100%' } }, h(I.Slider, { label: 'Share of budget', hint: 'Hint text', description: 'Description', defaultValue: 70, formatValue: v => v + '%', 'aria-hidden': true })),
+      parts: [
+        { selector: '.ifs-slider__label', at: 'start' },
+        { selector: '.ifs-slider__hint' },
+        { selector: '.ifs-slider__value' },
+        { selector: '.ifs-slider-track', below: true },
+        { selector: '.ifs-slider-track__fill', below: true },
+        { selector: '.ifs-slider-thumb' },
+        { selector: '.ifs-slider__desc', below: true, at: 'start' },
+      ],
+    },
+    dd: [
+      { kind: 'do', cap: 'A label and the value', why: 'People see what they set without guessing from the thumb.', render: () => wrap(h(I.Slider, { label: 'Share of budget', defaultValue: 40, formatValue: v => v + '%' })) },
+      { kind: 'dont', cap: 'A bare track in a form', why: 'Nothing names the value or shows it.', render: () => wrap(h(I.Slider, { defaultValue: 40, showValue: false, 'aria-label': 'Share of budget' })) },
+    ],
   };
 })();

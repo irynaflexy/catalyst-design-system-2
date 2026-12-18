@@ -14,7 +14,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.LineChart, { area: true, title: 'Spend over time', data, series: one, format: axis, tooltipFormat: full, movable: false, ...extra }));
   return {
     name: 'Area chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.LineChart, { area: true, title: 'Spend over time', data, series: one, referenceKey: 'average', referenceLabel: 'Budget', format: axis, tooltipFormat: full })),

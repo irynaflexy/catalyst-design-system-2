@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="status" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,14 +38,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
     <h1>Status</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Status</code></span></div>
-    <p class="d-lead">Labelled readiness row (label + readiness icon/text).</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Status</code></span></div>
+    <p class="d-lead">A status with an icon and words, for states that matter: risk, readiness and approval. One component; <code>kind</code> sets the words and marks.</p>
     <div id="review-slot" data-component="Status"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-playground><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/data-display-status--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -55,7 +55,24 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Status that matters (risk, health); not Indicator with no text (dot only).</li><li>Readiness / completion gate; not Status kind=&quot;risk&quot;.</li><li>Labelled readiness row (label + readiness icon/text).</li><li>Interactive risk status chip on cards, rows, assets.</li><li>The 32 state mark in the approval chain's first column: approved, needs revision (rejected), awaiting (time to notify), not acted yet (empty).</li><li>Icon + colour status for risk, health or process state; the default for meaningful status.</li><li>Readiness/completion gates: ready, passed, waiting, not begun (StageProgress stages, checklists, approval gates).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>the text at the row's end is <code>end</code> (<code>right</code> still works, deprecated until 3.0, <a href="../kit/guide/rules.html#r-11-4">rule 11.4</a>); or <code>indicators</code> for XS status indicators.</li><li>One <a href="status.html">Status</a> for all three (G6-7): <code>kind</code> risk | readiness | approval sets the words and marks, <code>layout</code> chip | row | mark where it sits (default per kind: chip, row, mark). <a href="status.html">RiskStatus</a>, <a href="status.html">ReadinessStatus</a> and <a href="status.html">ApprovalStatus</a> are aliases until 3.0. One icon table, each mark one meaning (<a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>): <code>status-success-filled</code> done / approved · <code>status-warning-triangle-filled</code> at risk · <code>status-error-filled</code> failed / blocked / rejected · <code>clock-filled</code> waiting on a person · dashed ring in progress · dotted ring + dot the current step · <code>status-neutral-filled</code> no state yet (not acted, not begun) · a skeleton circle while loading. The approval timeline marker (<a href="timeline.html#approval-chain">ApprovalChain</a>) reads the same table.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Risk or health on a card, row or asset: the risk chip, which people click to see the risk.</li>
+          <li>Readiness gates in a checklist or panel: what is checked and how it stands.</li>
+          <li>The mark of each step in an approval chain.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>A simple status with a dot and a word, such as Draft: use an <a href="indicator.html">Indicator</a>.</li>
+          <li>A category or tag: use a <a href="badge.html">Badge</a>.</li>
+          <li>Where an item is in its lifecycle: use <a href="stage-progress.html">StageProgress</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,12 +88,36 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>A row (readiness), a pill people can click (risk) or a mark with no text (approval).</span></li>
+        <li><span><b>Status mark</b><br>One icon per meaning: done, at risk, failed, waiting, in progress, not started.</span></li>
+        <li><span><b>Label</b><br>What is checked; the risk and approval kinds have default words.</span></li>
+        <li><span><b>End</b> (optional)<br>Text at the end of the row, such as “3 of 5”, or counts of open issues.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Use the kind’s words</b><span>Risk: “Auto-resolved”, “Moderate risk”, “Critical risk”. Approval: “Approved”, “Needs revision”.</span></li>
+      <li><b>End text: how far</b><span>Numerals: “3 of 5”.</span></li>
+      <li><b>Words carry the meaning</b><span>The mark and colour back them up (<a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>).</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Risk chip: on cards, rows and assets, next to what it rates.</li>
+      <li>Readiness row: one per gate, stacked in a checklist or panel.</li>
+      <li>Approval mark: in the first column of the approval chain, one per step.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -92,13 +133,35 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Status</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Status', render: () =&gt; &lt;&gt;
+  {['success', 'warning', 'danger'].map(t =&gt; (
+    &lt;Row key={t} label={`risk ${t}`} style={{ gap: 'var(--space-800)' }}&gt;
+      &lt;Status kind=&quot;risk&quot; type={t} onClick={() =&gt; {}} /&gt;
+      &lt;Status kind=&quot;risk&quot; type={t} state=&quot;hover&quot; onClick={() =&gt; {}} /&gt;
+      &lt;Status kind=&quot;risk&quot; type={t} disabled onClick={() =&gt; {}} /&gt;
+      &lt;Status kind=&quot;risk&quot; type={t} state=&quot;focus&quot; onClick={() =&gt; {}} /&gt;
+      {t === 'success' &amp;&amp; &lt;Status kind=&quot;risk&quot; loading /&gt;}
+    &lt;/Row&gt;
+  ))}
+  {['success', 'warning', 'danger', 'in-progress', 'active', 'loading'].map(t =&gt; (
+    &lt;Row key={t} label={`readiness ${t}`} style={{ gap: 'var(--space-500)' }}&gt;
+      &lt;div style={{ width: 164 }}&gt;&lt;Status kind=&quot;readiness&quot; type={t} end=&quot;Text&quot;&gt;Text&lt;/Status&gt;&lt;/div&gt;
+      {t !== 'success' &amp;&amp; &lt;div style={{ width: 164 }}&gt;&lt;Status kind=&quot;readiness&quot; type={t} indicators={[{ type: 'danger', label: 'text' }, { type: 'warning', label: 'text' }]}&gt;Text&lt;/Status&gt;&lt;/div&gt;}
+    &lt;/Row&gt;
+  ))}
+  &lt;Row label=&quot;approval (mark)&quot;&gt;{['success', 'rejected', 'awaiting', 'empty'].map(t =&gt; &lt;span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-150)' }}&gt;&lt;Status kind=&quot;approval&quot; type={t} /&gt;&lt;span className=&quot;t-body-m-regular&quot;&gt;{t}&lt;/span&gt;&lt;/span&gt;)}&lt;/Row&gt;
+  &lt;Row label=&quot;approval (row)&quot;&gt;&lt;div style={{ width: 240 }}&gt;&lt;Status kind=&quot;approval&quot; type=&quot;awaiting&quot; layout=&quot;row&quot; end=&quot;Mia Chen&quot; /&gt;&lt;/div&gt;&lt;/Row&gt;
+&lt;/&gt; });</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>kind</code></td><td><code>risk</code></td><td>risk|readiness|approval</td></tr><tr><td><code>type</code></td><td><span class="d-softer">—</span></td><td>risk: success|warning|danger; readiness: success|warning|danger|in-progress|active|loading, done = success; approval: success|rejected|awaiting|empty</td></tr><tr><td><code>layout</code></td><td><span class="d-softer">—</span></td><td>chip|row|mark (default: risk chip, readiness row, approval mark)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label (defaults per kind and type: risk &quot;Auto-resolved&quot; / &quot;Moderate risk&quot; / &quot;Critical risk&quot;, approval &quot;Approved&quot; / &quot;Needs revision&quot; / &quot;Awaiting, time to notify&quot; / &quot;Not acted yet&quot;)</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>defaults per kind and type: risk &quot;Auto-resolved&quot; / &quot;Moderate risk&quot; / &quot;Critical risk&quot;; approval &quot;Approved&quot; / &quot;Needs revision&quot; / &quot;Awaiting, time to notify&quot; / &quot;Not acted yet&quot;</td></tr><tr><td><code>end</code></td><td><span class="d-softer">—</span></td><td>text at the end of the row (<code>right</code> still works, deprecated until 3.0, <a href="../kit/guide/rules.html#r-11-4">rule 11.4</a>) OR indicators = [{ type, label }] (XS Indicators). mark (the approval chain's 32 mark, no text): label = the accessible name (defaults to the type's label).</td></tr><tr><td><code>right</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>indicators</code></td><td><span class="d-softer">—</span></td><td>[{ type, label }] (XS Indicators). mark (the approval chain's 32 mark, no text): label = the accessible name (defaults to the type's label).</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>→ button. row (the readiness look: label, text at the end): end = text at the end of the row (<code>right</code> still works, deprecated until 3.0, <a href="../kit/guide/rules.html#r-11-4">rule 11.4</a>) OR indicators = [{ type, label }] (XS Indicators). mark (the approval chain's 32 mark, no text): label = the accessible name (defaults to the type's label).</td></tr><tr><td><code>announce</code></td><td><span class="d-softer">—</span></td><td>. chip (the risk look: a pill you can click): state hover|focus (forced, gallery)</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Status</code></summary><div class="d-kitnotes"><p>Props: kind risk|readiness|approval, type (risk: success|warning|danger; readiness: success|warning|danger|in-progress|active|loading,</p><p>done = success; approval: success|rejected|awaiting|empty), layout chip|row|mark (default: risk chip, readiness row, approval mark),</p><p>children = label (defaults per kind and type: risk &quot;Auto-resolved&quot; / &quot;Moderate risk&quot; / &quot;Critical risk&quot;; approval &quot;Approved&quot; /</p><p>&quot;Needs revision&quot; / &quot;Awaiting, time to notify&quot; / &quot;Not acted yet&quot;), announce.</p><p>chip (the risk look: a pill you can click): state hover|focus (forced, gallery), disabled, loading, onClick → button.</p><p>row (the readiness look: label, text at the end): end = text at the end of the row (<code>right</code> still works, deprecated until 3.0, <a href="../kit/guide/rules.html#r-11-4">rule 11.4</a>)</p><p>OR indicators = [{ type, label }] (XS Indicators).</p><p>mark (the approval chain's 32 mark, no text): label = the accessible name (defaults to the type's label).</p><pre class="d-code"><code>function Status({ kind = 'risk', type, layout, children, label, end: endIn, right, indicators, state, disabled, loading, onClick, announce, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>kind</code></td><td><code>risk</code></td><td>risk|readiness|approval</td></tr><tr><td><code>type</code></td><td><span class="d-softer">—</span></td><td>risk: success|warning|danger; readiness: success|warning|danger|in-progress|active|loading, done = success; approval: success|rejected|awaiting|empty</td></tr><tr><td><code>layout</code></td><td><span class="d-softer">—</span></td><td>chip|row|mark (default: risk chip, readiness row, approval mark)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label (defaults per kind and type: risk &quot;Auto-resolved&quot; / &quot;Moderate risk&quot; / &quot;Critical risk&quot;, approval &quot;Approved&quot; / &quot;Needs revision&quot; / &quot;Awaiting, time to notify&quot; / &quot;Not acted yet&quot;)</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>defaults per kind and type: risk &quot;Auto-resolved&quot; / &quot;Moderate risk&quot; / &quot;Critical risk&quot;; approval &quot;Approved&quot; / &quot;Needs revision&quot; / &quot;Awaiting, time to notify&quot; / &quot;Not acted yet&quot;</td></tr><tr><td><code>end</code></td><td><span class="d-softer">—</span></td><td>text at the end of the row (<code>right</code> still works, deprecated until 3.0, <a href="../kit/guide/rules.html#r-11-4">rule 11.4</a>) OR indicators = [{ type, label }] (XS Indicators). mark (the approval chain's 32 mark, no text): label = the accessible name (defaults to the type's label).</td></tr><tr><td><code>right</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>indicators</code></td><td><span class="d-softer">—</span></td><td>[{ type, label }] (XS Indicators). mark (the approval chain's 32 mark, no text): label = the accessible name (defaults to the type's label).</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>→ button. row (the readiness look: label, text at the end): end = text at the end of the row (<code>right</code> still works, deprecated until 3.0, <a href="../kit/guide/rules.html#r-11-4">rule 11.4</a>) OR indicators = [{ type, label }] (XS Indicators). mark (the approval chain's 32 mark, no text): label = the accessible name (defaults to the type's label).</td></tr><tr><td><code>announce</code></td><td><span class="d-softer">—</span></td><td>. chip (the risk look: a pill you can click): state hover|focus (forced, gallery)</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.Status</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Status({ kind = 'risk', type, layout, children, label, end: endIn, right, indicators, state, disabled, loading, onClick, announce, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -111,28 +174,34 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>&quot;Needs revision&quot; / &quot;Awaiting, time to notify&quot; / &quot;Not acted yet&quot;), announce.</li><li>chip (the risk look: a pill you can click): state hover|focus (forced, gallery), disabled, loading, onClick → button.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>The risk chip with <code>onClick</code> is a native button: Tab reaches it, Enter and Space open it, and it shows the focus ring.</li>
+      <li>The approval mark has no text, so its words are its accessible name, such as “Approved”.</li>
+      <li>Colour is never the only cue: each status has its own icon and words (<a href="../kit/guide/rules.html#r-9-3">rule 9.3</a>).</li>
+      <li>With <code>announce</code>, a status that changes while the person is on the page is read out once, politely.</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/status.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

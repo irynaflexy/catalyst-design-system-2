@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="radio" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Radio</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.2)</span><span><code>IFS.Radio</code></span><span>Figma: radio-button-molecule</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Radio</code></span><span>Figma: radio-button-molecule</span></div>
     <p class="d-lead">Picks one option from a few, all visible, in a form.</p>
     <div id="review-slot" data-component="Radio"></div>
   </header>
@@ -71,10 +71,34 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Circle</b><br>Filled when picked; one per group (see States).</span></li>
+        <li><span><b>Label</b><br>Names the choice. Click it to pick it too.</span></li>
+        <li><span><b>Description</b> (optional)<br>One line under the label on what picking it means.</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">A group label, required mark, group description and error message belong to the group; see Grouping.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="d-list d-soft">
+      <li>Labels are short and say what picking them means.</li>
+      <li>Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
+<ul class="d-list d-soft">
+      <li>In a form, the group sits in the one column like a <a href="text-field.html#placement">Text field</a>, <code>--space-stack</code> from the fields around it.</li>
+      <li>Stacked one per row by default; side by side only for two or three short labels. See Grouping.</li>
+    </ul>
     <h3 id="grouping">Grouping</h3>
     <p class="d-soft">How to group radios, and how a group looks.</p>
     <ul class="d-list d-soft"><li>A radio is never on its own: always two or more in a <code>RadioGroup</code>, and exactly one can be picked.</li><li>The group has a visible label above it that asks the question: pass it as <code>label</code>. It is the control label, Label/M/medium in the text colour, with * when required (rules 14.20, 14.25). Each radio keeps its own label, in Body/M regular (rule 14.20).</li><li>Stacked (<code>direction="vertical"</code>) by default, one per row, straight under each other: each row brings its own padding, so no extra gap.</li><li>Side by side (<code>direction="horizontal"</code>) only for two or three short labels; they wrap rather than shrink.</li><li>Pick a default when one is safe; leave all off only when people must choose on purpose.</li><li>More than about seven options: use <a href="select.html">Select</a>. A compact choice that switches a view, not a form value: use <a href="segmented-control.html">SegmentedControl</a>.</li><li>A hint for the whole group sits under its label, in Body/M. An error replaces the hint in place (icon and text), and the circles take the danger edge (rule 14.25).</li></ul>
@@ -83,10 +107,7 @@
     <h3 id="radio-group">RadioGroup</h3>
     <p class="d-soft">Radios always come in a group: <code>RadioGroup</code> draws the rows, gives them one name and keeps one picked. See <a href="#grouping">Grouping</a> for how a group looks.</p>
     <div data-spec-part="RadioGroup"><p class="d-softer">The example loads with JavaScript.</p></div>
-    <h4>How it behaves</h4><ul class="d-list d-soft"><li>Group (3-J / 3-A): <a href="radio.html#radio-group">RadioGroup</a>'s <code>label</code> is visible (a fieldset legend, the field label look, it was only the accessible name), with <code>description</code>, <code>error</code> and <code>required</code> as <a href="checkbox.html#checkbox-group">CheckboxGroup</a>; the circles take the danger edge in error. A group a visible heading already names passes <code>aria-label</code> instead.</li></ul>
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>options</code></td><td><span class="d-softer">—</span></td><td>[{ value, label, disabled }] or &lt;Radio&gt; children</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>value, event</td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>direction</code></td><td><code>vertical</code></td><td>vertical|horizontal. 3-J / 3-A: label is the visible group label (a fieldset legend, the field label look)</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>the hint under it</td></tr><tr><td><code>error</code></td><td><span class="d-softer">—</span></td><td>replaces the hint (the circles take the danger edge)</td></tr><tr><td><code>required</code></td><td><span class="d-softer">—</span></td><td>the *.</td></tr><tr><td><code>'aria-label'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+    
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -107,8 +128,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>checked</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultChecked</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>value, event</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>(Figma show-text-hint): a hint under the label (Body/M, text soft, aria-describedby).</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label (omit for the bare atom)</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Radio</code></summary><div class="d-kitnotes"><p>Figma: radio-button-molecule (1387:222956), using radio-button-atom (210:113374)</p><p>Props: children = label (omit for the bare atom), value, checked, name, disabled, onChange(value, event),</p><p>state hover|pressed|focus (gallery only). Usually rendered by RadioGroup.</p><p>description (Figma show-text-hint): a hint under the label (Body/M, text soft, aria-describedby). Body/M/regular label in --color-text (<a href="../kit/guide/rules.html#r-14-20">rule 14.20</a>).</p><pre class="d-code"><code>function Radio({ value, checked, defaultChecked, name, onChange, disabled, description, children, state, className, style, onClick, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>checked</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>defaultChecked</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>value, event</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>: a hint under the label (Body/M, text soft, aria-describedby).</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label (omit for the bare atom)</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr></tbody></table></div>
+    
+    
+    <details class="d-code-more"><summary>Props of <code>IFS.RadioGroup</code> (RadioGroup)</summary><ul class="d-list d-soft"><li>Group: <a href="radio.html#radio-group">RadioGroup</a>'s <code>label</code> is visible (a fieldset legend, the field label look, it was only the accessible name), with <code>description</code>, <code>error</code> and <code>required</code> as <a href="checkbox.html#checkbox-group">CheckboxGroup</a>; the circles take the danger edge in error. A group a visible heading already names passes <code>aria-label</code> instead.</li></ul><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>options</code></td><td><span class="d-softer">—</span></td><td>[{ value, label, disabled }] or &lt;Radio&gt; children</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>value, event</td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>direction</code></td><td><code>vertical</code></td><td>vertical|horizontal. 3-J / 3-A: label is the visible group label (a fieldset legend, the field label look)</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>the hint under it</td></tr><tr><td><code>error</code></td><td><span class="d-softer">—</span></td><td>replaces the hint (the circles take the danger edge)</td></tr><tr><td><code>required</code></td><td><span class="d-softer">—</span></td><td>the *.</td></tr><tr><td><code>'aria-label'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details>
+    <details class="d-code-more"><summary>Signature of <code>IFS.Radio</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Radio({ value, checked, defaultChecked, name, onChange, disabled, description, children, state, className, style, onClick, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -127,22 +151,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/radio.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

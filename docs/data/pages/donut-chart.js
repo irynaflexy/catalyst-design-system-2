@@ -11,7 +11,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.PieChart, { donut: true, title: 'Projects by status', data, valueLabel: 'Projects', centerValue: '100', centerLabel: 'projects', movable: false, ...extra }));
   return {
     name: 'Donut chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.PieChart, { donut: true, title: 'Projects by status', data, valueLabel: 'Projects', centerValue: '100', centerLabel: 'projects' })),

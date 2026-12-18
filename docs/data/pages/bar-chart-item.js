@@ -11,6 +11,10 @@ window.CATALYST_PAGE = (function () {
       render: () => row(item(52, { color: 1 }, '52%'), item(31, { color: 3 }, '31%'), item(17, { color: 5 }, '17%')),
       code: '<IFS.BarChartItem color={1}>52%</IFS.BarChartItem>',
     },
+    anatomy: {
+      render: () => row(item(52, { color: 1 }, '52%'), item(31, { color: 3 }, '31%')),
+      parts: [{ selector: '.ifs-bar-item__label' }, { selector: '.ifs-bar-item:nth-child(2)', below: true }],
+    },
     rows: {
       variants: [
         { name: 'Categorical colour', code: 'color={1}', text: 'One measure takes slot 1; the label ink is set by contrast.', render: () => row(item(1, { color: 1 }, '$48.6M')) },

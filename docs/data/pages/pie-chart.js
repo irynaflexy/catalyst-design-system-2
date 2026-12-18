@@ -13,7 +13,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.PieChart, { title: 'Spend by category', data, valueLabel: 'Spend', format: money, movable: false, ...extra }));
   return {
     name: 'Pie chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.PieChart, { title: 'Spend by category', data, valueLabel: 'Spend', format: money })),
@@ -24,6 +23,7 @@ window.CATALYST_PAGE = (function () {
         { name: 'Legend beside', code: 'legendPosition="beside"', text: 'The default: a list beside the pie, shares on the slices.', render: () => mini({ legendValue: 'none' }) },
         { name: 'Legend below', code: 'legendPosition="below"', text: 'The legend in a row under the pie, for a narrow card.', render: () => mini({ legendPosition: 'below', legendValue: 'none' }) },
         { name: 'Values in the legend', code: 'legendValue="value"', text: 'Every legend row also shows its amount.', render: () => mini({ legendPosition: 'below', legendValue: 'value' }) },
+        { name: 'Donut', code: 'donut', text: 'The ring, the preferred look; the hole can carry the total (centerValue). It was the donut chart.', render: () => mini({ donut: true, legendValue: 'none', centerValue: '$128M', centerLabel: 'total' }) },
       ],
       states: [
         { name: 'Loading', code: 'state="loading"', text: 'A skeleton holds the plot while the data loads.', render: () => mini({ state: 'loading' }) },

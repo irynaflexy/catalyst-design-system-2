@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="chip" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Chip</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Chip</code></span><span>Figma: chips</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Chip</code></span><span>Figma: chips</span></div>
     <p class="d-lead">A clickable token for one value. Three kinds, never mixed in one group: selection (a filter choice that toggles), input (a value someone chose, which can only be removed) and suggestion (a next step that runs once).</p>
     <div id="review-slot" data-component="Chip"></div>
   </header>
@@ -71,17 +71,40 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft">Chip is built from these parts. Each is part of it and is never placed on its own.</p>
-    <h3 id="chips-in-a-row">Chips in a row</h3>
-    <p class="d-soft">Chips that belong together sit in one row on one line. Quick filters people click scroll sideways with a fade and never fold. Chips that show values someone already set, and can only remove, fold into “+N”, which opens a list of the rest, each still removable. A row of filter chips is only for a table or map that needs filters beyond its column filters (rule 14.5). In the kit as <code>IFS.ChipRow</code> (<code>fold</code> for set values).</p>
-    <div data-spec-part="ChipRow"><p class="d-softer">The example loads with JavaScript.</p></div>
-    <h4>How it behaves</h4><ul class="d-list d-soft"><li>Chips in a card: two variants, the screen picks whichever fits the card's context and space: <code>overflow=&quot;wrap&quot;</code> (the chips wrap onto more lines, nothing hidden) or <code>overflow=&quot;more&quot;</code> (one line, same height: the chips that fit, then a &quot;+N&quot; chip whose <a href="tooltip.html">Tooltip</a> lists the hidden ones on hover and keyboard focus). Use <code>more</code> only for chips that show or run once; chips that must stay one click away use wrap.</li></ul>
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Chip elements, each with a key</td></tr><tr><td><code>label</code></td><td><code>Filters</code></td><td>accessible name of the group, default &quot;Filters&quot;</td></tr><tr><td><code>fold</code></td><td><code>false</code></td><td>the &quot;+N&quot; mode, above</td></tr><tr><td><code>overflow</code></td><td><span class="d-softer">—</span></td><td>wrap | more (chips in a card, above)</td></tr><tr><td><code>moreTitle</code></td><td><code>More filters</code></td><td>popover title, default &quot;More filters&quot;</td></tr><tr><td><code>moreLabel</code></td><td><span class="d-softer">—</span></td><td>(n) (the +N chip's accessible name, default &quot;n more filters&quot;, &quot;n more&quot; with overflow=&quot;more&quot;).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>The pill people click; filled when selected (see States).</span></li>
+        <li><span><b>Indicator</b> (optional)<br>A dot for something that needs a look.</span></li>
+        <li><span><b>Icon</b> (optional)<br>Before the label.</span></li>
+        <li><span><b>Label</b><br>One or two words.</span></li>
+        <li><span><b>Counter</b> (optional)<br>How many items the filter matches.</span></li>
+        <li><span><b>Remove button</b> (optional)<br>Only on input chips: removes the value.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="d-list d-soft">
+      <li>One or two words in sentence case.</li>
+      <li>A counter is the number of items the filter matches.</li>
+      <li>Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Chips that belong together sit in one row, on one line.</li>
+      <li>Quick filters scroll sideways with a fade and never fold.</li>
+      <li>Chips for values someone already set fold into “+N”, which opens the rest, each still removable.</li>
+      <li>A row of filter chips is only for a table or map that needs filters beyond its column filters (<a href="../kit/guide/rules.html#r-14-5">rule 14.5</a>).</li>
+    </ul>
+    <div class="cp-stage" id="chips-in-a-row" data-live="chip-row" data-sample></div>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -102,8 +125,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label</td></tr><tr><td><code>kind</code></td><td><code>selection</code></td><td>: selection (default): a filter value that toggles on and off (aria-pressed)</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td>Figma Select=True|False</td></tr><tr><td><code>defaultSelected</code></td><td><code>false</code></td><td>Figma Select=True|False</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(selected) (Figma Select=True|False)</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>iconRight</code></td><td><span class="d-softer">—</span></td><td>icon names</td></tr><tr><td><code>indicator</code></td><td><span class="d-softer">—</span></td><td>warning|danger|success|info (Figma &quot;Show indicator&quot;)</td></tr><tr><td><code>counter</code></td><td><span class="d-softer">—</span></td><td>Figma show-counter; drawn as plain text beside the label, one step quieter than the label, no pill: KF-2 C, owner Dec 16</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>at the start (avatar = Avatar props), a soft neutral fill and no outline so it doesn't read as a filter chip; like suggestion it only calls onClick.</td></tr><tr><td><code>onRemove</code></td><td><span class="d-softer">—</span></td><td>input chips: the ✕, default system-close; Delete/Backspace also removes; its name is &quot;Remove {label}&quot;, SO-5</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onKeyDown</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Chip</code></summary><div class="d-kitnotes"><p>Figma: chips (832:235895)</p><p>Props: children = label, selected/defaultSelected/onChange(selected) (Figma Select=True|False), iconLeft, iconRight (icon names),</p><p>indicator warning|danger|success|info (Figma &quot;Show indicator&quot;), counter (Figma show-counter, drawn as plain text beside the label, one step quieter than the label, no pill: KF-2 C), onRemove (input chips: the ✕, default</p><p>system-close; Delete/Backspace also removes; its name is &quot;Remove {label}&quot;, SO-5), disabled, state hover|pressed|focus.</p><p>kind:</p><p>selection (default): a filter value that toggles on and off (aria-pressed);</p><p>input: a value someone chose (the Global Search type pill, Search scope, applied filters never show as chips): the selected fill plus the ✕ (Figma removable chip); it never</p><p>toggles and has no aria-pressed; its only action is remove (the ✕, Delete or Backspace, onRemove);</p><p>suggestion (Figma Usage: a suggestion &quot;runs once&quot;): no on state, no aria-pressed, no ✕; it only calls onClick.</p><p>collaborator (11-D): a request from a person that opens something (the table's Collaboration column): an XS avatar</p><p>at the start (avatar = Avatar props), a soft neutral fill and no outline so it doesn't read as a filter chip; like suggestion it only calls onClick.</p><p>A selection chip with onRemove is deprecated (until 3.0): it warns once and behaves as input. Never mix kinds in one group.</p><pre class="d-code"><code>function Chip({ children, kind: kindProp = 'selection', selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, avatar, onRemove: onRemoveProp, disabled, state, className, onClick, onKeyDown, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label</td></tr><tr><td><code>kind</code></td><td><code>selection</code></td><td>: selection (default): a filter value that toggles on and off (aria-pressed)</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td>Figma Select=True|False</td></tr><tr><td><code>defaultSelected</code></td><td><code>false</code></td><td>Figma Select=True|False</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(selected)</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>iconRight</code></td><td><span class="d-softer">—</span></td><td>icon names</td></tr><tr><td><code>indicator</code></td><td><span class="d-softer">—</span></td><td>warning|danger|success|info</td></tr><tr><td><code>counter</code></td><td><span class="d-softer">—</span></td><td>Figma show-counter; drawn as plain text beside the label, one step quieter than the label, no pill: KF-2 C</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>at the start (avatar = Avatar props), a soft neutral fill and no outline so it doesn't read as a filter chip; like suggestion it only calls onClick.</td></tr><tr><td><code>onRemove</code></td><td><span class="d-softer">—</span></td><td>input chips: the ✕, default system-close; Delete/Backspace also removes; its name is &quot;Remove {label}&quot;, SO-5</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onKeyDown</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr></tbody></table></div>
+    
+    
+    <details class="d-code-more"><summary>Props of <code>IFS.ChipRow</code> (Chips in a row)</summary><ul class="d-list d-soft"><li>Chips in a card: two variants, the screen picks whichever fits the card's context and space: <code>overflow=&quot;wrap&quot;</code> (the chips wrap onto more lines, nothing hidden) or <code>overflow=&quot;more&quot;</code> (one line, same height: the chips that fit, then a &quot;+N&quot; chip whose <a href="tooltip.html">Tooltip</a> lists the hidden ones on hover and keyboard focus). Use <code>more</code> only for chips that show or run once; chips that must stay one click away use wrap.</li></ul><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Chip elements, each with a key</td></tr><tr><td><code>label</code></td><td><code>Filters</code></td><td>accessible name of the group, default &quot;Filters&quot;</td></tr><tr><td><code>fold</code></td><td><code>false</code></td><td>the &quot;+N&quot; mode, above</td></tr><tr><td><code>overflow</code></td><td><span class="d-softer">—</span></td><td>wrap | more (chips in a card, above)</td></tr><tr><td><code>moreTitle</code></td><td><code>More filters</code></td><td>popover title, default &quot;More filters&quot;</td></tr><tr><td><code>moreLabel</code></td><td><span class="d-softer">—</span></td><td>(n) (the +N chip's accessible name, default &quot;n more filters&quot;, &quot;n more&quot; with overflow=&quot;more&quot;).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details>
+    <details class="d-code-more"><summary>Signature of <code>IFS.Chip</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Chip({ children, kind: kindProp = 'selection', selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, avatar, onRemove: onRemoveProp, disabled, state, className, onClick, onKeyDown, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -122,22 +148,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/chip.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

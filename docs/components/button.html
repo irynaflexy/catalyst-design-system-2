@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="button" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#actions">1 · Actions</a></div>
     <h1>Button</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Button</code></span><span>Figma: button</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Button</code></span><span>Figma: button</span></div>
     <p class="d-lead">A button starts an action on this screen: save, send, approve, open a dialog. Each type says how important the action is, and a container has one Primary at most.</p>
     <div id="review-slot" data-component="Button"></div>
   </header>
@@ -91,77 +91,13 @@
       <div class="cp-row"><div class="cp-row__visual" data-live="v-cooper" data-sample></div>
         <div class="cp-row__text"><span class="cp-row__name">Cooper <code>type="cooper"</code></span><p>Hands the task to Cooper. Figma calls it Accent.</p></div></div>
     </div>
-    <h3 id="icon-only">Icon only</h3>
-    <p class="d-soft">An action shown as an icon alone, for dense places where a label won’t fit. Always has a tooltip and a name. In the kit as <code>IFS.IconButton</code>, which keeps its name.</p>
-    <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h4><span data-live-icon="yes"></span>When to use</h4><ul class="d-list d-soft"><li>Toolbars, table rows, card headers and other dense places (<a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>: ghost, square, size S is the product default).</li><li>Well-known actions whose icon reads at a glance: close, more, filter, settings.</li></ul></div><div class="cp-when__col cp-when__col--no"><h4><span data-live-icon="no"></span>When not to use</h4><ul class="d-list d-soft"><li>The main action of a page or dialog: use a labelled <a href="button.html">Button</a>.</li><li>An action people may not recognise from its icon alone: use a <a href="button.html">Button</a> with a label.</li></ul></div></div>
-    <h4 id="icon-only-variants">Variants</h4>
-<p class="d-soft">The type says how much it stands out. Most icon buttons are Ghost, square, size S (<a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>).</p>
     <div class="cp-rows">
-      <div class="cp-row"><div class="cp-row__visual" data-live="io-v-primary" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Primary <code>type="primary"</code></span><p>The Primary fill. One Primary per container still applies (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</p></div></div>
-      <div class="cp-row"><div class="cp-row__visual" data-live="io-v-secondary" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Secondary <code>type="secondary"</code></span><p>The Secondary fill and edge.</p></div></div>
-      <div class="cp-row"><div class="cp-row__visual" data-live="io-v-tertiary" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Tertiary <code>type="tertiary"</code></span><p>With an edge, as the comment and filter buttons in headers and table toolbars.</p></div></div>
-      <div class="cp-row"><div class="cp-row__visual" data-live="io-v-ghost" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Ghost <code>type="ghost"</code> · default</span><p>Toolbars, table rows, card headers: no fill until hover.</p></div></div>
       <div class="cp-row"><div class="cp-row__visual" data-live="io-v-circle" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Circle <code>shape="circle"</code></span><p>The round shape, as the filter button next to a search.</p></div></div>
+        <div class="cp-row__text"><span class="cp-row__name">Circle icon button <code>IFS.IconButton shape="circle"</code></span><p>Icon only. The round shape, as the filter button next to a search.</p></div></div>
       <div class="cp-row"><div class="cp-row__visual" data-live="io-v-toggle" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Tool toggle <code>aria-pressed</code></span><p>A tool that is on or off, one at a time: on is a solid fill with no line, and hover keeps it.</p></div></div>
+        <div class="cp-row__text"><span class="cp-row__name">Tool toggle <code>IFS.IconButton aria-pressed</code></span><p>Icon only. A tool that is on or off, one at a time: on is a solid fill with no line, and hover keeps it.</p></div></div>
     </div>
-    <h4 id="icon-only-sizes">Sizes</h4>
-<div class="cp-rows">
-      <div class="cp-row"><div class="cp-row__visual" data-live="io-s-l" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">L <code>size="l"</code></span><p>Beside L buttons.</p></div></div>
-      <div class="cp-row"><div class="cp-row__visual" data-live="io-s-m" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">M <code>size="m"</code></span><p>Beside M buttons, and the tools of a map or canvas.</p></div></div>
-      <div class="cp-row"><div class="cp-row__visual" data-live="io-s-s" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">S <code>size="s"</code> · default</span><p>Most places: toolbars, rows and headers (<a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>).</p></div></div>
-    </div>
-    <p class="d-softer">Heights follow the density picked at the top of the page. The target is at least 24 by 24, even at size S (<a href="../kit/guide/rules.html#r-3-9">rule 3.9</a>).</p>
-    <h4 id="icon-only-states">States</h4>
-    <div class="cp-rows">
-      <div class="cp-row"><div class="cp-row__visual" data-live="io-st-rest" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Rest</span><p>Ghost: the softer icon colour, no fill.</p></div></div>
-      <div class="cp-row"><div class="cp-row__visual" data-live="io-st-hover" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Hover</span><p>The kit’s hover layer (<a href="../kit/guide/rules.html#r-7-1">rule 7.1</a>); a Ghost icon turns full colour.</p></div></div>
-      <div class="cp-row"><div class="cp-row__visual" data-live="io-st-pressed" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Pressed</span><p>While held; quiet types soften the icon.</p></div></div>
-      <div class="cp-row"><div class="cp-row__visual" data-live="io-st-focus" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Focus</span><p>One 2 px ring on the edge, keyboard only (<a href="../kit/guide/rules.html#r-7-3">rule 7.3</a>); the tooltip shows at once.</p></div></div>
-      <div class="cp-row"><div class="cp-row__visual" data-live="io-st-disabled" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Disabled</span><p>Only with a reason: the tooltip gives the name and why (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>).</p></div></div>
-      <div class="cp-row"><div class="cp-row__visual" data-live="io-st-loading" data-sample></div>
-        <div class="cp-row__text"><span class="cp-row__name">Loading</span><p>The loader takes the icon’s place.</p></div></div>
-    </div>
-    <p class="d-softer">An icon button that opens a menu has one more state, open: see <a href="menu-button.html#states">MenuButton</a>.</p>
-    <h4 id="icon-only-do-and-dont">Do and don’t</h4><div class="d-pairs" data-dd="IconButton"></div>
-    <h4 id="icon-only-content">Content</h4><ul class="d-list d-soft"><li>The <code>label</code> is verb + object, the same words as its tooltip: “Delete comment”, “Open filters” (<a href="../kit/guide/rules.html#r-8-15">rules 8.15</a>, 9.2).</li></ul>
-    <h4 id="icon-only-accessibility">Accessibility</h4><ul class="d-list d-soft"><li>Every icon button has a tooltip and an accessible name; the kit makes both from <code>label</code> (<a href="../kit/guide/rules.html#r-9-2">rule 9.2</a>).</li><li>The target is at least 24 by 24, even at size S (<a href="../kit/guide/rules.html#r-3-9">rule 3.9</a>).</li></ul>
-    <h4 id="icon-only-props">Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td>required</td></tr><tr><td><code>iconVariant</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>and the reason, and the reason is its description at all times (a hidden copy, aria-describedby).</td></tr><tr><td><code>type</code></td><td><code>ghost</code></td><td>ghost|primary|secondary|tertiary</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>l|m|s (default s since 2.0.7, <a href="../kit/guide/rules.html#r-6-2">rules 6.2</a> / 14.15, was m)</td></tr><tr><td><code>shape</code></td><td><code>square</code></td><td>square|circle.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>tooltip</code></td><td><span class="d-softer">—</span></td><td>is the kit IFS.Tooltip (anchored, so nothing wraps the button), not a native title: shown after the pointer wait and at once on keyboard focus, above the button. tooltip: false = no tooltip (a caller that shows its own), or a string / node to show instead of the label</td></tr><tr><td><code>tooltipBeside</code></td><td><span class="d-softer">—</span></td><td>(FIX P-21): the tooltip opens beside the button (end side, else start side) instead of above it, e.g. in a vertical tool group, where a bubble above would cover the next button (ToolGroup sets it).</td></tr><tr><td><code>hotkey</code></td><td><span class="d-softer">—</span></td><td>tooltip hotkey text</td></tr><tr><td><code>tooltipColor</code></td><td><span class="d-softer">—</span></td><td>&quot;grey&quot; on black surfaces (FB-8: ContextBar, MapBar).</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>the loader (system-loader 16) in place of the icon, aria-busy, clicks ignored, &quot;{label}</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>disabledReason</code></td><td><span class="d-softer">—</span></td><td>(<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>), as on Button: with <code>disabled</code> it stays focusable (aria-disabled), the tooltip shows the label and the reason, and the reason is its description at all times (a hidden copy, aria-describedby).</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div>
-    <h3 id="icon-button-presets">Icon button presets</h3>
-    <p class="d-soft">IconButton set up for one common job, with its icon, name and behaviour already chosen. Use these instead of building the same button again; each is still its own name in the kit.</p>
-    <div class="d-table-wrap"><table class="d-table"><thead><tr><th scope="col">Kind</th><th scope="col">Buttons</th><th scope="col">What changes</th></tr></thead><tbody>
-      <tr><td><a href="#presets-dot">With a dot</a></td><td>Notification, Comment, Filter, Arrow</td><td>A dot appears: new, unread or applied</td></tr>
-      <tr><td><a href="#presets-toggle">On and off with a filled icon</a></td><td>Follow, Pin</td><td>The icon fills when it is on</td></tr>
-      <tr><td><a href="#presets-evidence">Evidence chain</a></td><td>Evidence</td><td>Opens the evidence behind a Cooper value</td></tr>
-    </tbody></table></div>
-    <h4 id="presets-dot">With a dot</h4>
-    <p class="d-soft">An icon button that can carry a dot: something is new, unread or applied. The dot is the only change; the button stays size S and its name adds “(new)” for screen readers.</p>
-    <div class="d-stage" id="pre-dot" role="region" aria-label="With a dot, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    <div class="d-table-wrap"><table class="d-table"><thead><tr><th scope="col">Button</th><th scope="col">Type</th><th scope="col">The dot means</th><th scope="col">Where</th></tr></thead><tbody><tr id="notification-button"><td><code>NotificationButton</code></td><td>Ghost</td><td>Unread notifications</td><td>The nav bar</td></tr><tr id="comment-button"><td><code>CommentButton</code></td><td>Tertiary</td><td>New comments</td><td>Page and card headers</td></tr><tr id="filter-button"><td><code>FilterButton</code></td><td>Tertiary (round next to a search)</td><td>Filters are applied</td><td>Table toolbars, Explore</td></tr><tr id="arrow-button"><td><code>ArrowButton</code></td><td>Tertiary (Ghost on a collapsed rail)</td><td>Something new inside the panel; orange for a warning</td><td>Collapsible panels</td></tr></tbody></table></div>
-    <p class="d-soft"><code>hasNew</code> shows the dot · <code>dot</code> error | warning picks its colour · <code>shape="round"</code> the round version · <code>label</code> the name (each has a default). ArrowButton adds <code>direction</code> right | left.</p><details class="d-code-more"><summary>All props of <code>IFS.NotificationButton</code></summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>Notifications</code></td><td>default &quot;Notifications&quot;</td></tr></tbody></table></div></details><details class="d-code-more"><summary>All props of <code>IFS.CommentButton</code></summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>Comments</code></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div></details><details class="d-code-more"><summary>All props of <code>IFS.FilterButton</code></summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>Filters</code></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div></details><details class="d-code-more"><summary>All props of <code>IFS.ArrowButton</code></summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>Open</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>direction</code></td><td><code>right</code></td><td>right, the library default</td></tr></tbody></table></div></details>
-    <h4 id="presets-toggle">On and off with a filled icon</h4>
-    <p class="d-soft">An icon button that is on or off, and many can be on at once (one per row or card). Off is the outline icon in a light colour that stays light on hover and after switching off (Dark the softer icon colour, Light core 550); on is the same icon filled in the normal icon colour, with no background fill. The button is always shown, so touch can reach it. The name says what pressing does next (Follow / Unfollow) and <code>aria-pressed</code> says the state.</p>
-    <div class="d-stage" id="pre-toggle" role="region" aria-label="On and off with a filled icon, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    <div class="d-table-wrap"><table class="d-table"><thead><tr><th scope="col">Button</th><th scope="col">Off / on</th><th scope="col">Where</th></tr></thead><tbody><tr id="follow-button"><td><code>FollowButton</code></td><td>bookmark / bookmark-filled</td><td>Table rows (DataTable follow)</td></tr><tr><td>Pin (in the ranked DataTable)</td><td>chat-pin / chat-pin-filled</td><td>Ranked tables; built into DataTable, not its own name yet</td></tr></tbody></table></div>
-    <p class="d-soft">FollowButton: <code>following</code> / <code>defaultFollowing</code> / <code>onChange(following)</code>, <code>disabled</code>.</p><details class="d-code-more"><summary>All props of <code>IFS.FollowButton</code></summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>following</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>defaultFollowing</code></td><td><code>false</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(following), disabled.</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details>
-    <h4 id="presets-evidence">Evidence chain</h4>
-    <p class="d-soft">Opens the evidence behind a Cooper value: where the number comes from. One button, on chart cards, panels and widgets.</p>
-    <div class="d-stage" id="pre-evidence" role="region" aria-label="Evidence chain, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    <div class="d-table-wrap"><table class="d-table"><thead><tr><th scope="col">Button</th><th scope="col">Type</th><th scope="col">Where</th></tr></thead><tbody><tr id="evidence-button"><td><code>EvidenceButton</code></td><td>Tertiary circle S</td><td>Chart card headers, panels, the widget builder</td></tr></tbody></table></div>
-    <p class="d-soft"><code>onClick</code>, <code>active</code> (the evidence is open), <code>label</code> (default “Evidence chain”).</p><details class="d-code-more"><summary>All props of <code>IFS.EvidenceButton</code></summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td>the chain for this value is open → aria-expanded + pressed look</td></tr><tr><td><code>label</code></td><td><code>Evidence chain</code></td><td>accessible name</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details>
+    <p class="d-soft" id="icon-only">Every variant can be icon only: turn on <b>Icon only</b> in Try it. In the kit as <code>IFS.IconButton</code>, with the same sizes and states as Button; its <code>label</code> is the tooltip and the name screen readers hear.</p>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
@@ -177,7 +113,38 @@
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-<div data-states></div>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
+  </section>
+  <section class="d-section" aria-labelledby="icon-button-presets">
+    <h2 id="icon-button-presets">Icon button presets</h2>
+
+    <p class="d-soft">Icon buttons with their icon, name and behaviour already set for one common job. Use them instead of building the same button again.</p>
+    <h3 id="presets-dot">With a dot</h3>
+    <p class="d-soft">A dot appears when something is new, unread or applied. The button stays size S; screen readers hear “(new)”.</p>
+    <div class="cp-rows">
+      <div class="cp-row" id="notification-button"><div class="cp-row__visual" data-live="pst-notification" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Notification button <code>IFS.NotificationButton</code></span><p>Ghost. The dot means unread notifications. In the nav bar.</p></div></div>
+      <div class="cp-row" id="comment-button"><div class="cp-row__visual" data-live="pst-comment" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Comment button <code>IFS.CommentButton</code></span><p>Tertiary. The dot means new comments. In page and card headers.</p></div></div>
+      <div class="cp-row" id="filter-button"><div class="cp-row__visual" data-live="pst-filter" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Filter button <code>IFS.FilterButton</code></span><p>Tertiary, round next to a search. The dot means filters are applied. In table toolbars and on maps.</p></div></div>
+      <div class="cp-row" id="arrow-button"><div class="cp-row__visual" data-live="pst-arrow" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Arrow button <code>IFS.ArrowButton</code></span><p>Tertiary (Ghost on a folded rail). The dot means something new in the panel; orange for a warning.</p></div></div>
+    </div>
+    <h3 id="presets-toggle">On and off</h3>
+    <p class="d-soft">Off is the outline icon; on is the same icon filled, with no background. Many can be on at once, one per row or card.</p>
+    <div class="cp-rows">
+      <div class="cp-row" id="follow-button"><div class="cp-row__visual" data-live="pst-follow" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Follow button <code>IFS.FollowButton</code></span><p>Follow a row: bookmark off, filled bookmark on. In table rows.</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="pst-pin" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Pin</span><p>Pin a row to the top: built into the ranked DataTable, not its own component yet.</p></div></div>
+    </div>
+    <h3 id="presets-evidence">Evidence chain</h3>
+    <p class="d-soft">Opens where a Cooper value comes from.</p>
+    <div class="cp-rows">
+      <div class="cp-row" id="evidence-button"><div class="cp-row__visual" data-live="pst-evidence" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Evidence button <code>IFS.EvidenceButton</code></span><p>Tertiary circle, size S. Rest, then open while the evidence shows. On chart cards, panels and widgets.</p></div></div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
@@ -194,6 +161,16 @@
   <section class="d-section" aria-labelledby="do-and-dont">
     <h2 id="do-and-dont">Do and don’t</h2>
 <div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Start with a verb</b><span>“Create project”, “Send for approval”. The short verb (“Save”, “Delete”) when the screen already names the object (<a href="../kit/guide/rules.html#r-8-10">rule 8.10</a>).</span></li>
+      <li><b>Sentence case, no full stop</b><span>Only the first word and names take a capital (<a href="../kit/guide/rules.html#r-8-17">rule 8.17</a>).</span></li>
+      <li><b>Say Create, not New</b><span>From the word list (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</span></li>
+      <li><b>Never truncate</b><span>The row wraps instead; write a shorter label if it still doesn’t fit (<a href="../kit/guide/rules.html#r-2-12">rule 2.12</a>).</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
@@ -235,41 +212,6 @@
           <div class="cp-wf__row cp-wf__row--end" data-live="dd-group" data-sample></div>
         </div></div>
         <figcaption class="cp-wf__cap"><b>Button groups</b><span>Related buttons share one row and one size; one Primary at most. The gap comes from the container: 8 in headers, <code>--space-stack</code> in dialog footers.</span></figcaption>
-      </figure>
-    </div>
-
-    <h3 id="formatting">Formatting</h3>
-    <ul class="cp-format">
-      <li><b>Start with a verb</b><span>“Create project”, “Send for approval”. The short verb (“Save”, “Delete”) when the screen already names the object (<a href="../kit/guide/rules.html#r-8-10">rule 8.10</a>).</span></li>
-      <li><b>Sentence case, no full stop</b><span>Only the first word and names take a capital (<a href="../kit/guide/rules.html#r-8-17">rule 8.17</a>).</span></li>
-      <li><b>Say Create, not New</b><span>From the word list (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</span></li>
-      <li><b>Never truncate</b><span>The row wraps instead; write a shorter label if it still doesn’t fit (<a href="../kit/guide/rules.html#r-2-12">rule 2.12</a>).</span></li>
-    </ul>
-  </section>
-  <section class="d-section" aria-labelledby="in-context">
-    <h2 id="in-context">In context</h2>
-<p class="d-soft">From the demo app, built with the kit. The pictures follow the site’s Dark / Light switch. <a href="https://shinyc01.github.io/catalyst-design-system-2/demo/" target="_blank" rel="noopener">Open the demo app <span class="d-softer">(opens in a new tab)</span></a></p>
-    <div class="cp-wfs">
-      <figure class="cp-wf cp-wf--wide">
-        <div class="cp-wf__pic cp-shot__pic">
-          <img src="../assets/context/button-page-header-dark.png" data-theme-img="dark" alt="Strategy framework library page: the title and description at the start, a Secondary “Create” button at the end of the header, tabs and search below." width="1200" height="232">
-          <img src="../assets/context/button-page-header-light.png" data-theme-img="light" alt="" width="1200" height="232">
-        </div>
-        <figcaption class="cp-wf__cap"><b>Library page · Value › Strategy frameworks</b><span>The page’s one action is a Secondary M “Create” at the end of the page header, as every page header has it (<a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>).</span></figcaption>
-      </figure>
-      <figure class="cp-wf cp-wf--wide">
-        <div class="cp-wf__pic cp-shot__pic">
-          <img src="../assets/context/button-entity-header-dark.png" data-theme-img="dark" alt="The end of an investment header: the last stages of its progress, collaborators, comments, a Secondary “Edit details” and a Primary “Submit”, both size S." width="640" height="46">
-          <img src="../assets/context/button-entity-header-light.png" data-theme-img="light" alt="" width="640" height="46">
-        </div>
-        <figcaption class="cp-wf__cap"><b>Investment header · Plan › an investment</b><span>Inside an entity the header buttons are size S. “Edit details” is Secondary; “Submit”, the main action, is the one Primary and sits last.</span></figcaption>
-      </figure>
-      <figure class="cp-wf cp-wf--wide">
-        <div class="cp-wf__pic cp-shot__pic">
-          <img src="../assets/context/button-card-dark.png" data-theme-img="dark" alt="Alternative card “Refurbish Transformer” with a Tertiary “Delete” button with a bin icon and a Primary “Select” button." width="688" height="148">
-          <img src="../assets/context/button-card-light.png" data-theme-img="light" alt="" width="688" height="148">
-        </div>
-        <figcaption class="cp-wf__cap"><b>Alternative card · Plan › an investment › Alternatives</b><span>A card is its own container, so it gets its own Primary, “Select”. “Delete” is Tertiary with an icon, so it doesn’t compete with it.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -314,7 +256,7 @@
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
     <p class="d-soft">Copy the line under the playground for the variant you picked, or the kit’s full example below. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Button</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Button', figma: 'button (65:3211)', render: () =&gt; &lt;&gt;
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Button</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Button', render: () =&gt; &lt;&gt;
   {['primary', 'secondary', 'tertiary', 'ghost', 'cooper'].map(t =&gt; (
     &lt;Row key={t} label={t}&gt;
       {states.map(s =&gt; &lt;Button key={s || 'default'} type={t} state={s} iconLeft=&quot;system-star-favourite&quot; iconRight=&quot;system-heart&quot;&gt;{s || 'Default'}&lt;/Button&gt;)}
@@ -324,7 +266,6 @@
   ))}
   &lt;Row label=&quot;sizes l / m / s&quot;&gt;{['l', 'm', 's'].map(z =&gt; &lt;Button key={z} type=&quot;primary&quot; size={z} iconLeft=&quot;system-star-favourite&quot; iconRight=&quot;system-heart&quot;&gt;Label&lt;/Button&gt;)}&lt;/Row&gt;
   &lt;Row label=&quot;loading l / m / s&quot;&gt;{['l', 'm', 's'].map(z =&gt; &lt;Button key={z} type=&quot;secondary&quot; size={z} loading&gt;Saving&lt;/Button&gt;)}&lt;/Row&gt;
-  {/* Opens a menu (owner Dec 7): IFS.Menu marks its trigger aria-haspopup=&quot;menu&quot; + aria-expanded; open = one step above hover, rest label; a caret turns up */}
   &lt;Row label=&quot;opens a menu: rest / open&quot;&gt;
     {['primary', 'secondary', 'tertiary', 'ghost'].map(t =&gt; &lt;React.Fragment key={t}&gt;
       &lt;Button type={t} size=&quot;s&quot; iconRight=&quot;arrow-caret-down-filled&quot; aria-haspopup=&quot;menu&quot; aria-expanded={false}&gt;Create&lt;/Button&gt;
@@ -335,13 +276,16 @@
   &lt;/Row&gt;
   &lt;/&gt; });
 
-// LinkButton (1-L1, owner Dec 7): a move to another page; the Button look on a real link, arrow-right at the end (external: chat-external-link + hidden text)</code></pre></div></details>
+</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><span class="d-softer">—</span></td><td>primary|secondary|tertiary|ghost|cooper (Figma &quot;Accent (Cooper)&quot;)</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>l|m|s</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td>= icon names (Figma show-icon-* + Icon swap)</td></tr><tr><td><code>iconRight</code></td><td><span class="d-softer">—</span></td><td>icon names (Figma show-icon-* + Icon swap)</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>: the loader (system-loader, eight lines since) in the icon slot (in place of iconLeft, same size), aria-busy, not clickable; the label stays.</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Button label.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td>because its whole field is</td></tr><tr><td><code>disabledReason</code></td><td><span class="d-softer">—</span></td><td>(<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>): with <code>disabled</code>, the button stays focusable (aria-disabled) and a tooltip says why and what unlocks it (&quot;Only portfolio owners can publish&quot;).</td></tr><tr><td><code>href</code></td><td><span class="d-softer">—</span></td><td>deprecated since 2.0.9 (1-L1): use LinkButton.</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Button</code></summary><div class="d-kitnotes"><p>Figma: button (65:3211)</p><p>Props: type primary|secondary|tertiary|ghost|cooper (Figma &quot;Accent (Cooper)&quot;), size l|m|s,</p><p>iconLeft / iconRight = icon names (Figma show-icon-* + Icon swap), children = Button label.</p><p>Leave out children for Figma show-label=false.</p><p>loading: the loader (system-loader, eight lines since) in the icon slot (in place of iconLeft, same size), aria-busy, not clickable; the label stays.</p><p>AC-1 / AC-2 (Figma refresh): when loading turns on, &quot;{label}, loading&quot; is announced once, politely (never on a re-render or at mount);</p><p>iconRight hides while loading (Figma's Loading variants are narrower).</p><p>disabledReason (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>): with <code>disabled</code>, the button stays focusable (aria-disabled) and a tooltip says why and what unlocks</p><p>it (&quot;Only portfolio owners can publish&quot;). Only for reasons the person can't fix on this screen; an incomplete form never disables (14.4).</p><p>The reason is also the button's description at all times (a hidden copy, aria-describedby), so a screen reader in browse mode hears it</p><p>without the tooltip. A permanent reason (a permission) also shows as visible text near the control (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>).</p><p>AC-U6: <code>disabled</code> with no <code>disabledReason</code> warns once per page load in the console (one shared flag for Button,</p><p>LinkButton, IconButton and AddNodeButton), naming the component and its label. No visual change. The plain uses <a href="../kit/guide/rules.html#r-9-10">rule 9.10</a> allows (an</p><p>empty send or save box, a control disabled because its whole field is) stay allowed: pass disabledReason={false} to mark one as plain on</p><p>purpose, which also keeps the warning quiet.</p><p>Button is for actions on this screen (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>, 1-L1). A move to another page is a LinkButton (below).</p><p>href: deprecated since 2.0.9 (1-L1): use LinkButton. It keeps working until 3.0 (renders the same &lt;a href&gt; with the Ghost</p><p>look by default, no arrow added) and warns once in the console.</p><p>A down caret as iconRight (arrow-caret-down-filled, arrow-chevron-down) on a menu trigger turns up while the menu is open (1-S1 Flip, button.css).</p><pre class="d-code"><code>function Button({ type, size = 'm', iconLeft, iconRight, loading, children, state, className, onClick, disabled, disabledReason, href, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><span class="d-softer">—</span></td><td>primary|secondary|tertiary|ghost|cooper (Figma &quot;Accent (Cooper)&quot;)</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>l|m|s</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td>= icon names</td></tr><tr><td><code>iconRight</code></td><td><span class="d-softer">—</span></td><td>icon names</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>: the loader (system-loader, eight lines since) in the icon slot (in place of iconLeft, same size), aria-busy, not clickable; the label stays.</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Button label.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td>because its whole field is</td></tr><tr><td><code>disabledReason</code></td><td><span class="d-softer">—</span></td><td>(<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>): with <code>disabled</code>, the button stays focusable (aria-disabled) and a tooltip says why and what unlocks it (&quot;Only portfolio owners can publish&quot;).</td></tr><tr><td><code>href</code></td><td><span class="d-softer">—</span></td><td>deprecated since 2.0.9 (1-L1): use LinkButton.</td></tr></tbody></table></div>
+    <h3 id="icon-only-props">Icon only (<code>IFS.IconButton</code>)</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td>required</td></tr><tr><td><code>iconVariant</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>and the reason, and the reason is its description at all times (a hidden copy, aria-describedby).</td></tr><tr><td><code>type</code></td><td><code>ghost</code></td><td>ghost|primary|secondary|tertiary</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>l|m|s (default s since 2.0.7, <a href="../kit/guide/rules.html#r-6-2">rules 6.2</a> / 14.15, was m)</td></tr><tr><td><code>shape</code></td><td><code>square</code></td><td>square|circle.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>tooltip</code></td><td><span class="d-softer">—</span></td><td>is the kit IFS.Tooltip (anchored, so nothing wraps the button), not a native title: shown after the pointer wait and at once on keyboard focus, above the button. tooltip: false = no tooltip (a caller that shows its own), or a string / node to show instead of the label</td></tr><tr><td><code>tooltipBeside</code></td><td><span class="d-softer">—</span></td><td>(FIX P-21): the tooltip opens beside the button (end side, else start side) instead of above it, e.g. in a vertical tool group, where a bubble above would cover the next button (ToolGroup sets it).</td></tr><tr><td><code>hotkey</code></td><td><span class="d-softer">—</span></td><td>tooltip hotkey text</td></tr><tr><td><code>tooltipColor</code></td><td><span class="d-softer">—</span></td><td>&quot;grey&quot; on black surfaces (FB-8: ContextBar, MapBar).</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>the loader (system-loader 16) in place of the icon, aria-busy, clicks ignored, &quot;{label}</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>disabledReason</code></td><td><span class="d-softer">—</span></td><td>(<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>), as on Button: with <code>disabled</code> it stays focusable (aria-disabled), the tooltip shows the label and the reason, and the reason is its description at all times (a hidden copy, aria-describedby).</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div>
+    <h3 id="presets-props">Icon button presets</h3><details class="d-code-more"><summary>Props of <code>IFS.CommentButton</code></summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>Comments</code></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div></details><details class="d-code-more"><summary>Props of <code>IFS.NotificationButton</code></summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>Notifications</code></td><td>default &quot;Notifications&quot;</td></tr></tbody></table></div></details><details class="d-code-more"><summary>Props of <code>IFS.FilterButton</code></summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>Filters</code></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div></details><details class="d-code-more"><summary>Props of <code>IFS.ArrowButton</code></summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>Open</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>direction</code></td><td><code>right</code></td><td>right, the library default</td></tr></tbody></table></div></details><details class="d-code-more"><summary>Props of <code>IFS.FollowButton</code></summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>following</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>defaultFollowing</code></td><td><code>false</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(following), disabled.</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details><details class="d-code-more"><summary>Props of <code>IFS.EvidenceButton</code></summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td>the chain for this value is open → aria-expanded + pressed look</td></tr><tr><td><code>label</code></td><td><code>Evidence chain</code></td><td>accessible name</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details>
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.Button</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Button({ type, size = 'm', iconLeft, iconRight, loading, children, state, className, onClick, disabled, disabledReason, href, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -362,30 +306,30 @@
       <li>A move is a real link (<code>LinkButton</code>), so screen readers say “link” and it works with Ctrl or ⌘ click.</li>
       <li>The states come from the kit; don’t restyle them.</li>
     </ul>
-    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p><h3 id="icon-only-accessibility">Icon only</h3><ul class="d-list d-soft"><li>Every icon button has a tooltip and an accessible name; the kit makes both from <code>label</code> (<a href="../kit/guide/rules.html#r-9-2">rule 9.2</a>).</li><li>The target is at least 24 by 24, even at size S (<a href="../kit/guide/rules.html#r-3-9">rule 3.9</a>).</li></ul>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
-<script src="../assets/presets.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
+<script src="../assets/presets.js?v=202612180514"></script>
 <script src="../assets/../data/pages/button.js"></script>
-<script src="../assets/button-family.js?v=202612172354"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/button-family.js?v=202612180514"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

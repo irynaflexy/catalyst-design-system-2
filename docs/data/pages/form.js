@@ -50,5 +50,21 @@ window.CATALYST_PAGE = (function () {
     parts: {
       RequiredNote: { code: '<IFS.RequiredNote />', text: 'The line at the top of a form with any required field.', render: () => h(I.RequiredNote) },
     },
+    dd: [
+      { kind: 'do', cap: 'The required note when a field is required', why: 'People learn what the asterisk means before they start (rule 14.4).', render: () => h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-300)', inlineSize: '100%', maxInlineSize: '18rem' } }, h(I.RequiredNote), h(I.TextField, { size: 'm', label: 'Project name', required: true })) },
+      { kind: 'dont', cap: 'An asterisk with no note', why: 'Nothing explains the mark.', render: () => h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-300)', inlineSize: '100%', maxInlineSize: '18rem' } }, h(I.TextField, { size: 'm', label: 'Project name', required: true })) },
+    ],
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => h('div', { style: { inlineSize: '100%', display: 'flex', flexDirection: 'column', gap: 'var(--space-400)', paddingBlock: 'var(--space-800)' } }, // room for the pins above and below
+        h(I.RequiredNote), h(I.TextField, { label: 'Project name', required: true, tabIndex: -1 }), h(I.Select, { label: 'Category', options: ['Option 1', 'Option 2'], tabIndex: -1 }),
+        h('div', { style: { display: 'flex', gap: 'var(--space-200)' } }, h(I.Button, { type: 'primary', tabIndex: -1 }, 'Primary button'), h(I.Button, { type: 'tertiary', tabIndex: -1 }, 'Secondary button'))),
+      parts: [
+        { selector: '.ifs-required-note', at: 'start' },
+        { selector: '.ifs-field__control', below: true },
+        { selector: '.ifs-button--primary', below: true },
+        { selector: '.ifs-button--tertiary', below: true },
+      ],
+    },
   };
 })();

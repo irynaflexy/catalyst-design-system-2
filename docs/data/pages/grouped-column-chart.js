@@ -20,7 +20,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.GroupedColumnChart, { title: 'Planned vs actual spend by year', data: bva, series: two, format: axis, tooltipFormat: full, movable: false, ...extra }));
   return {
     name: 'Grouped column chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.GroupedColumnChart, { title: 'Planned vs actual spend by year', data: bva, series: two, format: axis, tooltipFormat: full })),

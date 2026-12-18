@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="stage-progress" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
     <h1>Stage progress</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.StageProgress</code></span><span>Figma: stepper-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.StageProgress</code></span><span>Figma: stepper-organism</span></div>
     <p class="d-lead">Shows the stages of a lifecycle: done, current and still ahead. Not interactive.</p>
     <div id="review-slot" data-component="StageProgress"></div>
   </header>
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Where an item is in its lifecycle; not Tabs, ProgressBar.</li><li>A lifecycle progress indicator, not an interactive stepper (4-D): it shows which stage is done, which one you're in and which are still ahead; any number of stages. Not clickable, no focus, disabled or error stage; a button or completion event moves it on (<a href="../kit/guide/rules.html#r-14-10">rule 14.10</a>). Height 38 / 38 / 34 (Spacious 38), so the thin header is 46 / 46 / 42; every stage is a fixed 128, in its own row and in the header (A5 and B3, was: fit labels, at least 88, in the header); a cut name gets the ellipsis and the kit Tooltip with the full name on hover and focus (<a href="../kit/guide/rules.html#r-8-72">rule 8.72</a>: names fit 128, one word where possible). When <code>current</code> or a stage's status changes after the first render it is announced once, politely (&quot;Approval, in progress&quot;).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Deprecated (until 3.0, each warns once): <a href="stage-progress.html#stepper">Stepper</a> (the old name), <a href="stage-progress.html#step">Step</a> (the stage is part of <a href="stage-progress.html">StageProgress</a>, pass <code>steps</code>), and <code>active</code> (the highlight fill is removed, so it does nothing).</li><li>in progress = the one solid white bar (<code>--color-border-selected</code>), white icon, Label/M/medium; completed = check, bar and label in solid #cccccc, core 750 (was white 75%) (<code>--color-icon-completed</code>, bar <code>--color-border-completed</code>, label <code>--color-text-completed</code>), regular label; not started = faint bar, dotted icon and label both soft grey (<code>--color-icon-soft</code> / <code>--color-text-soft</code>, solid), regular.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Where an item is in its lifecycle: which stages are done, which one it is in, which are still ahead (<a href="../kit/guide/rules.html#r-14-10">rule 14.10</a>).</li>
+          <li>In the header of one entity, or in its own row, with any number of stages.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Steps people click to move between: stages are not clickable; a button or a finished task moves the item on.</li>
+          <li>Views of the same page: use <a href="tabs.html">Tabs</a>.</li>
+          <li>How far a task has come: use a <a href="progress-indicator.html">ProgressIndicator</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,22 +87,37 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft">Stage progress is built from these parts. Each is part of it and is never placed on its own.</p>
-    <h3 id="step">Step</h3>
-    <p class="d-soft">One stage in the stage progress. In the kit as <code>IFS.Step</code>.</p>
-    <div data-spec-part="Step"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div>
-    <h3 id="stepper">Stepper</h3>
-    <p class="d-soft">For: where an item is in its lifecycle. In the kit as <code>IFS.Stepper</code>.</p>
-    <div data-spec-part="Stepper"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
-    
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Stage</b><br>One stage of the lifecycle, a fixed 128 wide.</span></li>
+        <li><span><b>Icon</b><br>A check when done, the in-progress mark for the current stage, a dotted ring when not started.</span></li>
+        <li><span><b>Name</b><br>The stage name. Medium weight for the current stage; a name that is too long ends in an ellipsis.</span></li>
+        <li><span><b>Bar</b><br><code>--color-border-selected</code> under the current stage, <code>--color-border-completed</code> when done, faint when not started.</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">Old names: <code>Stepper</code> is the old name of StageProgress, and <code>Step</code> of one stage (pass it in <code>steps</code>). Both still work until 3.0.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Names fit the stage</b><span>One word where possible: Input, Review, Approve (<a href="../kit/guide/rules.html#r-8-72">rule 8.72</a>).</span></li>
+      <li><b>Sentence case</b><span>Only the first word and names take a capital (<a href="../kit/guide/rules.html#r-8-17">rule 8.17</a>).</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-72">Rule 8.72</a> Stage names fit their stage</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>In the thin header inside one entity, between the title side and the buttons; centred when both sides fit around it.</li>
+      <li>When the header is too narrow, it moves under the status (or a “Progress” button): hover shows the stages, a click pins them in a popover.</li>
+      <li>On its own row, each stage keeps the same fixed width as in the header.</li>
+      <li>Its stages come from the item’s own lifecycle; never invent them.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -108,7 +139,10 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>steps</code></td><td><code>[]</code></td><td>[{ label, tooltip, status, state }]</td></tr><tr><td><code>current</code></td><td><code>0</code></td><td>(index of the in-progress stage, earlier = completed, later = not started), or give each step its own <code>status</code>; a step's <code>state</code> is for the gallery (hover shows its tooltip).</td></tr><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td>(until 3.0, warns once): the highlight fill is removed, so it does nothing.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.StageProgress</code></summary><div class="d-kitnotes"><p>Figma: stepper-organism (3029:22750), renamed StageProgress (owner, 4-D: clearer than Stepper, no clash with ProgressBar /</p><p>ProgressRing). A lifecycle progress indicator, not an interactive stepper: it shows which stage is done, which one you're in and</p><p>which are still ahead. Steps are not clickable (<a href="../kit/guide/rules.html#r-14-10">rule 14.10</a>); a button or a completion event moves it on.</p><p>Props: steps [{ label, tooltip, status, state }], current (index of the in-progress stage, earlier = completed, later = not started),</p><p>or give each step its own <code>status</code>; a step's <code>state</code> is for the gallery (hover shows its tooltip).</p><p>Deprecated: active (until 3.0, warns once): the highlight fill is removed, so it does nothing.</p><p>NV-9 (Figma refresh): when <code>current</code> (or a step's status) changes after the first render, the new state is announced once,</p><p>politely: &quot;{label}, in progress&quot; (or &quot;{label}, completed&quot; when the last stage is done). Nothing is said on the first render.</p><pre class="d-code"><code>function StageProgress({ steps = [], current = 0, active, className, ...rest })</code></pre></div></details>
+    
+    
+    <details class="d-code-more" id="step"><summary>Props of <code>IFS.Step</code> (Step)</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div></details>
+    <details class="d-code-more"><summary>Signature of <code>IFS.StageProgress</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function StageProgress({ steps = [], current = 0, active, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -121,28 +155,33 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>NV-9 (Figma refresh): when <code>current</code> (or a step's status) changes after the first render, the new state is announced once,</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>Stages are not buttons: they take no focus, except a cut-off name, which is focusable only to show its full name in a tooltip.</li>
+      <li>When the current stage changes after the page has loaded, it is read out once, politely, such as “Approval, in progress”.</li>
+      <li>Each status has its own icon, so the stages don’t rely on colour alone (<a href="../kit/guide/rules.html#r-9-3">rule 9.3</a>).</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/stage-progress.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

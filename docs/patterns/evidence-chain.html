@@ -18,16 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
-<link rel="stylesheet" href="../assets/patterns.css?v=202612172354">
-<link rel="stylesheet" href="../assets/guide.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
+<link rel="stylesheet" href="../assets/patterns.css?v=202612180514">
 </head>
 <body data-root="../" data-page="evidence-chain" data-section="patterns">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,53 +37,101 @@
 <div class="d-content">
 <header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a> · Cooper</div><h1>Evidence chain</h1><p class="d-lead">Cooper’s glass box: the sources and reasoning behind one value Cooper wrote, and how sure Cooper is.</p>
     <div class="d-meta"><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span class="d-softer" title="Takes one area of a screen, so the page shows it live at real size inside the app frame.">Part of a screen</span></div></header>
-    <!-- @showcase --><section class="d-section d-pat-showcase" aria-labelledby="types"><h2 id="types">Types</h2>
-      <p class="d-soft">The evidence button, the strength meter, the sections and the drawer, on their own. Drawn live with the kit; the code under each name matches what you see.</p>
-      <div data-spec-rows="types"><p class="d-softer">The examples load with JavaScript.</p></div></section><!-- /@showcase -->
-    <div class="d-guide d-pattern-guide"><h2 id="when-to-use"><a class="d-anchor" href="#when-to-use">When to use</a></h2>
-<p>Use it on every field, block, card or node value Cooper filled in, at every confidence level: people check why Cooper wrote it before they rely on it.</p>
-<p>Don't use it for content people typed, as a document viewer (use Documents), or for whether a whole entity is ready to move on (use the Readiness panel, <a href="readiness-panel.html"><code>readiness-panel.md</code></a>).</p>
-<h2 id="the-pattern"><a class="d-anchor" href="#the-pattern">The pattern</a></h2>
-<p>Live at real size inside the app frame, with <b>Open full screen</b>: opened from a card and from a side panel.</p>
-<h2 id="parts"><a class="d-anchor" href="#parts">Parts</a></h2>
-<ol class="d-list d-list--num"><li><b>Evidence button</b> (<a href="../components/button.html#evidence-button"><code>EvidenceButton</code></a>). Circle Tertiary S with <code>cooper-evidence-icon</code> (16), which loops while hovered or focused. In a card header through <code>DataVizCard header.slot</code> or <code>Card iconButton</code>; on a panel through <code>Panel showEvidence onEvidence</code>.</li><li><b>Panel or drawer</b> (DRAWER-STD, owner Dec 17). Off the map and canvas: <a href="../patterns/workflow.html#part-evidence-chain-panel"><code>EvidenceChainPanel</code></a>, a docked push panel (the page reflows beside it). On the map and the canvas only: <a href="../patterns/workflow.html#part-evidence-chain-drawer"><code>EvidenceChainDrawer</code></a>, beside the details panel. Title "Evidence chain", ✕ only.</li><li><b>Confidence bar</b> (<a href="../patterns/workflow.html#part-evidence-strength"><code>EvidenceStrength</code></a>, no title). How sure Cooper is, with its zone: under 70% Low confidence, 70–90% Medium confidence, over 90% High confidence (<code>evidenceZone(value)</code>).</li><li><b>Tabs</b> (<a href="../components/segmented-control.html"><code>SegmentedControl</code></a> M, full width). Rationale | Peer benchmark.</li><li><b>Rationale</b> (<a href="../patterns/workflow.html#part-evidence-section"><code>EvidenceSection</code></a>s of <a href="../patterns/workflow.html#part-source-card"><code>SourceCard</code></a>s). Why it's flagged → Decisions → Considered but not included.</li><li><b>Source card</b> (<a href="../patterns/workflow.html#part-source-card"><code>SourceCard</code></a>). <code>type="file"</code>: a Tertiary S button with the source name that opens the source; <code>type="user"</code>: avatar and name, for a person's input; <code>content="quote"</code> an excerpt with a start rule, <code>content="text"</code> a paragraph; an optional <code>finding</code> as the card title, first; the source last.</li><li><b>Peer benchmark</b> (<a href="../patterns/workflow.html#part-peer-benchmark"><code>PeerBenchmark</code></a>). Description, summary rows, "Typical scope" with <a href="../components/data-viz-card.html#legend-swatch"><code>LegendSwatch</code></a> and <a href="../components/vertical-bar-chart-item.html"><code>VerticalBarChartItem</code></a>; <a href="../components/region-state.html"><code>RegionState</code></a> when there's too little data.</li></ol>
-<h2 id="kinds"><a class="d-anchor" href="#kinds">Kinds</a></h2>
-<div class="d-table-wrap"><table class="d-table d-guide__table"><thead><tr><th scope="col">Opened from</th><th scope="col">Where it opens</th></tr></thead><tbody><tr><td>A card or a value on the page</td><td>The docked panel (<a href="../patterns/workflow.html#part-evidence-chain-panel"><code>EvidenceChainPanel</code></a> in <code>AppShell panel</code>): the content shrinks beside it; it takes the place of any open right panel (<a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>)</td></tr><tr><td>A side panel (the Readiness panel, a form's side panel)</td><td>The docked panel in that panel's place; closing it brings the panel back</td></tr><tr><td>A canvas node's details panel, or the map</td><td>The drawer (<a href="../patterns/workflow.html#part-evidence-chain-drawer"><code>EvidenceChainDrawer</code></a>) beside the details panel, one <code>--layout-float-inset</code> in; there are no Details / Evidence tabs inside the panel (CV-P16 B, owner Dec 17)</td></tr></tbody></table></div>
-<h2 id="how-it-works"><a class="d-anchor" href="#how-it-works">How it works</a></h2>
-<ol class="d-list d-list--num"><li><b>Open.</b> The evidence button opens the chain for that value; the button shows as expanded.</li><li><b>Switch.</b> Another value's button switches the chain; there is one chain at a time.</li><li><b>Read.</b> Rationale first; Peer benchmark compares records of the same type, age band and duty. The tab choice stays while the chain is open.</li><li><b>Close.</b> The same button, ✕ or Esc closes it, and focus goes back to the button.</li><li><b>What the zone means.</b> Low confidence: Cooper doesn't apply the value; a person decides. Medium: Cooper fills it in and waits for a person. High: applied automatically; the chain stays available.</li></ol>
-<h2 id="states"><a class="d-anchor" href="#states">States</a></h2>
-<ul class="d-list"><li><b>Low, Medium, High confidence:</b> the same layout; only the marker and the behaviour change. Exactly 90 is Medium; High starts above 90.</li><li><b>No peer data:</b> "Peer benchmark isn't available", no action; the tab stays and can be selected. Rationale is never empty.</li><li>Every state in Dark and Light.</li></ul>
-<h2 id="narrow-screens"><a class="d-anchor" href="#narrow-screens">Narrow screens</a></h2>
-<ul class="d-list"><li>Below 1024 the docked panel opens over the content (<a href="../kit/guide/rules.html#r-3-19">rule 3.19</a>); on the canvas the drawer keeps its float inset and covers the content under it.</li><li>The benchmark chart scrolls inside its section rather than the page scrolling sideways.</li></ul>
-<h2 id="accessibility"><a class="d-anchor" href="#accessibility">Accessibility</a></h2>
-<ul class="d-list"><li>Esc closes the panel or drawer and focus returns to its evidence button.</li><li>The button's accessible name says which value it explains ("Evidence chain: Executive summary").</li><li>The zone is in words as well as the marker (WCAG 1.4.1).</li><li>On open, focus goes to the panel's title (<a href="../kit/guide/rules.html#r-9-17">rule 9.17</a>); the canvas drawer still focuses its container (Workflow PROBLEMS.md).</li></ul>
-<h2 id="writing"><a class="d-anchor" href="#writing">Writing</a></h2>
-<ul class="d-list"><li>Zone words: Low confidence, Medium confidence, High confidence. Never Reject / Review / Approve: the bar says how sure Cooper is, not a decision (WF-P1, owner Dec 17).</li><li>Section titles: "Why it's flagged", "Decisions", "Considered but not included".</li></ul>
-<h2 id="do-and-dont"><a class="d-anchor" href="#do-and-dont">Do and don't</a></h2>
-<ul class="d-list"><li><b>Do</b> put the evidence button on every value Cooper wrote. <b>Don't</b> put it on values people typed.</li><li><b>Do</b> show the button at every confidence level. <b>Don't</b> hide it because confidence is high.</li><li><b>Do</b> dock the panel beside the content (the drawer only on the map and canvas). <b>Don't</b> open it as a modal with a scrim, or float a drawer over a page.</li></ul>
-<h2 id="rules"><a class="d-anchor" href="#rules">Rules</a></h2>
-<ul class="d-list"><li>3.18 (where panels open, one right panel at a time, Drawer only on map and canvas), 8.60 (Cooper suggests, people confirm), 9.6 (Esc closes drawers and popovers), 9.17 (focus on open and close)</li><li>Sections: separated by a 1px top rule, <code>--space-inset</code> above their content, <code>--space-stack</code> between their parts, a Label/M/medium title; cards 8 apart.</li></ul>
-<h2 id="related-and-later"><a class="d-anchor" href="#related-and-later">Related and later</a></h2>
-<ul class="d-list"><li><b>Related:</b> Readiness panel (its evidence button), Workflow (the flow), Canvas (node details), Documents (Cooper's sources), Cooper.</li><li><b>Later:</b> rate Cooper's evidence (Workflow backlog).</li></ul></div>
-    <p class="d-soft d-guide__src">From the kit’s <code>guide/patterns/evidence-chain.md</code>; the kit’s file is the source.</p>
-    <!-- @proto --><section class="d-section d-proto" aria-labelledby="proto"><div class="d-proto__bar"><h2 id="proto">In context: the full prototype</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/workflow/index.html#side" target="_blank" rel="noopener"><span class="ifs-button__label">Open the prototype</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
-      <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen, with the app around it. Draft: it may change.</p><iframe class="d-proto__frame" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/workflow/index.html#side" title="Evidence chain prototype" loading="lazy"></iframe></section><!-- /@proto -->
-    <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+
+  <section class="d-section d-pat-try" aria-labelledby="try-it">
+    <div class="d-proto__bar"><h2 id="try-it">Try it</h2><a class="ifs-button ifs-button--secondary ifs-button--s" href="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/workflow/index.html#side" target="_blank" rel="noopener"><span class="ifs-button__label">Open full screen</span><span class="ifs-sr-only"> (opens in a new tab)</span></a></div>
+    <p class="d-soft">The pattern team’s clickable prototype, built with the kit: the pattern on a real screen. Click around. Draft: it may change.</p>
+    <iframe class="d-proto__frame" data-proto="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/workflow/index.html#side" src="https://shinyc01.github.io/catalyst-design-system-2/demo/patterns/workflow/index.html#side" title="Evidence chain prototype" loading="lazy"></iframe>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<p class="d-soft">Cooper’s glass box: the sources and reasoning behind one value Cooper wrote, and how sure Cooper is. People check it before they rely on the value.</p><div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list"><li>Every field, card or value Cooper filled in, at every confidence level.</li><li>Showing what Cooper read: documents, people’s input and records from other systems.</li><li>Comparing Cooper’s value with similar projects at peer organizations.</li></ul></div>
+      <div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list"><li>Values people typed: they need no evidence.</li><li>Opening a document: use <a href="documents.html">Documents</a>.</li><li>Whether a whole record is ready to move on: use the <a href="readiness-panel.html">Readiness panel</a>.</li></ul></div>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants</h2>
+<p class="d-soft">The button, the docked panel and the drawer, then the parts inside them.</p><div data-spec-rows="variants"><p class="d-softer">The examples load with JavaScript.</p></div>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<p class="d-soft">Three confidence levels, no peer data, and a source still loading.</p><div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div><h3>Also</h3><ul class="d-list d-soft"><li><b>Rationale:</b> never empty; Cooper only writes a value it has reasons for.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+<div class="cp-anat cp-anat--pattern">
+      <div class="cp-stage cp-anat__stage" data-pat-anatomy data-sample inert></div>
+      <ol class="cp-anat__list"><li><span><b>Header</b><br>“Evidence chain” and ✕.</span></li><li><span><b>Confidence bar</b><br>How sure Cooper is, in words and a marker: Low, Medium or High confidence.</span></li><li><span><b>Tabs</b><br>Rationale | Peer benchmark. The choice stays while the chain is open.</span></li><li><span><b>Evidence section</b><br>Why it’s flagged, Decisions, Considered but not included.</span></li><li><span><b>Source card</b><br>What it led to first, then the quote or summary, then the source; the name opens it.</span></li></ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="how-it-works">
+    <h2 id="how-it-works">How it works</h2>
+<ol class="d-steps"><li><b>Open.</b> The evidence button on a value opens its chain; the button shows as expanded.</li><li><b>Switch.</b> Another value’s button switches the chain: one chain at a time.</li><li><b>Read.</b> Rationale first; Peer benchmark compares similar projects at peer organizations.</li><li><b>Close.</b> The same button, ✕ or Esc closes it, and focus goes back to the button.</li><li><b>What the level means.</b> Low: Cooper doesn’t apply the value, a person decides. Medium: Cooper fills it in and waits for a person. High: applied, and the chain stays available.</li></ol>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__stage" inert data-sample data-pat-dd="0"></div><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Put the evidence button on every value Cooper wrote.</span><span class="d-dd__why">People can always check where a value came from.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Put it on values people typed.</span><span class="d-dd__why">There is nothing for Cooper to explain.</span></div></div></div><div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Show the button at every confidence level.</span><span class="d-dd__why">A high level still deserves a look.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Hide the button because confidence is high.</span><span class="d-dd__why">People lose the way to check the values they rely on most.</span></div></div></div><div class="d-pairs"><div class="d-dd d-dd--do"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="yes"></span>Do</span><span class="d-dd__cap">Dock the panel beside the content; the drawer only on the map and canvas.</span><span class="d-dd__why">The value stays in view while people read why.</span></div></div><div class="d-dd d-dd--dont"><div class="d-dd__label"><span class="d-dd__kind"><span data-live-icon="no"></span>Don’t</span><span class="d-dd__cap">Open it as a modal with a scrim, or float a drawer over a page.</span><span class="d-dd__why">It covers the value it explains.</span></div></div></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+<ul class="d-list d-soft"><li>Level words: Low confidence, Medium confidence, High confidence. Never Reject, Review or Approve: the bar says how sure Cooper is, not a decision.</li><li>Section titles: “Why it’s flagged”, “Decisions”, “Considered but not included”.</li><li>The button’s name says which value it explains: “Evidence chain: Budget estimate”.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+<ul class="d-list d-soft"><li>The evidence button sits at the end of the header of the card or panel whose value it explains.</li><li>The panel docks at the end of the page, 380 wide; the content shrinks beside it. Opened from a side panel, it takes that panel’s place; closing it brings the panel back (<a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>).</li><li>On the map and the canvas: the drawer, beside the node details panel, one <code>--layout-float-inset</code> in.</li><li><b>Narrow screens:</b> below 1024 the panel opens over the content (<a href="../kit/guide/rules.html#r-3-19">rule 3.19</a>). The benchmark chart scrolls inside its section.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related">
+      <div><h3>Patterns</h3><ul><li><a href="readiness-panel.html">Readiness panel</a></li><li><a href="workflow.html">Workflow: approval, readiness, evidence</a></li><li><a href="canvas.html">Canvas (with Sankey and TimelineChart)</a></li><li><a href="documents.html">Documents</a></li><li><a href="cooper.html">Cooper</a></li></ul></div>
+      <div><h3>Components</h3><ul><li><a href="../components/button.html#evidence-button">EvidenceButton</a></li><li><a href="../patterns/workflow.html#part-evidence-chain-panel">EvidenceChainPanel</a></li><li><a href="../patterns/workflow.html#part-evidence-chain-drawer">EvidenceChainDrawer</a></li><li><a href="../patterns/workflow.html#part-evidence-strength">EvidenceStrength</a></li><li><a href="../patterns/workflow.html#part-evidence-section">EvidenceSection</a></li><li><a href="../patterns/workflow.html#part-source-card">SourceCard</a></li><li><a href="../patterns/workflow.html#part-peer-benchmark">PeerBenchmark</a></li><li><a href="../components/segmented-control.html">Segmented control</a></li><li><a href="../components/data-viz-card.html">Data viz card</a></li></ul></div>
+      <div><h3>Later</h3><ul><li>Rate Cooper’s evidence</li></ul></div>
+    </div>
+  </section>
+  </div>
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="kit-components">
+    <h2 id="kit-components">Kit components</h2>
+<p class="d-soft">The pattern is built from these kit components. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><ul class="d-list d-soft"><li><a href="../components/button.html#evidence-button">EvidenceButton</a></li><li><a href="../patterns/workflow.html#part-evidence-chain-panel">EvidenceChainPanel</a></li><li><a href="../patterns/workflow.html#part-evidence-chain-drawer">EvidenceChainDrawer</a></li><li><a href="../patterns/workflow.html#part-evidence-strength">EvidenceStrength</a></li><li><a href="../patterns/workflow.html#part-evidence-section">EvidenceSection</a></li><li><a href="../patterns/workflow.html#part-source-card">SourceCard</a></li><li><a href="../patterns/workflow.html#part-peer-benchmark">PeerBenchmark</a></li><li><a href="../components/segmented-control.html">Segmented control</a></li><li><a href="../components/data-viz-card.html">Data viz card</a></li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+<p class="d-soft">The code of each example on the Usage tab, in the same order.</p><details class="d-code-more"><summary>Evidence button</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.EvidenceButton onClick={…} active={open} label=&quot;Evidence chain: Budget estimate&quot; /&gt;</code></pre></div></details><details class="d-code-more"><summary>In a card header</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.DataVizCard title=&quot;Budget estimate&quot; header={{ slot: &lt;IFS.EvidenceButton … /&gt; }} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Opened from a card</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;AppShell panel={open &amp;&amp; &lt;IFS.EvidenceChainPanel open onOpenChange={setOpen} value={87} rationale={…} benchmark={…} /&gt;}&gt;…&lt;/AppShell&gt;</code></pre></div></details><details class="d-code-more"><summary>Panel, rationale</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.EvidenceChainPanel value={87} rationale={rationale} benchmark={benchmark} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Panel, peer benchmark</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>defaultTab=&quot;benchmark&quot;</code></pre></div></details><details class="d-code-more"><summary>Drawer, map and canvas</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.EvidenceChainDrawer value={87} rationale={rationale} benchmark={benchmark} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Confidence bar</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.EvidenceStrength value={87} /&gt; · IFS.evidenceZone(87)</code></pre></div></details><details class="d-code-more"><summary>Evidence section</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.EvidenceSection title=&quot;Why it’s flagged&quot; items={sources} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Source: document quote</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.SourceCard title=&quot;Vendor quotes.pdf&quot; href=&quot;…&quot; finding=&quot;Cost risk rising&quot;&gt;“…”&lt;/IFS.SourceCard&gt;</code></pre></div></details><details class="d-code-more"><summary>Source: document summary</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>content=&quot;text&quot;</code></pre></div></details><details class="d-code-more"><summary>Source: person</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>type=&quot;user&quot; user={{ name: &quot;Sam Lee&quot; }}</code></pre></div></details><details class="d-code-more"><summary>Source: system record</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>icon={null} date=&quot;Mar 4, 2027&quot;</code></pre></div></details><details class="d-code-more"><summary>Peer benchmark</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.PeerBenchmark description=&quot;…&quot; summary={summary} scope={scope} /&gt;</code></pre></div></details><details class="d-code-more"><summary>Confidence states</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>value={60} · value={87} · value={96}</code></pre></div></details><details class="d-code-more"><summary>Panel, no peer data</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>benchmark={{ empty: true }}</code></pre></div></details><details class="d-code-more"><summary>Source: loading</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>loading</code></pre></div></details><details class="d-code-more"><summary>Peer benchmark, empty</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.PeerBenchmark empty /&gt;</code></pre></div></details>
+  </section>
+  <!-- @all-parts-slot -->
+  </div>
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+<ul class="d-list d-soft"><li>Esc closes the panel or drawer and focus goes back to its evidence button.</li><li>The button’s accessible name says which value it explains (“Evidence chain: Budget estimate”).</li><li>The level is in words as well as the marker (WCAG 1.4.1).</li><li>On open, focus goes to the panel’s title (<a href="../kit/guide/rules.html#r-9-17">rule 9.17</a>). Known gap: on the canvas the drawer still focuses its container.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/patterns/evidence-chain.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
-<script src="../assets/patterns.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
+<script src="../assets/pattern-page.js?v=202612180514"></script>
+<script src="../assets/patterns.js?v=202612180514"></script>
 </body>
 </html>

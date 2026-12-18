@@ -31,5 +31,20 @@ window.CATALYST_PAGE = (function () {
     parts: {
       CheckboxGroup: { code: '<IFS.CheckboxGroup label="…" options={…} />', text: 'Checkboxes that answer one question, with the group label and hint.', render: () => h(I.CheckboxGroup, { label: 'Notify me when it changes', description: 'Pick at least one.', defaultValue: ['status'], options: TOPICS }) },
     },
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => cb({ defaultChecked: true, description: 'Description', tabIndex: -1 }, 'Label'),
+      parts: [
+        { selector: '.ifs-check__box' },
+        { selector: '.ifs-check__label', at: 'start' },
+        { selector: '.ifs-check__desc', below: true, at: 'start' },
+      ],
+    },
+    dd: [
+      { kind: 'do', cap: 'A positive label', why: 'Checked means yes (rule 8.68).', render: () => cb({ defaultChecked: true }, 'Send me updates') },
+      { kind: 'dont', cap: 'A negative label', why: 'Checking “don’t” makes people think twice.', render: () => cb({ defaultChecked: true }, 'Don’t send me updates') },
+      { kind: 'do', cap: 'A group label that asks the question', why: 'People know what the boxes answer (rule 14.25).', render: () => h(I.CheckboxGroup, { label: 'Group label', options: TOPICS, defaultValue: ['status'] }) },
+      { kind: 'dont', cap: 'Boxes with no group label', why: 'Nothing says what the options are for.', render: () => h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-200)' } }, TOPICS.map((o, i) => h(I.Checkbox, { key: o.value, defaultChecked: i === 0 }, o.label))) },
+    ],
   };
 })();

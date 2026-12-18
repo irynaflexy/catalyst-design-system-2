@@ -1,4 +1,4 @@
-/* NodeCard page spec (Dec 11): the node on the framework canvas. One example in Try it; types, states and the hover actions as
+/* NodeCard page spec (Dec 11; Dec 17 checklist pass: pinned anatomy, do and don't): the node on the framework canvas. One example in Try it; types, states and the hover actions as
    named rows. Every visual is the real kit (IFS.NodeCard). */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
@@ -35,5 +35,20 @@ window.CATALYST_PAGE = (function () {
         { name: 'Loading', code: 'loading', text: 'A skeleton while the node loads.', render: () => h(I.NodeCard, { type: 'skeleton' }) },
       ],
     },
+    anatomy: {
+      render: () => node({ type: 'strategic-objective', counter: 4, state: 'hover' }),
+      parts: [
+        { selector: '.ifs-node-card' },
+        { selector: '.ifs-node-card .ifs-badge', at: 'start' },
+        { selector: '.ifs-node-card__counter' },
+        { selector: '.ifs-node-card__title', at: 'text' },
+        { selector: '.ifs-node-card__caption', below: true, at: 'text' },
+        { selector: '.ifs-node-card__grip', below: true },
+      ],
+    },
+    dd: [
+      { kind: 'do', cap: 'A short name, the detail in the caption', why: 'Nodes are small; the name reads at a glance on the canvas.', render: () => node({ type: 'value-model', badge: 'Model', title: 'Node 4', caption: 'Caption' }) },
+      { kind: 'dont', cap: 'A sentence as the name', why: 'It is cut, and every node on the canvas grows hard to scan.', render: () => node({ type: 'value-model', badge: 'Model', title: 'This node scores every project against the objective above it', caption: 'Caption' }) },
+    ],
   };
 })();

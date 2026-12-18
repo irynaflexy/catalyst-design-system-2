@@ -50,8 +50,15 @@
   /* Page templates: wireframes in the site's wireframe colours */
   const rect = (c, x, y, w, hh, key) => h('rect', { key, className: c, x, y, width: Math.max(0, w), height: Math.max(0, hh), rx: 2 });
   const svg = (vw, vh, label, kids) => h('svg', { className: 'ly-wf', viewBox: `0 0 ${vw} ${vh}`, role: 'img', 'aria-label': label }, kids);
-  const W = 288, H = 180, bar = 10, nav = 44;
-  const chrome = k => [rect('w-chrome', 0, 0, W, bar, k + 'b'), rect('w-chrome', 0, bar, nav, H - bar, k + 'n')];
+  const W = 288, H = 180, bar = 16, nav = 48;
+  // Owner Dec 17: the app chrome reads as a nav bar on top and a side nav at the start, named, not just grey blocks
+  const txt = (x, y, t, k) => h('text', { key: k, className: 'w-label', x, y }, t);
+  const chrome = k => [
+    rect('w-chrome', 0, 0, W, bar, k + 'b'), rect('w-logo', 5, 4, 8, 8, k + 'lg'), txt(17, 11, 'Nav bar', k + 'bt'),
+    ...[0, 1, 2].map(i => rect('w-tab', 92 + i * 30, 6, 24, 4, k + 'tb' + i)), h('circle', { key: k + 'av', className: 'w-av', cx: W - 9, cy: bar / 2, r: 4 }),
+    rect('w-chrome', 0, bar, nav, H - bar, k + 'n'), txt(5, bar + 12, 'Side nav', k + 'nt'),
+    ...[0, 1, 2, 3, 4].map(i => rect(i === 0 ? 'w-navsel' : 'w-line', 5, bar + 20 + i * 11, nav - 10, i === 0 ? 7 : 4, k + 'ni' + i)),
+  ];
   const lines = (x, y, w, n, k) => Array.from({ length: n }, (_, i) => h('line', { key: k + i, className: 'w-rule', x1: x, x2: x + w, y1: y + i * 12, y2: y + i * 12 }));
   const TPL = [
     ['List page', 'Broad pages: lists of investments, portfolios or reports. PageHeader, filters, Table.',

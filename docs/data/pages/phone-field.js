@@ -1,5 +1,5 @@
 /* PhoneField page spec (Dec 11): one real example in Try it; variants, sizes and states as named rows, as on Button.
-   Read-only has its own section on the page (decided Dec 7, 2-A), so it is not repeated here. */
+   Read-only is one of the states (owner Dec 17). */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
@@ -29,8 +29,22 @@ window.CATALYST_PAGE = (function () {
         { name: 'Focus', code: 'state="focus"', text: 'Keyboard focus shows the focus ring.', render: () => pf({ state: 'focus' }) },
         { name: 'Error', code: 'error="…"', text: 'The danger edge, icon and message together.', render: () => pf({ defaultValue: '(604)555', error: 'Enter a 10-digit number.' }) },
         { name: 'Warning', code: 'warning="…"', text: 'A triangle and message; saving is still allowed.', render: () => pf({ defaultValue: NUM, warning: 'This number is on another contact. You can still save.' }) },
+        { name: 'Read-only', code: 'readOnly', text: 'Can be read and copied, not changed: a quiet box with no fill and a soft outline. The text stays full contrast and Tab still reaches it.', render: () => pf({ readOnly: true, defaultValue: '+1 604 555 0142' }) },
         { name: 'Disabled', code: 'disabled', text: 'Does not apply right now.', render: () => pf({ disabled: true }) },
         { name: 'Required', code: 'required', text: 'The asterisk after the label; it must be filled.', render: () => pf({ required: true }) },
+      ],
+    },
+    anatomy: {
+    // Owner Dec 17 ("Yes, all inputs"): anatomy names the parts; error and warning looks stay in States
+      render: () => h('div', { style: { inlineSize: '100%' } }, h(I.PhoneField, { label: 'Phone', required: true, hint: 'Hint text', description: 'Description', tabIndex: -1 })),
+      parts: [
+        { selector: '.ifs-field__label', at: 'start' },
+        { selector: '.ifs-field__required' },
+        { selector: '.ifs-field__hint' },
+        { selector: '.ifs-phone__country .ifs-icon' },
+        { selector: '.ifs-field__control', below: true },
+        { selector: '.ifs-field__input' },
+        { selector: '.ifs-field__desc', below: true, at: 'start' },
       ],
     },
   };

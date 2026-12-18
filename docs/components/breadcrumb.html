@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="breadcrumb" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">3 · Navigation</a></div>
     <h1>Breadcrumb</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.Breadcrumb</code></span><span>Figma: breadcrumb-organism.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Breadcrumb</code></span><span>Figma: breadcrumb-organism.</span></div>
     <p class="d-lead">The trail of levels above this page, only where a screen needs the whole trail.</p>
     <div id="review-slot" data-component="Breadcrumb"></div>
   </header>
@@ -55,7 +55,21 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A whole trail, only where a screen truly needs it.</li><li>The whole trail, only where a screen truly needs it; going up one level is the page header's back button (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>). Keyboard: <a href="../kit/guide/rules.html#r-9-8">rule 9.8</a>. Items take <code>href</code> (links, Ctrl / ⌘-click opens a new tab). The trail ends at the current page (items after <code>current</code> are not shown). From 5 levels the middle folds (4-C): first, &quot;…&quot; (ghost S, &quot;Show hidden levels&quot;, opening the kit <a href="menu.html">Menu</a> with each hidden level as a link, in order), parent, current. The trail has no box of its own (2.1.1, F-3 B owner, was a level 2 fill with a soft edge): the crumbs, dots and the ghost &quot;…&quot; sit straight on the header or page.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Go up a level: use <code>EntityHeader onBack</code> + <code>backLabel</code> &quot;Back to {parent}&quot; (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</li></ul></div></div>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>A screen that truly needs the whole trail of levels above it.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Going up one level: use the back button of the <a href="entity-header.html">EntityHeader</a>, named “Back to …” (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</li>
+          <li>Moving between pages of the same level: use a <a href="side-nav.html">SideNav</a> or <a href="tabs.html">Tabs</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,17 +85,36 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft">Breadcrumb is built from these parts. Each is part of it and is never placed on its own.</p>
-    <h3 id="crumb">Crumb</h3>
-    <p class="d-soft">One level in a breadcrumb trail. In the kit as <code>IFS.Crumb</code>.</p>
-    <div data-spec-part="Crumb"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>previous</code></td><td>previous|current (next: deprecated until 3.0, warns once, the trail ends at the current page, NV-U6)</td></tr><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td>Figma show-icon-left, previous only</td></tr><tr><td><code>href</code></td><td><span class="d-softer">—</span></td><td>4-A, a link; a button only for an in-page action</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+<div class="cp-anat" style="grid-template-columns: minmax(0, 1fr)">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Back arrow</b> (optional)<br>The ‹ on the first crumb. On by default (<code>back</code>).</span></li>
+        <li><span><b>Crumb</b><br>A link to a level above.</span></li>
+        <li><span><b>Separator</b><br>Sits between crumbs; not focusable.</span></li>
+        <li><span><b>Hidden levels</b><br>From five levels the middle folds into “…”, which opens a menu of the hidden levels, in order.</span></li>
+        <li><span><b>Current page</b><br>The last crumb: plain text, not a link. The trail ends here.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Page names</b><span>Each crumb is the name of its page, in sentence case (<a href="../kit/guide/rules.html#r-8-17">rule 8.17</a>).</span></li>
+      <li><b>No full stops or extra words</b><span>Just the name; the separator says it is a trail.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="cp-format">
+      <li><b>On the header or the page</b><span>It has no box of its own: the crumbs, separators and “…” sit straight on the header or page.</span></li>
+      <li><b>Only where it is needed</b><span>Going up one level is the header’s back button; add the trail only where a screen truly needs it.</span></li>
+      <li><b>Ends at this page</b><span>Nothing comes after the current page.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -90,7 +123,17 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="menu.html">Menu</a></li><li><a href="entity-header.html">EntityHeader</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-1">14.1</a> Actions are buttons; moves are LinkButtons</li></ul></div></div>
+<div class="cp-related">
+      <div><h3>Components</h3><ul>
+        <li><a href="entity-header.html">EntityHeader</a> (back button)</li><li><a href="menu.html">Menu</a> (hidden levels)</li><li><a href="link-button.html">LinkButton</a></li>
+      </ul></div>
+      <div><h3>Foundations</h3><ul>
+        <li><a href="../foundations/interaction.html">Interaction</a>: nav row states</li><li><a href="../foundations/a11y.html">Accessibility</a></li>
+      </ul></div>
+      <div><h3>Rules</h3><ul>
+        <li><a href="../kit/guide/rules.html#r-9-8">9.8</a> Breadcrumbs and the keyboard</li><li><a href="../kit/guide/rules.html#r-14-1">14.1</a> Actions are buttons; moves are LinkButtons</li>
+      </ul></div>
+    </div>
   </section>
   </div>
 
@@ -103,7 +146,10 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>[]</code></td><td>[{ label, href, onClick, disabled }]</td></tr><tr><td><code>current</code></td><td><span class="d-softer">—</span></td><td>index of the current crumb, default last</td></tr><tr><td><code>onSelect</code></td><td><span class="d-softer">—</span></td><td>index, item</td></tr><tr><td><code>back</code></td><td><code>true</code></td><td>default true: the first previous crumb carries the ‹ chevron, Figma show-icon-left</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Breadcrumb</code></summary><div class="d-kitnotes"><p>Figma: breadcrumb-organism (67:4698).</p><p>Props: items [{ label, href, onClick, disabled }], current (index of the current crumb, default last), onSelect(index, item),</p><p>back (default true: the first previous crumb carries the ‹ chevron, Figma show-icon-left).</p><p>NV-U6: the trail ends at the current page; items after <code>current</code> are not shown (they used to render as Type=Next).</p><p>4-C: from 5 levels the middle folds: first, &quot;…&quot; (ghost S IconButton &quot;Show hidden levels&quot;, opening the kit Menu with each hidden</p><p>level as a link, in order), parent, current.</p><pre class="d-code"><code>function Breadcrumb({ items = [], current, onSelect, back = true, className, ...rest })</code></pre></div></details>
+    
+    
+    <details class="d-code-more" id="crumb"><summary>Props of <code>IFS.Crumb</code> (Crumb)</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>previous</code></td><td>previous|current (next: deprecated until 3.0, warns once, the trail ends at the current page, NV-U6)</td></tr><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td>Figma show-icon-left, previous only</td></tr><tr><td><code>href</code></td><td><span class="d-softer">—</span></td><td>4-A, a link; a button only for an in-page action</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details>
+    <details class="d-code-more"><summary>Signature of <code>IFS.Breadcrumb</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Breadcrumb({ items = [], current, onSelect, back = true, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -116,28 +162,33 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+<ul class="d-list d-soft">
+      <li>Each crumb is a link and a Tab stop; Ctrl or ⌘ click opens it in a new tab.</li>
+      <li>The current page is plain text with <code>aria-current="page"</code> and takes no focus; separators take no focus either.</li>
+      <li>The “…” is one Tab stop: a menu button named “Show hidden levels” whose items are links (<a href="../kit/guide/rules.html#r-9-8">rule 9.8</a>).</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/breadcrumb.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

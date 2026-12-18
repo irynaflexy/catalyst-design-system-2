@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="text-field" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Text field</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.2)</span><span><code>IFS.TextField</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.TextField</code></span></div>
     <p class="d-lead">One line of text or a number someone types, with a label above it.</p>
     <div id="review-slot" data-component="TextField"></div>
   </header>
@@ -55,7 +55,25 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Names, short descriptions, amounts and other one-line values in a form.</li><li>Size follows the surface: L full-page forms, M modals, drawers and panels (<a href="../kit/guide/rules.html#r-14-3">rule 14.3</a>).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Several lines of text: use <a href="text-area.html">TextArea</a>.</li><li>A phone number: use <a href="phone-field.html">PhoneField</a>.</li><li>A choice from a known list: use <a href="select.html">Select</a> or <a href="combobox.html">Combobox</a>.</li><li>A date: use <a href="date-picker.html">DatePicker</a>.</li></ul></div></div>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Names, short descriptions, codes and other one-line text in a form.</li>
+          <li>Size follows the surface: L in full-page forms, M in dialogs and panels (<a href="../kit/guide/rules.html#r-14-3">rule 14.3</a>).</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Numbers, money, percentages or units: use a <a href="number-field.html">NumberField</a>.</li>
+          <li>Several lines of text: use a <a href="text-area.html">TextArea</a>.</li>
+          <li>A phone number: use a <a href="phone-field.html">PhoneField</a>.</li>
+          <li>A choice from a known list: use a <a href="select.html">Select</a> or <a href="combobox.html">Combobox</a>.</li>
+          <li>A date: use a <a href="date-picker.html">DatePicker</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -68,48 +86,50 @@
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
     <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
-    <h3 id="read-only">Read-only</h3>
-    <p class="d-soft">Decided Dec 7 (2-A). For a value people may read and copy but not change, such as an approved or locked investment: a quiet box with no fill, no bottom line and a soft outline. The text stays full contrast, and Tab still reaches it. Disabled is for a field that does not apply right now; its text is faint on purpose.</p>
-    <div class="d-stage" id="read-only-text-field" data-readonly-for="TextField" role="region" aria-label="Read-only, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
-    <ul class="d-list d-soft"><li>Set <code>readOnly</code> on the field (rule 14.23).</li></ul>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft">Text field is built from these parts. Each is part of it and is never placed on its own.</p>
-    <h3 id="required-mark">Required mark</h3>
-    <p class="d-soft">The asterisk after a label (<code>required</code>) marks a field that must be filled. It is part of every field; you never place it on its own. In the kit as <code>IFS.RequiredMark</code>.</p>
-    <div data-spec-part="RequiredMark"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
-    
-    <h3 id="error-icon">Error icon</h3>
-    <p class="d-soft">The icon before an error message. The field draws it with its <code>error</code> message (red edge, icon and message together); you never place it on its own. In the kit as <code>IFS.FieldErrorIcon</code>.</p>
-    <div data-spec-part="FieldErrorIcon"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
-    
-    <h3 id="warning-icon">Warning icon</h3>
-    <p class="d-soft">The triangle before a warning message (rule 14.21). The field draws it with its <code>warning</code> message; you never place it on its own. In the kit as <code>IFS.FieldWarningIcon</code>.</p>
-    <div data-spec-part="FieldWarningIcon"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
-    
-    <h3 id="field-hint">Field hint</h3>
-    <p class="d-soft">The hint icon beside a label: a focusable button that shows the hint in a Tooltip on hover and keyboard focus (rule 14.11). TextField, TextArea, NumberField, PhoneField and Slider draw it; you never place it on its own. In the kit as <code>IFS.FieldHint</code>.</p>
-    <div data-spec-part="FieldHint"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>hint</code></td><td><span class="d-softer">—</span></td><td>icon is a focusable 24 target with the kit Tooltip on hover and keyboard focus (was a native title on an image).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Label</b><br>Names the value, in sentence case. Always shown, above the box.</span></li>
+        <li><span><b>Required mark</b> (optional)<br>An asterisk after the label when the field must be filled.</span></li>
+        <li><span><b>Hint</b> (optional)<br>An icon beside the label; hover or focus it to read a short tip.</span></li>
+        <li><span><b>Box</b><br>Where the value is typed. Its edge shows hover, focus, error and read-only (see States).</span></li>
+        <li><span><b>Placeholder</b> (optional)<br>An example of the format, gone once typing starts. Never the only label.</span></li>
+        <li><span><b>Description</b> (optional)<br>One line on what to enter. An error or warning message takes its place (see States).</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">An icon at the start and the clear button are shown in Variants.</p>
   </section>
   <section class="d-section" aria-labelledby="do-and-dont">
     <h2 id="do-and-dont">Do and don’t</h2>
 <div class="d-pairs" data-dd="TextField"></div>
   </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="d-list d-soft">
+      <li>The label names the value in sentence case: “Project name”, not “Enter the project name”.</li>
+      <li>No instructions in the placeholder: it is optional, and only an example value (<a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>).</li>
+      <li>An error says what is needed, such as “Enter a project name.” (<a href="../kit/guide/rules.html#r-8-18">rule 8.18</a>).</li>
+      <li>Text Cooper drafts stays marked as Cooper’s until it is edited or accepted (<a href="../kit/guide/rules.html#r-8-61">rule 8.61</a>).</li>
+      <li>Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</li>
+    </ul>
+  </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <ul class="d-list d-soft"><li>The label names the value in sentence case: “Discount rate”, not “Enter the discount rate”.</li><li>A placeholder is optional, and only an example value: never an instruction such as “Enter…” or “e.g.” (<a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>).</li><li>An error says what’s needed: “Enter a date after, 2027”, “Name is required” (<a href="../kit/guide/rules.html#r-8-18">rule 8.18</a>).</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-61">Rule 8.61</a> Never pretend</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>The label sits above the box, and both start on the same edge.</li>
+      <li>Stack fields in one column, <code>--space-stack</code> apart.</li>
+      <li>L in full-page forms, M in modals, drawers and panels (<a href="../kit/guide/rules.html#r-14-3">rule 14.3</a>).</li>
+      <li>A form with any required field starts with the required note; see <a href="form.html#placement">Form</a>.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
 <p class="d-soft">Text field has close neighbours. Find the line that fits.</p>
-    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">An amount or a count.</td><td data-label="Use"><a href="number-field.html">NumberField</a> (2-B)</td></tr><tr><td data-label="When">Phone number.</td><td data-label="Use"><a href="phone-field.html">PhoneField</a></td></tr><tr><td data-label="When">Value on a scale or range.</td><td data-label="Use"><a href="slider.html">Slider</a></td></tr><tr><td data-label="When">Date or range.</td><td data-label="Use"><a href="date-picker.html">DatePicker</a> / <a href="calendar.html">Calendar</a></td></tr><tr><td data-label="When">Single-line / multi-line text.</td><td data-label="Use"><b>TextField</b> / <a href="text-area.html">TextArea</a></td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">An amount or a count.</td><td data-label="Use"><a href="number-field.html">NumberField</a></td></tr><tr><td data-label="When">Phone number.</td><td data-label="Use"><a href="phone-field.html">PhoneField</a></td></tr><tr><td data-label="When">Value on a scale or range.</td><td data-label="Use"><a href="slider.html">Slider</a></td></tr><tr><td data-label="When">Date or range.</td><td data-label="Use"><a href="date-picker.html">DatePicker</a> / <a href="calendar.html">Calendar</a></td></tr><tr><td data-label="When">Single-line / multi-line text.</td><td data-label="Use"><b>TextField</b> / <a href="text-area.html">TextArea</a></td></tr></tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -125,8 +145,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>l</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>hint</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>error</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>warning</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>readOnly</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>iconRight</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>suffix</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>cooper</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onCooperChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>cooperWriting</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>cooperDoneLabel</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>generating</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>required</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>clearable</code></td><td><code>false</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>type</code></td><td><code>text</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onKeyDown</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.TextField</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function TextField({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, iconRight, suffix, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, required, clearable = false, value, defaultValue = '', onChange, state, className, style, id, type = 'text', onKeyDown, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>l</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>hint</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>error</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>warning</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>readOnly</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>iconRight</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>suffix</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>cooper</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onCooperChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>cooperWriting</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>cooperDoneLabel</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>generating</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>required</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>clearable</code></td><td><code>false</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>type</code></td><td><code>text</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onKeyDown</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr></tbody></table></div>
+    
+    
+    <details class="d-code-more" id="field-hint"><summary>Props of <code>IFS.FieldHint</code> (Field hint)</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>hint</code></td><td><span class="d-softer">—</span></td><td>icon is a focusable 24 target with the kit Tooltip on hover and keyboard focus (was a native title on an image).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details>
+    <details class="d-code-more"><summary>Signature of <code>IFS.TextField</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function TextField({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, iconRight, suffix, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, required, clearable = false, value, defaultValue = '', onChange, state, className, style, id, type = 'text', onKeyDown, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -145,23 +168,23 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
-<script src="../assets/forms-decided.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
+<script src="../assets/forms-decided.js?v=202612180514"></script>
 <script src="../assets/../data/pages/text-field.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="node-card" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,8 +38,8 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">8 · Canvas and map</a></div>
     <h1>Node card</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.NodeCard</code></span><span>Figma: node-card — the node on the framework/map canvas.</span></div>
-    <p class="d-lead">The node on a node canvas or map — the named exception that earns its own component because of canvas behaviour (drag/connect, map-tied selection).</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.NodeCard</code></span><span>Figma: node-card — the node on the framework/map canvas.</span></div>
+    <p class="d-lead">The node on a framework canvas or map: a card people select, open, drag and connect.</p>
     <div id="review-slot" data-component="NodeCard"></div>
   </header>
 
@@ -55,7 +55,22 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>The node on a node canvas or map — the named exception that earns its own component because of canvas behaviour (drag/connect, map-tied selection).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Colours: node types are categories, not statuses, so solid nodes take the data viz families in palette order, top of the hierarchy first: Framework violet, Goal indigo, Objective azure, Measure teal, Model terracotta (<code>--color-background-node-*</code>, the darkest step in both themes, NC-COL E fix 2). Every word on a solid node reads the on-solid roles, with or without a ring, and the tag and count sit on <code>--color-background-accent-white-soft</code> (9-N1 B); the caption is <code>--color-text-on-solid-soft</code>, core 900 in both themes (9-C2 B). The drag handle is <code>--color-icon-soft</code> on neutral nodes and <code>--color-text-on-solid-soft</code> on solid nodes (9-N3 C).</li><li>Structure: selecting is one <code>aria-pressed</code> button stretched over the card (<code>.ifs-node-card__main</code>, named &quot;{type}, {title}&quot;, e.g. &quot;Strategic objective, Grid reliability&quot;); Open, Delete, the checkbox and edit buttons are its siblings. The skeleton is <code>role=&quot;img&quot;</code>.</li><li>Move: with <code>draggable</code>, <code>onMove</code> or <code>onMoveEnd</code> the handle is a &quot;Move {title}&quot; button: Space picks the node up, arrows move it one step, Space drops, Esc cancels, each announced. Pressed: a solid node keeps its type fill and its edge steps up to <code>--color-border</code> (<code>state=&quot;pressed&quot;</code> in the gallery).</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>A node on a canvas: goals, objectives, value models, measures, subnodes and linked documents.</li>
+          <li>Where people select, drag and connect cards. It is the one canvas exception to “build cards from Card” (<a href="../kit/guide/rules.html#r-14-8">rule 14.8</a>).</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>A node in a side list, dragged onto the canvas: use <a href="sidebar-node-card.html">SidebarNodeCard</a>.</li>
+          <li>A card on a page: use <a href="card.html">Card</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,12 +86,50 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Card</b><br>Filled in its type’s colour; subnodes and documents are neutral.</span></li>
+        <li><span><b>Type badge</b> (optional)<br>Names the type, such as Objective.</span></li>
+        <li><span><b>Counter</b> (optional)<br>How many nodes sit under it while it is collapsed.</span></li>
+        <li><span><b>Title</b><br>The node’s name.</span></li>
+        <li><span><b>Caption</b> (optional)<br>One line under the name.</span></li>
+        <li><span><b>Drag handle</b><br>Shows on hover; a button when the node can be moved.</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">The node’s action menu shows under it on hover and focus (<a href="node-hover-actions.html">NodeHoverActions</a>).</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Name: a few words</b><span>Sentence case. The caption holds the detail.</span></li>
+      <li><b>Badge: the type</b><span>One word, such as Goal, Objective or Model.</span></li>
+      <li><b>Colours are types, not statuses</b><span>Each solid type keeps its own colour; never use them to show good or bad.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>On the canvas, in its column under the column strip (<a href="canvas-columns.html">CanvasColumns</a>), joined to other nodes by <a href="canvas-connector.html">CanvasConnector</a> lines.</li>
+      <li>The action menu sits under the card, lined up with its start edge.</li>
+      <li>Keyboard moves go one <code>--size-24</code> step at a time.</li>
+    </ul>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">A node in a side list, to drag onto the canvas.</td><td data-label="Use"><a href="sidebar-node-card.html">SidebarNodeCard</a></td></tr>
+        <tr><td data-label="When">A card on a page.</td><td data-label="Use"><a href="card.html">Card</a></td></tr>
+        <tr><td data-label="When">A node on the canvas.</td><td data-label="Use"><b>NodeCard</b></td></tr>
+      </tbody>
+    </table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -92,8 +145,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>strategic-objective</code></td><td>strategic-objective|value-model|enterprise-goal|value-framework|measure (solid colour nodes)</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>title</code></td><td><code>{card-title}</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>caption</code></td><td><span class="d-softer">—</span></td><td>show-caption-bottom</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>label text (show-badge-top)</td></tr><tr><td><code>counter</code></td><td><span class="d-softer">—</span></td><td>show-counter</td></tr><tr><td><code>stackIcons</code></td><td><code>true</code></td><td>show-stack-icons: the hover icons — drag handle, and open/delete on Document/User; default true</td></tr><tr><td><code>user</code></td><td><span class="d-softer">—</span></td><td>{ name, role, initials } for type=user (badge defaults to &quot;Manager&quot;-style role label). Interactive (real): selected/defaultSelected/onSelectedChange (click)</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td>click</td></tr><tr><td><code>defaultSelected</code></td><td><code>false</code></td><td>click</td></tr><tr><td><code>onSelectedChange</code></td><td><span class="d-softer">—</span></td><td>click</td></tr><tr><td><code>checkbox</code></td><td><span class="d-softer">—</span></td><td>+ checked/defaultChecked/onCheckedChange (Figma Checkbox)</td></tr><tr><td><code>checked</code></td><td><span class="d-softer">—</span></td><td>Figma Checkbox</td></tr><tr><td><code>defaultChecked</code></td><td><code>true</code></td><td>Figma Checkbox</td></tr><tr><td><code>onCheckedChange</code></td><td><span class="d-softer">—</span></td><td>Figma Checkbox</td></tr><tr><td><code>editing</code></td><td><span class="d-softer">—</span></td><td>+ onRename(title)/onCancelEdit (Figma Edit)</td></tr><tr><td><code>onRename</code></td><td><span class="d-softer">—</span></td><td>(title)/onCancelEdit (Figma Edit)</td></tr><tr><td><code>onCancelEdit</code></td><td><span class="d-softer">—</span></td><td>Figma Edit</td></tr><tr><td><code>cooper</code></td><td><span class="d-softer">—</span></td><td>Cooper ring</td></tr><tr><td><code>outOfFocus</code></td><td><span class="d-softer">—</span></td><td>dimmed</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>(= Skeleton). state hover|drag|select|cooper|focus|cooper-drag|out-of-focus|disabled|checkbox|edit|loading forces a Figma State (gallery). hoverActions (Figma refresh): the node's action menu (NodeHoverActions) under the card, start-aligned (CV-P18 A, was beside it): a type (&quot;expand&quot;, &quot;collapse&quot;, &quot;isolate-path&quot;, &quot;submodel&quot;) or NodeHoverActions props ({ type, actions, onAction</td></tr><tr><td><code>draggable</code></td><td><span class="d-softer">—</span></td><td>HTML5 drag, onDragStart</td></tr><tr><td><code>onDragStart</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onDragEnd</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onOpen</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onDelete</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>hoverActions</code></td><td><span class="d-softer">—</span></td><td>(Figma refresh): the node's action menu (NodeHoverActions) under the card, start-aligned (CV-P18 A, was beside it): a type (&quot;expand&quot;, &quot;collapse&quot;, &quot;isolate-path&quot;, &quot;submodel&quot;) or NodeHoverActions props ({ type, actions, onAction }).</td></tr><tr><td><code>onMove</code></td><td><span class="d-softer">—</span></td><td>or onMoveEnd the drag handle is a button (&quot;Move {title}&quot;): Space picks the node up, arrows move it one --size-24 step, Space drops, Esc cancels, each step announced (IFS.useCardMove)</td></tr><tr><td><code>onMoveEnd</code></td><td><span class="d-softer">—</span></td><td>the drag handle is a button (&quot;Move {title}&quot;): Space picks the node up, arrows move it one --size-24 step, Space drops, Esc cancels, each step announced (IFS.useCardMove)</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.NodeCard</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: node-card (1440:4401) — the node on the framework/map canvas.</p><p>Props:</p><p>type strategic-objective|value-model|enterprise-goal|value-framework|measure (solid colour nodes),</p><p>subnode|document|user (neutral), skeleton (loading) — Figma Type.</p><p>title, caption (show-caption-bottom), badge = label text (show-badge-top), counter (show-counter),</p><p>stackIcons (show-stack-icons: the hover icons — drag handle, and open/delete on Document/User, default true),</p><p>user = { name, role, initials } for type=user (badge defaults to &quot;Manager&quot;-style role label).</p><p>Interactive (real): selected/defaultSelected/onSelectedChange (click), draggable (HTML5 drag, onDragStart),</p><p>checkbox + checked/defaultChecked/onCheckedChange (Figma Checkbox), editing + onRename(title)/onCancelEdit (Figma Edit),</p><p>cooper (Cooper ring), outOfFocus (dimmed), disabled, loading (= Skeleton).</p><p>state hover|drag|select|cooper|focus|cooper-drag|out-of-focus|disabled|checkbox|edit|loading forces a Figma State (gallery).</p><p>hoverActions (Figma refresh): the node's action menu (NodeHoverActions) under the card, start-aligned (CV-P18 A, was beside it): a type (&quot;expand&quot;, &quot;collapse&quot;,</p><p>&quot;isolate-path&quot;, &quot;submodel&quot;) or NodeHoverActions props ({ type, actions, onAction }). It shows while the pointer is on the node or the</p><p>menu and while focus is inside the card, stays through a short grace (--motion-duration-100, <a href="../kit/guide/rules.html#r-14-11">rule 14.11</a>) so the pointer can cross the</p><p>gap, and closes on Esc (focus back to the node) and when the pointer and focus leave.</p><p>CD-6 (Figma refresh): the node's name is &quot;{type}, {title}&quot; (e.g. &quot;Strategic objective, Grid reliability&quot;), with or without a badge.</p><p>CD-7: with draggable, onMove or onMoveEnd the drag handle is a button (&quot;Move {title}&quot;): Space picks the node up, arrows move it one</p><p>--size-24 step, Space drops, Esc cancels, each step announced (IFS.useCardMove); onMove({ col, row }), onMoveEnd({ col, row, cancelled }).</p><p>CD-8: state &quot;pressed&quot; (and:active) on a solid node keeps the type fill and steps the edge up to --color-border.</p><pre class="d-code"><code>function NodeCard({ type = 'strategic-objective', state, title = '{card-title}', caption, badge, counter, stackIcons = true, user, selected, defaultSelected = false, onSelectedChange, checkbox, checked, defaultChecked = true, onCheckedChange, editing, onRename, onCancelEdit, cooper, outOfFocus, disabled, loading, draggable, onDragStart, onDragEnd, onOpen, onDelete, onClick, hoverActions, onMove, onMoveEnd, className, style, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>strategic-objective</code></td><td>strategic-objective|value-model|enterprise-goal|value-framework|measure (solid colour nodes)</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>title</code></td><td><code>{card-title}</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>caption</code></td><td><span class="d-softer">—</span></td><td>show-caption-bottom</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>label text (show-badge-top)</td></tr><tr><td><code>counter</code></td><td><span class="d-softer">—</span></td><td>show-counter</td></tr><tr><td><code>stackIcons</code></td><td><code>true</code></td><td>show-stack-icons: the hover icons — drag handle, and open/delete on Document/User; default true</td></tr><tr><td><code>user</code></td><td><span class="d-softer">—</span></td><td>{ name, role, initials } for type=user (badge defaults to &quot;Manager&quot;-style role label). Interactive (real): selected/defaultSelected/onSelectedChange (click)</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td>click</td></tr><tr><td><code>defaultSelected</code></td><td><code>false</code></td><td>click</td></tr><tr><td><code>onSelectedChange</code></td><td><span class="d-softer">—</span></td><td>click</td></tr><tr><td><code>checkbox</code></td><td><span class="d-softer">—</span></td><td>+ checked/defaultChecked/onCheckedChange</td></tr><tr><td><code>checked</code></td><td><span class="d-softer">—</span></td><td>Figma Checkbox</td></tr><tr><td><code>defaultChecked</code></td><td><code>true</code></td><td>Figma Checkbox</td></tr><tr><td><code>onCheckedChange</code></td><td><span class="d-softer">—</span></td><td>Figma Checkbox</td></tr><tr><td><code>editing</code></td><td><span class="d-softer">—</span></td><td>+ onRename(title)/onCancelEdit</td></tr><tr><td><code>onRename</code></td><td><span class="d-softer">—</span></td><td>(title)/onCancelEdit</td></tr><tr><td><code>onCancelEdit</code></td><td><span class="d-softer">—</span></td><td>Figma Edit</td></tr><tr><td><code>cooper</code></td><td><span class="d-softer">—</span></td><td>Cooper ring</td></tr><tr><td><code>outOfFocus</code></td><td><span class="d-softer">—</span></td><td>dimmed</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>(= Skeleton). state hover|drag|select|cooper|focus|cooper-drag|out-of-focus|disabled|checkbox|edit|loading forces a Figma State (gallery). hoverActions: the node's action menu (NodeHoverActions) under the card, start-aligned (CV-P18 A, was beside it): a type (&quot;expand&quot;, &quot;collapse&quot;, &quot;isolate-path&quot;, &quot;submodel&quot;) or NodeHoverActions props ({ type, actions, onAction</td></tr><tr><td><code>draggable</code></td><td><span class="d-softer">—</span></td><td>HTML5 drag, onDragStart</td></tr><tr><td><code>onDragStart</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onDragEnd</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onOpen</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onDelete</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>hoverActions</code></td><td><span class="d-softer">—</span></td><td>: the node's action menu (NodeHoverActions) under the card, start-aligned (CV-P18 A, was beside it): a type (&quot;expand&quot;, &quot;collapse&quot;, &quot;isolate-path&quot;, &quot;submodel&quot;) or NodeHoverActions props ({ type, actions, onAction }).</td></tr><tr><td><code>onMove</code></td><td><span class="d-softer">—</span></td><td>or onMoveEnd the drag handle is a button (&quot;Move {title}&quot;): Space picks the node up, arrows move it one --size-24 step, Space drops, Esc cancels, each step announced (IFS.useCardMove)</td></tr><tr><td><code>onMoveEnd</code></td><td><span class="d-softer">—</span></td><td>the drag handle is a button (&quot;Move {title}&quot;): Space picks the node up, arrows move it one --size-24 step, Space drops, Esc cancels, each step announced (IFS.useCardMove)</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.NodeCard</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function NodeCard({ type = 'strategic-objective', state, title = '{card-title}', caption, badge, counter, stackIcons = true, user, selected, defaultSelected = false, onSelectedChange, checkbox, checked, defaultChecked = true, onCheckedChange, editing, onRename, onCancelEdit, cooper, outOfFocus, disabled, loading, draggable, onDragStart, onDragEnd, onOpen, onDelete, onClick, hoverActions, onMove, onMoveEnd, className, style, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -106,28 +162,34 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>cooper (Cooper ring), outOfFocus (dimmed), disabled, loading (= Skeleton).</li><li>state hover|drag|select|cooper|focus|cooper-drag|out-of-focus|disabled|checkbox|edit|loading forces a Figma State (gallery).</li><li>menu and while focus is inside the card, stays through a short grace (--motion-duration-100, <a href="../kit/guide/rules.html#r-14-11">rule 14.11</a>) so the pointer can cross the</li><li>gap, and closes on Esc (focus back to the node) and when the pointer and focus leave.</li><li>--size-24 step, Space drops, Esc cancels, each step announced (IFS.useCardMove); onMove({ col, row }), onMoveEnd({ col, row, cancelled }).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>The node is named “{type}, {title}”, such as “Strategic objective, Node 1”.</li>
+      <li>Selecting is one button stretched over the card; it says whether it is selected.</li>
+      <li>When the node can be moved, the drag handle is a button (“Move {title}”): Space picks it up, arrow keys move it, Space drops it, Esc cancels; each step is announced.</li>
+      <li>The action menu shows while focus is inside the card and closes on Esc, with focus back on the node.</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/node-card.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="cooper-chip" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#cooper">9 · Cooper (AI)</a></div>
     <h1>Cooper chip</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.CooperChip</code></span><span>Figma: cooper-chip-atom — in-context marker where Cooper has a recommendation; click opens it.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.CooperChip</code></span><span>Figma: cooper-chip-atom — in-context marker where Cooper has a recommendation; click opens it.</span></div>
     <p class="d-lead">Marks something Cooper has a recommendation for, and opens it.</p>
     <div id="review-slot" data-component="CooperChip"></div>
   </header>
@@ -55,7 +55,22 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>In-context marker where Cooper has a recommendation for something that already exists (node, asset, field, row); click opens the recommendation. Label gradient ends on <code>--color-cooper-text-strong</code> (10-X1 C); pressed drops back to the rest fill (10-A B). It tells screen readers it opens a window (<code>aria-haspopup=&quot;dialog&quot;</code>, <code>aria-expanded</code> while <code>selected</code>, 10-B, was <code>aria-pressed</code>). While open it shows a thin copper line inside its edge, the one Cooper exception to the fill-only open look (<a href="../kit/guide/rules.html#r-7-1">rule 7.1</a>).</li></ul></div></div>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Cooper has a recommendation for something that already exists: a node, asset, field or row. A click opens it.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>Opening Cooper itself: use the <a href="fta-button.html">FTA button</a>.</li>
+          <li>A quick question for Cooper: use a <a href="prompt-button.html">Prompt button</a>.</li>
+          <li>A filter or a chosen value: use a <a href="chip.html">Chip</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,12 +86,40 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>The Cooper fill; the focus ring sits on its edge.</span></li>
+        <li><span><b>Cooper icon</b><br>Says the recommendation comes from Cooper.</span></li>
+        <li><span><b>Label</b><br>How many recommendations, in the Cooper text gradient (it ends on <code>--color-cooper-text-strong</code>).</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Say how many</b><span>“1 recommendation”, “3 recommendations”: the number and the noun, sentence case.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>In context, on or next to the thing the recommendation is about: the node, asset, field or row.</li>
+    </ul>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody>
+      <tr><td data-label="When">Opening Cooper.</td><td data-label="Use"><a href="fta-button.html">FTA button</a></td></tr>
+      <tr><td data-label="When">A quick question for Cooper, next to the Cooper button.</td><td data-label="Use"><a href="prompt-button.html">Prompt button</a></td></tr>
+      <tr><td data-label="When">A filter choice, chosen value or suggestion.</td><td data-label="Use"><a href="chip.html">Chip</a></td></tr>
+      <tr class="cp-compare__self" aria-current="page"><td data-label="When">Cooper has a recommendation for something on the screen.</td><td data-label="Use"><b>Cooper chip</b></td></tr>
+    </tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -92,8 +135,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>1 recommendation</code></td><td>default &quot;1 recommendation&quot;</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td>(Figma State=Selected while its recommendation is open), disabled</td></tr><tr><td><code>defaultSelected</code></td><td><code>false</code></td><td>(Figma State=Selected while its recommendation is open), disabled</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(Figma State=Selected while its recommendation is open), disabled</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.CooperChip</code></summary><div class="d-kitnotes"><p>Figma: cooper-chip-atom (3501:23480) — in-context marker where Cooper has a recommendation; click opens it.</p><p>Props: children (default &quot;1 recommendation&quot;), selected/defaultSelected/onChange (Figma State=Selected while its recommendation is open),</p><p>disabled, state hover|focus (gallery), onClick.</p><pre class="d-code"><code>function CooperChip({ children = '1 recommendation', selected, defaultSelected = false, onChange, state, className, onClick, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>1 recommendation</code></td><td>default &quot;1 recommendation&quot;</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td>, disabled</td></tr><tr><td><code>defaultSelected</code></td><td><code>false</code></td><td>, disabled</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>, disabled</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.CooperChip</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function CooperChip({ children = '1 recommendation', selected, defaultSelected = false, onChange, state, className, onClick, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -106,28 +152,33 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>disabled, state hover|focus (gallery), onClick.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>It is a button that says it opens a window (<code>aria-haspopup="dialog"</code>), and whether it is open (<code>aria-expanded</code>, while <code>selected</code>).</li>
+      <li>Tab reaches it; Enter and Space open the recommendation.</li>
+      <li>The focus ring shows on keyboard focus (<a href="../kit/guide/rules.html#r-7-3">rule 7.3</a>).</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/cooper-chip.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

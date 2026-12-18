@@ -1,0 +1,4 @@
+import{I as s}from"./patterns-collaboration-BTA4HSWO.js";import{I as n}from"./theme-light-Ezezzdva.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const l=s.find(e=>e.name==="CollaboratorRow"),u={title:"Pattern helpers/Collaboration/CollaboratorRow",component:n.CollaboratorRow,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** content-card-organism top slot [patterns] (12:8519)"}}}},o={name:"All variants & states",render:()=>l.render()};var r,t,a;o.parameters={...o.parameters,docs:{...(r=o.parameters)==null?void 0:r.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(a=(t=o.parameters)==null?void 0:t.docs)==null?void 0:a.source}}};const A=["AllVariants"];export{o as AllVariants,A as __namedExportsOrder,u as default};

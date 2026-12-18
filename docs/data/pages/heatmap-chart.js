@@ -12,7 +12,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.HeatmapChart, { title: 'Project risk by department and year', rows, columns, values, ...base, movable: false, ...extra }));
   return {
     name: 'Heatmap chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.HeatmapChart, { title: 'Project risk by department and year', rows, columns, values, ...base })),

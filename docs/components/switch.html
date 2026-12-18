@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="switch" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Switch</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 16, 2026 (kit 2.1.2)</span><span><code>IFS.Switch</code></span><span>Figma: switch-molecule</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.Switch</code></span><span>Figma: switch-molecule</span></div>
     <p class="d-lead">Turns a setting on or off, taking effect at once.</p>
     <div id="review-slot" data-component="Switch"></div>
   </header>
@@ -71,17 +71,39 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Label</b><br>Names the setting. Click it to flip the switch too.</span></li>
+        <li><span><b>Track</b><br>Filled when on, outlined when off (see States).</span></li>
+        <li><span><b>Knob</b><br>Sits at the end when on, at the start when off.</span></li>
+        <li><span><b>Description</b> (optional)<br>One line under the label on what it changes.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="d-list d-soft">
+      <li>The label names the setting in positive words: “Show forecasts”, not “Hide forecasts” (<a href="../kit/guide/rules.html#r-8-68">rule 8.68</a>).</li>
+      <li>Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
+<ul class="d-list d-soft">
+      <li>The label at the start and the switch at the end, the full width of its container, so switches line up.</li>
+      <li>Never side by side. Settings that belong together sit under one heading; see Grouping.</li>
+    </ul>
     <h3 id="grouping">Grouping</h3>
     <p class="d-soft">How to group switches, and how a group looks.</p>
     <ul class="d-list d-soft"><li>Each switch is its own setting that applies at once. Group switches only to show which settings belong together, such as a settings section.</li><li>The group has a heading above it that names the section, not a question.</li><li>Stack the switches, one per row, the full width of the group: the label at the start, the switch at the end, so the switches line up.</li><li>Never side by side.</li><li>Settings that only apply after a Save button: use checkboxes in a group instead.</li></ul>
     <h4>In the kit</h4>
     <p class="d-soft">There is no SwitchGroup in the kit: switches that belong together sit under one heading in a container with <code>role="group"</code> and <code>aria-labelledby</code> pointing at the heading.</p>
-    <h3 id="formatting">Formatting</h3>
-    <ul class="d-list d-soft"><li>The label names the setting in positive words: “Show forecasts”, not “Hide forecasts” (<a href="../kit/guide/rules.html#r-8-68">rule 8.68</a>).</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -102,8 +124,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>m</code></td><td>m (24px) | s (12px) (&quot;l&quot; accepted: the atom calls 24px &quot;L&quot;)</td></tr><tr><td><code>checked</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultChecked</code></td><td><code>false</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>checked, event</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>loading</code></td><td><code>false</code></td><td>(Figma Usage &quot;if it takes time, keep the switch in its new position and show the progress&quot;): the screen sets it right after onChange; the knob stays in the new position and shows the loader, aria-busy is set and clicks are ignored until it is false.</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label (omit for the bare atom)</td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>Figma &quot;Show text&quot;</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Switch</code></summary><div class="d-kitnotes"><p>Figma: switch-molecule (88:22668), using switch-atom (88:23960)</p><p>Props: children = label (omit for the bare atom), description (Figma &quot;Show text&quot;), size m (24px) | s (12px)</p><p>(&quot;l&quot; accepted: the atom calls 24px &quot;L&quot;), checked / defaultChecked / onChange(checked, event), disabled,</p><p>state hover|pressed|focus (gallery only). Renders a &lt;button role=&quot;switch&quot;&gt;.</p><p>loading (Figma Usage &quot;if it takes time, keep the switch in its new position and show the progress&quot;): the screen sets it</p><p>right after onChange; the knob stays in the new position and shows the loader, aria-busy is set and clicks are ignored until it is false.</p><p>Inside IFS.Form busy it ignores clicks.</p><pre class="d-code"><code>function Switch({ size = 'm', checked, defaultChecked = false, onChange, disabled, loading = false, children, description, state, className, style, id, onClick, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>m</code></td><td>m (24px) | s (12px) (&quot;l&quot; accepted: the atom calls 24px &quot;L&quot;)</td></tr><tr><td><code>checked</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>defaultChecked</code></td><td><code>false</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>checked, event</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>loading</code></td><td><code>false</code></td><td>: the screen sets it right after onChange; the knob stays in the new position and shows the loader, aria-busy is set and clicks are ignored until it is false.</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label (omit for the bare atom)</td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>Figma &quot;Show text&quot;</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">In api.md in the kit</span></td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.Switch</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function Switch({ size = 'm', checked, defaultChecked = false, onChange, disabled, loading = false, children, description, state, className, style, id, onClick, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -122,22 +147,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/switch.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

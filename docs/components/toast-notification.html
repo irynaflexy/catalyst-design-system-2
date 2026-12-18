@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="toast-notification" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,14 +38,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
     <h1>Toast notification</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.ToastNotification</code></span><span>Figma: snackbar-organism; renamed ToastNotification. IFS.Snackbar is a new</span></div>
-    <p class="d-lead">The toast notification: a message from someone else or the system, at the top end near the bell.</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.ToastNotification</code></span><span>Figma: snackbar-organism; renamed ToastNotification. IFS.Snackbar is a new</span></div>
+    <p class="d-lead">A notification from someone else or from the system: a title, one line of description when it helps, and up to two actions. It shows at the top end, near the notification bell.</p>
     <div id="review-slot" data-component="ToastNotification"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-spec-try><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-playground><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/surfaces-feedback-toastnotification--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Something done elsewhere or by someone else: their avatar and the title. When it closes it stays in the tray as a <a href="notification-card.html">NotificationCard</a>. Show it with <code>IFS.toast</code>.</li><li>A system message: a job’s progress, a finished optimization, an upload that failed after you moved on (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>).</li><li>While a panel, drawer, popover or Cooper window is open on the end side, the stack sits just to its start side, never on it.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>The result of the person’s own action (saved, removed, renamed, with Undo): use <a href="snackbar.html">Snackbar</a> (TOAST-P).</li><li>Something on the page that needs attention while the person views it: use <a href="inline-notification.html">InlineNotification</a>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Styles: default, warning and error. Warning and error add only the status icon before the title.</li><li>The title only: no details, place or time. The close icon button dismisses it.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Something another person did, such as an approval or a comment, shown with their avatar.</li>
+          <li>A message from the system: a job that finished, a long job still running, an upload that failed after the person moved on (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>).</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>The result of the person’s own action, such as saved or removed: use a <a href="snackbar.html">Snackbar</a>.</li>
+          <li>Something on the page that blocks the person or must not be missed: use an <a href="inline-notification.html">InlineNotification</a>.</li>
+          <li>The only copy of something important: a toast closes, so the page or the tray keeps it too (<a href="../kit/guide/rules.html#r-8-53">rule 8.53</a>).</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -65,19 +81,57 @@
     <h2 id="sizes">Sizes</h2>
     <p class="d-soft cp-na">One size: Toast notification has no <code>size</code> prop.</p>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<p class="d-soft cp-na">One state: it shows its message. Its buttons have the <a href="button.html#states">Button states</a>; hover and keyboard focus keep it open (see Accessibility).</p>
+  </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>The raised surface, 25rem wide at most, <code>--space-stack</code> padding.</span></li>
+        <li><span><b>Status icon or avatar</b> (optional)<br>The status icon of the warning and error styles, or the avatar of the person who did it. Default toasts have neither.</span></li>
+        <li><span><b>Title</b><br>What happened, on one or two lines. No place or time.</span></li>
+        <li><span><b>Description</b> (optional)<br>One line under the title, only when it helps.</span></li>
+        <li><span><b>Actions</b> (optional)<br>Up to two Secondary S buttons, under the text where the title starts. A progress toast has a progress bar and Cancel here.</span></li>
+        <li><span><b>Close</b><br>A ghost icon button named “Dismiss”.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Who, what, to what</b><span>“Alex Kim approved Project 1”. Count, what and where for a group: “4 comments on Project 1” (<a href="../kit/guide/rules.html#r-8-56">rule 8.56</a>).</span></li>
+      <li><b>Sentence case, no full stop in the title</b><span>The description is one short line (<a href="../kit/guide/rules.html#r-8-55">rule 8.55</a>).</span></li>
+      <li><b>No prefixes</b><span>The icon shows the tone; never “Error:” or “You have a new notification” (<a href="../kit/guide/rules.html#r-8-54">rule 8.54</a>).</span></li>
+      <li><b>Actions are verb + object</b><span>Secondary S, never Primary (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</span></li>
+      <li><b>Progress says what and how far</b><span>“Importing 1,240 projects…” with the count or % on the bar (<a href="../kit/guide/rules.html#r-8-23">rule 8.23</a>).</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <ul class="d-list d-soft"><li>Past tense, short: “Scenario deleted”. One or two actions at most.</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>Top end of the window, near the notification bell: one page margin in, below the header.</li>
+      <li>Toasts stack 8 apart, newest on top. At most 3 show; older ones fold into a “+n more” button at the bottom of the stack.</li>
+      <li>With a panel, drawer, popover or Cooper window open on the end side, the stack sits just to its start side, never on it.</li>
+      <li>Warning and error toasts stay until closed. Others close on their own; the timing is under Accessibility.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
-<p class="d-soft">Toast notification has close neighbours. Find the line that fits.</p>
-    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">News the user didn't cause (approved, finished).</td><td data-label="Use">Notification (<a href="card.html">Card kind=&quot;notification&quot;</a> in the tray) + a live <b>ToastNotification</b> with the person's avatar</td></tr></tbody></table></div>
+<p class="d-soft">Ask in order and use the first that fits (<a href="../kit/guide/rules.html#r-8-52">rule 8.52</a>).</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When the message is</th><th scope="col">Use</th></tr></thead><tbody>
+      <tr><td data-label="When the message is">The result of the person’s own action, just now.</td><td data-label="Use"><a href="snackbar.html">Snackbar</a></td></tr>
+      <tr><td data-label="When the message is">About the page being viewed, and it blocks the person or must not be missed.</td><td data-label="Use"><a href="inline-notification.html">InlineNotification</a></td></tr>
+      <tr class="cp-compare__self"><td data-label="When the message is">From someone else or the system, or something that happened elsewhere.</td><td data-label="Use"><b>ToastNotification</b></td></tr>
+      <tr><td data-label="When the message is">A lasting state of one object.</td><td data-label="Use"><a href="indicator.html">Indicator</a> or <a href="status.html">Status</a></td></tr>
+    </tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -88,13 +142,29 @@
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
-    <p class="d-soft">The code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p><div data-spec-code><p class="d-softer">The code loads with JavaScript.</p></div>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>ToastNotification</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'ToastNotification', render: () =&gt; &lt;&gt;
+  &lt;Row label=&quot;from the system (title + action)&quot;&gt;&lt;ToastNotification title=&quot;Optimization completed&quot; primaryAction={{ label: 'View results' }} /&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;someone else’s event (avatar)&quot;&gt;&lt;ToastNotification avatar={{ initials: 'MC', name: 'Mia Chen' }} title=&quot;Mia Chen approved Substation 12 rebuild&quot; /&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;status warning&quot;&gt;&lt;ToastNotification status=&quot;warning&quot; title=&quot;Item can’t be added here&quot; /&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;status error&quot;&gt;&lt;ToastNotification status=&quot;error&quot; title=&quot;Upload failed&quot; primaryAction={{ label: 'Try again' }} /&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;progress + onCancel (F-5 B)&quot;&gt;&lt;ToastNotification title=&quot;Re-scoring 1,621 investments…&quot; progress={{ value: 40 }} onCancel={() =&gt; {}} onClose={() =&gt; {}} /&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;progress valueText&quot;&gt;&lt;ToastNotification title=&quot;Importing spend forecasts…&quot; progress={{ value: 42, valueText: '520 of 1,240' }} onCancel={() =&gt; {}} onClose={() =&gt; {}} /&gt;&lt;/Row&gt;
+  &lt;Live&gt;&lt;Button type=&quot;primary&quot; onClick={() =&gt; IFS.toast({ avatar: { initials: 'MC', name: 'Mia Chen' }, title: 'Mia Chen invited you to Substation 12 rebuild' })}&gt;Show a toast notification&lt;/Button&gt;&lt;/Live&gt;
+  &lt;Live&gt;&lt;Button type=&quot;secondary&quot; onClick={() =&gt; ['Couldn’t save the spend forecast', 'Couldn’t save the cost range', 'Value model is out of date', 'Couldn’t save the risk notes', 'Two alternatives have no timing']
+    .forEach((title, i) =&gt; IFS.toast({ status: i === 2 || i === 4 ? 'warning' : 'error', title }))}&gt;Show 5 toasts (3 show, “+2 more”, F-4 A)&lt;/Button&gt;&lt;/Live&gt;
+  &lt;Live&gt;&lt;Button type=&quot;secondary&quot; onClick={() =&gt; { let v = 0; const id = IFS.toast({ title: 'Re-scoring 1,621 investments…', progress: { value: 0 }, onCancel: () =&gt; clearInterval(t) });
+    const t = setInterval(() =&gt; { v += 10; if (v &gt;= 100) { clearInterval(t); IFS.toast.dismiss(id); IFS.toast({ title: '1,621 investments re-scored' }); } else IFS.toast.update(id, { progress: { value: v } }); }, 600); }}&gt;Start a progress toast (F-5 B)&lt;/Button&gt;&lt;/Live&gt;
+&lt;/&gt; });</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>Label/M/medium; no place or time</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>one body line, only when it helps (was title only); it starts under the title.</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props (someone else's event, size m, 32)</td></tr><tr><td><code>status</code></td><td><span class="d-softer">—</span></td><td>warning|error (the status icon, 16, before the text, default none, no bar or glow: option A, muted)</td></tr><tr><td><code>secondaryAction</code></td><td><span class="d-softer">—</span></td><td>= { label, onClick } (both Secondary S since a notification never adds a Primary, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, add iconLeft, e.g. Undo → 'arrow-back-up')</td></tr><tr><td><code>primaryAction</code></td><td><span class="d-softer">—</span></td><td>{ label, onClick } (both Secondary S since a notification never adds a Primary, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, add iconLeft, e.g. Undo → 'arrow-back-up')</td></tr><tr><td><code>progress</code></td><td><span class="d-softer">—</span></td><td>{ value 0–100, valueText (e.g. &quot;520 of 1,240&quot;, replaces the %), indeterminate } draws the kit ProgressBar under the text (its accessible name is the title, announced politely at 25 / 50 / 75 / 100 %)</td></tr><tr><td><code>onCancel</code></td><td><span class="d-softer">—</span></td><td>adds a Secondary S &quot;Cancel&quot; (cancelLabel) before any other action.</td></tr><tr><td><code>cancelLabel</code></td><td><code>Cancel</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td>(the close icon-button, &quot;Dismiss&quot;, showClose=false hides it). children = one body line, only when it helps (was title only); it starts under the title.</td></tr><tr><td><code>showClose</code></td><td><code>true</code></td><td>false hides it</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ToastNotification</code></summary><div class="d-kitnotes"><p>Figma: snackbar-organism (3795:29459); renamed ToastNotification. IFS.Snackbar is a new, separate component since TOAST-P</p><p>(one line, bottom centre, below); called with toast props it still renders this.</p><p>The toast notification (TOAST-P): a message from the system (a title, e.g. &quot;Optimization completed&quot;, an optional action)</p><p>or something done elsewhere or by someone else (avatar + title, when it closes by itself it stays in the tray as a NotificationCard).</p><p>Props: title (Label/M/medium, no place or time), avatar = Avatar props (someone else's event, size m, 32),</p><p>status warning|error (the status icon, 16, before the text, default none, no bar or glow: option A, muted),</p><p>secondaryAction / primaryAction = { label, onClick } (both Secondary S since a notification never adds a Primary, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>;</p><p>add iconLeft, e.g. Undo → 'arrow-back-up'),</p><p>onClose (the close icon-button, &quot;Dismiss&quot;, showClose=false hides it). children = one body line, only when it helps (was title only); it starts under the title.</p><p>Progress toast (F-5 B, <a href="../kit/guide/rules.html#r-8-23">rule 8.23</a>: what is running and how far): title = what is running (&quot;Re-scoring 1,621 investments…&quot;),</p><p>progress = { value 0–100, valueText (e.g. &quot;520 of 1,240&quot;, replaces the %), indeterminate } draws the kit ProgressBar under the text</p><p>(its accessible name is the title, announced politely at 25 / 50 / 75 / 100 %), onCancel adds a Secondary S &quot;Cancel&quot; (cancelLabel) before</p><p>any other action. Through IFS.toast it stays until the job ends (the page closes it or shows the result toast) or the user closes it;</p><p>IFS.toast.update(id, { progress }) moves the bar.</p><p>Use IFS.toast({...same props, duration}) to show one top-end, beside (never on) an open end-side panel, drawer, popover or Cooper window (timing: <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>). The ToastNotification has no live role of its own: the</p><p>message reaches screen readers through IFS.announce (the always-present live regions, <a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>), so it is never read twice or missed.</p><pre class="d-code"><code>function ToastNotification({ title, children, avatar, status: s, secondaryAction, primaryAction, progress, onCancel, cancelLabel = 'Cancel', onClose, showClose = true, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>Label/M/medium; no place or time</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>one body line, only when it helps (was title only); it starts under the title.</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props (someone else's event, size m, 32)</td></tr><tr><td><code>status</code></td><td><span class="d-softer">—</span></td><td>warning|error (the status icon, 16, before the text, default none, no bar or glow: option A, muted)</td></tr><tr><td><code>secondaryAction</code></td><td><span class="d-softer">—</span></td><td>= { label, onClick } (both Secondary S since a notification never adds a Primary, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, add iconLeft, e.g. Undo → 'arrow-back-up')</td></tr><tr><td><code>primaryAction</code></td><td><span class="d-softer">—</span></td><td>{ label, onClick } (both Secondary S since a notification never adds a Primary, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, add iconLeft, e.g. Undo → 'arrow-back-up')</td></tr><tr><td><code>progress</code></td><td><span class="d-softer">—</span></td><td>{ value 0–100, valueText (e.g. &quot;520 of 1,240&quot;, replaces the %), indeterminate } draws the kit ProgressBar under the text (its accessible name is the title, announced politely at 25 / 50 / 75 / 100 %)</td></tr><tr><td><code>onCancel</code></td><td><span class="d-softer">—</span></td><td>adds a Secondary S &quot;Cancel&quot; (cancelLabel) before any other action.</td></tr><tr><td><code>cancelLabel</code></td><td><code>Cancel</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td>(the close icon-button, &quot;Dismiss&quot;, showClose=false hides it). children = one body line, only when it helps (was title only); it starts under the title.</td></tr><tr><td><code>showClose</code></td><td><code>true</code></td><td>false hides it</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.ToastNotification</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function ToastNotification({ title, children, avatar, status: s, secondaryAction, primaryAction, progress, onCancel, cancelLabel = 'Cancel', onClose, showClose = true, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -107,28 +177,28 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>With an action it stays at least 10 seconds, then until the next command; without one about 5 seconds. Hover and focus hold it (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>).</li><li>It reaches screen readers through the kit’s live regions, so it is read once (<a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>).</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-9-19">Rule 9.19</a> Status messages</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>With an action it stays at least 10 seconds, then until the next command; without one about 5 seconds. Hover and focus hold it (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>).</li><li>It reaches screen readers through the kit’s live regions, so it is read once (<a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/toast-notification.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

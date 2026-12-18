@@ -1,4 +1,4 @@
-/* ZoomSlider page spec (Dec 11): the zoom control in the Explore bottom sheet. Real kit only. */
+/* ZoomSlider page spec (Dec 11; Dec 17: deprecated, a short page that points to MapToolbar). Real kit only. */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;

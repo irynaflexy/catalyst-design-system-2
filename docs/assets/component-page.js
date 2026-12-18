@@ -68,6 +68,105 @@
   const gEntry = gp && ((window.CATALYST_GALLERY || {})[gp.dataset.gallery] || [])[+gp.dataset.index];
   if (gEntry) { gp.innerHTML = ''; draw(gp, h(GalleryPlay, { entry: gEntry, name: gp.dataset.name })); }
 
+  /* ---------- Try it controls from the rows (owner Dec 17: every page lets you try each variant, size and state) ----------
+     Each row draws the real kit; Try it finds the component's element in the picked rows, merges what each row changes
+     (variant, then size, then state) into the Try it example, and draws that. A row drawn some other way shows on its own. */
+  const KIT = new Set(Object.values(IFS).filter(v => typeof v === 'function' || (v && typeof v === 'object' && v.$$typeof)));
+  const firstKit = (n, depth) => {
+    if (!n || typeof n !== 'object' || (depth || 0) > 12) return null;
+    if (Array.isArray(n)) { for (const c of n) { const f = firstKit(c, (depth || 0) + 1); if (f) return f; } return null; }
+    if (KIT.has(n.type)) return n.type;
+    return n.props ? firstKit(n.props.children, (depth || 0) + 1) : null;
+  };
+  // the page's component; a page named after a part (Radio → RadioGroup) uses the first kit component in its example
+  const hasType = (n, t, d) => { if (!n || typeof n !== 'object' || (d || 0) > 12) return false; if (Array.isArray(n)) return n.some(c => hasType(c, t, (d || 0) + 1)); return n.type === t || (n.props ? hasType(n.props.children, t, (d || 0) + 1) : false); };
+  let target = IFS[S.name];
+  try { const ex = S.try && S.try.render(); if (ex && !(target && hasType(ex, target))) target = firstKit(ex) || target; } catch (e) { /* keep */ }
+  const findEl = (n, depth) => {
+    if (!n || typeof n !== 'object' || (depth || 0) > 12) return null;
+    if (Array.isArray(n)) { for (const c of n) { const f = findEl(c, (depth || 0) + 1); if (f) return f; } return null; }
+    if (n.type === target) return n;
+    return n.props ? findEl(n.props.children, (depth || 0) + 1) : null;
+  };
+  const swapEl = (n, props) => {
+    if (!n || typeof n !== 'object') return n;
+    if (Array.isArray(n)) return n.map(c => swapEl(c, props));
+    if (n.type === target) return h(target, Object.assign({ key: n.key }, props));
+    if (!n.props || n.props.children == null) return n;
+    return React.cloneElement(n, null, ...[].concat(swapEl(n.props.children, props)));
+  };
+  const same = (a, b) => { if (typeof a === 'function' || typeof b === 'function') return a === b || (typeof a === 'function' && typeof b === 'function'); try { return JSON.stringify(a) === JSON.stringify(b); } catch (e) { return a === b; } };
+  const safe = f => { try { return f(); } catch (e) { return null; } };
+  const GROUPS = [['variants', 'Variant'], ['sizes', 'Size'], ['states', 'State']];
+  const tryGroups = () => {
+    if (!S.try || !S.rows) return [];
+    // no kit component to merge into (a page's own example): each pick shows that row as it is
+    const base = target ? findEl(safe(S.try.render)) : null;
+    return GROUPS.map(([k, label]) => {
+      const rows = (S.rows[k] || []).filter(r => r.render);
+      if (rows.length < 2) return null;
+      const opts = rows.map((r, i) => {
+        const el = base ? findEl(safe(r.render)) : null;
+        const delta = {};
+        if (el) for (const [pk, pv] of Object.entries(el.props)) if (pk !== 'key' && !same(pv, base.props[pk])) delta[pk] = pv;
+        return { value: String(i), label: r.name, row: r, el, delta };
+      });
+      // the row the example already is: no change from it, else Default / Rest / M, else the first
+      const quiet = opts.find(o => o.el && !Object.keys(o.delta).length) || opts.find(o => /^(default|rest|m|medium)$/i.test(o.label)) || opts[0];
+      return { k, label, opts, start: quiet.value };
+    }).filter(Boolean);
+  };
+  const attrName = c => (c.match(/^\s*([\w-]+)/) || [])[1];
+  const tryCode = (picked) => {
+    let code = S.try.code || '';
+    picked.forEach(o => {
+      if (!o.row.code || o.start) return;
+      const n = attrName(o.row.code);
+      if (n && !/[\[{(…]/.test(n)) code = code.replace(new RegExp('\\s' + n + '(=("[^"]*"|\\{[^}]*\\}))?(?=[\\s/>])'), '');
+      code = code.replace(/(<IFS\.\w+)/, '$1 ' + o.row.code);
+    });
+    return code;
+  };
+
+  /* ---------- An open list that stays put (owner Dec 17) ----------
+     A row drawn open (defaultOpen) keeps its list right under its own field, never flipped above it, hidden while the field is
+     scrolled out of view, and opens again if a click elsewhere closed it: the open look never moves or disappears. */
+  function StayOpen({ children }) {
+    const ref = React.useRef(null);
+    const [k, setK] = React.useState(0);
+    React.useEffect(() => {
+      let raf = 0, reopen = 0, alive = true, seenOpen = false;
+      const tick = () => {
+        if (!alive) return;
+        const root = ref.current;
+        const trig = root && (root.querySelector('[aria-expanded="true"]') || root.querySelector('[aria-expanded]'));
+        if (trig && trig.getAttribute('aria-expanded') === 'true') seenOpen = true;
+        if (trig) {
+          const id = trig.getAttribute('aria-controls');
+          const list = id && document.getElementById(id);
+          const fl = list && list.closest('.ifs-floating');
+          if (fl) {
+            const r = (trig.closest('.ifs-field, .ifs-select, .ifs-combobox, .ifs-date-picker') || trig).getBoundingClientRect();
+            const box = root.closest('.cp-row__visual, .cp-play__stage') || root;
+            const b = box.getBoundingClientRect();
+            fl.dataset.pinned = '';
+            fl.style.setProperty('--pin-top', (r.bottom + 4) + 'px');
+            fl.toggleAttribute('data-pin-hidden', r.bottom < 56 || r.bottom > window.innerHeight || b.bottom < 56);
+          } else if (seenOpen && trig.getAttribute('aria-expanded') === 'false' && !reopen) {
+            reopen = setTimeout(() => { reopen = 0; if (alive) setK(x => x + 1); }, 500);
+          }
+        }
+      };
+      // a timer, not animation frames: frames stop in a hidden pane; one resize makes the kit place a list it has not placed yet
+      raf = setInterval(tick, 60); setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
+      const onScroll = () => tick(); window.addEventListener('scroll', onScroll, true);
+      return () => { alive = false; clearInterval(raf); clearTimeout(reopen); window.removeEventListener('scroll', onScroll, true); };
+    }, [k]);
+    return h('div', { ref, className: 'cp-stay-open' }, h(React.Fragment, { key: k }, children));
+  }
+  const opensList = r => { try { return /defaultOpen\s*:\s*true/.test(String(r.render)); } catch (e) { return false; } };
+  const rowPic = r => opensList(r) ? h(StayOpen, null, r.render()) : r.render();
+
   /* ---------- playground ---------- */
   function Playground() {
     const P = S.playground;
@@ -80,18 +179,42 @@
     const code = P.code(v);
     const darkStage = React.useRef(null);
     React.useEffect(() => { tokensFrom(darkStage.current); }, []);
+    // owner Dec 17: every Try it lets you pick each state too; a playground without a State control gets one from the State rows
+    const stG = React.useMemo(() => {
+      const rows = ((S.rows || {}).states || []).filter(r => r.render);
+      if (rows.length < 2 || /^(Button|LinkButton|SplitButton|MenuButton)$/.test(S.name) || P.controls.some(c => /state/i.test(c.label))) return null;
+      const els = rows.map(r => findEl(safe(r.render)));
+      const si = Math.max(0, rows.findIndex(r => /^(rest|default|enabled|closed|idle)$/i.test(r.name)));
+      const opts = rows.map((r, i) => { const delta = {}; const el = els[i], b = els[si];
+        if (el && b) for (const [k, val] of Object.entries(el.props)) if (k !== 'key' && !same(val, b.props[k])) delta[k] = val;
+        if (el && b) for (const k of Object.keys(b.props)) if (!(k in el.props) && k !== 'key' && k !== 'children') delta[k] = undefined;
+        return { value: String(i), label: r.name, row: r, el, delta }; });
+      return { opts, start: String(si) };
+    }, []);
+    const [st, setSt] = React.useState(stG ? stG.start : null);
+    const stPick = stG && st !== stG.start ? stG.opts.find(o => o.value === st) : null;
+    const drawn = () => {
+      const out = P.render(v, onAction);
+      if (!stPick) return out;
+      if (!stPick.el || !findEl(out)) return stPick.row.render();
+      return swapEl(out, Object.assign({}, findEl(out).props, stPick.delta));
+    };
     return h('div', { className: 'cp-play' },
       h('div', { className: 'cp-play__controls' },
         seg.map(c => h('div', { key: c.prop, className: 'cp-play__control' },
           h('span', { className: 'cp-label', id: 'pg-' + c.prop }, c.label),
           h(IFS.SegmentedControl, { size: 's', value: v[c.prop], 'aria-labelledby': 'pg-' + c.prop,
             onChange: val => set(c.prop, val), options: c.options }))),
+        stG ? h('div', { className: 'cp-play__control' }, h('span', { className: 'cp-label', id: 'pg-state' }, 'State'),
+          stG.opts.length <= 5 && stG.opts.every(o => o.label.length <= 14)
+            ? h(IFS.SegmentedControl, { size: 's', value: st, 'aria-labelledby': 'pg-state', onChange: x => setSt(String(x)), options: stG.opts.map(o => ({ value: o.value, label: o.label })) })
+            : h('div', { className: 'cp-play__select' }, h(IFS.Select, { clearable: false, value: st, 'aria-labelledby': 'pg-state', onChange: x => setSt(String(x)), options: stG.opts.map(o => ({ value: o.value, label: o.label })) }))) : null,
         h('div', { className: 'cp-play__switches' }, sw.map(c => h(IFS.Switch, { key: c.prop, checked: !!v[c.prop], onChange: val => set(c.prop, !!val) }, c.label)))),
       h('div', { className: 'cp-play__pair' }, [['dark', 'Dark'], ['light', 'Light']].map(([t, label]) =>
         h('div', { key: t, className: 'cp-play__col' },
           h('span', { className: 'cp-label' }, label),
           h('div', { ref: t === 'dark' ? darkStage : null, className: 'cp-stage cp-play__stage', 'data-theme': t, 'data-sample': '', role: 'region', 'aria-label': `${S.name} playground, ${label}` },
-            h(Boundary, null, P.render(v, onAction)))))),
+            h(Boundary, { key: JSON.stringify(v) + st }, drawn()))))),
       h('div', { className: 'cp-play__foot' },
         h('div', { className: 'cp-play__code' }, h('code', null, code), h(window.DOCS.CopyButton, { text: code, label: 'Copy code' })),
         h('span', { className: 'cp-play__log', 'aria-hidden': 'true' }, log)));
@@ -102,14 +225,34 @@
   /* ---------- Try it without controls (Dec 11): one example, Dark and Light side by side, with its code ---------- */
   function TryPair() {
     const darkStage = React.useRef(null);
+    const groups = React.useMemo(tryGroups, []);
+    const [pick, setPick] = React.useState(() => Object.fromEntries(groups.map(g => [g.k, g.start])));
+    const [last, setLast] = React.useState(null);
     React.useEffect(() => { tokensFrom(darkStage.current); }, []);
-    const code = S.try.code || '';
+    const picked = groups.map(g => Object.assign({}, g.opts.find(o => o.value === pick[g.k]), { start: pick[g.k] === g.start }));
+    const lone = picked.find(o => !o.start && !o.el);
+    const drawn = () => {
+      if (!groups.length || picked.every(o => o.start)) return S.try.render();
+      if (lone) { const l = picked.find(o => o.row === (last || lone.row)) || lone; return rowPic(l.row); }
+      const tree = S.try.render();
+      const base = findEl(tree);
+      if (!base) return tree;
+      const props = Object.assign({}, base.props, ...picked.filter(o => !o.start).map(o => o.delta));
+      const out = swapEl(tree, props);
+      return props.defaultOpen ? h(StayOpen, null, out) : out;
+    };
+    const code = groups.length ? (lone ? (lone.row.code ? (S.try.code || '').replace(/(<IFS\.\w+)/, '$1 ' + lone.row.code) : S.try.code || '') : tryCode(picked)) : (S.try.code || '');
     return h('div', { className: 'cp-play' },
+      groups.length ? h('div', { className: 'cp-play__controls' }, groups.map(g => h('div', { key: g.k, className: 'cp-play__control' },
+        h('span', { className: 'cp-label', id: 'tp-' + g.k }, g.label),
+        g.opts.length <= 5 && g.opts.every(o => o.label.length <= 14)
+          ? h(IFS.SegmentedControl, { size: 's', value: pick[g.k], 'aria-labelledby': 'tp-' + g.k, onChange: v => { setPick(o => ({ ...o, [g.k]: String(v) })); setLast(g.opts.find(o => o.value === String(v)).row); }, options: g.opts.map(o => ({ value: o.value, label: o.label })) })
+          : h('div', { className: 'cp-play__select' }, h(IFS.Select, { clearable: false, value: pick[g.k], 'aria-labelledby': 'tp-' + g.k, onChange: v => { setPick(o => ({ ...o, [g.k]: String(v) })); setLast(g.opts.find(o => o.value === String(v)).row); }, options: g.opts.map(o => ({ value: o.value, label: o.label })) }))))) : null,
       h('div', { className: 'cp-play__pair' + (S.try.wide ? ' cp-play__pair--stacked' : '') }, THEMES.map(([t, label]) =>
         h('div', { key: t, className: 'cp-play__col' },
           h('span', { className: 'cp-label' }, label),
           h('div', { ref: t === 'dark' ? darkStage : null, className: 'cp-stage cp-play__stage', 'data-theme': t, 'data-sample': '', role: 'region', 'aria-label': `${S.name} example, ${label}` },
-            h(Boundary, null, S.try.render()))))),
+            h(Boundary, { key: JSON.stringify(pick) }, drawn()))))),
       code ? h('div', { className: 'cp-play__foot' }, h('div', { className: 'cp-play__code' }, h('code', null, code), h(window.DOCS.CopyButton, { text: code, label: 'Copy code' }))) : null);
   }
   const tp = document.querySelector('[data-spec-try]');
@@ -134,7 +277,7 @@
     if (!r) return;
     draw(host, h('div', { className: 'cp-rows' + (S.rowsWide ? ' cp-rows--wide' : '') }, h('div', { className: 'cp-row' },
       ...rowParts(
-        h('div', { className: 'cp-row__visual', 'data-sample': '' }, h(Boundary, null, r.render())),
+        h('div', { className: 'cp-row__visual', 'data-sample': '' }, h(Boundary, null, rowPic(r))),
         h('div', { className: 'cp-row__text' },
           h('span', { className: 'cp-row__name' }, r.name || host.dataset.specPart, r.code ? ' ' : null, r.code ? h('code', null, r.code) : null),
           r.text ? h('p', null, r.text) : null)))));
@@ -145,7 +288,7 @@
     const rows = (S.rows || {})[host.dataset.specRows] || [];
     draw(host, h('div', { className: 'cp-rows' + (S.rowsWide ? ' cp-rows--wide' : '') }, rows.map(r => h('div', { key: r.name, className: 'cp-row' },
       ...rowParts(
-        h('div', { className: 'cp-row__visual', 'data-sample': '', inert: host.dataset.specRows === 'states' ? '' : undefined }, h(Boundary, null, r.render())),
+        h('div', { className: 'cp-row__visual', 'data-sample': '', inert: host.dataset.specRows === 'states' ? '' : undefined }, h(Boundary, null, rowPic(r))),
         h('div', { className: 'cp-row__text' },
           h('span', { className: 'cp-row__name' }, r.name, r.code ? ' ' : null, r.code ? h('code', null, r.code) : null),
           r.text ? h('p', null, r.text) : null))))));

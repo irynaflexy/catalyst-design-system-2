@@ -34,5 +34,20 @@ window.CATALYST_PAGE = (function () {
         { name: 'Loading', code: 'type="loading"', text: 'The person is still loading.', render: () => h(I.Avatar, { type: 'loading' }) },
       ],
     },
+    // Dec 17: pinned anatomy (initials, status, face), drawn at XL
+    anatomy: {
+      render: () => av({ size: 'xl', status: 'online', tooltip: false }),
+      parts: [
+        { selector: '.ifs-avatar__base', at: 'start' },
+        { selector: '.ifs-avatar__name' },
+        { selector: '.ifs-avatar__status', below: true },
+      ],
+    },
+    dd: [
+      { kind: 'do', cap: 'One size in a list', why: 'Rows line up and read as one list.', render: () => h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-200)' } }, ['Alex Kim', 'Sam Lee', 'Jordan Patel'].map(n => h('div', { key: n, style: { display: 'flex', alignItems: 'center', gap: 'var(--space-200)' } }, h(I.Avatar, { name: n, type: 'auto', tooltip: false }), h('span', null, n)))) },
+      { kind: 'dont', cap: 'Mixed sizes side by side', why: 'Different sizes suggest a rank that is not there.', render: () => h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-200)' } }, [['Alex Kim', 'l'], ['Sam Lee', 's'], ['Jordan Patel', 'm']].map(([n, z]) => h('div', { key: n, style: { display: 'flex', alignItems: 'center', gap: 'var(--space-200)' } }, h(I.Avatar, { name: n, type: 'auto', size: z, tooltip: false }), h('span', null, n)))) },
+      { kind: 'do', cap: 'Several people: one AvatarGroup', why: 'It keeps a fixed width and lists the rest under “+N”.', render: () => h(I.AvatarGroup, { label: 'Project team', people: ['Alex Kim', 'Sam Lee', 'Jordan Patel', 'Taylor Brooks', 'Morgan Chen', 'Riley Davis'].map(name => ({ name, type: 'auto' })) }) },
+      { kind: 'dont', cap: 'A row of separate avatars', why: 'A loose row grows with the team and has no “and N more”.', render: () => h('div', { style: { display: 'flex', gap: 'var(--space-100)' } }, ['Alex Kim', 'Sam Lee', 'Jordan Patel', 'Taylor Brooks', 'Morgan Chen', 'Riley Davis'].map(n => h(I.Avatar, { key: n, name: n, type: 'auto' }))) },
+    ],
   };
 })();

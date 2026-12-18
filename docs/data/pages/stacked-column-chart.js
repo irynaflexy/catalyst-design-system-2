@@ -21,7 +21,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.StackedColumnChart, { title: 'Spend by category', data: spend, series, format: axis, tooltipFormat: full, movable: false, ...extra }));
   return {
     name: 'Stacked column chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.StackedColumnChart, { title: 'Spend by category', data: spend, series, format: axis, tooltipFormat: full })),

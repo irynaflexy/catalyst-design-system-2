@@ -9,6 +9,14 @@ window.CATALYST_PAGE = (function () {
       render: () => h(I.DataVizIndicator, { type: 'selected' }),
       code: '<IFS.DataVizIndicator type="selected" />',
     },
+    anatomy: {
+      render: () => h(I.DataVizIndicator, { type: 'selected' }),
+      parts: [{ selector: '.ifs-dv-indicator' }],
+    },
+    dd: [
+      { kind: 'do', cap: 'A legend swatch for a key dot', why: 'LegendSwatch with shape="dot" names the series beside its colour.', render: () => h(I.LegendSwatch, { shape: 'dot', color: 1, label: 'Series 1' }) },
+      { kind: 'dont', cap: 'The indicator as a key dot', why: 'Deprecated, and its colour stands alone without a name.', render: () => h(I.DataVizIndicator, { color: 1 }) },
+    ],
     rows: {
       variants: [
         { name: 'Point', code: 'type="default"', text: 'A data point on a line or scatter. The default.', render: () => h(I.DataVizIndicator) },

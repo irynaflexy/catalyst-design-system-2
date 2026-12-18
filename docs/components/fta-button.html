@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="fta-button" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#cooper">9 · Cooper (AI)</a></div>
     <h1>FTA button</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.FtaButton</code></span><span>Figma: FTA button — the Cooper FAB.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Draft: works and can be used, but its design review is still to come, so it may change.">Draft</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.FtaButton</code></span><span>Figma: FTA button — the Cooper FAB.</span></div>
     <p class="d-lead">The Cooper button: opens Cooper from the bottom of every screen.</p>
     <div id="review-slot" data-component="FtaButton"></div>
   </header>
@@ -55,7 +55,22 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Open Cooper.</li><li>The Cooper FAB. The orb alone, with no glass circle around it, on every surface (<code>stroke</code> now defaults to false, the 48 target and focus ring stay). Hides while the chat is open (Cooper rule 3). Its label is &quot;Ask Cooper&quot; (was &quot;Cooper&quot;): the accessible name, and the tooltip &quot;Ask Cooper&quot; with the shortcut (Ctrl+. / ⌘.); the assistant itself stays &quot;Cooper&quot;. With <code>indicator</code> its name adds &quot;, new insight&quot;; on a black bar its tooltip is grey (<code>tooltipColor</code>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Look: white dots on the orb in both themes; a thin purple glow at rest (<code>--color-cooper-fab-shadow</code>, purple 300 in both themes). On hover, soft white, purple and copper light turns slowly inside the orb and a blurred copper + purple aurora turns behind it (<code>--color-cooper-orb-light*</code>, <code>--color-cooper-aurora-*</code>, softer in Light). Still at rest; no motion with reduced motion.</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>Opening Cooper: the one Cooper button of the screen, at the bottom end.</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>A quick question for Cooper: use a <a href="prompt-button.html">Prompt button</a> next to it.</li>
+          <li>Handing one task to Cooper from a form or card: use a <a href="button.html#variants">Cooper button</a> (<code>type="cooper"</code>).</li>
+          <li>A recommendation on something on the screen: use a <a href="cooper-chip.html">Cooper chip</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -71,12 +86,34 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Target</b><br>48 across, with the focus ring on its edge, whatever the orb’s size.</span></li>
+        <li><span><b>Orb</b><br>The Cooper sphere with white dots, and a thin purple glow (<code>--color-cooper-fab-shadow</code>).</span></li>
+        <li><span><b>New insight dot</b> (optional)<br>Cooper has something new (<code>indicator</code>).</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">Drawn twice its size here.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>The label is “Ask Cooper”</b><span>The button names its action; the assistant stays “Cooper”. The tooltip shows it with the shortcut.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>The bottom end corner of the screen (<a href="../kit/guide/rules.html#r-3-20">rule 3.20</a>).</li>
+      <li>Inside an entity it sits in the context bar; on a page with no entity and on the map it floats there with two prompts (see <a href="cooper-float.html">Cooper float</a>) (<a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>).</li>
+      <li>It hides while the Cooper chat is open: the chat opens from its spot.</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -113,8 +150,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>stroke</code></td><td><code>false /* owner Dec 15 (ORB-1): the orb alone</code></td><td>Figma Stroke: true = 48px glass ring for non-black surfaces; false = bare 32px sphere for black footers/bottom sheets</td></tr><tr><td><code>no glass circle around it; stroke</code></td><td><code>true still draws it */</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>indicator</code></td><td><code>true</code></td><td>Show indicator</td></tr><tr><td><code>label</code></td><td><code>Ask Cooper</code></td><td>(tooltip + accessible name, default &quot;Ask Cooper&quot;, the assistant stays &quot;Cooper&quot;, was &quot;Cooper&quot;, Figma tooltip &quot;{label}&quot; with a hotkey)</td></tr><tr><td><code>hotkey</code></td><td><code>IFS.cooperHotkey</code></td><td>default IFS.cooperHotkey: Ctrl+. or ⌘. by platform; Figma's &quot;/&quot; moved to search, <a href="../kit/guide/rules.html#r-9-18">rule 9.18</a></td></tr><tr><td><code>tooltip</code></td><td><code>true</code></td><td>+ accessible name; default &quot;Ask Cooper&quot;, owner the button names its action, the assistant stays &quot;Cooper&quot;; was &quot;Cooper&quot;; Figma tooltip &quot;{label}&quot; with a hotkey</td></tr><tr><td><code>tooltipColor</code></td><td><span class="d-softer">—</span></td><td>&quot;grey&quot; on a black surface (the bar's orb passes it).</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.FtaButton</code></summary><div class="d-kitnotes"><p>Figma: FTA button (67:4758) — the Cooper FAB.</p><p>Props: stroke (Figma Stroke: true = 48px glass ring for non-black surfaces, false = bare 32px sphere for black footers/bottom sheets),</p><p>indicator (Show indicator), label (tooltip + accessible name, default &quot;Ask Cooper&quot;, the assistant stays &quot;Cooper&quot;, was &quot;Cooper&quot;, Figma tooltip &quot;{label}&quot; with a hotkey), hotkey (default IFS.cooperHotkey: Ctrl+. or</p><p>⌘. by platform; Figma's &quot;/&quot; moved to search, <a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>), state hover|pressed|focus (gallery),</p><p>disabled, onClick. The FAB hides while Cooper chat is open (one entry point).</p><p>AC-10 (Figma refresh): with <code>indicator</code> the accessible name adds &quot;, new insight&quot; (the dot alone is not read); the tooltip stays plain.</p><p>tooltipColor: &quot;grey&quot; on a black surface (the bar's orb passes it).</p><pre class="d-code"><code>function FtaButton({ stroke = false, indicator = true, label = 'Ask Cooper', hotkey = IFS.cooperHotkey, tooltip = true, tooltipColor, state, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>stroke</code></td><td><code>false</code></td><td>Figma Stroke: true = 48px glass ring for non-black surfaces; false = bare 32px sphere for black footers/bottom sheets</td></tr><tr><td><code>no glass circle around it; stroke</code></td><td><code>true still draws it */</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>indicator</code></td><td><code>true</code></td><td>Show indicator</td></tr><tr><td><code>label</code></td><td><code>Ask Cooper</code></td><td><span class="d-softer">In api.md in the kit</span></td></tr><tr><td><code>hotkey</code></td><td><code>IFS.cooperHotkey</code></td><td>default IFS.cooperHotkey: Ctrl+. or ⌘. by platform; Figma's &quot;/&quot; moved to search, <a href="../kit/guide/rules.html#r-9-18">rule 9.18</a></td></tr><tr><td><code>tooltip</code></td><td><code>true</code></td><td>+ accessible name; default &quot;Ask Cooper&quot;; the button names its action, the assistant stays &quot;Cooper&quot;; was &quot;Cooper&quot;; Figma tooltip &quot;{label}&quot; with a hotkey</td></tr><tr><td><code>tooltipColor</code></td><td><span class="d-softer">—</span></td><td>&quot;grey&quot; on a black surface (the bar's orb passes it).</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.FtaButton</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function FtaButton({ stroke = false, indicator = true, label = 'Ask Cooper', hotkey = IFS.cooperHotkey, tooltip = true, tooltipColor, state, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -127,29 +167,35 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>⌘. by platform; Figma's &quot;/&quot; moved to search, <a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>), state hover|pressed|focus (gallery),</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>Its name is “Ask Cooper” (<code>label</code>); with the new insight dot, “, new insight” is added, since the dot alone isn’t read.</li>
+      <li>The tooltip shows the name and the shortcut: Ctrl+. on Windows, ⌘. on Mac. The shortcut works anywhere (<a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>).</li>
+      <li>The hover motion stops with reduced motion.</li>
+      <li>The focus ring shows on keyboard focus (<a href="../kit/guide/rules.html#r-7-3">rule 7.3</a>).</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/fta-button.js"></script>
-<script src="../assets/button-family.js?v=202612172354"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/button-family.js?v=202612180514"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

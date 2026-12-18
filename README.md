@@ -5,20 +5,20 @@
 > match the design, and to make prototypes. Don't load it in a product or ship its code: build in your own stack and
 > match what it shows.
 
-The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts from the IFS Design System Figma library (`atgUmwcA1AE5sjFoWBT7ar`); where a decision differs, the kit wins, new components come only when decided, and each difference is recorded in [guide/figma-differences.md](guide/figma-differences.md) (rule 11.5). With user-selectable density and a type and spacing scale set against best-in-class design systems. Current version: **2.1.2**. Releases follow [guide/release.md](guide/release.md) (SemVer from 2.1.0).
+The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts from the IFS Design System Figma library (`atgUmwcA1AE5sjFoWBT7ar`); where a decision differs, the kit wins, new components come only when decided, and each difference is recorded in [guide/figma-differences.md](guide/figma-differences.md) (rule 11.5). With user-selectable density and a type and spacing scale set against best-in-class design systems. Current version: **2.1.3**. Releases follow [guide/release.md](guide/release.md) (SemVer from 2.1.0).
 
 ## Use it (as a reference and for prototypes)
 
 | What | Where |
 |---|---|
 | Prototype bundle (exposes `window.IFS` and `window.Catalyst`) | `dist/ifs-ds.js`, `dist/ifs-ds.css` |
-| Over the CDN, pinned (a prototype that must not change) | `https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.1.2/dist/ifs-ds.js` (and `.css`) |
+| Over the CDN, pinned (a prototype that must not change) | `https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.1.3/dist/ifs-ds.js` (and `.css`) |
 | Over the CDN, latest build (GitHub Pages on `main`; prototypes only, it changes with every merge) | `https://shinyc01.github.io/catalyst-design-system-2/dist/ifs-ds.js` (and `.css`) |
 | Prototype starter | `template.html` |
 | Storybook (every component, density switch in the toolbar) | https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/ |
 | Demo: six Catalyst screens, Display settings under User settings in the initials menu | https://shinyc01.github.io/catalyst-design-system-2/demo/ |
 
-**Start here (2.1.2).** 1. Read [guide/rules.md](guide/rules.md), then [guide/components.md](guide/components.md) and [guide/words.md](guide/words.md): they say what each screen should do. 2. For the exact look, see each component in Storybook and its props, sizes and states in [dist/api.md](dist/api.md); every value is a token in [dist/tokens.txt](dist/tokens.txt). 3. To make a clickable prototype, copy `template.html` (pin the tag URL above if it must not change; [guide/release.md](guide/release.md)).
+**Start here (2.1.3).** 1. Read [guide/rules.md](guide/rules.md), then [guide/components.md](guide/components.md) and [guide/words.md](guide/words.md): they say what each screen should do. 2. For the exact look, see each component in Storybook and its props, sizes and states in [dist/api.md](dist/api.md); every value is a token in [dist/tokens.txt](dist/tokens.txt). 3. To make a clickable prototype, copy `template.html` (pin the tag URL above if it must not change; [guide/release.md](guide/release.md)).
 
 Every component is `IFS.<Name>` (for example `IFS.Button`, `IFS.DataTable`); `IFS.format` formats numbers, money and dates; `IFS.Stack` / `IFS.Inline` lay out screens.
 
@@ -226,6 +226,11 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
   - **Floating surfaces over light content** (S1-SOLID, owner Dec 17): mark light content with `data-light-content`; popovers, menus, select lists, tooltips, floating bars and drawers and snackbars inside it or opened from it take the solid twin (core 150) with no blur, glass stays over the page; `className="ifs-solid"` for any other portaled surface; the SourceCard image is marked (rule 4.2).
   - **Deprecated** (until 3.0, each warns once): `SystemConfidence`, `TraceReport`, `ReadinessEvaluation` → `ReadinessPanel`; toast-shaped `Snackbar` props / `IFS.snackbar` options render a toast notification; `WidgetsDrawer` → `WidgetsPanel`; `ReadinessPanel variant="change" type="drawer"` → the docked panel (DRAWER-STD).
   - **Fixed**: canvas focus under a panel no longer scrolls the canvas (P-19); a screen's `onPointerDown` no longer turns off drag-to-pan (P-20); a vertical tool group's tooltips open beside the buttons (P-21); Cooper's avatar once on a Cooper thread (P-11); a table that scrolls sideways is a tab stop (P-14); the Tabs measuring copy no longer makes narrow pages scroll sideways; `InvestmentValueImpact` defaults use the word list and a true minus; the Collaborators panel stays inside a 375 window (P-12) and its open access list paints above the next rows on a solid surface (P-15).
+- **2.1.3** (Dec 18, 2026): the owner's Dec 18 decisions and the pattern team's component review (PR #47).
+  - **Changed**: `Modal` takes the floating surface, as Drawer and Popover; the compact Approval chain table puts each note full size under the person (the row grows); `KeywordSearch` `filterPanel` opens the FilterPanel from the filter button, aligned to its end; the Light Cooper chat bubble and message input show; `ContextBar` shows at most two prompts, as `CooperFloat`.
+  - **Cards**: the Home item is the default `Card` with `rank`, `badge` and `metrics` (`row` = the thin one-line version); `HomeRowList` / `HomeRowCard` (`kind="home-row"`) and `VersionCard` (`kind="version"`) are legacy and work until 3.0.
+  - **Charts**: hover never outlines a mark; the other marks dim on every chart (the heatmap now dims too) and labels on dimmed slices, tiles and cells fade; bar and waterfall values dim with their bars; values never sit under a reference or target line; Bar chart item and Vertical bar chart item hover; `Sankey` `showFit` is opt-in.
+  - **From the component review (PR #47)**: timeline entries never overlap (the time wraps, names truncate); the sidebar node card's drag handle is at the start; `CanvasBackground` `fixed` for still examples; `CooperFloat` at most two prompts; the speaking control resumes with a play icon and its wave moves; Role filter and Role select lists grow to their longest role.
 - **2.1.1** (Dec 15–16): the owner's Dec 15 answers and the Dec 16 review (component groups 9–12, the pattern team's proposals F-1…F-31, the first pattern pull requests; numbered 2.1.1 by the owner's choice).
   - **Added (Dec 16)**
     - Toasts: at most 3 at once, older ones fold into "+n more" (F-4); a progress toast with `progress`, Cancel and `IFS.toast.update` (F-5).

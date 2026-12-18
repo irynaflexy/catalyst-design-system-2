@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="canvas-columns" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,8 +38,8 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">3 · Navigation</a></div>
     <h1>Canvas columns</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.CanvasColumns</code></span><span>Figma: canvas-header — column strip under the entity header on map views</span></div>
-    <p class="d-lead">The column labels above a canvas board, one per column.</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.CanvasColumns</code></span><span>Figma: canvas-header — column strip under the entity header on map views</span></div>
+    <p class="d-lead">The strip of column headings across the top of a node canvas, one per column, with the zoom ruler under them.</p>
     <div id="review-slot" data-component="CanvasColumns"></div>
   </header>
 
@@ -55,7 +55,23 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Column header strip across a node canvas (one heading per column), placed under the <a href="entity-header.html">EntityHeader</a> on map views. Renamed from <a href="canvas-columns.html#canvas-header">CanvasHeader</a>; <a href="canvas-columns.html#canvas-header">CanvasHeader</a> is an alias until 3.0 (warns once). Each column label is a heading (<code>headingLevel</code>, default 2); a cut name gets the kit Tooltip and is focusable while cut; the strip sticks to the top of its scrolling area.</li></ul></div></div>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>A node canvas laid out in columns, to name each column.</li>
+          <li>Under the <a href="entity-header.html">EntityHeader</a> of a canvas page (<a href="../kit/guide/rules.html#r-12-2">rule 12.2</a>).</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>The header of a page: use <a href="page-header.html">PageHeader</a> or <a href="entity-header.html">EntityHeader</a>.</li>
+          <li>Column headings of a table: the <a href="table.html">Table</a> has its own.</li>
+          <li>A mini-map of the canvas: not in the design system (<a href="../kit/guide/rules.html#r-14-16">rule 14.16</a>).</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -67,25 +83,66 @@
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-    <p class="d-soft cp-na">No interactive states: it only shows content.</p>
+    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft">Canvas columns is built from these parts. Each is part of it and is never placed on its own.</p>
-    <h3 id="canvas-column">CanvasColumn</h3>
-    <p class="d-soft">One column label in the canvas header. In the kit as <code>IFS.CanvasColumn</code>.</p>
-    <div data-spec-part="CanvasColumn"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
-    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>action</code></td><td><span class="d-softer">—</span></td><td>{ icon, label, onClick }.</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>(is the column open?) + onExpandedChange(next).</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td>next</td></tr><tr><td><code>level</code></td><td><span class="d-softer">—</span></td><td>node's own Expand stays. <code>action</code> still takes any other single button.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+<div class="cp-anat cp-anat--field" style="grid-template-columns: minmax(0, 1fr)">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Strip</b><br>Runs across the canvas on its own surface and sticks to the top while the canvas scrolls.</span></li>
+        <li><span><b>Column heading</b><br>The column’s name. It is a heading, so screen readers can jump between columns.</span></li>
+        <li><span><b>Column button</b> (optional)<br>One button on a heading: Expand or Collapse on a column that folds, or another single action.</span></li>
+        <li><span><b>Ruler</b> (optional)<br>The zoom ruler under the headings. On by default.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Short nouns</b><span>A few words that name what the column holds.</span></li>
+      <li><b>Sentence case</b><span>Only the first word and names take a capital; no full stop (<a href="../kit/guide/rules.html#r-8-17">rule 8.17</a>).</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="cp-format">
+      <li><b>Under the entity header</b><span>At the top of the canvas, under the <a href="entity-header.html">EntityHeader</a>, as wide as the canvas (<a href="../kit/guide/rules.html#r-12-2">rule 12.2</a>).</span></li>
+      <li><b>Lined up with the columns</b><span>One heading per column, each over its column of nodes.</span></li>
+      <li><b>Stays at the top</b><span>It sticks to the top of the scrolling area while the canvas scrolls down.</span></li>
+      <li><b>The button in one place</b><span>A column’s Expand or Collapse button is always in the same place on its heading.</span></li>
+    </ul>
+    <p class="d-soft">The whole canvas is on the <a href="../patterns/canvas.html">Canvas pattern</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">The header of one entity’s page, above the canvas.</td><td data-label="Use"><a href="entity-header.html">EntityHeader</a></td></tr>
+        <tr><td data-label="When">Headings of a table’s columns.</td><td data-label="Use"><a href="table.html">Table</a></td></tr>
+        <tr class="cp-compare__self" aria-current="page"><td data-label="When">Names for the columns of a node canvas.</td><td data-label="Use"><b>CanvasColumns</b> <span class="cp-compare__here">This page</span></td></tr>
+      </tbody>
+    </table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="entity-header.html">EntityHeader</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-12-2">12.2</a> Never stack <code>EntityHeader</code> above <code>PageHeader</code></li></ul></div></div>
+<div class="cp-related">
+      <div><h3>Components</h3><ul>
+        <li><a href="entity-header.html">EntityHeader</a></li><li><a href="app-shell.html">AppShell</a></li><li><a href="button.html#icon-only">IconButton</a> (the column button)</li>
+      </ul></div>
+      <div><h3>Patterns</h3><ul>
+        <li><a href="../patterns/canvas.html">Canvas</a></li><li><a href="../patterns/page-headers.html">Page headers</a></li>
+      </ul></div>
+      <div><h3>Rules</h3><ul>
+        <li><a href="../kit/guide/rules.html#r-12-2">12.2</a> Never stack EntityHeader above PageHeader</li><li><a href="../kit/guide/rules.html#r-3-21">3.21</a> Map and canvas views</li><li><a href="../kit/guide/rules.html#r-14-16">14.16</a> Not in the design system</li>
+      </ul></div>
+    </div>
   </section>
   </div>
 
@@ -97,8 +154,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>columns</code></td><td><span class="d-softer">—</span></td><td>(array of labels) or children (CanvasColumn elements, Figma &quot;columns&quot; slot)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>CanvasColumn elements; Figma &quot;columns&quot; slot</td></tr><tr><td><code>ruler</code></td><td><code>true</code></td><td>default true</td></tr><tr><td><code>headingLevel</code></td><td><code>2</code></td><td>NV-11, default 2</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.CanvasColumns</code></summary><div class="d-kitnotes"><p>Figma: canvas-header (1440:5321) — column strip under the entity header on map views, plus the zoom ruler.</p><p>CanvasColumns (was CanvasHeader, which stays an alias until 3.0 and warns once: it is not a page header).</p><p>Props: columns (array of labels) or children (CanvasColumn elements, Figma &quot;columns&quot; slot), ruler (default true), headingLevel (default 2).</p><p>NV-13 (Figma refresh): the strip sticks to the top of its scrolling area (it has its own surface).</p><pre class="d-code"><code>function CanvasColumns({ columns, children, ruler = true, headingLevel = 2, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>columns</code></td><td><span class="d-softer">—</span></td><td>(array of labels) or children</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>CanvasColumn elements; Figma &quot;columns&quot; slot</td></tr><tr><td><code>ruler</code></td><td><code>true</code></td><td>default true</td></tr><tr><td><code>headingLevel</code></td><td><code>2</code></td><td>NV-11, default 2</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    <details class="d-code-more" id="canvas-column"><summary>Props of <code>IFS.CanvasColumn</code> (CanvasColumn)</summary><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>action</code></td><td><span class="d-softer">—</span></td><td>{ icon, label, onClick }.</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>(is the column open?) + onExpandedChange(next).</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td>next</td></tr><tr><td><code>level</code></td><td><span class="d-softer">—</span></td><td>node's own Expand stays. <code>action</code> still takes any other single button.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div></details>
+    <details class="d-code-more"><summary>Signature of <code>IFS.CanvasColumns</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function CanvasColumns({ columns, children, ruler = true, headingLevel = 2, className, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="old-names">
@@ -107,7 +167,6 @@
     <h3 id="canvas-header">CanvasHeader (old name)</h3>
     <p class="d-soft"><code>CanvasHeader</code> is the old name of <code>CanvasColumns</code> (2.0.12): an alias until 3.0.</p>
     <div data-spec-part="CanvasHeader"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
     
   </section>
 
@@ -120,28 +179,33 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+<ul class="d-list d-soft">
+      <li>Each column name is a heading (<code>headingLevel</code>, 2 by default), so screen reader users can move from column to column.</li>
+      <li>A cut name shows the kit tooltip with the full name on hover and focus, and takes focus only while it is cut.</li>
+      <li>The Expand or Collapse button names its column, “Expand Column 1”, and says whether it is open (<code>aria-expanded</code>).</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/canvas-columns.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

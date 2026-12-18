@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="bar-chart-item" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -38,8 +38,8 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#legacy">7 · Data visualisation</a></div>
     <h1>Bar chart item</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.BarChartItem</code></span><span>Figma: bar-chart-item (Patterns copy 12:107849). One filled segment of a bar chart.</span></div>
-    <p class="d-lead">A labelled horizontal bar row, used to compare values in cards.</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span><code>IFS.BarChartItem</code></span><span>Figma: bar-chart-item (Patterns copy 12:107849). One filled segment of a bar chart.</span></div>
+    <p class="d-lead">One filled segment of a bar, with its value label. Legacy: kept to match existing screens.</p>
     <div id="review-slot" data-component="BarChartItem"></div>
   </header>
 
@@ -55,7 +55,22 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules under Related.</p>
+<p class="d-soft">Legacy. Kept only to match an existing screen that uses it. A new screen uses a <a href="bar-chart.html">Bar chart</a>, or a <a href="stacked-column-chart.html">Stacked column chart</a> with <code>horizontal</code> for 100 % bars.</p>
+    <div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list d-soft">
+      <li>Matching an existing screen that shows its values as a row of bar segments.</li>
+    </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list d-soft">
+      <li>A new screen comparing values: use a <a href="bar-chart.html">Bar chart</a>.</li>
+      <li>Shares of a whole as one bar: use a <a href="stacked-column-chart.html">Stacked column chart</a> with <code>horizontal</code>.</li>
+    </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -67,16 +82,48 @@
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-    <div data-spec-rows="states"><p class="d-softer">The examples load with JavaScript.</p></div>
+<p class="d-soft cp-na">One state: it only shows a value.</p>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Label</b><br>The value or share, in white or black ink by contrast with the fill. Dropped, never cut, when it does not fit.</span></li>
+        <li><span><b>Segment</b><br>The fill, in a categorical slot or a data-viz colour token; its width follows the value.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<p class="d-soft">The same as the <a href="../foundations/dataviz.html#do-and-dont">Data visualisation foundation’s do and don’t</a>. For bar chart items:</p>
+    <ul class="d-list d-soft">
+      <li>One measure takes slot 1; a colour per segment only for a meaning or one highlight.</li>
+      <li>When a label is dropped, keep the value visible elsewhere: the table view or a line of values under the row (<a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>).</li>
+    </ul>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>Label</b><span>The value or the share, such as “52%” or “$48.6M”.</span></li>
+      <li><b>Label ink</b><span>White or black, whichever has the higher contrast on the fill (<a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>).</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<p class="d-soft">Only inside the bar row of the existing screen it matches. A new screen places a chart in its own <a href="data-viz-card.html#placement">chart card</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">A new screen comparing values</td><td data-label="Use"><a href="bar-chart.html">Bar chart</a></td></tr>
+        <tr><td data-label="When">Shares of a whole as one 100 % bar</td><td data-label="Use"><a href="stacked-column-chart.html">Stacked column chart</a>, <code>horizontal</code></td></tr>
+        <tr class="cp-compare__self" aria-current="page"><td data-label="When">Matching an existing screen</td><td data-label="Use"><b>Bar chart item</b> <span class="cp-compare__here">This page</span></td></tr>
+      </tbody>
+    </table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -92,8 +139,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>color</code></td><td><code>1</code></td><td>1–12 (the categorical slot, a colour per bar only for meaning or one highlight)</td></tr><tr><td><code>fill</code></td><td><span class="d-softer">—</span></td><td>a data-viz colour token — overrides color; the label ink is measured on it either way, owner Dec 11</td></tr><tr><td><code>number</code></td><td><code>true</code></td><td>Figma bool, show the label, default true</td></tr><tr><td><code>children</code></td><td><code>40%</code></td><td>label (default &quot;40%&quot;).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.BarChartItem</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: bar-chart-item (Patterns copy 12:107849). One filled segment of a bar chart.</p><p>Props: color 1–12 (the categorical slot, a colour per bar only for meaning or one highlight), fill (a data-viz</p><p>colour token — overrides color; the label ink is measured on it either way, owner), number (Figma bool, show the label, default true), children = label (default &quot;40%&quot;).</p><p>A label that doesn't fit its segment is dropped, never cut (<a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>, <a href="../kit/guide/rules.html#r-2-12">rule 2.12</a>): it stays for screen readers, and</p><p>the screen keeps the value visible elsewhere: the chart's table view, or a <code>.ifs-bar-values</code> line under the row, which shows in a narrow</p><p>content area (a <code>title</code> alone is mouse only). A segment with no label shown drops its padding too (.ifs-bar-item--bare), so</p><p>widths follow the data. The fit is checked against the padded room (--bar-pad), so dropping the padding never flips it back.</p><pre class="d-code"><code>function BarChartItem({ color = 1, fill, number = true, children = '40%', className, style, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>color</code></td><td><code>1</code></td><td>1–12 (the categorical slot, a colour per bar only for meaning or one highlight)</td></tr><tr><td><code>fill</code></td><td><span class="d-softer">—</span></td><td>a data-viz colour token — overrides color; the label ink is measured on it either way</td></tr><tr><td><code>number</code></td><td><code>true</code></td><td>Figma bool, show the label, default true</td></tr><tr><td><code>children</code></td><td><code>40%</code></td><td>label (default &quot;40%&quot;)</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    
+    
+    
+    <details class="d-code-more"><summary>Signature of <code>IFS.BarChartItem</code></summary><div class="d-kitnotes"><pre class="d-code"><code>function BarChartItem({ color = 1, fill, number = true, children = '40%', state, className, style, ...rest })</code></pre><p class="d-soft">Every prop with the kit's own notes: <a href="../kit/api.md">api.md</a> in the kit.</p></div></details>
   </section>
 
 
@@ -112,22 +162,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/bar-chart-item.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>

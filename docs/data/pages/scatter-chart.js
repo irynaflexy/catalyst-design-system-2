@@ -16,7 +16,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.ScatterChart, { title: 'Cost vs benefit by project', data: one, ...base, movable: false, ...extra }));
   return {
     name: 'Scatter chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.ScatterChart, { title: 'Cost vs benefit by project', data: pts, series, ...base })),
@@ -27,6 +26,7 @@ window.CATALYST_PAGE = (function () {
         { name: 'One series', code: 'no series', text: 'Every point in one colour.', render: () => mini() },
         { name: 'Two series', code: 'series={[approved, proposed]}', text: 'Each group of points in its own colour, with a legend.', render: () => mini({ data: pts, series }) },
         { name: 'With peer medians', code: 'xReference yReference', text: 'Dashed lines at the portfolio median of each axis.', render: () => mini({ xReference: 8e6, yReference: 30, referenceLabel: 'Portfolio median' }) },
+        { name: 'Bubble', code: 'bubble', text: 'A third measure as the bubble size, with a size key. It was the bubble chart.', render: () => mini({ bubble: true, sizeLabel: 'Budget', data: one.map((d, i) => ({ ...d, size: [120, 340, 210, 560, 410, 720, 300, 450, 380, 600][i] })) }) },
       ],
       states: [
         { name: 'Loading', code: 'state="loading"', text: 'A skeleton holds the plot while the data loads.', render: () => mini({ state: 'loading' }) },

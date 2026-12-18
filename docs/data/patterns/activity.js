@@ -1,5 +1,7 @@
-/* Activity pattern showcase (Dec 17, owner): a record's history, approvals and compare, in every kind and state, with no app around it.
-   Generic content (a project's budget versions), part names for controls. Every visual is the real kit (IFS.*); drawn by assets/component-page.js.
+/* Activity pattern page (Dec 17 night, the component page layout; model: cooper.js). rows (variants / states): a record's history,
+   approvals and compare, drawn live with the real kit by assets/component-page.js; generic content (a project's budget versions).
+   page: the words (read by tools/gen-pages.mjs in Node, plain data) plus the anatomy and do / don't pictures (assets/pattern-page.js).
+   Catalyst-specific content only in inContext.
    The panel is drawn in flow (layout="static"); on a screen it is docked in AppShell's panel slot (layout="docked"). */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
@@ -77,29 +79,103 @@ window.CATALYST_PAGE = (function () {
   };
   const full = node => h('div', { style: { inlineSize: '100%' } }, node);
 
+  // In context: open the Activity panel from the title ▾ › Activity, as people do.
+  const OPEN_PANEL = "const t = document.querySelector('.ifs-page-header__menu'); t && t.click(); await new Promise(r => setTimeout(r, 500)); const m = [...document.querySelectorAll('[role=menuitem]')].find(x => /^\\s*Activity/.test(x.textContent)); m && m.click(); await new Promise(r => setTimeout(r, 1200));";
+
+  const PAGE = {
+    overview: 'A record’s history: its saved versions, its approval chain, and what people can do with an older version. The same history shows in a docked panel and on the record’s Activity tab.',
+    when: [
+      'Records that keep versions: people check what changed, who changed it and who approved it.',
+      'Going back to an older version: open it, compare it, or restore it as a new draft.',
+      'The approval history of a record, display-only.',
+    ],
+    whenNot: [
+      'Messages about the whole product: use [Notifications](notifications.html).',
+      'Comments on one item: use [Comments](comments.html).',
+      'The approval chain people act on, with Remind and notes: use [Workflow](workflow.html).',
+    ],
+    variantsIntro: 'The docked panel and its two views, the same history on a page, and Compare.',
+    statesIntro: 'A version opened up, search, rename and empty records.',
+    states: [
+      '**Read-only version:** a version opened from the history says “Read-only” in its status; Restore is the way to change it.',
+      '**Active or archived record:** read-only; Download stays.',
+    ],
+    anatomy: {
+      render: () => panel({ defaultExpanded: ['v3'] }, 600),
+      edge: '.ifs-activity-panel',
+      marks: ['.ifs-activity-panel__close', '.ifs-segmented', '.ifs-activity-panel__search', '.ifs-version__head', '.ifs-version__activity'],
+      parts: [
+        { name: 'Header', text: '“Activity” and ✕.' },
+        { name: 'View switch', text: 'Version history | Approval chain, only when the record has both.' },
+        { name: 'Cooper search', text: 'Filters the list in place: the same list with fewer items, not a chat answer.' },
+        { name: 'Version', text: 'Title and Current badge, the change note, who and when. ⋮ holds Compare, Duplicate, Rename and Restore.' },
+        { name: 'Activity log', text: 'One row per event: the person or Cooper, the event type, role and time.' },
+      ],
+    },
+    steps: [
+      '**Open the panel.** The title ▾ in the record’s header › Activity, or ⋮ › Activity on a library row. The page shrinks beside it.',
+      '**Open a version.** Click the card or its name: it opens read-only, with no question first.',
+      '**See what happened.** The caret on a version opens its activity log, newest first.',
+      '**Compare.** ⋮ › Compare: an older version against the current one; the current one against the one before.',
+      '**Rename.** ⋮ › Rename turns the name into a field. Enter saves, Esc cancels; a snackbar offers Undo.',
+      '**Restore or duplicate.** Restore asks first, then makes a new draft that goes through approval again. Duplicate makes a new record. The history never changes.',
+    ],
+    dd: [
+      { kind: 'do', cap: 'Open a version straight away on click.', why: 'Opening changes nothing, so it needs no question (rule 8.24).' },
+      { kind: 'dont', cap: 'Ask “Open Version 2?” first.', why: 'A question before a safe action only slows people down.' },
+      { kind: 'do', cap: 'Ask before Restore, then make a new draft.', why: 'The history stays true and the draft goes through approval again.' },
+      { kind: 'dont', cap: 'Restore a version in place.', why: 'It rewrites what happened and skips approval.' },
+      { kind: 'do', cap: 'Hide the view switch when a record has no approval chain.', why: 'The panel opens straight on its history.',
+        render: () => panel({ approvals: undefined }, 380) },
+      { kind: 'dont', cap: 'Show an Approval chain view that can never fill up.', why: 'An empty view people can’t change is noise.',
+        render: () => panel({ approvals: [], defaultView: 'approvals' }, 380) },
+      { kind: 'do', cap: 'Keep the approval chain here display-only.', why: 'It is history: who approved and when (rule 14.9).',
+        render: () => pageCol(h(I.ApprovalChain, { steps: STEPS.slice(0, 3) })) },
+      { kind: 'dont', cap: 'Add Remind or Approve to it.', why: 'People act on the chain in the approval flow ([Workflow](workflow.html)).' },
+    ],
+    writing: [
+      'Version names say what changed (“Contingency raised”), not “New version”.',
+      'Change notes are one sentence in the past tense: “Raised the contingency from 5% to 8%.”',
+      'Times are relative up to a week (“3 hours ago”), then the date; the exact time is in the tooltip.',
+      'Restore and Duplicate say what they made: “Version 2 restored as a new draft”.',
+    ],
+    placement: [
+      'The panel docks at the end of the page, 380 wide and full height under the header; the content shrinks beside it (rule 3.18).',
+      'One panel on the end side at a time: opening Activity closes the panel that was open.',
+      'On the Activity tab the timeline column is at most 640 wide.',
+      '**Narrow screens:** below 1024 the panel sits over the end of the content, never wider than the content area. Library tables scroll sideways inside their card (rule 3.22).',
+    ],
+    inContext: [
+      { id: 'panel', view: 'framework-fy27', title: 'The Activity panel on a record', cap: 'Docked at the end: the record shrinks beside it.', alt: 'A Catalyst strategy framework with the Activity panel docked at the end, showing its version history.', run: OPEN_PANEL },
+      { id: 'version', view: 'framework-fy27/v3', title: 'An older version, read-only', cap: 'Opened from the history: the status says Read-only, and Restore is the way back.', alt: 'A Catalyst strategy framework opened at an older version, marked read-only, with a Restore button.' },
+      { id: 'timeline', view: 'timeline', title: 'The Activity tab', cap: 'The same history on the page, in a readable column.', alt: 'A Catalyst investment’s Activity tab: the version history as a timeline in a column.' },
+      { id: 'compare', view: 'compare-fy27', title: 'Compare with a baseline', cap: 'A version against an earlier one: the changes first, then how the money flows.', alt: 'A Catalyst compare screen: a baseline picker, stat cards with changes and a flow chart.' },
+    ],
+    related: {
+      patterns: ['workflow', 'comments', 'notifications', 'documents', 'tables'],
+      components: ['ActivityPanel', 'VersionEntry', 'Timeline', 'ApprovalChain', 'CompareHeader', 'CompareDropdown', 'CompareView', 'SegmentedControl', 'EntityHeader'],
+      later: ['Load more for long logs', 'Field-level differences inside a version', 'Export the activity log', 'Compare for every kind of record'],
+    },
+    a11y: [
+      'The title ▾ and the row ⋮ › Activity are buttons; Esc and ✕ close the panel.',
+      'On each version the title is the one button that opens it (“Open Version 3 (read-only)”); the caret and ⋮ are their own tab stops and show on focus, not only on hover.',
+      'Times are `<time>` elements; the exact date is in a tooltip that keyboard focus opens too.',
+      'States have words, never colour alone: approved, awaiting, rejected, “Read-only”.',
+      'Known gap: opening the panel from the ▾ leaves focus on the ▾ (rule 9.17).',
+    ],
+  };
+
   return {
     name: 'Activity',
     rowsWide: true,
     rows: {
-      types: [
-        { name: 'Activity panel', code: '<IFS.ActivityPanel layout="docked" versions={versions} approvals={approvals} />  // drawn here with layout="static"', text: 'A record’s history in a push panel beside the content: Version history and Approval chain behind the switch, with a Cooper search.',
+      variants: [
+        { name: 'Activity panel', code: '<IFS.ActivityPanel layout="docked" versions={versions} approvals={approvals} />  // drawn here with layout="static"', text: 'A record’s history in a docked panel: the page shrinks beside it. Version history and Approval chain behind the switch, with a Cooper search.',
           render: () => panel({}) },
-        { name: 'Version log open', code: 'defaultExpanded={["v3"]}', text: 'The caret on a version opens everything that happened in it, newest first; ⋮ holds Compare, Duplicate, Rename and Restore.',
-          render: () => panel({ defaultExpanded: ['v3'] }) },
-        { name: 'Activity log filtered', code: 'defaultQuery="Show comments only"', text: 'The search filters the list in place, by person, type, date or what changed: the same list with fewer items, not a chat answer.',
-          render: () => panel({ defaultQuery: 'Show comments only' }) },
-        { name: 'No search results', code: 'defaultQuery="Pricing"', text: 'Nothing matches: it says so and suggests questions that do.',
-          render: () => panel({ defaultQuery: 'Pricing' }) },
-        { name: 'Renaming a version', code: 'defaultRename={{ id, value, error }}', text: 'The name turns into a field in place; a name that already exists keeps it open with the reason.',
-          render: () => panel({ defaultRename: { id: 'v2', value: 'Version 3', error: 'A version with this name already exists' } }) },
-        { name: 'Approval chain', code: 'defaultView="approvals"', text: 'Who approves, in order: approved, awaiting and not started, with dates. Display only.',
+        { name: 'Approval chain view', code: 'defaultView="approvals"', text: 'Who approves, in order: approved, awaiting and not started, with dates. Display only.',
           render: () => panel({ defaultView: 'approvals' }) },
         { name: 'Version history only', code: 'approvals={undefined}', text: 'A record with no approval chain opens straight on its history, with no switch.',
           render: () => panel({ approvals: undefined }) },
-        { name: 'Empty', code: 'defaultVersions={[]} · approvals={[]}', text: 'A new record: “No versions yet” and, before it is sent for approval, “No approval chain yet”. No search on an empty view.',
-          render: () => h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-600)' } },
-            h('div', { key: 'a' }, panel({ defaultVersions: [], approvals: undefined }, 300)),
-            h('div', { key: 'b' }, panel({ approvals: [], defaultView: 'approvals' }, 300))) },
         { name: 'Activity on a page', code: '<IFS.Timeline items={items} />', text: 'The same log on the record’s Activity tab: one row per event with person or Cooper, the event type, role and time.',
           render: () => pageCol(h(I.Timeline, { items: LOG })) },
         { name: 'Approval chain on a page', code: '<IFS.ApprovalChain steps={steps} />', text: 'The approval chain on the page, with each reviewer’s state; a rejection shows the reviewer’s comment.',
@@ -111,6 +187,21 @@ window.CATALYST_PAGE = (function () {
         { name: 'Compare view', code: '<IFS.CompareView groups={baselines} defaultValue="v2" stats={stats} sankey={sankey} />', text: 'The version against its baseline: stat cards with the change, then how the budget flows from area to project.',
           render: () => full(h(I.CompareView, { groups: GROUPS, defaultValue: 'v2', stats: STATS, sankey: SANKEY, height: 340, onChange: noop })) },
       ],
+      states: [
+        { name: 'Version log open', code: 'defaultExpanded={["v3"]}', text: 'The caret on a version opens everything that happened in it, newest first; ⋮ holds Compare, Duplicate, Rename and Restore.',
+          render: () => panel({ defaultExpanded: ['v3'] }) },
+        { name: 'Activity log filtered', code: 'defaultQuery="Show comments only"', text: 'The search filters the list in place, by person, type, date or what changed: the same list with fewer items, not a chat answer.',
+          render: () => panel({ defaultQuery: 'Show comments only' }) },
+        { name: 'No search results', code: 'defaultQuery="Pricing"', text: 'Nothing matches: it says so and suggests questions that do.',
+          render: () => panel({ defaultQuery: 'Pricing' }) },
+        { name: 'Renaming a version', code: 'defaultRename={{ id, value, error }}', text: 'The name turns into a field in place; a name that already exists keeps it open with the reason.',
+          render: () => panel({ defaultRename: { id: 'v2', value: 'Version 3', error: 'A version with this name already exists' } }) },
+        { name: 'Empty', code: 'defaultVersions={[]} · approvals={[]}', text: 'A new record: “No versions yet” and, before it is sent for approval, “No approval chain yet”. No search on an empty view.',
+          render: () => h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-600)' } },
+            h('div', { key: 'a' }, panel({ defaultVersions: [], approvals: undefined }, 300)),
+            h('div', { key: 'b' }, panel({ approvals: [], defaultView: 'approvals' }, 300))) },
+      ],
     },
+    page: PAGE,
   };
 })();

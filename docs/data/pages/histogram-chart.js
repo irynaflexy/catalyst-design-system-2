@@ -12,7 +12,6 @@ window.CATALYST_PAGE = (function () {
   const mini = extra => row(h(I.ColumnChart, { bins: 10, title: 'Project duration in months', values: ages, binWidth: 10, ...base, movable: false, ...extra }));
   return {
     name: 'Histogram chart',
-    rowsWide: true,
     try: {
       wide: true,
       render: () => fill(h(I.ColumnChart, { bins: 10, title: 'Project duration in months', values: ages, binWidth: 5, ...base })),

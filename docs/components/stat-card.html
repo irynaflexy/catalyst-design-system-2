@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /share -->
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612172354">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612172354">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612172354">
+<link rel="stylesheet" href="../assets/light.css?v=202612180514">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612180514">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612180514">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612172354">
-<link rel="stylesheet" href="../assets/components.css?v=202612172354">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612172354">
+<link rel="stylesheet" href="../assets/site.css?v=202612180514">
+<link rel="stylesheet" href="../assets/components.css?v=202612180514">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612180514">
 </head>
 <body data-root="../" data-page="stat-card" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -36,9 +36,9 @@
 <div class="d-content">
 
   <header class="d-head">
-    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#legacy">4 · Containers and overlays</a></div>
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">4 · Containers and overlays</a> · <a class="d-anchor" href="card.html">Card</a></div>
     <h1>Stat card</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--legacy" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 17, 2026 (kit 2.1.2)</span><span><code>IFS.StatCard</code></span><span>Figma: stat-card-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 17, 2026 (kit 2.1.3)</span><span>Made with <code>IFS.Card kind=&quot;stat&quot;</code></span><span>Figma: stat-card-organism</span></div>
     <p class="d-lead">One key metric, or a row of them: title + value + optional trend or badge; <code>compare</code> for from → to.</p>
     <div id="review-slot" data-component="StatCard"></div>
   </header>
@@ -55,7 +55,22 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>One key metric, or a row of them: title + value + optional trend or badge; <code>compare</code> for from → to. Size M by default and the only size on dashboards and in the widget builder, there with the description inline; <code>size=&quot;s&quot;</code> for dense page layouts (<a href="../kit/guide/rules.html#r-2-6">rule 2.6</a>). Read-only: no hover, focus, selected or disabled; only a loading skeleton. Type: <a href="../kit/guide/rules.html#r-2-4">rules 2.4</a>, 2.6.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Dashboards and the widget builder: one variant only, <code>size=&quot;m&quot; descriptionPosition=&quot;inline&quot;</code> (never mixed with below-description cards or with S). Its height comes from its content (<code>--space-inset</code> all round, title → value <code>--space-inset</code>) and is the dashboard row unit <code>--size-data-viz-row</code> (116 / 100 / 84). The description (inline or below) is <code>--color-text-soft</code>; keep inline descriptions short (they never wrap or truncate).</li><li>Edge (replaces A13's &quot;no edge&quot;): the thin inside line at rest that every card draws (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>). It is read-only, so no hover or selected look depends on the edge.</li><li>Trend colour: <code>trendTone=&quot;bad&quot;</code> (red) when the change misses a target, cap or plan, <code>trendTone=&quot;good&quot;</code> (green) when it improves on one, whatever the arrow's direction: 1.0M over a cap and 4 pp below a target are both bad. With nothing to judge against, leave it out (grey). Colour is never the only signal: the trend text says what it is against (&quot;3% over plan&quot;) and screen readers hear &quot;favorable&quot; or &quot;unfavorable&quot;.</li><li>Screen readers (WCAG 1.4.1): the trend is read &quot;Up 3 %&quot; / &quot;Down 3 %&quot; (hidden text before the value, the arrow alone shows the direction on screen) and the <code>compare</code> arrow as &quot;to&quot;.</li><li>Row of stat cards (Figma stat-cards-row 12:104002): <code>Card kind=&quot;stat&quot; cards={[...]}</code> draws the row, equal width on the grid: <code>rows={1}</code> every card on one line, <code>rows={2}</code> two per line. The stat card and the row are one component; <a href="stat-card.html#row-of-stat-cards">StatCardsRow</a> (the old row) is a deprecated alias until 3.0 (warns once).</li></ul>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>One key number people check at a glance, such as a total, a count or a rate, with what it means.</li>
+          <li>A short row of key numbers at the top of a page or dashboard (<code>cards={[…]}</code>).</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>A number that changes over time and needs its history: use a chart in a <a href="data-viz-card.html">Data viz card</a>.</li>
+          <li>Many numbers to compare: use a <a href="table.html">Table</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -63,7 +78,6 @@
     <h3 id="row-of-stat-cards">Row of stat cards</h3>
     <p class="d-soft">A row of stat cards is <code>StatCard cards={[...]}</code>: equal width on the grid, every card on one line (<code>rows={1}</code>) or two per line (<code>rows={2}</code>). <code>StatCardsRow</code> is the old name, a deprecated alias until 3.0.</p>
     <div data-spec-part="StatCardsRow"><p class="d-softer">The example loads with JavaScript.</p></div>
-    
     
   </section>
   <section class="d-section" aria-labelledby="sizes">
@@ -76,12 +90,36 @@
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+<div class="cp-anat cp-anat--field">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>The card fill and its thin inside edge.</span></li>
+        <li><span><b>Title</b><br>What the number is.</span></li>
+        <li><span><b>Trend (optional)</b><br>The change, coloured by what it means: red for bad, green for good, grey for no judgement.</span></li>
+        <li><span><b>Badge (optional)</b><br>When the value needs attention.</span></li>
+        <li><span><b>Value</b><br>The number.</span></li>
+        <li><span><b>Description (optional)</b><br>Below or beside the value, in <code>--color-text-soft</code>.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="formatting">
+    <h2 id="formatting">Formatting</h2>
+
+    <ul class="cp-format">
+      <li><b>As on Card</b><span>See <a href="card.html#formatting">Card › Formatting</a>.</span></li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+<ul class="d-list d-soft">
+      <li>At the top of the page or dashboard, before the detail it sums up.</li>
+      <li>Stat cards beside a chart line up with it (<a href="../kit/guide/rules.html#r-10-3">rule 10.3</a>).</li>
+      <li>Size M everywhere; S only in dense page layouts (<a href="../kit/guide/rules.html#r-2-6">rule 2.6</a>).</li>
+    </ul>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -97,8 +135,11 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>cards</code></td><td><span class="d-softer">—</span></td><td>(Figma stat-cards-row 12:104002, was StatCardsRow): StatCard with <code>cards</code> = [StatCard props] draws the row: rows 1 (every card on one line, equal width) | 2 (two per line), on the grid</td></tr><tr><td><code>rows</code></td><td><span class="d-softer">—</span></td><td>1 (every card on one line, equal width) | 2 (two per line), on the grid</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.StatCard</code></summary><div class="d-kitnotes"><p>Figma: stat-card-organism (3643:35055)</p><p>Card kind=&quot;stat&quot;. IFS.StatCard is a deprecated alias until 3.0 (same props, warns once per page load).</p><p>Props: size m|s (default m, <a href="../kit/guide/rules.html#r-2-6">rule 2.6</a>, there with the description inline, s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case</p><p>Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. &quot;3 %&quot;, show-trend), trendDirection up|down,</p><p>trendTone good|bad (colours the trend by what it means, not by its direction: over a cost cap is bad, less risk is good, none = no judgement, the quiet grey),</p><p>badge = Badge props (show-badge, Figma default Color=Red S), children = additional content slot, loading, edge (default true, false = no edge, CARD-CONTENT),</p><p>compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;</p><p>without <code>from</code> only the <code>to</code> column shows). Screen readers (WCAG 1.4.1): the trend is read &quot;Up 3 %&quot; / &quot;Down 3 %&quot; and the compare</p><p>arrow as &quot;to&quot;. The one stat card: it replaces QuickStatCard and CompareStatValue.</p><p>Dashboards: one variant, size=&quot;m&quot; descriptionPosition=&quot;inline&quot; — its height comes from its content (--space-inset all round,</p><p>title → value --space-inset) and is the dashboard row unit --size-data-viz-row (116 / 100 / 84); never mixed with below-description cards.</p><p>Row of stat cards (Figma stat-cards-row 12:104002, was StatCardsRow): StatCard with <code>cards</code> = [StatCard props] draws the row:</p><p>rows 1 (every card on one line, equal width) | 2 (two per line), on the grid; children = extra cards/nodes. StatCardsRow stays a deprecated alias.</p><pre class="d-code"><code>function StatCard({ cards, rows, ...props })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>cards</code></td><td><span class="d-softer">—</span></td><td>: StatCard with <code>cards</code> = [StatCard props] draws the row: rows 1 (every card on one line, equal width) | 2 (two per line), on the grid</td></tr><tr><td><code>rows</code></td><td><span class="d-softer">—</span></td><td>1 (every card on one line, equal width) | 2 (two per line), on the grid</td></tr></tbody></table></div>
+    
+    
+    
+    <p class="d-soft">In code this is <code>IFS.Card kind=&quot;stat&quot;</code>; every prop is on <a href="card.html">Card</a>. <code>IFS.StatCard</code> is the old name, kept working until 3.0.</p>
   </section>
 
 
@@ -111,28 +152,31 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>without <code>from</code> only the <code>to</code> column shows). Screen readers (WCAG 1.4.1): the trend is read &quot;Up 3 %&quot; / &quot;Down 3 %&quot; and the compare</li><li>Dashboards: one variant, size=&quot;m&quot; descriptionPosition=&quot;inline&quot; — its height comes from its content (--space-inset all round,</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft">
+      <li>The same as <a href="card.html#accessibility">Card</a>: read-only, and the trend is read with its direction, such as “Up 3 %”.</li>
+    </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.1.2: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.1.3: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612172354"></script>
-<script src="../data/components.js?v=202612172354"></script>
+<script src="../data/tokens.js?v=202612180514"></script>
+<script src="../data/components.js?v=202612180514"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612172354"></script>
-<script src="../assets/shell.js?v=202612172354"></script>
-<script src="../assets/gallery.js?v=202612172354"></script>
-<script src="../assets/curated.js?v=202612172354"></script>
-<script src="../assets/components.js?v=202612172354"></script>
+<script src="../assets/decided-icons.js?v=202612180514"></script>
+<script src="../assets/shell.js?v=202612180514"></script>
+<script src="../assets/gallery.js?v=202612180514"></script>
+<script src="../assets/curated.js?v=202612180514"></script>
+<script src="../assets/components.js?v=202612180514"></script>
 <script src="../assets/../data/pages/stat-card.js"></script>
-<script src="../assets/component-page.js?v=202612172354"></script>
+<script src="../assets/component-page.js?v=202612180514"></script>
 </body>
 </html>
