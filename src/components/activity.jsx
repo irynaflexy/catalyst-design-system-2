@@ -809,7 +809,8 @@ function FileCard({ name, date, error, loading, onDownload, onDelete, onRetry, o
   );
 }
 
-// Card kind="version" (CN-5, owner Dec 14; the "Ready to publish" card, not the version history entry). IFS.VersionCard is a deprecated
+// Legacy (owner Dec 18): not a universal card and no screen uses it; kept working until 3.0, new screens build the Ready to publish
+// block from Card. Card kind="version" (CN-5, owner Dec 14; the "Ready to publish" card, not the version history entry). IFS.VersionCard is a deprecated
 // alias until 3.0 (same props; warns once per page load).
 // Figma: version-card (2104:4022) — legacy (guide: "can be content-card-organism").
 // Props: label (caption, default "Ready to publish"), items = [{ name, type (indicator colour, default orange), meta }] (the List slot),

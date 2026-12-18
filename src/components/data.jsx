@@ -1094,7 +1094,7 @@ function DetailList({ items = [], className, ...rest }) {
 }
 
 const CARD_KINDS = { content: ContentCard, stat: StatCard, notification: NotificationCard };
-// One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | version | notification. edge (CARD-CONTENT, owner Dec 17;
+// One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | notification (version: legacy, owner Dec 18). edge (CARD-CONTENT, owner Dec 17;
 // content and stat): true (default) draws the card edge, false none (items stacked in a list inside a panel, drawer, popover or tray). A thin wrapper: each kind renders
 // the existing component with the same props, so the props are those of its old entry (ContentCard, StatCard, HomeRowList, FileCard,
 // VersionCard, NotificationCard). kind="home-row" is the Home priorities list (HomeRowList: the top item large, the rest compact rows).

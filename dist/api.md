@@ -282,7 +282,8 @@ the actions visible, e.g. while its menu is open), state hover (gallery).
 ### VersionCard
 **Tier:** Component
 **In handovers:** placed 5× (Value) · usual: Property 1=Default (100%)
-Card kind="version" (CN-5, owner Dec 14; the "Ready to publish" card, not the version history entry). IFS.VersionCard is a deprecated
+Legacy (owner Dec 18): not a universal card and no screen uses it; kept working until 3.0, new screens build the Ready to publish
+block from Card. Card kind="version" (CN-5, owner Dec 14; the "Ready to publish" card, not the version history entry). IFS.VersionCard is a deprecated
 alias until 3.0 (same props; warns once per page load).
 Figma: version-card (2104:4022) — legacy (guide: "can be content-card-organism").
 Props: label (caption, default "Ready to publish"), items = [{ name, type (indicator colour, default orange), meta }] (the List slot),
@@ -1138,7 +1139,7 @@ also the popover title). The group is role="group"; each visible avatar keeps it
 
 ### Card
 **Tier:** Component
-One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | version | notification. edge (CARD-CONTENT, owner Dec 17;
+One Card (CN-5 C, owner Dec 14): kind = content (default) | stat | home-row | file | notification (version: legacy, owner Dec 18). edge (CARD-CONTENT, owner Dec 17;
 content and stat): true (default) draws the card edge, false none (items stacked in a list inside a panel, drawer, popover or tray). A thin wrapper: each kind renders
 the existing component with the same props, so the props are those of its old entry (ContentCard, StatCard, HomeRowList, FileCard,
 VersionCard, NotificationCard). kind="home-row" is the Home priorities list (HomeRowList: the top item large, the rest compact rows).
