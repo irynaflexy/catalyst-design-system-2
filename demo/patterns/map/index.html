@@ -37,6 +37,10 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .det-tabpanel{flex:1;min-block-size:0;display:flex}
 .det-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--space-400);flex:1;min-block-size:0}
 .det-split--wide{grid-template-columns:minmax(0,1fr)}
+.study-panel .det-split{grid-template-columns:12.5rem minmax(0,1fr)}
+.study-panel .det-split--wide{grid-template-columns:minmax(0,1fr)}
+.lens-row__name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score-val{display:inline-flex;align-items:center;gap:var(--space-200);white-space:nowrap}
 .det-side{display:flex;flex-direction:column;min-block-size:0;border-inline-end:var(--border-width-default) solid var(--color-border-soft);padding-inline-end:var(--space-200)}
 .det-side__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200);padding-block-end:var(--space-200)}
 .det-side__list{flex:1;min-block-size:0;overflow:auto}
@@ -83,6 +87,12 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 .risk-dot--warning{color:var(--color-icon-warning)}
 .sel-badge{display:inline-flex;border-radius:var(--radius-control)}
 .sel-badge:focus-visible{box-shadow:var(--focus-ring)}
+/* heat map stand-in under the pins (diverging data-viz tokens; the real layer is the map library's) */
+.heat{position:absolute;display:grid;gap:var(--border-width-default);opacity:.45;pointer-events:none;mask-image:radial-gradient(closest-side,var(--color-border-on-solid-dark) 70%,transparent)}
+.heat__cell{display:block;transition:background .2s}
+.heat-key{display:flex;block-size:var(--space-200);border-radius:var(--radius-control);overflow:hidden}
+.heat-key span{flex:1}
+@media (prefers-reduced-motion: reduce){.heat__cell{transition:none}}
 /* P-14: the map's circular menu opens where the two-finger tap (right click) lands; the kit's CircularMenu is centred on that point */
 .circle-at{position:absolute;z-index:3;transform:translate(-50%,-50%)}
 [dir="rtl"] .circle-at{transform:translate(50%,-50%)}
@@ -193,6 +203,7 @@ const STUDY_ISSUES = [
     solutions: [{ id: 'a', title: 'Use last year’s readings', recommended: true }, { id: 'b', title: 'Leave them out of the study' }] },
   { id: 'sw1', kind: 'warning', gate: 'model', title: 'Heat-days model ends in 2040', description: 'Extreme heat after 2040 is extrapolated.', okay: true },
 ];
+const HEAT_STEPS = ['negative-3', 'negative-2', 'negative-1', 'midpoint', 'positive-1', 'positive-2', 'positive-3']; // the heat map's diverging steps, low → high
 const SUGGESTED_LENSES = [['ev', 4], ['wildfire', 3], ['veg', 0]];
 const newLens = (key, source) => ({ id: `${key}-${Math.random().toString(36).slice(2, 6)}`, key, name: LENS_LIB[key].name, on: true, source: source || LENS_LIB[key].sources[0].value });
 const STUDIES = [
@@ -457,7 +468,7 @@ function MapScreen({ preview, mapState, setMapState }) {
     </Panel>
   );
   const toggleSec = k => setClosedSecs(cs => { const n = cs.includes(k) ? cs.filter(x => x !== k) : [...cs, k]; savePref('map-sections-closed', n); return n; });
-  const scoreValue = sc => <span className="row-risk"><span>{IFS.format.number(sc)}</span><Indicator size="s" type={band(sc)}>{BAND_WORD[band(sc)]}</Indicator></span>;
+  const scoreValue = sc => <span className="score-val"><span>{IFS.format.number(sc)}</span><Indicator size="s" type={band(sc)}>{BAND_WORD[band(sc)]}</Indicator></span>;
   const studies = (
     <Panel title="Study library" showEvidence={false} onClose={() => setStart(null)}>
       <Table columns={[{ key: 'name', title: 'Study', type: 'description' }, { key: 'assets', title: 'Assets', type: 'number' }]}
@@ -483,11 +494,11 @@ function MapScreen({ preview, mapState, setMapState }) {
   const tiles = () => lensView === 'base'
     ? [{ size: 's', title: 'Risk score', value: scoreValue(sb.score) }, { size: 's', title: 'Value at stake', value: money(sb.value) },
        { size: 's', title: 'At-risk assets', value: `${sb.atRisk}/${sb.total}` }, { size: 's', title: 'Threshold year', value: crossBase ? String(crossBase) : 'Not crossed' }]
-    : [{ size: 's', title: 'Risk score', value: scoreValue(sf.score), description: `vs. ${IFS.format.number(sb.score)}`, descriptionPosition: 'inline', ...trend(sf.score, sb.score, IFS.format.number) },
-       { size: 's', title: 'Value at stake', value: money(sf.value), description: `vs. ${money(sb.value)}`, descriptionPosition: 'inline', ...trend(sf.value, sb.value, v => `${Math.round(v / sb.value * 100)}%`) },
-       { size: 's', title: 'At-risk assets', value: `${sf.atRisk}/${sf.total}`, description: `vs. ${sb.atRisk}/${sb.total}`, descriptionPosition: 'inline', ...trend(sf.atRisk, sb.atRisk) },
-       viewLens ? { size: 's', title: 'Lens impact', value: viewLens.on ? ORD(rankOf(viewLens)) : 'Excluded', description: viewLens.on ? `of ${pl(studyLenses.length, 'lens', 'lenses')}` : undefined, descriptionPosition: 'inline' }
-         : { size: 's', title: 'Threshold year', value: cross ? String(cross) : 'Not crossed', description: crossBase ? `vs. ${crossBase}` : 'vs. not crossed', descriptionPosition: 'inline',
+    : [{ size: 's', title: 'Risk score', value: scoreValue(sf.score), description: `vs. ${IFS.format.number(sb.score)}`, descriptionPosition: 'below', ...trend(sf.score, sb.score, IFS.format.number) },
+       { size: 's', title: 'Value at stake', value: money(sf.value), description: `vs. ${money(sb.value)}`, descriptionPosition: 'below', ...trend(sf.value, sb.value, v => `${Math.round(v / sb.value * 100)}%`) },
+       { size: 's', title: 'At-risk assets', value: `${sf.atRisk}/${sf.total}`, description: `vs. ${sb.atRisk}/${sb.total}`, descriptionPosition: 'below', ...trend(sf.atRisk, sb.atRisk) },
+       viewLens ? { size: 's', title: 'Lens impact', value: viewLens.on ? ORD(rankOf(viewLens)) : 'Excluded', description: viewLens.on ? `of ${pl(studyLenses.length, 'lens', 'lenses')}` : undefined, descriptionPosition: 'below' }
+         : { size: 's', title: 'Threshold year', value: cross ? String(cross) : 'Not crossed', description: crossBase ? `vs. ${crossBase}` : 'vs. not crossed', descriptionPosition: 'below',
              ...(cross && crossBase && cross !== crossBase ? { trend: `${Math.abs(cross - crossBase)} yrs`, trendDirection: cross < crossBase ? 'down' : 'up', trendTone: cross < crossBase ? 'bad' : 'good' } : cross && !crossBase ? { trend: 'new', trendDirection: 'up', trendTone: 'bad' } : {}) }];
   const moved = study ? studyAssets.filter(a => riskIn(a, viewLenses, year) !== a.risk) : [];
   const summary = () => {
@@ -502,7 +513,7 @@ function MapScreen({ preview, mapState, setMapState }) {
     return <Card kind="content" title={<span className="row-risk"><span>Risk score</span><span className="t-label-m-medium">{IFS.format.number(sf.score)}</span></span>}
       bottom={<Stack gap="300">
         <div className="contrib" role="img" aria-label={`Risk score ${sf.score}: ${parts.map(p => `${p.label} ${p.value}`).join(', ')}. Tolerance ${tol}.`}>
-          {parts.filter(p => p.value).map(p => <span key={p.label} className="contrib__seg" style={{ flexGrow: p.value, background: p.color === 'neutral' ? 'var(--color-background-neutral)' : `var(--color-data-viz-categorical-${p.color})` }} />)}
+          {parts.filter(p => p.value).map(p => <span key={p.label} className="contrib__seg" style={{ flexGrow: p.value, background: p.color === 'neutral' ? 'var(--color-surface-tertiary)' : `var(--color-data-viz-categorical-${p.color})` }} />)}
           <span className="contrib__tol" style={{ insetInlineStart: `${Math.min(100, tol / total * 100)}%` }}><span className="t-label-s-medium">{`Tolerance ${tol}`}</span></span>
         </div>
         <Stack gap="100">{parts.map((p, k) => <LegendSwatch key={p.label} layout="row" color={p.color === 'neutral' ? 'neutral' : p.color} label={p.label} value={k ? `+${p.value}` : IFS.format.number(p.value)} />)}</Stack>
@@ -597,7 +608,7 @@ function MapScreen({ preview, mapState, setMapState }) {
             <div className="det-side__list ifs-scroll">
               {lensRow('overview', 'Overview')}{lensRow('base', 'Base condition')}
               <div className="det-side__head lens-custom"><span className="t-label-s-medium muted">Custom</span>{addLensButton}</div>
-              {study.lenses.map(l => lensRow(l.id, <span className="row-risk"><LegendSwatch color={LENS_LIB[l.key].color} label="" aria-hidden="true" /><span className={l.on ? undefined : 'muted'}>{l.name}</span></span>,
+              {study.lenses.map(l => lensRow(l.id, <span className={IFS.cx('lens-row__name', !l.on && 'muted')}>{l.name}</span>,
                 <Switch checked={l.on} onChange={() => toggleLens(l)} aria-label={`Include ${l.name} in the overview`} />))}
               {!study.lenses.length && <span className="t-body-s-regular muted">No lenses yet</span>}
             </div>
@@ -828,6 +839,8 @@ function MapScreen({ preview, mapState, setMapState }) {
           <div className="t-label-m-medium">Map key</div>
           {['danger', 'warning', 'neutral'].map(r => <Inline key={r} gap="200" align="center"><MapPinDot size="s" type="icon" icon="status-neutral-filled" status={r} label={RISK[r].label} /><span className="t-body-m-regular">{RISK[r].label}</span></Inline>)}
           <Inline gap="200" align="center"><MapPinDot size="m" status="neutral" counter="8" label="Cluster of 8 assets" /><span className="t-body-m-regular">Cluster: number of assets</span></Inline>
+          {start === 'study' && study && <Stack gap="100"><span className="t-body-m-regular">Study heat map: lower to higher risk</span>
+            <div className="heat-key" aria-hidden="true">{HEAT_STEPS.map(k => <span key={k} style={{ background: `var(--color-data-viz-diverging-${k})` }} />)}</div></Stack>}
         </Stack>
         <Nids>layer cards (card-layer-organism, rule 14.16) and the map data credit; where the credit sits is open (rule 15)</Nids>
       </Stack>
@@ -848,6 +861,30 @@ function MapScreen({ preview, mapState, setMapState }) {
           onSelectedChange={on => { if (on) { openDetails(a); fly([a], view.zoom); } else closeDetails(); }} />
       </div>);
 
+  // Heat map (handover: a lens opens a heat map on the map). The real one is the map library's layer (P-1 b); here a token grid in map space,
+  // diverging colours low → high, following the view (Overview / Base condition / a lens) and the horizon year.
+  const heat = (() => { if (!(start === 'study' && study && studyAssets.length)) return null; const C = 24;
+    const xs = studyAssets.map(a => a.x), ys = studyAssets.map(a => a.y);
+    const x0 = Math.floor((Math.min(...xs) - 10 * C) / C) * C, y0 = Math.floor((Math.min(...ys) - 9 * C) / C) * C;
+    const cols = Math.ceil((Math.max(...xs) - x0 + 10 * C) / C), rows = Math.ceil((Math.max(...ys) - y0 + 9 * C) / C);
+    const Wd = cols * C, Hd = rows * C, W = { danger: 1, warning: 0.62, neutral: 0.22 };
+    // Each lens has its own made-up hazard field, so a lens's heat map looks like that hazard (a river band, a heat gradient, hot spots…).
+    const FIELD = {
+      flood: (x, y) => Math.exp(-((y - y0 - Hd * 0.62 - 38 * Math.sin((x - x0) / 70)) ** 2) / (2 * 40 * 40)),
+      heat: (x, y) => 0.25 + 0.75 * (x - x0) / Wd,
+      oil: (x, y) => studyAssets.slice(0, 2).reduce((n, a) => n + Math.exp(-((a.x - x) ** 2 + (a.y - y) ** 2) / (2 * 34 * 34)), 0),
+      habitat: (x, y) => Math.exp(-((x - x0 - Wd * 0.15) ** 2 + (y - y0 - Hd * 0.2) ** 2) / (2 * 90 * 90)),
+      ev: (x, y) => studyAssets.reduce((n, a) => n + 0.5 * Math.exp(-((a.x - x) ** 2 + (a.y - y) ** 2) / (2 * 60 * 60)), 0),
+      wildfire: (x, y) => 0.15 + 0.85 * ((x - x0) / Wd + (Hd - (y - y0)) / Hd) / 2,
+      veg: (x, y) => 0.5 + 0.5 * Math.sin((x - x0 + y - y0) / 26),
+    };
+    const lensPart = viewLenses.filter(l => year >= LENS_LIB[l.key].first).map(l => ({ f: FIELD[l.key], k: 0.45 + 0.55 * lensAdd(l, year) / Math.max(...LENS_LIB[l.key].sources.map(x => x.delta)) }));
+    const cells = []; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const cx = x0 + c * C + C / 2, cy = y0 + r * C + C / 2;
+      const base = studyAssets.reduce((n, a) => n + W[a.risk] * Math.exp(-((a.x - cx) ** 2 + (a.y - cy) ** 2) / (2 * 60 * 60)), 0) * (lensView === 'base' ? 0.8 : 0.45);
+      const v = base + lensPart.reduce((n, p) => n + p.f(cx, cy) * p.k, 0) * (viewLenses.length > 1 ? 0.55 : 1.5);
+      const k = Math.max(0, Math.min(6, Math.round(v * 3.2 - 0.3)));
+      cells.push(<span key={`${r}-${c}`} className="heat__cell" style={{ background: `var(--color-data-viz-diverging-${HEAT_STEPS[k]})` }} />); }
+    return <div className="heat" aria-hidden="true" style={{ insetInlineStart: x0, insetBlockStart: y0, gridTemplateColumns: `repeat(${cols}, ${C}px)`, gridAutoRows: `${C}px` }}>{cells}</div>; })();
   const slotsClass = IFS.cx('ifs-slots map-region', details && 'det-wide', details && evidence && 'det-ev', startPanel && !studyFolded && 'has-left', start === 'study' && !studyFolded && studyTab !== 'confidence' && 'has-left-l', rightOpen && 'has-right', preview && 'has-exit');
   const prompts = ['What’s driving the risk here?', 'Which assets are past 50 years?'];
 
@@ -870,7 +907,7 @@ function MapScreen({ preview, mapState, setMapState }) {
           <CanvasBackground apiRef={api} view={view} onViewChange={setView} minZoom={MIN_ZOOM} maxZoom={MAX_ZOOM} className="map-fill" aria-label="Asset map"
             summary={`${visible.length} assets in ${GROUPS.length} groups${sel.length ? `, ${sel.length} selected` : ''}. Use the asset hierarchy to reach every asset.`}
             onPointerDown={() => { if (narrow && end) setEnd(null); }}>
-            {pins}
+            {heat}{pins}
           </CanvasBackground>
           {circle && <div className="circle-at" style={{ insetInlineStart: circle.x, insetBlockStart: circle.y }}>
             <CircularMenu aria-label="Map actions" actions={circleActions} autoFocus

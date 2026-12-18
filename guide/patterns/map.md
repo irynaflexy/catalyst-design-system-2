@@ -37,9 +37,10 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 11. **Evidence chain** (`EvidenceChainDrawer`), docked beside the details.
 12. **Lightbox** (`Modal size="l"`). One file at a time, with arrows, position, Expand and Download.
 13. **Study panel** (`Panel`, the start slot at the large width). The study's name with its menu (Activity, Rename, Delete), then Lenses or System confidence (`SegmentedControl`). Lenses: the list (Overview, Base condition, the custom lenses, each with a `Switch` to include it) and the view: Risk and condition (`StatCard`s with their change against the base), Change summary, the contribution of each lens, Trajectory (`LineChart`), Assets.
-14. **Horizon bar** (the bottom slot). Play, the year and the stop dot (`Slider type="range"`).
-15. **Create idea ▾ Save study** (`SplitButton` on the selected bar).
-16. **Data credit.** The map library's attribution. Where it sits is still open (rule 15).
+14. **Heat map** (the map library's layer; the key in Layers). Diverging colours, lower to higher risk, for the view and the year.
+15. **Horizon bar** (the bottom slot). Play, the year and the stop dot (`Slider type="range"`).
+16. **Create idea ▾ Save study** (`SplitButton` on the selected bar).
+17. **Data credit.** The map library's attribution. Where it sits is still open (rule 15).
 
 ## 4. Kinds
 
@@ -69,7 +70,7 @@ Free Explore (part 2):
 Study (part 3):
 
 12. Select assets and press **Study area**, or open one from the Study library. The study opens on the start side with its Overview, and the map shows every included lens.
-13. Pick **Base condition** or a lens: the map and the figures show that alone. Turn a lens's switch off to leave it out of the Overview.
+13. Pick **Base condition** or a lens: the map's heat map, the pins and the figures show that alone. Turn a lens's switch off to leave it out of the Overview.
 14. Press **+** to add a lens: answer Cooper's two questions (what kind, which source). In a lens, change its source, or rename or remove it from ⋯; Undo is in the snackbar.
 15. Move the horizon year and the stop dot, then press Play: everything follows the year until the stop dot.
 16. Every change applies at once. **Create idea ▾ → Save study** saves a new version; Activity lists the versions and what is not saved yet.

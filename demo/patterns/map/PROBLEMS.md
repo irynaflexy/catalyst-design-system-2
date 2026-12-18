@@ -268,8 +268,10 @@ Checked against the Explore handover's Study section: tabs (Overview, Baseline, 
 
 - "Baseline" in the sticky notes, "Base condition" on screen: kept the screen's word.
 - Section titles in capitals: sentence case (rule 2.9).
-- The heat-map colouring of the ground under a lens: comes from the map library (as P-1 b); here the pins change colour with the view.
+- **Heat map under the lenses (owner's designer, Dec 18): built.** Opening the study, Base condition or a lens paints a heat map over the study's area in the diverging data-viz tokens (low → high): Overview is every included lens, Base condition the assets alone, a lens its own hazard (a flood band, a heat gradient, hot spots…). It follows the horizon year, sits under the pins, and its key is in Layers (rule 13.9). The real layer comes from the map library (as P-1 b); this grid stands in for it.
 - A toast for "Study saved": the result of your own action is a snackbar (rule 14.12; the 5-second toast note in the frames is for system messages).
+
+- **Layout tidied (Dec 18):** the lens list is a fixed column with one-line names (no colour squares); tiles keep the figure on one line with the comparison under it.
 
 ### Kit findings (part 3)
 
