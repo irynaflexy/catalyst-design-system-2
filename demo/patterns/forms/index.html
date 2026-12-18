@@ -24,13 +24,34 @@ html, body, #root { margin: 0; height: 100%; background: var(--color-surface-can
 .not-in-ds { box-sizing: border-box; border: var(--border-width-default) dashed var(--color-border-strong); border-radius: var(--radius-card);
   padding: var(--space-300); display: flex; flex-direction: column; gap: var(--space-100); color: var(--color-text-soft); }
 .not-in-ds strong { color: var(--color-text); }
+/* Sign in (Log in form pattern, owner's designer Dec 18): a chrome-free split screen, the brand panel at the start, the form card at the end. */
+.signin { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--layout-page-gap);
+  padding: var(--layout-page-margin); box-sizing: border-box; background: var(--color-surface-page); overflow: auto; }
+.signin__brand { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-600); padding: var(--space-200); }
+.signin__brand h1 { margin: 0; max-inline-size: 22ch; }
+.signin__brand p { margin: var(--space-300) 0 0; max-inline-size: 40ch; color: var(--color-text-soft); }
+.signin__card { display: flex; flex-direction: column; align-items: center; border: var(--border-width-default) solid var(--color-border-soft);
+  border-radius: var(--radius-card); background: var(--color-surface-elevation-1); padding: var(--space-600) var(--space-400) var(--space-400); min-block-size: 100%; box-sizing: border-box; }
+.signin__form { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--space-400); inline-size: 100%; max-inline-size: 22.5rem; /* layout: the form column (360) */ }
+.signin__head { display: flex; flex-direction: column; align-items: center; gap: var(--space-400); text-align: center; }
+.signin__head h2 { margin: 0; }
+.signin__head p { margin: 0; color: var(--color-text-soft); }
+.signin__or { display: flex; align-items: center; gap: var(--space-300); color: var(--color-text-soft); }
+.signin__or::before, .signin__or::after { content: ''; flex: 1; border-block-start: var(--border-width-default) solid var(--color-border-soft); }
+.signin__pw { position: relative; }
+.signin__forgot { position: absolute; inset-block-start: 0; inset-inline-end: 0; } /* sits on the Password label's row (Figma); after the field in the tab order */
+.signin__eye { position: absolute; inset-inline-end: var(--space-200); }
+.signin__pw input { padding-inline-end: var(--space-800, 2.5rem); } /* the show / hide button over the field's end icon (Not in DS: P-2) */
+.signin__footer { display: flex; gap: var(--space-400); justify-content: center; }
+.signin__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-200); }
+@media (max-width: 799px) { .signin { grid-template-columns: minmax(0, 1fr); } .signin__brand { justify-content: flex-start; } .signin__brand h1, .signin__brand p { display: none; } }
 </style>
 </head>
 <body>
 <div id="root"></div>
 <script type="text/babel" data-presets="react">
 /* Forms pattern: first full-screen prototype (head start, Dec 15). Every part is a kit component; this file only lays them out.
-   Screens (hash): #investments (create in a dialog) · #edit (edit page). Settings form: User settings in the initials menu (Display settings). */
+   Screens (hash): #investments (create in a dialog) · #edit (edit page) · #sign-in (~forgot, ~reset). Settings form: User settings in the initials menu (Display settings). */
 const { useState, useRef } = React;
 
 function initialTheme() { const m = location.hash.match(/~(dark|light)/); if (m) return m[1]; try { return localStorage.getItem('catalyst-demo-theme') || 'dark'; } catch (e) { return 'dark'; } }
@@ -264,7 +285,112 @@ function ScreenEdit({ height, onSettings, rows, setRows }) {
   </AppShell>;
 }
 
-const SCREENS = { investments: ScreenInvestments, edit: ScreenEdit };
+// ── screen 3: Sign in (owner's designer, Dec 18: Log in form pattern + the Log in flow) ──
+// Steps (hash): #sign-in · #sign-in~forgot · #sign-in~reset (the link in the reset email). SSO first; email and password as the fallback.
+// Prototype rules: a password shorter than 8 characters is "incorrect"; any other signs in and opens Plan › Investments.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function PasswordField({ label, value, onChange, onBlur, error, description, autoComplete, required = true, id }) {
+  const { TextField, IconButton } = IFS;
+  const [shown, setShown] = useState(false);
+  const ref = useRef(null);
+  const [top, setTop] = useState(0);
+  React.useLayoutEffect(() => { const w = ref.current, box = w && w.querySelector('input'); if (!box) return; const a = w.getBoundingClientRect(), r = box.getBoundingClientRect(); const t = r.top - a.top + (r.height - 24) / 2; if (Math.abs(t - top) > 0.5) setTop(t); });
+  return <div className="signin__pw" ref={ref}>
+    <TextField size="l" id={id} label={label} required={required} type={shown ? 'text' : 'password'} autoComplete={autoComplete} value={value} onChange={onChange} onBlur={onBlur}
+      error={error} description={description} /* the end of the field is kept clear for the show / hide button */ style={{ '--signin-eye': 1 }} />
+    <span className="signin__eye" style={{ insetBlockStart: top }}>
+      <IconButton icon={shown ? 'eye-opened' : 'eye-closed'} label={shown ? 'Hide password' : 'Show password'} aria-pressed={shown} type="ghost" size="s" onClick={() => setShown(x => !x)} />
+    </span>
+  </div>;
+}
+function ScreenSignIn() {
+  const { Button, LinkButton, TextField, Checkbox, Form, Icon, Logo } = IFS;
+  const stepOf = () => (/~forgot/.test(location.hash) ? 'forgot' : /~reset/.test(location.hash) ? 'reset' : 'sign-in');
+  const [step, setStep] = useState(stepOf);
+  React.useEffect(() => { const on = () => setStep(stepOf()); window.addEventListener('hashchange', on); return () => window.removeEventListener('hashchange', on); }, []);
+  const to = st => { location.hash = st === 'sign-in' ? 'sign-in' : `sign-in~${st}`; };
+  const [v, setV] = useState({ email: '', password: '', remember: false, newPw: '', confirm: '' });
+  const set = k => x => setV(o => ({ ...o, [k]: x }));
+  const [busy, setBusy] = useState(false);
+  const [wrong, setWrong] = useState(false);                // the server's answer: shown under Password until the password changes
+  const formRef = useRef(null);
+  const checks = {
+    'sign-in': x => ({ email: !x.email.trim() ? 'Enter your email address.' : !EMAIL_RE.test(x.email.trim()) ? 'Enter a valid email address.' : undefined,
+      password: !x.password ? 'Enter your password.' : undefined }),
+    forgot: x => ({ email: !x.email.trim() ? 'Enter your email address.' : !EMAIL_RE.test(x.email.trim()) ? 'Enter a valid email address.' : undefined }),
+    reset: x => ({ newPw: !x.newPw ? 'Enter a new password.' : !(x.newPw.length >= 8 && /[A-Z]/.test(x.newPw) && /[a-z]/.test(x.newPw) && /\d/.test(x.newPw) && /[^A-Za-z0-9]/.test(x.newPw)) ? 'Use 8 or more characters with an uppercase and a lowercase letter, a number and a special character.' : undefined,
+      confirm: !x.confirm ? 'Enter the new password again.' : x.confirm !== x.newPw ? 'The passwords don’t match.' : undefined }),
+  };
+  const val = useValidation(v, checks[step]);
+  React.useEffect(() => { val.reset(); setWrong(false); setBusy(false); }, [step]);
+  const fail = () => setTimeout(() => IFS.focusFirstError(formRef.current), 0);
+  const submit = e => {
+    if (e && e.preventDefault) e.preventDefault(); if (busy) return;
+    if (!val.submit()) { fail(); return; }
+    setBusy(true);
+    setTimeout(() => {
+      setBusy(false);
+      if (step === 'sign-in') {
+        if (v.password.length < 8) { setWrong(true); fail(); return; }
+        go('investments'); toast(`Signed in as ${v.email.trim()}`);
+      } else if (step === 'forgot') { to('sign-in'); toast('Instructions sent to your email. Follow them to reset your password.'); }
+      else { setV(o => ({ ...o, password: '', newPw: '', confirm: '' })); to('sign-in'); toast('Password reset. Sign in with your new password.'); }
+    }, 1200);
+  };
+  const head = (title, text) => <div className="signin__head"><Icon name="cooper-system-icon" size={48} /><h2 className="t-heading-h2-medium">{title}</h2>{text && <p className="t-body-m-regular">{text}</p>}</div>;
+  return <div className="signin">
+    <div className="signin__brand">
+      <Logo height={30} />
+      <div><h1 className="t-display-m">Decisions you can stand behind</h1>
+        <p className="t-body-l-regular">Plan, prioritize and invest with confidence, backed by data on risk, value and strategy.</p></div>
+    </div>
+    <main className="signin__card" aria-label={step === 'sign-in' ? 'Sign in' : step === 'forgot' ? 'Forgot password' : 'Reset password'}>
+      <div ref={formRef} className="signin__form">
+        <Form busy={busy} onSubmit={submit} noValidate onKeyDown={e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') submit(e); }} aria-label={step === 'sign-in' ? 'Sign in' : step === 'forgot' ? 'Forgot password' : 'Reset password'}>
+          <div className="form-col">
+            {step === 'sign-in' && <>
+              {head('Welcome to IFS Copperleaf')}
+              <Button type="secondary" size="l" disabled={busy} onClick={() => toast('Single sign-on isn’t part of this prototype')}>Sign in with SSO</Button>
+              <div className="signin__or t-label-s-medium" role="separator" aria-label="or sign in with email">or sign in with email</div>
+              <TextField size="l" label="Email" required type="email" autoComplete="username" inputMode="email" value={v.email} onChange={set('email')} onBlur={val.touch('email')} error={val.errors.email} />
+              <div className="signin__pw-wrap" style={{ position: 'relative' }}>
+                <PasswordField label="Password" autoComplete="current-password" value={v.password} onChange={x => { set('password')(x); setWrong(false); }} onBlur={val.touch('password')}
+                  error={val.errors.password || (wrong ? 'Incorrect password.' : undefined)} />
+                <span className="signin__forgot"><Button type="ghost" size="s" onClick={() => to('forgot')}>Forgot password?</Button></span>
+              </div>
+              <Checkbox checked={v.remember} onChange={set('remember')}>Remember me</Checkbox>
+              <Button type="primary" size="l" loading={busy} onClick={submit}>Sign in</Button>
+            </>}
+            {step === 'forgot' && <>
+              {head('Forgot password', 'Enter the email address you signed up with. We’ll send you instructions to reset your password.')}
+              <TextField size="l" label="Email" required type="email" autoComplete="username" value={v.email} onChange={set('email')} onBlur={val.touch('email')} error={val.errors.email} />
+              <div className="signin__actions">
+                <Button type="secondary" size="l" disabled={busy} onClick={() => to('sign-in')}>Cancel</Button>
+                <Button type="primary" size="l" loading={busy} onClick={submit}>Send instructions</Button>
+              </div>
+            </>}
+            {step === 'reset' && <>
+              {head('Reset password')}
+              <PasswordField label="New password" autoComplete="new-password" value={v.newPw} onChange={set('newPw')} onBlur={val.touch('newPw')} error={val.errors.newPw}
+                description="Use 8 or more characters with an uppercase and a lowercase letter, a number and a special character." />
+              <PasswordField label="Confirm password" autoComplete="new-password" value={v.confirm} onChange={set('confirm')} onBlur={val.touch('confirm')} error={val.errors.confirm} />
+              <div className="signin__actions">
+                <Button type="secondary" size="l" disabled={busy} onClick={() => to('sign-in')}>Cancel</Button>
+                <Button type="primary" size="l" loading={busy} onClick={submit}>Reset password</Button>
+              </div>
+            </>}
+          </div>
+        </Form>
+      </div>
+      <nav className="signin__footer" aria-label="Legal and help">
+        <LinkButton href="#sign-in" size="s" onClick={e => { e.preventDefault(); toast('The privacy policy isn’t part of this prototype'); }}>Privacy policy</LinkButton>
+        <LinkButton href="#sign-in" size="s" onClick={e => { e.preventDefault(); toast('Support isn’t part of this prototype'); }}>Support</LinkButton>
+      </nav>
+    </main>
+  </div>;
+}
+
+const SCREENS = { investments: ScreenInvestments, edit: ScreenEdit, 'sign-in': ScreenSignIn };
 const screenFromHash = () => { const id = location.hash.slice(1).split('~')[0]; return SCREENS[id] ? id : 'investments'; };
 function App() {
   const [id, setId] = useState(screenFromHash);

@@ -96,3 +96,41 @@ Fix the 3 items now?
 - F-28: the EntityHeader title ▾ is a `titleMenu` (Activity, Duplicate, Rename) instead of `onTitleMenu`. Resolved (kit 2.1.1, F-28, owner Dec 16).
 - Not changed: P-2 (Modal saving lock) is covered by the kit's `primaryAction.loading` (K8, owner Dec 15), but K8 is outside this round's list (F-1…F-31, K4, K6, K9), so the own footer stays for now.
 - F-14: the Budget column uses `kind: 'currency'` (format { unit: 'M', decimals: 1 }) instead of its own render. Resolved (kit 2.1.1, F-14, owner Dec 16).
+
+## Sign in (Flexy, Dec 18)
+
+Checked against the DS **Log in form** pattern (`log-in-form-pattern`: anatomy, usage, accessibility) and the **Log in** flow with email (Start, Typing, Filled, Error, Forgot password, Instructions sent, Reset password, Password reset).
+
+### Built (`#sign-in`, `#sign-in~forgot`, `#sign-in~reset`)
+
+- **Screen:** chrome-free split layout. The brand panel (logo, headline, one line) sits at the start; the form card at the end holds the brand mark (`cooper-system-icon`, 48), "Welcome to IFS Copperleaf", **Sign in with SSO** (the primary method), the divider "or sign in with email", Email, Password with **Forgot password?** on its label row, Remember me, **Sign in**, and the footer links Privacy policy and Support. Below 800 wide the brand panel keeps only the logo.
+- **Order and autofill:** the tab order is the pattern's: SSO → Email → Password → show/hide → Forgot password? → Remember me → Sign in → footer. `autocomplete` is `username` and `current-password`; paste and password managers are allowed; there is no time limit.
+- **Errors (rule 14.4):** shown on leaving a field or on submit, never while typing; focus moves to the first field in error. Messages: "Enter your email address.", "Enter a valid email address.", "Enter your password.". After submit the server's "Incorrect password." shows under Password and clears as soon as the password changes. Enter submits.
+- **Show / hide password:** an icon button over the field's end ("Show password" / "Hide password", `aria-pressed`).
+- **Forgot password:** the email field, Cancel and Send instructions. Sending returns to sign-in with "Instructions sent to your email. Follow them to reset your password.".
+- **Reset password** (the email's link): New password with the rule as its description, Confirm password, Cancel and Reset password. Errors: the rule, and "The passwords don't match.". Resetting returns to sign-in with "Password reset. Sign in with your new password.".
+- **Prototype rule:** a password shorter than 8 characters is "incorrect"; any other signs in and opens Plan › Investments.
+
+### Flow vs kit (kit wins)
+
+- "Instructions have been sent to email" and "Password has been reset" are toasts at the top end in the flow. They are the result of the person's own action, so they are snackbars (rule 14.12), one line each.
+- The divider "OR SIGN IN WITH EMAIL" in capitals (flow): sentence case, as the DS pattern has it.
+- "Reset" button: "Reset password" (a button says what it does, rule 8).
+- The password rule had two wordings ("8+ characters, including uppercase…" and "Use 8+ chars, 1 number"): one sentence, used as the description and as the error.
+- Example values: the flow uses a customer's email domain and a real person's address; the prototype uses `example.com` and no placeholder (rule 8.46: an empty field shows nothing).
+
+### Kit findings
+
+- **P-10 · No password field.** `TextField type="password"` works, but `iconRight` is decorative, so there is no show / hide button. Built as a ghost S `IconButton` laid over the field's end (pattern CSS keeps the text clear of it). Proposal: `PasswordField` (or `TextField reveal`) with the button inside.
+- **P-11 · No action on a field's label row.** "Forgot password?" sits on the Password label's row (DS pattern); `TextField` has no slot there, so the button is placed over the row. Proposal: a `labelAction` slot on fields.
+- **P-12 · No log-in layout.** The split screen, the brand panel and the card are pattern CSS on tokens. Proposal: a `SignInLayout` (brand panel + card), or `log-in-form-pattern` coded as the DS draws it.
+
+### Open questions
+
+- **P-13 · Which field was wrong.** The flow shows "Incorrect password." under Password. Many products say "Incorrect email or password." so they don't confirm which accounts exist. Keep the flow's wording?
+- **P-14 · Remember me** — how long it keeps the person signed in, and whether it shows that ("Keep me signed in for 30 days").
+
+### Checks
+
+- axe (WCAG 2.2 A + AA), Dark and Light, at 1440 and 700 wide: sign in, the errors, forgot password, reset password: no findings.
+- Flow: empty submit (focus on Email) → bad email → short password ("Incorrect password.") → show password → Forgot password → Send instructions → reset link → mismatch → reset → sign in → Plan › Investments.
