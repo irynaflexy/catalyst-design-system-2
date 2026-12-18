@@ -609,7 +609,7 @@ function SankeyNode({ type = 'default', label, from, to, change, changeDirection
       style={{ ...(accent ? { '--sankey-accent': accent } : null), ...style }} {...rest}>
       <span className="ifs-sankey-node__stub"><i /><i /></span>
       <span className="ifs-sankey-node__card">
-        <span className="ifs-sankey-node__label">{label}</span>
+        <IFS.Truncate className="ifs-sankey-node__label" focusable={false} /* the node is the tab stop */>{label}</IFS.Truncate>
         <span className="ifs-sankey-node__nums">
           {from != null && <span className="ifs-sankey-node__from">{from}</span>}
           {to != null && <><IFS.Icon name="arrow-right" size={12} /><span className="ifs-sankey-node__to">{to}</span></>}
@@ -691,16 +691,16 @@ function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClic
         {columns.map(c => c.header && layout.headers[c.id] &&
           <SankeyHeader key={c.id} {...c.header} className="ifs-sankey__summary" style={{ /* ltr: sankey geometry */ left: layout.headers[c.id].x, top: layout.headers[c.id].y }} />)}
         {layout.placed.map(p => p.node.type === 'source' ? (
-          <div key={p.node.id} className="ifs-sankey__source" tabIndex={0} style={{ /* ltr: sankey geometry */ left: p.x, top: p.y, height: p.h, '--sankey-accent': SANKEY_COLOR[p.node.color] || SANKEY_COLOR.violet, '--sankey-ink': SANKEY_INK[p.node.color] || SANKEY_INK.violet }}
+          <div key={p.node.id} className="ifs-sankey__source" tabIndex={0} style={{ /* ltr: sankey geometry */ left: p.x, top: p.y, height: p.h, maxWidth: p.maxW, '--sankey-accent': SANKEY_COLOR[p.node.color] || SANKEY_COLOR.violet, '--sankey-ink': SANKEY_INK[p.node.color] || SANKEY_INK.violet }}
             {...hl(p.node.id)}>
             <span className="ifs-sankey__source-bar"><b>{p.node.count}</b>{p.node.countLabel || 'Goals'}</span>
             <span className="ifs-sankey__source-band" />
-            <span className="ifs-sankey__source-label">{p.node.label}</span>
+            <IFS.Truncate className="ifs-sankey__source-label" focusable={false}>{p.node.label}</IFS.Truncate>
           </div>
         ) : (
           <SankeyNode key={p.node.id} type={p.node.type} label={p.node.label} from={p.node.from} to={p.node.to} change={p.node.change}
             accent={p.accent} disabled={p.node.disabled} className={IFS.cx('ifs-sankey__node', related && !related.has(p.node.id) && 'ifs-sankey__node--off')}
-            style={{ /* ltr: sankey geometry */ left: p.x, top: p.y }} {...hl(p.node.id)}
+            style={{ /* ltr: sankey geometry */ left: p.x, top: p.y, maxWidth: p.maxW }} {...hl(p.node.id)}
             onClick={onNodeClick ? () => onNodeClick(p.node) : undefined} />
         ))}
         </div>
@@ -739,6 +739,9 @@ function sankeyLayout(columns, nodes, links, W, H) {
     return (rootColor[id] = ins.length ? colorOf(ins[0].source) : SANKEY_COLOR.violet);
   };
   const placed = [], pos = {}, headers = {};
+  // Label room (Dec 17): a node and its label end 8 before the next column that has nodes (the last column: the plot's end pad),
+  // so no label runs into the next column's nodes; a longer label truncates with the full text in the kit Tooltip (rule 2.12).
+  const nextX = ci => { for (let k = ci + 1; k < columns.length; k++) if (nodes.some(x => x.column === columns[k].id)) return colX[columns[k].id] - 8; return W - pad; };
   columns.forEach((c, ci) => {
     const list = nodes.filter(x => x.column === c.id);
     const isSource = list.some(x => x.type === 'source');
@@ -751,7 +754,7 @@ function sankeyLayout(columns, nodes, links, W, H) {
     let y = top;
     list.forEach((x, i) => {
       const h = isSource ? sizes[i] * scale : sizes[i];
-      const p = { node: x, x: colX[c.id] + (isSource ? 0 : 0), y, h, w: isSource ? 40 : 25, accent: colorOf(x.id) };
+      const p = { node: x, x: colX[c.id] + (isSource ? 0 : 0), y, h, w: isSource ? 40 : 25, maxW: Math.max(0, nextX(ci) - colX[c.id]), accent: colorOf(x.id) };
       placed.push(p); pos[x.id] = p; y += h + gap;
     });
     if (c.header) headers[c.id] = { x: colX[c.id], y: Math.max(0, top - 56) };

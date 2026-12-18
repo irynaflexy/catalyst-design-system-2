@@ -269,6 +269,10 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-sankey__band--off{opacity:var(--color-data-viz-band-amount-off)}
 .ifs-sankey__node,.ifs-sankey__summary,.ifs-sankey__source{position:absolute}
 .ifs-sankey__node{transition:filter var(--motion-duration-50) var(--motion-ease-standard)}
+/* label room (Dec 17): the organism sets max-width on each node and source, so the label truncates (IFS.Truncate) and the numbers never do (rule 2.12) */
+.ifs-sankey__node .ifs-sankey-node__card{min-width:0;max-width:100%}
+.ifs-sankey__node .ifs-sankey-node__nums,.ifs-sankey__node .ifs-sankey-node__change{flex:none}
+.ifs-sankey__source-bar,.ifs-sankey__source-band{flex:none}
 .ifs-sankey__node--off{filter:var(--color-data-viz-dim-filter)} /* Dec 3 (owner): dims like every other chart (rule 10.6, D5), never transparent; was opacity .4 */
 .ifs-sankey__source{display:flex;align-items:center;cursor:default}
 .ifs-sankey__source-bar{display:flex;flex-direction:column;align-items:center;justify-content:center;width:40px;height:100%;background:var(--sankey-accent);
