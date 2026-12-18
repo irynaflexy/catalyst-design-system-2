@@ -1174,7 +1174,7 @@ function BarChart(props) {
             <g key={i}>
               {show && <text x={0} y={cy(i)} dy="0.35em" className="ifs-chart__axis">{d.label}</text>}
               <path d={barPath(x0, cy(i) - bh / 2, Math.max(0, X(d.value) - x0), bh, 'right')} fill={d.color != null ? dvColor(d.color, i) : fill} className={markCls(p, on)} />
-              {show && <text x={valX(d)} y={cy(i)} dy="0.35em" className="ifs-chart__value">{format(d.value)}</text>}
+              {show && <text x={valX(d)} y={cy(i)} dy="0.35em" className={IFS.cx('ifs-chart__value', markCls(p, on))}>{format(d.value)}</text>}
               {tgtOf(d) != null && <TargetLine x={X(tgtOf(d))} y1={cy(i) - bh / 2 - PLAN_OVER} y2={cy(i) + bh / 2 + PLAN_OVER} className={markCls(p, on)} />}
               {rangeOf(d) && <rect x={X(rangeOf(d)[0])} y={cy(i) - bh / 2 - 4} width={Math.max(1, X(rangeOf(d)[1]) - X(rangeOf(d)[0]))} height={bh + 8} fill={DV_SPECIAL.band} className={IFS.cx('ifs-chart__range', markCls(p, on))} />}
               {d.reference != null && <rect x={X(d.reference) - 1} y={cy(i) - bh / 2 - 4} width={2} height={bh + 8} fill={WHITE} className={markCls(p, on)} />}
@@ -1695,8 +1695,8 @@ function RoundChart(props) {
           return (
             <g key={i}>
               <path d={arcPath(cx, cy, r0, R, a0, a1)} fill={dvColor(color(d))} fillOpacity={d.opacity}
-                className={IFS.cx('ifs-chart__slice', markCls(p, on, d.label))} />
-              {onRing(arcs[i]) && <text x={cx + lr * Math.sin(m)} y={cy - lr * Math.cos(m)} dy="0.35em" textAnchor="middle" className={IFS.cx('ifs-chart__slice-label', markCls(p, on, d.label).includes('--dim') && 'ifs-chart__mark--dim')} /* the % dims with its slice, so the hovered slice stands out */
+                className={IFS.cx('ifs-chart__slice', markCls(p, on, d.label), on && 'ifs-chart__slice--on')} />
+              {onRing(arcs[i]) && <text x={cx + lr * Math.sin(m)} y={cy - lr * Math.cos(m)} dy="0.35em" textAnchor="middle" className={IFS.cx('ifs-chart__slice-label', markCls(p, on, d.label))} /* as the treemap: the % dims with its slice */
                 style={{ fill: inkOn(dvColor(color(d)), p.ref.current) }}>{pct(d.value)}%</text>}
             </g>
           );
@@ -1910,7 +1910,7 @@ function WaterfallChart(props) {
           return (
             <g key={i}>
               <path d={barPath(L.cx(i) - bw / 2, L.y(b.hi), bw, Math.max(1, L.y(b.lo) - L.y(b.hi)), b.kind === 'total' ? (b.end >= 0 ? 'top' : 'bottom') : up ? 'top' : 'bottom')} fill={dvColor(c)} className={markCls(p, on)} />
-              {valShown && <text x={L.cx(i)} y={L.y(b.hi) - 6} textAnchor="middle" className="ifs-chart__value">{b.kind === 'total' ? format(b.shown) : signed(b.shown, format)}</text>}
+              {valShown && <text x={L.cx(i)} y={L.y(b.hi) - 6} textAnchor="middle" className={IFS.cx('ifs-chart__value', markCls(p, on))}>{b.kind === 'total' ? format(b.shown) : signed(b.shown, format)}</text>}
               {shown(i) && <text x={L.cx(i)} y={L.labelY} textAnchor="middle" className="ifs-chart__axis">{b.d.label}</text>}
             </g>
           );
