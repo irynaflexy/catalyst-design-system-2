@@ -98,6 +98,7 @@ window.CATALYST_PAGE = (function () {
           render: () => line(
             h('div', { style: { inlineSize: '18rem' } }, h(I.SidebarNodeCard, { title: 'Cost estimate', description: 'Scores projects by their total cost.', onAdd: noop })),
             h('div', { style: { inlineSize: '18rem' } }, h(I.SidebarNodeCard, { cooper: true, title: 'Schedule risk', description: 'Suggested by Cooper for this portfolio.', onAdd: noop })),
+            h('div', { style: { inlineSize: '18rem' } }, h(I.SidebarNodeCard, { state: 'hover', title: 'Asset condition', description: 'Hovered: the drag handle shows before the title.', onAdd: noop })), // owner Dec 18: the handle seen without hovering
             h(I.AddNodeButton, { onAdd: noop }), h(I.AddNodeButton, { state: 'typing', defaultValue: 'Operating cost' })) },
         { name: 'Canvas controls', code: '<IFS.ValueMapButton type="shape" onFit={…} onExpand={…} onCollapse={…} />  ·  <IFS.ToolGroup label="Zoom" items={[…]} />',
           text: 'Fixed tools over the canvas that do not pan or zoom with it: Collapse all, Expand all and Fit, then zoom in and out.',
