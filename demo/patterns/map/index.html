@@ -530,7 +530,7 @@ function MapScreen({ preview, mapState, setMapState }) {
               <IconButton icon="system-trash-delete" label={`Remove ${st.name}`} type="ghost" size="s" onClick={() => setRemoving(st)} />
             </span></>}
       </li>)}</ul>
-      : <RegionState cause="empty-container" heading="No saved studies yet" body="Select assets on the map, press Study area and save the study. It shows here." />}
+      : <RegionState cause="empty-container" icon="system-library" heading="No saved studies yet" body="Select assets on the map, press Study area and save the study. It shows here." />}
     </Panel>
   );
   const removeModal = removing && <Modal open title={`Remove “${removing.name}” study?`} onOpenChange={o => !o && setRemoving(null)}
