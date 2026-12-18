@@ -21,7 +21,7 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 ## 3. Parts
 
 1. **Header bar** (`.ifs-slot-top`). Search assets with voice input, and Filters. Centred on the map; an open panel nudges it aside (rule 13.4).
-2. **Map rail** (`MapToolCluster` in `.ifs-slot-tools`). Three `MapToolButton`s, one active at a time: **Assets** opens the Assets panel; **Study library** opens the list of studies; **Study** opens the study that is open, and is disabled with "No study is open" until one is.
+2. **Map rail** (`MapToolCluster` in `.ifs-slot-tools`). **Assets** (`asset-structure`) opens the Assets panel; **Study library** (`system-library`) opens your saved studies, and is disabled with "No saved studies yet" until one is saved; a divider (`MapToolDivider`); **Study** (`system-book`) opens the open study (its lenses: the app calls this mode Study), disabled with "No study is open" until one is. One is active at a time.
 3. **Assets panel** (`Panel` in the start slot). Titled "Assets" with a `Counter` of the assets shown. Its header switches between Tree view and List view (`SegmentedControl iconOnly`).
    - **Tree view** (`Tree`). The assets by where they sit: network, group, asset. A row shows its risk as a `MapPinDot size="xs"`; low risk shows no dot, so the eye goes to what needs it. A group takes the highest risk below it.
    - **List view.** Risk tabs (`SegmentedControl` All risk, High, Moderate, Low, each with its count), then the assets grouped by type with a count, highest risk first.

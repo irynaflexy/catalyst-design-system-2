@@ -316,3 +316,7 @@ Checked against the Explore handover's Studies Library section: From Study libra
 
 - axe (WCAG 2.2 A + AA), Dark and Light: the library, the remove dialog, the Cooper match, the search results: no findings.
 - Flows: rename in the library (Enter) and Undo; remove, confirm, Undo; group selection → Cooper match → Open study; Study area → auto name → Save → top of the library; search "older than 40 years" → chips → Select results.
+
+### Rail (owner's designer, Dec 18)
+
+- The rail is **Assets** (`asset-structure`), **Study library** (`system-library`; disabled with "No saved studies yet" until something is saved), a divider, then **Study** (`system-book`): the open study's lenses, which the app calls Study. Was Assets / Study library / Study with tree, lens and book icons and no divider.

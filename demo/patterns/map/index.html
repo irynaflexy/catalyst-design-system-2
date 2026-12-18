@@ -267,7 +267,7 @@ function Nids({ children, style, className }) { return <div className={IFS.cx('n
 
 // ---------- the map screen ----------
 function MapScreen({ preview, mapState, setMapState }) {
-  const { SplitButton, Menu, Select, Switch, TextField, LegendSwatch, ActivityPanel, CircularMenu, Tabs, TabPanel, DetailList, Breadcrumb, LineChart, Timeline, DocumentRow, Modal, IconButton, Tooltip, EvidenceChainDrawer, AppShell, NavBar, EntityHeader, CanvasBackground, MapPin, MapPinDot, MapToolbar, MapToolCluster, MapToolButton, Panel, Tree, FloatingBar,
+  const { MapToolDivider, SplitButton, Menu, Select, Switch, TextField, LegendSwatch, ActivityPanel, CircularMenu, Tabs, TabPanel, DetailList, Breadcrumb, LineChart, Timeline, DocumentRow, Modal, IconButton, Tooltip, EvidenceChainDrawer, AppShell, NavBar, EntityHeader, CanvasBackground, MapPin, MapPinDot, MapToolbar, MapToolCluster, MapToolButton, Panel, Tree, FloatingBar,
     Indicator, Inline, Stack, Popover, Checkbox, ReadinessFacts, Pager, Table, Button, LinkButton, RegionState, InlineNotification, InlineLoading,
     FilterPanel, PromptButton, FtaButton, CooperChat, Card, Slider, SegmentedControl, Counter } = IFS;
   const contRef = useRef(null);
@@ -509,7 +509,7 @@ function MapScreen({ preview, mapState, setMapState }) {
   const renameStudy = (id, v) => { const st = STUDIES.find(x => x.id === id); const was = st.name; if (!v || v === was) return;
     st.name = v; st.named = true; if (study && study.id === id) setStudy(o => ({ ...o, name: v, named: true })); bump(n => n + 1);
     IFS.snackbar({ message: `Renamed to ${v}`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { st.name = was; if (study && study.id === id) setStudy(o => ({ ...o, name: was })); bump(n => n + 1); } } }); };
-  const removeStudy = st => { const i = STUDIES.indexOf(st); STUDIES.splice(i, 1); if (study && study.id === st.id) { setStudy(null); if (start === 'study') setStart('studies'); } setRemoving(null); bump(n => n + 1);
+  const removeStudy = st => { const i = STUDIES.indexOf(st); STUDIES.splice(i, 1); if (!STUDIES.length && start === 'studies') setStart(null); if (study && study.id === st.id) { setStudy(null); if (start === 'study') setStart('studies'); } setRemoving(null); bump(n => n + 1);
     IFS.snackbar({ message: `${st.name} removed`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { STUDIES.splice(i, 0, st); bump(n => n + 1); } } }); };
   const libRows = [...STUDIES].sort((a, b) => b.saved - a.saved);
   const studies = (
@@ -996,9 +996,11 @@ function MapScreen({ preview, mapState, setMapState }) {
           <div className="ifs-slot-tools">
             <MapToolbar aria-label="Map panels">
               <MapToolCluster label="Panels">
-                {/* handover dev note: Assets, Study library, Study (the open study; disabled when none is open); one active, each with a tooltip */}
-                <MapToolButton icon="chat-logic-tree" label="Assets" active={start === 'hierarchy' || start === 'search'} onClick={() => openStart('hierarchy')} />
-                <MapToolButton icon="map-lens" label="Study library" active={start === 'studies'} onClick={() => openStart('studies')} />
+                {/* The rail (owner's designer, Dec 18): Assets · Study library (once something is saved) | Study (the open study's lenses, called "Study" in the app) */}
+                <MapToolButton icon="asset-structure" label="Assets" active={start === 'hierarchy' || start === 'search'} onClick={() => openStart('hierarchy')} />
+                <MapToolButton icon="system-library" label="Study library" active={start === 'studies'} disabled={!STUDIES.length} disabledReason="No saved studies yet"
+                  onClick={() => STUDIES.length && openStart('studies')} />
+                <MapToolDivider />
                 <MapToolButton icon="system-book" label="Study" active={start === 'study'} disabled={!study} disabledReason="No study is open"
                   onClick={() => study && openStart('study')} />
               </MapToolCluster>
