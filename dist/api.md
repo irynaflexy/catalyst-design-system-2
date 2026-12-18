@@ -1565,6 +1565,8 @@ the IFS.format currency), min, max, step (default 1), suffix, decimals (fixed de
 **In handovers:** placed 37× (Value, Build) · usual: type general 100%
 Figma: search-regular-organism (153:63462)
 Props: placeholder (default "Search"; screens name what it searches, "Search investments", rule 8.46), value / defaultValue / onChange(value, event), onSearch(value) on Enter,
+filterPanel (owner Dec 18): what the filter button opens — usually <IFS.FilterPanel …/>; a Popover aligned to the button's end, filterOpen /
+  onFilterOpenChange to control it (as NotificationTray's filter).
 filter (Figma Filter boolean → the kit FilterButton, Tertiary S with a 16 icon, SR-1 / SR-9 Dec 9; onFilter called on click), filtersApplied
 (SR-1 / SR-4: the dot while any filter is on; applied filters live behind the button, never as chips), disabled, state hover|focus (gallery only).
 Width (SR-6, Dec 9): 360 by default (a page or table toolbar), 248 in the map bar, full width inside a panel, drawer, popover or column filter.
@@ -2040,7 +2042,8 @@ style (position the popover), children.
 **Tier:** Pattern helper
 Pattern helper: the approval chain table with note/push/filter rules — built on the kit Table (IFS.Table in a table card) with
 Status (kind approval), Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip, RegionState. Figma draws it on this page — a table
-with a status rail (status + dashed connector), USER (filter when > 3 approvers), NOTE, and in the full view COMMENT,
+with a status rail (status + dashed connector), USER (filter when > 3 approvers; in the compact view the note sits under the person),
+NOTE (full view), and in the full view COMMENT,
 LAST NOTIFIED and an action column. Rows, header, cells, spacing and sideways scroll are the kit Table's (Nov 19); the only
 difference is the NOTE cell: a TextArea editor, so a row grows with its note (the row height token stays the minimum).
 Props:

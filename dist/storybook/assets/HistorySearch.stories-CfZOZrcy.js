@@ -1,4 +1,0 @@
-import{I as o}from"./patterns-cooper-Btnw2RCZ.js";import{I as n}from"./theme-light-BvcEt6vi.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=o.find(a=>a.name==="HistorySearch"),h={title:"Pattern helpers/Cooper/HistorySearch",component:n.HistorySearch,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** History- search [patterns] (67:125529)"}}}},r={name:"All variants & states",render:()=>i.render()};var e,t,s;r.parameters={...r.parameters,docs:{...(e=r.parameters)==null?void 0:e.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(s=(t=r.parameters)==null?void 0:t.docs)==null?void 0:s.source}}};const u=["AllVariants"];export{r as AllVariants,u as __namedExportsOrder,h as default};

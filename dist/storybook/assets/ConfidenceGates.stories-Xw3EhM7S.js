@@ -1,0 +1,4 @@
+import{I as n}from"./patterns-trace-Bha1-Gdd.js";import{I as o}from"./theme-light-B9dvhQvX.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(a=>a.name==="ConfidenceGates"),A={title:"Pattern helpers/Readiness panel/ConfidenceGates",component:o.ConfidenceGates,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** Approval readiness [patterns] (30:73048)"}}}},e={name:"All variants & states",render:()=>i.render()};var r,s,t;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(t=(s=e.parameters)==null?void 0:s.docs)==null?void 0:t.source}}};const u=["AllVariants"];export{e as AllVariants,u as __namedExportsOrder,A as default};

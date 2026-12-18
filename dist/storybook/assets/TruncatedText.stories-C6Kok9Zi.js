@@ -1,4 +1,0 @@
-import{I as n}from"./patterns-table-BNBdn-Lh.js";import{I as o}from"./theme-light-BvcEt6vi.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const c=n.find(s=>s.name==="TruncatedText"),T={title:"Pattern helpers/Table/TruncatedText",component:o.TruncatedText,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** Name display [patterns] (190:230621)"}}}},e={name:"All variants & states",render:()=>c.render()};var t,r,a;e.parameters={...e.parameters,docs:{...(t=e.parameters)==null?void 0:t.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(a=(r=e.parameters)==null?void 0:r.docs)==null?void 0:a.source}}};const x=["AllVariants"];export{e as AllVariants,x as __namedExportsOrder,T as default};

@@ -1,0 +1,4 @@
+import{I as t}from"./patterns-approval-cRvS_ssm.js";import{I as i}from"./theme-light-B9dvhQvX.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const o=t.find(n=>n.name==="ReadinessPanel: review"),P={title:"Pattern helpers/Approval chain/ReadinessPanel: review",component:i["ReadinessPanel: review"],tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** Readiness Evaluation sidebar [patterns] (138:293545) = ReadinessPanel variant review (WF-P1)"}}}},e={name:"All variants & states",render:()=>o.render()};var a,r,s;e.parameters={...e.parameters,docs:{...(a=e.parameters)==null?void 0:a.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(s=(r=e.parameters)==null?void 0:r.docs)==null?void 0:s.source}}};const R=["AllVariants"];export{e as AllVariants,R as __namedExportsOrder,P as default};

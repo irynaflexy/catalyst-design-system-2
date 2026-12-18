@@ -1,0 +1,4 @@
+import{I as n}from"./patterns-documents-c5OVhiCH.js";import{I as s}from"./theme-light-B9dvhQvX.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(a=>a.name==="MapPinPole"),u={title:"More components/Documents/MapPinPole",component:s.MapPinPole,tags:["autodocs"],parameters:{docs:{description:{component:'**Figma:** map-pin-pole "Pole" (b548a660) [patterns] (12:107120)'}}}},e={name:"All variants & states",render:()=>i.render()};var o,r,t;e.parameters={...e.parameters,docs:{...(o=e.parameters)==null?void 0:o.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(t=(r=e.parameters)==null?void 0:r.docs)==null?void 0:t.source}}};const A=["AllVariants"];export{e as AllVariants,A as __namedExportsOrder,u as default};
