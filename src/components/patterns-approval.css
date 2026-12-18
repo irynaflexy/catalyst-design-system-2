@@ -95,13 +95,13 @@
 
 /* ---------- ApprovalChainPanel ---------- */
 .ifs-apc-panel{display:flex;flex-direction:column;flex:none;box-sizing:border-box;min-height:0;color:var(--color-text)}
-.ifs-apc-panel--sidebar{width:var(--layout-region-panel);height:100%;padding:var(--space-inset);background:var(--color-surface-primary);box-shadow:inset var(--border-width-default) 0 0 var(--color-border-soft)}
+.ifs-apc-panel--sidebar{width:var(--layout-region-panel);height:100%;padding:var(--space-inset);background:var(--color-surface-page) /* a push panel sits on the page background (rule 1.5; audit Dec 17: Light drew it white, so the white 30 table card inside had no visible fill); Dark: the same core 60 as before */;box-shadow:inset var(--border-width-default) 0 0 var(--color-border-soft)}
 :where([dir="rtl"]) .ifs-apc-panel--sidebar{box-shadow:inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft)} /* rtl: one-side border mirrors */
-.ifs-apc-panel--full{flex:1 1 auto;width:100%;height:100%;padding:var(--space-inset);background:var(--color-surface-primary)}
+.ifs-apc-panel--full{flex:1 1 auto;width:100%;height:100%;padding:var(--space-inset);background:var(--color-surface-page)} /* the page background, as the sidebar (rule 1.5) */
 .ifs-apc-panel--popover{position:absolute;z-index:var(--z-index-popover);width:var(--layout-modal-width-m);max-height:calc(100% - var(--size-16));padding:var(--space-inset);
   border-radius:var(--radius-floating);background:var(--color-surface-elevation-1);
   box-shadow:var(--elevation-floating);backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
-.ifs-apc-panel--collapsed{width:var(--layout-rail-width) /* 12-D B (owner Dec 16): the standard rail (was --layout-panel-width-collapsed) */;height:100%;align-items:center;padding:var(--space-300) 0 /* a rail: fixed, like the side nav; the unfold button centred */;background:var(--color-surface-primary);box-shadow:inset var(--border-width-default) 0 0 var(--color-border-soft)}
+.ifs-apc-panel--collapsed{width:var(--layout-rail-width) /* 12-D B (owner Dec 16): the standard rail (was --layout-panel-width-collapsed) */;height:100%;align-items:center;padding:var(--space-300) 0 /* a rail: fixed, like the side nav; the unfold button centred */;background:var(--color-surface-page) /* rule 1.5, as the sidebar */;box-shadow:inset var(--border-width-default) 0 0 var(--color-border-soft)}
 :where([dir="rtl"]) .ifs-apc-panel--collapsed{box-shadow:inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft)} /* rtl: one-side border mirrors */
 .ifs-apc-panel--collapsed .ifs-apc-panel__toggle .ifs-icon{transform:scaleX(-1)}
 .ifs-apc-panel__header{display:flex;align-items:center;justify-content:space-between;gap:var(--space-50);flex:none;min-height:var(--size-36);padding-bottom:var(--space-inset);margin-bottom:var(--space-200);box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft)}
