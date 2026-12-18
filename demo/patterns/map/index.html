@@ -509,7 +509,7 @@ function MapScreen({ preview, mapState, setMapState }) {
   const renameStudy = (id, v) => { const st = STUDIES.find(x => x.id === id); const was = st.name; if (!v || v === was) return;
     st.name = v; st.named = true; if (study && study.id === id) setStudy(o => ({ ...o, name: v, named: true })); bump(n => n + 1);
     IFS.snackbar({ message: `Renamed to ${v}`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { st.name = was; if (study && study.id === id) setStudy(o => ({ ...o, name: was })); bump(n => n + 1); } } }); };
-  const removeStudy = st => { const i = STUDIES.indexOf(st); STUDIES.splice(i, 1); if (!STUDIES.length && start === 'studies') setStart(null); if (study && study.id === st.id) { setStudy(null); if (start === 'study') setStart('studies'); } setRemoving(null); bump(n => n + 1);
+  const removeStudy = st => { const i = STUDIES.indexOf(st); STUDIES.splice(i, 1); if (study && study.id === st.id) { setStudy(null); if (start === 'study') setStart('studies'); } setRemoving(null); bump(n => n + 1);
     IFS.snackbar({ message: `${st.name} removed`, action: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => { STUDIES.splice(i, 0, st); bump(n => n + 1); } } }); };
   const libRows = [...STUDIES].sort((a, b) => b.saved - a.saved);
   const studies = (
@@ -530,7 +530,7 @@ function MapScreen({ preview, mapState, setMapState }) {
               <IconButton icon="system-trash-delete" label={`Remove ${st.name}`} type="ghost" size="s" onClick={() => setRemoving(st)} />
             </span></>}
       </li>)}</ul>
-      : <RegionState cause="empty-container" heading="No studies yet" body="Select assets on the map and press Study area, then Save, to keep a study here." />}
+      : <RegionState cause="empty-container" heading="No saved studies yet" body="Select assets on the map, press Study area and save the study. It shows here." />}
     </Panel>
   );
   const removeModal = removing && <Modal open title={`Remove “${removing.name}” study?`} onOpenChange={o => !o && setRemoving(null)}
@@ -998,8 +998,7 @@ function MapScreen({ preview, mapState, setMapState }) {
               <MapToolCluster label="Panels">
                 {/* The rail (owner's designer, Dec 18): Assets · Study library (once something is saved) | Study (the open study's lenses, called "Study" in the app) */}
                 <MapToolButton icon="asset-structure" label="Assets" active={start === 'hierarchy' || start === 'search'} onClick={() => openStart('hierarchy')} />
-                <MapToolButton icon="system-library" label="Study library" active={start === 'studies'} disabled={!STUDIES.length} disabledReason="No saved studies yet"
-                  onClick={() => STUDIES.length && openStart('studies')} />
+                <MapToolButton icon="system-library" label="Study library" active={start === 'studies'} onClick={() => openStart('studies')} /> {/* empty library: its empty state (owner's designer, Dec 18) */}
                 <MapToolDivider />
                 <MapToolButton icon="system-book" label="Study" active={start === 'study'} disabled={!study} disabledReason="No study is open"
                   onClick={() => study && openStart('study')} />

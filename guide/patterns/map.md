@@ -21,7 +21,7 @@ The whole screen live, with **Open full screen**, and **Open prototype** in the 
 ## 3. Parts
 
 1. **Header bar** (`.ifs-slot-top`). Search assets with voice input, and Filters. Centred on the map; an open panel nudges it aside (rule 13.4).
-2. **Map rail** (`MapToolCluster` in `.ifs-slot-tools`). **Assets** (`asset-structure`) opens the Assets panel; **Study library** (`system-library`) opens your saved studies, and is disabled with "No saved studies yet" until one is saved; a divider (`MapToolDivider`); **Study** (`system-book`) opens the open study (its lenses: the app calls this mode Study), disabled with "No study is open" until one is. One is active at a time.
+2. **Map rail** (`MapToolCluster` in `.ifs-slot-tools`). **Assets** (`asset-structure`) opens the Assets panel; **Study library** (`system-library`) opens your saved studies (its empty state until one is saved); a divider (`MapToolDivider`); **Study** (`system-book`) opens the open study (its lenses: the app calls this mode Study), disabled with "No study is open" until one is. One is active at a time.
 3. **Assets panel** (`Panel` in the start slot). Titled "Assets" with a `Counter` of the assets shown. Its header switches between Tree view and List view (`SegmentedControl iconOnly`).
    - **Tree view** (`Tree`). The assets by where they sit: network, group, asset. A row shows its risk as a `MapPinDot size="xs"`; low risk shows no dot, so the eye goes to what needs it. A group takes the highest risk below it.
    - **List view.** Risk tabs (`SegmentedControl` All risk, High, Moderate, Low, each with its count), then the assets grouped by type with a count, highest risk first.
@@ -85,6 +85,7 @@ Study (part 3):
 - **The map didn't load:** the map area shows the error with Try again.
 - **No records or history:** Documentation and History show an empty state; Evidence's Rationale is never empty.
 - **A study with no lenses:** the Overview says so and offers + to add one; the figures are the base condition.
+- **No saved studies:** the Study library opens on its empty state: "No saved studies yet", with how to make one.
 - **No study open:** the Study rail button is disabled, and its tooltip says why.
 
 Dark and Light: the panels and tools are map glass, and follow the theme, never the base map.

@@ -279,6 +279,16 @@ Checked against the Explore handover's Study section: tabs (Overview, Baseline, 
 - **P-25 · Add a lens in Cooper's window.** The handover asks in Cooper's own window; `CooperChat` takes canned answers but not a two-step choice that changes the page. Built in the study's content area with `PromptButton`s. Proposal: CooperChat choice cards that call back into the page.
 - **P-26 · Readiness inside a panel.** `ReadinessPanel` is a panel itself; the study needs it as a tab, so its parts are used directly. Proposal: `ReadinessPanel` `bare` (no panel frame).
 
+### Decided (Dec 18, owner's designer)
+
+- The details panel stays at the large panel width (600, `--layout-region-panel-l`), not the frames' 536.
+- A pin opens its details without selecting it.
+- An empty Study library opens on its empty state; the rail button is never disabled.
+
+### Kit finding: the demo page (Dec 18)
+
+- **P-30 · `demo/index.html` still shows the old map rail and wording.** It is built from the kit's own code (`src/`), which this work doesn't change. Proposal for the owner: in the kit's Explore demo, the rail is Assets (`asset-structure`), Study library (`system-library`), a divider (`MapToolDivider`), Study (`system-book`); no side nav on the map; panels in map slots; only the Cooper button (no prompt chips); risk words High / Moderate / Low; "Study library", not "Studies" or "Study areas".
+
 ### Open questions for the owner (part 3)
 
 - **P-27 · Study with nothing open.** The rail note (part 1) says Study is disabled when no study is open; the Study note says the first time ever it opens an empty panel with a bar "start selecting", and after that the last study. Built: the rail's rule. Which one wins?
@@ -319,4 +329,4 @@ Checked against the Explore handover's Studies Library section: From Study libra
 
 ### Rail (owner's designer, Dec 18)
 
-- The rail is **Assets** (`asset-structure`), **Study library** (`system-library`; disabled with "No saved studies yet" until something is saved), a divider, then **Study** (`system-book`): the open study's lenses, which the app calls Study. Was Assets / Study library / Study with tree, lens and book icons and no divider.
+- The rail is **Assets** (`asset-structure`), **Study library** (`system-library`; with nothing saved it opens on its empty state, owner's designer Dec 18), a divider, then **Study** (`system-book`): the open study's lenses, which the app calls Study. Was Assets / Study library / Study with tree, lens and book icons and no divider.
