@@ -24,7 +24,7 @@ The whole screen, live, with **Open full screen**. The numbers match the parts b
 4. **Header**. `PageHeader` on a broad page, `EntityHeader` inside one record, `EntityHeader variant="map"` on the map. See Page headers.
 5. **Content**. The page on the grid, inside the page container (rule 3.15).
 6. **Right panel** (`Panel`, `ActivityPanel` and others). Push when you work with it and the page together (the Activity panel too, ACT-DOCK, owner Dec 17); over when it is the focus, e.g. the Evidence chain (rule 3.18). One at a time (rule 3.18).
-7. **Bottom**. Inside one record, the `ContextBar` with its documents and Cooper. On the map, the `MapBar`. A page with no record has no bar: the Cooper orb and two prompts float at the bottom end (rule 14.18).
+7. **Bottom**. Inside one record, the `ContextBar` with its documents and Cooper. On the map there is no bar: only the Cooper button sits at the bottom end, with no prompt chips (Dec 18; the `MapBar` was retired Dec 17). A page with no record has no bar: the Cooper orb and two prompts float at the bottom end (rule 14.18).
 8. **Notification tray** (`NotificationTray`). Opens from the bell. While it is open, the floating Cooper prompts hide.
 
 ## 4. Kinds
@@ -34,7 +34,7 @@ The whole screen, live, with **Open full screen**. The numbers match the parts b
 | A broad page: a library, a list (`#list`) | The stage's sections | `PageHeader` | Floating Cooper |
 | A folder page in Plan (`#plan`) | The folder tree (`icons`, `size="s"`) | `PageHeader` with tabs and search | Floating Cooper |
 | Inside one record (`#record`) | The record's own pages, in place of the stage's | `EntityHeader` | `ContextBar` |
-| The map (`#map`) | Folded to its rail | `EntityHeader variant="map"` | `MapBar` |
+| The map (`#map`) | None: the map rail (Assets, Study library \| Study) takes its place | `EntityHeader variant="map"` | None; the Cooper button only |
 | Settings (`#settings`) | The settings pages | `PageHeader` | Floating Cooper |
 
 ## 5. How it works
