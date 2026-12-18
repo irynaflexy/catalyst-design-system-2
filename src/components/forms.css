@@ -268,3 +268,7 @@ legend.ifs-field__label{padding:0;float:none}
   box-shadow:var(--ring,0 0 0 0 transparent),inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-field--readonly .ifs-field__input{cursor:default}
 .ifs-switch[aria-checked=true] .ifs-loader{--ifs-loader-rest:var(--color-icon-loader-rest-inverse)} /* IF-16: the loader on the white "on" fill, as on a Primary button */
+/* Search filterPanel (owner Dec 18): the FilterPanel is the surface, so the Popover around it draws nothing and adds no padding;
+   the panel's end lines up with the filter button's end. */
+.ifs-search__filter--panel > .ifs-popover__content{padding:0;overflow:visible}
+.ifs-search .ifs-popover-anchor > .ifs-search__filter--panel{top:calc(100% + var(--space-200))} /* the button sits 4 inside the field: 4 below the field, as every popover from its trigger */

@@ -384,6 +384,8 @@ function NumberField({ value, defaultValue = null, onChange, format = 'number', 
 
 // Figma: search-regular-organism (153:63462)
 // Props: placeholder (default "Search"; screens name what it searches, "Search investments", rule 8.46), value / defaultValue / onChange(value, event), onSearch(value) on Enter,
+// filterPanel (owner Dec 18): what the filter button opens — usually <IFS.FilterPanel …/>; a Popover aligned to the button's end, filterOpen /
+//   onFilterOpenChange to control it (as NotificationTray's filter).
 // filter (Figma Filter boolean → the kit FilterButton, Tertiary S with a 16 icon, SR-1 / SR-9 Dec 9; onFilter called on click), filtersApplied
 // (SR-1 / SR-4: the dot while any filter is on; applied filters live behind the button, never as chips), disabled, state hover|focus (gallery only).
 // Width (SR-6, Dec 9): 360 by default (a page or table toolbar), 248 in the map bar, full width inside a panel, drawer, popover or column filter.
@@ -406,7 +408,7 @@ function Search({ cooper, ...props }) {
   if (cooper) return <IFS.CooperSearchField {...props} />;
   return <KeywordSearch {...props} />;
 }
-function KeywordSearch({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, filtersApplied, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, inputRef, onKeyDown, className, style, ...rest }) {
+function KeywordSearch({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, filtersApplied, onFilter, filterPanel, filterOpen, onFilterOpenChange, scope, onScopeRemove, disabled, state, resultCount, resultLabel, inputRef, onKeyDown, className, style, ...rest }) {
   const [val, setVal] = useFormsValue(value, defaultValue, onChange);
   React.useEffect(() => {
     if (resultCount == null || val == null || val === '') return undefined;
@@ -440,7 +442,12 @@ function KeywordSearch({ placeholder = 'Search', value, defaultValue = '', onCha
         {...rest} />
       {filled && !disabled && <IFS.IconButton icon="system-close" label="Clear search" type="ghost" size="s" className="ifs-search__clear"
         onClick={e => { setVal('', e); ref.current && ref.current.focus(); }} />}
-      {filter && <IFS.FilterButton hasNew={!!filtersApplied} disabled={disabled} disabledReason={false} /* AC-U6: disabled with its whole control, rule 9.10 */ onClick={onFilter} />}
+      {filter && (filterPanel && !disabled
+        /* owner Dec 18 (audit): the filter button opens its filters — the FilterPanel in a Popover aligned to the button's end, as the notification tray */
+        ? <IFS.Popover trigger={<IFS.FilterButton hasNew={!!filtersApplied} onClick={onFilter} />} align="end" showClose={false} open={filterOpen} onOpenChange={onFilterOpenChange}
+            width={React.isValidElement(filterPanel) && filterPanel.type === IFS.FilterPanel ? 'auto' : undefined}
+            className={IFS.cx('ifs-search__filter', React.isValidElement(filterPanel) && filterPanel.type === IFS.FilterPanel && 'ifs-search__filter--panel')}>{filterPanel}</IFS.Popover>
+        : <IFS.FilterButton hasNew={!!filtersApplied} disabled={disabled} disabledReason={false} /* AC-U6: disabled with its whole control, rule 9.10 */ onClick={onFilter} />)}
     </div>
   );
 }
