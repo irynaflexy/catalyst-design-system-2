@@ -167,7 +167,7 @@ function VoiceMessageInput({ state = 'default', onAttach, onKeyboard, onStop, at
 function SpeakingControl({ speaking, defaultSpeaking = true, onSpeakingChange, className, ...rest }) {
   const [on, setOn] = useCtl(speaking, defaultSpeaking, onSpeakingChange);
   return (
-    <span className={IFS.cx('ifs-speaking', className)} {...rest}>
+    <span className={IFS.cx('ifs-speaking', on && 'ifs-speaking--on', className)} {...rest}> {/* --on: the wave moves while Cooper speaks */}
       <span className="ifs-speaking__wave"><IFS.Icon name={on ? 'system-sound-waves-ai-speaking' : 'system-sound-waves-ai-paused'} size={16} /></span>
       <span className="ifs-speaking__label">{on ? 'Speaking' : 'Paused'}</span>
       <Btn icon={on ? 'player-pause-fiiled' : 'player-play-filled'} label={on ? 'Pause' : 'Resume speaking'} size="s" onClick={() => setOn(!on)} />

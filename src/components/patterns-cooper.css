@@ -77,7 +77,12 @@
 
 /* ---------- speaking-control-molecule ---------- */
 .ifs-speaking{display:inline-flex;align-items:center;gap:var(--space-50);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-soft)}
-.ifs-speaking__wave{color:var(--color-cooper-icon)}
+.ifs-speaking__wave{display:inline-flex;color:var(--color-cooper-icon)}
+/* While Cooper speaks the wave breathes: its bars grow and shrink on the voice-input loop (1.6 s, ease, alternate), so "Speaking" looks
+   alive; paused, it rests flat. Reduced motion: still (rule 9.11). */
+.ifs-speaking--on .ifs-speaking__wave svg{transform-origin:center;animation:ifs-speaking-wave var(--motion-loop-pulse) var(--motion-ease-standard) infinite alternate}
+@keyframes ifs-speaking-wave{from{transform:scaleY(1)}to{transform:scaleY(.55)}}
+@media (prefers-reduced-motion: reduce){.ifs-speaking--on .ifs-speaking__wave svg{animation:none}}
 .ifs-speaking__label{flex:none;min-width:3.3125rem /* Figma's 53 box, so Paused / Speaking keep the button in place */;white-space:nowrap} /* grows to its text: "Speaking" is 62 in Comfortable, it must never run into the pause button */
 
 /* ---------- attachments (Attachments Mini chips) ---------- */

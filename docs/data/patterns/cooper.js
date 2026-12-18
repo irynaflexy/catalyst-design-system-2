@@ -12,6 +12,13 @@ window.CATALYST_PAGE = (function () {
 
   const Q = 'Which projects are over budget this quarter?';
   const A = 'Three projects are over budget, by $1.9M in total. Fleet renewal accounts for most of it.';
+  // The streaming answer types itself, word by word, and starts again after a pause, so the example shows the motion (reduced motion: half shown, still)
+  function Streaming() {
+    const words = A.split(' '), still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const [n, setN] = React.useState(still ? Math.ceil(words.length / 2) : 1);
+    React.useEffect(() => { if (still) return undefined; const t = setInterval(() => setN(k => (k >= words.length + 8 ? 1 : k + 1)), 160); return () => clearInterval(t); }, []);
+    return h(I.CooperMessage, { status: 'streaming', text: A, streamed: words.slice(0, Math.min(n, words.length)).join(' ').length });
+  }
   const convo = () => [
     h(I.UserMessage, { key: 'u' }, Q),
     h(I.CooperMessage, { key: 'c', status: 'answered', text: A, followUps: ['Show Fleet renewal'], onFollowUp: noop }),
@@ -78,7 +85,7 @@ window.CATALYST_PAGE = (function () {
           text: 'Cooper shows the step it is running, then streams the answer; if it fails, Try again.',
           render: () => max(stack(
             h(I.CooperMessage, { status: 'analyzing', step: { n: 2, total: 3, label: 'Checking project budgets' } }),
-            h(I.CooperMessage, { status: 'streaming', text: A, streamed: 50 }),
+            h(Streaming),
             h(I.CooperMessage, { status: 'error', onRetry: noop })), '28rem') },
         { name: 'Answer cards', code: '<IFS.ChatCard title="…" badges={[…]} meta={[…]} />  ·  type="metric"  ·  <IFS.ChatLink>  ·  <IFS.Attachment>',
           text: 'What Cooper answers with: a saved result, one figure, a follow-up or numbered source, and attached files.',
